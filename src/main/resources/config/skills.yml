@@ -1,0 +1,1155 @@
+# WP05-S1 / schema v1. Durations are seconds, distances are blocks, ratios are fractions.
+schema-version: 1
+skills:
+  - id: basic_vanguard
+    owner-type: CLASS
+    owner-id: vanguard
+    slot: 1
+    behavior-id: basic_vanguard
+    resource-type: NONE
+    base-cost: 0
+    cooldown-sec: 1
+    cast-time-sec: 0
+    duration-sec: 0
+    base-power: 0
+    multiplier: 0.72
+    hits: 1
+    scaling-stat: STR
+    element: PHYSICAL
+    base-poise: 8
+    aoe-targets: 3
+    range: 3.2
+    radius: 0
+    angle-deg: 70
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: MELEE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: true
+    parameters:
+      secondary-multiplier: 0.4
+      secondary-targets: 2
+
+  - id: basic_arcanist
+    owner-type: CLASS
+    owner-id: arcanist
+    slot: 1
+    behavior-id: basic_arcanist
+    resource-type: NONE
+    base-cost: 0
+    cooldown-sec: 0.95
+    cast-time-sec: 0
+    duration-sec: 0
+    base-power: 0
+    multiplier: 0.65
+    hits: 1
+    scaling-stat: INT
+    element: ARCANE
+    base-poise: 4
+    aoe-targets: 1
+    range: 12
+    radius: 0.4
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: PROJECTILE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: true
+    parameters: {}
+
+  - id: basic_ranger
+    owner-type: CLASS
+    owner-id: ranger
+    slot: 1
+    behavior-id: basic_ranger
+    resource-type: NONE
+    base-cost: 0
+    cooldown-sec: 0.9
+    cast-time-sec: 0
+    duration-sec: 0
+    base-power: 0
+    multiplier: 0.8
+    hits: 1
+    scaling-stat: DEX
+    element: PHYSICAL
+    base-poise: 5
+    aoe-targets: 1
+    range: 22
+    radius: 0.3
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: PROJECTILE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: true
+    parameters: {}
+
+  - id: basic_warden
+    owner-type: CLASS
+    owner-id: warden
+    slot: 1
+    behavior-id: basic_warden
+    resource-type: NONE
+    base-cost: 0
+    cooldown-sec: 0.95
+    cast-time-sec: 0
+    duration-sec: 0
+    base-power: 0
+    multiplier: 0.75
+    hits: 1
+    scaling-stat: WIS
+    element: HOLY
+    base-poise: 5
+    aoe-targets: 1
+    range: 3.5
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: MELEE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: true
+    parameters:
+      mp-on-hit: 3
+      icd-sec: 1.5
+
+  - id: shield_bash
+    owner-type: CLASS
+    owner-id: vanguard
+    slot: 2
+    behavior-id: shield_bash
+    resource-type: STA
+    base-cost: 18
+    cooldown-sec: 7
+    cast-time-sec: 0.15
+    duration-sec: 1.2
+    base-power: 10
+    multiplier: 1.05
+    hits: 1
+    scaling-stat: DEF
+    element: PHYSICAL
+    base-poise: 35
+    aoe-targets: 2
+    range: 4.5
+    radius: 2.5
+    angle-deg: 90
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      stun-sec: 1.2
+
+  - id: heavy_strike
+    owner-type: CLASS
+    owner-id: vanguard
+    slot: 3
+    behavior-id: heavy_strike
+    resource-type: STA
+    base-cost: 26
+    cooldown-sec: 9
+    cast-time-sec: 0.55
+    duration-sec: 5
+    base-power: 14
+    multiplier: 1.7
+    hits: 1
+    scaling-stat: STR
+    element: PHYSICAL
+    base-poise: 30
+    aoe-targets: 2
+    range: 3.5
+    radius: 0
+    angle-deg: 110
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      windup-poise-dr: 0.5
+      stunned-bonus: 0.2
+      def-reduction: 0.15
+
+  - id: iron_wall
+    owner-type: CLASS
+    owner-id: vanguard
+    slot: 4
+    behavior-id: iron_wall
+    resource-type: MP
+    base-cost: 22
+    cooldown-sec: 18
+    cast-time-sec: 0
+    duration-sec: 4.5
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: NONE
+    element: NONE
+    base-poise: 0
+    aoe-targets: 1
+    range: 0
+    radius: 6
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      dr: 0.35
+
+  - id: counter_stance
+    owner-type: CLASS
+    owner-id: vanguard
+    slot: 5
+    behavior-id: counter_stance
+    resource-type: STA
+    base-cost: 18
+    cooldown-sec: 12
+    cast-time-sec: 0
+    duration-sec: 1.5
+    base-power: 13
+    multiplier: 1.55
+    hits: 1
+    scaling-stat: STR
+    element: PHYSICAL
+    base-poise: 40
+    aoe-targets: 2
+    range: 0
+    radius: 3.5
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: true
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      parry-reduction: 0.75
+      refund-sta: 7.5
+      stagger-sec: 1
+
+  - id: unbreakable
+    owner-type: CLASS
+    owner-id: vanguard
+    slot: 7
+    behavior-id: unbreakable
+    resource-type: STA
+    base-cost: 40
+    cooldown-sec: 55
+    cast-time-sec: 0.25
+    duration-sec: 6
+    base-power: 20
+    multiplier: 1.6
+    hits: 1
+    scaling-stat: STR
+    element: PHYSICAL
+    base-poise: 35
+    aoe-targets: 3
+    range: 0
+    radius: 5
+    angle-deg: 0
+    is-ultimate: true
+    is-heal: false
+    is-shield: true
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      dr: 0.35
+      shield-cap: 0.45
+      shield-hp-ratio: 0.25
+
+  - id: arcane_bolt
+    owner-type: CLASS
+    owner-id: arcanist
+    slot: 2
+    behavior-id: arcane_bolt
+    resource-type: MP
+    base-cost: 10
+    cooldown-sec: 2.5
+    cast-time-sec: 0.2
+    duration-sec: 4
+    base-power: 12
+    multiplier: 1.35
+    hits: 1
+    scaling-stat: INT
+    element: ARCANE
+    base-poise: 12
+    aoe-targets: 1
+    range: 22
+    radius: 0.45
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: PROJECTILE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: true
+    parameters:
+      mark-sec: 4
+      detonation-base-ratio: 0.35
+      refund-mp: 4
+      burn-refund-mp: 8
+      icd-sec: 2
+      flight-speed: 28
+
+  - id: flame_burst
+    owner-type: CLASS
+    owner-id: arcanist
+    slot: 3
+    behavior-id: flame_burst
+    resource-type: MP
+    base-cost: 20
+    cooldown-sec: 8
+    cast-time-sec: 0.45
+    duration-sec: 3
+    base-power: 16
+    multiplier: 1.75
+    hits: 1
+    scaling-stat: INT
+    element: FIRE
+    base-poise: 18
+    aoe-targets: 3
+    range: 16
+    radius: 3.5
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+      - kind: DOT
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      burn-ratio: 0.2
+      ticks: 3
+      chill-bonus: 0.2
+
+  - id: frost_nova
+    owner-type: CLASS
+    owner-id: arcanist
+    slot: 4
+    behavior-id: frost_nova
+    resource-type: MP
+    base-cost: 18
+    cooldown-sec: 12
+    cast-time-sec: 0.15
+    duration-sec: 3
+    base-power: 12
+    multiplier: 1.2
+    hits: 1
+    scaling-stat: INT
+    element: FROST
+    base-poise: 20
+    aoe-targets: 3
+    range: 0
+    radius: 5
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      root-sec: 1.25
+      slow: 0.35
+      boss-slow: 0.3
+
+  - id: arcane_shield
+    owner-type: CLASS
+    owner-id: arcanist
+    slot: 5
+    behavior-id: arcane_shield
+    resource-type: MP
+    base-cost: 22
+    cooldown-sec: 16
+    cast-time-sec: 0
+    duration-sec: 5
+    base-power: 8
+    multiplier: 0.8
+    hits: 1
+    scaling-stat: INT
+    element: ARCANE
+    base-poise: 10
+    aoe-targets: 2
+    range: 0
+    radius: 3
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: true
+    party-scale: false
+    micro-gcd: true
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      shield-base: 12
+      int-factor: 0.9
+      wis-factor: 0.6
+      shield-cap: 0.45
+      pulse-growth: 0.03
+      poise-dr: 0.5
+
+  - id: meteor_fall
+    owner-type: CLASS
+    owner-id: arcanist
+    slot: 7
+    behavior-id: meteor_fall
+    resource-type: MP
+    base-cost: 45
+    cooldown-sec: 50
+    cast-time-sec: 0.9
+    duration-sec: 4
+    base-power: 24
+    multiplier: 2.45
+    hits: 1
+    scaling-stat: INT
+    element: FIRE
+    base-poise: 45
+    aoe-targets: 3
+    range: 20
+    radius: 5.5
+    angle-deg: 0
+    is-ultimate: true
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+      - kind: DOT
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      descent-sec: 0.8
+      tick-base: 6
+      tick-multiplier: 0.4
+      ticks: 4
+      stun-sec: 1
+      stun-radius: 3
+
+  - id: precise_shot
+    owner-type: CLASS
+    owner-id: ranger
+    slot: 2
+    behavior-id: precise_shot
+    resource-type: STA
+    base-cost: 18
+    cooldown-sec: 6
+    cast-time-sec: 0.5
+    duration-sec: 0
+    base-power: 15
+    multiplier: 1.85
+    hits: 1
+    scaling-stat: DEX
+    element: PHYSICAL
+    base-poise: 25
+    aoe-targets: 1
+    range: 28
+    radius: 0.35
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: PROJECTILE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: true
+    parameters:
+      crit-points: 25
+      trapped-bonus: 0.2
+      flight-speed: 42
+
+  - id: rapid_volley
+    owner-type: CLASS
+    owner-id: ranger
+    slot: 3
+    behavior-id: rapid_volley
+    resource-type: STA
+    base-cost: 22
+    cooldown-sec: 9
+    cast-time-sec: 0.3
+    duration-sec: 0
+    base-power: 6.5
+    multiplier: 0.72
+    hits: 5
+    scaling-stat: DEX
+    element: PHYSICAL
+    base-poise: 5
+    aoe-targets: 2
+    range: 14
+    radius: 0
+    angle-deg: 35
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: PROJECTILE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: true
+    parameters: {}
+
+  - id: hunter_trap
+    owner-type: CLASS
+    owner-id: ranger
+    slot: 4
+    behavior-id: hunter_trap
+    resource-type: STA
+    base-cost: 18
+    cooldown-sec: 14
+    cast-time-sec: 0
+    duration-sec: 4
+    base-power: 10
+    multiplier: 1.1
+    hits: 1
+    scaling-stat: DEX
+    element: PHYSICAL
+    base-poise: 20
+    aoe-targets: 1
+    range: 8
+    radius: 1.8
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      arm-sec: 0.6
+      lifetime-sec: 20
+      root-sec: 1.8
+      exposed-crit-ratio: 0.15
+
+  - id: shadow_step
+    owner-type: CLASS
+    owner-id: ranger
+    slot: 5
+    behavior-id: shadow_step
+    resource-type: STA
+    base-cost: 20
+    cooldown-sec: 12
+    cast-time-sec: 0
+    duration-sec: 2
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: NONE
+    element: NONE
+    base-poise: 0
+    aoe-targets: 1
+    range: 7
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      speed-bonus: 0.15
+      iframe-sec: 0
+      post-dodge-lock-sec: 0.8
+      max-vertical: 1.5
+
+  - id: rain_of_arrows
+    owner-type: CLASS
+    owner-id: ranger
+    slot: 7
+    behavior-id: rain_of_arrows
+    resource-type: STA
+    base-cost: 40
+    cooldown-sec: 50
+    cast-time-sec: 0.5
+    duration-sec: 3.5
+    base-power: 9.5
+    multiplier: 0.8
+    hits: 7
+    scaling-stat: DEX
+    element: PHYSICAL
+    base-poise: 6
+    aoe-targets: 3
+    range: 22
+    radius: 5.5
+    angle-deg: 0
+    is-ultimate: true
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: GROUND_HIT
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      wave-sec: 0.5
+      descent-sec: 0.5
+      slow: 0.25
+
+  - id: healing_light
+    owner-type: CLASS
+    owner-id: warden
+    slot: 2
+    behavior-id: healing_light
+    resource-type: MP
+    base-cost: 18
+    cooldown-sec: 7.5
+    cast-time-sec: 0.4
+    duration-sec: 0
+    base-power: 18
+    multiplier: 1.4
+    hits: 1
+    scaling-stat: WIS
+    element: HOLY
+    base-poise: 0
+    aoe-targets: 1
+    range: 16
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: true
+    is-shield: false
+    party-scale: true
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      heal-growth: 0.03
+      self-splash: 0.25
+
+  - id: sacred_shield
+    owner-type: CLASS
+    owner-id: warden
+    slot: 3
+    behavior-id: sacred_shield
+    resource-type: MP
+    base-cost: 22
+    cooldown-sec: 10
+    cast-time-sec: 0
+    duration-sec: 5
+    base-power: 22
+    multiplier: 1.3
+    hits: 1
+    scaling-stat: WIS
+    element: HOLY
+    base-poise: 0
+    aoe-targets: 1
+    range: 16
+    radius: 3
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: true
+    party-scale: true
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: false
+        can-parry: false
+    parameters:
+      shield-cap: 0.45
+      solo-pulse-base: 8
+      solo-pulse-multiplier: 0.6
+      solo-pulse-radius: 3
+      solo-pulse-icd-sec: 1.5
+      res-bonus: 0.2
+
+  - id: purifying_wave
+    owner-type: CLASS
+    owner-id: warden
+    slot: 4
+    behavior-id: purifying_wave
+    resource-type: MP
+    base-cost: 22
+    cooldown-sec: 12
+    cast-time-sec: 0
+    duration-sec: 1.5
+    base-power: 16
+    multiplier: 1.45
+    hits: 1
+    scaling-stat: WIS
+    element: HOLY
+    base-poise: 25
+    aoe-targets: 3
+    range: 0
+    radius: 6
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: true
+    is-shield: false
+    party-scale: true
+    micro-gcd: false
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      heal-base: 8
+      heal-multiplier: 0.6
+      heal-growth: 0.03
+      knockback: 1.5
+      cleanse-count: 2
+      immunity-sec: 1.5
+
+  - id: guardian_bond
+    owner-type: CLASS
+    owner-id: warden
+    slot: 5
+    behavior-id: guardian_bond
+    resource-type: MP
+    base-cost: 24
+    cooldown-sec: 20
+    cast-time-sec: 0
+    duration-sec: 8
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: WIS
+    element: HOLY
+    base-poise: 0
+    aoe-targets: 1
+    range: 16
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: true
+    is-shield: false
+    party-scale: true
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      redirect-ratio: 0.25
+      solo-def-res: 0.2
+      solo-poise-dr: 0.2
+      hp-per-sec: 0.015
+      ticks: 8
+
+  - id: divine_sanctuary
+    owner-type: CLASS
+    owner-id: warden
+    slot: 7
+    behavior-id: divine_sanctuary
+    resource-type: MP
+    base-cost: 50
+    cooldown-sec: 60
+    cast-time-sec: 0.5
+    duration-sec: 6
+    base-power: 12
+    multiplier: 0.85
+    hits: 6
+    scaling-stat: WIS
+    element: HOLY
+    base-poise: 0
+    aoe-targets: 3
+    range: 10
+    radius: 6.5
+    angle-deg: 0
+    is-ultimate: true
+    is-heal: true
+    is-shield: false
+    party-scale: true
+    micro-gcd: false
+    phases:
+      - kind: GROUND_HIT
+        can-dodge: true
+        can-crit: true
+        applies-poise: false
+        can-parry: false
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      heal-base: 10
+      heal-multiplier: 0.7
+      heal-growth: 0.03
+      tick-sec: 1
+      slow: 0.2
+      dr: 0.2
+
+  - id: human_resolve
+    owner-type: RACE
+    owner-id: human
+    slot: 6
+    behavior-id: human_resolve
+    resource-type: STA
+    base-cost: 12
+    cooldown-sec: 24
+    cast-time-sec: 0
+    duration-sec: 5
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: NONE
+    element: NONE
+    base-poise: 0
+    aoe-targets: 1
+    range: 0
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      outgoing-bonus: 0.08
+
+  - id: elven_focus
+    owner-type: RACE
+    owner-id: high_elf
+    slot: 6
+    behavior-id: elven_focus
+    resource-type: MP
+    base-cost: 10
+    cooldown-sec: 22
+    cast-time-sec: 0
+    duration-sec: 8
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: NONE
+    element: NONE
+    base-poise: 0
+    aoe-targets: 1
+    range: 0
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: true
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      cdr: 0.15
+      ultimate-shave-sec: 4
+      total-cdr-cap: 0.35
+      skill-floor-sec: 1.5
+      action-floor-sec: 0.5
+
+  - id: mountain_stance
+    owner-type: RACE
+    owner-id: dwarf
+    slot: 6
+    behavior-id: mountain_stance
+    resource-type: STA
+    base-cost: 15
+    cooldown-sec: 25
+    cast-time-sec: 0
+    duration-sec: 4
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: NONE
+    element: NONE
+    base-poise: 0
+    aoe-targets: 1
+    range: 0
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      dr: 0.2
+
+  - id: dragon_roar
+    owner-type: RACE
+    owner-id: drakari
+    slot: 6
+    behavior-id: dragon_roar
+    resource-type: STA
+    base-cost: 15
+    cooldown-sec: 24
+    cast-time-sec: 0.35
+    duration-sec: 3
+    base-power: 14
+    multiplier: 1.15
+    hits: 1
+    scaling-stat: ADAPTIVE
+    element: FIRE
+    base-poise: 18
+    aoe-targets: 3
+    range: 0
+    radius: 5
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: DIRECT_AOE
+        can-dodge: true
+        can-crit: true
+        applies-poise: true
+        can-parry: false
+    parameters:
+      slow: 0.25
+
+  - id: predator_instinct
+    owner-type: RACE
+    owner-id: beastfolk
+    slot: 6
+    behavior-id: predator_instinct
+    resource-type: STA
+    base-cost: 14
+    cooldown-sec: 25
+    cast-time-sec: 0
+    duration-sec: 6
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: NONE
+    element: NONE
+    base-poise: 0
+    aoe-targets: 1
+    range: 0
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      crit-points: 12
+
+  - id: veil_of_shadow
+    owner-type: RACE
+    owner-id: umbrakin
+    slot: 6
+    behavior-id: veil_of_shadow
+    resource-type: MP
+    base-cost: 15
+    cooldown-sec: 28
+    cast-time-sec: 0
+    duration-sec: 3
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: NONE
+    element: SHADOW
+    base-poise: 0
+    aoe-targets: 1
+    range: 0
+    radius: 0
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: false
+    party-scale: false
+    micro-gcd: true
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      lost-sight-sec: 1.5
+      trail-sec: 0.3
+
+  - id: celestial_blessing
+    owner-type: RACE
+    owner-id: seraphim
+    slot: 6
+    behavior-id: celestial_blessing
+    resource-type: MP
+    base-cost: 15
+    cooldown-sec: 30
+    cast-time-sec: 0
+    duration-sec: 5
+    base-power: 0
+    multiplier: 0
+    hits: 1
+    scaling-stat: WIS
+    element: HOLY
+    base-poise: 0
+    aoe-targets: 1
+    range: 0
+    radius: 10
+    angle-deg: 0
+    is-ultimate: false
+    is-heal: false
+    is-shield: true
+    party-scale: true
+    micro-gcd: false
+    phases:
+      - kind: UTILITY
+        can-dodge: false
+        can-crit: false
+        applies-poise: false
+        can-parry: false
+    parameters:
+      shield-cap: 0.45
+      hp-ratio: 0.05
+      wis-factor: 0.7
+      ally-ratio: 0.5
+      ally-count: 2
+      lockout-sec: 15

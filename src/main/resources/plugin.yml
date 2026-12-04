@@ -1,0 +1,28 @@
+name: ${project.name}
+version: '${project.version}'
+main: com.ashenrealms.rpg.AshenRPG
+api-version: '1.21.4'
+description: Core MMORPG plugin for ASHEN REALMS - The Eternal Tower
+authors:
+  - AshenRealms Team
+
+commands:
+  ashen:
+    description: Lệnh chính của plugin AshenRPG
+    usage: /ashen <profile|race|class|admin>
+    aliases:
+      - arpg
+
+permissions:
+  ashenrpg.profile:
+    description: Cho phép xem thông tin nhân vật của bản thân
+    default: true
+  ashenrpg.race:
+    description: Cho phép mở giao diện chọn chủng tộc nếu chưa chọn
+    default: true
+  ashenrpg.class:
+    description: Cho phép mở giao diện chọn Class nếu đủ điều kiện
+    default: true
+  ashenrpg.admin:
+    description: Quyền quản trị toàn bộ hệ thống AshenRPG
+    default: op

@@ -1,0 +1,36 @@
+package com.ashenrealms.rpg.gui;
+
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.jetbrains.annotations.NotNull;
+
+/**
+ * Custom {@link InventoryHolder} identifying AshenRPG menus safely.
+ */
+public final class AshenGuiHolder implements InventoryHolder {
+
+    public enum GuiType {
+        RACE_SELECTION,
+        CLASS_SELECTION
+    }
+
+    private final GuiType guiType;
+    private Inventory inventory;
+
+    public AshenGuiHolder(GuiType guiType) {
+        this.guiType = guiType;
+    }
+
+    public GuiType getGuiType() {
+        return guiType;
+    }
+
+    void setInventory(Inventory inventory) {
+        this.inventory = inventory;
+    }
+
+    @Override
+    public @NotNull Inventory getInventory() {
+        return inventory;
+    }
+}

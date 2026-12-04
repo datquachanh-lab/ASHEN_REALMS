@@ -1,0 +1,26 @@
+# ASHEN REALMS: THE ETERNAL TOWER - Milestone 1 Configuration
+
+database:
+  # SQLite file stored inside plugins/AshenRPG/
+  file: "ashen_realms.db"
+
+progression:
+  # Theo MASTER_BLUEPRINT.md: Người chơi chọn Class sau khi hoàn thành hướng dẫn tại Tầng 1.
+  require-tutorial-for-class: true
+  min-level-for-class: 1
+  starting-floor: 1
+
+base-stats:
+  str: 10
+  int: 10
+  vit: 10
+  agi: 10
+  dex: 10
+  wis: 10
+  def: 10
+  crit: 5
+  res: 10
+  hp: 100
+  mp: 50
+  sta: 100
+  poise: 50

@@ -1,0 +1,94 @@
+tier,level,skill_id,skill_name,owner,slot,res_type,cost_at_level,cooldown_s,cast_time_s,duration_s,base_b_at_level,m_mult,hits,scale_stat,stat_value_ref,element,poise_dmg_at_level,calc_raw_dmg,calc_mit_dmg_normal,calc_heal_solo,calc_shield_capped,cooldown_eff_per_s,resource_eff_per_unit,notes
+Early,5,basic_vanguard,Broadsword Cleave,vanguard,1,NONE,0.0,0.95,0.0,0.0,13.0,0.72,1,STR,23.5,PHYSICAL,9.0,15.3,13.6,0.0,0.0,14.3,0.0,"P5-01: 1.00s base, M=0.72 primary + 0.40 splash max 2 secondary"
+Early,5,basic_arcanist,Arcane Focus Bolt,arcanist,1,NONE,0.0,0.91,0.0,0.0,13.0,0.65,1,INT,26.4,ARCANE,4.5,14.4,12.9,0.0,0.0,14.2,0.0,"P5-01: 0.95s base, M=0.65"
+Early,5,basic_ranger,Quick Arrow Shot,ranger,1,NONE,0.0,0.85,0.0,0.0,13.0,0.8,1,DEX,26.0,PHYSICAL,5.6,18.2,16.2,0.0,0.0,19.18,0.0,"P5-01: 0.90s base, M=0.80"
+Early,5,basic_warden,Radiant Strike,warden,1,NONE,0.0,0.91,0.0,0.0,13.0,0.75,1,WIS,25.3,HOLY,5.6,16.4,14.6,0.0,0.0,16.12,0.0,"P5-01/#32: 0.95s base, M=0.75, +3 MP on hit (1.5s ICD)"
+Early,5,shield_bash,Shield Bash,vanguard,2,STA,19.0,7.0,0.15,1.2,12.0,1.05,1,DEF,27.1,PHYSICAL,39.2,21.7,19.4,0.0,0.0,2.77,1.02,"P5-02: B=10, M=1.05"
+Early,5,heavy_strike,Heavy Strike,vanguard,3,STA,28.0,9.0,0.55,5.0,16.8,1.7,1,STR,23.5,PHYSICAL,33.6,46.6,41.6,0.0,0.0,4.62,1.49,"P5-02: B=14, M=1.70, +20% vs Stunned, 2-target cleave, -15% DEF 5s"
+Early,5,iron_wall,Iron Wall,vanguard,4,MP,25.0,18.0,0.0,4.5,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-04: 22 MP scaled, -35% DR, KB Immune, 6m Taunt"
+Early,5,counter_stance,Counter Stance,vanguard,5,STA,19.0,12.0,0.0,1.5,15.6,1.55,1,STR,23.5,PHYSICAL,44.8,39.5,35.2,0.0,0.0,2.94,1.85,"P5-02: B=13, M=1.55; negates 75% 1 direct hit -> Riposte +9 STA"
+Early,5,unbreakable,Unbreakable,vanguard,7,STA,42.0,55.0,0.25,6.0,24.0,1.6,1,STR,23.5,PHYSICAL,39.2,62.7,56.0,0.0,98.0,2.8,3.67,"Shield 25% MaxHP (cap 45%), -35% DR, CC/Poise Immune"
+Early,5,arcane_bolt,Arcane Bolt,arcanist,2,MP,11.0,2.5,0.2,4.0,14.4,1.35,1,INT,26.4,ARCANE,13.4,33.2,29.6,0.0,0.0,11.85,2.69,Applies Arcane Mark (+35% Bolt base +4 MP on Fire/Frost detonate)
+Early,5,flame_burst,Flame Burst,arcanist,3,MP,22.0,8.0,0.45,3.0,19.2,1.75,1,INT,26.4,FIRE,20.2,68.5,61.1,0.0,0.0,7.64,2.78,+20% Thermal Shatter vs Frost Nova Chill; 20% 3s Burn
+Early,5,frost_nova,Frost Nova,arcanist,4,MP,20.0,12.0,0.15,3.0,14.4,1.2,1,INT,26.4,FROST,22.4,29.5,26.3,0.0,0.0,2.19,1.32,1.25s Root + 3s -35% Chill
+Early,5,arcane_shield,Arcane Shield,arcanist,5,MP,25.0,16.0,0.0,5.0,8.96,0.8,1,INT,26.4,ARCANE,11.2,0.0,0.0,0.0,50.2,3.14,2.01,DEC-05: 12 + 0.9*INT + 0.6*WIS shield + 50% Poise DR + break pulse
+Early,5,meteor_fall,Meteor Fall,arcanist,7,MP,50.0,50.0,0.9,4.0,28.8,2.45,1,INT,26.4,FIRE,50.4,139.5,124.6,0.0,0.0,2.49,2.49,"DEC-02 trimmed impact B=24,M=2.45 + 4x(B=6,M=0.40) Scorched Ground"
+Early,5,precise_shot,Precise Shot,ranger,2,STA,19.0,6.0,0.5,0.0,18.0,1.85,1,DEX,26.0,PHYSICAL,28.0,65.0,58.2,0.0,0.0,9.69,3.06,+25% CRIT; +20% DMG vs Trapped/Exposed
+Early,5,rapid_volley,Rapid Volley,ranger,3,STA,23.0,9.0,0.3,0.0,7.8,0.72,5,DEX,26.0,PHYSICAL,28.0,49.0,43.9,0.0,0.0,4.87,1.91,"P5-03: 5 arrows x (B=6.5, M=0.72); 4/5 mid ST, 5/5 close"
+Early,5,hunter_trap,Hunter Trap,ranger,4,STA,19.0,14.0,0.0,4.0,12.0,1.1,1,DEX,26.0,PHYSICAL,22.4,23.0,20.6,0.0,0.0,1.47,1.09,Max 1 trap; 1.8s Root + 4s Exposed (+15% Crit DMG taken)
+Early,5,shadow_step,Shadow Step,ranger,5,STA,21.0,12.0,0.0,2.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-08: 7m blink, 0.0s i-frames, 0.8s post-Dodge lock, +15% SPD 2s"
+Early,5,rain_of_arrows,Rain of Arrows,ranger,7,STA,42.0,50.0,0.5,3.5,11.4,0.8,7,DEX,26.0,PHYSICAL,47.0,111.5,99.7,0.0,0.0,1.99,2.37,"P5-03: 7 waves x (B=9.5, M=0.80) over 3.5s; -25% Slow"
+Early,5,healing_light,Healing Light,warden,2,MP,20.0,7.5,0.4,0.0,20.16,1.4,1,WIS,25.3,HOLY,0.0,0.0,0.0,46.1,0.0,6.14,2.3,"DEC-04/P5-05: 7.5s CD, B_heal 0.030/lv; Solo 100% self"
+Early,5,sacred_shield,Sacred Shield,warden,3,MP,25.0,10.0,0.0,5.0,24.64,1.3,1,WIS,25.3,HOLY,0.0,0.0,0.0,0.0,52.3,5.23,2.09,"P5-05: B_heal 0.030/lv, cap 45% MaxHP; Shield Rebuke +4 MP"
+Early,5,purifying_wave,Purifying Wave,warden,4,MP,25.0,12.0,0.0,1.5,19.2,1.45,1,WIS,25.3,HOLY,28.0,46.7,41.7,8.8,0.0,4.21,2.02,"#32: 12s CD, Holy AoE B=16,M=1.45 + Cleanse + minor heal B=8,M=0.60 (0.030/lv)"
+Early,5,guardian_bond,Guardian Bond,warden,5,MP,27.0,20.0,0.0,8.0,0.0,0.0,1,WIS,25.3,HOLY,0.0,0.0,0.0,43.5,0.0,2.17,1.61,DEC-05/P5-05: Party 25% pre-mit split; Solo +20% DEF/RES + 1.5% HP/s
+Early,5,divine_sanctuary,Divine Sanctuary,warden,7,MP,56.0,60.0,0.5,6.0,14.4,0.85,6,WIS,25.3,HOLY,0.0,123.2,110.0,76.8,0.0,3.11,3.34,"#32/P5-05: 6 pulses Heal B=10,M=0.70 (0.030/lv) + -20% DR; Enemy Holy B=12,M=0.85"
+Early,5,human_resolve,Human Resolve,human,6,STA,13.0,24.0,0.0,5.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,+8% outgoing DMG 5s
+Early,5,elven_focus,Elven Focus,high_elf,6,MP,11.0,22.0,0.0,8.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"#34: 10 MP base, -15% next skill CD (Ult max -4s); CD starts on consume/expiry"
+Early,5,mountain_stance,Mountain Stance,dwarf,6,STA,16.0,25.0,0.0,4.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-20% incoming DR 4s (no KB immunity)
+Early,5,dragon_roar,Dragon Roar,drakari,6,STA,16.0,24.0,0.35,3.0,16.8,1.15,1,ADAPTIVE,23.5,FIRE,20.2,32.8,29.3,0.0,0.0,1.22,1.83,"DEC-07: S=max(STR,INT,DEX,WIS), Fire, -25% Slow 3s, no Thermal Shatter"
+Early,5,predator_instinct,Predator Instinct,beastfolk,6,STA,15.0,25.0,0.0,6.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,+12.0 flat CRIT 6s
+Early,5,veil_of_shadow,Veil of Shadow,umbrakin,6,MP,17.0,28.0,0.0,3.0,0.0,0.0,1,NONE,0.0,SHADOW,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-07: 3s Stealth, 0 ambush, 0 Boss reset, breaks on action/hit"
+Early,5,celestial_blessing,Celestial Blessing,seraphim,6,MP,17.0,30.0,0.0,5.0,0.0,0.0,1,WIS,24.1,HOLY,0.0,0.0,0.0,0.0,30.2,1.01,1.78,"P5-04/#35: 5% MaxHP + 0.70*WIS, 30s CD, 100% self + 50% x 2 lowest-HP% allies, 15s lockout"
+Mid,25,basic_vanguard,Broadsword Cleave,vanguard,1,NONE,0.0,0.89,0.0,0.0,18.0,0.72,1,STR,68.3,PHYSICAL,13.8,36.4,26.3,0.0,0.0,29.57,0.0,"P5-01: 1.00s base, M=0.72 primary + 0.40 splash max 2 secondary"
+Mid,25,basic_arcanist,Arcane Focus Bolt,arcanist,1,NONE,0.0,0.84,0.0,0.0,18.0,0.65,1,INT,74.4,ARCANE,6.9,34.7,25.1,0.0,0.0,29.68,0.0,"P5-01: 0.95s base, M=0.65"
+Mid,25,basic_ranger,Quick Arrow Shot,ranger,1,NONE,0.0,0.79,0.0,0.0,18.0,0.8,1,DEX,73.2,PHYSICAL,8.6,43.5,31.8,0.0,0.0,40.44,0.0,"P5-01: 0.90s base, M=0.80"
+Mid,25,basic_warden,Radiant Strike,warden,1,NONE,0.0,0.84,0.0,0.0,18.0,0.75,1,WIS,71.3,HOLY,8.6,39.0,28.1,0.0,0.0,33.32,0.0,"P5-01/#32: 0.95s base, M=0.75, +3 MP on hit (1.5s ICD)"
+Mid,25,shield_bash,Shield Bash,vanguard,2,STA,24.0,7.0,0.15,1.2,22.0,1.05,1,DEF,76.3,PHYSICAL,60.2,69.7,50.3,0.0,0.0,7.18,2.09,"P5-02: B=10, M=1.05"
+Mid,25,heavy_strike,Heavy Strike,vanguard,3,STA,35.0,9.0,0.55,5.0,30.8,1.7,1,STR,68.3,PHYSICAL,51.6,147.2,106.1,0.0,0.0,11.79,3.03,"P5-02: B=14, M=1.70, +20% vs Stunned, 2-target cleave, -15% DEF 5s"
+Mid,25,iron_wall,Iron Wall,vanguard,4,MP,39.0,18.0,0.0,4.5,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-04: 22 MP scaled, -35% DR, KB Immune, 6m Taunt"
+Mid,25,counter_stance,Counter Stance,vanguard,5,STA,24.0,12.0,0.0,1.5,28.6,1.55,1,STR,68.3,PHYSICAL,68.8,124.6,89.9,0.0,0.0,7.49,3.74,"P5-02: B=13, M=1.55; negates 75% 1 direct hit -> Riposte +9 STA"
+Mid,25,unbreakable,Unbreakable,vanguard,7,STA,54.0,55.0,0.25,6.0,44.0,1.6,1,STR,68.3,PHYSICAL,60.2,197.9,142.7,0.0,224.5,6.68,6.8,"Shield 25% MaxHP (cap 45%), -35% DR, CC/Poise Immune"
+Mid,25,arcane_bolt,Arcane Bolt,arcanist,2,MP,21.0,2.5,0.2,4.0,26.4,1.35,1,INT,74.4,ARCANE,20.6,105.8,76.3,0.0,0.0,30.52,3.63,Applies Arcane Mark (+35% Bolt base +4 MP on Fire/Frost detonate)
+Mid,25,flame_burst,Flame Burst,arcanist,3,MP,38.0,8.0,0.45,3.0,35.2,1.75,1,INT,74.4,FIRE,31.0,218.1,157.3,0.0,0.0,19.66,4.14,+20% Thermal Shatter vs Frost Nova Chill; 20% 3s Burn
+Mid,25,frost_nova,Frost Nova,arcanist,4,MP,35.0,12.0,0.15,3.0,26.4,1.2,1,INT,74.4,FROST,34.4,94.1,67.8,0.0,0.0,5.65,1.94,1.25s Root + 3s -35% Chill
+Mid,25,arcane_shield,Arcane Shield,arcanist,5,MP,42.0,16.0,0.0,5.0,13.76,0.8,1,INT,74.4,ARCANE,17.2,0.0,0.0,0.0,121.0,7.57,2.88,DEC-05: 12 + 0.9*INT + 0.6*WIS shield + 50% Poise DR + break pulse
+Mid,25,meteor_fall,Meteor Fall,arcanist,7,MP,81.0,50.0,0.9,4.0,52.8,2.45,1,INT,74.4,FIRE,77.4,444.5,320.5,0.0,0.0,6.41,3.96,"DEC-02 trimmed impact B=24,M=2.45 + 4x(B=6,M=0.40) Scorched Ground"
+Mid,25,precise_shot,Precise Shot,ranger,2,STA,24.0,6.0,0.5,0.0,33.0,1.85,1,DEX,73.2,PHYSICAL,43.0,206.2,150.7,0.0,0.0,25.12,6.28,+25% CRIT; +20% DMG vs Trapped/Exposed
+Mid,25,rapid_volley,Rapid Volley,ranger,3,STA,30.0,9.0,0.3,0.0,14.3,0.72,5,DEX,73.2,PHYSICAL,43.0,155.7,113.8,0.0,0.0,12.64,3.79,"P5-03: 5 arrows x (B=6.5, M=0.72); 4/5 mid ST, 5/5 close"
+Mid,25,hunter_trap,Hunter Trap,ranger,4,STA,24.0,14.0,0.0,4.0,22.0,1.1,1,DEX,73.2,PHYSICAL,34.4,73.2,53.5,0.0,0.0,3.82,2.23,Max 1 trap; 1.8s Root + 4s Exposed (+15% Crit DMG taken)
+Mid,25,shadow_step,Shadow Step,ranger,5,STA,27.0,12.0,0.0,2.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-08: 7m blink, 0.0s i-frames, 0.8s post-Dodge lock, +15% SPD 2s"
+Mid,25,rain_of_arrows,Rain of Arrows,ranger,7,STA,54.0,50.0,0.5,3.5,20.9,0.8,7,DEX,73.2,PHYSICAL,72.2,354.0,258.7,0.0,0.0,5.17,4.79,"P5-03: 7 waves x (B=9.5, M=0.80) over 3.5s; -25% Slow"
+Mid,25,healing_light,Healing Light,warden,2,MP,35.0,7.5,0.4,0.0,30.96,1.4,1,WIS,71.3,HOLY,0.0,0.0,0.0,120.6,0.0,16.08,3.45,"DEC-04/P5-05: 7.5s CD, B_heal 0.030/lv; Solo 100% self"
+Mid,25,sacred_shield,Sacred Shield,warden,3,MP,42.0,10.0,0.0,5.0,37.84,1.3,1,WIS,71.3,HOLY,0.0,0.0,0.0,0.0,136.9,13.69,3.26,"P5-05: B_heal 0.030/lv, cap 45% MaxHP; Shield Rebuke +4 MP"
+Mid,25,purifying_wave,Purifying Wave,warden,4,MP,42.0,12.0,0.0,1.5,35.2,1.45,1,WIS,71.3,HOLY,43.0,147.4,106.3,23.0,0.0,10.77,3.08,"#32: 12s CD, Holy AoE B=16,M=1.45 + Cleanse + minor heal B=8,M=0.60 (0.030/lv)"
+Mid,25,guardian_bond,Guardian Bond,warden,5,MP,45.0,20.0,0.0,8.0,0.0,0.0,1,WIS,71.3,HOLY,0.0,0.0,0.0,99.9,0.0,5.0,2.22,DEC-05/P5-05: Party 25% pre-mit split; Solo +20% DEF/RES + 1.5% HP/s
+Mid,25,divine_sanctuary,Divine Sanctuary,warden,7,MP,90.0,60.0,0.5,6.0,26.4,0.85,6,WIS,71.3,HOLY,0.0,388.9,280.5,201.0,0.0,8.02,5.35,"#32/P5-05: 6 pulses Heal B=10,M=0.70 (0.030/lv) + -20% DR; Enemy Holy B=12,M=0.85"
+Mid,25,human_resolve,Human Resolve,human,6,STA,16.0,24.0,0.0,5.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,+8% outgoing DMG 5s
+Mid,25,elven_focus,Elven Focus,high_elf,6,MP,21.0,22.0,0.0,8.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"#34: 10 MP base, -15% next skill CD (Ult max -4s); CD starts on consume/expiry"
+Mid,25,mountain_stance,Mountain Stance,dwarf,6,STA,20.0,25.0,0.0,4.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-20% incoming DR 4s (no KB immunity)
+Mid,25,dragon_roar,Dragon Roar,drakari,6,STA,20.0,24.0,0.35,3.0,30.8,1.15,1,ADAPTIVE,68.3,FIRE,31.0,103.4,74.6,0.0,0.0,3.11,3.73,"DEC-07: S=max(STR,INT,DEX,WIS), Fire, -25% Slow 3s, no Thermal Shatter"
+Mid,25,predator_instinct,Predator Instinct,beastfolk,6,STA,19.0,25.0,0.0,6.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,+12.0 flat CRIT 6s
+Mid,25,veil_of_shadow,Veil of Shadow,umbrakin,6,MP,30.0,28.0,0.0,3.0,0.0,0.0,1,NONE,0.0,SHADOW,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-07: 3s Stealth, 0 ambush, 0 Boss reset, breaks on action/hit"
+Mid,25,celestial_blessing,Celestial Blessing,seraphim,6,MP,30.0,30.0,0.0,5.0,0.0,0.0,1,WIS,70.1,HOLY,0.0,0.0,0.0,0.0,81.4,2.71,2.71,"P5-04/#35: 5% MaxHP + 0.70*WIS, 30s CD, 100% self + 50% x 2 lowest-HP% allies, 15s lockout"
+Late,50,basic_vanguard,Broadsword Cleave,vanguard,1,NONE,0.0,0.84,0.0,0.0,30.0,0.72,1,STR,124.3,PHYSICAL,19.8,93.3,54.2,0.0,0.0,64.43,0.0,"P5-01: 1.00s base, M=0.72 primary + 0.40 splash max 2 secondary"
+Late,50,basic_arcanist,Arcane Focus Bolt,arcanist,1,NONE,0.0,0.8,0.0,0.0,30.0,0.65,1,INT,134.4,ARCANE,9.9,89.4,52.0,0.0,0.0,64.99,0.0,"P5-01: 0.95s base, M=0.65"
+Late,50,basic_ranger,Quick Arrow Shot,ranger,1,NONE,0.0,0.75,0.0,0.0,30.0,0.8,1,DEX,132.2,PHYSICAL,12.3,111.8,67.0,0.0,0.0,89.82,0.0,"P5-01: 0.90s base, M=0.80"
+Late,50,basic_warden,Radiant Strike,warden,1,NONE,0.0,0.8,0.0,0.0,30.0,0.75,1,WIS,128.8,HOLY,12.3,99.8,58.0,0.0,0.0,72.58,0.0,"P5-01/#32: 0.95s base, M=0.75, +3 MP on hit (1.5s ICD)"
+Late,50,shield_bash,Shield Bash,vanguard,2,STA,31.0,7.0,0.15,1.2,34.5,1.05,1,DEF,137.8,PHYSICAL,86.4,169.2,98.4,0.0,0.0,14.05,3.17,"P5-02: B=10, M=1.05"
+Late,50,heavy_strike,Heavy Strike,vanguard,3,STA,45.0,9.0,0.55,5.0,48.3,1.7,1,STR,124.3,PHYSICAL,74.1,354.5,206.1,0.0,0.0,22.9,4.58,"P5-02: B=14, M=1.70, +20% vs Stunned, 2-target cleave, -15% DEF 5s"
+Late,50,iron_wall,Iron Wall,vanguard,4,MP,60.0,18.0,0.0,4.5,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-04: 22 MP scaled, -35% DR, KB Immune, 6m Taunt"
+Late,50,counter_stance,Counter Stance,vanguard,5,STA,31.0,12.0,0.0,1.5,44.85,1.55,1,STR,124.3,PHYSICAL,98.8,300.1,174.5,0.0,0.0,14.54,5.63,"P5-02: B=13, M=1.55; negates 75% 1 direct hit -> Riposte +9 STA"
+Late,50,unbreakable,Unbreakable,vanguard,7,STA,69.0,55.0,0.25,6.0,69.0,1.6,1,STR,124.3,PHYSICAL,86.4,476.6,277.1,0.0,382.7,12.0,9.56,"Shield 25% MaxHP (cap 45%), -35% DR, CC/Poise Immune"
+Late,50,arcane_bolt,Arcane Bolt,arcanist,2,MP,34.0,2.5,0.2,4.0,41.4,1.35,1,INT,134.4,ARCANE,29.6,256.1,148.9,0.0,0.0,59.56,4.38,Applies Arcane Mark (+35% Bolt base +4 MP on Fire/Frost detonate)
+Late,50,flame_burst,Flame Burst,arcanist,3,MP,59.0,8.0,0.45,3.0,55.2,1.75,1,INT,134.4,FIRE,44.5,526.9,306.3,0.0,0.0,38.29,5.19,+20% Thermal Shatter vs Frost Nova Chill; 20% 3s Burn
+Late,50,frost_nova,Frost Nova,arcanist,4,MP,54.0,12.0,0.15,3.0,41.4,1.2,1,INT,134.4,FROST,49.4,227.6,132.4,0.0,0.0,11.03,2.45,1.25s Root + 3s -35% Chill
+Late,50,arcane_shield,Arcane Shield,arcanist,5,MP,64.0,16.0,0.0,5.0,19.76,0.8,1,INT,134.4,ARCANE,24.7,0.0,0.0,0.0,209.6,13.1,3.27,DEC-05: 12 + 0.9*INT + 0.6*WIS shield + 50% Poise DR + break pulse
+Late,50,meteor_fall,Meteor Fall,arcanist,7,MP,121.0,50.0,0.9,4.0,82.8,2.45,1,INT,134.4,FIRE,111.1,1074.0,624.4,0.0,0.0,12.49,5.16,"DEC-02 trimmed impact B=24,M=2.45 + 4x(B=6,M=0.40) Scorched Ground"
+Late,50,precise_shot,Precise Shot,ranger,2,STA,31.0,6.0,0.5,0.0,51.75,1.85,1,DEX,132.2,PHYSICAL,61.7,497.3,298.1,0.0,0.0,49.68,9.62,+25% CRIT; +20% DMG vs Trapped/Exposed
+Late,50,rapid_volley,Rapid Volley,ranger,3,STA,38.0,9.0,0.3,0.0,22.43,0.72,5,DEX,132.2,PHYSICAL,61.7,375.9,225.3,0.0,0.0,25.03,5.93,"P5-03: 5 arrows x (B=6.5, M=0.72); 4/5 mid ST, 5/5 close"
+Late,50,hunter_trap,Hunter Trap,ranger,4,STA,31.0,14.0,0.0,4.0,34.5,1.1,1,DEX,132.2,PHYSICAL,49.4,176.7,105.9,0.0,0.0,7.57,3.42,Max 1 trap; 1.8s Root + 4s Exposed (+15% Crit DMG taken)
+Late,50,shadow_step,Shadow Step,ranger,5,STA,35.0,12.0,0.0,2.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-08: 7m blink, 0.0s i-frames, 0.8s post-Dodge lock, +15% SPD 2s"
+Late,50,rain_of_arrows,Rain of Arrows,ranger,7,STA,69.0,50.0,0.5,3.5,32.77,0.8,7,DEX,132.2,PHYSICAL,103.7,854.6,512.2,0.0,0.0,10.24,7.42,"P5-03: 7 waves x (B=9.5, M=0.80) over 3.5s; -25% Slow"
+Late,50,healing_light,Healing Light,warden,2,MP,54.0,7.5,0.4,0.0,44.46,1.4,1,WIS,128.8,HOLY,0.0,0.0,0.0,262.7,0.0,35.02,4.86,"DEC-04/P5-05: 7.5s CD, B_heal 0.030/lv; Solo 100% self"
+Late,50,sacred_shield,Sacred Shield,warden,3,MP,63.0,10.0,0.0,5.0,54.34,1.3,1,WIS,128.8,HOLY,0.0,0.0,0.0,0.0,298.1,29.81,4.73,"P5-05: B_heal 0.030/lv, cap 45% MaxHP; Shield Rebuke +4 MP"
+Late,50,purifying_wave,Purifying Wave,warden,4,MP,63.0,12.0,0.0,1.5,55.2,1.45,1,WIS,128.8,HOLY,61.7,355.0,206.4,50.0,0.0,21.37,4.07,"#32: 12s CD, Holy AoE B=16,M=1.45 + Cleanse + minor heal B=8,M=0.60 (0.030/lv)"
+Late,50,guardian_bond,Guardian Bond,warden,5,MP,68.0,20.0,0.0,8.0,0.0,0.0,1,WIS,128.8,HOLY,0.0,0.0,0.0,170.5,0.0,8.53,2.51,DEC-05/P5-05: Party 25% pre-mit split; Solo +20% DEF/RES + 1.5% HP/s
+Late,50,divine_sanctuary,Divine Sanctuary,warden,7,MP,133.0,60.0,0.5,6.0,41.4,0.85,6,WIS,128.8,HOLY,0.0,936.4,544.4,437.8,0.0,16.37,7.39,"#32/P5-05: 6 pulses Heal B=10,M=0.70 (0.030/lv) + -20% DR; Enemy Holy B=12,M=0.85"
+Late,50,human_resolve,Human Resolve,human,6,STA,21.0,24.0,0.0,5.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,+8% outgoing DMG 5s
+Late,50,elven_focus,Elven Focus,high_elf,6,MP,34.0,22.0,0.0,8.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"#34: 10 MP base, -15% next skill CD (Ult max -4s); CD starts on consume/expiry"
+Late,50,mountain_stance,Mountain Stance,dwarf,6,STA,26.0,25.0,0.0,4.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-20% incoming DR 4s (no KB immunity)
+Late,50,dragon_roar,Dragon Roar,drakari,6,STA,26.0,24.0,0.35,3.0,48.3,1.15,1,ADAPTIVE,124.3,FIRE,44.5,249.1,144.8,0.0,0.0,6.03,5.57,"DEC-07: S=max(STR,INT,DEX,WIS), Fire, -25% Slow 3s, no Thermal Shatter"
+Late,50,predator_instinct,Predator Instinct,beastfolk,6,STA,24.0,25.0,0.0,6.0,0.0,0.0,1,NONE,0.0,NONE,0.0,0.0,0.0,0.0,0.0,0.0,0.0,+12.0 flat CRIT 6s
+Late,50,veil_of_shadow,Veil of Shadow,umbrakin,6,MP,47.0,28.0,0.0,3.0,0.0,0.0,1,NONE,0.0,SHADOW,0.0,0.0,0.0,0.0,0.0,0.0,0.0,"DEC-07: 3s Stealth, 0 ambush, 0 Boss reset, breaks on action/hit"
+Late,50,celestial_blessing,Celestial Blessing,seraphim,6,MP,47.0,30.0,0.0,5.0,0.0,0.0,1,WIS,127.6,HOLY,0.0,0.0,0.0,0.0,145.4,4.85,3.09,"P5-04/#35: 5% MaxHP + 0.70*WIS, 30s CD, 100% self + 50% x 2 lowest-HP% allies, 15s lockout"

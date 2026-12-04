@@ -1,0 +1,45 @@
+# Maven
+target/
+dependency-reduced-pom.xml
+
+# Project build & backup artifacts
+build/
+backups/
+.backups/
+test_runtime_server/
+workspace/
+plugins/*.jar
+
+# Minecraft server runtime & worlds
+server/*.jar
+server/world*/
+server/floor_*/
+server/logs/
+server/cache/
+server/libraries/
+server/versions/
+server/plugins/
+server/crash-reports/
+server/*.log
+server/.console_history
+server/usercache.json
+
+# SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# IDEs & Editors
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS & Logs
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log

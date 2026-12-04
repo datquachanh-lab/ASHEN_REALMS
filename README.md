@@ -1,0 +1,110 @@
+# ASHEN REALMS: THE ETERNAL TOWER
+
+Dự án Minecraft MMORPG – High Fantasy – Soulslike chạy trên **Paper 1.21.4**, sử dụng **Java 21**, **Apache Maven 3.10.2**, **SQLite** và plugin lõi **AshenRPG**.
+
+> Tài liệu thiết kế tổng thể gốc: [MASTER_BLUEPRINT.md](MASTER_BLUEPRINT.md) (không chỉnh sửa trực tiếp khi triển khai code).
+
+## 1. Cấu trúc thư mục
+
+```text
+ASHEN_REALMS/
+├── docs/                        # Tài liệu thiết lập và lộ trình phát triển
+│   ├── PROJECT_SETUP.md
+│   └── DEVELOPMENT_ROADMAP.md
+├── plugins/                     # Nơi lưu trữ plugin JAR triển khai (chỉ copy khi được xác nhận)
+├── server/                      # Thư mục chạy Paper 1.21.4 server kiểm thử
+├── backups/                     # Bản sao lưu dữ liệu / database
+├── build/                       # Thư mục phục vụ đóng gói bổ sung
+├── src/
+│   ├── main/
+│   │   ├── java/com/ashenrealms/rpg/
+│   │   │   └── AshenRPG.java    # Entry point tối thiểu của plugin
+│   │   └── resources/
+│   │       └── plugin.yml       # Metadata plugin Paper 1.21.4
+│   └── test/
+│       └── java/com/ashenrealms/rpg/
+│           └── AshenRPGTest.java
+├── MASTER_BLUEPRINT.md          # Tài liệu kiến trúc và thiết kế gốc
+├── pom.xml                      # Cấu hình Maven build & Shade SQLite JDBC
+├── README.md
+└── .gitignore
+```
+
+## 2. Yêu cầu môi trường
+
+- **JDK**: Eclipse Temurin JDK 21
+- **Build Tool**: Apache Maven 3.10.2
+- **Minecraft Server**: Paper 1.21.4
+- **Git**: Khuyến nghị cài đặt để quản lý phiên bản (xem [docs/PROJECT_SETUP.md](docs/PROJECT_SETUP.md))
+
+## 3. Cách build plugin
+
+Mở terminal tại thư mục gốc `ASHEN_REALMS/` và chạy:
+
+```powershell
+mvn clean package
+```
+
+Sau khi build thành công, file plugin nằm tại:
+
+- `target/AshenRPG.jar`
+
+> Lưu ý: `pom.xml` khai báo `paper-api` ở scope `provided` (không đóng gói vào JAR) và đóng gói `sqlite-jdbc` bằng `maven-shade-plugin` kèm `ServicesResourceTransformer` để giữ nguyên driver `META-INF/services/java.sql.Driver`.
+
+## 4. Cách cài đặt plugin
+
+1. Chuẩn bị server Paper 1.21.4 trong thư mục `server/` (đảm bảo đã có `server/plugins/`).
+2. Sao chép file build mới nhất vào thư mục plugins của server (không tự động ghi đè plugin đang chạy khi server chưa dừng):
+
+```powershell
+Copy-Item "target\AshenRPG.jar" "server\plugins\AshenRPG.jar"
+```
+
+*(Hoặc copy sang `plugins\AshenRPG.jar` nếu dùng thư mục `plugins/` dùng chung theo cấu hình server của bạn.)*
+
+## 5. Cách chạy server kiểm thử
+
+Di chuyển vào thư mục `server/` và khởi chạy Paper 1.21.4 bằng Java 21 (khuyến nghị 6 GB RAM theo `MASTER_BLUEPRINT.md`):
+
+```powershell
+cd server
+java -Xms6G -Xmx6G -jar paper-1.21.4.jar --nogui
+```
+
+Nếu chạy lần đầu:
+1. Server sẽ tạo `eula.txt` và dừng lại.
+2. Mở `server/eula.txt`, đổi `eula=false` thành `eula=true`.
+3. Chạy lại lệnh khởi động server ở trên.
+
+Để tắt server an toàn (để kiểm tra `onDisable` và giải phóng tài nguyên), gõ lệnh trong console server:
+
+```text
+stop
+```
+
+## 6. Cách kiểm tra log
+
+Kiểm tra trực tiếp trên console server hoặc đọc file log tại `server/logs/latest.log`:
+
+1. **Khi bật plugin (`onEnable`)**, tìm các dòng log tương tự:
+   ```text
+   [AshenRPG] ========================================
+   [AshenRPG]   AshenRPG v1.0.0-SNAPSHOT - Starting
+   [AshenRPG]   Project : ASHEN REALMS: THE ETERNAL TOWER
+   [AshenRPG]   Server  : 1.21.4-...
+   [AshenRPG]   Java    : 21...
+   [AshenRPG] ========================================
+   [AshenRPG] AshenRPG v1.0.0-SNAPSHOT enabled successfully.
+   ```
+2. **Khi tắt server (`onDisable`)**, tìm các dòng log:
+   ```text
+   [AshenRPG] Disabling AshenRPG v1.0.0-SNAPSHOT...
+   [AshenRPG] AshenRPG v1.0.0-SNAPSHOT disabled cleanly. Resources released.
+   ```
+3. Kiểm tra không có `ClassNotFoundException`, `UnsupportedClassVersionError` hoặc lỗi `InvalidPluginException`.
+
+## 7. Tài liệu liên quan
+
+- Thiết lập môi trường & cấu hình Maven: [docs/PROJECT_SETUP.md](docs/PROJECT_SETUP.md)
+- Lộ trình phát triển theo Milestone: [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md)
+- Tài liệu thiết kế tổng thể: [MASTER_BLUEPRINT.md](MASTER_BLUEPRINT.md)

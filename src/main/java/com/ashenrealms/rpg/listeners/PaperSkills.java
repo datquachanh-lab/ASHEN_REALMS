@@ -1,0 +1,333 @@
+package com.ashenrealms.rpg.listeners;
+
+import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.combat.*;
+import com.ashenrealms.rpg.resources.ResourceType;
+import com.ashenrealms.rpg.skills.*;
+import com.ashenrealms.rpg.stats.*;
+import org.bukkit.*;
+import org.bukkit.attribute.*;
+import org.bukkit.entity.*;
+import org.bukkit.event.*;
+import org.bukkit.event.entity.*;
+import org.bukkit.event.player.*;
+import org.bukkit.event.block.Action;
+import org.bukkit.inventory.*;
+import org.bukkit.scheduler.BukkitTask;
+import java.util.*;
+import static com.ashenrealms.rpg.skills.SkillPorts.*;
+
+public final class PaperSkills implements Listener,AutoCloseable {
+    private record Profile(String race,String profession) {}
+    private record Contact(UUID caster,UUID target) {}
+    private record Receipt(CombatSkillBridge.Ownership owner,HitReport.ImpactId key,int tick) {}
+    private final PaperCombat combat;
+    private final StatConfig stats;
+    private final ClassModifierRegistry classes;
+    private final SkillCatalog catalog;
+    private final SkillLives sessions=new SkillLives();
+    private final PaperSkillScene scene;
+    private final CombatSkillBridge bridge;
+    private final SkillHotbar layout;
+    private final PaperCastInput input=new PaperCastInput();
+    private final PaperHotbar items;
+    private final SkillInventoryListener inventory;
+    private final NamespacedKey speedKey;
+    private final Map<UUID,UUID> issuances=new HashMap<>();
+    private final Map<UUID,Profile> synced=new HashMap<>();
+    private final Set<UUID> awaitingWorldLoad=new HashSet<>();
+    private final Set<UUID> admitted=new HashSet<>(),syncing=new HashSet<>(),publishingMob=new HashSet<>();
+    private final Map<Contact,Receipt> receipts=new HashMap<>();
+    private final Map<UUID,List<HitReport.ImpactId>> earlyBasic=new HashMap<>();
+    private final Map<UUID,Cast> recent=new HashMap<>();
+    private final Map<UUID,CombatClock.Deadline> tutorialCd=new HashMap<>();
+    private final StatChangeListener observer;
+    private final List<Runnable> detach=new ArrayList<>();
+    private AutoCloseable extension;
+    private BukkitTask timer;
+    private boolean open;
+    private PaperSkills(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
+        this.combat=combat;this.catalog=catalog;this.stats=stats;this.classes=classes;layout=new SkillHotbar(catalog);
+        scene=new PaperSkillScene(combat,sessions.current);items=new PaperHotbar(combat.plugin);
+        inventory=new SkillInventoryListener(items::marked);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
+        bridge=new CombatSkillBridge(catalog,combat.life,combat.hits(),combat.plugin.getResourceManager(),scene.registry,scene);
+        observer=(id,previous,snapshot)-> {
+            Life captured=sessions.current.get(id);
+            sessions.post(combat.mailbox,captured,()->{
+                Player player=online(captured);
+                if(player!=null && combat.plugin.getStatManager().isSnapshotForSession(id,captured.session().sessionEpoch(),snapshot)) {
+                    combat.plugin.getResourceManager().syncMaxResources(id,snapshot);
+                    refresh(player);
+                }
+            });
+        };
+    }
+    public static PaperSkills open(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
+        PaperSkillScene.main();var s=new PaperSkills(combat,catalog,stats,classes);
+        try {
+            s.extension=combat.registerExtension(new PaperCombat.Extensions(){
+                public boolean arena(Player p) { return false; }
+                public boolean safe(Player p) { return false; }
+                public SessionKey bond(SessionKey key) {
+                    return s.bridge.casts().executor().redirect(key.uuid(),1,false).map(SkillExecutor.Redirect::warden)
+                            .map(s.sessions.current::get).map(Life::session).orElse(null);
+                }
+            });
+            s.detach.add(combat.hits().observe(s::afterHit));
+            s.detach.add(combat.life.observeRetirement((key,death)->{
+                if(death) s.quit(key);
+            }));
+            combat.plugin.getStatManager().registerListener(s.observer);
+            var pm=combat.plugin.getServer().getPluginManager();
+            pm.registerEvents(s.inventory,combat.plugin);pm.registerEvents(s,combat.plugin);
+            s.timer=Bukkit.getScheduler().runTaskTimer(combat.plugin,s::tick,1,1);
+            combat.skills=s;s.open=true;return s;
+        } catch(RuntimeException ex) { s.close();throw ex; }
+    }
+    Life join(Player player,SessionKey key) {
+        if(!open || !combat.life.current(key))return null;
+        Life prior=sessions.current.get(key.uuid());
+        if(prior!=null && prior.session().equals(key) && prior.world().equals(player.getWorld().getUID()))return prior;
+        if(prior!=null)retire(prior);
+        Life l=sessions.begin(key,player.getWorld().getUID());issuances.put(key.uuid(),UUID.randomUUID());return l;
+    }
+    void loaded(SessionKey key,Life captured) {
+        if(captured==null || !captured.session().equals(key))return;
+        Player p=online(captured);
+        if(p!=null) { admitted.add(key.uuid());refresh(p); }
+        else if(open && sessions.valid(captured))awaitingWorldLoad.add(key.uuid());
+    }
+    private Player online(Life l) {
+        if(!open || !sessions.valid(l) || !combat.plugin.isEnabled() || !combat.life.alive(l.session()))return null;
+        Player p=Bukkit.getPlayer(l.id());return p!=null && p.isOnline() && !p.isDead() && p.getWorld().getUID().equals(l.world())?p:null;
+    }
+    boolean current(Life life) { return open && sessions.valid(life); }
+    boolean ready(Player p) { return admitted.contains(p.getUniqueId()) && online(sessions.current.get(p.getUniqueId()))!=null; }
+    boolean marked(ItemStack stack) { return items.marked(stack); }
+    private Profile profile(CharacterData d) {
+        return new Profile(d!=null && d.hasRace()?d.getRace().getId():null,d!=null && d.hasPlayerClass()?d.getPlayerClass().getId():null);
+    }
+    private SkillHotbar.Binding binding(Player p,Profile profile,int slot) {
+        UUID id=p.getUniqueId();return layout.binding(id,issuances.get(id),profile.race,profile.profession,slot);
+    }
+    private void refresh(Player p) {
+        if(!ready(p))return;
+        Profile profile=profile(combat.data(p));UUID id=p.getUniqueId();
+        if(!profile.equals(synced.get(id)) && syncing.add(id)) {
+            try {
+                List<SkillHotbar.Binding> plan=new ArrayList<>();
+                for(int i=0;i<7;i++)plan.add(binding(p,profile,i));
+                if(items.sync(p,plan)) synced.put(id,profile);
+            } finally { syncing.remove(id); }
+        }
+        speed(p,profile.race==null?"":profile.race,TargetKind.PLAYER,Math.max(combat.life.slowRatio(combat.key(p)),
+                bridge.casts().executor().strongestSlow(id)));
+    }
+    private void speed(LivingEntity e,String race,TargetKind kind,double slow) {
+        UUID id=e.getUniqueId();Life l=sessions.current.get(id);
+        double ratio=MovementSpeedResolver.ratio(race,bridge.casts().executor().effects().strongest(id,"blink-speed")>0,
+                l!=null && bridge.casts().aiming(l.session()),kind,slow);
+        setSpeed(e,ratio);
+    }
+    private void setSpeed(LivingEntity e,double ratio) {
+        applySpeed(e.getAttribute(Attribute.MOVEMENT_SPEED),speedKey,ratio);
+    }
+    static void applySpeed(AttributeInstance a,NamespacedKey speedKey,double ratio) {
+        if(a==null)return;
+        var old=a.getModifier(speedKey);
+        if(old!=null && old.getAmount()==ratio-1 && ratio!=1)return;
+        if(old!=null)a.removeModifier(speedKey);
+        if(ratio!=1)a.addTransientModifier(new AttributeModifier(speedKey,ratio-1,AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+    }
+    private boolean immobilized(UUID id) {
+        var effects=bridge.casts().executor().effects();
+        if(effects.strongest(id,"control-ROOT")>0 || effects.strongest(id,"control-STUN")>0 || effects.strongest(id,"control-STAGGER")>0)return true;
+        var l=sessions.current.get(id);
+        if(l!=null)return combat.life.staggered(l.session());
+        var t=scene.trackedMob(id);
+        return t!=null && scene.registry.snapshot(t).map(s->s.staggered() || s.rooted() || s.stunned()).orElse(false);
+    }
+    @EventHandler(ignoreCancelled=true) public void move(PlayerMoveEvent e) {
+        if(!(e instanceof PlayerTeleportEvent) && e.hasChangedPosition() && immobilized(e.getPlayer().getUniqueId())) e.setCancelled(true);
+    }
+    @EventHandler(ignoreCancelled=true) public void moveMob(io.papermc.paper.event.entity.EntityMoveEvent e) {
+        if(e.hasChangedPosition() && scene.trackedMob(e.getEntity().getUniqueId())!=null && immobilized(e.getEntity().getUniqueId()))e.setCancelled(true);
+    }
+    @EventHandler(ignoreCancelled=true) public void knockback(io.papermc.paper.event.entity.EntityKnockbackEvent e) {
+        if(knockbackImmune(e.getEntity().getUniqueId()))e.setCancelled(true);
+    }
+    boolean knockbackImmune(UUID id) {
+        var effects=bridge.casts().executor().effects();
+        return effects.strongest(id,"wall-kb")>0 || effects.strongest(id,"sanctuary-kb")>0;
+    }
+    @EventHandler(ignoreCancelled=true) public void target(EntityTargetLivingEntityEvent e) {
+        if(e.getTarget() instanceof Player p && scene.concealed(p.getUniqueId(),e.getEntity()))e.setCancelled(true);
+    }
+    private void tick() {
+        if(!open)return;
+        bridge.advance();scene.prune();int tick=Bukkit.getCurrentTick();
+        earlyBasic.clear();
+        receipts.values().removeIf(r->r.tick!=tick);
+        recent.values().removeIf(c->bridge.ownership(c).isEmpty() && bridge.casts().windup(c.life().session())==null);
+        for(Life l:List.copyOf(sessions.current.values())) {
+            Player p=online(l);
+            if(p!=null && awaitingWorldLoad.contains(l.id()) && combat.plugin.getResourceManager().hasActiveEntry(l.id())) {
+                awaitingWorldLoad.remove(l.id());loaded(l.session(),l);
+            }
+            if(p!=null)refresh(p);
+        }
+        for(UUID id:scene.trackedMobs()) {
+            Entity e=PaperSkillScene.entity(id);
+            if(!(e instanceof LivingEntity mob) || !e.isValid() || mob.isDead()) {scene.retireMob(id);continue;}
+            if(scene.target(id) instanceof CombatTarget.NonPlayerTarget t) scene.registry.snapshot(t).ifPresent(state->
+                    speed(mob,"",t.kind(),state.slow()));
+        }
+    }
+    private void afterHit(HitReport r) {
+        if(!open)return;
+        Cast c=recent.get(r.castId());
+        if(c==null && r.isBasic()) earlyBasic.computeIfAbsent(r.castId(),k->new ArrayList<>()).add(r.impactId());
+        if(c!=null && r.isBasic()) bridge.ownership(c).ifPresent(ticket->receipts.put(new Contact(c.life().id(),r.targetId()),
+                new Receipt(ticket,r.impactId(),Bukkit.getCurrentTick())));
+        if(r.targetKind()==TargetKind.PLAYER || !r.landed() || r.appliedHp()<=0)return;
+        Entity e=PaperSkillScene.entity(r.targetId());
+        if(e instanceof LivingEntity mob)publishMobHit(mob,r,publishingMob,scene::publishing);
+    }
+    static void publishMobHit(LivingEntity mob,HitReport hit,Set<UUID> writing,
+                              java.util.function.BiConsumer<UUID,Double> observed) {
+        UUID id=hit.targetId();
+        if(mob.isDead() || !writing.add(id))return;
+        try {
+            double hp=Math.max(0,mob.getHealth()-hit.appliedHp());
+            observed.accept(id,hp);
+            mob.setHealth(hp);
+        } finally { writing.remove(id); }
+    }
+    boolean ownsDamage(EntityDamageEvent event) {
+        if(publishingMob.contains(event.getEntity().getUniqueId())) return true;
+        if(!(event instanceof EntityDamageByEntityEvent by) || !(by.getDamager() instanceof Player p)
+                || (event.getCause()!=EntityDamageEvent.DamageCause.ENTITY_ATTACK && event.getCause()!=EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK))return false;
+        var key=new Contact(p.getUniqueId(),by.getEntity().getUniqueId());
+        Receipt receipt=receipts.get(key);
+        if(receipt!=null && receipt.tick==Bukkit.getCurrentTick() && receipt.owner.cancelVanilla(receipt.key))return true;
+        return input(p,true,true);
+    }
+    private Actor actor(Player p,CharacterData data) {
+        UUID id=p.getUniqueId();Map<String,Double> values=new HashMap<>();
+        for(StatType s:StatType.values()) values.put(s.name(),combat.stat(id,s));
+        return new Actor(sessions.current.get(id),data.hasPlayerClass()?data.getPlayerClass().getId():"",
+                data.getRace().getId(),data.getLevel(),SkillCostCalculator.baseClassMaxMp(id,data.getPlayerClass(),data.getLevel(),stats,classes),
+                combat.plugin.getResourceManager().getMax(id,ResourceType.HP),0,values);
+    }
+    private boolean input(Player p,boolean left,boolean mainHand) {
+        if(!open)return false;
+        var inv=p.getInventory();int index=inv.getHeldItemSlot();ItemStack stack=inv.getItemInMainHand();
+        boolean marked=items.marked(stack);
+        if(index>=7 || !combat.managed(p.getWorld()))return marked;
+        if(!ready(p) || combat.life.staggered(combat.key(p)))return marked || left;
+        CharacterData data=combat.data(p);Profile profile=profile(data);
+        var b=binding(p,profile,index);
+        boolean accepted=input.dispatch(Bukkit.getCurrentTick(),index,left,mainHand,b,items.matches(stack,b),
+                ()->actor(p,data),bridge,this::track,this::tutorial);
+        return accepted || marked || left;
+    }
+    private void track(Cast c) {
+        recent.put(c.id(),c);scene.capture(c);
+        var impacts=earlyBasic.remove(c.id());
+        if(impacts!=null)bridge.ownership(c).ifPresent(ticket->{
+            for(var key:impacts)receipts.put(new Contact(c.life().id(),key.targetId()),new Receipt(ticket,key,Bukkit.getCurrentTick()));
+        });
+    }
+    private void tutorial(Actor actor) {
+        Life l=actor.life();long now=combat.life.clock.monotonicNanos();var cd=tutorialCd.get(l.id());
+        if(combat.life.castLocked(l.session()) || combat.life.staggered(l.session()) || (cd!=null && cd.isActiveAt(now)))return;
+        var profile=catalog.get("basic_vanguard");
+        var blade=new SkillDefinition("tutorial_blade",profile.ownerType(),"",1,profile.behavior(),SkillDefinition.Resource.NONE,
+                0,profile.cooldownSec(),0,0,0,1,1,"STR","PHYSICAL",8,1,profile.range(),0,0,false,false,false,false,false,
+                profile.phases(),Map.of());
+        var c=new Cast(UUID.randomUUID(),actor,blade);
+        tutorialCd.put(l.id(),BasicAttackRules.nextAttack(blade,actor.stat("AGI"),now));bridge.committed(c);track(c);
+        var foes=bridge.enemies(c,SkillPhase.Kind.MELEE,0,blade.range(),0,0);
+        if(foes.isEmpty())return;
+        var t=foes.getFirst();
+        var formula=new DamageInput(DamageType.PHYSICAL,new DamageInput.Power(BasicAttackRules.weaponPower(actor.level()),actor.stat("STR"),1),
+                new DamageInput.Armor(t.defense(),t.resistance(),0,0),new DamageInput.Element(0,0),
+                new DamageInput.Critical(true,actor.stat("CRIT"),RaceModifierResolver.critMultiplier(actor.race()),0),
+                List.of(),List.of(),false,false,false);
+        double roll=scene.roll();var calc=new DamageCalculator();var damage=calc.calculate(formula,roll);
+        var key=new HitReport.ImpactId(c.id(),SkillPhase.Kind.MELEE,0,t.id());
+        bridge.resolve(new Impact(key,c,t,"PHYSICAL",damage.finalDamage(),damage.finalDamage(),damage.critical(),
+                blade.poisePerHit(actor.level()),true,true,false,formula,roll));
+    }
+    @EventHandler(priority=EventPriority.HIGH) public void interact(PlayerInteractEvent e) {
+        clickEvent(e,(left,main)->main?input(e.getPlayer(),left,true):marked(e.getItem()));
+    }
+    public static void clickEvent(PlayerInteractEvent e,java.util.function.BiPredicate<Boolean,Boolean> input) {
+        // Air interactions can start with useInteractedBlock DENY even when item use is permitted.
+        if(e.useItemInHand()==Event.Result.DENY)return;
+        Action a=e.getAction();boolean left=a==Action.LEFT_CLICK_AIR || a==Action.LEFT_CLICK_BLOCK;
+        if(!left && a!=Action.RIGHT_CLICK_AIR && a!=Action.RIGHT_CLICK_BLOCK)return;
+        if(input.test(left,e.getHand()==EquipmentSlot.HAND))e.setCancelled(true);
+    }
+    @EventHandler(priority=EventPriority.HIGH,ignoreCancelled=true)
+    public void interactEntity(PlayerInteractEntityEvent e) {
+        entityClick(e,(left,main)->main?input(e.getPlayer(),left,true):marked(e.getPlayer().getInventory().getItem(e.getHand())));
+    }
+    static void entityClick(PlayerInteractEntityEvent e,java.util.function.BiPredicate<Boolean,Boolean> input) {
+        if(!e.isCancelled() && input.test(false,e.getHand()==EquipmentSlot.HAND))e.setCancelled(true);
+    }
+    @EventHandler(priority=EventPriority.HIGH,ignoreCancelled=true)
+    public void interactAtEntity(PlayerInteractAtEntityEvent e) { interactEntity(e); }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void pickup(EntityPickupItemEvent e) {
+        if(e.getEntity() instanceof Player player)synced.remove(player.getUniqueId());
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void transferred(org.bukkit.event.inventory.InventoryClickEvent e) {
+        // Vanilla quick-move can fill an empty reserved slot while a race/class choice is pending.
+        if(e.isShiftClick())synced.remove(e.getWhoClicked().getUniqueId());
+    }
+    @EventHandler(priority=EventPriority.MONITOR) public void inventoryClosed(org.bukkit.event.inventory.InventoryCloseEvent e) {
+        synced.remove(e.getPlayer().getUniqueId());
+    }
+    @EventHandler(priority=EventPriority.MONITOR) public void world(PlayerChangedWorldEvent e) {
+        Player p=e.getPlayer();SessionKey key=combat.key(p);boolean ready=admitted.contains(key.uuid());Life l=join(p,key);
+        if(ready)loaded(key,l);else awaitingWorldLoad.add(key.uuid());
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void died(PlayerDeathEvent e) {
+        // The WP04 claim retires managed deaths. Vanilla deaths outside combat still end this inventory life.
+        quit(combat.key(e.getEntity()));
+    }
+    @EventHandler(priority=EventPriority.MONITOR) public void respawn(com.destroystokyo.paper.event.player.PlayerPostRespawnEvent e) {
+        Player p=e.getPlayer();SessionKey key=combat.key(p);
+        var l=join(p,key);sessions.post(combat.mailbox,l,()->loaded(key,l));
+    }
+    @EventHandler public void mobRemoved(org.bukkit.event.entity.EntityRemoveEvent e) { scene.retireMob(e.getEntity().getUniqueId()); }
+    void quit(SessionKey key) {
+        Life l=sessions.current.get(key.uuid());if(l!=null && l.session().equals(key))retire(l);
+    }
+    private void retire(Life l) {
+        bridge.clearSession(l);sessions.retire(l);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
+        recent.values().removeIf(c->c.life().equals(l));receipts.keySet().removeIf(k->k.caster.equals(l.id()) || k.target.equals(l.id()));
+        tutorialCd.remove(l.id());
+        Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
+    }
+    @Override public void close() {
+        open=false;combat.skills=null;
+        release(bridge::close);
+        if(timer!=null)release(timer::cancel);
+        if(extension!=null)release(extension);
+        for(Runnable action:detach)release(action::run);
+        release(()->combat.plugin.getStatManager().unregisterListener(observer));
+        release(()->HandlerList.unregisterAll(this));
+        release(()->HandlerList.unregisterAll(inventory));
+        for(Life life:List.copyOf(sessions.current.values()))release(()->retire(life));
+        for(UUID id:scene.trackedMobs())release(()->{
+            if(PaperSkillScene.entity(id) instanceof LivingEntity mob)setSpeed(mob,1);
+            scene.retireMob(id);
+        });
+    }
+    private void release(AutoCloseable action) {
+        try { action.close(); }
+        catch(Exception ex) { combat.plugin.getLogger().log(java.util.logging.Level.SEVERE,"Failed to release skill state",ex); }
+    }
+}

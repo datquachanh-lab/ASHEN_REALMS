@@ -1,0 +1,19 @@
+# UNRESOLVED ISSUES & OWNER DECISIONS REGISTER – M2.2
+
+*(Cập nhật sau Phase 3 Structured Debate — phân định rõ quyết định chờ Project Owner vs điểm kỹ thuật cần đối chiếu ở Phase 4–5.)*
+
+| ID | Hạng mục | Nguồn | Trạng thái | Ghi chú & Phương án Hội đồng |
+|---|---|---|---|---|
+| `BASE-01` | Giá trị nền `base-stats` & `base-resources` trong `stats.yml` + ngưng trùng lặp ở `config.yml` | `config/stats.yml`, `config.yml` | `PENDING_OWNER` | Hội đồng khuyến nghị giữ nền `10.0` (CRIT `5.0`) & `100/50/100/50` trong `stats.yml` và deprecate bản sao ở `config.yml`. |
+| `BASE-02` | Hệ số `scaling.*` & tách `per-level-crit-growth` trong `StatConfig.java` | `config/stats.yml`, `DEBATE_01` | `PENDING_OWNER` | Khuyến nghị `+2.0/lv` cho 8 stats, `+0.10/lv` cho `CRIT`, `vit-to-hp=10.0`, `wis-to-mp=4.0`, `agi-to-sta=1.0`, `def-to-poise=1.5`. |
+| `BASE-03` | Xác nhận danh sách "chỉ số phụ" của `Human` (`+3% DEF/CRIT/RES` vs tùy chọn `+1.5 flat CRIT`) | `config/races.yml`, `DEBATE_04` | `PENDING_OWNER` | Giữ `races.yml` `DEF/CRIT/RES +3%` làm mặc định; Phase 4 đo `RPI` thực tế để cung cấp số liệu cho tùy chọn `+1.5 CRIT`. |
+| `BASE-04` | Phê duyệt bảng Modifiers chính thức cho 4 Class trong `classes.yml` | `config/classes.yml`, `DEBATE_01` | `PENDING_OWNER` | Bảng trimmed đã chốt qua `DEC-03` (tránh double-dip & giữ EHP `1.50–1.60×` / `1.39–1.47×`). |
+| `BASE-05` | Chính sách PvP trên các tầng Tháp & `/duel` | `MASTER_BLUEPRINT.md`, `DEBATE_06` | `PENDING_OWNER` | Hội đồng thiết kế an toàn mặc định `PvE-only` (Open-world PvP OFF, bật có kiểm soát qua `/duel` / Arena flag). |
+| `BASE-06` | Tích hợp Death Penalty với M3 (`RPGItem` durability), M5 (`Sanctuary`), & tài nguyên khi hồi sinh | `MILESTONE_2_2_HANDOVER_NOTES.md`, `DEBATE_06` | `PENDING_OWNER` | Khuyến nghị `100%` tài nguyên + `3s` grace khi hồi sinh; M3 durability `NoOp` (hoặc toggle `5%` Vanilla clamp-at-1); M5 Sanctuary fallback qua `combat.yml` → `world_nexus`. |
+| `BASE-07` | Mức Level Cap (50 vs >50) & công thức XP Curve | `MASTER_BLUEPRINT.md`, `01_combat_foundation_proposal.md` | `PENDING_OWNER` | Đề xuất placeholder `XpRequired(L) = round(100 * L^1.65)` và mốc kiểm chứng Lv 1–50 (`Endgame 50+`). |
+| `BASE-08` | Triển khai Candidate JAR M2.1 lên `server/` & chia gói M2.2a / M2.2b / M2.2c | `MILESTONE_2_2_HANDOVER_NOTES.md` | `PENDING_OWNER` | Khuyến nghị triển khai tuần tự M2.2a → M2.2b → M2.2c sau khi Owner duyệt thông số. |
+| `OWN-01` | Lựa chọn giữa **Option B (`-10%` Dodge STA, Zero-RNG)** vs **Option A (`+4%` Passive Evade)** cho `Umbrakin` | `DEBATE_04` | `PENDING_OWNER` *(Conditional Consensus)* | Hội đồng đồng thuận khuyến nghị **Option B** (thuần Soulslike, không thiên lệch Tank), kèm Option A làm phương án thay thế. |
+| `OWN-02` | Phê duyệt thông số Combat (`R=0.025`, `K_mit=150`, `CritMult=1.50`, Dodge `25 STA / 1.20s CD`) & 27 kỹ năng (`config/skills.yml`) + 4 Class Passives | `DEBATE_01`–`DEBATE_05` | `PENDING_OWNER` | Toàn bộ công thức & bảng 27 kỹ năng được kiểm chứng qua `balance_model.py` ở Phase 4. |
+| `MIN-01` | Ý kiến thiểu số: Tài nguyên của `Vanguard Iron Wall` (`22 MP` vs `20 STA`) | `DEBATE_02` | `CONSENSUS_WITH_MINORITY` | Đa số chốt `22 MP -35% DR`; `@combat-designer` & `@skill-designer` bảo lưu tùy chọn `20 STA +35% DEF/+20% RES` nếu STA budget đủ. Phase 4 kiểm chứng `High Elf Vanguard` parity. |
+| `OPT-01` | Nâng nền `base-resources.hp` từ `100.0` → `150.0` để kéo Early Lv 5 `B5Ult` xuống dưới `~90%` EHP | `BALANCE_MODEL_REPORT.md` (§5.1) | `PENDING_OWNER` | Giữ nguyên M1 placeholder `100.0` là mặc định, trình `150.0` làm tùy chọn khuyến nghị cho Owner. |
+| `OPT-02` | Micro-trim `Drakari Dragon Roar` (`B=14, M=1.15` → `B=11, M=1.05`) để Early Track A Arcanist đạt `RPI <= 7%` (`24/24` ô) | `BALANCE_MODEL_REPORT.md` (§5.2) | `PENDING_OWNER` | Mid/Late và Track B đã `PASS`; giữ `14/1.15` hoặc chọn `11/1.05` theo quyết định Owner. |

@@ -1,0 +1,37 @@
+# WP05-S1 / BASE-04 A: DEC-03. Percent modifiers are fractions.
+classes:
+  vanguard:
+    primary-stats: ["STR", "VIT", "DEF"]
+    stat-modifiers:
+      flat:    { str: 3.0, vit: 3.0, def: 4.0 }
+      percent: { str: 0.12, vit: 0.15, def: 0.20 }
+    resource-modifiers:
+      flat:    { hp: 15.0, sta: 10.0, poise: 15.0 }
+      percent: { hp: 0.10, poise: 0.20 }
+
+  arcanist:
+    primary-stats: ["INT", "WIS"]
+    stat-modifiers:
+      flat:    { int: 4.0, wis: 3.0, res: 2.0 }
+      percent: { int: 0.20, wis: 0.15, res: 0.10 }
+    resource-modifiers:
+      flat:    { mp: 20.0 }
+      percent: { hp: -0.05, mp: 0.20, poise: -0.10 }
+
+  ranger:
+    primary-stats: ["DEX", "AGI", "CRIT"]
+    stat-modifiers:
+      flat:    { dex: 4.0, agi: 3.0, crit: 6.0 }
+      percent: { dex: 0.18, agi: 0.15, crit: 0.0 }
+    resource-modifiers:
+      flat:    { sta: 15.0 }
+      percent: { hp: -0.05, sta: 0.10, poise: -0.10 }
+
+  warden:
+    primary-stats: ["WIS", "VIT", "RES"]
+    stat-modifiers:
+      flat:    { wis: 4.0, vit: 3.0, res: 4.0 }
+      percent: { wis: 0.15, vit: 0.12, res: 0.20 }
+    resource-modifiers:
+      flat:    { hp: 10.0, mp: 20.0, poise: 10.0 }
+      percent: { hp: 0.05, mp: 0.15, poise: 0.10 }

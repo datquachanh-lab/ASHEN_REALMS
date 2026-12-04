@@ -1,0 +1,627 @@
+package com.ashenrealms.rpg.character;
+
+import com.ashenrealms.rpg.classes.PlayerClass;
+import com.ashenrealms.rpg.database.CharacterRepository;
+import com.ashenrealms.rpg.database.DatabaseManager;
+import com.ashenrealms.rpg.race.Race;
+
+import com.ashenrealms.rpg.character.recovery.AppliedRecoveryLedger;
+import com.ashenrealms.rpg.character.recovery.CharacterRecoveryLog;
+import com.ashenrealms.rpg.database.ShutdownResult.FlushResult;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.sql.SQLException;
+import java.sql.Connection;
+import com.ashenrealms.rpg.stats.StatManager;
+import static com.ashenrealms.rpg.character.XpResult.Status;
+import java.util.Comparator;
+import java.util.List;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Coordinates character loading, caching, progression rules, and asynchronous SQLite persistence.
+ *
+ * <p>All cache mutations and database operations are ordered on {@code ashen-db-worker} and guarded
+ * by the shared session registry so rapid disconnects cannot overwrite newer DB state or leak offline entries.
+ */
+public final class CharacterManager {
+
+    private final DatabaseManager databaseManager;
+    private final CharacterRepository repository;
+    private final ProgressionRuleConfig ruleConfig;
+    private final Logger logger;
+    private final CharacterRecoveryLog recovery;
+    private final Map<UUID, CharacterData> cache = new ConcurrentHashMap<>();
+    private final SessionRegistry sessions = new SessionRegistry();
+    private final Map<UUID, Long> loadingPlayers = new ConcurrentHashMap<>();
+    // A death ID denotes one event for this UUID throughout the running game process.
+    private static final Set<DeathKey> acceptedDeaths = ConcurrentHashMap.newKeySet();
+    private volatile StatManager statManager;
+    private final XpCheckpoint checkpoint;
+
+    enum XpPhase { BEFORE_UPDATE, BEFORE_PUBLISH }
+
+    @FunctionalInterface
+    interface XpCheckpoint {
+        void reached(XpPhase phase);
+    }
+
+    private record DeathKey(UUID uuid, long id) {}
+    private record Publication(XpResult result, CharacterData data) {}
+
+    public SessionRegistry sessions() {
+        return sessions;
+    }
+
+    public void attachStatManager(StatManager manager) {
+        this.statManager = Objects.requireNonNull(manager);
+    }
+
+    public CharacterManager(
+            DatabaseManager databaseManager,
+            CharacterRepository repository,
+            ProgressionRuleConfig ruleConfig,
+            Logger logger
+    ) {
+        this(databaseManager, repository, ruleConfig, logger, null);
+    }
+
+    private CharacterManager(DatabaseManager databaseManager, CharacterRepository repository,
+                             ProgressionRuleConfig ruleConfig, Logger logger, CharacterRecoveryLog recovery) {
+        this(databaseManager, repository, ruleConfig, logger, recovery, phase -> {});
+    }
+
+    CharacterManager(DatabaseManager databaseManager, CharacterRepository repository, ProgressionRuleConfig ruleConfig,
+                     Logger logger, CharacterRecoveryLog recovery, XpCheckpoint checkpoint) {
+        this.checkpoint = Objects.requireNonNull(checkpoint);
+        this.recovery = recovery;
+        this.databaseManager = Objects.requireNonNull(databaseManager, "databaseManager must not be null");
+        this.repository = Objects.requireNonNull(repository, "repository must not be null");
+        this.ruleConfig = ruleConfig != null ? ruleConfig : ProgressionRuleConfig.defaults();
+        this.logger = logger;
+    }
+
+    /** Replay both verified files before exposing the new manager or installing listeners. */
+    public static CharacterManager open(DatabaseManager db, CharacterRepository repository, ProgressionRuleConfig rules,
+                                        Logger logger, Path directory) throws IOException, SQLException {
+        AppliedRecoveryLedger ledger = new AppliedRecoveryLedger(directory, logger);
+        CharacterRecoveryLog recovery = new CharacterRecoveryLog(directory, logger);
+        db.executeSyncWithTimeout(conn -> {
+            try {
+                recovery.replay(conn, ledger);
+            } catch (IOException ex) {
+                throw new SQLException("Character startup recovery failed", ex);
+            }
+            return null;
+        }, DatabaseManager.DEFAULT_LOCK_TIMEOUT_MS);
+        return new CharacterManager(db, repository, rules, logger, recovery);
+    }
+
+    /**
+     * Marks a player session as active/loading and loads their character asynchronously by UUID.
+     *
+     * @param uuid     Minecraft player UUID
+     * @param username current player username (refreshed if changed)
+     * @return future completing with the loaded character, or empty for brand-new players
+     */
+    public CompletableFuture<Optional<CharacterData>> loadPlayer(UUID uuid, String username) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        Objects.requireNonNull(username, "username must not be null");
+
+        synchronized (sessions) {
+            return loadPlayer(uuid, username, sessions.beginSession(uuid).sessionEpoch());
+        }
+    }
+
+    public CompletableFuture<Optional<CharacterData>> loadPlayer(UUID uuid, String username, long epoch) {
+        Objects.requireNonNull(username);
+        synchronized (sessions) {
+            if (!sessions.isCurrent(uuid, epoch)) return CompletableFuture.completedFuture(Optional.empty());
+            loadingPlayers.put(uuid, epoch);
+            return databaseManager.supplyAsync(conn -> {
+                Optional<CharacterData> loaded = repository.findByUuid(conn, uuid);
+                if (loaded.isPresent() && !username.equals(loaded.get().getUsername())) {
+                    repository.updateUsername(conn, uuid, username);
+                    loaded = repository.findByUuid(conn, uuid);
+                }
+                synchronized (sessions) {
+                    if (sessions.isCurrent(uuid, epoch)) {
+                        if (loaded.isPresent()) cache.put(uuid, loaded.get());
+                        else cache.remove(uuid);
+                    }
+                }
+                return loaded.map(CharacterData::copy);
+            }).whenComplete((res, err) -> loadingPlayers.remove(uuid, epoch));
+        }
+    }
+
+    public boolean isLoading(UUID uuid) {
+        return uuid != null && loadingPlayers.containsKey(uuid);
+    }
+
+    public boolean isOnlineSession(UUID uuid) {
+        return uuid != null && sessions.currentEpoch(uuid) > 0;
+    }
+
+    /**
+     * Returns the cached character snapshot for an online player, if present.
+     */
+    public Optional<CharacterData> getCached(UUID uuid) {
+        if (uuid == null) {
+            return Optional.empty();
+        }
+        CharacterData data = cache.get(uuid);
+        return data != null ? Optional.of(data.copy()) : Optional.empty();
+    }
+
+    /**
+     * Finds a character from cache first, falling back to an asynchronous database lookup.
+     * Continuations attached to the returned future may run on {@code ashen-db-worker}; callers
+     * that use Bukkit APIs must dispatch those operations to Paper's Main Thread.
+     */
+    public CompletableFuture<Optional<CharacterData>> findCharacter(UUID uuid) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        CharacterData cached = cache.get(uuid);
+        if (cached != null) {
+            return CompletableFuture.completedFuture(Optional.of(cached.copy()));
+        }
+        return databaseManager.supplyAsync(conn -> repository.findByUuid(conn, uuid));
+    }
+
+    /**
+     * Assigns the player's initial race, creating their character record if they are new.
+     * Prevents duplicate character creation for the same UUID and disallows re-picking once set.
+     */
+    public CompletableFuture<SelectionResult> selectRace(UUID uuid, String username, Race race) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        Objects.requireNonNull(username, "username must not be null");
+        if (race == null) {
+            return CompletableFuture.completedFuture(SelectionResult.INVALID_SELECTION);
+        }
+
+        return databaseManager.supplyAsync(conn -> {
+            Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
+            long now = Instant.now().toEpochMilli();
+
+            if (existingOpt.isEmpty()) {
+                CharacterData created = CharacterData.createNew(
+                        uuid,
+                        username,
+                        race,
+                        ruleConfig.startingFloor(),
+                        now
+                );
+                boolean inserted = repository.insert(conn, created);
+                if (!inserted) {
+                    return SelectionResult.DUPLICATE_CHARACTER;
+                }
+                if (isOnlineSession(uuid)) {
+                    cache.put(uuid, created);
+                }
+                return SelectionResult.SUCCESS;
+            }
+
+            CharacterData existing = existingOpt.get();
+            if (existing.hasRace()) {
+                if (isOnlineSession(uuid) || cache.containsKey(uuid)) {
+                    cache.put(uuid, existing);
+                }
+                return SelectionResult.ALREADY_SELECTED;
+            }
+
+            if (!repository.updateRace(conn, uuid, race, false)) {
+                return SelectionResult.ALREADY_SELECTED;
+            }
+            existing.setRace(race);
+            existing.setUsername(username);
+            existing.setUpdatedAt(now);
+            if (isOnlineSession(uuid) || cache.containsKey(uuid)) {
+                cache.put(uuid, existing);
+            }
+            return SelectionResult.SUCCESS;
+        }).exceptionally(ex -> {
+            logError("Failed to select race for " + uuid, ex);
+            return SelectionResult.DATABASE_ERROR;
+        });
+    }
+
+    /**
+     * Evaluates progression prerequisites for choosing a {@link PlayerClass}.
+     */
+    public SelectionResult canSelectClass(CharacterData data) {
+        if (data == null || !data.hasRace()) {
+            return SelectionResult.RACE_REQUIRED;
+        }
+        if (data.hasPlayerClass()) {
+            return SelectionResult.ALREADY_SELECTED;
+        }
+        if (ruleConfig.requireTutorialForClass() && !data.isTutorialCompleted()) {
+            return SelectionResult.TUTORIAL_NOT_COMPLETED;
+        }
+        if (data.getLevel() < ruleConfig.minLevelForClass()) {
+            return SelectionResult.LEVEL_TOO_LOW;
+        }
+        return SelectionResult.SUCCESS;
+    }
+
+    /**
+     * Assigns a player's class after validating progression rules, then persists to SQLite.
+     */
+    public CompletableFuture<SelectionResult> selectClass(UUID uuid, PlayerClass playerClass) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        if (playerClass == null) {
+            return CompletableFuture.completedFuture(SelectionResult.INVALID_SELECTION);
+        }
+
+        return databaseManager.supplyAsync(conn -> {
+            Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
+            if (existingOpt.isEmpty()) {
+                return SelectionResult.RACE_REQUIRED;
+            }
+
+            CharacterData existing = existingOpt.get();
+            SelectionResult eligibility = canSelectClass(existing);
+            if (!eligibility.isSuccess()) {
+                if (isOnlineSession(uuid) || cache.containsKey(uuid)) {
+                    cache.put(uuid, existing);
+                }
+                return eligibility;
+            }
+
+            if (!repository.updatePlayerClass(conn, uuid, playerClass, false)) {
+                return SelectionResult.ALREADY_SELECTED;
+            }
+            existing.setPlayerClass(playerClass);
+            existing.setUpdatedAt(Instant.now().toEpochMilli());
+            if (isOnlineSession(uuid) || cache.containsKey(uuid)) {
+                cache.put(uuid, existing);
+            }
+            return SelectionResult.SUCCESS;
+        }).exceptionally(ex -> {
+            logError("Failed to select class for " + uuid, ex);
+            return SelectionResult.DATABASE_ERROR;
+        });
+    }
+
+    public CompletableFuture<Boolean> setTutorialCompleted(UUID uuid, boolean completed) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        return databaseManager.supplyAsync(conn -> {
+            boolean updated = repository.updateTutorialCompleted(conn, uuid, completed);
+            if (updated) {
+                CharacterData cached = cache.get(uuid);
+                if (cached != null) {
+                    cache.computeIfPresent(uuid, (ignored, current) -> {
+                        CharacterData updatedSnapshot = current.copy();
+                        updatedSnapshot.setTutorialCompleted(completed);
+                        updatedSnapshot.setUpdatedAt(Instant.now().toEpochMilli());
+                        return updatedSnapshot;
+                    });
+                }
+            }
+            return updated;
+        });
+    }
+
+    public CompletableFuture<XpResult> addXpAsync(UUID uuid, long amount, long sessionEpoch) {
+        return submitXp(uuid, amount, sessionEpoch, null);
+    }
+
+    public CompletableFuture<XpResult> applyDeathXpPenaltyAsync(UUID uuid, long sessionEpoch, long deathId) {
+        return submitXp(uuid, 0, sessionEpoch, deathId);
+    }
+
+    private CompletableFuture<XpResult> submitXp(UUID uuid, long amount, long epoch, Long deathId) {
+        Objects.requireNonNull(uuid, "uuid");
+        DeathKey death = deathId == null ? null : new DeathKey(uuid, deathId);
+        synchronized (sessions) {
+            Status rejected = null;
+            if (amount < 0) rejected = Status.INVALID_AMOUNT;
+            else if (deathId != null && deathId < 0) rejected = Status.INVALID_DEATH_ID;
+            else if (!sessions.isCurrent(uuid, epoch)) rejected = Status.STALE_SESSION;
+            else if (death != null && !acceptedDeaths.add(death)) rejected = Status.DUPLICATE_DEATH_ID;
+            if (rejected != null) {
+                return CompletableFuture.completedFuture(unchanged(rejected, cache.get(uuid), epoch, deathId));
+            }
+
+            // The successful writer acquires this monitor to publish. Its continuation is
+            // registered before releasing the monitor and thus runs on the worker, after JDBC unlock.
+            var operation = databaseManager.supplyAsync(conn -> persistXp(conn, uuid, amount, epoch, deathId))
+                    .handle((publication, failure) -> {
+                        if (failure != null) {
+                            if (death != null) acceptedDeaths.remove(death);
+                            logError("Failed to persist XP for " + uuid, failure);
+                            return unchanged(Status.PERSISTENCE_FAILED, cache.get(uuid), epoch, deathId);
+                        }
+                        XpResult result = publication.result();
+                        if (death != null && (result.status() == Status.NOT_FOUND
+                                || result.status() == Status.PERSISTENCE_FAILED)) {
+                            acceptedDeaths.remove(death);
+                        }
+                        if (result.publishedToCache() && result.levelUps() > 0) {
+                            notifyLevelChange(publication.data(), epoch);
+                        } else if (result.status() == Status.STALE_SESSION_COMMITTED) {
+                            refreshReconnectedPlayer(uuid);
+                        }
+                        return result;
+                    });
+            // Caller cancellation must not cancel the internal commit/claim completion.
+            return operation.copy();
+        }
+    }
+
+    private static XpResult unchanged(Status status, CharacterData data, long epoch, Long deathId) {
+        return XpResult.unchanged(status, data == null ? 0 : data.getLevel(), data == null ? 0 : data.getXp(),
+                epoch, deathId);
+    }
+
+    private Publication persistXp(Connection conn, UUID uuid, long amount, long epoch, Long deathId)
+            throws SQLException {
+        CharacterData row = repository.findByUuid(conn, uuid).orElse(null);
+        if (row == null) return new Publication(unchanged(Status.NOT_FOUND, null, epoch, deathId), null);
+        var change = deathId == null ? XpProgression.gain(row.getLevel(), row.getXp(), amount)
+                : XpProgression.penalty(row.getLevel(), row.getXp());
+        if (change.status() != Status.COMMITTED) {
+            return new Publication(unchanged(change.status(), row, epoch, deathId), null);
+        }
+
+        CharacterData next = row.copy();
+        next.setLevel(change.level());
+        next.setXp(change.xp());
+        next.setUpdatedAt(Instant.now().toEpochMilli());
+        checkpoint.reached(XpPhase.BEFORE_UPDATE);
+        try {
+            if (!repository.update(conn, next)) {
+                return new Publication(unchanged(Status.NOT_FOUND, null, epoch, deathId), null);
+            }
+        } catch (SQLException failure) {
+            // SQLite constraint failures (including RAISE(ABORT)) roll back the statement.
+            // For other JDBC write errors the outcome may be unknown. Retain the death claim.
+            boolean rolledBack = (failure.getErrorCode() & 0xff) == org.sqlite.SQLiteErrorCode.SQLITE_CONSTRAINT.code;
+            Status status = rolledBack ? Status.PERSISTENCE_FAILED : Status.RECONCILIATION_REQUIRED;
+            logError("SQLite XP update for " + uuid + " returned " + status, failure);
+            return new Publication(unchanged(status, row, epoch, deathId), null);
+        }
+        checkpoint.reached(XpPhase.BEFORE_PUBLISH);
+        synchronized (sessions) {
+            boolean publish = sessions.isCurrent(uuid, epoch);
+            if (publish) cache.put(uuid, next);
+            else if (!isOnlineSession(uuid)) cache.remove(uuid);
+            var result = new XpResult(publish ? Status.COMMITTED : Status.STALE_SESSION_COMMITTED,
+                    row.getLevel(), next.getLevel(), row.getXp(), next.getXp(), change.delta(),
+                    next.getLevel() - row.getLevel(), true, publish, epoch, deathId);
+            return new Publication(result, next);
+        }
+    }
+
+    private void notifyLevelChange(CharacterData data, long epoch) {
+        var stats = statManager;
+        if (stats == null || !sessions.isCurrent(data.getUuid(), epoch)) return;
+        try {
+            stats.recalculate(data.copy(), epoch);
+        } catch (RuntimeException ex) {
+            logError("Stat recalculation failed after XP commit for " + data.getUuid(), ex);
+        } finally {
+            if (!sessions.isCurrent(data.getUuid(), epoch)) stats.invalidateIfEpoch(data.getUuid(), epoch);
+        }
+    }
+
+    /** Re-read on the same queue for the replacement token. A later quit invalidates this refresh too. */
+    private void refreshReconnectedPlayer(UUID uuid) {
+        long replacement = sessions.currentEpoch(uuid);
+        if (replacement == 0) return;
+        databaseManager.supplyAsync(conn -> {
+            CharacterData row = repository.findByUuid(conn, uuid).orElse(null);
+            synchronized (sessions) {
+                if (row == null || !sessions.isCurrent(uuid, replacement)) return null;
+                CharacterData previous = cache.put(uuid, row);
+                return previous != null && previous.getLevel() != row.getLevel() ? row : null;
+            }
+        }).thenAccept(changedLevel -> {
+            if (changedLevel != null) notifyLevelChange(changedLevel, replacement);
+        }).exceptionally(ex -> {
+            logError("Failed to refresh reconnected character " + uuid, ex);
+            return null;
+        });
+    }
+
+    public CompletableFuture<Boolean> adminSetRace(UUID uuid, String username, Race race) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        Objects.requireNonNull(username, "username must not be null");
+        Objects.requireNonNull(race, "race must not be null");
+
+        return databaseManager.supplyAsync(conn -> {
+            long now = Instant.now().toEpochMilli();
+            Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
+            if (existingOpt.isEmpty()) {
+                CharacterData created = CharacterData.createNew(uuid, username, race, ruleConfig.startingFloor(), now);
+                boolean inserted = repository.insert(conn, created);
+                if (inserted && isOnlineSession(uuid)) {
+                    cache.put(uuid, created);
+                }
+                return inserted;
+            }
+
+            boolean updated = repository.updateRace(conn, uuid, race, true);
+            if (updated) {
+                CharacterData existing = existingOpt.get();
+                existing.setRace(race);
+                existing.setUpdatedAt(now);
+                if (isOnlineSession(uuid) || cache.containsKey(uuid)) {
+                    cache.put(uuid, existing);
+                }
+            }
+            return updated;
+        });
+    }
+
+    /**
+     * Updates a player's Class via admin command while enforcing that the character exists
+     * and already has a valid {@link Race} assigned.
+     */
+    public CompletableFuture<Boolean> adminSetClass(UUID uuid, PlayerClass playerClass) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        Objects.requireNonNull(playerClass, "playerClass must not be null");
+
+        return databaseManager.supplyAsync(conn -> {
+            Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
+            if (existingOpt.isEmpty() || !existingOpt.get().hasRace()) {
+                return false;
+            }
+            boolean updated = repository.updatePlayerClass(conn, uuid, playerClass, true);
+            if (updated) {
+                CharacterData existing = existingOpt.get();
+                existing.setPlayerClass(playerClass);
+                existing.setUpdatedAt(Instant.now().toEpochMilli());
+                if (isOnlineSession(uuid) || cache.containsKey(uuid)) {
+                    cache.put(uuid, existing);
+                }
+            }
+            return updated;
+        });
+    }
+
+    public CompletableFuture<Boolean> adminSetLevel(UUID uuid, int level) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        int clampedLevel = Math.max(1, Math.min(1000, level));
+
+        return databaseManager.supplyAsync(conn -> {
+            Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
+            if (existingOpt.isEmpty()) {
+                return false;
+            }
+            CharacterData existing = existingOpt.get();
+            existing.setLevel(clampedLevel);
+            existing.setUpdatedAt(Instant.now().toEpochMilli());
+            boolean updated = repository.update(conn, existing);
+            if (updated && (isOnlineSession(uuid) || cache.containsKey(uuid))) {
+                cache.put(uuid, existing);
+            }
+            return updated;
+        });
+    }
+
+    public CompletableFuture<Boolean> adminResetCharacter(UUID uuid) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        return databaseManager.supplyAsync(conn -> {
+            boolean deleted = repository.deleteByUuid(conn, uuid);
+            cache.remove(uuid);
+            return deleted;
+        });
+    }
+
+    /**
+     * Marks the player offline and schedules cache removal + persistence on the DB worker thread
+     * so all prior in-flight writes (e.g. {@link #selectRace} or {@link #selectClass}) complete
+     * first and are never overwritten by a stale snapshot.
+     */
+    public CompletableFuture<Void> unloadPlayer(UUID uuid) {
+        if (uuid == null) {
+            return CompletableFuture.completedFuture(null);
+        }
+        synchronized (sessions) {
+            return unloadPlayer(uuid, sessions.currentEpoch(uuid));
+        }
+    }
+
+    public CompletableFuture<Void> unloadPlayer(UUID uuid, long epoch) {
+        synchronized (sessions) {
+            if (!sessions.endSession(uuid, epoch)) return CompletableFuture.completedFuture(null);
+            loadingPlayers.remove(uuid, epoch);
+            return databaseManager.runAsync(conn -> {
+                CharacterData removed;
+                synchronized (sessions) {
+                    if (isOnlineSession(uuid)) return;
+                    removed = cache.remove(uuid);
+                }
+                if (removed == null) return;
+                // Accepted XP writes may have committed while this session was offline.
+                // Every character mutation is write-through. Flush the latest row on this queue.
+                var latest = repository.findByUuid(conn, uuid);
+                if (latest.isPresent()) {
+                    CharacterData snapshot = latest.get();
+                    snapshot.setUpdatedAt(Instant.now().toEpochMilli());
+                    repository.update(conn, snapshot);
+                }
+            }).exceptionally(ex -> {
+                logError("Failed to unload character cleanly for " + uuid, ex);
+                return null;
+            });
+        }
+    }
+
+    /**
+     * Synchronously flushes all cached characters on server shutdown before closing SQLite.
+     * Must be invoked after {@code ashen-db-worker} drains pending async tasks.
+     *
+     * @return {@code true} if cache was empty or all cached records flushed cleanly
+     */
+    public boolean saveAllBlocking() {
+        return flushForShutdown().flushSucceeded();
+    }
+
+    public FlushResult flushForShutdown() {
+        if (databaseManager.getShutdownState() != DatabaseManager.ShutdownState.FINAL_PERSISTENCE) {
+            return FlushResult.failed(false);
+        }
+        List<CharacterData> snapshots = cache.values().stream().map(CharacterData::copy)
+                .sorted(Comparator.comparing(CharacterData::getUuid)).toList();
+        long now = Instant.now().toEpochMilli();
+        // Preserve the existing shutdown timestamp and export the exact bytes attempted for SQLite.
+        snapshots.forEach(snapshot -> snapshot.setUpdatedAt(now));
+        try {
+            if (!snapshots.isEmpty()) {
+                databaseManager.executeSyncWithTimeout(conn -> {
+                    for (CharacterData snapshot : snapshots) {
+                        if (!repository.update(conn, snapshot)) throw new SQLException("Missing character " + snapshot.getUuid());
+                    }
+                    return null;
+                }, databaseManager.getShutdownLockTimeoutMillis());
+            }
+        } catch (SQLException | RuntimeException ex) {
+            logError("Character shutdown flush failed", ex);
+            boolean exported = recovery != null;
+            if (recovery != null) {
+                for (CharacterData snapshot : snapshots) {
+                    try {
+                        exported &= recovery.export(snapshot).recoveryExportSucceeded();
+                    } catch (RuntimeException failure) {
+                        exported = false;
+                        logError("Character recovery export failed for " + snapshot.getUuid(), failure);
+                    }
+                }
+            }
+            if (!exported && logger != null) {
+                logger.severe("[DATA_RECOVERY_UNSAFE] Incomplete character export for shutdown snapshots "
+                        + snapshots.stream().map(CharacterData::getUuid).toList());
+            }
+            return FlushResult.failed(exported);
+        }
+        cache.clear();
+        sessions.clear();
+        loadingPlayers.clear();
+        return FlushResult.persisted();
+    }
+
+    public BasicStats computeBasicStats(CharacterData data) {
+        return BasicStats.compute(data, ruleConfig);
+    }
+
+    public ProgressionRuleConfig getRuleConfig() {
+        return ruleConfig;
+    }
+
+    private void logError(String message, Throwable error) {
+        if (logger != null) {
+            logger.log(Level.SEVERE, message, error);
+        }
+    }
+}

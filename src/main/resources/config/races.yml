@@ -1,0 +1,53 @@
+# ==============================================================================
+# ASHEN REALMS: THE ETERNAL TOWER - Race Modifiers Config (M2.1)
+# ==============================================================================
+# Dong bo theo MASTER_BLUEPRINT.md (Phan II.6 - Bay chung toc).
+# Moi modifier dung ti le thap phan cho percent (vi du 0.05 = +5%, -0.02 = -2%).
+
+races:
+  human:
+    # Blueprint: "+3% chi so phu"
+    # BASE-03 A: DEF, CRIT, RES +3%
+    stat-modifiers:
+      percent:
+        def: 0.03
+        crit: 0.03
+        res: 0.03
+
+  high_elf:
+    # Blueprint: "+5% Max MP, -2% Max HP"
+    resource-modifiers:
+      percent:
+        mp: 0.05
+        hp: -0.02
+
+  dwarf:
+    # Blueprint: "+5% DEF, giam nhe toc chay"
+    stat-modifiers:
+      percent:
+        def: 0.05
+    deferred-combat-notes: "Giam nhe toc chay (se ap dung o M2.2+ Movement/Combat)"
+
+  drakari:
+    # Blueprint: "+4% DMG Lua, -3% Khang bang"
+    stat-modifiers: {}
+    deferred-combat-notes: "+4% Fire DMG, -3% Frost RES (ap dung o M2.2+ DamageCalculator)"
+
+  beastfolk:
+    # Blueprint: "+4% Toc chay, -2% DEF"
+    stat-modifiers:
+      percent:
+        def: -0.02
+    deferred-combat-notes: "+4% Move Speed (se ap dung o M2.2+ Movement)"
+
+  umbrakin:
+    # OWN-01 B: 22.5 STA Dodge, Zero-RNG
+    stat-modifiers: {}
+    deferred-combat-notes: "OWN-01 B: 22.5 STA Dodge, Zero-RNG; -3% active healing received"
+
+  seraphim:
+    # Blueprint: "+4% Khang phep, -3% CRIT DMG"
+    stat-modifiers:
+      percent:
+        res: 0.04
+    deferred-combat-notes: "-3% CRIT DMG (ap dung o M2.2+ DamageCalculator)"

@@ -1,0 +1,247 @@
+package com.ashenrealms.rpg.listeners;
+
+import com.ashenrealms.rpg.AshenRPG;
+import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.character.CharacterManager;
+import com.ashenrealms.rpg.combat.SessionKey;
+import com.ashenrealms.rpg.gui.GuiManager;
+import com.ashenrealms.rpg.resources.ResourceManager;
+import com.ashenrealms.rpg.stats.CharacterStats;
+import com.ashenrealms.rpg.stats.StatManager;
+import com.ashenrealms.rpg.utils.MessageUtils;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.BooleanSupplier;
+import java.util.logging.Level;
+
+/**
+ * Loads character state and persisted resources asynchronously on join, rejects unsafe non-persisted
+ * fallbacks on load failures (FIX A2), and flushes dirty resource state cleanly on quit.
+ */
+public final class PlayerConnectionListener implements Listener {
+
+    private static final long UNBOUND_SESSION_EPOCH = Long.MIN_VALUE;
+
+    public enum JoinOutcome {
+        LOADED,
+        NEW_PLAYER_PRE_RACE,
+        SESSION_INVALIDATED,
+        LOAD_FAILED
+    }
+
+    public record JoinLoadResult(JoinOutcome outcome, CharacterData characterData, Throwable error) {
+    }
+
+    private final AshenRPG plugin;
+    private final CharacterManager characterManager;
+    private final GuiManager guiManager;
+    private final StatManager statManager;
+    private final ResourceManager resourceManager;
+
+    public PlayerConnectionListener(
+            AshenRPG plugin,
+            CharacterManager characterManager,
+            GuiManager guiManager
+    ) {
+        this(plugin, characterManager, guiManager, null, null);
+    }
+
+    public PlayerConnectionListener(
+            AshenRPG plugin,
+            CharacterManager characterManager,
+            GuiManager guiManager,
+            StatManager statManager,
+            ResourceManager resourceManager
+    ) {
+        this.plugin = plugin;
+        this.characterManager = characterManager;
+        this.guiManager = guiManager;
+        this.statManager = statManager;
+        this.resourceManager = resourceManager;
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        UUID uuid = player.getUniqueId();
+        String username = player.getName();
+        long joinEpoch = advanceSessionEpoch(uuid);
+        SessionKey key = new SessionKey(uuid, joinEpoch);
+        PaperCombat combat = plugin.getCombat();
+        combat.joined(key);
+        var skillLife=combat.skillJoin(player,key);
+
+        completeJoinAsync(characterManager.loadPlayer(uuid, username, joinEpoch), uuid, joinEpoch,
+                () -> isCurrentSession(uuid, joinEpoch) && characterManager.isOnlineSession(uuid))
+                .whenComplete((result, unexpected) -> {
+                    combat.dispatch(() -> {
+                        if (!plugin.isEnabled() || !isCurrentSession(uuid, joinEpoch) || !combat.skillLifeCurrent(skillLife)) return;
+                        Player online=plugin.getServer().getPlayer(uuid);
+                        if (online==null || !online.isOnline()) {
+                            return;
+                        }
+                        if (unexpected != null || result == null || result.outcome() == JoinOutcome.LOAD_FAILED) {
+                            Throwable err = unexpected != null ? unexpected : (result != null ? result.error() : null);
+                            plugin.getLogger().log(Level.SEVERE,
+                                    "Failed to load character/resources for " + username + " (" + uuid + ")", err);
+                            online.sendMessage(MessageUtils.error(
+                                    "Không thể tải dữ liệu nhân vật hoặc tài nguyên từ cơ sở dữ liệu. "
+                                            + "Tài nguyên đã tạm khóa để bảo vệ dữ liệu; vui lòng đăng nhập lại hoặc báo Quản trị viên."));
+                            return;
+                        }
+                        if (result.outcome() == JoinOutcome.SESSION_INVALIDATED) {
+                            return;
+                        }
+
+                        combat.skillLoaded(key,skillLife);
+                        CharacterData data = result.characterData();
+                        if (data != null && data.hasRace()) combat.aliveJoin(online, key);
+                        if (result.outcome() == JoinOutcome.NEW_PLAYER_PRE_RACE || data == null || !data.hasRace()) {
+                            online.sendMessage(MessageUtils.info(
+                                    "Chào mừng đến với ASHEN REALMS: THE ETERNAL TOWER! Hãy chọn Chủng tộc của bạn."));
+                            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                                if (plugin.isEnabled() && isCurrentSession(uuid, joinEpoch) && combat.skillLifeCurrent(skillLife)) {
+                                    Player current=plugin.getServer().getPlayer(uuid);
+                                    if(current!=null && current.isOnline())guiManager.openRaceSelection(current);
+                                }
+                            }, 10L);
+                            return;
+                        }
+
+                        String raceName = data.getRace().getDisplayName();
+                        String className = data.hasPlayerClass()
+                                ? data.getPlayerClass().getDisplayName()
+                                : "Chưa chọn";
+                        online.sendMessage(MessageUtils.success(
+                                "Chào mừng trở lại, " + online.getName() + "! [Race: " + raceName
+                                        + " | Class: " + className
+                                        + " | Level " + data.getLevel() + "]"));
+                    });
+                });
+    }
+
+    /**
+     * Executes the pure-Java async join pipeline cleanly off Paper's Main Thread without Bukkit calls:
+     * loads {@link CharacterData}, computes {@link CharacterStats}, and restores/initializes {@link ResourceManager}.
+     *
+     * <p>If database loading fails or the session is invalidated mid-flight, no fake non-persisted
+     * resource entry is created (FIX A2).
+     * The supplied session check must be pure Java and must not call Bukkit APIs; this pipeline may
+     * invoke it from {@code ashen-db-worker}.
+     */
+    public CompletableFuture<JoinLoadResult> completeJoinAsync(
+            UUID uuid,
+            String username,
+            BooleanSupplier stillOnlineCheck
+    ) {
+        return completeJoinAsync(uuid, username, UNBOUND_SESSION_EPOCH, stillOnlineCheck);
+    }
+
+    CompletableFuture<JoinLoadResult> completeJoinAsync(
+            UUID uuid,
+            String username,
+            long joinEpoch,
+            BooleanSupplier stillOnlineCheck
+    ) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        Objects.requireNonNull(username, "username must not be null");
+        Objects.requireNonNull(stillOnlineCheck, "stillOnlineCheck must not be null");
+
+        return completeJoinAsync(characterManager.loadPlayer(uuid, username), uuid, joinEpoch, stillOnlineCheck);
+    }
+
+    private CompletableFuture<JoinLoadResult> completeJoinAsync(
+            CompletableFuture<java.util.Optional<CharacterData>> load, UUID uuid, long joinEpoch,
+            BooleanSupplier stillOnlineCheck) {
+        return load.thenCompose(dataOpt -> {
+                    if (!stillOnlineCheck.getAsBoolean() || !characterManager.isOnlineSession(uuid)) {
+                        if (statManager != null) {
+                            statManager.invalidateIfEpoch(uuid, joinEpoch);
+                        }
+                        return CompletableFuture.completedFuture(
+                                new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null));
+                    }
+
+                    CharacterData data = dataOpt != null ? dataOpt.orElse(null) : null;
+                    boolean persistedCharacter = (data != null);
+
+                    if (statManager != null) {
+                        CharacterStats stats = persistedCharacter
+                                ? statManager.recalculate(data, joinEpoch)
+                                : statManager.recalculateUnassigned(uuid, joinEpoch);
+                        if (!stillOnlineCheck.getAsBoolean() || !characterManager.isOnlineSession(uuid)) {
+                            statManager.invalidateIfEpoch(uuid, joinEpoch);
+                            return CompletableFuture.completedFuture(
+                                    new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null));
+                        }
+                        if (resourceManager != null) {
+                            return resourceManager.loadOrInitializeAsync(uuid, stats, persistedCharacter)
+                                    .thenApply(resources -> {
+                                        if (resources == null || !stillOnlineCheck.getAsBoolean()
+                                                || !characterManager.isOnlineSession(uuid)) {
+                                            boolean untrackedSessionInvalidated = joinEpoch == UNBOUND_SESSION_EPOCH
+                                                    && !stillOnlineCheck.getAsBoolean();
+                                            if (resources != null && (!characterManager.isOnlineSession(uuid)
+                                                    || untrackedSessionInvalidated)) {
+                                                resourceManager.unloadAndSaveAsync(uuid);
+                                            }
+                                            if (statManager != null) {
+                                                statManager.invalidateIfEpoch(uuid, joinEpoch);
+                                            }
+                                            return new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null);
+                                        }
+                                        return new JoinLoadResult(
+                                                persistedCharacter ? JoinOutcome.LOADED : JoinOutcome.NEW_PLAYER_PRE_RACE,
+                                                data,
+                                                null
+                                        );
+                                    });
+                        }
+                    }
+
+                    return CompletableFuture.completedFuture(new JoinLoadResult(
+                            persistedCharacter ? JoinOutcome.LOADED : JoinOutcome.NEW_PLAYER_PRE_RACE,
+                            data,
+                            null
+                    ));
+                })
+                .exceptionally(throwable -> {
+                    if (statManager != null) {
+                        statManager.invalidateIfEpoch(uuid, joinEpoch);
+                    }
+                    // Never synthesize a non-persisted full-resource fallback entry after a failed load.
+                    return new JoinLoadResult(JoinOutcome.LOAD_FAILED, null, throwable);
+                });
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        UUID uuid = event.getPlayer().getUniqueId();
+        long epoch = characterManager.sessions().currentEpoch(uuid);
+        plugin.getCombat().quit(new SessionKey(uuid, epoch));
+        characterManager.unloadPlayer(uuid, epoch);
+        guiManager.clearPending(uuid);
+        if (resourceManager != null) {
+            resourceManager.unloadAndSaveAsync(uuid);
+        }
+        if (statManager != null) {
+            statManager.invalidate(uuid);
+        }
+    }
+
+    private long advanceSessionEpoch(UUID uuid) {
+        return characterManager.sessions().beginSession(uuid).sessionEpoch();
+    }
+
+    private boolean isCurrentSession(UUID uuid, long expectedEpoch) {
+        return characterManager.sessions().isCurrent(uuid, expectedEpoch);
+    }
+}

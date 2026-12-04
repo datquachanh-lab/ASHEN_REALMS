@@ -1,0 +1,40 @@
+# ==============================================================================
+# ASHEN REALMS: THE ETERNAL TOWER - Combat Foundation (WP04-S1)
+# ==============================================================================
+# Nguon chuan cho StatConfig. ProgressionRuleConfig van doc config.yml legacy.
+
+base-stats:
+  str: 10.0
+  int: 10.0
+  vit: 10.0
+  agi: 10.0
+  dex: 10.0
+  wis: 10.0
+  def: 10.0
+  crit: 5.0
+  res: 10.0
+
+base-resources:
+  hp: 150.0
+  mp: 50.0
+  sta: 100.0
+  poise: 50.0
+
+scaling:
+  per-level-stat-growth: 2.0
+  per-level-crit-growth: 0.10
+  vit-to-hp: 10.0
+  wis-to-mp: 4.0
+  agi-to-sta: 1.0
+  def-to-poise: 1.5
+
+resource-policy:
+  # Chinh sach khi maximum resource thay doi (CLAMP_CURRENT hoac PRESERVE_RATIO).
+  # Mac dinh CLAMP_CURRENT: giu nguyen current, chi cat xuong newMax neu newMax giam,
+  # KHONG tu dong hoi day tai nguyen khi tang max / login / reload / recalc.
+  max-change: "CLAMP_CURRENT"
+
+resource-persistence:
+  # Chu ky luu bat dong bo cac ban ghi tai nguyen bi thay doi (dirty-state) xuong SQLite (giay).
+  # Khong bao gio ghi SQLite moi tick; gioi han an toan 5..3600 giay.
+  dirty-save-interval-seconds: 30

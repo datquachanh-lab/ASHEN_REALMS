@@ -1,0 +1,253 @@
+package com.ashenrealms.rpg.listeners;
+
+import com.ashenrealms.rpg.AshenRPG;
+import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.combat.*;
+import com.ashenrealms.rpg.stats.StatType;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.HandlerList;
+import org.bukkit.event.Listener;
+import org.bukkit.scheduler.BukkitTask;
+
+import java.io.File;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.Collections;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Predicate;
+import java.util.function.ToLongFunction;
+import com.ashenrealms.rpg.stats.DamageInput;
+import java.util.Set;
+import java.util.UUID;
+
+/** Owns the S4 registration and the single main-thread pump. */
+public final class PaperCombat implements AutoCloseable {
+    private static final Set<String> TOWER_WORLDS = Set.of("floor_01_valthera", "floor_02_sylvaris",
+            "floor_03_khaz_drumm", "floor_04_drakthar", "floor_05_fenrir", "floor_06_noctharis",
+            "floor_07_aurelion", "world_eternal_nexus");
+    public enum DestinationDecision { ALLOW, DENY, UNKNOWN }
+    public interface Extensions {
+        default boolean parry(SessionKey victim) { return false; }
+        default SessionKey bond(SessionKey victim) { return null; }
+        default DamageInput.Element fireElement(SessionKey target) {
+            return new DamageInput.Element(0, 0);
+        }
+        default void durability(SessionKey player) {}
+        default boolean duel(Player a, Player b) { return false; }
+        /** Providers with region geometry can authorize a destination in their own arena. */
+        default DestinationDecision arenaDestination(Player player, Location to) { return DestinationDecision.UNKNOWN; }
+        default boolean arena(Player player) { return player.getScoreboardTags().contains("ashen.arena"); }
+        default boolean safe(Player player) { return player.getScoreboardTags().contains("ashen.safe"); }
+    }
+    volatile PaperSkills skills;
+    final AshenRPG plugin;
+    final CombatMailbox mailbox = new CombatMailbox();
+    final CombatLife life;
+    final DeathPenaltyListener death;
+    private final CombatDamageListener damage;
+    final YamlConfiguration config;
+    final SanctuaryResolver<Location> sanctuary;
+    private final com.ashenrealms.rpg.stats.StatChangeListener observer;
+    private final List<Listener> handlers;
+    private final BukkitTask timer;
+    private final Contributions extensions;
+
+    /** Legacy base first; registration handles own only their contribution. */
+    public static final class Contributions implements Extensions {
+        private Extensions base=new Extensions() {};
+        private final ToLongFunction<SessionKey> deathIds;
+        private final ArrayList<Extensions> extras=new ArrayList<>();
+        private record Delivery(long id,Set<Extensions> providers) {}
+        private final Map<SessionKey,Delivery> lastDeath=new HashMap<>();
+        private final Predicate<SessionKey> validRecipient;
+        public Contributions(ToLongFunction<SessionKey> deathIds) { this(deathIds,key -> true); }
+        public Contributions(ToLongFunction<SessionKey> deathIds,Predicate<SessionKey> validRecipient) {
+            this.deathIds=deathIds; this.validRecipient=validRecipient;
+        }
+        public void base(Extensions value) { base=Objects.requireNonNull(value); }
+        public AutoCloseable register(Extensions value) {
+            Objects.requireNonNull(value);
+            if (value==base || extras.stream().anyMatch(p -> p==value)) throw new IllegalArgumentException("Already registered");
+            extras.add(value);
+            return new AutoCloseable() {
+                boolean active=true;
+                public void close() { if (active) { extras.removeIf(p -> p==value); active=false; } }
+            };
+        }
+        private List<Extensions> providers() {
+            var result=new ArrayList<Extensions>(); result.add(base);
+            for (var extra:extras) if (extra!=base) result.add(extra);
+            return result;
+        }
+        public boolean parry(SessionKey key) { return providers().stream().anyMatch(p -> p.parry(key)); }
+        public SessionKey bond(SessionKey key) {
+            for (var p:providers()) { var recipient=p.bond(key); if (recipient!=null && !recipient.equals(key) && validRecipient.test(recipient)) return recipient; }
+            return null;
+        }
+        public DamageInput.Element fireElement(SessionKey target) {
+            double bonus=0,resistance=0;
+            for (var p:providers()) { var e=p.fireElement(target); bonus+=e.bonus(); resistance+=e.resistance(); }
+            return new DamageInput.Element(bonus,resistance);
+        }
+        public void durability(SessionKey key) {
+            long id=deathIds.applyAsLong(key);
+            Delivery delivery=id==0?null:lastDeath.compute(key,(k,old) -> old!=null && old.id()==id?old:
+                    new Delivery(id,Collections.newSetFromMap(new IdentityHashMap<>())));
+            for (var p:providers()) if (delivery==null || delivery.providers().add(p)) p.durability(key);
+        }
+        public boolean duel(Player a,Player b) { return providers().stream().anyMatch(p -> p.duel(a,b)); }
+        boolean permitsBlink(Player player, Location to) {
+            if (player.getWorld() != to.getWorld()) return false;
+            return permitsArenaBlink(arena(player), providers().stream().map(p -> p.arenaDestination(player,to)).toList());
+        }
+        static boolean permitsArenaBlink(boolean inArena, List<DestinationDecision> decisions) {
+            return !decisions.contains(DestinationDecision.DENY)
+                    && (!inArena || decisions.contains(DestinationDecision.ALLOW));
+        }
+        public boolean arena(Player a) { return providers().stream().anyMatch(p -> p.arena(a)); }
+        public boolean safe(Player a) { return providers().stream().anyMatch(p -> p.safe(a)); }
+        void quit(SessionKey key) { lastDeath.remove(key); }
+        void clear() { extras.clear(); lastDeath.clear(); base=new Extensions() {}; }
+    }
+
+    public PaperCombat(AshenRPG plugin) {
+        this.plugin = plugin;
+        var characters = plugin.getCharacterManager();
+        life = new CombatLife(characters.sessions(), plugin.getResourceManager(), CombatClock.system());
+        extensions=new Contributions(life::deathId,life::alive);
+        File file = new File(plugin.getDataFolder(), "combat.yml");
+        config = file.isFile() ? YamlConfiguration.loadConfiguration(file) : new YamlConfiguration();
+        sanctuary = new SanctuaryResolver<>(this::floorSpawn, () -> {
+            World world = plugin.getServer().getWorld("world_nexus");
+            return world == null ? null : world.getSpawnLocation();
+        }, () -> plugin.getServer().getWorlds().getFirst().getSpawnLocation(), plugin.getLogger()::warning);
+        death = new DeathPenaltyListener(this);
+        damage = new CombatDamageListener(this);
+        handlers = List.of(death, damage, new DodgeListener(this));
+        handlers.forEach(listener -> plugin.getServer().getPluginManager().registerEvents(listener, plugin));
+        var baselineObserver = new CombatStatListener(characters.sessions(), plugin.getStatManager(), plugin.getResourceManager(),
+                mailbox, plugin::isEnabled, id -> {
+                    Player player = plugin.getServer().getPlayer(id);
+                    return player != null && player.isOnline();
+                });
+        observer = (id, previous, next) -> {
+            // The installed skill observer also synchronizes resource maxima, fenced by life generation.
+            if (skills == null) baselineObserver.onStatsRecalculated(id, previous, next);
+        };
+        plugin.getStatManager().registerListener(observer);
+        timer = plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
+            mailbox.drain();
+            life.tick();
+            for (Player player : plugin.getServer().getOnlinePlayers()) {
+                if (player.isOnGround()) life.grounded(key(player));
+            }
+        }, 1L, 1L);
+    }
+
+    public void setExtensions(Extensions extensions) { this.extensions.base(extensions); }
+    public AutoCloseable registerExtension(Extensions extension) { return extensions.register(extension); }
+    boolean permitsBlink(Player player, Location to) { return extensions.permitsBlink(player,to); }
+    public Extensions extensions() { return extensions; }
+    public CombatLife life() { return life; }
+    public CombatHits hits() { return damage.pipeline(); }
+    public void dispatch(Runnable action) { mailbox.post(action); }
+    public void joined(SessionKey key) { life.enter(key); }
+    public com.ashenrealms.rpg.skills.SkillPorts.Life skillJoin(Player p,SessionKey key) {
+        return skills==null?null:skills.join(p,key);
+    }
+    public boolean skillLifeCurrent(com.ashenrealms.rpg.skills.SkillPorts.Life captured) {
+        return skills==null?captured==null:skills.current(captured);
+    }
+    public void skillLoaded(SessionKey key,com.ashenrealms.rpg.skills.SkillPorts.Life captured) {
+        if(skills!=null) skills.loaded(key,captured);
+    }
+    public void quit(SessionKey key) {
+        if(skills!=null) skills.quit(key);
+        life.quit(key); extensions.quit(key);
+    }
+
+    SessionKey key(Player player) {
+        UUID id = player.getUniqueId();
+        return new SessionKey(id, plugin.getCharacterManager().sessions().currentEpoch(id));
+    }
+
+    CharacterData data(Player player) {
+        return plugin.getCharacterManager().getCached(player.getUniqueId()).orElse(null);
+    }
+
+    double stat(UUID id, StatType type) {
+        return plugin.getStatManager().getStats(id).map(s -> s.getFinal(type)).orElse(0.0);
+    }
+
+    boolean managed(World world) {
+        return managedWorld(world.getName(), config.getStringList("combat-worlds"));
+    }
+
+    static boolean managedWorld(String name, List<String> configured) {
+        return name.equals("world_nexus") || (configured.isEmpty() ? TOWER_WORLDS.contains(name) : configured.contains(name));
+    }
+
+    boolean safe(Player p) { return p.getWorld().getName().equals("world_nexus") || extensions.safe(p); }
+
+    CombatHits.Policy policy(Player victim, Entity source) {
+        Player attacker = source instanceof Player p ? p : null;
+        CharacterData target = data(victim);
+        boolean rejected = safe(victim) || victim.isInvulnerable() || victim.hasMetadata("NPC")
+                || target == null || !target.hasRace() || (source != null && source.hasMetadata("NPC"));
+        boolean exempt = safe(victim) || extensions.arena(victim);
+        if (attacker != null) {
+            CharacterData from = data(attacker);
+            boolean duel = extensions.duel(attacker, victim);
+            var team = victim.getScoreboard().getEntryTeam(victim.getName());
+            boolean allies = (team != null && team.hasEntry(attacker.getName()) && !team.allowFriendlyFire())
+                    || (from != null && target != null && from.getGuildId() != null && from.getGuildId().equals(target.getGuildId()));
+            rejected |= safe(attacker) || from == null || !from.hasRace() || (allies && !duel);
+            exempt = safe(victim) || duel || (extensions.arena(attacker) && extensions.arena(victim));
+        }
+        return new CombatHits.Policy(managed(victim.getWorld()), rejected, attacker != null,
+                config.getBoolean("pvp-enabled", false), exempt);
+    }
+
+    private Location floorSpawn(int floor) {
+        ConfigurationSection s = config.getConfigurationSection("sanctuary-spawns.floor_" + floor);
+        return floorSpawn(s, name -> plugin.getServer().getWorld(name));
+    }
+
+    static Location floorSpawn(ConfigurationSection s, java.util.function.Function<String, World> worlds) {
+        if (s == null || !s.isString("world")) return null;
+        for (String axis : List.of("x", "y", "z")) {
+            if (!(s.get(axis) instanceof Number n) || !Double.isFinite(n.doubleValue())) return null;
+        }
+        World w = worlds.apply(s.getString("world"));
+        if (w == null) return null;
+        double y = s.getDouble("y");
+        if (y < w.getMinHeight() || y >= w.getMaxHeight()) return null;
+        return new Location(w, s.getDouble("x"), y, s.getDouble("z"));
+    }
+
+    public void aliveJoin(Player player, SessionKey key) {
+        if (life.current(key) && !player.isDead()
+                && plugin.getResourceManager().hasActiveEntry(key.uuid())
+                && plugin.getResourceManager().getCurrent(key.uuid(), com.ashenrealms.rpg.resources.ResourceType.HP) <= 0) {
+            var data = data(player);
+            if (data != null && player.teleport(sanctuary.resolve(data.getCurrentFloor()))) death.restore(key);
+        }
+    }
+
+    @Override public void close() {
+        life.close();
+        extensions.clear();
+        mailbox.close();
+        timer.cancel();
+        plugin.getStatManager().unregisterListener(observer);
+        handlers.forEach(HandlerList::unregisterAll);
+    }
+}

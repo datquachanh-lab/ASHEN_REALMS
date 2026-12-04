@@ -1,0 +1,755 @@
+package com.ashenrealms.rpg.commands;
+
+import com.ashenrealms.rpg.AshenRPG;
+import com.ashenrealms.rpg.character.BasicStats;
+import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.character.CharacterManager;
+import com.ashenrealms.rpg.character.SelectionResult;
+import com.ashenrealms.rpg.classes.PlayerClass;
+import com.ashenrealms.rpg.gui.GuiManager;
+import com.ashenrealms.rpg.race.Race;
+import com.ashenrealms.rpg.resources.ResourceManager;
+import com.ashenrealms.rpg.resources.ResourceOperationResult;
+import com.ashenrealms.rpg.resources.ResourceSnapshot;
+import com.ashenrealms.rpg.resources.ResourceType;
+import com.ashenrealms.rpg.stats.CharacterStats;
+import com.ashenrealms.rpg.stats.StatManager;
+import com.ashenrealms.rpg.utils.MessageUtils;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
+
+/**
+ * Handles {@code /ashen} subcommands: {@code profile}, {@code race}, {@code class}, and {@code admin}.
+ */
+public final class AshenCommand implements CommandExecutor, TabCompleter {
+
+    public static final String PERM_PROFILE = "ashenrpg.profile";
+    public static final String PERM_RACE = "ashenrpg.race";
+    public static final String PERM_CLASS = "ashenrpg.class";
+    public static final String PERM_ADMIN = "ashenrpg.admin";
+
+    public static final int MAX_ADMIN_LEVEL = 1000;
+    private static final long RESET_CONFIRM_WINDOW_MS = 30_000L;
+
+    private static final List<String> ADMIN_SUBCOMMANDS = List.of(
+            "help", "info", "tutorial", "setrace", "setclass", "setlevel", "openrace", "openclass", "resource", "reset"
+    );
+
+    @FunctionalInterface
+    public interface TargetResolver {
+        TargetPlayer resolve(String name);
+    }
+
+    public record TargetPlayer(UUID uuid, String name) {
+    }
+
+    private record PendingReset(UUID targetUuid, String targetName, long expiresAtMillis) {
+    }
+
+    private final AshenRPG plugin;
+    private final CharacterManager characterManager;
+    private final GuiManager guiManager;
+    private final StatManager statManager;
+    private final ResourceManager resourceManager;
+    private final TargetResolver targetResolver;
+    private final Map<String, PendingReset> pendingResets = new ConcurrentHashMap<>();
+
+    public AshenCommand(AshenRPG plugin, CharacterManager characterManager, GuiManager guiManager) {
+        this(plugin, characterManager, guiManager, null, null, AshenCommand::resolveOnlineOrCachedTarget);
+    }
+
+    public AshenCommand(
+            AshenRPG plugin,
+            CharacterManager characterManager,
+            GuiManager guiManager,
+            StatManager statManager,
+            ResourceManager resourceManager
+    ) {
+        this(plugin, characterManager, guiManager, statManager, resourceManager, AshenCommand::resolveOnlineOrCachedTarget);
+    }
+
+    public AshenCommand(
+            AshenRPG plugin,
+            CharacterManager characterManager,
+            GuiManager guiManager,
+            TargetResolver targetResolver
+    ) {
+        this(plugin, characterManager, guiManager, null, null, targetResolver);
+    }
+
+    public AshenCommand(
+            AshenRPG plugin,
+            CharacterManager characterManager,
+            GuiManager guiManager,
+            StatManager statManager,
+            ResourceManager resourceManager,
+            TargetResolver targetResolver
+    ) {
+        this.plugin = plugin;
+        this.characterManager = characterManager;
+        this.guiManager = guiManager;
+        this.statManager = statManager;
+        this.resourceManager = resourceManager;
+        this.targetResolver = targetResolver != null ? targetResolver : AshenCommand::resolveOnlineOrCachedTarget;
+    }
+
+    @Override
+    public boolean onCommand(
+            @NotNull CommandSender sender,
+            @NotNull Command command,
+            @NotNull String label,
+            @NotNull String[] args
+    ) {
+        if (args.length == 0) {
+            sendUsage(sender);
+            return true;
+        }
+
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        return switch (sub) {
+            case "profile" -> handleProfile(sender);
+            case "race" -> handleRace(sender);
+            case "class" -> handleClass(sender);
+            case "admin" -> handleAdmin(sender, Arrays.copyOfRange(args, 1, args.length));
+            default -> {
+                sendUsage(sender);
+                yield true;
+            }
+        };
+    }
+
+    private boolean handleProfile(CommandSender sender) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(MessageUtils.error("Lệnh /ashen profile chỉ dành cho người chơi trong game."));
+            return true;
+        }
+        if (!sender.hasPermission(PERM_PROFILE)) {
+            sender.sendMessage(MessageUtils.error("Bạn không có quyền sử dụng lệnh này."));
+            return true;
+        }
+        if (characterManager == null) {
+            sender.sendMessage(MessageUtils.error("Hệ thống nhân vật chưa sẵn sàng."));
+            return true;
+        }
+        if (characterManager.isLoading(player.getUniqueId())) {
+            player.sendMessage(MessageUtils.warn(SelectionResult.CHARACTER_NOT_LOADED.getMessage()));
+            return true;
+        }
+
+        Optional<CharacterData> cached = characterManager.getCached(player.getUniqueId());
+        if (cached.isEmpty()) {
+            player.sendMessage(MessageUtils.warn("Bạn chưa có hồ sơ nhân vật. Hãy gõ /ashen race để chọn Chủng tộc."));
+            return true;
+        }
+
+        CharacterData data = cached.get();
+        sendFormattedProfile(player, data);
+        return true;
+    }
+
+    private boolean handleRace(CommandSender sender) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(MessageUtils.error("Lệnh /ashen race chỉ dành cho người chơi trong game."));
+            return true;
+        }
+        if (!sender.hasPermission(PERM_RACE)) {
+            sender.sendMessage(MessageUtils.error("Bạn không có quyền sử dụng lệnh này."));
+            return true;
+        }
+        if (guiManager == null || characterManager == null) {
+            sender.sendMessage(MessageUtils.error("Hệ thống GUI chưa sẵn sàng."));
+            return true;
+        }
+        if (characterManager.isLoading(player.getUniqueId())) {
+            player.sendMessage(MessageUtils.warn(SelectionResult.CHARACTER_NOT_LOADED.getMessage()));
+            return true;
+        }
+        guiManager.openRaceSelection(player);
+        return true;
+    }
+
+    private boolean handleClass(CommandSender sender) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(MessageUtils.error("Lệnh /ashen class chỉ dành cho người chơi trong game."));
+            return true;
+        }
+        if (!sender.hasPermission(PERM_CLASS)) {
+            sender.sendMessage(MessageUtils.error("Bạn không có quyền sử dụng lệnh này."));
+            return true;
+        }
+        if (guiManager == null || characterManager == null) {
+            sender.sendMessage(MessageUtils.error("Hệ thống GUI chưa sẵn sàng."));
+            return true;
+        }
+        if (characterManager.isLoading(player.getUniqueId())) {
+            player.sendMessage(MessageUtils.warn(SelectionResult.CHARACTER_NOT_LOADED.getMessage()));
+            return true;
+        }
+        guiManager.openClassSelection(player);
+        return true;
+    }
+
+    private boolean handleAdmin(CommandSender sender, String[] args) {
+        if (!sender.hasPermission(PERM_ADMIN)) {
+            sender.sendMessage(MessageUtils.error("Bạn không có quyền quản trị (ashenrpg.admin) để dùng lệnh này."));
+            return true;
+        }
+        if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
+            sendAdminHelp(sender);
+            return true;
+        }
+        if (characterManager == null) {
+            sender.sendMessage(MessageUtils.error("Hệ thống nhân vật chưa sẵn sàng."));
+            return true;
+        }
+
+        String action = args[0].toLowerCase(Locale.ROOT);
+        switch (action) {
+            case "info" -> handleAdminInfo(sender, args);
+            case "tutorial" -> handleAdminTutorial(sender, args);
+            case "setrace" -> handleAdminSetRace(sender, args);
+            case "setclass" -> handleAdminSetClass(sender, args);
+            case "setlevel" -> handleAdminSetLevel(sender, args);
+            case "openrace" -> handleAdminOpenGui(sender, args, true);
+            case "openclass" -> handleAdminOpenGui(sender, args, false);
+            case "resource" -> handleAdminResource(sender, args);
+            case "reset" -> handleAdminReset(sender, args);
+            default -> sendAdminHelp(sender);
+        }
+        return true;
+    }
+
+    private void handleAdminInfo(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage(MessageUtils.warn("Cú pháp: /ashen admin info <player>"));
+            return;
+        }
+        TargetPlayer target = targetResolver.resolve(args[1]);
+        if (target == null) {
+            sender.sendMessage(MessageUtils.error("Không tìm thấy người chơi: " + args[1]));
+            return;
+        }
+
+        characterManager.findCharacter(target.uuid()).whenComplete((opt, err) -> {
+            if (err != null) {
+                runSync(() -> {
+                    logAsyncError("admin info", err);
+                    sender.sendMessage(MessageUtils.error("Lỗi SQLite khi tra cứu dữ liệu nhân vật."));
+                });
+                return;
+            }
+            if (opt == null || opt.isEmpty()) {
+                runSync(() -> sender.sendMessage(
+                        MessageUtils.warn("Người chơi " + target.name() + " chưa tạo nhân vật trong SQLite.")));
+                return;
+            }
+
+            CharacterData data = opt.get();
+            if (statManager != null) {
+                try {
+                    CharacterStats stats = statManager.getStats(data.getUuid())
+                            .orElseGet(() -> statManager.calculateSnapshotOnly(data));
+                    if (resourceManager != null) {
+                        resourceManager.findPersistedSnapshot(data.getUuid(), stats)
+                                .whenComplete((snapOpt, snapErr) -> runSync(() -> {
+                                    if (snapErr != null) {
+                                        logAsyncError("admin info resources", snapErr);
+                                    }
+                                    ResourceSnapshot snap = (snapOpt != null && snapOpt.isPresent())
+                                            ? snapOpt.get() : null;
+                                    MessageUtils.buildProfileComponents(data, stats, snap)
+                                            .forEach(sender::sendMessage);
+                                }));
+                    } else {
+                        runSync(() -> MessageUtils.buildProfileComponents(data, stats, null)
+                                .forEach(sender::sendMessage));
+                    }
+                } catch (RuntimeException ex) {
+                    runSync(() -> {
+                        logAsyncError("admin info stats", ex);
+                        sender.sendMessage(MessageUtils.error("Không thể tính chỉ số nhân vật lúc này."));
+                    });
+                }
+                return;
+            }
+            runSync(() -> sendFormattedProfile(sender, data));
+        });
+    }
+
+    private void handleAdminTutorial(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage(MessageUtils.warn("Cú pháp: /ashen admin tutorial <player> <true|false>"));
+            return;
+        }
+        TargetPlayer target = targetResolver.resolve(args[1]);
+        if (target == null) {
+            sender.sendMessage(MessageUtils.error("Không tìm thấy người chơi: " + args[1]));
+            return;
+        }
+        Boolean completed = parseBooleanStrict(args[2]);
+        if (completed == null) {
+            sender.sendMessage(MessageUtils.error("Giá trị phải là true hoặc false."));
+            return;
+        }
+
+        characterManager.setTutorialCompleted(target.uuid(), completed).whenComplete((updated, err) ->
+                runSync(() -> {
+                    if (err != null) {
+                        logAsyncError("admin tutorial", err);
+                        sender.sendMessage(MessageUtils.error("Lỗi SQLite khi cập nhật trạng thái hướng dẫn."));
+                        return;
+                    }
+                    if (Boolean.TRUE.equals(updated)) {
+                        sender.sendMessage(MessageUtils.success(
+                                "Đã đặt trạng thái hoàn thành hướng dẫn Tầng 1 của " + target.name() + " = " + completed));
+                    } else {
+                        sender.sendMessage(MessageUtils.warn(
+                                "Người chơi " + target.name() + " chưa có nhân vật (cần chọn Chủng tộc trước)."));
+                    }
+                })
+        );
+    }
+
+    private void handleAdminSetRace(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage(MessageUtils.warn("Cú pháp: /ashen admin setrace <player> <race>"));
+            return;
+        }
+        TargetPlayer target = targetResolver.resolve(args[1]);
+        if (target == null) {
+            sender.sendMessage(MessageUtils.error("Không tìm thấy người chơi: " + args[1]));
+            return;
+        }
+        Optional<Race> raceOpt = Race.fromId(args[2]);
+        if (raceOpt.isEmpty()) {
+            sender.sendMessage(MessageUtils.error("Race không hợp lệ: " + args[2]));
+            return;
+        }
+
+        Race race = raceOpt.get();
+        characterManager.adminSetRace(target.uuid(), target.name(), race).whenComplete((ok, err) ->
+                runSync(() -> {
+                    if (err != null) {
+                        logAsyncError("admin setrace", err);
+                        sender.sendMessage(MessageUtils.error("Lỗi SQLite khi cập nhật Race."));
+                        return;
+                    }
+                    if (Boolean.TRUE.equals(ok)) {
+                        syncAndPersistAfterRace(target.uuid());
+                        sender.sendMessage(MessageUtils.success(
+                                "Đã cập nhật Race của " + target.name() + " thành " + race.getDisplayName()));
+                    } else {
+                        sender.sendMessage(MessageUtils.error("Không thể cập nhật Race cho " + target.name()));
+                    }
+                })
+        );
+    }
+
+    private void handleAdminSetClass(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage(MessageUtils.warn("Cú pháp: /ashen admin setclass <player> <class>"));
+            return;
+        }
+        TargetPlayer target = targetResolver.resolve(args[1]);
+        if (target == null) {
+            sender.sendMessage(MessageUtils.error("Không tìm thấy người chơi: " + args[1]));
+            return;
+        }
+        Optional<PlayerClass> classOpt = PlayerClass.fromId(args[2]);
+        if (classOpt.isEmpty()) {
+            sender.sendMessage(MessageUtils.error("Class không hợp lệ: " + args[2]));
+            return;
+        }
+
+        PlayerClass playerClass = classOpt.get();
+        characterManager.adminSetClass(target.uuid(), playerClass).whenComplete((ok, err) ->
+                runSync(() -> {
+                    if (err != null) {
+                        logAsyncError("admin setclass", err);
+                        sender.sendMessage(MessageUtils.error("Lỗi SQLite khi cập nhật Class."));
+                        return;
+                    }
+                    if (Boolean.TRUE.equals(ok)) {
+                        syncStatsIfLoaded(target.uuid());
+                        sender.sendMessage(MessageUtils.success(
+                                "Đã cập nhật Class của " + target.name() + " thành " + playerClass.getDisplayName()));
+                    } else {
+                        sender.sendMessage(MessageUtils.warn(
+                                "Không thể đặt Class vì " + target.name() + " chưa tạo nhân vật hoặc chưa có Chủng tộc."));
+                    }
+                })
+        );
+    }
+
+    private void handleAdminSetLevel(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage(MessageUtils.warn("Cú pháp: /ashen admin setlevel <player> <level>"));
+            return;
+        }
+        TargetPlayer target = targetResolver.resolve(args[1]);
+        if (target == null) {
+            sender.sendMessage(MessageUtils.error("Không tìm thấy người chơi: " + args[1]));
+            return;
+        }
+        int level;
+        try {
+            level = Integer.parseInt(args[2]);
+        } catch (NumberFormatException ex) {
+            sender.sendMessage(MessageUtils.error("Level phải là số nguyên dương."));
+            return;
+        }
+        if (level < 1 || level > MAX_ADMIN_LEVEL) {
+            sender.sendMessage(MessageUtils.error("Level phải nằm trong khoảng 1 đến " + MAX_ADMIN_LEVEL + "."));
+            return;
+        }
+
+        characterManager.adminSetLevel(target.uuid(), level).whenComplete((ok, err) ->
+                runSync(() -> {
+                    if (err != null) {
+                        logAsyncError("admin setlevel", err);
+                        sender.sendMessage(MessageUtils.error("Lỗi SQLite khi cập nhật Level."));
+                        return;
+                    }
+                    if (Boolean.TRUE.equals(ok)) {
+                        syncStatsIfLoaded(target.uuid());
+                        sender.sendMessage(MessageUtils.success(
+                                "Đã cập nhật Level của " + target.name() + " thành " + level));
+                    } else {
+                        sender.sendMessage(MessageUtils.warn(
+                                "Người chơi " + target.name() + " chưa có nhân vật trong SQLite."));
+                    }
+                })
+        );
+    }
+
+    private void handleAdminOpenGui(CommandSender sender, String[] args, boolean raceGui) {
+        if (args.length < 2) {
+            sender.sendMessage(MessageUtils.warn(
+                    raceGui ? "Cú pháp: /ashen admin openrace <player>" : "Cú pháp: /ashen admin openclass <player>"));
+            return;
+        }
+        if (guiManager == null) {
+            sender.sendMessage(MessageUtils.error("Hệ thống GUI chưa sẵn sàng."));
+            return;
+        }
+        Player target = Bukkit.getPlayerExact(args[1]);
+        if (target == null) {
+            sender.sendMessage(MessageUtils.error("Người chơi " + args[1] + " hiện không online."));
+            return;
+        }
+
+        if (raceGui) {
+            if (guiManager.openRaceSelection(target)) {
+                sender.sendMessage(MessageUtils.success("Đã mở GUI chọn Chủng tộc cho " + target.getName()));
+            } else {
+                sender.sendMessage(MessageUtils.warn(
+                        "Không thể mở GUI chọn Chủng tộc cho " + target.getName() + " (đã chọn Race hoặc đang tải)."));
+            }
+        } else {
+            if (guiManager.openClassSelection(target)) {
+                sender.sendMessage(MessageUtils.success("Đã mở GUI chọn Class cho " + target.getName()));
+            } else {
+                sender.sendMessage(MessageUtils.warn(
+                        "Không thể mở GUI chọn Class cho " + target.getName() + " (chưa đủ điều kiện progression)."));
+            }
+        }
+    }
+
+    private void handleAdminReset(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage(MessageUtils.warn("Cú pháp: /ashen admin reset <player> [confirm]"));
+            return;
+        }
+        TargetPlayer target = targetResolver.resolve(args[1]);
+        if (target == null) {
+            sender.sendMessage(MessageUtils.error("Không tìm thấy người chơi: " + args[1]));
+            return;
+        }
+
+        String senderId = senderKey(sender);
+        long now = System.currentTimeMillis();
+        boolean confirmed = args.length >= 3 && "confirm".equalsIgnoreCase(args[2]);
+
+        if (!confirmed) {
+            pendingResets.put(senderId, new PendingReset(target.uuid(), target.name(), now + RESET_CONFIRM_WINDOW_MS));
+            sender.sendMessage(MessageUtils.warn(
+                    "Xác nhận xóa toàn bộ dữ liệu nhân vật của " + target.name()
+                            + "? Gõ /ashen admin reset " + target.name() + " confirm trong vòng 30 giây."));
+            return;
+        }
+
+        PendingReset pending = pendingResets.get(senderId);
+        if (pending == null || pending.expiresAtMillis() < now || !pending.targetUuid().equals(target.uuid())) {
+            pendingResets.remove(senderId);
+            sender.sendMessage(MessageUtils.warn(
+                    "Yêu cầu reset chưa được khởi tạo hoặc đã hết hạn. Hãy chạy /ashen admin reset " + target.name() + " trước."));
+            return;
+        }
+        pendingResets.remove(senderId);
+
+        characterManager.adminResetCharacter(target.uuid()).whenComplete((deleted, err) ->
+                runSync(() -> {
+                    if (err != null) {
+                        logAsyncError("admin reset", err);
+                        sender.sendMessage(MessageUtils.error("Lỗi SQLite khi xóa dữ liệu nhân vật."));
+                        return;
+                    }
+                    if (Boolean.TRUE.equals(deleted)) {
+                        if (statManager != null) {
+                            statManager.invalidate(target.uuid());
+                        }
+                        if (resourceManager != null) {
+                            resourceManager.remove(target.uuid());
+                        }
+                        if (plugin != null) {
+                            Player onlineTarget = Bukkit.getPlayer(target.uuid());
+                            if (onlineTarget != null && onlineTarget.isOnline()) {
+                                onlineTarget.closeInventory();
+                            }
+                        }
+                        sender.sendMessage(MessageUtils.success("Đã xóa dữ liệu nhân vật của " + target.name()));
+                    } else {
+                        sender.sendMessage(MessageUtils.warn("Không tìm thấy dữ liệu nhân vật của " + target.name()));
+                    }
+                })
+        );
+    }
+
+    @Override
+    public @NotNull List<String> onTabComplete(
+            @NotNull CommandSender sender,
+            @NotNull Command command,
+            @NotNull String alias,
+            @NotNull String[] args
+    ) {
+        if (args.length == 1) {
+            List<String> options = new ArrayList<>(List.of("profile", "race", "class"));
+            if (sender.hasPermission(PERM_ADMIN)) {
+                options.add("admin");
+            }
+            return filterPrefix(options, args[0]);
+        }
+
+        if (args.length >= 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission(PERM_ADMIN)) {
+            if (args.length == 2) {
+                return filterPrefix(ADMIN_SUBCOMMANDS, args[1]);
+            }
+            if (args.length == 3) {
+                return filterPrefix(
+                        Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(),
+                        args[2]
+                );
+            }
+            if (args.length == 4) {
+                return switch (args[1].toLowerCase(Locale.ROOT)) {
+                    case "setrace" -> filterPrefix(Arrays.stream(Race.values()).map(Race::getId).toList(), args[3]);
+                    case "setclass" -> filterPrefix(Arrays.stream(PlayerClass.values()).map(PlayerClass::getId).toList(), args[3]);
+                    case "tutorial" -> filterPrefix(List.of("true", "false"), args[3]);
+                    case "resource" -> filterPrefix(List.of("consume", "restore"), args[3]);
+                    case "reset" -> filterPrefix(List.of("confirm"), args[3]);
+                    default -> List.of();
+                };
+            }
+            if (args.length == 5 && "resource".equalsIgnoreCase(args[1])) {
+                return filterPrefix(Arrays.stream(ResourceType.values()).map(ResourceType::getKey).toList(), args[4]);
+            }
+        }
+        return List.of();
+    }
+
+    private void handleAdminResource(CommandSender sender, String[] args) {
+        if (args.length < 5) {
+            sender.sendMessage(MessageUtils.warn(
+                    "Cú pháp: /ashen admin resource <player> <consume|restore> <hp|mp|sta|poise> <amount>"));
+            return;
+        }
+        if (resourceManager == null) {
+            sender.sendMessage(MessageUtils.error("Hệ thống tài nguyên chưa sẵn sàng."));
+            return;
+        }
+        TargetPlayer target = targetResolver.resolve(args[1]);
+        if (target == null) {
+            sender.sendMessage(MessageUtils.error("Không tìm thấy người chơi: " + args[1]));
+            return;
+        }
+        String mode = args[2].toLowerCase(Locale.ROOT);
+        if (!"consume".equals(mode) && !"restore".equals(mode)) {
+            sender.sendMessage(MessageUtils.error("Thao tác không hợp lệ (chỉ chấp nhận consume hoặc restore)."));
+            return;
+        }
+        Optional<ResourceType> typeOpt = ResourceType.fromKey(args[3]);
+        if (typeOpt.isEmpty()) {
+            sender.sendMessage(MessageUtils.error("Loại tài nguyên không hợp lệ: " + args[3]));
+            return;
+        }
+        double amount;
+        try {
+            amount = Double.parseDouble(args[4]);
+        } catch (NumberFormatException ex) {
+            sender.sendMessage(MessageUtils.error("Số lượng phải là số dương hợp lệ."));
+            return;
+        }
+        if (!Double.isFinite(amount) || amount <= 0.0) {
+            sender.sendMessage(MessageUtils.error("Số lượng phải là số hữu hạn lớn hơn 0."));
+            return;
+        }
+        if (resourceManager.getResources(target.uuid()).isEmpty()) {
+            sender.sendMessage(MessageUtils.warn(
+                    "Tài nguyên của " + target.name() + " chưa được nạp trong phiên hiện tại (người chơi cần online)."));
+            return;
+        }
+
+        ResourceType type = typeOpt.get();
+        ResourceOperationResult result = "consume".equals(mode)
+                ? resourceManager.consume(target.uuid(), type, amount)
+                : resourceManager.restore(target.uuid(), type, amount);
+
+        if (!result.isSuccess()) {
+            sender.sendMessage(MessageUtils.warn("Không thể cập nhật " + type.getDisplayName()
+                    + " cho " + target.name() + " (" + result.name() + ")."));
+            return;
+        }
+        ResourceSnapshot updated = resourceManager.getSnapshot(target.uuid()).orElseThrow();
+        sender.sendMessage(MessageUtils.success("Đã " + ("consume".equals(mode) ? "tiêu hao" : "hồi phục")
+                + " " + amount + " " + type.getDisplayName() + " của " + target.name()
+                + " -> " + updated.getCurrentRounded(type) + "/" + updated.getMaxRounded(type)));
+    }
+
+    private void syncAndPersistAfterRace(UUID uuid) {
+        if (statManager == null) {
+            return;
+        }
+        Optional<CharacterData> cached = characterManager.getCached(uuid);
+        if (cached.isEmpty()) {
+            statManager.invalidate(uuid);
+            return;
+        }
+        CharacterStats stats = statManager.recalculate(cached.get());
+        if (resourceManager != null) {
+            resourceManager.markPersistedAndSaveAsync(uuid, stats);
+        }
+    }
+
+    private void sendFormattedProfile(CommandSender recipient, CharacterData data) {
+        if (statManager != null) {
+            CharacterStats stats = statManager.getOrCalculate(data);
+            ResourceSnapshot resources = resourceManager != null
+                    ? resourceManager.getSnapshot(data.getUuid()).orElse(null)
+                    : null;
+            MessageUtils.buildProfileComponents(data, stats, resources).forEach(recipient::sendMessage);
+            return;
+        }
+        BasicStats basic = characterManager.computeBasicStats(data);
+        MessageUtils.buildProfileComponents(data, basic).forEach(recipient::sendMessage);
+    }
+
+    private void syncStatsIfLoaded(UUID uuid) {
+        if (statManager == null) {
+            return;
+        }
+        Optional<CharacterData> cached = characterManager.getCached(uuid);
+        if (cached.isEmpty()) {
+            statManager.invalidate(uuid);
+            return;
+        }
+        CharacterStats stats = statManager.recalculate(cached.get());
+        if (resourceManager != null) {
+            resourceManager.initializeOrSync(uuid, stats);
+            if (resourceManager.isDirty(uuid)) {
+                resourceManager.savePlayerAsync(uuid);
+            }
+        }
+    }
+
+    private void sendUsage(CommandSender sender) {
+        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile|race|class"
+                + (sender.hasPermission(PERM_ADMIN) ? "|admin" : "") + ">"));
+    }
+
+    private void sendAdminHelp(CommandSender sender) {
+        sender.sendMessage(MessageUtils.info("=== AshenRPG Admin Commands ==="));
+        sender.sendMessage(MessageUtils.info("/ashen admin info <player> - Xem dữ liệu nhân vật"));
+        sender.sendMessage(MessageUtils.info("/ashen admin tutorial <player> <true|false> - Đặt trạng thái hướng dẫn Tầng 1"));
+        sender.sendMessage(MessageUtils.info("/ashen admin setrace <player> <race> - Gán chủng tộc"));
+        sender.sendMessage(MessageUtils.info("/ashen admin setclass <player> <class> - Gán Class"));
+        sender.sendMessage(MessageUtils.info("/ashen admin setlevel <player> <level> - Đặt cấp độ (1-" + MAX_ADMIN_LEVEL + ")"));
+        sender.sendMessage(MessageUtils.info("/ashen admin openrace <player> - Mở GUI chọn Race (theo điều kiện)"));
+        sender.sendMessage(MessageUtils.info("/ashen admin openclass <player> - Mở GUI chọn Class (theo điều kiện)"));
+        sender.sendMessage(MessageUtils.info("/ashen admin resource <player> <consume|restore> <hp|mp|sta|poise> <amount> - Kiểm thử tài nguyên"));
+        sender.sendMessage(MessageUtils.info("/ashen admin reset <player> [confirm] - Xóa dữ liệu nhân vật (cần xác nhận)"));
+    }
+
+    private void runSync(Runnable task) {
+        if (plugin == null) {
+            task.run();
+            return;
+        }
+        if (!plugin.isEnabled()) {
+            return;
+        }
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (plugin.isEnabled()) {
+                task.run();
+            }
+        });
+    }
+
+    private void logAsyncError(String action, Throwable err) {
+        if (plugin != null) {
+            plugin.getLogger().log(Level.SEVERE, "Error executing " + action, err);
+        }
+    }
+
+    private static String senderKey(CommandSender sender) {
+        if (sender instanceof Player player) {
+            return player.getUniqueId().toString();
+        }
+        return "CONSOLE:" + sender.getName();
+    }
+
+    private static TargetPlayer resolveOnlineOrCachedTarget(String name) {
+        Player online = Bukkit.getPlayerExact(name);
+        if (online != null) {
+            return new TargetPlayer(online.getUniqueId(), online.getName());
+        }
+        OfflinePlayer cached = Bukkit.getOfflinePlayerIfCached(name);
+        if (cached != null) {
+            String resolvedName = cached.getName() != null ? cached.getName() : name;
+            return new TargetPlayer(cached.getUniqueId(), resolvedName);
+        }
+        return null;
+    }
+
+    private static Boolean parseBooleanStrict(String raw) {
+        if ("true".equalsIgnoreCase(raw)) {
+            return Boolean.TRUE;
+        }
+        if ("false".equalsIgnoreCase(raw)) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private static List<String> filterPrefix(List<String> candidates, String prefix) {
+        String lower = prefix.toLowerCase(Locale.ROOT);
+        return candidates.stream()
+                .filter(c -> c.toLowerCase(Locale.ROOT).startsWith(lower))
+                .toList();
+    }
+}
