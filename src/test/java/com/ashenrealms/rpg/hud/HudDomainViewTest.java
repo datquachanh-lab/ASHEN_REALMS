@@ -126,7 +126,7 @@ class HudDomainViewTest extends PaperBridgeHarness {
         assertEquals(0, reads.get());
     }
 
-    @Test void legacyObserverDetachesTwiceAndMissingEntrySkipsHealth() throws ReflectiveOperationException {
+    @Test void legacyObserverDetachesTwiceAndMissingEntrySkipsHealth() throws Exception {
         var observers = (List<?>) privateField(pools, "listeners");
         int original = observers.size();
         var calls = new AtomicInteger();
@@ -139,8 +139,15 @@ class HudDomainViewTest extends PaperBridgeHarness {
         assertTrue(pools.unregisterListener(listener));
         assertFalse(pools.unregisterListener(listener));
         assertEquals(original, observers.size());
+        try (AutoCloseable handle = pools.registerListenerAutoCloseable(listener)) {
+            pools.consume(defender.id(), STA, 1);
+            assertEquals(2, calls.get());
+            handle.close();
+            handle.close();
+            assertEquals(original, observers.size());
+        }
         pools.consume(defender.id(), STA, 1);
-        assertEquals(1, calls.get());
+        assertEquals(2, calls.get());
         pools.remove(defender.id());
         var empty = collector.collect(defender, true, "", 0, 0);
         assertTrue(empty.isEmpty());

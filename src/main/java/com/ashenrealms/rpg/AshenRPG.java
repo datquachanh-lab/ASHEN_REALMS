@@ -44,8 +44,10 @@ public final class AshenRPG extends JavaPlugin {
     private GuiManager guiManager;
     private PaperCombat combat;
     private com.ashenrealms.rpg.listeners.PaperSkills skills;
+    private com.ashenrealms.rpg.listeners.PaperHudBridge hud;
 
     public PaperCombat getCombat() { return combat; }
+    public com.ashenrealms.rpg.listeners.PaperHudBridge getHud() { return hud; }
 
     /**
      * Returns the active plugin instance while enabled, or {@code null} when disabled.
@@ -122,7 +124,20 @@ public final class AshenRPG extends JavaPlugin {
             var catalog=com.ashenrealms.rpg.config.SkillConfigLoader.load(loadYamlConfig("config/skills.yml"));
             combat = new PaperCombat(this);
             skills=com.ashenrealms.rpg.listeners.PaperSkills.open(combat,catalog,statConfig,classModifiers);
+            hud=com.ashenrealms.rpg.listeners.PaperHudBridge.open(combat,skills);
         } catch (RuntimeException failure) {
+            if (hud != null) {
+                try { hud.close(); } catch (RuntimeException ignored) {}
+                hud = null;
+            }
+            if (skills != null) {
+                try { skills.close(); } catch (RuntimeException ignored) {}
+                skills = null;
+            }
+            if (combat != null) {
+                try { combat.close(); } catch (RuntimeException ignored) {}
+                combat = null;
+            }
             getLogger().log(Level.SEVERE,"Failed to open combat skill admission",failure);
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -156,6 +171,11 @@ public final class AshenRPG extends JavaPlugin {
 
         getLogger().info("Disabling " + pluginName + " v" + pluginVersion + "...");
 
+        try {
+            if (hud != null) hud.close();
+        } catch (RuntimeException ex) {
+            getLogger().log(java.util.logging.Level.SEVERE, "HUD shutdown failed", ex);
+        }
         try {
             if (skills != null) skills.close();
         } catch (RuntimeException ex) {

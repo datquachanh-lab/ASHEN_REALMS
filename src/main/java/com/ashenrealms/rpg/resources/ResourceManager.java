@@ -1149,4 +1149,15 @@ public final class ResourceManager {
     public boolean unregisterListener(ResourceChangeListener listener) {
         return listeners.remove(Objects.requireNonNull(listener));
     }
+
+    /** Registers a listener and returns an idempotent handle that detaches only that registration. */
+    public AutoCloseable registerListenerAutoCloseable(ResourceChangeListener listener) {
+        registerListener(listener);
+        var detached = new java.util.concurrent.atomic.AtomicBoolean();
+        return () -> {
+            if (detached.compareAndSet(false, true)) {
+                unregisterListener(listener);
+            }
+        };
+    }
 }

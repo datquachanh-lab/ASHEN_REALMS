@@ -219,3 +219,17 @@ Toàn bộ 12 đặc tả tiếng Việt tại `06_final_specification/` (`01_GA
 - Tất cả 6 specialist worker được kết thúc phiên làm việc gọn gàng sau khi bàn giao đầy đủ.
 - Mọi mã nguồn Java, YAML cấu hình, DB SQLite, tài liệu M2.1 đóng băng và server live đều được bảo toàn nguyên vẹn.
 - Hồ sơ đang chờ Chủ dự án phê duyệt các mục `PENDING_OWNER` (`OWN-01`, `OPT-01`, `OPT-02`, `BASE-01`..`BASE-08`, `MIN-01`) để khởi động triển khai M2.2a.
+
+---
+
+## [CONFLICT-WP06-S1] RULE CONFLICT – `game-design-council.md` (`always_on`) vs `WP06-S1` Engineering Execution
+- **Timestamp:** 2026-12-04T09:56:00+07:00
+- **Status:** `RESOLVED` *(Owner đã chuyển `.agents/rules/game-design-council.md` sang `Manual` ngày `2026-12-04` để mở quyền triển khai kỹ thuật `WP06-S1`)*
+
+Yêu cầu triển khai chặng `WP06-S1` (sửa/bổ sung mã Java trong `src/main/`, `src/test/`, chạy `mvn -q test` ghi vào `target/`, và tạo mốc backup `.backups/post_wp06_s1_<timestamp>/`) xung đột trực tiếp với workspace rule đang bật `trigger: always_on` tại `.agents/rules/game-design-council.md`:
+1. **Rule 1 (`Design-Only Mission`):** Chỉ cho phép thiết kế, không cho phép implementation.
+2. **Rule 2 & 10 (`Never Modify Java Source Files` / `Read-Only Access`):** Cấm sửa `src/` và mọi file `.java`.
+3. **Rule 5 (`Never Modify Server Files`):** Cấm ghi/thay đổi `target/` (bị tác động khi chạy `mvn -q test`).
+4. **Rule 11 (`Strict Directory Boundary`):** Cấm tạo file ngoài `design_workspace/M2_2_GAME_DESIGN_COUNCIL/` và `.agents/`.
+
+Theo **Conflict Protocol** của `.agents/rules/game-design-council.md`, phiên làm việc đã **DỪNG NGAY** trước khi sửa mã Java, chạy Maven hay tạo thư mục `.backups/`, ghi nhận xung đột này và chuyển lên **Project Owner** để gỡ/thu hẹp phạm vi rule `.agents/rules/game-design-council.md` (ví dụ bỏ `trigger: always_on` cho giai đoạn engineering) trước khi tiếp tục.

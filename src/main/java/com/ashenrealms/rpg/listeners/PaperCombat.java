@@ -48,6 +48,7 @@ public final class PaperCombat implements AutoCloseable {
         default boolean safe(Player player) { return player.getScoreboardTags().contains("ashen.safe"); }
     }
     volatile PaperSkills skills;
+    volatile PaperHudBridge hud;
     final AshenRPG plugin;
     final CombatMailbox mailbox = new CombatMailbox();
     final CombatLife life;
@@ -149,6 +150,9 @@ public final class PaperCombat implements AutoCloseable {
             for (Player player : plugin.getServer().getOnlinePlayers()) {
                 if (player.isOnGround()) life.grounded(key(player));
             }
+            if (skills == null && hud != null) {
+                hud.pump(org.bukkit.Bukkit.getCurrentTick());
+            }
         }, 1L, 1L);
     }
 
@@ -170,6 +174,7 @@ public final class PaperCombat implements AutoCloseable {
         if(skills!=null) skills.loaded(key,captured);
     }
     public void quit(SessionKey key) {
+        if(hud!=null) hud.onLifePendingDeath(key);
         if(skills!=null) skills.quit(key);
         life.quit(key); extensions.quit(key);
     }
@@ -234,15 +239,32 @@ public final class PaperCombat implements AutoCloseable {
     }
 
     public void aliveJoin(Player player, SessionKey key) {
-        if (life.current(key) && !player.isDead()
-                && plugin.getResourceManager().hasActiveEntry(key.uuid())
-                && plugin.getResourceManager().getCurrent(key.uuid(), com.ashenrealms.rpg.resources.ResourceType.HP) <= 0) {
+        completeAliveJoin(player, key);
+    }
+
+    public boolean completeAliveJoin(Player player, SessionKey key) {
+        if (!life.current(key) || player.isDead() || !plugin.getResourceManager().hasActiveEntry(key.uuid())) {
+            return false;
+        }
+        if (plugin.getResourceManager().getCurrent(key.uuid(), com.ashenrealms.rpg.resources.ResourceType.HP) <= 0) {
             var data = data(player);
-            if (data != null && player.teleport(sanctuary.resolve(data.getCurrentFloor()))) death.restore(key);
+            if (data == null || !player.teleport(sanctuary.resolve(data.getCurrentFloor()))) {
+                return false;
+            }
+            death.restore(key);
+        }
+        return life.alive(key)
+                && plugin.getResourceManager().getCurrent(key.uuid(), com.ashenrealms.rpg.resources.ResourceType.HP) > 0;
+    }
+
+    public void notifyHudReady(com.ashenrealms.rpg.skills.SkillPorts.Life skillLife) {
+        if (hud != null && skillLife != null) {
+            hud.onLifeReady(skillLife);
         }
     }
 
     @Override public void close() {
+        if (hud != null) hud.close();
         life.close();
         extensions.clear();
         mailbox.close();

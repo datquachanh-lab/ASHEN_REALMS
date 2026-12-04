@@ -103,7 +103,9 @@ public final class PlayerConnectionListener implements Listener {
 
                         combat.skillLoaded(key,skillLife);
                         CharacterData data = result.characterData();
-                        if (data != null && data.hasRace()) combat.aliveJoin(online, key);
+                        if (data != null && data.hasRace() && combat.completeAliveJoin(online, key)) {
+                            combat.notifyHudReady(skillLife);
+                        }
                         if (result.outcome() == JoinOutcome.NEW_PLAYER_PRE_RACE || data == null || !data.hasRace()) {
                             online.sendMessage(MessageUtils.info(
                                     "Chào mừng đến với ASHEN REALMS: THE ETERNAL TOWER! Hãy chọn Chủng tộc của bạn."));

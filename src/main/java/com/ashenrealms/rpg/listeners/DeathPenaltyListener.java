@@ -23,6 +23,7 @@ public final class DeathPenaltyListener implements Listener {
 
     void lethal(SessionKey key, boolean exempt) {
         if (!claims.claim(key, exempt)) return;
+        if (combat.hud != null) combat.hud.onLifePendingDeath(key);
         Player p = combat.plugin.getServer().getPlayer(key.uuid());
         if (p == null || !p.isOnline() || p.isDead() || !combat.life.current(key)) return;
         routing.add(key.uuid());
@@ -36,6 +37,7 @@ public final class DeathPenaltyListener implements Listener {
         var last = p.getLastDamageCause();
         var policy = combat.policy(p, last == null ? null : CombatDamageListener.source(last));
         if (claims.claim(combat.key(p), policy.exempt() || policy.denied() || (last != null && last.isCancelled()))) {
+            if (combat.hud != null) combat.hud.onLifePendingDeath(combat.key(p));
             // Persist zero even when Paper delivered the first lethal signal before an RPG hit.
             combat.plugin.getResourceManager().applyLossUpToCurrent(p.getUniqueId(),
                     com.ashenrealms.rpg.resources.ResourceType.HP, Double.MAX_VALUE);
