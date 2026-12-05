@@ -8,12 +8,16 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Types;
+import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -21,6 +25,22 @@ import java.util.regex.Pattern;
  * JDBC repository for {@link CharacterData} using {@link PreparedStatement} and UUID primary keys.
  */
 public final class CharacterRepository {
+
+    public static final int DEFAULT_BATCH_CHUNK_SIZE = 50;
+
+    private final Clock clock;
+
+    public CharacterRepository() {
+        this(Clock.systemUTC());
+    }
+
+    public CharacterRepository(Clock clock) {
+        this.clock = Objects.requireNonNull(clock, "clock must not be null");
+    }
+
+    public Clock clock() {
+        return clock;
+    }
 
     private static final String SELECT_BY_UUID = """
             SELECT uuid, username, race, player_class, level, xp, current_floor,
@@ -123,20 +143,194 @@ public final class CharacterRepository {
     }
 
     public boolean update(Connection connection, CharacterData data) throws SQLException {
+        return updateWithUpdatedAt(connection, data, data.getUpdatedAt());
+    }
+
+    /**
+     * Persists a list of {@link CharacterData} snapshots in transactionally bounded chunks using
+     * {@link #DEFAULT_BATCH_CHUNK_SIZE}.
+     */
+    public BatchUpdateResult updateBatch(
+            Connection connection,
+            List<CharacterData> snapshots
+    ) throws SQLException {
+        return updateBatch(connection, snapshots, DEFAULT_BATCH_CHUNK_SIZE);
+    }
+
+    /**
+     * Persists a list of {@link CharacterData} snapshots in transactionally bounded chunks.
+     *
+     * <p>Each chunk executes inside an explicit transaction ({@code autoCommit = false}). If any row
+     * reports {@code 0} updated rows, {@link Statement#EXECUTE_FAILED}, or throws {@link SQLException},
+     * the chunk is rolled back cleanly and salvaged per-row via {@code updateWithUpdatedAt}.</p>
+     */
+    public BatchUpdateResult updateBatch(
+            Connection connection,
+            List<CharacterData> snapshots,
+            int chunkSize
+    ) throws SQLException {
+        return updateBatch(connection, snapshots, chunkSize, () -> false);
+    }
+
+    /**
+     * Persists a list of {@link CharacterData} snapshots in transactionally bounded chunks with
+     * an optional stop signal checked between chunks.
+     *
+     * <p>Each chunk executes inside an explicit transaction ({@code autoCommit = false}). If any row
+     * reports {@code 0} updated rows, {@link Statement#EXECUTE_FAILED}, or throws {@link SQLException},
+     * the chunk is rolled back cleanly and salvaged per-row via {@code updateWithUpdatedAt}. If
+     * {@code shouldStop} returns {@code true} before a chunk starts, all remaining snapshots are
+     * recorded as {@link BatchFailure.Reason#SQL_ERROR} so the caller can export them fail-closed.</p>
+     */
+    public BatchUpdateResult updateBatch(
+            Connection connection,
+            List<CharacterData> snapshots,
+            int chunkSize,
+            BooleanSupplier shouldStop
+    ) throws SQLException {
+        Objects.requireNonNull(connection, "connection must not be null");
+        Objects.requireNonNull(snapshots, "snapshots must not be null");
+        if (chunkSize < 1) {
+            throw new IllegalArgumentException("chunkSize must be >= 1");
+        }
+        if (snapshots.isEmpty()) {
+            return new BatchUpdateResult(0, List.of(), List.of());
+        }
+
+        long nowMillis = clock.millis();
+        List<CharacterData> committedSnapshots = new ArrayList<>(snapshots.size());
+        List<BatchFailure> failures = new ArrayList<>();
+
+        for (int start = 0; start < snapshots.size(); start += chunkSize) {
+            if (shouldStop != null && shouldStop.getAsBoolean()) {
+                SQLException stopEx = new SQLException("Batch update stopped before chunk at index " + start);
+                for (int i = start; i < snapshots.size(); i++) {
+                    failures.add(new BatchFailure(snapshots.get(i), BatchFailure.Reason.SQL_ERROR, stopEx));
+                }
+                break;
+            }
+            int end = Math.min(start + chunkSize, snapshots.size());
+            List<CharacterData> chunk = snapshots.subList(start, end);
+            executeChunk(connection, chunk, nowMillis, committedSnapshots, failures);
+        }
+
+        return new BatchUpdateResult(committedSnapshots.size(), committedSnapshots, failures);
+    }
+
+    private void executeChunk(
+            Connection connection,
+            List<CharacterData> chunk,
+            long nowMillis,
+            List<CharacterData> committedSnapshots,
+            List<BatchFailure> failures
+    ) throws SQLException {
+        boolean prevAutoCommit = connection.getAutoCommit();
+        connection.setAutoCommit(false);
+        try {
+            try (PreparedStatement stmt = connection.prepareStatement(UPDATE_PLAYER)) {
+                for (CharacterData row : chunk) {
+                    bindUpdateParameters(stmt, row, nowMillis);
+                    stmt.addBatch();
+                }
+                int[] counts = stmt.executeBatch();
+                verifyBatchCounts(counts, chunk.size());
+            }
+            connection.commit();
+            committedSnapshots.addAll(chunk);
+        } catch (SQLException ex) {
+            rollbackSafely(connection, ex);
+            fallbackPerRow(connection, chunk, nowMillis, committedSnapshots, failures);
+        } finally {
+            connection.setAutoCommit(prevAutoCommit);
+        }
+    }
+
+    private static void verifyBatchCounts(int[] counts, int expectedSize) throws SQLException {
+        if (counts == null || counts.length != expectedSize) {
+            throw new SQLException("Unexpected executeBatch count length: "
+                    + (counts == null ? "null" : counts.length) + " (expected " + expectedSize + ")");
+        }
+        for (int i = 0; i < counts.length; i++) {
+            int count = counts[i];
+            if (count > 0 || count == Statement.SUCCESS_NO_INFO) {
+                continue;
+            }
+            if (count == 0) {
+                throw new SQLException("Missing row during batch update at chunk index " + i);
+            }
+            if (count == Statement.EXECUTE_FAILED) {
+                throw new SQLException("Statement.EXECUTE_FAILED during batch update at chunk index " + i);
+            }
+            throw new SQLException("Unexpected batch update count " + count + " at chunk index " + i);
+        }
+    }
+
+    private static void rollbackSafely(Connection connection, SQLException primaryEx) {
+        try {
+            connection.rollback();
+        } catch (SQLException rollbackEx) {
+            primaryEx.addSuppressed(rollbackEx);
+        }
+    }
+
+    private void fallbackPerRow(
+            Connection connection,
+            List<CharacterData> chunk,
+            long nowMillis,
+            List<CharacterData> committedSnapshots,
+            List<BatchFailure> failures
+    ) {
+        try {
+            if (!connection.getAutoCommit()) {
+                connection.setAutoCommit(true);
+            }
+        } catch (SQLException autoCommitEx) {
+            for (CharacterData row : chunk) {
+                failures.add(new BatchFailure(row, BatchFailure.Reason.SQL_ERROR, autoCommitEx));
+            }
+            return;
+        }
+
+        for (CharacterData row : chunk) {
+            try {
+                if (updateWithUpdatedAt(connection, row, nowMillis)) {
+                    committedSnapshots.add(row);
+                } else {
+                    failures.add(new BatchFailure(row, BatchFailure.Reason.MISSING_ROW, null));
+                }
+            } catch (SQLException rowEx) {
+                failures.add(new BatchFailure(row, BatchFailure.Reason.SQL_ERROR, rowEx));
+            }
+        }
+    }
+
+    private boolean updateWithUpdatedAt(
+            Connection connection,
+            CharacterData data,
+            long updatedAtMillis
+    ) throws SQLException {
         try (PreparedStatement stmt = connection.prepareStatement(UPDATE_PLAYER)) {
-            stmt.setString(1, data.getUsername());
-            setNullableString(stmt, 2, data.getRace() != null ? data.getRace().getId() : null);
-            setNullableString(stmt, 3, data.getPlayerClass() != null ? data.getPlayerClass().getId() : null);
-            stmt.setInt(4, data.getLevel());
-            stmt.setLong(5, data.getXp());
-            stmt.setInt(6, data.getCurrentFloor());
-            stmt.setLong(7, data.getGold());
-            setNullableString(stmt, 8, data.getGuildId());
-            stmt.setInt(9, data.isTutorialCompleted() ? 1 : 0);
-            stmt.setLong(10, data.getUpdatedAt());
-            stmt.setString(11, data.getUuid().toString());
+            bindUpdateParameters(stmt, data, updatedAtMillis);
             return stmt.executeUpdate() > 0;
         }
+    }
+
+    private static void bindUpdateParameters(
+            PreparedStatement stmt,
+            CharacterData data,
+            long updatedAtMillis
+    ) throws SQLException {
+        stmt.setString(1, data.getUsername());
+        setNullableString(stmt, 2, data.getRace() != null ? data.getRace().getId() : null);
+        setNullableString(stmt, 3, data.getPlayerClass() != null ? data.getPlayerClass().getId() : null);
+        stmt.setInt(4, data.getLevel());
+        stmt.setLong(5, data.getXp());
+        stmt.setInt(6, data.getCurrentFloor());
+        stmt.setLong(7, data.getGold());
+        setNullableString(stmt, 8, data.getGuildId());
+        stmt.setInt(9, data.isTutorialCompleted() ? 1 : 0);
+        stmt.setLong(10, updatedAtMillis);
+        stmt.setString(11, data.getUuid().toString());
     }
 
     public boolean updateUsername(Connection connection, UUID uuid, String username) throws SQLException {

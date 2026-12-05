@@ -1,6 +1,7 @@
 package com.ashenrealms.rpg.character;
 
 import com.ashenrealms.rpg.classes.PlayerClass;
+import com.ashenrealms.rpg.database.BatchUpdateResult;
 import com.ashenrealms.rpg.database.CharacterRepository;
 import com.ashenrealms.rpg.database.DatabaseManager;
 import com.ashenrealms.rpg.race.Race;
@@ -14,6 +15,7 @@ import java.sql.SQLException;
 import java.sql.Connection;
 import com.ashenrealms.rpg.stats.StatManager;
 import static com.ashenrealms.rpg.character.XpResult.Status;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.time.Instant;
@@ -24,6 +26,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -47,6 +51,7 @@ public final class CharacterManager {
     private static final Set<DeathKey> acceptedDeaths = ConcurrentHashMap.newKeySet();
     private volatile StatManager statManager;
     private final XpCheckpoint checkpoint;
+    private volatile BooleanSupplier shutdownStopHook = () -> false;
 
     enum XpPhase { BEFORE_UPDATE, BEFORE_PUBLISH }
 
@@ -568,26 +573,42 @@ public final class CharacterManager {
         return flushForShutdown().flushSucceeded();
     }
 
+    void setShutdownStopHookForTest(BooleanSupplier hook) {
+        this.shutdownStopHook = hook != null ? hook : () -> false;
+    }
+
     public FlushResult flushForShutdown() {
         if (databaseManager.getShutdownState() != DatabaseManager.ShutdownState.FINAL_PERSISTENCE) {
             return FlushResult.failed(false);
         }
         List<CharacterData> snapshots = cache.values().stream().map(CharacterData::copy)
                 .sorted(Comparator.comparing(CharacterData::getUuid)).toList();
-        long now = Instant.now().toEpochMilli();
+        long now = repository.clock().millis();
         // Preserve the existing shutdown timestamp and export the exact bytes attempted for SQLite.
         snapshots.forEach(snapshot -> snapshot.setUpdatedAt(now));
+        boolean hasFailures = false;
         try {
             if (!snapshots.isEmpty()) {
-                databaseManager.executeSyncWithTimeout(conn -> {
-                    for (CharacterData snapshot : snapshots) {
-                        if (!repository.update(conn, snapshot)) throw new SQLException("Missing character " + snapshot.getUuid());
-                    }
-                    return null;
-                }, databaseManager.getShutdownLockTimeoutMillis());
+                long budgetMillis = Math.max(1L, databaseManager.getShutdownLockTimeoutMillis());
+                long deadlineNanos = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(budgetMillis);
+                BatchUpdateResult result = databaseManager.executeSyncWithTimeout(conn ->
+                        repository.updateBatch(
+                                conn,
+                                snapshots,
+                                CharacterRepository.DEFAULT_BATCH_CHUNK_SIZE,
+                                () -> Thread.currentThread().isInterrupted()
+                                        || System.nanoTime() - deadlineNanos >= 0L
+                                        || shutdownStopHook.getAsBoolean()
+                        ),
+                        budgetMillis
+                );
+                hasFailures = !result.failures().isEmpty();
             }
         } catch (SQLException | RuntimeException ex) {
             logError("Character shutdown flush failed", ex);
+            hasFailures = true;
+        }
+        if (hasFailures) {
             boolean exported = recovery != null;
             if (recovery != null) {
                 for (CharacterData snapshot : snapshots) {
