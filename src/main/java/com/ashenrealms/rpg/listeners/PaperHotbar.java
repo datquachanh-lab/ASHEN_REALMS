@@ -89,6 +89,7 @@ final class PaperHotbar {
             java.util.function.Function<SkillHotbar.Binding,Long> remainingNanosLookup
     ) {
         for(SkillHotbar.Binding b:bindings) {
+            if(b==null)continue;
             I stack=itemAt.apply(b.index());
             if(!matcher.test(stack,b))continue;
             int ticks=nanosToTicks(remainingNanosLookup.apply(b));

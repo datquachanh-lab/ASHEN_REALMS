@@ -1,8 +1,8 @@
 # WP06_06 · Sổ quyết định và chữ ký Owner
 
-**ASHEN REALMS · M2.2c · Revision 1.2 · 04/12/2026 · Hồ sơ thiết kế**
+**ASHEN REALMS · M2.2c · Revision 1.4 · 05/12/2026 · Hồ sơ thiết kế**
 
-**LOCKED** — các hợp đồng kế thừa và baseline WP05-S5 **590/590 PASS**. **APPROVED** — Owner ký đủ Q01–Q22 (03/12/2026) và `[x] WP06-S3 · quyền sandbox` (04/12/2026). `WP06-S1..S3` đã hoàn tất (`640/640 PASS`); sẵn sàng `WP06-S4` (2 client thật). **DEFERRED** — WP-03, chức năng đầy đủ M3–M6, deploy live và Git theo BASE-08 B. Quy tắc JAR WP05-S5-EX-01 và ba hash mốc S5 nằm ở mục 1. [Kiểm toán nguồn và API hiện hành](WP06_00_LOCKED_DECISIONS_AND_DESIGN_AUDIT.md)
+**LOCKED** — các hợp đồng kế thừa và baseline WP05-S5 **590/590 PASS**. **APPROVED** — Owner ký đủ Q01–Q22 (03/12/2026), `[x] WP06-S3 · quyền sandbox` (04/12/2026), chốt `WP06-S4` (05/12/2026) và `[x] WP06-S5 · quyền đóng gói riêng` (05/12/2026). **`WP06-S1..S5 COMPLETE`** (`640/640 PASS`, `14/14` QA `PASS`, ứng viên `target/AshenRPG.jar` `SHA-256: 943906976370BBEC87E2765ECBA735C30C9D67D1DF658929D620687DF6AA24DA`). **DEFERRED** — WP-03, chức năng đầy đủ M3–M6, deploy live và Git theo BASE-08 B. Quy tắc JAR WP05-S5-EX-01 và ba hash mốc S5 nằm ở mục 1. [Kiểm toán nguồn và API hiện hành](WP06_00_LOCKED_DECISIONS_AND_DESIGN_AUDIT.md)
 
 ## 1. Hợp đồng kế thừa · LOCKED
 
@@ -69,13 +69,15 @@ Owner duyệt trọn gói thiết kế S1–S4 ngày 03/12/2026. Dấu [x] ghi l
 | [x] WP06-S3 · quyền sandbox | Dựng và chạy Paper 1.21.4 cô lập tại `.runtime_sandbox/wp06_20261204_124541`, cổng `127.0.0.1:25568`, staging JAR `.runtime_sandbox/staging_20261204_124439/AshenRPG-wp06-s3-staging.jar` (`SHA-256: 0EEE735949AEF8D267C420B7FB749A60178787AF3187DC6011F6139DF4B286B1`) | Owner · 04/12/2026 |
 | [x] WP06-S4 | 2 quyết định Q19, Q22 cho kế hoạch nghiệm thu bốn nhóm với hai client thật | Owner · 03/12/2026 |
 | [x] Ký trọn gói thiết kế S1–S4 | 22/22 APPROVED. Mở thực thi WP06-S1. | Owner · 03/12/2026 |
-| [ ] WP06-S5 · quyền đóng gói riêng | 01 lượt mvn clean package khi S1–S4 đã đạt | __________ |
+| [x] WP06-S5 · quyền đóng gói riêng | 01/01 lượt `mvn clean package` ngày `05/12/2026` → `target/AshenRPG.jar` (`14,968,870` bytes, `SHA-256: 943906976370BBEC87E2765ECBA735C30C9D67D1DF658929D620687DF6AA24DA`) | Owner · 05/12/2026 |
 
 **Deploy live / Git = DEFERRED (BASE-08 B).** Owner mở thực thi WP06-S1. Quyền chạy sandbox S3 chờ sau S2; quyền đóng gói S5 chờ sau S4.
 
 - **Trạng thái thực thi `WP06-S1` (04/12/2026):** **`WP06-S1 COMPLETE`** (`590 + 39 = 629 PASS`, `0 failures, 0 errors, 0 skipped`, `0` vi phạm static boundary, `3/3` protected artifacts khớp SHA-256). Xem chi tiết tại [WP06_S1_IMPLEMENTATION_REPORT.md](WP06_S1_IMPLEMENTATION_REPORT.md).
 - **Trạng thái thực thi `WP06-S2` (04/12/2026):** **`WP06-S2 COMPLETE`** (`629 + 8 = 637 PASS`, `0 failures, 0 errors, 0 skipped`, `10/14` kịch bản `WP06-QA-01..10` đạt `PASS`, `0` vi phạm static boundary, `3/3` protected artifacts khớp SHA-256). Xem chi tiết tại [WP06_S2_IMPLEMENTATION_REPORT.md](WP06_S2_IMPLEMENTATION_REPORT.md).
-- **Trạng thái thực thi `WP06-S3` (04/12/2026):** **`WP06-S3 COMPLETE`** (`637 + 3 = 640 PASS`, `2` vòng headless Paper 1.21.4 sạch `exit code 0`, telemetry `SIMULATED` đạt ngưỡng `Q21 A`, `WP06-QA-11 PASS`, `WP06-QA-12 PARTIAL` chờ S4 đo kết nối thật, `3/3` protected artifacts khớp SHA-256). Xem chi tiết tại [WP06_S3_RUNTIME_REPORT.md](WP06_S3_RUNTIME_REPORT.md). Chờ S4 (2 client thật) và `[ ] WP06-S5 · quyền đóng gói riêng`.
+- **Trạng thái thực thi `WP06-S3` (04/12/2026):** **`WP06-S3 COMPLETE`** (`637 + 3 = 640 PASS`, `2` vòng headless Paper 1.21.4 sạch `exit code 0`, telemetry `SIMULATED` đạt ngưỡng `Q21 A`, `WP06-QA-11 PASS`, `WP06-QA-12 PARTIAL` chờ S4 đo kết nối thật, `3/3` protected artifacts khớp SHA-256). Xem chi tiết tại [WP06_S3_RUNTIME_REPORT.md](WP06_S3_RUNTIME_REPORT.md).
+- **Trạng thái thực thi `WP06-S4` (05/12/2026):** **`WP06-S4 COMPLETE`** (Owner xác nhận live test `PASS` & miễn trừ ảnh chụp ngày `05/12/2026`; vá triệt để NPE `PaperHotbar.syncCooldowns`, log cuối `s4_server_20261205_231900.log` đạt **`0` Exception/Error**, **`640/640 PASS`**, **`14/14` QA `PASS`**, `3/3` protected artifacts khớp SHA-256). Xem chi tiết tại [WP06_S4_LIVE_VERIFICATION_REPORT.md](WP06_S4_LIVE_VERIFICATION_REPORT.md).
+- **Trạng thái thực thi `WP06-S5` (05/12/2026):** **`WP06-S5 COMPLETE`** (`1/1` lượt `mvn clean package`, `exit code 0`, **`640/640 PASS`**, `0` class từ `target/test-classes`, `546/546` ZIP CRC OK, `target/AshenRPG.jar` `14,968,870` bytes `SHA-256: 943906976370BBEC87E2765ECBA735C30C9D67D1DF658929D620687DF6AA24DA`, `server/plugins/AshenRPG.jar` & DB test bất biến, `BASE-08 B` deploy live & Git tiếp tục DEFERRED). Xem chi tiết tại [WP06_S5_PACKAGING_REPORT.md](WP06_S5_PACKAGING_REPORT.md).
 
 ### Chi tiết định lượng đi kèm chữ ký · 03/12/2026
 

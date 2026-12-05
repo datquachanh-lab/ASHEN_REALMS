@@ -166,9 +166,13 @@ class VanillaIsolationAndCooldownTest extends PaperBridgeHarness {
         assertEquals(30, groupTicks.get(hotbar.cooldownGroup("shield_bash")));
         assertEquals(0, groupTicks.getOrDefault(hotbar.cooldownGroup("iron_wall"), 0));
 
-        // Stagger fizzle 2.0s -> 40 ticks on iron_wall; shield_bash expired -> 0
+        // Stagger fizzle 2.0s -> 40 ticks on iron_wall; shield_bash expired -> 0; null slot in plan is safely skipped
+        List<SkillHotbar.Binding> withNullSlot = new java.util.ArrayList<>();
+        withNullSlot.add(null);
+        withNullSlot.add(b1);
+        withNullSlot.add(b2);
         PaperHotbar.syncCooldowns(
-                List.of(b1, b2),
+                withNullSlot,
                 slots::get,
                 (icon, binding) -> icon != null && hotbar.authentic(icon.pdc(), binding),
                 icon -> groupTicks.getOrDefault(icon.group(), 0),
