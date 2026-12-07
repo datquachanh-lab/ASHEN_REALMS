@@ -1,0 +1,202 @@
+{
+  "revision": "R5.4.3",
+  "artistic_non_regression_shots": [
+    "R543_FRONT_FACE.png",
+    "R543_THREE_QUARTER_FACE.png",
+    "R543_LEFT_SIDE.png",
+    "R543_RIGHT_SIDE.png",
+    "R543_BACK_HAIR.png",
+    "R543_ELEVATED_VIEW.png",
+    "R543_FULLBODY_FRONT.png",
+    "R543_FULLBODY_THREE_QUARTER.png",
+    "R543_GAMEPLAY_DISTANCE.png"
+  ],
+  "equipment_and_isolation_shots": [
+    "R543_TRACKER_ISOLATION.png",
+    "R543_SCOPED_CLEANUP_ISOLATION.png",
+    "R543_HELMET_T1_FRONT.png",
+    "R543_HELMET_T7_FRONT.png",
+    "R543_HELMET_REMOVED.png",
+    "R543_FIRST_PERSON_VISIBLE_CHECK.png"
+  ],
+  "videos": [
+    "R543_HELMET_TOGGLE.mp4",
+    "R543_CANONICAL_TURN.mp4",
+    "R543_PLAYER_LOCOMOTION.mp4",
+    "R543_ANIMATION_PRIORITY.mp4",
+    "R543_TRACKER_LIFECYCLE.mp4",
+    "R543_CAMERA_TRANSITION.mp4"
+  ],
+  "tracker_isolation": {
+    "npc_a": "[R5ARMOR] entity=a09b8b58-f41d-4547-9dd0-b0a75b954259 equipped=[helmet_t1, chest_t1, leggings_t1, boots_t1] hideHead=false",
+    "npc_b": "[R5ARMOR] entity=6db6e53a-2537-4627-ac60-cd2a1dcde7d1 equipped=[helmet_t7] hideHead=false",
+    "npc_c": "[R5ARMOR] entity=362dc894-99c9-4358-8cba-a0485d709761 equipped=[] hideHead=false"
+  },
+  "scoped_cleanup_isolation": {
+    "before_clear": "[R5NPC] owned={owned_guard=95905a9f-9e78-43b0-9b78-b02dee603afd} unowned={unowned_bm=ac52ca2f-31b2-47c0-bb5c-d5e5a4d00617, unowned_vanilla=bbdafe70-d159-49c0-b341-8fb194f4e56a}",
+    "clear_output": "[R5CLEAR] strictlyScopedOwnedRemoved=1 (was 1) unownedTrackersPreserved=2",
+    "after_clear": "[R5NPC] owned={} unowned={unowned_bm=ac52ca2f-31b2-47c0-bb5c-d5e5a4d00617, unowned_vanilla=bbdafe70-d159-49c0-b341-8fb194f4e56a}",
+    "unowned_bm_state_after_clear": "[R5STATE] entity=ac52ca2f-31b2-47c0-bb5c-d5e5a4d00617 owned=false equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]"
+  },
+  "canonical_turn": {
+    "base_model": "",
+    "dynamic_armor_t1": ""
+  },
+  "helmet_matrix": [
+    {
+      "state": "no_helmet",
+      "resp": "[R5ARMOR] entity=a3339adb-8d11-42bb-9b28-24ce6b2a9d4f equipped=[] hideHead=false"
+    },
+    {
+      "state": "equip_t1",
+      "resp": "[R5ARMOR] entity=a3339adb-8d11-42bb-9b28-24ce6b2a9d4f equipped=[helmet_t1] hideHead=false"
+    },
+    {
+      "state": "equip_t7",
+      "resp": "[R5ARMOR] entity=a3339adb-8d11-42bb-9b28-24ce6b2a9d4f equipped=[helmet_t7] hideHead=false"
+    }
+  ],
+  "camera_equipment_tests": [
+    "[R5CAM] hidehead=true recomputedTrackers=1 equippedPreserved=[helmet_t7]",
+    "[R5CAM] hidehead=false recomputedTrackers=1 equippedPreserved=[helmet_t7]",
+    "[R5ARMOR] entity=a3339adb-8d11-42bb-9b28-24ce6b2a9d4f equipped=[] hideHead=false"
+  ],
+  "locomotion": [
+    {
+      "action": "idle_start",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 0.0,
+      "frames": 5,
+      "roi_mad": 9.643,
+      "before": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]",
+      "after": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]"
+    },
+    {
+      "action": "walk_W",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 4.92,
+      "frames": 10,
+      "roi_mad": 9.957,
+      "before": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(0.50,-60.00,8.12) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]",
+      "after": "[R5STATE] AshenTester1 pos=(0.50,-60.00,10.92) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]"
+    },
+    {
+      "action": "walk_A_D",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 3.2,
+      "frames": 7,
+      "roi_mad": 11.968,
+      "before": "[R5STATE] AshenTester1 pos=(0.50,-60.00,10.94) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(1.33,-60.00,10.96) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]",
+      "after": "[R5STATE] AshenTester1 pos=(3.70,-60.00,10.96) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]"
+    },
+    {
+      "action": "sprint_Ctrl_W",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 6.14,
+      "frames": 10,
+      "roi_mad": 13.287,
+      "before": "[R5STATE] AshenTester1 pos=(3.70,-60.00,10.96) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-60.00,13.43) sprint=true sneak=false onGround=true vy=-0.08 ctrl=run override=null bmRunning=run(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=run(LOOP))]",
+      "after": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.10) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]"
+    },
+    {
+      "action": "stop_sprint_idle",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 0.03,
+      "frames": 6,
+      "roi_mad": 9.891,
+      "before": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.10) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.13) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]",
+      "after": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.13) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]"
+    },
+    {
+      "action": "jump_fall_land",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 0.0,
+      "frames": 9,
+      "roi_mad": 12.9,
+      "before": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.13) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-58.98,17.13) sprint=false sneak=false onGround=false vy=-0.15 ctrl=fall override=null bmRunning=fall(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=fall(LOOP))]",
+      "after": "[R5STATE] AshenTester1 pos=(3.73,-59.88,17.13) sprint=false sneak=false onGround=false vy=-0.37 ctrl=fall override=null bmRunning=fall(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=fall(LOOP))]"
+    },
+    {
+      "action": "sneak_stationary",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 0.0,
+      "frames": 6,
+      "roi_mad": 11.332,
+      "before": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.13) sprint=false sneak=false onGround=true vy=-0.08 ctrl=fall override=null bmRunning=fall(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=fall(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.13) sprint=false sneak=true onGround=true vy=-0.08 ctrl= override=landing bmRunning=landing(PLAY_ONCE) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=landing(PLAY_ONCE))]",
+      "after": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.13) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]"
+    },
+    {
+      "action": "sneak_moving_W",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 1.43,
+      "frames": 9,
+      "roi_mad": 8.812,
+      "before": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.13) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-60.00,17.85) sprint=false sneak=true onGround=true vy=-0.08 ctrl=sneak override=null bmRunning=sneak(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=sneak(LOOP))]",
+      "after": "[R5STATE] AshenTester1 pos=(3.73,-60.00,18.56) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]"
+    },
+    {
+      "action": "idle_restored",
+      "attempts": 1,
+      "fg_verified": true,
+      "horiz_disp": 0.0,
+      "frames": 6,
+      "roi_mad": 10.47,
+      "before": "[R5STATE] AshenTester1 pos=(3.73,-60.00,18.57) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-60.00,18.57) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]",
+      "after": "[R5STATE] AshenTester1 pos=(3.73,-60.00,18.57) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]"
+    }
+  ],
+  "animation_priority": [
+    {
+      "case": "walk_plus_rpg_skill",
+      "req_skill": "[R5ANIM] request clip=rpg_skill durMs=900 acceptedTrackers=1 prio=2",
+      "req_dash_rejected": "[R5ANIM] request clip=dash durMs=500 acceptedTrackers=0 prio=3",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-60.00,19.61) sprint=false sneak=false onGround=true vy=-0.08 ctrl= override=rpg_skill bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]",
+      "after_expire": "[R5STATE] AshenTester1 pos=(3.73,-60.00,25.26) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]"
+    },
+    {
+      "case": "equip_interact",
+      "req": "[R5ANIM] request clip=equip_interact durMs=700 acceptedTrackers=1 prio=4",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-60.00,25.26) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=equip_interact bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]"
+    },
+    {
+      "case": "dash",
+      "req": "[R5ANIM] request clip=dash durMs=600 acceptedTrackers=1 prio=3",
+      "during": "[R5STATE] AshenTester1 pos=(3.73,-60.00,25.26) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=dash bmRunning=idle(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=idle(LOOP))]"
+    },
+    {
+      "case": "defeat_blocks_walk",
+      "during_walk": "[R5STATE] AshenTester1 pos=(3.73,-60.00,26.52) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=defeat bmRunning=defeat(HOLD_ON_LAST) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=defeat(HOLD_ON_LAST))]",
+      "after_stop": "[R5STATE] AshenTester1 pos=(3.73,-60.00,31.08) sprint=false sneak=false onGround=true vy=-0.08 ctrl=walk override=null bmRunning=walk(LOOP) equipped=[] trackers=[human_male_r542(closed=false,hide=false,arm=walk(LOOP))]"
+    }
+  ],
+  "lifecycle_tests": {
+    "after_replace_state": "[R5STATE] AshenTester1 pos=(3.73,-60.00,31.08) sprint=false sneak=false onGround=true vy=-0.08 ctrl=idle override=null bmRunning=idle(LOOP) equipped=[helmet_t1] trackers=[human_male_r542_dynamic_armor(closed=false,hide=false,arm=idle(LOOP))]",
+    "after_replace_armor": "[R5ARMOR] entity=c7f9d343-b29f-3ace-8933-77b48e5cbc0d equipped=[helmet_t1] hideHead=false"
+  },
+  "stress_test": {
+    "command_output": "[R5STRESS] Completed 100/100 rapid create/animate/close cycles in 179ms (avg 1.79ms/cycle). TrackedRemaining=0",
+    "perf_telemetry": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.59ms | Heap=376/2048MB | Registries=0 | Trackers=0 | Bones=0 | WorldEntities=1 | OwnedNpcs=0 | CB_exec=4 | CB_staleRej=64 | CB_threads=[BetterModel-Worker-4, BetterModel-Worker-17, BetterModel-Worker-3, BetterModel-Worker-11]"
+  },
+  "performance": {
+    "0_models": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.61ms | Heap=377/2048MB | Registries=0 | Trackers=0 | Bones=0 | WorldEntities=1 | OwnedNpcs=0 | CB_exec=4 | CB_staleRej=64 | CB_threads=[BetterModel-Worker-4, BetterModel-Worker-17, BetterModel-Worker-3, BetterModel-Worker-11]",
+    "1_model_r542": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.62ms | Heap=377/2048MB | Registries=1 | Trackers=1 | Bones=19 | WorldEntities=2 | OwnedNpcs=1 | CB_exec=4 | CB_staleRej=64 | CB_threads=[BetterModel-Worker-4, BetterModel-Worker-17, BetterModel-Worker-3, BetterModel-Worker-11]",
+    "14_models_r542": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.62ms | Heap=384/2048MB | Registries=14 | Trackers=14 | Bones=266 | WorldEntities=15 | OwnedNpcs=14 | CB_exec=4 | CB_staleRej=64 | CB_threads=[BetterModel-Worker-4, BetterModel-Worker-17, BetterModel-Worker-3, BetterModel-Worker-11]"
+  }
+}

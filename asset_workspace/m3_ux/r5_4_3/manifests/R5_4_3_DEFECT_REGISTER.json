@@ -1,0 +1,55 @@
+{
+  "revision": "R5.4.3",
+  "baseline_commit": "e142b904f7e1c7d27d69fe1e6cb4a89edae10756",
+  "defects": [
+    {
+      "id": "R543-AUDIT-01",
+      "title": "Animation priority and stale-override protection",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Wall-clock millis and inline string-based priority in R5.4.2 lacked centralized priority arbitration, monotonic clock guarantees, and clean override preemption."
+    },
+    {
+      "id": "R543-AUDIT-02",
+      "title": "Tracker identity and closed-tracker stale state",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "State maps keyed by Entity UUID alone collide or leak stale state when a Tracker is replaced or closed without pruning."
+    },
+    {
+      "id": "R543-AUDIT-03",
+      "title": "Strict cleanup ownership",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "summary": "/r5clear iterated global EntityTrackerRegistry.registries(), risking removal of unowned NPC or external trackers."
+    },
+    {
+      "id": "R543-AUDIT-04",
+      "title": "Equipment slot exclusivity",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "Direct TogglePart calls could show multiple mutually exclusive slot pieces simultaneously without slot exclusivity enforcement."
+    },
+    {
+      "id": "R543-AUDIT-05",
+      "title": "Camera and viewer visibility isolation",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "summary": "Head-hiding in first-person toggled global entity bone visibility instead of isolating base model, equipment, and entity-scoped debug layers, and BetterModel 2.2.0 has no per-viewer bone toggle."
+    },
+    {
+      "id": "R543-AUDIT-06",
+      "title": "Real locomotion & interruption runtime evidence closure",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "R5.4.2 walk_W and sneak_moving_W lacked verified coordinate displacement; all 11 locomotion/interruption cases require deterministic client evidence."
+    },
+    {
+      "id": "R543-AUDIT-07",
+      "title": "Animation callback thread-safety and lifecycle cancellation",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "summary": "BetterModel Tracker.animate Runnable executes on Tracker.EXECUTOR off-main thread; requires Bukkit main-thread marshaling and generation-token ownership."
+    }
+  ]
+}

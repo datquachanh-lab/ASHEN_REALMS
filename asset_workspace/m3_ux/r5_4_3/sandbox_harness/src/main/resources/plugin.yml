@@ -1,0 +1,36 @@
+name: AshenR5SandboxHarness
+version: 1.2.0-R5.4.3
+main: com.ashenrealms.r5harness.AshenR5SandboxHarness
+api-version: '1.21'
+depend: [BetterModel]
+commands:
+  r5cam:
+    description: R5.4.3 separated camera vs equipment visibility harness
+    usage: /r5cam <selfhide|hidehead|status> [on|off] [player|npc:<tag>]
+  r5armor:
+    description: R5.4.3 strict UUID-isolated dynamic armor & helmet-hair harness with slot exclusivity
+    usage: /r5armor <init|equip|unequip|status> [piece|all] [player|npc:<tag>]
+  r5npc:
+    description: R5.4.3 explicit sandbox test NPC registry with unowned isolation
+    usage: /r5npc <spawn <tag> <model>|spawn_unowned <tag> <model>|spawn_vanilla <tag>|remove <tag>|remove_unowned <tag>|list>
+  r5anim:
+    description: R5.4.3 animation priority & interruption test fixture
+    usage: /r5anim <play <clip> [durMs]|stop|status> [player]
+  r5perf:
+    description: Performance and callback telemetry snapshot
+    usage: /r5perf
+  r5exec:
+    description: Execute command as target player
+    usage: /r5exec <player> <command...>
+  r5slot:
+    description: Set target player held hotbar slot
+    usage: /r5slot <player> <0-8>
+  r5clear:
+    description: Strictly scoped cleanup of owned sandbox test entities/trackers only
+    usage: /r5clear
+  r5state:
+    description: Inspect player motion, controller state, and BetterModel runningAnimation
+    usage: /r5state [player|npc:<tag>]
+  r5stress:
+    description: Run tracker lifecycle and animation rapid-fire stress test
+    usage: /r5stress [cycles]
