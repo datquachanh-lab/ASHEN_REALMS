@@ -1,0 +1,108 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R3",
+  "auditor": "AGENT-12 (r3-final-auditor)",
+  "audit_verdict": "PASS_WITH_EVIDENCE",
+  "gate_status": "EXPORT_STATIC_QA: PASS | VISUAL_QA: PASS_WITH_EVIDENCE | CLIENT_TEST_PENDING | OWNER_VISUAL_ACCEPTANCE: PENDING_OWNER | 2 BLOCKED (VREF-HUD-BRONZE, VREF-BLACKSMITH-BRONZE)",
+  "checks": {
+    "1_originals_integrity": {
+      "status": "PASS",
+      "manifest_path": "asset_workspace/m3_ux/manifests/imported_assets_manifest.json",
+      "originals_dir": "asset_workspace/m3_ux/originals",
+      "manifest_entries": 76,
+      "disk_files": 76,
+      "sha256_matched": 76,
+      "mismatched": 0,
+      "missing": 0
+    },
+    "2_protected_baseline_hashes": {
+      "status": "PASS",
+      "git_head": "f150f0150af9f2dc9b4a08941d87527a7453716c",
+      "git_head_short_match": true,
+      "files": {
+        "target/AshenRPG.jar": {
+          "expected_sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "actual_sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "match": true
+        },
+        "server/plugins/AshenRPG.jar": {
+          "expected_sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "actual_sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "match": true
+        },
+        "test_runtime_server/plugins/AshenRPG/ashen_realms.db": {
+          "expected_sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "actual_sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "match": true
+        }
+      }
+    },
+    "3_src_and_r1_r2_preservation": {
+      "status": "PASS",
+      "src_file_count": 271,
+      "src_latest_mtime": "2026-12-06T08:47:39.190150",
+      "src_note": "Pre-existing M3 working-tree modifications in git status predating R3; zero R3 edits to src/.",
+      "r1_r2_preserved": {
+        "design_workspace/M3_UX_COMPLETION/archive_r1": true,
+        "ASHEN_REALMS_M3_UX_S0_VISUAL_REVIEW.zip": true,
+        "asset_workspace/m3_ux/exports/ASHEN_REALMS_M3_UX_S0_PROTOTYPE_PACK.zip": true
+      }
+    },
+    "4_r3_documentation_and_manifest": {
+      "status": "PASS",
+      "reports_dir": "design_workspace/M3_UX_COMPLETION",
+      "r3_reports_range": "M3_UX_57..M3_UX_75",
+      "r3_reports_count": 19,
+      "h1_alignment_mismatches": 0,
+      "document_manifest_path": "design_workspace/M3_UX_COMPLETION/DOCUMENT_MANIFEST.json",
+      "document_manifest_revision": "R3",
+      "document_manifest_total_docs": 39,
+      "document_manifest_mismatches": 0
+    },
+    "5_r3_zip_archives": {
+      "status": "PASS",
+      "archives": {
+        "ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK.zip": {
+          "bytes": 642142,
+          "entries": 254,
+          "testzip": null,
+          "sha256": "FC4CE5BCF23723909AFBE1FB93741629993DCC2D78460BFDF0333B12CC4645E7"
+        },
+        "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK.zip": {
+          "bytes": 7086,
+          "entries": 8,
+          "testzip": null,
+          "sha256": "02FD12FAE394935C6E25D2D23C78BC25E06A27E421EECE40222718453227CF5B"
+        },
+        "ASHEN_REALMS_M3_UX_S0_R3_VISUAL_REVIEW.zip": {
+          "bytes": 40567533,
+          "entries": 171,
+          "testzip": null,
+          "sha256": "9F3E215AA4DE72ABBB7498009853AD3BB9B811EFCA16750504698DC6B35E0F61"
+        }
+      }
+    },
+    "6_r3_gallery_integrity": {
+      "status": "PASS",
+      "gallery_path": "R3_GALLERY/index.html",
+      "total_asset_refs": 208,
+      "unique_asset_refs": 141,
+      "broken_paths": 0,
+      "absolute_paths": 0,
+      "non_relative_refs": 0,
+      "required_filters_count": 10,
+      "missing_filters": 0
+    },
+    "7_honesty_and_gate_compliance": {
+      "status": "PASS",
+      "scanned_files_count": 24,
+      "forbidden_claims_found": {
+        "OWNER_APPROVED": 0,
+        "GAME_READY": 0,
+        "CLIENT_TEST_PASS": 0
+      },
+      "client_test_status": "CLIENT_TEST_PENDING",
+      "owner_acceptance_status": "PENDING_OWNER"
+    }
+  }
+}

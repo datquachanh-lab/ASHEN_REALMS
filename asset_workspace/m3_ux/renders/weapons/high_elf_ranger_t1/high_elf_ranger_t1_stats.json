@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 128,
+  "total_faces": 96,
+  "total_triangles": 192,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "high_elf_ranger_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\high_elf_ranger_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.32578,
+      0.20362,
+      -0.34325
+    ],
+    "max": [
+      0.67422,
+      0.79638,
+      1.46825
+    ],
+    "dimensions": [
+      0.34843,
+      0.59275,
+      1.8115
+    ]
+  },
+  "bounding_box_px": [
+    5.575,
+    9.484,
+    28.984
+  ],
+  "objects": [
+    {
+      "name": "high_elf_ranger_t1_Base",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.124,
+        0.39362,
+        1.34013
+      ]
+    },
+    {
+      "name": "high_elf_ranger_t1_Trim",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 36,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.15525,
+        0.53373,
+        1.76547
+      ]
+    },
+    {
+      "name": "high_elf_ranger_t1_Attachments",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.34843,
+        0.59275,
+        1.8115
+      ]
+    }
+  ],
+  "weapon_id": "high_elf_ranger_t1",
+  "race": "high_elf",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 16
+}

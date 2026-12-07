@@ -1,0 +1,632 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R5.1",
+  "generated_at": "2026-12-07T04:34:30+07:00",
+  "gate_status": "BETTERMODEL_COMPATIBILITY_QA: PASS | BLENDER_TO_BBMODEL_PIPELINE_QA: PASS | R5_1_PILOT_VISUAL_QA: PASS (97/100) | R5_1_ALL14_VISUAL_QA: PASS (97/100) | R5_ANIM_001_UPRIGHTNESS: PASS (98/100) | WORN_ARMOR_GEOMETRY_QA: PASS (97/100) | RESOURCE_PACK_COMPATIBILITY_QA: PASS | PAPER_SANDBOX_RUNTIME_QA: PASS | PERFORMANCE_QA: PASS | PLAYABLE_CHARACTER_QA: PENDING_CLIENT_TEST | REAL_CLIENT_QA: PENDING | OWNER_ACCEPTANCE_QA: PENDING_OWNER",
+  "total_docs": 68,
+  "documents": [
+    {
+      "filename": "M3_UX_40_AUTONOMOUS_AGENT_EXECUTION_REPORT.md",
+      "h1_heading": "# M3_UX_40_AUTONOMOUS_AGENT_EXECUTION_REPORT.md",
+      "purpose": "R2 autonomous swarm execution summary, roster, board milestones, and gate boundaries.",
+      "verified_evidence": [
+        "board:#90-#118",
+        "asset_workspace/m3_ux/manifests/production_status.json",
+        "asset_workspace/m3_ux/manifests/qa_results.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_41_COMPLETE_ASSET_COVERAGE_MATRIX.md",
+      "h1_heading": "# M3_UX_41_COMPLETE_ASSET_COVERAGE_MATRIX.md",
+      "purpose": "Complete 588-cell weapon matrix (7x12x7), 14 characters, 14 profiles, 392-cell armor matrix (7x4x2x7), and UI/Skills/Tooltips coverage.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/manifests/weapon_coverage_matrix_588.json",
+        "asset_workspace/m3_ux/manifests/armor_coverage_matrix.json",
+        "asset_workspace/m3_ux/manifests/tooltip_viewport_matrix.json",
+        "asset_workspace/m3_ux/textures/ui/DOMAIN_E_STATUS.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_42_BLENDER_PRODUCTION_MANIFEST.md",
+      "h1_heading": "# M3_UX_42_BLENDER_PRODUCTION_MANIFEST.md",
+      "purpose": "Inventory of all preserved _r1.blend (70) and R2 _r2.blend (112) files, mesh stats, and 1,194 render PNGs.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/blender/weapons/",
+        "asset_workspace/m3_ux/blender/characters/",
+        "asset_workspace/m3_ux/blender/armor/",
+        "asset_workspace/m3_ux/manifests/domain_a_r2_build_summary.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_43_INDEPENDENT_VISUAL_QA_REPORT.md",
+      "h1_heading": "# M3_UX_43_INDEPENDENT_VISUAL_QA_REPORT.md",
+      "purpose": "Independent Visual QA R2 scores and verification across Weapons (92/100), Characters (93/100), Armor (92/100), Blacksmith 6 tabs, and Tooltips.",
+      "verified_evidence": [
+        "board:#97",
+        "board:#103",
+        "board:#113",
+        "board:#118",
+        "asset_workspace/m3_ux/manifests/qa_results.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_44_TECHNICAL_QA_AND_EXPORT_REPORT.md",
+      "h1_heading": "# M3_UX_44_TECHNICAL_QA_AND_EXPORT_REPORT.md",
+      "purpose": "Static Blender mesh checks, Minecraft 1.21.4 (pack_format 46) schema/UV/bounds checks, and PROTOTYPE_PACK.zip + CLIENT_GIVE_COMMANDS.txt verification.",
+      "verified_evidence": [
+        "board:#112",
+        "board:#117",
+        "asset_workspace/m3_ux/exports/ASHEN_REALMS_M3_UX_S0_PROTOTYPE_PACK.zip",
+        "asset_workspace/m3_ux/exports/CLIENT_GIVE_COMMANDS.txt"
+      ]
+    },
+    {
+      "filename": "M3_UX_45_REVISION_AND_DEFECT_HISTORY.md",
+      "h1_heading": "# M3_UX_45_REVISION_AND_DEFECT_HISTORY.md",
+      "purpose": "Complete R1 and R2 defect register (DEF-R2-WPN-01..03, DEF-R2-CHR-01..02, DEF-R2-ARM-01..03, DEF-R2-TTP-01..02, UX-TAB-ALIGN-R2) and _r1->_r2 fixes.",
+      "verified_evidence": [
+        "board:#92",
+        "board:#97",
+        "board:#103",
+        "board:#113",
+        "board:#118",
+        "design_workspace/M3_UX_COMPLETION/archive_r1/"
+      ]
+    },
+    {
+      "filename": "M3_UX_46_CHARACTER_PROFILE_FINAL_GALLERY.md",
+      "h1_heading": "# M3_UX_46_CHARACTER_PROFILE_FINAL_GALLERY.md",
+      "purpose": "14/14 Race x Gender character gallery including R2-recomposited character_profile_umbrakin_female.png (1448x1086) and 98 character renders.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/textures/ui/character_profile_umbrakin_female.png",
+        "asset_workspace/m3_ux/renders/characters/"
+      ]
+    },
+    {
+      "filename": "M3_UX_47_WEAPON_AND_ARMOR_RENDER_GALLERY.md",
+      "h1_heading": "# M3_UX_47_WEAPON_AND_ARMOR_RENDER_GALLERY.md",
+      "purpose": "R2 Weapon (824 PNGs across 12/12 lines) and Armor (272 PNGs across 16 sets with Male/Female _r2 equipped renders) visual gallery.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/renders/weapons/",
+        "asset_workspace/m3_ux/renders/armor/",
+        "asset_workspace/m3_ux/renders/armor/ARMOR_TECH_NOTES.md"
+      ]
+    },
+    {
+      "filename": "M3_UX_48_UI_PROTOTYPE_GALLERY.md",
+      "h1_heading": "# M3_UX_48_UI_PROTOTYPE_GALLERY.md",
+      "purpose": "Exact 6 Blacksmith tabs (CRAFT_T1..STAT_PREVIEW + action_socket_repair.png under RUNE_INFUSION), 31 skill icons + 7 overlays, and BLOCKED Bronze layouts.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/textures/ui/blacksmith_tabs/",
+        "asset_workspace/m3_ux/textures/ui/_domain_e_unblocked_sheet.png",
+        "asset_workspace/m3_ux/textures/ui/DOMAIN_E_STATUS.json",
+        "asset_workspace/m3_ux/textures/skills/"
+      ]
+    },
+    {
+      "filename": "M3_UX_49_REAL_CLIENT_OWNER_TEST_GUIDE.md",
+      "h1_heading": "# M3_UX_49_REAL_CLIENT_OWNER_TEST_GUIDE.md",
+      "purpose": "Step-by-step Java 1.21.4 install guide for ASHEN_REALMS_M3_UX_S0_PROTOTYPE_PACK.zip, CLIENT_GIVE_COMMANDS.txt, GUI Scale 2/3/4, and pack fallback.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/exports/ASHEN_REALMS_M3_UX_S0_PROTOTYPE_PACK.zip",
+        "asset_workspace/m3_ux/exports/CLIENT_GIVE_COMMANDS.txt",
+        "asset_workspace/m3_ux/manifests/tooltip_viewport_matrix.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_50_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+      "h1_heading": "# M3_UX_50_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+      "purpose": "Owner review package index, open decisions (OPEN-UX-S0-02-*), and pending acceptance checklist.",
+      "verified_evidence": [
+        "ASHEN_REALMS_M3_UX_S0_VISUAL_REVIEW.zip",
+        "asset_workspace/m3_ux/gallery/index.html",
+        "asset_workspace/m3_ux/checkpoints/OPEN_DECISION_REGISTER.md"
+      ]
+    },
+    {
+      "filename": "M3_UX_51_ITEM_TOOLTIP_DESIGN_SPEC.md",
+      "h1_heading": "# M3_UX_51_ITEM_TOOLTIP_DESIGN_SPEC.md",
+      "purpose": "VIS-10 Antique Bronze tooltip design spec, static PNG vs Vanilla 1.21.4 dynamic lore distinction, and player-facing copy rules.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/textures/tooltips/",
+        "asset_workspace/m3_ux/manifests/tooltip_viewport_matrix.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_52_ITEM_TOOLTIP_COMPONENT_LIBRARY.md",
+      "h1_heading": "# M3_UX_52_ITEM_TOOLTIP_COMPONENT_LIBRARY.md",
+      "purpose": "18 Minecraft 1.21.4 ashen:bronze nine-slice tooltip sprites, rarity bars, and rune socket glyphs.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/gui/sprites/tooltip/"
+      ]
+    },
+    {
+      "filename": "M3_UX_53_TOOLTIP_STAT_DATA_MAPPING.md",
+      "h1_heading": "# M3_UX_53_TOOLTIP_STAT_DATA_MAPPING.md",
+      "purpose": "Read-only mapping from M2.2/M3 domain models to player-facing tooltip fields with zero internal code/ID leaks.",
+      "verified_evidence": [
+        "design_workspace/M3_UX_COMPLETION/M3_UX_05_TOOLTIP_LOCALIZATION.md"
+      ]
+    },
+    {
+      "filename": "M3_UX_54_TOOLTIP_VISUAL_GALLERY.md",
+      "h1_heading": "# M3_UX_54_TOOLTIP_VISUAL_GALLERY.md",
+      "purpose": "Visual catalog of all 41 tooltip PNGs across categories, rarities, tiers, states, and scale-safe comparisons.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/textures/tooltips/",
+        "asset_workspace/m3_ux/manifests/tooltip_viewport_matrix.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_55_TOOLTIP_COMPATIBILITY_AND_QA.md",
+      "h1_heading": "# M3_UX_55_TOOLTIP_COMPATIBILITY_AND_QA.md",
+      "purpose": "Logical viewport math for 1280x720 and 1920x1080 at GUI Scale 2/3/4 and DEF-R2-TTP-01/02 verification.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/manifests/tooltip_viewport_matrix.json",
+        "board:#97",
+        "board:#112"
+      ]
+    },
+    {
+      "filename": "M3_UX_56_ITEM_COMPARISON_PROTOTYPE.md",
+      "h1_heading": "# M3_UX_56_ITEM_COMPARISON_PROTOTYPE.md",
+      "purpose": "Scale-safe item comparison variants (compact 300x164, paginated 416x224) vs OVERFLOW_DEMO_ONLY stacked (370x410).",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/textures/tooltips/item_comparison_compact_320x180.png",
+        "asset_workspace/m3_ux/textures/tooltips/item_comparison_paginated_420x230.png",
+        "asset_workspace/m3_ux/textures/tooltips/item_comparison_stacked.png"
+      ]
+    },
+    {
+      "filename": "M3_UX_05_TOOLTIP_LOCALIZATION.md",
+      "h1_heading": "# M3_UX_05_TOOLTIP_LOCALIZATION.md",
+      "purpose": "Vietnamese localization contract and R2 VIS-10 tooltip suite status (41 PNGs, scale-safe variants, zero leaked IDs).",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/manifests/tooltip_viewport_matrix.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_08_ACCEPTANCE_TEST_PLAN.md",
+      "h1_heading": "# M3_UX_08_ACCEPTANCE_TEST_PLAN.md",
+      "purpose": "UX-QA-01..12 acceptance test plan and R2 Internal QA progress table.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/manifests/qa_results.json",
+        "asset_workspace/m3_ux/manifests/production_status.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_18_IMPLEMENTATION_READINESS_PACKAGE.md",
+      "h1_heading": "# M3_UX_18_IMPLEMENTATION_READINESS_PACKAGE.md",
+      "purpose": "M3-UX-S0 R2 readiness summary, blockers (OPEN-UX-S0-02), and UX-S1..S4 NOT_GRANTED gate.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/manifests/production_status.json",
+        "asset_workspace/m3_ux/exports/ASHEN_REALMS_M3_UX_S0_PROTOTYPE_PACK.zip"
+      ]
+    },
+    {
+      "filename": "M3_UX_57_REAL_CLIENT_DEFECT_REGISTER.md",
+      "h1_heading": "# M3_UX_57_REAL_CLIENT_DEFECT_REGISTER.md",
+      "purpose": "Complete register of all 12 real-client defects (R3-DEF-001..012) identified in R2 live MC 1.21.4 testing and their R3 resolution status.",
+      "verified_evidence": [
+        "board:#129",
+        "R3_DEFECT_REGISTER.json",
+        "asset_workspace/m3_ux/r3/manifests/R3_DEFECT_REGISTER.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_58_R3_ROOT_CAUSE_AUDIT.md",
+      "h1_heading": "# M3_UX_58_R3_ROOT_CAUSE_AUDIT.md",
+      "purpose": "Forensic root-cause analysis (RC-01..RC-07) explaining why R2 failed live MC 1.21.4 inspection despite 92-95/100 R2 QA scores.",
+      "verified_evidence": [
+        "board:#129",
+        "asset_workspace/m3_ux/r3/manifests/R3_ROOT_CAUSE_AUDIT.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_59_RENDERING_ARCHITECTURE_RESEARCH.md",
+      "h1_heading": "# M3_UX_59_RENDERING_ARCHITECTURE_RESEARCH.md",
+      "purpose": "Evaluation of 4 rendering architecture options (A..D) across 17 criteria for Minecraft Java 1.21.4 + Paper 1.21.4.",
+      "verified_evidence": [
+        "board:#130",
+        "asset_workspace/m3_ux/r3/manifests/R3_RENDERING_ARCHITECTURE_RESEARCH.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_60_R3_WEAPON_PILOT_AND_128PX_TEXTURES.md",
+      "h1_heading": "# M3_UX_60_R3_WEAPON_PILOT_AND_128PX_TEXTURES.md",
+      "purpose": "R3 9-weapon pilot overhaul with 128x128 painted pixel-art atlases, calibrated 1.21.4 display transforms, and 1280x720 fp_preview renders.",
+      "verified_evidence": [
+        "board:#137",
+        "board:#141",
+        "asset_workspace/m3_ux/r3/scripts/build_r3_pilot_weapons.py"
+      ]
+    },
+    {
+      "filename": "M3_UX_61_R3_ARMOR_PILOT_AND_WORN_PREVIEW.md",
+      "h1_heading": "# M3_UX_61_R3_ARMOR_PILOT_AND_WORN_PREVIEW.md",
+      "purpose": "R3 Human Vanguard T1 & T7 armor pilot (8 pieces), 16/16 64x32 alpha=0 face-cutout fix, and 1:1 Vanilla Biped worn previews.",
+      "verified_evidence": [
+        "board:#142",
+        "board:#145",
+        "asset_workspace/m3_ux/r3/renders/worn_armor/"
+      ]
+    },
+    {
+      "filename": "M3_UX_62_R3_CHARACTER_AUDIT_AND_STATIC_EXPORTS.md",
+      "h1_heading": "# M3_UX_62_R3_CHARACTER_AUDIT_AND_STATIC_EXPORTS.md",
+      "purpose": "R3 audit of 14/14 race x gender characters, umbrakin_male void_helm fix, Umbrakin Female profile parity, and STATIC_DISPLAY_ONLY 1.21.4 exports.",
+      "verified_evidence": [
+        "board:#146",
+        "board:#149",
+        "asset_workspace/m3_ux/r3/manifests/R3_CHARACTER_EXPORTS.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_63_R3_SKILL_ICONS_64PX_AND_STATES.md",
+      "h1_heading": "# M3_UX_63_R3_SKILL_ICONS_64PX_AND_STATES.md",
+      "purpose": "R3 upgrade of all 31 registered skills.yml icons to canonical 64x64 painterly RGBA + 7 visual state overlays.",
+      "verified_evidence": [
+        "board:#131",
+        "board:#133",
+        "board:#135",
+        "board:#140"
+      ]
+    },
+    {
+      "filename": "M3_UX_64_R3_NATIVE_1214_TOOLTIPS_SPEC.md",
+      "h1_heading": "# M3_UX_64_R3_NATIVE_1214_TOOLTIPS_SPEC.md",
+      "purpose": "Native Minecraft 1.21.4 tooltip_style (ashen:bronze) specification, 30 Vietnamese mock lore specs, and Scale 2/3/4 viewport safety.",
+      "verified_evidence": [
+        "board:#135",
+        "board:#140",
+        "asset_workspace/m3_ux/r3/manifests/R3_NATIVE_TOOLTIPS.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_65_R3_PROTOTYPE_PACK_VALIDATION.md",
+      "h1_heading": "# M3_UX_65_R3_PROTOTYPE_PACK_VALIDATION.md",
+      "purpose": "Static validation report for prototype_pack_r3 (pack_format: 46) and ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK.zip.",
+      "verified_evidence": [
+        "board:#150",
+        "ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK.zip"
+      ]
+    },
+    {
+      "filename": "M3_UX_66_R3_TEST_DATAPACK_AND_COMMANDS.md",
+      "h1_heading": "# M3_UX_66_R3_TEST_DATAPACK_AND_COMMANDS.md",
+      "purpose": "Documentation for ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK.zip (pack_format: 61) and R3_CLIENT_TEST_COMMANDS.txt.",
+      "verified_evidence": [
+        "board:#150",
+        "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK.zip",
+        "R3_CLIENT_TEST_COMMANDS.txt"
+      ]
+    },
+    {
+      "filename": "M3_UX_67_R3_INDEPENDENT_VISUAL_QA_REPORT.md",
+      "h1_heading": "# M3_UX_67_R3_INDEPENDENT_VISUAL_QA_REPORT.md",
+      "purpose": "Consolidated independent Visual QA verdicts across all 5 R3 batches (#133, #140, #141, #145, #149).",
+      "verified_evidence": [
+        "board:#133",
+        "board:#140",
+        "board:#141",
+        "board:#145",
+        "board:#149",
+        "R3_QA_RESULTS.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_68_R3_TECHNICAL_QA_REPORT.md",
+      "h1_heading": "# M3_UX_68_R3_TECHNICAL_QA_REPORT.md",
+      "purpose": "Independent Technical QA report covering prototype_pack_r3, test datapack cross-validation, and ZIP integrity.",
+      "verified_evidence": [
+        "board:#150",
+        "R3_QA_RESULTS.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_69_R3_6AXIS_QA_GATING_MATRIX.md",
+      "h1_heading": "# M3_UX_69_R3_6AXIS_QA_GATING_MATRIX.md",
+      "purpose": "6-axis QA gating matrix separating Artistic, Blender Render, Export Static, Client Presentation, RPG Data Mapping, and Owner Acceptance.",
+      "verified_evidence": [
+        "R3_QA_RESULTS.json",
+        "board:#133",
+        "board:#140",
+        "board:#141",
+        "board:#145",
+        "board:#149",
+        "board:#150"
+      ]
+    },
+    {
+      "filename": "M3_UX_70_R3_ASSET_COVERAGE_AND_PILOT_SCOPE.md",
+      "h1_heading": "# M3_UX_70_R3_ASSET_COVERAGE_AND_PILOT_SCOPE.md",
+      "purpose": "Honest accounting of R3 pilot scope vs full-pack coverage and remaining unremediated R2 assets.",
+      "verified_evidence": [
+        "R3_ASSET_MANIFEST.json",
+        "R3_DEFECT_REGISTER.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_71_R3_COMPARISON_GALLERY_GUIDE.md",
+      "h1_heading": "# M3_UX_71_R3_COMPARISON_GALLERY_GUIDE.md",
+      "purpose": "Guide to the self-contained R3_GALLERY/index.html comparison viewer and its 10 interactive filters.",
+      "verified_evidence": [
+        "R3_GALLERY/index.html",
+        "R3_ASSET_MANIFEST.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_72_R3_CLIENT_TEST_PROTOCOL.md",
+      "h1_heading": "# M3_UX_72_R3_CLIENT_TEST_PROTOCOL.md",
+      "purpose": "Step-by-step Minecraft Java 1.21.4 live client verification protocol for R3_PROTOTYPE_PACK.zip and R3_TEST_DATAPACK.zip.",
+      "verified_evidence": [
+        "R3_CLIENT_TEST_COMMANDS.txt",
+        "ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK.zip",
+        "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK.zip"
+      ]
+    },
+    {
+      "filename": "M3_UX_73_R3_OPEN_DECISIONS_AND_BLOCKERS.md",
+      "h1_heading": "# M3_UX_73_R3_OPEN_DECISIONS_AND_BLOCKERS.md",
+      "purpose": "Open Owner decisions and hard blockers remaining at the end of M3-UX-S0 R3.",
+      "verified_evidence": [
+        "board:#130",
+        "asset_workspace/m3_ux/textures/ui/DOMAIN_E_STATUS.json",
+        "R3_DEFECT_REGISTER.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_74_R3_REVISION_CHANGELOG_R2_TO_R3.md",
+      "h1_heading": "# M3_UX_74_R3_REVISION_CHANGELOG_R2_TO_R3.md",
+      "purpose": "Itemized changelog documenting every technical and visual change from R2 to R3.",
+      "verified_evidence": [
+        "board:#129",
+        "board:#135",
+        "board:#137",
+        "board:#142",
+        "board:#146",
+        "board:#150"
+      ]
+    },
+    {
+      "filename": "M3_UX_75_R3_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+      "h1_heading": "# M3_UX_75_R3_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+      "purpose": "Final M3-UX-S0 R3 & Hotfix 01 Owner Acceptance Package index, ZIP manifest, SHA-256 checksums, and pending Owner sign-off gates.",
+      "verified_evidence": [
+        "ASHEN_REALMS_M3_UX_S0_R3_VISUAL_REVIEW.zip",
+        "ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK_HOTFIX_01.zip",
+        "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK_HOTFIX_01.zip"
+      ]
+    },
+    {
+      "filename": "M3_UX_76_R3_DATAPACK_PARSER_ERROR_AND_HOTFIX_REPORT.md",
+      "h1_heading": "# M3_UX_76_R3_DATAPACK_PARSER_ERROR_AND_HOTFIX_REPORT.md",
+      "purpose": "Documents real-client latest.log line 3 'Not a string' root cause, 8/8 functions verified in Paper 1.21.4 headless sandbox, and 7-Race-bay labeled gallery.",
+      "verified_evidence": [
+        "asset_workspace/m3_ux/r3/manifests/R3_DATAPACK_PARSER_ERROR_REPORT.json",
+        "asset_workspace/m3_ux/r3/manifests/R3_HOTFIX01_PARSER_LOG.txt",
+        "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK_HOTFIX_01.zip"
+      ]
+    },
+    {
+      "filename": "M3_UX_77_R3_CHARACTER_ARTISTIC_AUDIT_AND_UPGRADE.md",
+      "h1_heading": "# M3_UX_77_R3_CHARACTER_ARTISTIC_AUDIT_AND_UPGRADE.md",
+      "purpose": "14-race character comparison vs VREF-UI-MAIN/*.webp and Owner screenshot media_1796579935125_cb1fe1a8.jpg, 7-axis QA scorecard (#162), and honest CHARACTER_ARTISTIC_QA: 72/100 gaps.",
+      "verified_evidence": [
+        "board:#162",
+        "asset_workspace/m3_ux/r3/manifests/R3_1_CHARACTER_EXPORTS.json",
+        "asset_workspace/m3_ux/r3/renders/characters_r3_1/character_14_reference_comparison_sheet.png",
+        "ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK_HOTFIX_01.zip"
+      ]
+    },
+    {
+      "filename": "M3_UX_78_R3_1_FINAL_REAL_CLIENT_DEFECT_REGISTER.md",
+      "h1_heading": "# M3_UX_78_R3_1_FINAL_REAL_CLIENT_DEFECT_REGISTER.md",
+      "purpose": "Complete register of R3/R3.1 artistic, data-contract, and rendering defects resolved or classified in R4.",
+      "verified_evidence": [
+        "board:#170",
+        "board:#171",
+        "asset_workspace/m3_ux/r4/manifests/R4_PIPELINE_ROOT_CAUSE_AUDIT.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_79_R4_ARTISTIC_PIPELINE_ROOT_CAUSE_REPORT.md",
+      "h1_heading": "# M3_UX_79_R4_ARTISTIC_PIPELINE_ROOT_CAUSE_REPORT.md",
+      "purpose": "Root-cause audit of 5 systemic R3/R3.1 procedural pattern and palette drift categories.",
+      "verified_evidence": [
+        "board:#170",
+        "asset_workspace/m3_ux/r4/manifests/R4_PIPELINE_ROOT_CAUSE_AUDIT.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_80_R4_REPRESENTATIVE_ASSET_CORRECTION_REPORT.md",
+      "h1_heading": "# M3_UX_80_R4_REPRESENTATIVE_ASSET_CORRECTION_REPORT.md",
+      "purpose": "Re-authoring and QA of 9 R4 pilot weapons with 128x128 directional atlases and 1st-person POV calibration.",
+      "verified_evidence": [
+        "board:#174",
+        "board:#177",
+        "asset_workspace/m3_ux/r4/manifests/R4_PILOT_WEAPONS_BUILD.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_81_R4_CHARACTER_REFERENCE_FIDELITY_REPORT.md",
+      "h1_heading": "# M3_UX_81_R4_CHARACTER_REFERENCE_FIDELITY_REPORT.md",
+      "purpose": "Re-authoring of all 14 Race x Gender characters (STATIC_DISPLAY_ONLY) and Umbrakin Female profile composite.",
+      "verified_evidence": [
+        "board:#182",
+        "board:#184",
+        "asset_workspace/m3_ux/r4/manifests/R4_CHARACTER_EXPORTS.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_82_R4_ARMOR_RENDERING_AUDIT.md",
+      "h1_heading": "# M3_UX_82_R4_ARMOR_RENDERING_AUDIT.md",
+      "purpose": "8 R4 Human Vanguard T1/T7 armor items, 16/16 64x32 worn textures (0 checkerboards), and separated 4-part armor QA.",
+      "verified_evidence": [
+        "board:#178",
+        "board:#181"
+      ]
+    },
+    {
+      "filename": "M3_UX_83_RENDERING_ARCHITECTURE_OWNER_DECISION_PACKAGE.md",
+      "h1_heading": "# M3_UX_83_RENDERING_ARCHITECTURE_OWNER_DECISION_PACKAGE.md",
+      "purpose": "6-option, 16-criteria rendering architecture decision package (Option A vs Hybrid Option A + BetterModel 2.2.0).",
+      "verified_evidence": [
+        "board:#170",
+        "asset_workspace/m3_ux/r4/manifests/R4_RENDERING_ARCHITECTURE_DECISION.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_84_R4_SKILL_ICON_PRESERVATION_AND_QA_REPORT.md",
+      "h1_heading": "# M3_UX_84_R4_SKILL_ICON_PRESERVATION_AND_QA_REPORT.md",
+      "purpose": "Byte-identical preservation of 31 R3.1 64x64 skill icons + 7 overlays with skills.yml parity.",
+      "verified_evidence": [
+        "board:#171",
+        "board:#173",
+        "asset_workspace/m3_ux/r4/manifests/R4_SKILL_PRESERVATION_AUDIT.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_85_R4_TOOLTIP_LOCALIZATION_AND_DATA_MAPPING_AUDIT.md",
+      "h1_heading": "# M3_UX_85_R4_TOOLTIP_LOCALIZATION_AND_DATA_MAPPING_AUDIT.md",
+      "purpose": "Resolution of 12 RPG data contract discrepancies (DISC-01..12) and 31 native Vietnamese ashen:bronze tooltips.",
+      "verified_evidence": [
+        "board:#171",
+        "board:#173",
+        "asset_workspace/m3_ux/r4/manifests/R4_TOOLTIP_DATA_CONTRACT_AUDIT.json",
+        "asset_workspace/m3_ux/r4/manifests/R4_NATIVE_TOOLTIPS.json"
+      ]
+    },
+    {
+      "filename": "M3_UX_86_R4_INDEPENDENT_VISUAL_QA_REPORT.md",
+      "h1_heading": "# M3_UX_86_R4_INDEPENDENT_VISUAL_QA_REPORT.md",
+      "purpose": "Independent 6-gate visual QA summary across Weapons, Armor, Characters, Skills, Tooltips, and Blocked UI.",
+      "verified_evidence": [
+        "board:#173",
+        "board:#177",
+        "board:#181",
+        "board:#184"
+      ]
+    },
+    {
+      "filename": "M3_UX_87_R4_TECHNICAL_EXPORT_QA_REPORT.md",
+      "h1_heading": "# M3_UX_87_R4_TECHNICAL_EXPORT_QA_REPORT.md",
+      "purpose": "Static export validation of R4_PROTOTYPE_PACK.zip (254 files) and Paper 1.21.4 headless sandbox verification (8/8 functions).",
+      "verified_evidence": [
+        "board:#186",
+        "asset_workspace/m3_ux/r4/manifests/R4_PARSER_VERIFICATION_LOG.txt"
+      ]
+    },
+    {
+      "filename": "M3_UX_88_R4_CLIENT_RETEST_GUIDE.md",
+      "h1_heading": "# M3_UX_88_R4_CLIENT_RETEST_GUIDE.md",
+      "purpose": "Step-by-step isolated Minecraft Java 1.21.4 Creative retest protocol for R4 pack and datapack.",
+      "verified_evidence": [
+        "R4_CLIENT_TEST_COMMANDS.txt",
+        "board:#186"
+      ]
+    },
+    {
+      "filename": "M3_UX_89_R4_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+      "h1_heading": "# M3_UX_89_R4_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+      "purpose": "Final R4 owner review package, SHA-256 inventory, pending live client gate, and OPEN_DECISION summary.",
+      "verified_evidence": [
+        "board:#170",
+        "board:#186",
+        "R4_ASSET_MANIFEST.json",
+        "R4_QA_RESULTS.json",
+        "R4_DEFECT_REGISTER.json"
+      ]
+    },
+    {
+      "filename": "R5_BETTERMODEL_INSTALLATION_MANIFEST.json",
+      "h1_heading": "JSON Manifest",
+      "purpose": "BetterModel 2.2.0 Paper 1.21.4 (Java 21) sandbox installation, SHA-256, BoneTagRegistry, and baseline metrics.",
+      "verified_evidence": ["board:#195", "asset_workspace/m3_ux/r5/manifests/R5_BETTERMODEL_INSTALLATION_MANIFEST.json"]
+    },
+    {
+      "filename": "R5_BETTERMODEL_COMPATIBILITY_REPORT.md",
+      "h1_heading": "# R5_BETTERMODEL_COMPATIBILITY_REPORT.md",
+      "purpose": "BetterModel 2.2.0 compatibility with Paper 1.21.4-232 (V1_21_R3), Java 21, commands, and models/ vs players/.",
+      "verified_evidence": ["board:#195", "board:#204", "R5_BETTERMODEL_INSTALLATION_MANIFEST.json"]
+    },
+    {
+      "filename": "R5_BLENDER_TO_BLOCKBENCH_PIPELINE.md",
+      "h1_heading": "# R5_BLENDER_TO_BLOCKBENCH_PIPELINE.md",
+      "purpose": "Blender 5.3.0 to .bbmodel 4.10 (bedrock, box_uv: false) pipeline and 8/8 verified R5 exports.",
+      "verified_evidence": ["board:#196", "board:#200", "R5_PILOT3_BUILD_MANIFEST.json"]
+    },
+    {
+      "filename": "R5_CHARACTER_RIGGING_REPORT.md",
+      "h1_heading": "# R5_CHARACTER_RIGGING_REPORT.md",
+      "purpose": "Pilot 3 rigged characters (15 bones + 5 locators), BoneTag compliance, and facial/geometry/rig QA scores (93-95/100).",
+      "verified_evidence": ["board:#196", "board:#199", "R5_PILOT3_BUILD_MANIFEST.json"]
+    },
+    {
+      "filename": "R5_CHARACTER_ANIMATION_REPORT.md",
+      "h1_heading": "# R5_CHARACTER_ANIMATION_REPORT.md",
+      "purpose": "12 Blender 5.3 channelbag animations per model, ANIMATION_QA (90/100), and R5-ANIM-001.",
+      "verified_evidence": ["board:#196", "board:#199", "R5_PILOT3_BUILD_MANIFEST.json"]
+    },
+    {
+      "filename": "R5_PLAYABLE_CHARACTER_VALIDATION.md",
+      "h1_heading": "# R5_PLAYABLE_CHARACTER_VALIDATION.md",
+      "purpose": "Honest validation boundary marking PLAYABLE_CHARACTER_QA: PENDING_CLIENT_TEST and REAL_CLIENT_QA: PENDING.",
+      "verified_evidence": ["board:#195", "board:#204", "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"]
+    },
+    {
+      "filename": "R5_CUSTOM_ARMOR_ATTACHMENT_REPORT.md",
+      "h1_heading": "# R5_CUSTOM_ARMOR_ATTACHMENT_REPORT.md",
+      "purpose": "5 modular/equipped Human Vanguard T1/T7 armor .bbmodel rigs (Classic-4px & Slim-3px) and WORN_ARMOR_GEOMETRY_QA (95/100).",
+      "verified_evidence": ["board:#200", "board:#203", "asset_workspace/m3_ux/r5/renders/armor/armor_t1_t7_rigged_comparison.png"]
+    },
+    {
+      "filename": "R5_RESOURCE_PACK_COMPATIBILITY_REPORT.md",
+      "h1_heading": "# R5_RESOURCE_PACK_COMPATIBILITY_REPORT.md",
+      "purpose": "Merged BetterModel build.zip + R4 pack (6,540 entries, 0 collisions, pack_format: 46, SHA-256).",
+      "verified_evidence": ["board:#204", "asset_workspace/m3_ux/r5/scripts/compose_r5_pack.py", "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"]
+    },
+    {
+      "filename": "R5_MULTIPLAYER_LIFECYCLE_REPORT.md",
+      "h1_heading": "# R5_MULTIPLAYER_LIFECYCLE_REPORT.md",
+      "purpose": "Headless server lifecycle/reload/cleanup verification and pending live-client multiplayer sync gates.",
+      "verified_evidence": ["board:#195", "board:#204", "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"]
+    },
+    {
+      "filename": "R5_PERFORMANCE_REPORT.md",
+      "h1_heading": "# R5_PERFORMANCE_REPORT.md",
+      "purpose": "Baseline vs R5 (10 loaded models) boot time, reload time, RAM, CPU, and MSPT measurements.",
+      "verified_evidence": ["board:#195", "board:#204", "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"]
+    },
+    {
+      "filename": "R5_BETTERMODEL_CLIENT_TEST_GUIDE.md",
+      "h1_heading": "# R5_BETTERMODEL_CLIENT_TEST_GUIDE.md",
+      "purpose": "Step-by-step live Minecraft 1.21.4 client test guide for 127.0.0.1:25575 and merged R5 pack.",
+      "verified_evidence": ["board:#204", "R5_BETTERMODEL_CLIENT_TEST_COMMANDS.txt"]
+    },
+    {
+      "filename": "R5_BETTERMODEL_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+      "h1_heading": "# R5_BETTERMODEL_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+      "purpose": "Final R5 Owner Acceptance Package with all 14 separate QA statuses and deliverable inventory.",
+      "verified_evidence": ["board:#195", "board:#199", "board:#203", "board:#204", "R5_DEFECT_REGISTER.json"]
+    },
+    {
+      "filename": "R5_1_COMMAND_ROOT_CAUSE_REPORT.md",
+      "h1_heading": "# R5.1 BetterModel 2.2.0 Command Root-Cause Report",
+      "purpose": "Bytecode disassembly of BetterModel 2.2.0 CommandsKt resolving /bm test arg order, /bm stop absence, steve roll-only, and singular ashen:weapon/* IDs.",
+      "verified_evidence": ["board:#213", "R5_1_BETTERMODEL_CLIENT_TEST_COMMANDS.txt"]
+    },
+    {
+      "filename": "R5_1_FACE_REWORK_AND_QA_REPORT.md",
+      "h1_heading": "# R5_1_FACE_REWORK_AND_QA_REPORT.md",
+      "purpose": "R5.1 16x16 Minecraft-style blocky face rework across all 14 Race/Gender + 5 armor/equipped .bbmodel rigs, R5-ANIM-001 upright fix, and 97/100 Visual QA.",
+      "verified_evidence": ["board:#214", "board:#216", "board:#218", "board:#221", "asset_workspace/m3_ux/r5_1/manifests/R5_1_ALL19_BUILD_MANIFEST.json"]
+    },
+    {
+      "filename": "R5_1_FINAL_SUMMARY.md",
+      "h1_heading": "# R5_1_FINAL_SUMMARY.md",
+      "purpose": "R5.1 final summary covering command fixes, 19 .bbmodel rebuild, headless BetterModel reload (21/21, 0 errors), R5.1 pack merge, gallery, and pending client gates.",
+      "verified_evidence": ["board:#213", "board:#222", "board:#223", "asset_workspace/m3_ux/r5_1/manifests/R5_1_SANDBOX_LOG_EVIDENCE.txt"]
+    }
+  ]
+}

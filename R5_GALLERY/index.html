@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHEN REALMS: THE ETERNAL TOWER — M3-UX-S0 R5 BetterModel 2.2.0 Visual Gallery</title>
+<style>
+  :root { --bg:#120f0e; --panel:#1c1613; --border:#6e4e2e; --gold:#e0b86b; --text:#ede3d4; --muted:#a89b8c; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+  h1 { color:var(--gold); margin:0 0 12px; font-size:24px; }
+  .banner { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:16px; line-height:1.55; font-size:13px; }
+  .qa-grid { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .qapill { background:#261f1b; border:1px solid #44352b; border-radius:4px; padding:4px 8px; font-size:11px; }
+  .qapill.pass { border-color:#38804e; color:#9df0b3; background:#162d1e; }
+  .qapill.pending { border-color:#a67b2e; color:#ffd78a; background:#332510; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:10; border-bottom:1px solid #2e241e; }
+  .fbtn { background:#261d18; color:var(--gold); border:1px solid var(--border); border-radius:6px; padding:8px 12px; cursor:pointer; font-size:13px; font-weight:600; }
+  .fbtn.active { background:var(--gold); color:#18120e; }
+  .cards { display:flex; flex-direction:column; gap:16px; }
+  .card { background:var(--panel); border:1px solid #3a2d24; border-radius:8px; padding:14px; }
+  .card.hidden { display:none; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .card-head h3 { margin:0; font-size:16px; color:var(--gold); }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:4px; }
+  .badge.pass { background:#1d4228; color:#9df0b3; border:1px solid #38804e; }
+  .badge.warn { background:#473517; color:#ffd78a; border:1px solid #a67b2e; }
+  .slots { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-bottom:10px; }
+  .slot { background:#0d0b0a; border:1px solid #2d231d; border-radius:6px; padding:8px; display:flex; flex-direction:column; align-items:center; }
+  .slabel { font-size:11px; color:var(--muted); margin-bottom:6px; text-align:center; }
+  .slot img { width:100%; max-height:360px; object-fit:contain; image-rendering:pixelated; }
+  .notes { margin:6px 0 0; padding-left:18px; font-size:12px; color:#d9cbb8; line-height:1.5; }
+  code { background:#0d0b0a; padding:1px 5px; border-radius:4px; color:#f0d295; }
+</style>
+</head>
+<body>
+<h1>ASHEN REALMS: THE ETERNAL TOWER — M3-UX-S0 R5 BetterModel 2.2.0 Visual Gallery</h1>
+<div class="banner">
+  <strong>R5 Milestone Scope:</strong> BetterModel 2.2.0 on Paper 1.21.4 (Java 21, <code>V1_21_R3</code>) | 3 Rigged Pilot Characters (15 bones + 5 locators, 12 animations) | 5 Custom Worn 3D Armor <code>.bbmodel</code> 4.10 Rigs (Classic-4px &amp; Slim-3px) | Merged Pack <code>ASHEN_REALMS_M3_UX_S0_R5_BETTERMODEL_PROTOTYPE_PACK.zip</code> (<code>6,540</code> entries, <code>0</code> collisions, SHA-256 <code>fe43f6b91c62c541c177462446a7971317780f1c96979090af03bc3201799a7b</code>).<br>
+  <strong>14 Separate QA Statuses (§14):</strong>
+  <div class="qa-grid">
+    <span class="qapill pass">1. BETTERMODEL_COMPATIBILITY_QA: PASS</span>
+    <span class="qapill pass">2. BLENDER_TO_BBMODEL_PIPELINE_QA: PASS</span>
+    <span class="qapill pass">3. CHARACTER_FACE_QA: PASS (95/100)</span>
+    <span class="qapill pass">4. REFERENCE_FIDELITY_QA: PASS (93/100)</span>
+    <span class="qapill pass">5. GEOMETRY_QA: PASS (95/100)</span>
+    <span class="qapill pass">6. RIGGING_QA: PASS (94/100)</span>
+    <span class="qapill pass">7. ANIMATION_QA: PASS (90/100)</span>
+    <span class="qapill pass">8. WORN_ARMOR_GEOMETRY_QA: PASS (95/100)</span>
+    <span class="qapill pass">9. RESOURCE_PACK_COMPATIBILITY_QA: PASS</span>
+    <span class="qapill pass">10. PAPER_SANDBOX_RUNTIME_QA: PASS</span>
+    <span class="qapill pass">11. PERFORMANCE_QA: PASS</span>
+    <span class="qapill pending">12. PLAYABLE_CHARACTER_QA: PENDING_CLIENT_TEST</span>
+    <span class="qapill pending">13. REAL_CLIENT_QA: PENDING</span>
+    <span class="qapill pending">14. OWNER_ACCEPTANCE_QA: PENDING_OWNER</span>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="fbtn active" data-filter="all">All Cards (7)</button>
+  <button class="fbtn" data-filter="characters">Pilot 3 Characters (2)</button>
+  <button class="fbtn" data-filter="animations">12 Animations (1)</button>
+  <button class="fbtn" data-filter="armor">Custom Worn 3D Armor (2)</button>
+  <button class="fbtn" data-filter="textures">Textures &amp; Atlases (1)</button>
+  <button class="fbtn" data-filter="pending">Pending Client QA (1)</button>
+</div>
+
+<div class="cards">
+  <article class="card" data-cats="characters">
+    <div class="card-head">
+      <h3>Pilot 3 Characters — Face, Silhouette &amp; Rig Comparison vs VREF-UI-MAIN</h3>
+      <span class="badge pass">FACE 95 | REF 93 | GEO 95 | RIG 94</span>
+    </div>
+    <div class="slots">
+      <div class="slot"><div class="slabel">R5 Pilot 3 Comparison Sheet</div><img src="./assets/r5/renders/pilot3_face_and_rig_comparison.png" loading="lazy" alt="Pilot 3 Comparison Sheet"></div>
+      <div class="slot"><div class="slabel">VREF: Human-Male</div><img src="./assets/vref/Human-Male.webp" loading="lazy" alt="Human-Male VREF"></div>
+      <div class="slot"><div class="slabel">VREF: Umbrakin-Female</div><img src="./assets/vref/Umbrakin-Female.webp" loading="lazy" alt="Umbrakin-Female VREF"></div>
+      <div class="slot"><div class="slabel">VREF: Seraphim-Male</div><img src="./assets/vref/Seraphim-Male.webp" loading="lazy" alt="Seraphim-Male VREF"></div>
+    </div>
+    <ul class="notes">
+      <li><code>human_male.bbmodel</code> (Classic-4px, 14 elements, 20 bones/locators), <code>umbrakin_female.bbmodel</code> (Slim-3px, 23 elements, 20 bones/locators), <code>seraphim_male.bbmodel</code> (Classic-4px, 26 elements, 20 bones/locators).</li>
+      <li>Zero z-fighting, zero detached limbs, Closest pixel filtering, BetterModel 2.2.0 BoneTag compliant (<code>h_head</code>, <code>b_hitbox</code>, <code>p_seat</code>, <code>pri_weapon</code>, <code>pli_offhand</code>, <code>tag_name</code>, <code>cape_back</code>, <code>glow_fx</code>).</li>
+    </ul>
+  </article>
+
+  <article class="card" data-cats="characters">
+    <div class="card-head">
+      <h3>Priority Facial Artwork — Bespoke 32x32 Pixel Faces</h3>
+      <span class="badge pass">CHARACTER_FACE_QA: 95/100</span>
+    </div>
+    <div class="slots">
+      <div class="slot"><div class="slabel">Human Male Face</div><img src="./assets/r5/renders/human_male_face.png" loading="lazy" alt="Human Male Face"></div>
+      <div class="slot"><div class="slabel">Umbrakin Female Face</div><img src="./assets/r5/renders/umbrakin_female_face.png" loading="lazy" alt="Umbrakin Female Face"></div>
+      <div class="slot"><div class="slabel">Seraphim Male Face</div><img src="./assets/r5/renders/seraphim_male_face.png" loading="lazy" alt="Seraphim Male Face"></div>
+    </div>
+    <ul class="notes">
+      <li>Expressive eyes, speculars, brows, noses, mouths, cheek shading, hair fringe (<code>human_male</code>), luminous amethyst eyes &amp; silver-white bob (<code>umbrakin_female</code>), and warm-shadowed face under 3D ivory hood with glowing gold eyes (<code>seraphim_male</code>).</li>
+    </ul>
+  </article>
+
+  <article class="card" data-cats="animations">
+    <div class="card-head">
+      <h3>Pilot 3 Animation Sheet — 12 Blender 5.3 Channelbag Actions</h3>
+      <span class="badge pass">ANIMATION_QA: 90/100 (1 Low Defect)</span>
+    </div>
+    <div class="slots">
+      <div class="slot"><div class="slabel">All 12 Animations (idle, walk, run, jump, fall, landing, sneak, turn, equip_interact, rpg_skill, dash, defeat)</div><img src="./assets/r5/renders/pilot3_animations_sheet.png" loading="lazy" alt="Pilot 3 Animations Sheet"></div>
+    </div>
+    <ul class="notes">
+      <li>All 12 poses deform cleanly without mesh clipping or tearing.</li>
+      <li><strong>Defect Ticket <code>R5-ANIM-001</code> (Low/Minor, Non-Blocking):</strong> Poses 8–10 (<code>turn</code>, <code>equip_interact</code>, <code>rpg_skill</code>) share a ~45° forward root/hip pitch similar to <code>dash</code>; keeping <code>turn</code> and <code>equip_interact</code> upright is queued for future polish.</li>
+    </ul>
+  </article>
+
+  <article class="card" data-cats="armor">
+    <div class="card-head">
+      <h3>Custom Worn 3D Armor Pilot — Human Vanguard T1 &amp; T7 vs VREF-ARM-3D</h3>
+      <span class="badge pass">WORN_ARMOR_GEOMETRY_QA: 95/100</span>
+    </div>
+    <div class="slots">
+      <div class="slot"><div class="slabel">R5 Rigged Armor Comparison Sheet</div><img src="./assets/r5/renders/armor_t1_t7_rigged_comparison.png" loading="lazy" alt="Armor T1 T7 Comparison"></div>
+      <div class="slot"><div class="slabel">VREF-ARM-3D Vanguard Human</div><img src="./assets/vref/vanguard_human_armor_ref.png" loading="lazy" alt="VREF Vanguard Human"></div>
+    </div>
+    <ul class="notes">
+      <li>100% clear open helmet face visibility on <code>human_male</code> (T1 &amp; T7) and Slim-3px <code>umbrakin_female</code> (T1).</li>
+      <li>Zero clipping, tearing, or z-fighting across rest, <code>walk</code>, and <code>rpg_skill</code> poses.</li>
+    </ul>
+  </article>
+
+  <article class="card" data-cats="armor">
+    <div class="card-head">
+      <h3>5 Custom Worn 3D Armor .bbmodel Variants (Standalone &amp; Equipped)</h3>
+      <span class="badge pass">5/5 LOADED IN BETTERMODEL 2.2.0</span>
+    </div>
+    <div class="slots">
+      <div class="slot"><div class="slabel">Standalone T1 (human_vanguard_t1_armor)</div><img src="./assets/r5/renders/standalone_t1_tq.png" loading="lazy" alt="Standalone T1"></div>
+      <div class="slot"><div class="slabel">Standalone T7 (human_vanguard_t7_armor)</div><img src="./assets/r5/renders/standalone_t7_tq.png" loading="lazy" alt="Standalone T7"></div>
+      <div class="slot"><div class="slabel">Equipped Human Male T1</div><img src="./assets/r5/renders/hm_t1_tq.png" loading="lazy" alt="Human Male T1"></div>
+      <div class="slot"><div class="slabel">Equipped Human Male T7</div><img src="./assets/r5/renders/hm_t7_tq.png" loading="lazy" alt="Human Male T7"></div>
+      <div class="slot"><div class="slabel">Equipped Umbrakin Female T1 (Slim-3px)</div><img src="./assets/r5/renders/uf_t1_tq.png" loading="lazy" alt="Umbrakin Female T1"></div>
+    </div>
+    <ul class="notes">
+      <li>Named bone groups: <code>armor_helmet</code>, <code>armor_chest</code>, <code>armor_leggings</code>, <code>armor_boots</code> + all 12 character animations.</li>
+    </ul>
+  </article>
+
+  <article class="card" data-cats="textures">
+    <div class="card-head">
+      <h3>R5 Closest sRGB Textures &amp; Equipped 256x128 Atlases</h3>
+      <span class="badge pass">CLOSEST / NEAREST-NEIGHBOR</span>
+    </div>
+    <div class="slots">
+      <div class="slot"><div class="slabel">human_male_128.png</div><img src="./assets/r5/textures/human_male_128.png" loading="lazy" alt="human_male_128"></div>
+      <div class="slot"><div class="slabel">umbrakin_female_128.png</div><img src="./assets/r5/textures/umbrakin_female_128.png" loading="lazy" alt="umbrakin_female_128"></div>
+      <div class="slot"><div class="slabel">seraphim_male_128.png</div><img src="./assets/r5/textures/seraphim_male_128.png" loading="lazy" alt="seraphim_male_128"></div>
+      <div class="slot"><div class="slabel">human_vanguard_t1_armor_128.png</div><img src="./assets/r5/textures/human_vanguard_t1_armor_128.png" loading="lazy" alt="t1_armor_128"></div>
+      <div class="slot"><div class="slabel">human_vanguard_t7_armor_128.png</div><img src="./assets/r5/textures/human_vanguard_t7_armor_128.png" loading="lazy" alt="t7_armor_128"></div>
+      <div class="slot"><div class="slabel">human_male_vanguard_t1_atlas_256x128.png</div><img src="./assets/r5/textures/human_male_vanguard_t1_atlas_256x128.png" loading="lazy" alt="hm_t1_atlas"></div>
+      <div class="slot"><div class="slabel">human_male_vanguard_t7_atlas_256x128.png</div><img src="./assets/r5/textures/human_male_vanguard_t7_atlas_256x128.png" loading="lazy" alt="hm_t7_atlas"></div>
+      <div class="slot"><div class="slabel">umbrakin_female_vanguard_t1_atlas_256x128.png</div><img src="./assets/r5/textures/umbrakin_female_vanguard_t1_atlas_256x128.png" loading="lazy" alt="uf_t1_atlas"></div>
+    </div>
+  </article>
+
+  <article class="card" data-cats="pending">
+    <div class="card-head">
+      <h3>Live Client &amp; Owner Acceptance Gate</h3>
+      <span class="badge warn">PENDING_CLIENT_TEST / PENDING_OWNER</span>
+    </div>
+    <ul class="notes">
+      <li><strong>Why Pending:</strong> BetterModel 2.2.0 registers <code>/bm spawn</code>, <code>/bm disguise</code>, <code>/bm undisguise</code>, <code>/bm play</code>, and <code>/bm test</code> with <code>CommandContext&lt;AudiencePlayer&gt;</code>, requiring an in-game Minecraft Java 1.21.4 client.</li>
+      <li><strong>How to Test:</strong> Run <code>.\R5_BETTERMODEL_SANDBOX_START.ps1</code>, load <code>ASHEN_REALMS_M3_UX_S0_R5_BETTERMODEL_PROTOTYPE_PACK.zip</code>, connect to <code>127.0.0.1:25575</code>, and follow <code>R5_BETTERMODEL_CLIENT_TEST_COMMANDS.txt</code>.</li>
+    </ul>
+  </article>
+</div>
+
+<script>
+const btns = document.querySelectorAll('.fbtn');
+const cards = document.querySelectorAll('.card');
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const f = b.dataset.filter;
+  cards.forEach(c => {
+    c.classList.toggle('hidden', f !== 'all' && !c.dataset.cats.split(' ').includes(f));
+  });
+}));
+</script>
+</body>
+</html>

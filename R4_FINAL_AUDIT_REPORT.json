@@ -1,0 +1,126 @@
+{
+  "work_package": "ASHEN_REALMS_M3_UX_S0",
+  "revision": "R4",
+  "auditor": "AGENT-12 (r4-final-auditor)",
+  "audited_at": "2026-12-07T02:11:21+07:00",
+  "verdict": "PASS",
+  "owner_acceptance_status": "CLIENT_TEST_PENDING / PENDING_OWNER",
+  "checks": {
+    "1_originals_integrity": {
+      "status": "PASS",
+      "manifest_path": "asset_workspace/m3_ux/manifests/imported_assets_manifest.json",
+      "originals_dir": "asset_workspace/m3_ux/originals",
+      "total_files": 76,
+      "manifest_entries": 76,
+      "matched_sha256_and_bytes": 76,
+      "missing": 0,
+      "mismatched": 0
+    },
+    "2_protected_baseline_hashes": {
+      "status": "PASS",
+      "git_head_short": "f150f01",
+      "git_head_match": true,
+      "files": {
+        "target/AshenRPG.jar": {
+          "expected_sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "actual_sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "match": true
+        },
+        "server/plugins/AshenRPG.jar": {
+          "expected_sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "actual_sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "match": true
+        },
+        "test_runtime_server/plugins/AshenRPG/ashen_realms.db": {
+          "expected_sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "actual_sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "match": true
+        }
+      }
+    },
+    "3_src_and_prior_artifacts_untouched": {
+      "status": "PASS",
+      "src_file_count": 271,
+      "src_latest_mtime": "2026-12-06T08:47:39.190150",
+      "src_edited_during_r4": false,
+      "note_on_git_status": "git status src/ reflects pre-existing M3 working-tree changes prior to 2026-12-06T08:47:39; 0 edits made during R4.",
+      "prior_zips_preserved": {
+        "ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK.zip": {
+          "exists": true,
+          "size_bytes": 642142,
+          "mtime": "2026-12-07T00:21:42.582759"
+        },
+        "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK.zip": {
+          "exists": true,
+          "size_bytes": 7086,
+          "mtime": "2026-12-07T00:21:42.601933"
+        },
+        "ASHEN_REALMS_M3_UX_S0_R3_VISUAL_REVIEW.zip": {
+          "exists": true,
+          "size_bytes": 40567533,
+          "mtime": "2026-12-07T00:25:11.355806"
+        }
+      },
+      "prior_asset_dirs_preserved": {
+        "prototype_pack": "727 files, latest_mtime 2026-12-06T22:58:46.285560",
+        "prototype_pack_r3": "254 files, latest_mtime 2026-12-07T00:21:03.322159",
+        "prototype_pack_r3_hotfix_01": "254 files, latest_mtime 2026-12-07T01:09:08.987661",
+        "r3": "649 files, latest_mtime 2026-12-07T01:09:56.996504",
+        "M3_UX_01..77": "64 files, latest_mtime 2026-12-07T01:14:02.602472"
+      }
+    },
+    "4_r4_docs_and_manifest_alignment": {
+      "status": "PASS",
+      "manifest_path": "design_workspace/M3_UX_COMPLETION/DOCUMENT_MANIFEST.json",
+      "manifest_revision": "R4",
+      "manifest_total_docs": 53,
+      "manifest_documents_array_len": 53,
+      "r4_reports_checked": 12,
+      "r4_reports_present": 12,
+      "r4_reports_in_manifest": 12,
+      "r4_reports_exact_h1_match": 12,
+      "r4_report_range": "M3_UX_78..M3_UX_89"
+    },
+    "5_r4_zips_integrity": {
+      "status": "PASS",
+      "zips": {
+        "ASHEN_REALMS_M3_UX_S0_R4_PROTOTYPE_PACK.zip": {
+          "testzip": null,
+          "file_count": 254,
+          "size_bytes": 793070,
+          "sha256": "686F1F293EA8F3AF5B860A3AFBA9DB942125DAD2CE48D8A704FB6945E0BAD18B"
+        },
+        "ASHEN_REALMS_M3_UX_S0_R4_TEST_DATAPACK.zip": {
+          "testzip": null,
+          "file_count": 9,
+          "size_bytes": 8314,
+          "sha256": "593759CBB0B6A3785F19B620767006DACE8E28DDB4AC2AE8CB51AA42C687B7F3"
+        },
+        "ASHEN_REALMS_M3_UX_S0_R4_VISUAL_REVIEW.zip": {
+          "testzip": null,
+          "file_count": 177,
+          "size_bytes": 37393858,
+          "sha256": "5D71D14CB186A27643074A7ECB94CF997CF8A219D8F87F7F455751A6A1A3B221"
+        }
+      }
+    },
+    "6_r4_gallery_paths": {
+      "status": "PASS",
+      "gallery_path": "R4_GALLERY/index.html",
+      "relative_refs_verified": 150,
+      "broken_paths": 0,
+      "absolute_paths": 0,
+      "absolute_text_mentions": 0
+    },
+    "7_epistemic_honesty_forbidden_claims": {
+      "status": "PASS",
+      "forbidden_terms_checked": [
+        "OWNER_APPROVED",
+        "GAME_READY",
+        "CLIENT_TEST_PASS"
+      ],
+      "files_scanned": 57,
+      "occurrences_found": 0
+    }
+  }
+}

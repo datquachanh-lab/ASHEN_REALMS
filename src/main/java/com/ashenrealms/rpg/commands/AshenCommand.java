@@ -6,6 +6,7 @@ import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.character.CharacterManager;
 import com.ashenrealms.rpg.character.SelectionResult;
 import com.ashenrealms.rpg.classes.PlayerClass;
+import com.ashenrealms.rpg.gui.BlacksmithGui;
 import com.ashenrealms.rpg.gui.GuiManager;
 import com.ashenrealms.rpg.race.Race;
 import com.ashenrealms.rpg.resources.ResourceManager;
@@ -42,6 +43,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     public static final String PERM_PROFILE = "ashenrpg.profile";
     public static final String PERM_RACE = "ashenrpg.race";
     public static final String PERM_CLASS = "ashenrpg.class";
+    public static final String PERM_BLACKSMITH = "ashenrpg.blacksmith";
     public static final String PERM_ADMIN = "ashenrpg.admin";
 
     public static final int MAX_ADMIN_LEVEL = 1000;
@@ -68,6 +70,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     private final StatManager statManager;
     private final ResourceManager resourceManager;
     private final TargetResolver targetResolver;
+    private volatile BlacksmithGui blacksmithGui;
     private final Map<String, PendingReset> pendingResets = new ConcurrentHashMap<>();
 
     public AshenCommand(AshenRPG plugin, CharacterManager characterManager, GuiManager guiManager) {
@@ -109,6 +112,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         this.targetResolver = targetResolver != null ? targetResolver : AshenCommand::resolveOnlineOrCachedTarget;
     }
 
+    public void attachBlacksmithGui(BlacksmithGui blacksmithGui) {
+        this.blacksmithGui = blacksmithGui;
+    }
+
     @Override
     public boolean onCommand(
             @NotNull CommandSender sender,
@@ -126,12 +133,31 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             case "profile" -> handleProfile(sender);
             case "race" -> handleRace(sender);
             case "class" -> handleClass(sender);
+            case "blacksmith" -> handleBlacksmith(sender);
             case "admin" -> handleAdmin(sender, Arrays.copyOfRange(args, 1, args.length));
             default -> {
                 sendUsage(sender);
                 yield true;
             }
         };
+    }
+
+    private boolean handleBlacksmith(CommandSender sender) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(MessageUtils.error("Lệnh /ashen blacksmith chỉ dành cho người chơi trong game."));
+            return true;
+        }
+        if (!sender.hasPermission(PERM_BLACKSMITH)) {
+            sender.sendMessage(MessageUtils.error("Bạn không có quyền sử dụng lệnh này."));
+            return true;
+        }
+        BlacksmithGui gui = this.blacksmithGui != null ? this.blacksmithGui : (plugin != null ? plugin.getBlacksmithGui() : null);
+        if (gui == null) {
+            player.sendMessage(MessageUtils.error("Hệ thống Thợ Rèn chưa sẵn sàng."));
+            return true;
+        }
+        gui.open(player);
+        return true;
     }
 
     private boolean handleProfile(CommandSender sender) {
@@ -539,7 +565,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             @NotNull String[] args
     ) {
         if (args.length == 1) {
-            List<String> options = new ArrayList<>(List.of("profile", "race", "class"));
+            List<String> options = new ArrayList<>(List.of("profile", "race", "class", "blacksmith"));
             if (sender.hasPermission(PERM_ADMIN)) {
                 options.add("admin");
             }
@@ -678,7 +704,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     }
 
     private void sendUsage(CommandSender sender) {
-        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile|race|class"
+        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile|race|class|blacksmith"
                 + (sender.hasPermission(PERM_ADMIN) ? "|admin" : "") + ">"));
     }
 

@@ -1,0 +1,89 @@
+{
+  "blender_version": "5.3.0",
+  "pipeline_revision": "R3",
+  "object_count": 3,
+  "total_vertices": 104,
+  "total_faces": 78,
+  "total_triangles": 156,
+  "textures": [
+    {
+      "name": "high_elf_ranger_t1_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "C:\\Users\\Admin\\Desktop\\ASHEN_REALMS\\asset_workspace\\m3_ux\\r3\\textures\\weapons\\high_elf_ranger_t1_128.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.42228,
+      0.39103,
+      -0.1871
+    ],
+    "max": [
+      0.57772,
+      0.84335,
+      1.1871
+    ],
+    "dimensions": [
+      0.15545,
+      0.45232,
+      1.3742
+    ]
+  },
+  "bounding_box_px": [
+    2.487,
+    7.237,
+    21.987
+  ],
+  "objects": [
+    {
+      "name": "high_elf_ranger_t1_base",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1242,
+        0.38547,
+        1.28867
+      ]
+    },
+    {
+      "name": "high_elf_ranger_t1_trim",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.15545,
+        0.42107,
+        1.3742
+      ]
+    },
+    {
+      "name": "high_elf_ranger_t1_attach",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 36,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1242,
+        0.25771,
+        1.01583
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "blender_version": "5.3.0",
+  "pipeline_revision": "R3",
+  "object_count": 3,
+  "total_vertices": 136,
+  "total_faces": 102,
+  "total_triangles": 204,
+  "textures": [
+    {
+      "name": "dwarf_vanguard_t1_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "C:\\Users\\Admin\\Desktop\\ASHEN_REALMS\\asset_workspace\\m3_ux\\r3\\textures\\weapons\\dwarf_vanguard_t1_128.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.14103,
+      0.3754,
+      -0.23397
+    ],
+    "max": [
+      0.85897,
+      0.6246,
+      1.7496
+    ],
+    "dimensions": [
+      0.71795,
+      0.2492,
+      1.98358
+    ]
+  },
+  "bounding_box_px": [
+    11.487,
+    3.987,
+    31.737
+  ],
+  "objects": [
+    {
+      "name": "dwarf_vanguard_t1_base",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.71795,
+        0.1867,
+        1.92108
+      ]
+    },
+    {
+      "name": "dwarf_vanguard_t1_trim",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.65545,
+        0.21795,
+        0.71795
+      ]
+    },
+    {
+      "name": "dwarf_vanguard_t1_attach",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 36,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.09295,
+        0.2492,
+        1.54608
+      ]
+    }
+  ]
+}

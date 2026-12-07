@@ -1,0 +1,83 @@
+{
+  "pack_name": "ASHEN_REALMS_M3_UX_S0_R5_3_HUMAN_MALE_PILOT_PACK.zip",
+  "pack_bytes": 4026916,
+  "entry_count": 6928,
+  "collisions": [],
+  "pack_format": 46,
+  "overlays_count": 2,
+  "sha256": "2B6F1920C68D8A447459D6F7E96F695F3C72F59D5C0F39F9DECC906EE5017449",
+  "sha1": "e42db649a88d97f000143001565fd4fcafde21c5",
+  "copied_bbmodels": [
+    "human_male_r53.bbmodel",
+    "human_male_r53_dynamic_armor.bbmodel"
+  ],
+  "bbmodel_audit": {
+    "human_male_r53.bbmodel": {
+      "total_elements": 59,
+      "animations": [
+        "dash",
+        "defeat",
+        "equip_interact",
+        "fall",
+        "idle",
+        "jump",
+        "landing",
+        "rpg_skill",
+        "run",
+        "sneak",
+        "turn",
+        "walk"
+      ],
+      "default_visible_test_armor_elements": []
+    },
+    "human_male_r53_dynamic_armor.bbmodel": {
+      "total_elements": 76,
+      "animations": [
+        "dash",
+        "defeat",
+        "equip_interact",
+        "fall",
+        "idle",
+        "jump",
+        "landing",
+        "rpg_skill",
+        "run",
+        "sneak",
+        "turn",
+        "walk"
+      ],
+      "default_visible_test_armor_elements": [
+        "t1_boot_l",
+        "t1_boot_r",
+        "t1_chestplate",
+        "t1_helm_back",
+        "t1_helm_brow",
+        "t1_helm_side_l",
+        "t1_helm_side_r",
+        "t1_helm_top",
+        "t7_helm_back",
+        "t7_helm_cheek_l",
+        "t7_helm_cheek_r",
+        "t7_helm_crest",
+        "t7_helm_top"
+      ]
+    }
+  },
+  "bm_reload_response": "",
+  "r51_untouched_sha256": "8E24B95022B2AA87DA00C5818D563214F62E9AF508D5D336FDA4C045FD468AA9",
+  "r52_untouched_sha256": "893868897247D7660AAA5A22859242FE253C7ADF25C01F6CE723F54C58A4E986",
+  "server_log_tail": [
+    "[13:40:40] [Server thread/INFO]: [Rcon: Gamerule sendCommandFeedback is now set to: false]",
+    "[13:40:40] [Server thread/INFO]: [Rcon: Teleported AshenTester1 to 0.500000, -60.000000, 8.500000]",
+    "[13:40:40] [Server thread/INFO]: [Villager: Modified entity data of Villager]",
+    "[13:40:40] [Server thread/INFO]: [Rcon: Teleported AshenTester1 to 1.600000, -59.750000, 5.900000]",
+    "[13:40:46] [Server thread/INFO]: [AshenR5SandboxHarness] [R5ARMOR] equip all -> equipped=[helmet_t1, chest_t1, leggings_t1, boots_t1] trackers=1",
+    "[13:40:48] [Server thread/INFO]: [AshenR5SandboxHarness] [R5ARMOR] equip helmet_t7 -> equipped=[chest_t1, leggings_t1, boots_t1, helmet_t7] trackers=1",
+    "[13:40:49] [Server thread/INFO]: [AshenR5SandboxHarness] [R5ARMOR] unequip all -> equipped=[] trackers=1",
+    "[13:40:53] [RCON Client /127.0.0.1 #41/INFO]: Thread RCON Client /127.0.0.1 shutting down",
+    "[13:43:39] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started",
+    "[13:43:39] [RCON Client /127.0.0.1 #42/INFO]: Thread RCON Client /127.0.0.1 shutting down",
+    "[14:16:48] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started",
+    "[14:16:48] [RCON Client /127.0.0.1 #43/INFO]: Thread RCON Client /127.0.0.1 shutting down"
+  ]
+}

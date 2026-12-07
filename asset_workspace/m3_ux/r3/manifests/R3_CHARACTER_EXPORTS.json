@@ -1,0 +1,475 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R3",
+  "artifact_type": "R3_CHARACTER_EXPORTS",
+  "pack_format": 46,
+  "export_classification": "STATIC_DISPLAY_ONLY",
+  "total_characters": 14,
+  "resolves_defect": "R3-DEF-007",
+  "profile_verification": {
+    "umbrakin_female_profile": "asset_workspace/m3_ux/textures/ui/character_profile_umbrakin_female.png",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "original_profiles_checked_against": "asset_workspace/m3_ux/staging/VREF-UI-MAIN/",
+    "status": "VERIFIED_PARITY"
+  },
+  "r3_audit_fixes": [
+    {
+      "id": "umbrakin_male",
+      "issue": "R2 void_helm used a solid 9x9x9 box enclosing the head, hiding the glowing purple visor eyes.",
+      "fix": "Replaced with open-faced void_helm (top cap, back plate, cheek guards, chin guard, brow crest) exposing the glowing #E879F9 visor eyes."
+    }
+  ],
+  "characters": [
+    {
+      "id": "human_male",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/human_male_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/human_male/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/human_male.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/human_male.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/human_male.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 16,
+      "triangle_count": 192,
+      "object_count": 9,
+      "mc_bounds_min": [
+        -0.75,
+        -8.0,
+        3.5
+      ],
+      "mc_bounds_max": [
+        16.75,
+        25.0,
+        12.5
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": false,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "human_female",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/human_female_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/human_female/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/human_female.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/human_female.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/human_female.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 17,
+      "triangle_count": 204,
+      "object_count": 8,
+      "mc_bounds_min": [
+        0.25,
+        -8.0,
+        3.5
+      ],
+      "mc_bounds_max": [
+        15.75,
+        24.5,
+        14.5
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": true,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "high_elf_male",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/high_elf_male_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/high_elf_male/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/high_elf_male.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/high_elf_male.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/high_elf_male.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 27,
+      "triangle_count": 324,
+      "object_count": 11,
+      "mc_bounds_min": [
+        -0.75,
+        -8.0,
+        3.0
+      ],
+      "mc_bounds_max": [
+        16.75,
+        24.75,
+        12.75
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": false,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "high_elf_female",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/high_elf_female_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/high_elf_female/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/high_elf_female.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/high_elf_female.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/high_elf_female.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 28,
+      "triangle_count": 336,
+      "object_count": 11,
+      "mc_bounds_min": [
+        -0.5,
+        -8.0,
+        3.0
+      ],
+      "mc_bounds_max": [
+        16.5,
+        24.75,
+        12.75
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": true,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "dwarf_male",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/dwarf_male_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/dwarf_male/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/dwarf_male.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/dwarf_male.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/dwarf_male.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 19,
+      "triangle_count": 228,
+      "object_count": 9,
+      "mc_bounds_min": [
+        -0.75,
+        -8.0,
+        2.75
+      ],
+      "mc_bounds_max": [
+        16.75,
+        20.5,
+        12.5
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": false,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "dwarf_female",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/dwarf_female_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/dwarf_female/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/dwarf_female.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/dwarf_female.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/dwarf_female.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 29,
+      "triangle_count": 348,
+      "object_count": 9,
+      "mc_bounds_min": [
+        -0.75,
+        -8.0,
+        3.25
+      ],
+      "mc_bounds_max": [
+        16.75,
+        20.75,
+        12.75
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": false,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "drakari_male",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/drakari_male_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/drakari_male/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/drakari_male.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/drakari_male.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/drakari_male.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 40,
+      "triangle_count": 480,
+      "object_count": 12,
+      "mc_bounds_min": [
+        -0.75,
+        -8.0,
+        3.25
+      ],
+      "mc_bounds_max": [
+        16.75,
+        30.5,
+        22.0
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": false,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "drakari_female",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/drakari_female_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/drakari_female/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/drakari_female.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/drakari_female.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/drakari_female.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 39,
+      "triangle_count": 468,
+      "object_count": 12,
+      "mc_bounds_min": [
+        0.25,
+        -8.0,
+        3.5
+      ],
+      "mc_bounds_max": [
+        15.75,
+        30.5,
+        22.0
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": true,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "beastfolk_male",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/beastfolk_male_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/beastfolk_male/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/beastfolk_male.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/beastfolk_male.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/beastfolk_male.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 34,
+      "triangle_count": 408,
+      "object_count": 11,
+      "mc_bounds_min": [
+        -2.0,
+        -8.0,
+        3.0
+      ],
+      "mc_bounds_max": [
+        18.0,
+        28.25,
+        20.0
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": false,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "beastfolk_female",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/beastfolk_female_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/beastfolk_female/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/beastfolk_female.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/beastfolk_female.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/beastfolk_female.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 32,
+      "triangle_count": 384,
+      "object_count": 11,
+      "mc_bounds_min": [
+        -1.0,
+        -8.0,
+        3.5
+      ],
+      "mc_bounds_max": [
+        17.0,
+        28.75,
+        20.0
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": true,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "umbrakin_male",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/umbrakin_male_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/umbrakin_male/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/umbrakin_male.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/umbrakin_male.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/umbrakin_male.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 29,
+      "triangle_count": 348,
+      "object_count": 11,
+      "mc_bounds_min": [
+        -0.75,
+        -8.0,
+        3.25
+      ],
+      "mc_bounds_max": [
+        16.75,
+        31.0,
+        12.5
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": false,
+      "audit_note": "R3 fixed void_helm open visor for glowing purple eyes"
+    },
+    {
+      "id": "umbrakin_female",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/umbrakin_female_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/umbrakin_female/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/umbrakin_female.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/umbrakin_female.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/umbrakin_female.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 33,
+      "triangle_count": 396,
+      "object_count": 9,
+      "mc_bounds_min": [
+        0.25,
+        -8.0,
+        2.75
+      ],
+      "mc_bounds_max": [
+        15.75,
+        27.25,
+        13.0
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": true,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "seraphim_male",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/seraphim_male_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/seraphim_male/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/seraphim_male.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/seraphim_male.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/seraphim_male.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 45,
+      "triangle_count": 540,
+      "object_count": 11,
+      "mc_bounds_min": [
+        -8.5,
+        -8.0,
+        3.0
+      ],
+      "mc_bounds_max": [
+        24.5,
+        27.5,
+        13.0
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": false,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    },
+    {
+      "id": "seraphim_female",
+      "export_classification": "STATIC_DISPLAY_ONLY",
+      "r3_blend": "asset_workspace/m3_ux/r3/blender/characters/seraphim_female_r3.blend",
+      "r3_renders_dir": "asset_workspace/m3_ux/r3/renders/characters/seraphim_female/",
+      "pack_item_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/items/character/seraphim_female.json",
+      "pack_model_json": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/models/item/character/seraphim_female.json",
+      "pack_texture_png": "asset_workspace/m3_ux/prototype_pack_r3/assets/ashen/textures/item/character/seraphim_female.png",
+      "texture_resolution": [
+        64,
+        64
+      ],
+      "texture_filtering": "Closest",
+      "texture_colorspace": "sRGB",
+      "element_count": 49,
+      "triangle_count": 588,
+      "object_count": 11,
+      "mc_bounds_min": [
+        -8.5,
+        -8.0,
+        3.0
+      ],
+      "mc_bounds_max": [
+        24.5,
+        27.5,
+        13.0
+      ],
+      "within_mc_16_32_bounds": true,
+      "rotations_valid": true,
+      "slim_arms": true,
+      "audit_note": "R2 geometry & VREF-UI-MAIN parity verified"
+    }
+  ]
+}

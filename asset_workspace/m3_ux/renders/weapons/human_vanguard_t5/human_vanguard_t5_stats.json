@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 240,
+  "total_faces": 180,
+  "total_triangles": 360,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "human_vanguard_t5_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\human_vanguard_t5.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.09827,
+      0.39112,
+      -0.29638
+    ],
+    "max": [
+      0.90173,
+      0.60887,
+      1.67138
+    ],
+    "dimensions": [
+      0.80347,
+      0.21775,
+      1.96775
+    ]
+  },
+  "bounding_box_px": [
+    12.855,
+    3.484,
+    31.484
+  ],
+  "objects": [
+    {
+      "name": "human_vanguard_t5_Base",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.3115,
+        0.1865,
+        1.78025
+      ]
+    },
+    {
+      "name": "human_vanguard_t5_Trim",
+      "vertices": 136,
+      "faces": 102,
+      "triangles": 204,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.749,
+        0.15525,
+        1.92088
+      ]
+    },
+    {
+      "name": "human_vanguard_t5_Attachments",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.80347,
+        0.21775,
+        1.38963
+      ]
+    }
+  ],
+  "weapon_id": "human_vanguard_t5",
+  "race": "human",
+  "tier": 5,
+  "revision": "R2",
+  "cuboid_count": 30
+}

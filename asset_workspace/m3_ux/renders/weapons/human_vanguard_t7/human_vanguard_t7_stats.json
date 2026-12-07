@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 304,
+  "total_faces": 228,
+  "total_triangles": 456,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "human_vanguard_t7_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\human_vanguard_t7.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.00458,
+      0.39112,
+      -0.29638
+    ],
+    "max": [
+      0.99542,
+      0.60887,
+      1.78075
+    ],
+    "dimensions": [
+      0.99084,
+      0.21775,
+      2.07713
+    ]
+  },
+  "bounding_box_px": [
+    15.853,
+    3.484,
+    33.234
+  ],
+  "objects": [
+    {
+      "name": "human_vanguard_t7_Base",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.374,
+        0.1865,
+        1.84275
+      ]
+    },
+    {
+      "name": "human_vanguard_t7_Trim",
+      "vertices": 136,
+      "faces": 102,
+      "triangles": 204,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.749,
+        0.15525,
+        1.98338
+      ]
+    },
+    {
+      "name": "human_vanguard_t7_Attachments",
+      "vertices": 120,
+      "faces": 90,
+      "triangles": 180,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.99084,
+        0.21775,
+        2.07713
+      ]
+    }
+  ],
+  "weapon_id": "human_vanguard_t7",
+  "race": "human",
+  "tier": 7,
+  "revision": "R2",
+  "cuboid_count": 38
+}

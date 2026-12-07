@@ -640,6 +640,90 @@ public final class CharacterManager {
         return ruleConfig;
     }
 
+    public enum GoldMutationStatus {
+        SUCCESS,
+        INSUFFICIENT_FUNDS,
+        NOT_FOUND,
+        INVALID_AMOUNT,
+        DATABASE_ERROR
+    }
+
+    public record GoldMutationResult(GoldMutationStatus status, long newGold) {
+        public boolean isSuccess() {
+            return status == GoldMutationStatus.SUCCESS;
+        }
+    }
+
+    /**
+     * Updates the cached Copy-on-Write {@link CharacterData} gold snapshot if present in cache.
+     * Must only be called on {@code ashen-db-worker} after SQLite commit so {@link #flushForShutdown()}
+     * never overwrites committed Gold with a stale snapshot.
+     */
+    public void syncCachedGold(UUID uuid, long newGold, long updatedAtMillis) {
+        if (uuid == null) {
+            return;
+        }
+        cache.computeIfPresent(uuid, (ignored, current) -> {
+            CharacterData copy = current.copy();
+            copy.setGold(newGold);
+            copy.setUpdatedAt(updatedAtMillis);
+            return copy;
+        });
+    }
+
+    /**
+     * Atomically debits {@code amount} Gold in SQLite and updates the Copy-on-Write cache snapshot
+     * on {@code ashen-db-worker}.
+     */
+    public CompletableFuture<GoldMutationResult> debitGoldAsync(UUID uuid, long amount) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        if (amount < 0L) {
+            return CompletableFuture.completedFuture(new GoldMutationResult(GoldMutationStatus.INVALID_AMOUNT, 0L));
+        }
+        return databaseManager.supplyAsync(conn -> {
+            long now = repository.clock().millis();
+            Optional<Long> existing = repository.findGold(conn, uuid);
+            if (existing.isEmpty()) {
+                return new GoldMutationResult(GoldMutationStatus.NOT_FOUND, 0L);
+            }
+            if (amount == 0L) {
+                return new GoldMutationResult(GoldMutationStatus.SUCCESS, existing.get());
+            }
+            Optional<Long> updated = repository.debitGold(conn, uuid, amount, now);
+            if (updated.isEmpty()) {
+                return new GoldMutationResult(GoldMutationStatus.INSUFFICIENT_FUNDS, existing.get());
+            }
+            syncCachedGold(uuid, updated.get(), now);
+            return new GoldMutationResult(GoldMutationStatus.SUCCESS, updated.get());
+        }).exceptionally(ex -> {
+            logError("Failed to debit gold for " + uuid, ex);
+            return new GoldMutationResult(GoldMutationStatus.DATABASE_ERROR, 0L);
+        });
+    }
+
+    /**
+     * Atomically credits {@code amount} Gold in SQLite and updates the Copy-on-Write cache snapshot
+     * on {@code ashen-db-worker}.
+     */
+    public CompletableFuture<GoldMutationResult> creditGoldAsync(UUID uuid, long amount) {
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        if (amount < 0L) {
+            return CompletableFuture.completedFuture(new GoldMutationResult(GoldMutationStatus.INVALID_AMOUNT, 0L));
+        }
+        return databaseManager.supplyAsync(conn -> {
+            long now = repository.clock().millis();
+            Optional<Long> updated = repository.creditGold(conn, uuid, amount, now);
+            if (updated.isEmpty()) {
+                return new GoldMutationResult(GoldMutationStatus.NOT_FOUND, 0L);
+            }
+            syncCachedGold(uuid, updated.get(), now);
+            return new GoldMutationResult(GoldMutationStatus.SUCCESS, updated.get());
+        }).exceptionally(ex -> {
+            logError("Failed to credit gold for " + uuid, ex);
+            return new GoldMutationResult(GoldMutationStatus.DATABASE_ERROR, 0L);
+        });
+    }
+
     private void logError(String message, Throwable error) {
         if (logger != null) {
             logger.log(Level.SEVERE, message, error);

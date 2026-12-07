@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 72,
+  "total_faces": 54,
+  "total_triangles": 108,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "drakari_arcanist_grimoire_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\drakari_arcanist_grimoire_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.02404,
+      0.3755,
+      0.2505
+    ],
+    "max": [
+      0.97596,
+      0.67138,
+      1.16016
+    ],
+    "dimensions": [
+      0.95193,
+      0.29588,
+      0.90966
+    ]
+  },
+  "bounding_box_px": [
+    15.231,
+    4.734,
+    14.555
+  ],
+  "objects": [
+    {
+      "name": "drakari_arcanist_grimoire_t1_Base",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.95193,
+        0.1865,
+        0.90966
+      ]
+    },
+    {
+      "name": "drakari_arcanist_grimoire_t1_Trim",
+      "vertices": 16,
+      "faces": 12,
+      "triangles": 24,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1865,
+        0.15525,
+        0.8115
+      ]
+    },
+    {
+      "name": "drakari_arcanist_grimoire_t1_Attachments",
+      "vertices": 16,
+      "faces": 12,
+      "triangles": 24,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.21775,
+        0.09275,
+        0.249
+      ]
+    }
+  ],
+  "weapon_id": "drakari_arcanist_grimoire_t1",
+  "race": "drakari",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 9
+}

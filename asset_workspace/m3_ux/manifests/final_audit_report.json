@@ -1,0 +1,100 @@
+{
+  "work_package": "M3-UX-S0",
+  "auditor": "AGENT-09 (final-auditor)",
+  "audit_timestamp": "2026-12-06T11:16:15+07:00",
+  "verdict": "INTERNAL_AUDIT_PASS",
+  "acceptance_state": "AWAITING_OWNER_ACCEPTANCE",
+  "client_test_state": "CLIENT_TEST_PENDING",
+  "checks": {
+    "originals_integrity": {
+      "status": "PASS",
+      "manifest_path": "asset_workspace/m3_ux/manifests/imported_assets_manifest.json",
+      "disk_file_count": 76,
+      "manifest_entry_count": 76,
+      "sha256_matches": 76,
+      "sha256_mismatches": 0,
+      "missing_files": 0
+    },
+    "protected_baseline_hashes": {
+      "status": "PASS",
+      "git_head_short": "f150f01",
+      "git_head_full": "f150f0150af9f2dc9b4a08941d87527a7453716c",
+      "files": {
+        "target/AshenRPG.jar": {
+          "expected": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "actual": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "match": true
+        },
+        "server/plugins/AshenRPG.jar": {
+          "expected": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "actual": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "match": true
+        },
+        "test_runtime_server/plugins/AshenRPG/ashen_realms.db": {
+          "expected": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "actual": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "match": true
+        }
+      }
+    },
+    "src_zero_edits_during_m3_ux_s0": {
+      "status": "PASS",
+      "newest_src_mtime": "2026-12-06T08:47:39.190150",
+      "m3_ux_s0_start_approx": "2026-12-06T09:40:00",
+      "note": "All working-tree modifications in src/ pre-date M3-UX-S0 (newest mtime 08:47:39); zero edits performed in src/ during M3-UX-S0."
+    },
+    "deliverables_on_disk": {
+      "status": "PASS",
+      "weapons": {
+        "blend_files": 40,
+        "render_pngs_total": 320,
+        "render_pngs_non_uv": 280,
+        "uv_pngs": 40,
+        "textures_total": 76
+      },
+      "characters": {
+        "blend_files": 14,
+        "render_pngs_total": 98,
+        "render_pngs_non_uv": 84,
+        "uv_pngs": 14,
+        "textures_total": 14
+      },
+      "armor_sets": {
+        "blend_files": 16,
+        "render_pngs_total": 256,
+        "render_pngs_non_uv": 240,
+        "uv_pngs": 16,
+        "textures_total": 16
+      },
+      "skills": {
+        "skill_icons_root_pngs": 32,
+        "skill_overlays_pngs": 7,
+        "prototype_pack_skill_icons": 31,
+        "prototype_pack_skill_overlays": 7
+      },
+      "tooltips": {
+        "tooltip_pngs": 38
+      },
+      "umbrakin_female_profile": {
+        "path": "asset_workspace/m3_ux/textures/ui/character_profile_umbrakin_female.png",
+        "exists": true,
+        "bytes": 2501197
+      },
+      "prototype_pack": {
+        "json_files": 342,
+        "invalid_json_files": 0,
+        "png_files": 190
+      },
+      "zero_byte_files_in_m3_ux": 0
+    },
+    "label_and_honesty_hygiene": {
+      "status": "PASS",
+      "forbidden_labels_checked": [
+        "OWNER_APPROVED",
+        "GAME_READY"
+      ],
+      "forbidden_label_hits": 0,
+      "fabricated_pass_claims": 0
+    }
+  }
+}

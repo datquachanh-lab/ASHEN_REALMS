@@ -50,6 +50,9 @@ public final class CastArbiter implements AutoCloseable {
         return token!=null && token.state==State.WINDUP?token:null;
     }
     public SkillExecutor executor() { return executor; }
+    public void setWeaponPowerBridge(WeaponPowerBridge weaponPowerBridge) {
+        executor.setWeaponPowerBridge(weaponPowerBridge);
+    }
     public long remaining(UUID id,String skill) { return cooldowns.remaining(id,skill); }
     public double windupPoiseDr(SessionKey key) { Token token = active.get(key); return token == null ? 0 : token.hyperArmor(); }
     public boolean aiming(SessionKey key) {
@@ -71,7 +74,9 @@ public final class CastArbiter implements AutoCloseable {
         if (active.putIfAbsent(life.session(),token) != null) return Optional.empty();
         boolean reserved;
         try {
-            if (!world.current(life) || !eligible(life,skill) || token.invalid || closed) {
+            if (!world.current(life) || !eligible(life,skill)
+                    || (skill.slot() == 1 && !executor.weaponPowerBridge().resolve(actor, skill).allowed())
+                    || token.invalid || closed) {
                 active.remove(life.session(),token);
                 return Optional.empty();
             }

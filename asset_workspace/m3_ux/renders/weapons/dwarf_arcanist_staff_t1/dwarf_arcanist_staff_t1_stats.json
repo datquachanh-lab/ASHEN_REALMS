@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 80,
+  "total_faces": 60,
+  "total_triangles": 120,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "dwarf_arcanist_staff_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\dwarf_arcanist_staff_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.20054,
+      0.39112,
+      -0.2495
+    ],
+    "max": [
+      0.79946,
+      0.60887,
+      1.812
+    ],
+    "dimensions": [
+      0.59892,
+      0.21775,
+      2.0615
+    ]
+  },
+  "bounding_box_px": [
+    9.583,
+    3.484,
+    32.984
+  ],
+  "objects": [
+    {
+      "name": "dwarf_arcanist_staff_t1_Base",
+      "vertices": 16,
+      "faces": 12,
+      "triangles": 24,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.21775,
+        0.21775,
+        1.45213
+      ]
+    },
+    {
+      "name": "dwarf_arcanist_staff_t1_Trim",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.59892,
+        0.124,
+        2.0615
+      ]
+    },
+    {
+      "name": "dwarf_arcanist_staff_t1_Attachments",
+      "vertices": 16,
+      "faces": 12,
+      "triangles": 24,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1865,
+        0.21775,
+        0.21775
+      ]
+    }
+  ],
+  "weapon_id": "dwarf_arcanist_staff_t1",
+  "race": "dwarf",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 10
+}

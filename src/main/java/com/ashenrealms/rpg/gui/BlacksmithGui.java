@@ -1,0 +1,834 @@
+package com.ashenrealms.rpg.gui;
+
+import com.ashenrealms.rpg.AshenRPG;
+import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.character.CharacterManager;
+import com.ashenrealms.rpg.crafting.CraftingRecipe;
+import com.ashenrealms.rpg.crafting.CraftingRecipeRegistry;
+import com.ashenrealms.rpg.crafting.DualMaterialCraftingEngine;
+import com.ashenrealms.rpg.crafting.EnhancementConfig;
+import com.ashenrealms.rpg.crafting.EquipmentRepairService;
+import com.ashenrealms.rpg.crafting.RuneInfusionService;
+import com.ashenrealms.rpg.crafting.StoneFusionEngine;
+import com.ashenrealms.rpg.crafting.TierUpgradeEngine;
+import com.ashenrealms.rpg.crafting.TransactionCoordinator;
+import com.ashenrealms.rpg.database.ItemTransactionLedger;
+import com.ashenrealms.rpg.items.EquipmentManager;
+import com.ashenrealms.rpg.items.EquipmentSlot;
+import com.ashenrealms.rpg.items.ItemInstance;
+import com.ashenrealms.rpg.items.ItemRegistry;
+import com.ashenrealms.rpg.items.ItemTemplate;
+import com.ashenrealms.rpg.items.MaterialDefinition;
+import com.ashenrealms.rpg.items.RuneDefinition;
+import com.ashenrealms.rpg.items.Tier;
+import com.ashenrealms.rpg.listeners.PaperAssetResolver;
+import com.ashenrealms.rpg.resources.ResourceType;
+import com.ashenrealms.rpg.stats.CharacterStats;
+import com.ashenrealms.rpg.stats.StatManager;
+import com.ashenrealms.rpg.stats.StatType;
+import com.ashenrealms.rpg.utils.ItemBuilder;
+import com.ashenrealms.rpg.utils.MessageUtils;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * High Fantasy Blacksmith GUI (#49352D) with server-side slot authority,
+ * anti-duplicate-click protection, and non-mutating Stat Preview.
+ */
+public final class BlacksmithGui {
+
+    public static final int INVENTORY_SIZE = 54;
+    public static final int ACTION_SLOT = 40;
+    public static final TextColor HEADER_HEX = TextColor.color(0x49352D);
+    public static final TextColor GOLD_ACCENT = TextColor.color(0xD4AF37);
+
+    public enum Tab {
+        CRAFT_T1(0, "Craft T1", Material.ANVIL),
+        TIER_UPGRADE(1, "Tier Upgrade", Material.SMITHING_TABLE),
+        REPAIR(2, "Repair", Material.GRINDSTONE),
+        RUNE_INFUSION(3, "Rune Infusion", Material.ENCHANTING_TABLE),
+        STONE_FUSION(4, "Stone Fusion 5:1", Material.AMETHYST_CLUSTER),
+        STAT_PREVIEW(5, "Stat Preview", Material.SPYGLASS);
+
+        private final int slot;
+        private final String label;
+        private final Material icon;
+
+        Tab(int slot, String label, Material icon) {
+            this.slot = slot;
+            this.label = label;
+            this.icon = icon;
+        }
+
+        public int slot() {
+            return slot;
+        }
+
+        public String label() {
+            return label;
+        }
+
+        public Material icon() {
+            return icon;
+        }
+    }
+
+    public static final class SessionState {
+        private Tab activeTab = Tab.CRAFT_T1;
+        private String selectedRecipeId;
+        private UUID selectedItemId;
+        private String selectedRuneId;
+        private Tier selectedFusionSourceTier = Tier.T1;
+        private String feedback;
+
+        public Tab activeTab() { return activeTab; }
+        public void setActiveTab(Tab tab) { this.activeTab = Objects.requireNonNull(tab); }
+        public String selectedRecipeId() { return selectedRecipeId; }
+        public void setSelectedRecipeId(String id) { this.selectedRecipeId = id; }
+        public UUID selectedItemId() { return selectedItemId; }
+        public void setSelectedItemId(UUID id) { this.selectedItemId = id; }
+        public String selectedRuneId() { return selectedRuneId; }
+        public void setSelectedRuneId(String id) { this.selectedRuneId = id; }
+        public Tier selectedFusionSourceTier() { return selectedFusionSourceTier; }
+        public void setSelectedFusionSourceTier(Tier tier) { this.selectedFusionSourceTier = tier; }
+        public String feedback() { return feedback; }
+        public void setFeedback(String feedback) { this.feedback = feedback; }
+    }
+
+    private static final int[] CONTENT_SLOTS = {
+            10, 11, 12, 13, 14, 15, 16,
+            19, 20, 21, 22, 23, 24, 25,
+            28, 29, 30, 31, 32, 33, 34
+    };
+
+    private final AshenRPG plugin;
+    private final CharacterManager characterManager;
+    private final ItemRegistry itemRegistry;
+    private final CraftingRecipeRegistry recipeRegistry;
+    private final EnhancementConfig enhancementConfig;
+    private final EquipmentManager equipmentManager;
+    private final StatManager statManager;
+    private final TransactionCoordinator coordinator;
+    private final DualMaterialCraftingEngine craftingEngine;
+    private final TierUpgradeEngine upgradeEngine;
+    private final StoneFusionEngine fusionEngine;
+    private final EquipmentRepairService repairService;
+    private final RuneInfusionService runeService;
+    private final NamespacedKey actionKey;
+    private final NamespacedKey itemInstanceKey;
+    private final NamespacedKey itemTemplateKey;
+    private final NamespacedKey itemRevisionKey;
+    private final Map<UUID, SessionState> sessions = new ConcurrentHashMap<>();
+    private final Set<UUID> suppressingClose = ConcurrentHashMap.newKeySet();
+
+    public BlacksmithGui(
+            AshenRPG plugin,
+            CharacterManager characterManager,
+            ItemRegistry itemRegistry,
+            CraftingRecipeRegistry recipeRegistry,
+            EnhancementConfig enhancementConfig,
+            EquipmentManager equipmentManager,
+            StatManager statManager,
+            TransactionCoordinator coordinator,
+            DualMaterialCraftingEngine craftingEngine,
+            TierUpgradeEngine upgradeEngine,
+            StoneFusionEngine fusionEngine,
+            EquipmentRepairService repairService,
+            RuneInfusionService runeService
+    ) {
+        this.plugin = Objects.requireNonNull(plugin);
+        this.characterManager = Objects.requireNonNull(characterManager);
+        this.itemRegistry = Objects.requireNonNull(itemRegistry);
+        this.recipeRegistry = Objects.requireNonNull(recipeRegistry);
+        this.enhancementConfig = Objects.requireNonNull(enhancementConfig);
+        this.equipmentManager = Objects.requireNonNull(equipmentManager);
+        this.statManager = statManager;
+        this.coordinator = Objects.requireNonNull(coordinator);
+        this.craftingEngine = Objects.requireNonNull(craftingEngine);
+        this.upgradeEngine = Objects.requireNonNull(upgradeEngine);
+        this.fusionEngine = Objects.requireNonNull(fusionEngine);
+        this.repairService = Objects.requireNonNull(repairService);
+        this.runeService = Objects.requireNonNull(runeService);
+        this.actionKey = new NamespacedKey(plugin, "blacksmith_action");
+        this.itemInstanceKey = new NamespacedKey(plugin, "item_instance_id");
+        this.itemTemplateKey = new NamespacedKey(plugin, "item_template_id");
+        this.itemRevisionKey = new NamespacedKey(plugin, "item_revision");
+    }
+
+    public static boolean isAllowedClick(ClickType clickType) {
+        return clickType == ClickType.LEFT || clickType == ClickType.RIGHT;
+    }
+
+    public static Optional<Tab> getTabForSlot(int rawSlot) {
+        for (Tab tab : Tab.values()) {
+            if (tab.slot() == rawSlot) {
+                return Optional.of(tab);
+            }
+        }
+        return Optional.empty();
+    }
+
+    public static boolean isActionSlot(int rawSlot) {
+        return rawSlot == ACTION_SLOT;
+    }
+
+    public static int contentSlotCount() {
+        return CONTENT_SLOTS.length;
+    }
+
+    public boolean open(Player player) {
+        UUID uuid = player.getUniqueId();
+        if (characterManager.isLoading(uuid)) {
+            player.sendMessage(MessageUtils.warn("Dữ liệu nhân vật đang tải..."));
+            return false;
+        }
+        SessionState state = sessions.computeIfAbsent(uuid, k -> new SessionState());
+        reconcilePendingDeliveriesForPlayer(player);
+        Inventory inv = buildInventory(player, state);
+        openSuppressed(player, inv);
+        return true;
+    }
+
+    public void onClose(UUID uuid) {
+        if (uuid != null && !suppressingClose.contains(uuid)) {
+            sessions.remove(uuid);
+        }
+    }
+
+    public void onQuit(UUID uuid) {
+        if (uuid != null) {
+            suppressingClose.remove(uuid);
+            sessions.remove(uuid);
+        }
+    }
+
+    public boolean hasActiveSession(UUID uuid) {
+        return uuid != null && sessions.containsKey(uuid);
+    }
+
+    public void handleClick(Player player, int rawSlot, ItemStack clickedItem) {
+        UUID uuid = player.getUniqueId();
+        SessionState state = sessions.get(uuid);
+        if (state == null) {
+            // Recover session if top inventory is still a valid BlacksmithHolder (never silent-fail)
+            state = sessions.computeIfAbsent(uuid, k -> new SessionState());
+            log(Level.WARNING, "[BlacksmithTx] Recovered missing SessionState on click player="
+                    + player.getName() + " rawSlot=" + rawSlot);
+        }
+        if (coordinator.isPlayerBusy(uuid)) {
+            player.sendMessage(MessageUtils.warn("Giao dịch trước đó đang được xử lý, vui lòng chờ..."));
+            return;
+        }
+
+        Optional<Tab> tabOpt = getTabForSlot(rawSlot);
+        if (tabOpt.isPresent()) {
+            state.setActiveTab(tabOpt.get());
+            state.setFeedback(null);
+            refreshView(player, state);
+            return;
+        }
+
+        if (isActionSlot(rawSlot)) {
+            executeAction(player, state, rawSlot);
+            return;
+        }
+
+        if (clickedItem != null && clickedItem.hasItemMeta()) {
+            String selection = clickedItem.getItemMeta().getPersistentDataContainer()
+                    .get(actionKey, PersistentDataType.STRING);
+            if (selection != null) {
+                applyContentSelection(state, selection);
+                refreshView(player, state);
+            }
+        }
+    }
+
+    private void refreshView(Player player, SessionState state) {
+        if (player.getOpenInventory() != null
+                && player.getOpenInventory().getTopInventory().getHolder() instanceof AshenGuiHolder holder
+                && holder.getGuiType() == AshenGuiHolder.GuiType.BLACKSMITH) {
+            populateInventory(player.getOpenInventory().getTopInventory(), player, state);
+            return;
+        }
+        openSuppressed(player, buildInventory(player, state));
+    }
+
+    private void openSuppressed(Player player, Inventory inv) {
+        UUID uuid = player.getUniqueId();
+        suppressingClose.add(uuid);
+        try {
+            player.openInventory(inv);
+        } finally {
+            suppressingClose.remove(uuid);
+        }
+    }
+
+    private void applyContentSelection(SessionState state, String selection) {
+        if (selection.startsWith("recipe:")) {
+            state.setSelectedRecipeId(selection.substring("recipe:".length()));
+        } else if (selection.startsWith("item:")) {
+            state.setSelectedItemId(UUID.fromString(selection.substring("item:".length())));
+        } else if (selection.startsWith("rune:")) {
+            state.setSelectedRuneId(selection.substring("rune:".length()));
+        } else if (selection.startsWith("fusion:")) {
+            Tier.fromKey(selection.substring("fusion:".length())).ifPresent(state::setSelectedFusionSourceTier);
+        }
+    }
+
+    private void executeAction(Player player, SessionState state, int rawSlot) {
+        UUID uuid = player.getUniqueId();
+        UUID txId = UUID.randomUUID();
+        switch (state.activeTab()) {
+            case CRAFT_T1 -> {
+                String recipeId = state.selectedRecipeId();
+                if (recipeId == null) {
+                    state.setFeedback("Hãy chọn công thức T1 trước.");
+                    player.sendMessage(MessageUtils.warn(state.feedback()));
+                    refreshView(player, state);
+                    return;
+                }
+                log(Level.INFO, "[BlacksmithTx] dispatch action=CRAFT_T1 slot=" + rawSlot
+                        + " recipe=" + recipeId + " txId=" + txId + " player=" + player.getName());
+                craftingEngine.craft(txId, uuid, recipeId, Tier.T1, (owner, record) -> deliverCraftedItem(player, record))
+                        .whenComplete((outcome, err) -> onTxComplete(player, state, "CRAFT_T1", recipeId, outcome, err));
+            }
+            case TIER_UPGRADE -> {
+                ItemInstance item = resolveSelectedEquippedItem(uuid, state);
+                if (item == null) {
+                    state.setFeedback("Hãy chọn trang bị đang mặc để nâng cấp Tier.");
+                    player.sendMessage(MessageUtils.warn(state.feedback()));
+                    refreshView(player, state);
+                    return;
+                }
+                if (item.tier() == Tier.T7) {
+                    state.setFeedback("Trang bị đã đạt MAX TIER (T7).");
+                    player.sendMessage(MessageUtils.warn(state.feedback()));
+                    refreshView(player, state);
+                    return;
+                }
+                log(Level.INFO, "[BlacksmithTx] dispatch action=TIER_UPGRADE slot=" + rawSlot
+                        + " item=" + item.instanceId() + " txId=" + txId + " player=" + player.getName());
+                upgradeEngine.upgrade(txId, uuid, item.instanceId(), item.revision())
+                        .whenComplete((outcome, err) -> onTxComplete(player, state, "TIER_UPGRADE", item.templateId(), outcome, err));
+            }
+            case REPAIR -> {
+                ItemInstance item = resolveSelectedEquippedItem(uuid, state);
+                if (item == null) {
+                    state.setFeedback("Hãy chọn trang bị đang mặc để sửa chữa.");
+                    player.sendMessage(MessageUtils.warn(state.feedback()));
+                    refreshView(player, state);
+                    return;
+                }
+                log(Level.INFO, "[BlacksmithTx] dispatch action=REPAIR slot=" + rawSlot
+                        + " item=" + item.instanceId() + " txId=" + txId + " player=" + player.getName());
+                repairService.repair(txId, uuid, item.instanceId(), item.revision())
+                        .whenComplete((outcome, err) -> onTxComplete(player, state, "REPAIR", item.templateId(), outcome, err));
+            }
+            case RUNE_INFUSION -> {
+                ItemInstance item = resolveSelectedEquippedItem(uuid, state);
+                if (item == null) {
+                    state.setFeedback("Hãy chọn trang bị đang mặc.");
+                    player.sendMessage(MessageUtils.warn(state.feedback()));
+                    refreshView(player, state);
+                    return;
+                }
+                if (item.sockets().brokenSockets() > 0) {
+                    log(Level.INFO, "[BlacksmithTx] dispatch action=REPAIR_BROKEN_SOCKET slot=" + rawSlot
+                            + " item=" + item.instanceId() + " txId=" + txId + " player=" + player.getName());
+                    runeService.repairBrokenSocket(txId, uuid, item.instanceId(), item.revision())
+                            .whenComplete((outcome, err) -> onTxComplete(player, state, "REPAIR_BROKEN_SOCKET", item.templateId(), outcome, err));
+                } else if (item.sockets().freeSockets() <= 0) {
+                    log(Level.INFO, "[BlacksmithTx] dispatch action=UNLOCK_SOCKET slot=" + rawSlot
+                            + " item=" + item.instanceId() + " txId=" + txId + " player=" + player.getName());
+                    runeService.unlockSocket(txId, uuid, item.instanceId(), item.revision())
+                            .whenComplete((outcome, err) -> onTxComplete(player, state, "UNLOCK_SOCKET", item.templateId(), outcome, err));
+                } else {
+                    String runeId = state.selectedRuneId();
+                    if (runeId == null) {
+                        state.setFeedback("Hãy chọn Rune trước khi khảm.");
+                        player.sendMessage(MessageUtils.warn(state.feedback()));
+                        refreshView(player, state);
+                        return;
+                    }
+                    log(Level.INFO, "[BlacksmithTx] dispatch action=INFUSE_RUNE slot=" + rawSlot
+                            + " item=" + item.instanceId() + " rune=" + runeId + " txId=" + txId + " player=" + player.getName());
+                    runeService.infuseRune(txId, uuid, item.instanceId(), item.revision(), runeId)
+                            .whenComplete((outcome, err) -> onTxComplete(player, state, "INFUSE_RUNE", runeId, outcome, err));
+                }
+            }
+            case STONE_FUSION -> {
+                Tier src = state.selectedFusionSourceTier();
+                log(Level.INFO, "[BlacksmithTx] dispatch action=STONE_FUSION slot=" + rawSlot
+                        + " tier=" + src + " txId=" + txId + " player=" + player.getName());
+                fusionEngine.fuse(txId, uuid, src)
+                        .whenComplete((outcome, err) -> onTxComplete(player, state, "STONE_FUSION", src.name(), outcome, err));
+            }
+            case STAT_PREVIEW -> {
+                state.setFeedback("Stat Preview chỉ xem trước, không thay đổi dữ liệu.");
+                player.sendMessage(MessageUtils.info(state.feedback()));
+                refreshView(player, state);
+            }
+        }
+    }
+
+    private void onTxComplete(
+            Player player,
+            SessionState state,
+            String actionType,
+            String targetId,
+            TransactionCoordinator.TxOutcome outcome,
+            Throwable err
+    ) {
+        if (err != null) {
+            log(Level.SEVERE, "[BlacksmithTx] async failure action=" + actionType + " target=" + targetId, err);
+        } else if (outcome != null) {
+            log(Level.INFO, "[BlacksmithTx] complete action=" + actionType + " target=" + targetId
+                    + " txId=" + outcome.txId() + " status=" + outcome.status() + " msg=" + outcome.message());
+        }
+        if (!plugin.isEnabled()) {
+            return;
+        }
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (!plugin.isEnabled() || !player.isOnline()) {
+                return;
+            }
+            if (err != null || outcome == null) {
+                state.setFeedback("Lỗi giao dịch Thợ Rèn.");
+                player.sendMessage(MessageUtils.error(state.feedback()));
+            } else if (outcome.isCommitted()) {
+                if (outcome.status() == TransactionCoordinator.TxStatus.COMMITTED_PENDING_DELIVERY) {
+                    state.setFeedback("Đã trừ nguyên liệu, túi đồ đầy! Dọn túi và mở lại Thợ Rèn để nhận.");
+                    player.sendMessage(MessageUtils.warn(state.feedback()));
+                } else {
+                    state.setFeedback("Thành công: " + outcome.message());
+                    player.sendMessage(MessageUtils.success("Thợ Rèn: " + outcome.message()));
+                }
+            } else {
+                state.setFeedback("Thất bại: " + outcome.message());
+                player.sendMessage(MessageUtils.warn("Thợ Rèn: " + outcome.message()));
+            }
+            if (sessions.containsKey(player.getUniqueId())) {
+                refreshView(player, state);
+            }
+        });
+    }
+
+    public void reconcilePendingDeliveriesForPlayer(Player player) {
+        if (player == null || !player.isOnline()) {
+            return;
+        }
+        coordinator.reconcilePendingDeliveries(
+                player.getUniqueId(),
+                instanceId -> hasInstanceInInventory(player, instanceId.toString()),
+                (owner, record) -> deliverCraftedItem(player, record)
+        );
+    }
+
+    private boolean deliverCraftedItem(Player player, ItemTransactionLedger.TxRecord record) {
+        if (player == null || !player.isOnline()) {
+            return false;
+        }
+        if (Bukkit.isPrimaryThread()) {
+            return deliverCraftedItemOnMainThread(player, record);
+        }
+        if (!plugin.isEnabled()) {
+            return false;
+        }
+        CompletableFuture<Boolean> future = new CompletableFuture<>();
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            try {
+                future.complete(deliverCraftedItemOnMainThread(player, record));
+            } catch (RuntimeException ex) {
+                future.completeExceptionally(ex);
+            }
+        });
+        try {
+            return Boolean.TRUE.equals(future.get(2, TimeUnit.SECONDS));
+        } catch (Exception ex) {
+            log(Level.WARNING, "[BlacksmithTx] Main-thread delivery wait failed txId=" + record.txId(), ex);
+            return false;
+        }
+    }
+
+    private boolean deliverCraftedItemOnMainThread(Player player, ItemTransactionLedger.TxRecord record) {
+        if (player == null || !player.isOnline()) {
+            return false;
+        }
+        String json = record.payloadJson();
+        String templateId = extractJsonField(json, "templateId");
+        String instanceId = extractJsonField(json, "instanceId");
+        if (templateId == null || instanceId == null) {
+            return true;
+        }
+        if (hasInstanceInInventory(player, instanceId)) {
+            log(Level.INFO, "[BlacksmithTx] delivery=IDEMPOTENT_PRESENT txId=" + record.txId() + " instanceId=" + instanceId);
+            return true;
+        }
+        if (player.getInventory().firstEmpty() == -1) {
+            log(Level.INFO, "[BlacksmithTx] delivery=PENDING_FULL_BAG txId=" + record.txId() + " instanceId=" + instanceId);
+            return false;
+        }
+        ItemTemplate template = itemRegistry.findTemplate(templateId).orElse(null);
+        Material mat = template != null
+                ? PaperAssetResolver.resolveMaterial(template.asset(), Material.IRON_SWORD)
+                : Material.IRON_SWORD;
+        ItemStack stack = new ItemStack(mat);
+        ItemMeta meta = stack.getItemMeta();
+        if (template != null) {
+            meta.displayName(Component.text(template.displayName() + " [T1]", GOLD_ACCENT, TextDecoration.BOLD)
+                    .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
+            meta.lore(List.of(
+                    Component.text("Tier: T1 | Rarity: COMMON", NamedTextColor.GRAY)
+                            .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE),
+                    Component.text("Slot: " + template.slot().name(), NamedTextColor.AQUA)
+                            .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE)
+            ));
+            PaperAssetResolver.resolveModelKey(template.asset()).ifPresent(meta::setItemModel);
+        }
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        var pdc = meta.getPersistentDataContainer();
+        pdc.set(itemInstanceKey, PersistentDataType.STRING, instanceId);
+        pdc.set(itemTemplateKey, PersistentDataType.STRING, templateId);
+        pdc.set(itemRevisionKey, PersistentDataType.INTEGER, 0);
+        stack.setItemMeta(meta);
+        Map<Integer, ItemStack> leftover = player.getInventory().addItem(stack);
+        boolean ok = leftover.isEmpty();
+        log(Level.INFO, "[BlacksmithTx] delivery=" + (ok ? "DELIVERED" : "LEFTOVER")
+                + " txId=" + record.txId() + " instanceId=" + instanceId + " template=" + templateId);
+        return ok;
+    }
+
+    private boolean hasInstanceInInventory(Player player, String instanceId) {
+        for (ItemStack content : player.getInventory().getContents()) {
+            if (content == null || content.getType().isAir() || !content.hasItemMeta()) {
+                continue;
+            }
+            String existingId = content.getItemMeta().getPersistentDataContainer()
+                    .get(itemInstanceKey, PersistentDataType.STRING);
+            if (instanceId.equals(existingId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private Inventory buildInventory(Player player, SessionState state) {
+        AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.BLACKSMITH);
+        Inventory inv = Bukkit.createInventory(
+                holder,
+                INVENTORY_SIZE,
+                Component.text("Lò Rèn Ashen", HEADER_HEX, TextDecoration.BOLD)
+        );
+        holder.setInventory(inv);
+        populateInventory(inv, player, state);
+        return inv;
+    }
+
+    private void populateInventory(Inventory inv, Player player, SessionState state) {
+        ItemStack border = ItemBuilder.of(Material.BROWN_STAINED_GLASS_PANE)
+                .name(Component.text(" ", HEADER_HEX))
+                .hideFlags()
+                .build();
+        for (int i = 0; i < INVENTORY_SIZE; i++) {
+            inv.setItem(i, border);
+        }
+
+        for (Tab tab : Tab.values()) {
+            boolean active = tab == state.activeTab();
+            inv.setItem(tab.slot(), ItemBuilder.of(tab.icon())
+                    .name(Component.text(tab.label(), active ? GOLD_ACCENT : NamedTextColor.GRAY, TextDecoration.BOLD))
+                    .lore(List.of(Component.text(active ? "Đang chọn" : "Nhấn để chuyển tab", NamedTextColor.WHITE)))
+                    .hideFlags()
+                    .build());
+        }
+
+        switch (state.activeTab()) {
+            case CRAFT_T1 -> renderCraftTab(inv, state);
+            case TIER_UPGRADE -> renderUpgradeTab(inv, player.getUniqueId(), state);
+            case REPAIR -> renderRepairTab(inv, player.getUniqueId(), state);
+            case RUNE_INFUSION -> renderRuneTab(inv, player.getUniqueId(), state);
+            case STONE_FUSION -> renderFusionTab(inv, state);
+            case STAT_PREVIEW -> renderStatPreviewTab(inv, player.getUniqueId(), state);
+        }
+    }
+
+    private void renderCraftTab(Inventory inv, SessionState state) {
+        List<CraftingRecipe> recipes = new ArrayList<>(recipeRegistry.getRecipes().values());
+        for (int i = 0; i < CONTENT_SLOTS.length && i < recipes.size(); i++) {
+            CraftingRecipe r = recipes.get(i);
+            ItemTemplate tpl = itemRegistry.findTemplate(r.templateId()).orElse(null);
+            Material mat = tpl != null ? PaperAssetResolver.resolveMaterial(tpl.asset(), Material.IRON_SWORD) : Material.IRON_SWORD;
+            boolean selected = r.id().equals(state.selectedRecipeId());
+            String matAName = itemRegistry.findMaterial(r.materialAId())
+                    .map(MaterialDefinition::displayName).orElse(r.materialAId());
+            String matBName = itemRegistry.findMaterial(r.materialBId())
+                    .map(MaterialDefinition::displayName).orElse(r.materialBId());
+            inv.setItem(CONTENT_SLOTS[i], ItemBuilder.of(mat)
+                    .name(Component.text((tpl != null ? tpl.displayName() : r.templateId()) + " [T1]",
+                            selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
+                    .lore(List.of(
+                            Component.text("Nguyên liệu A: " + matAName + " x" + r.materialAAmount(), NamedTextColor.GRAY),
+                            Component.text("Nguyên liệu B: " + matBName + " x" + r.materialBAmount(), NamedTextColor.GRAY),
+                            Component.text("Gold: " + r.goldCost(), NamedTextColor.GOLD),
+                            Component.text(selected ? ">> Đang chọn (Nhấn Cái Đe để rèn) <<" : "Nhấn để chọn công thức",
+                                    selected ? NamedTextColor.GREEN : NamedTextColor.DARK_GRAY)
+                    ))
+                    .persistentString(actionKey, "recipe:" + r.id())
+                    .hideFlags()
+                    .build());
+        }
+        List<Component> actionLore = new ArrayList<>();
+        if (state.selectedRecipeId() != null) {
+            CraftingRecipe sel = recipeRegistry.getRecipes().get(state.selectedRecipeId());
+            if (sel != null) {
+                String name = itemRegistry.findTemplate(sel.templateId())
+                        .map(ItemTemplate::displayName).orElse(sel.templateId());
+                actionLore.add(Component.text("Đã chọn: " + name + " [T1]", NamedTextColor.AQUA));
+                actionLore.add(Component.text("Chi phí: " + sel.goldCost() + " Gold", NamedTextColor.GOLD));
+                actionLore.add(Component.text("Nhấn để Rèn ngay!", NamedTextColor.GREEN));
+            }
+        } else {
+            actionLore.add(Component.text("Chọn một công thức ở trên trước", NamedTextColor.YELLOW));
+        }
+        actionLore.add(Component.text("Chỉ rèn trực tiếp T1 (M3-Q04)", NamedTextColor.GRAY));
+        if (state.feedback() != null) {
+            actionLore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
+        }
+        inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.ANVIL)
+                .name(Component.text("Rèn Trang Bị T1", NamedTextColor.GREEN, TextDecoration.BOLD))
+                .lore(actionLore)
+                .hideFlags()
+                .build());
+    }
+
+    private void renderUpgradeTab(Inventory inv, UUID uuid, SessionState state) {
+        renderEquippedItems(inv, uuid, state);
+        ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
+        List<Component> lore = new ArrayList<>();
+        if (selected != null) {
+            lore.add(Component.text("Current Tier: " + selected.tier().name(), NamedTextColor.AQUA));
+            if (selected.tier() == Tier.T7) {
+                lore.add(Component.text("Next Tier: MAX TIER", NamedTextColor.GOLD));
+            } else {
+                enhancementConfig.findUpgradeRule(selected.tier()).ifPresent(rule -> {
+                    lore.add(Component.text("Next Tier: " + rule.toTier().name(), NamedTextColor.GREEN));
+                    lore.add(Component.text("Stone: " + rule.stoneTier().name() + " x" + rule.stoneCost(), NamedTextColor.GRAY));
+                    lore.add(Component.text("Gold: " + rule.goldCost(), NamedTextColor.GOLD));
+                    lore.add(Component.text("Tỉ lệ: " + (int) (rule.successRate() * 100) + "% (Pity: " + rule.pityThreshold() + ")", NamedTextColor.YELLOW));
+                });
+            }
+        } else {
+            lore.add(Component.text("Chọn trang bị ở trên", NamedTextColor.GRAY));
+        }
+        if (state.feedback() != null) {
+            lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
+        }
+        inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.SMITHING_TABLE)
+                .name(Component.text("Nâng Cấp Tier", GOLD_ACCENT, TextDecoration.BOLD))
+                .lore(lore)
+                .hideFlags()
+                .build());
+    }
+
+    private void renderRepairTab(Inventory inv, UUID uuid, SessionState state) {
+        renderEquippedItems(inv, uuid, state);
+        ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
+        List<Component> lore = new ArrayList<>();
+        if (selected != null) {
+            int missing = selected.durability().max() - selected.durability().current();
+            long cost = enhancementConfig.getRepair().calculateCost(missing);
+            lore.add(Component.text("Độ bền: " + selected.durability().current() + "/" + selected.durability().max(), NamedTextColor.AQUA));
+            lore.add(Component.text("Chi phí sửa: " + cost + " Gold", NamedTextColor.GOLD));
+        } else {
+            lore.add(Component.text("Chọn trang bị ở trên", NamedTextColor.GRAY));
+        }
+        if (state.feedback() != null) {
+            lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
+        }
+        inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.GRINDSTONE)
+                .name(Component.text("Sửa Chữa Trang Bị", NamedTextColor.GREEN, TextDecoration.BOLD))
+                .lore(lore)
+                .hideFlags()
+                .build());
+    }
+
+    private void renderRuneTab(Inventory inv, UUID uuid, SessionState state) {
+        renderEquippedItems(inv, uuid, state);
+        List<RuneDefinition> runes = new ArrayList<>(itemRegistry.getRunes().values());
+        for (int i = 0; i < 6 && i < runes.size(); i++) {
+            RuneDefinition rune = runes.get(i);
+            boolean selected = rune.id().equals(state.selectedRuneId());
+            inv.setItem(28 + i, ItemBuilder.of(PaperAssetResolver.resolveMaterial(rune.asset(), Material.DIAMOND))
+                    .name(Component.text(rune.displayName(), selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
+                    .lore(List.of(Component.text(selected ? ">> Đang chọn <<" : "Nhấn để chọn Rune",
+                            selected ? NamedTextColor.GREEN : NamedTextColor.GRAY)))
+                    .persistentString(actionKey, "rune:" + rune.id())
+                    .hideFlags()
+                    .build());
+        }
+        List<Component> lore = new ArrayList<>();
+        ItemInstance selectedItem = resolveSelectedEquippedItem(uuid, state);
+        if (selectedItem != null) {
+            if (selectedItem.sockets().brokenSockets() > 0) {
+                lore.add(Component.text("Hành động: Sửa Broken Socket (" + enhancementConfig.getRuneInfusion().repairBrokenSocketGoldCost() + "g)", NamedTextColor.RED));
+            } else if (selectedItem.sockets().freeSockets() <= 0) {
+                lore.add(Component.text("Hành động: Mở khóa Socket (" + enhancementConfig.getRuneInfusion().unlockSocketGoldCost() + "g)", NamedTextColor.YELLOW));
+            } else {
+                lore.add(Component.text("Hành động: Khảm Rune (" + enhancementConfig.getRuneInfusion().infusionGoldCost() + "g)", NamedTextColor.GREEN));
+            }
+        } else {
+            lore.add(Component.text("Chọn trang bị và Rune ở trên", NamedTextColor.GRAY));
+        }
+        if (state.feedback() != null) {
+            lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
+        }
+        inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.ENCHANTING_TABLE)
+                .name(Component.text("Mở / Khảm / Sửa Socket", GOLD_ACCENT, TextDecoration.BOLD))
+                .lore(lore)
+                .hideFlags()
+                .build());
+    }
+
+    private void renderFusionTab(Inventory inv, SessionState state) {
+        Tier[] tiers = {Tier.T1, Tier.T2, Tier.T3, Tier.T4, Tier.T5, Tier.T6};
+        for (int i = 0; i < tiers.length; i++) {
+            Tier t = tiers[i];
+            boolean selected = t == state.selectedFusionSourceTier();
+            inv.setItem(CONTENT_SLOTS[i], ItemBuilder.of(Material.AMETHYST_SHARD)
+                    .name(Component.text("5x " + t.name() + " -> 1x " + t.next().orElse(Tier.T7).name(),
+                            selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
+                    .lore(List.of(Component.text(selected ? ">> Đang chọn <<" : "Nhấn để chọn",
+                            selected ? NamedTextColor.GREEN : NamedTextColor.GRAY)))
+                    .persistentString(actionKey, "fusion:" + t.name())
+                    .hideFlags()
+                    .build());
+        }
+        List<Component> lore = new ArrayList<>();
+        Tier src = state.selectedFusionSourceTier();
+        lore.add(Component.text("Dung hợp: 5x " + src.name() + " -> 1x " + src.next().orElse(Tier.T7).name(), NamedTextColor.AQUA));
+        lore.add(Component.text("Chi phí: " + enhancementConfig.getStoneFusion().goldCost() + " Gold", NamedTextColor.GOLD));
+        if (state.feedback() != null) {
+            lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
+        }
+        inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.AMETHYST_CLUSTER)
+                .name(Component.text("Dung Hợp Đá 5:1", GOLD_ACCENT, TextDecoration.BOLD))
+                .lore(lore)
+                .hideFlags()
+                .build());
+    }
+
+    private void renderStatPreviewTab(Inventory inv, UUID uuid, SessionState state) {
+        renderEquippedItems(inv, uuid, state);
+        List<Component> lore = new ArrayList<>();
+        Optional<CharacterData> charOpt = characterManager.getCached(uuid);
+        ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
+        if (charOpt.isPresent() && statManager != null && selected != null) {
+            ItemTemplate tpl = itemRegistry.findTemplate(selected.templateId()).orElse(null);
+            if (tpl != null && selected.tier() != Tier.T7) {
+                ItemInstance nextTierItem = selected.withTier(selected.tier().next().orElse(Tier.T7));
+                CharacterStats preview = equipmentManager.previewEquip(charOpt.get(), tpl.slot(), nextTierItem, statManager);
+                lore.add(Component.text("Preview " + nextTierItem.tier().name() + ": HP=" + Math.round(preview.getMaxResource(ResourceType.HP))
+                        + " DEF=" + Math.round(preview.getFinal(StatType.DEF)), NamedTextColor.GREEN));
+            }
+        } else {
+            lore.add(Component.text("Chọn trang bị để xem trước chỉ số", NamedTextColor.GRAY));
+        }
+        inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.SPYGLASS)
+                .name(Component.text("Xem Trước Chỉ Số (Non-Mutating)", GOLD_ACCENT, TextDecoration.BOLD))
+                .lore(lore)
+                .hideFlags()
+                .build());
+    }
+
+    private void renderEquippedItems(Inventory inv, UUID uuid, SessionState state) {
+        Map<EquipmentSlot, ItemInstance> slots = equipmentManager.getLoadout(uuid).slots();
+        int idx = 0;
+        for (Map.Entry<EquipmentSlot, ItemInstance> entry : slots.entrySet()) {
+            if (idx >= 7) {
+                break;
+            }
+            ItemInstance item = entry.getValue();
+            ItemTemplate tpl = itemRegistry.findTemplate(item.templateId()).orElse(null);
+            Material mat = tpl != null ? PaperAssetResolver.resolveMaterial(tpl.asset(), Material.IRON_CHESTPLATE) : Material.IRON_CHESTPLATE;
+            boolean selected = item.instanceId().equals(state.selectedItemId());
+            inv.setItem(CONTENT_SLOTS[idx++], ItemBuilder.of(mat)
+                    .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
+                                    + " [" + item.tier().name() + "]",
+                            selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))
+                    .lore(List.of(
+                            Component.text("Slot: " + entry.getKey().name(), NamedTextColor.GRAY),
+                            Component.text("Độ bền: " + item.durability().current() + "/" + item.durability().max(), NamedTextColor.WHITE),
+                            Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"
+                                    + item.sockets().unlockedSockets() + " (Broken: " + item.sockets().brokenSockets() + ")", NamedTextColor.YELLOW)
+                    ))
+                    .persistentString(actionKey, "item:" + item.instanceId())
+                    .hideFlags()
+                    .build());
+        }
+    }
+
+    private ItemInstance resolveSelectedEquippedItem(UUID uuid, SessionState state) {
+        Map<EquipmentSlot, ItemInstance> slots = equipmentManager.getLoadout(uuid).slots();
+        if (state.selectedItemId() != null) {
+            for (ItemInstance item : slots.values()) {
+                if (item.instanceId().equals(state.selectedItemId())) {
+                    return item;
+                }
+            }
+        }
+        return slots.values().stream().findFirst().orElse(null);
+    }
+
+    private static String extractJsonField(String json, String field) {
+        if (json == null) {
+            return null;
+        }
+        String key = "\"" + field + "\":\"";
+        int start = json.indexOf(key);
+        if (start < 0) {
+            return null;
+        }
+        int valStart = start + key.length();
+        int end = json.indexOf('"', valStart);
+        return end > valStart ? json.substring(valStart, end) : null;
+    }
+
+    private void log(Level level, String msg) {
+        Logger logger = plugin.getLogger();
+        if (logger != null) {
+            logger.log(level, msg);
+        }
+    }
+
+    private void log(Level level, String msg, Throwable ex) {
+        Logger logger = plugin.getLogger();
+        if (logger != null) {
+            logger.log(level, msg, ex);
+        }
+    }
+}

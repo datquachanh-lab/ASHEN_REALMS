@@ -1,0 +1,249 @@
+{
+  "audit_metadata": {
+    "milestone": "M3-UX-S0",
+    "auditor": "AGENT-01 (art-director)",
+    "timestamp": "2026-12-06T10:51:00+07:00",
+    "sources_audited": [
+      "asset_workspace/m3_ux/staging/VREF-UI-MAIN/",
+      "C:/Users/Admin/.gemini/antigravity/brain/e6d8486e-233e-4c1c-9229-ab0615e3eb38/.user_uploaded/",
+      "src/main/resources/config/{skills,items,runes,enhancement,recipes,races,classes,stats}.yml",
+      "src/main/java/com/ashenrealms/rpg/items/{ItemTemplate,ItemInstance,Rarity,Tier,SocketState,EquipmentManager,EquipmentStatProvider}.java",
+      "src/main/java/com/ashenrealms/rpg/crafting/TierUpgradeEngine.java",
+      "src/main/java/com/ashenrealms/rpg/skills/WeaponPowerBridge.java",
+      "src/main/java/com/ashenrealms/rpg/stats/StatManager.java",
+      "src/main/java/com/ashenrealms/rpg/utils/ItemBuilder.java",
+      "src/main/java/com/ashenrealms/rpg/listeners/PaperAssetResolver.java"
+    ]
+  },
+  "vref_ui_main_audit": {
+    "directory": "asset_workspace/m3_ux/staging/VREF-UI-MAIN/",
+    "total_files": 30,
+    "race_selection_webp_count": 14,
+    "race_selection_webp_status": "COMPLETE (all 7 races x 2 genders present; 1376x768 / 1377x768)",
+    "character_profile_png_count": 13,
+    "character_profile_expected_count": 14,
+    "character_profile_dimensions": "1448x1086",
+    "missing_character_profiles": [
+      {
+        "race": "umbrakin",
+        "gender": "female",
+        "status": "MISSING",
+        "notes": "Umbrakin-Female.webp exists (white hair, dark crown, pale face), but no 1448x1086 Character Profile PNG exists for Umbrakin Female."
+      }
+    ],
+    "character_profile_mapping": {
+      "human_male": "Hồ Sơ Chiến Binh Voxel Huyền Bí-1.png",
+      "human_female": "d33a9d31-2a39-48e5-9bd3-df6f22310e34.png",
+      "high_elf_male": "3381d538-798c-4569-b0dd-000dd10aa1d3.png",
+      "high_elf_female": "0db16a93-2ae2-4361-8d55-b7d423dbd59d.png",
+      "dwarf_male": "95ebab94-c4fe-4092-a822-c784735a9f19.png",
+      "dwarf_female": "a7c158cb-f0f9-4715-ab78-78e10ff04b22.png",
+      "drakari_male": "7e755014-ad23-4d55-95c5-d38a16952216.png",
+      "drakari_female": "95cebef9-ca5c-4292-aacf-93f80421fcd8.png",
+      "beastfolk_male": "44298b7a-4782-4fda-bd9d-50f1c6f7806f.png",
+      "beastfolk_female": "35256700-704c-4db1-8d9b-7666eec0ccee.png",
+      "umbrakin_male": "1dc1b7d2-80d2-44df-bf34-3604cef26ce2.png",
+      "umbrakin_female": null,
+      "seraphim_male": "c74a02e6-ab9e-47ef-bb53-ddf3383d1358.png",
+      "seraphim_female": "3d9c8abe-20a6-4cf1-b08c-f0f51a35904c.png"
+    },
+    "extra_master_design_sheets": [
+      {
+        "file": "3a723d75-9bd1-482d-a193-6511a6dafc2f.png",
+        "dimensions": "1536x1024",
+        "content": "WEAPON COLLECTION - 28 CONCEPTS (7 races x 4 classes)"
+      },
+      {
+        "file": "74a2daea-5a88-4db9-88db-6be45bcf3f19.png",
+        "dimensions": "1536x1024",
+        "content": "ARMOR & EQUIPMENT MASTER DESIGN (7 races x 4 classes)"
+      }
+    ]
+  },
+  "external_and_local_vref_check": {
+    "user_uploaded_zips_checked": [
+      "C:/Users/Admin/.gemini/antigravity/brain/e6d8486e-233e-4c1c-9229-ab0615e3eb38/.user_uploaded/media_1796495263385_02f1afca.zip",
+      "C:/Users/Admin/.gemini/antigravity/brain/e6d8486e-233e-4c1c-9229-ab0615e3eb38/.user_uploaded/media_1796495822097_3fdc17fa.zip"
+    ],
+    "user_uploaded_zip_contents": "Only markdown design docs (PROMPT_ANTIGRAVITY.md, README.md, design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/*.md); zero reference images.",
+    "VREF-HUD-BRONZE": {
+      "status": "MISSING_BLOCKED",
+      "path": null
+    },
+    "VREF-BLACKSMITH-BRONZE": {
+      "status": "MISSING_BLOCKED",
+      "path": null
+    },
+    "ITEM_TOOLTIP_REFERENCES": {
+      "status": "MISSING_BLOCKED",
+      "path": null
+    }
+  },
+  "game_data_contract": {
+    "races": [
+      "human",
+      "high_elf",
+      "dwarf",
+      "drakari",
+      "beastfolk",
+      "umbrakin",
+      "seraphim"
+    ],
+    "classes": [
+      "vanguard",
+      "arcanist",
+      "ranger",
+      "warden"
+    ],
+    "stats_9": ["str", "int", "vit", "agi", "dex", "wis", "def", "crit", "res"],
+    "resources_4": ["hp", "mp", "sta", "poise"],
+    "skills_31": {
+      "total": 31,
+      "by_class": {
+        "vanguard": [
+          {"id": "basic_vanguard", "slot": 1, "resource": "NONE", "element": "PHYSICAL", "ultimate": false},
+          {"id": "shield_bash", "slot": 2, "resource": "STA", "element": "PHYSICAL", "ultimate": false},
+          {"id": "heavy_strike", "slot": 3, "resource": "STA", "element": "PHYSICAL", "ultimate": false},
+          {"id": "iron_wall", "slot": 4, "resource": "MP", "element": "NONE", "ultimate": false},
+          {"id": "counter_stance", "slot": 5, "resource": "STA", "element": "PHYSICAL", "ultimate": false},
+          {"id": "unbreakable", "slot": 7, "resource": "STA", "element": "PHYSICAL", "ultimate": true}
+        ],
+        "arcanist": [
+          {"id": "basic_arcanist", "slot": 1, "resource": "NONE", "element": "ARCANE", "ultimate": false},
+          {"id": "arcane_bolt", "slot": 2, "resource": "MP", "element": "ARCANE", "ultimate": false},
+          {"id": "flame_burst", "slot": 3, "resource": "MP", "element": "FIRE", "ultimate": false},
+          {"id": "frost_nova", "slot": 4, "resource": "MP", "element": "FROST", "ultimate": false},
+          {"id": "arcane_shield", "slot": 5, "resource": "MP", "element": "ARCANE", "ultimate": false},
+          {"id": "meteor_fall", "slot": 7, "resource": "MP", "element": "FIRE", "ultimate": true}
+        ],
+        "ranger": [
+          {"id": "basic_ranger", "slot": 1, "resource": "NONE", "element": "PHYSICAL", "ultimate": false},
+          {"id": "precise_shot", "slot": 2, "resource": "STA", "element": "PHYSICAL", "ultimate": false},
+          {"id": "rapid_volley", "slot": 3, "resource": "STA", "element": "PHYSICAL", "ultimate": false},
+          {"id": "hunter_trap", "slot": 4, "resource": "STA", "element": "PHYSICAL", "ultimate": false},
+          {"id": "shadow_step", "slot": 5, "resource": "STA", "element": "NONE", "ultimate": false},
+          {"id": "rain_of_arrows", "slot": 7, "resource": "STA", "element": "PHYSICAL", "ultimate": true}
+        ],
+        "warden": [
+          {"id": "basic_warden", "slot": 1, "resource": "NONE", "element": "HOLY", "ultimate": false},
+          {"id": "healing_light", "slot": 2, "resource": "MP", "element": "HOLY", "ultimate": false},
+          {"id": "sacred_shield", "slot": 3, "resource": "MP", "element": "HOLY", "ultimate": false},
+          {"id": "purifying_wave", "slot": 4, "resource": "MP", "element": "HOLY", "ultimate": false},
+          {"id": "guardian_bond", "slot": 5, "resource": "MP", "element": "HOLY", "ultimate": false},
+          {"id": "divine_sanctuary", "slot": 7, "resource": "MP", "element": "HOLY", "ultimate": true}
+        ]
+      },
+      "by_race_slot_6": [
+        {"id": "human_resolve", "race": "human", "slot": 6, "resource": "STA", "element": "NONE"},
+        {"id": "elven_focus", "race": "high_elf", "slot": 6, "resource": "MP", "element": "NONE"},
+        {"id": "mountain_stance", "race": "dwarf", "slot": 6, "resource": "STA", "element": "NONE"},
+        {"id": "dragon_roar", "race": "drakari", "slot": 6, "resource": "STA", "element": "FIRE"},
+        {"id": "predator_instinct", "race": "beastfolk", "slot": 6, "resource": "STA", "element": "NONE"},
+        {"id": "veil_of_shadow", "race": "umbrakin", "slot": 6, "resource": "MP", "element": "SHADOW"},
+        {"id": "celestial_blessing", "race": "seraphim", "slot": 6, "resource": "MP", "element": "HOLY"}
+      ]
+    },
+    "rarities_6": [
+      {"key": "COMMON", "display_name": "Common", "multiplier": 1.00},
+      {"key": "UNCOMMON", "display_name": "Uncommon", "multiplier": 1.08},
+      {"key": "RARE", "display_name": "Rare", "multiplier": 1.18},
+      {"key": "EPIC", "display_name": "Epic", "multiplier": 1.32},
+      {"key": "LEGENDARY", "display_name": "Legendary", "multiplier": 1.50},
+      {"key": "MYTHIC", "display_name": "Mythic", "multiplier": 1.75}
+    ],
+    "tiers_t1_to_t7": {
+      "multipliers": {
+        "T1": 1.00,
+        "T2": 1.15,
+        "T3": 1.32,
+        "T4": 1.52,
+        "T5": 1.75,
+        "T6": 2.02,
+        "T7": 2.35
+      },
+      "upgrades": [
+        {"from": "T1", "to": "T2", "stone_tier": "T1", "stone_cost": 2, "gold_cost": 200, "success_rate": 0.85, "pity_threshold": 3},
+        {"from": "T2", "to": "T3", "stone_tier": "T2", "stone_cost": 3, "gold_cost": 400, "success_rate": 0.70, "pity_threshold": 4},
+        {"from": "T3", "to": "T4", "stone_tier": "T3", "stone_cost": 4, "gold_cost": 800, "success_rate": 0.55, "pity_threshold": 5},
+        {"from": "T4", "to": "T5", "stone_tier": "T4", "stone_cost": 5, "gold_cost": 1500, "success_rate": 0.40, "pity_threshold": 6},
+        {"from": "T5", "to": "T6", "stone_tier": "T5", "stone_cost": 6, "gold_cost": 3000, "success_rate": 0.25, "pity_threshold": 8},
+        {"from": "T6", "to": "T7", "stone_tier": "T6", "stone_cost": 8, "gold_cost": 6000, "success_rate": 0.15, "pity_threshold": 10}
+      ],
+      "stone_fusion": {"ratio": 5, "gold_cost": 100, "max_tier": "T7"},
+      "repair": {"base_gold_cost": 10, "gold_per_durability": 2},
+      "rune_infusion": {
+        "unlock_socket_gold_cost": 250,
+        "infusion_gold_cost": 300,
+        "infusion_success_rate": 0.75,
+        "repair_broken_socket_gold_cost": 500,
+        "broken_socket_on_fail": true
+      },
+      "legacy_enhancement_note": "Zero +0..+10 upgrade logic (M3-Q02=A); legacy enhancementLevel preserved read-only on ItemInstance."
+    },
+    "weapon_lines_12": {
+      "vanguard": [
+        {"id": "wpn_vanguard_greatsword", "weapon_type": "GREATSWORD", "base_weapon_power": 18.0, "base_stats": {"str": 6.0, "vit": 3.0}, "max_durability": 140, "max_sockets": 3, "model_key": "ashen:weapon/vanguard_greatsword"},
+        {"id": "wpn_vanguard_longsword", "weapon_type": "LONGSWORD", "base_weapon_power": 14.0, "base_stats": {"str": 4.0, "def": 3.0}, "max_durability": 130, "max_sockets": 3, "model_key": "ashen:weapon/vanguard_longsword"},
+        {"id": "wpn_vanguard_warhammer", "weapon_type": "WARHAMMER", "base_weapon_power": 20.0, "base_stats": {"str": 5.0, "vit": 4.0}, "max_durability": 150, "max_sockets": 3, "model_key": "ashen:weapon/vanguard_warhammer"}
+      ],
+      "arcanist": [
+        {"id": "wpn_arcanist_staff", "weapon_type": "STAFF", "base_weapon_power": 16.0, "base_stats": {"int": 7.0, "wis": 3.0}, "max_durability": 110, "max_sockets": 3, "model_key": "ashen:weapon/arcanist_staff"},
+        {"id": "wpn_arcanist_grimoire", "weapon_type": "GRIMOIRE", "base_weapon_power": 14.0, "base_stats": {"int": 5.0, "wis": 5.0}, "max_durability": 100, "max_sockets": 3, "model_key": "ashen:weapon/arcanist_grimoire"},
+        {"id": "wpn_arcanist_wand", "weapon_type": "WAND", "base_weapon_power": 13.0, "base_stats": {"int": 6.0, "crit": 2.0}, "max_durability": 105, "max_sockets": 3, "model_key": "ashen:weapon/arcanist_wand"}
+      ],
+      "ranger": [
+        {"id": "wpn_ranger_longbow", "weapon_type": "LONGBOW", "base_weapon_power": 16.0, "base_stats": {"dex": 6.0, "crit": 3.0}, "max_durability": 120, "max_sockets": 3, "model_key": "ashen:weapon/ranger_longbow"},
+        {"id": "wpn_ranger_crossbow", "weapon_type": "CROSSBOW", "base_weapon_power": 17.5, "base_stats": {"dex": 5.0, "agi": 3.0}, "max_durability": 125, "max_sockets": 3, "model_key": "ashen:weapon/ranger_crossbow"},
+        {"id": "wpn_ranger_twin_daggers", "weapon_type": "TWIN_DAGGERS", "base_weapon_power": 14.5, "base_stats": {"agi": 6.0, "crit": 4.0}, "max_durability": 115, "max_sockets": 3, "model_key": "ashen:weapon/ranger_twin_daggers"}
+      ],
+      "warden": [
+        {"id": "wpn_warden_tower_mace", "weapon_type": "TOWER_MACE", "base_weapon_power": 15.0, "base_stats": {"wis": 5.0, "vit": 4.0}, "max_durability": 135, "max_sockets": 3, "model_key": "ashen:weapon/warden_tower_mace"},
+        {"id": "wpn_warden_halberd", "weapon_type": "HALBERD", "base_weapon_power": 16.5, "base_stats": {"vit": 5.0, "res": 4.0}, "max_durability": 140, "max_sockets": 3, "model_key": "ashen:weapon/warden_halberd"},
+        {"id": "wpn_warden_runic_blade", "weapon_type": "RUNIC_BLADE", "base_weapon_power": 15.5, "base_stats": {"wis": 4.0, "res": 5.0}, "max_durability": 130, "max_sockets": 3, "model_key": "ashen:weapon/warden_runic_blade"}
+      ]
+    },
+    "armor_and_accessories": [
+      {"id": "armor_ashen_helmet", "slot": "HELMET", "max_sockets": 2, "set_id": "ashen_sentinel_set"},
+      {"id": "armor_ashen_chestplate", "slot": "CHESTPLATE", "max_sockets": 3, "set_id": "ashen_sentinel_set"},
+      {"id": "armor_ashen_leggings", "slot": "LEGGINGS", "max_sockets": 2, "set_id": "ashen_sentinel_set"},
+      {"id": "armor_ashen_boots", "slot": "BOOTS", "max_sockets": 2, "set_id": "ashen_sentinel_set"},
+      {"id": "acc_ashen_ring", "slot": "RING", "max_sockets": 1, "set_id": "ashen_sentinel_set"},
+      {"id": "acc_ashen_amulet", "slot": "AMULET", "max_sockets": 1, "set_id": "ashen_sentinel_set"}
+    ],
+    "socket_capacities_and_states": {
+      "capacities": {"1": ["RING", "AMULET"], "2": ["HELMET", "LEGGINGS", "BOOTS"], "3": ["WEAPON", "CHESTPLATE"]},
+      "socket_state_record": "SocketState(int unlockedSockets, int brokenSockets, List<String> socketedRunes)",
+      "visual_states": ["LOCKED", "EMPTY", "INFUSED", "BROKEN"],
+      "rune_scaling": "Base x RuneLevel x ItemRarityMultiplier"
+    },
+    "runes_6": [
+      {"id": "rune_ruby", "type": "RUBY", "stat_bonuses": {"str": 4.0}},
+      {"id": "rune_sapphire", "type": "SAPPHIRE", "stat_bonuses": {"int": 4.0}},
+      {"id": "rune_emerald", "type": "EMERALD", "stat_bonuses": {"vit": 4.0}},
+      {"id": "rune_topaz", "type": "TOPAZ", "stat_bonuses": {"agi": 4.0, "dex": 2.0}},
+      {"id": "rune_amethyst", "type": "AMETHYST", "stat_bonuses": {"wis": 4.0, "res": 2.0}},
+      {"id": "rune_diamond", "type": "DIAMOND", "stat_bonuses": {"def": 4.0, "crit": 1.5}}
+    ],
+    "set_bonuses": {
+      "ashen_sentinel_set": {
+        "pieces": 6,
+        "thresholds": {
+          "2": {"def": 8.0, "vit": 4.0},
+          "4": {"str": 6.0, "res": 6.0},
+          "6": {"vit": 12.0, "crit": 5.0}
+        },
+        "broken_item_rule": "Broken items (durability == 0) contribute 0 stats, 0 rune bonuses, and 0 set pieces."
+      }
+    },
+    "preview_equip_contract": {
+      "methods": [
+        "EquipmentManager.previewEquip(CharacterData, EquipmentSlot, ItemInstance, StatManager)",
+        "EquipmentManager.previewUnequip(CharacterData, EquipmentSlot, StatManager)",
+        "EquipmentManager.previewWithLoadout(CharacterData, EquipmentLoadout, StatManager)"
+      ],
+      "mechanism": "Uses ThreadLocal<Map<UUID, EquipmentLoadout>> previewOverrides around StatManager.calculateSnapshotOnly(character) with try/finally cleanup.",
+      "guarantees": "Non-mutating: does not mutate DB, inventory, statsCache, or fire StatChangeListeners.",
+      "weapon_power_bridge_states": ["LEGACY", "TUTORIAL", "UNEQUIPPED", "EQUIPPED_VALID", "BROKEN", "INVALID"]
+    }
+  }
+}

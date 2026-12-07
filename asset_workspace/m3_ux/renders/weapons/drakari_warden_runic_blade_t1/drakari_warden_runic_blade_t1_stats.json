@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 128,
+  "total_faces": 96,
+  "total_triangles": 192,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "drakari_warden_runic_blade_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\drakari_warden_runic_blade_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.13297,
+      0.40675,
+      -0.187
+    ],
+    "max": [
+      0.86703,
+      0.59325,
+      1.6245
+    ],
+    "dimensions": [
+      0.73406,
+      0.1865,
+      1.8115
+    ]
+  },
+  "bounding_box_px": [
+    11.745,
+    2.984,
+    28.984
+  ],
+  "objects": [
+    {
+      "name": "drakari_warden_runic_blade_t1_Base",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.3115,
+        0.1865,
+        1.6865
+      ]
+    },
+    {
+      "name": "drakari_warden_runic_blade_t1_Trim",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.65525,
+        0.124,
+        1.34275
+      ]
+    },
+    {
+      "name": "drakari_warden_runic_blade_t1_Attachments",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.73406,
+        0.1865,
+        1.51463
+      ]
+    }
+  ],
+  "weapon_id": "drakari_warden_runic_blade_t1",
+  "race": "drakari",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 16
+}

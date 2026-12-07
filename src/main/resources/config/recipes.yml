@@ -1,0 +1,158 @@
+schema-version: 1
+
+# ==============================================================================
+# ASHEN REALMS: Milestone 3 Dual-Material T1 Crafting Recipes (M3-Q04 Option B)
+# All numeric economy defaults (material amounts, gold costs) are:
+# PROPOSED / PENDING_OWNER
+# ==============================================================================
+
+recipes:
+  # --- Vanguard Weapons (T1 ONLY) ---
+  - id: recipe_wpn_vanguard_greatsword
+    template-id: wpn_vanguard_greatsword
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 4 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_02, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 150 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_wpn_vanguard_longsword
+    template-id: wpn_vanguard_longsword
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 3 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_03, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 140 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_wpn_vanguard_warhammer
+    template-id: wpn_vanguard_warhammer
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_02, amount: 4 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_04, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 180 # PROPOSED / PENDING_OWNER
+
+  # --- Arcanist Weapons (T1 ONLY) ---
+  - id: recipe_wpn_arcanist_staff
+    template-id: wpn_arcanist_staff
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 3 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    material-b: { id: mat_floor_02, amount: 2 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    gold-cost: 160 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_wpn_arcanist_grimoire
+    template-id: wpn_arcanist_grimoire
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_03, amount: 3 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_06, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 170 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_wpn_arcanist_wand
+    template-id: wpn_arcanist_wand
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_02, amount: 3 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_07, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 175 # PROPOSED / PENDING_OWNER
+
+  # --- Ranger Weapons (T1 ONLY) ---
+  - id: recipe_wpn_ranger_longbow
+    template-id: wpn_ranger_longbow
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 3 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    material-b: { id: mat_floor_02, amount: 2 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    gold-cost: 155 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_wpn_ranger_crossbow
+    template-id: wpn_ranger_crossbow
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_04, amount: 3 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_08, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 190 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_wpn_ranger_twin_daggers
+    template-id: wpn_ranger_twin_daggers
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_03, amount: 3 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_09, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 195 # PROPOSED / PENDING_OWNER
+
+  # --- Warden Weapons (T1 ONLY) ---
+  - id: recipe_wpn_warden_tower_mace
+    template-id: wpn_warden_tower_mace
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 3 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    material-b: { id: mat_floor_02, amount: 2 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    gold-cost: 165 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_wpn_warden_halberd
+    template-id: wpn_warden_halberd
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_05, amount: 3 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_10, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 200 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_wpn_warden_runic_blade
+    template-id: wpn_warden_runic_blade
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_07, amount: 3 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_11, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 220 # PROPOSED / PENDING_OWNER
+
+  # --- 4 Armor Pieces (T1 ONLY, World 1: Valthera starter set) ---
+  - id: recipe_armor_ashen_helmet
+    template-id: armor_ashen_helmet
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 2 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    material-b: { id: mat_floor_02, amount: 2 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    gold-cost: 100 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_armor_ashen_chestplate
+    template-id: armor_ashen_chestplate
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 4 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    material-b: { id: mat_floor_02, amount: 3 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    gold-cost: 160 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_armor_ashen_leggings
+    template-id: armor_ashen_leggings
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 3 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    material-b: { id: mat_floor_02, amount: 2 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    gold-cost: 140 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_armor_ashen_boots
+    template-id: armor_ashen_boots
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_01, amount: 2 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    material-b: { id: mat_floor_02, amount: 2 } # PROPOSED / PENDING_OWNER (World 1: Valthera)
+    gold-cost: 100 # PROPOSED / PENDING_OWNER
+
+  # --- 2 Accessory Pieces (T1 ONLY) ---
+  - id: recipe_acc_ashen_ring
+    template-id: acc_ashen_ring
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_04, amount: 2 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_06, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 120 # PROPOSED / PENDING_OWNER
+
+  - id: recipe_acc_ashen_amulet
+    template-id: acc_ashen_amulet
+    tier: T1
+    rarity: COMMON
+    material-a: { id: mat_floor_05, amount: 2 } # PROPOSED / PENDING_OWNER
+    material-b: { id: mat_floor_07, amount: 2 } # PROPOSED / PENDING_OWNER
+    gold-cost: 130 # PROPOSED / PENDING_OWNER

@@ -1,0 +1,101 @@
+{
+  "audit_id": "M3-UX-S0-R5.1-FINAL-AUDIT",
+  "auditor": "r51-final-auditor",
+  "timestamp_utc": "2026-12-06T21:35:46Z",
+  "verdict": "PASS",
+  "checks": {
+    "1_originals_integrity": {
+      "status": "PASS",
+      "manifest_path": "asset_workspace/m3_ux/manifests/imported_assets_manifest.json",
+      "originals_dir": "asset_workspace/m3_ux/originals",
+      "total_manifest_entries": 76,
+      "sha256_matched": 76,
+      "sha256_mismatched": 0,
+      "missing_files": 0
+    },
+    "2_protected_baseline_hashes": {
+      "status": "PASS",
+      "git_head_short": "f150f01",
+      "git_head_full": "f150f0150af9f2dc9b4a08941d87527a7453716c",
+      "git_head_match": true,
+      "files": {
+        "target/AshenRPG.jar": {
+          "expected_sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "actual_sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "match": true
+        },
+        "server/plugins/AshenRPG.jar": {
+          "expected_sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "actual_sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "match": true
+        },
+        "test_runtime_server/plugins/AshenRPG/ashen_realms.db": {
+          "expected_sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "actual_sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "match": true
+        }
+      }
+    },
+    "3_src_unmodified_and_prior_zips_preserved": {
+      "status": "PASS",
+      "src_edits_during_r5_1": 0,
+      "src_latest_mtime_local": "2026-12-06 08:47:39",
+      "prior_zips": {
+        "asset_workspace/m3_ux/exports/ASHEN_REALMS_M3_UX_S0_PROTOTYPE_PACK.zip": {
+          "exists": true,
+          "bytes": 1187835,
+          "sha256": "E56E21CC2C4C161D2E2E5EAA4629FC507A99D83A90D18EA853E71FCE76CD79A0",
+          "preserved_match": true
+        },
+        "ASHEN_REALMS_M3_UX_S0_R4_PROTOTYPE_PACK.zip": {
+          "exists": true,
+          "bytes": 793070,
+          "sha256": "686F1F293EA8F3AF5B860A3AFBA9DB942125DAD2CE48D8A704FB6945E0BAD18B",
+          "preserved_match": true
+        },
+        "ASHEN_REALMS_M3_UX_S0_R5_BETTERMODEL_PROTOTYPE_PACK.zip": {
+          "exists": true,
+          "bytes": 3739633,
+          "sha256": "FE43F6B91C62C541C177462446A7971317780F1C96979090AF03BC3201799A7B",
+          "preserved_match": true
+        }
+      }
+    },
+    "4_r5_1_prototype_pack": {
+      "status": "PASS",
+      "zip_path": "ASHEN_REALMS_M3_UX_S0_R5_1_BETTERMODEL_PROTOTYPE_PACK.zip",
+      "zip_testzip": null,
+      "zip_entries": 6741,
+      "zip_bytes": 3913481,
+      "pack_format": 46,
+      "zip_sha256": "8E24B95022B2AA87DA00C5818D563214F62E9AF508D5D336FDA4C045FD468AA9",
+      "zip_sha1": "B6856BB4A4B81F87FAA4C2ECB6D933D3975F5514"
+    },
+    "5_r5_1_gallery": {
+      "status": "PASS",
+      "path": "R5_1_GALLERY/index.html",
+      "total_image_links_checked": 6,
+      "absolute_paths": 0,
+      "broken_paths": 0
+    },
+    "6_r5_1_deliverables_and_document_manifest": {
+      "status": "PASS",
+      "revision": "R5.1",
+      "total_docs_declared": 68,
+      "total_docs_listed": 68,
+      "missing_docs": [],
+      "empty_docs": []
+    },
+    "7_honesty_gate_scan": {
+      "status": "PASS",
+      "forbidden_claims_scanned": [
+        "OWNER_APPROVED",
+        "GAME_READY",
+        "CLIENT_TEST_PASS"
+      ],
+      "fabricated_claim_hits": 0,
+      "hits": [],
+      "document_manifest_gate_status": "BETTERMODEL_COMPATIBILITY_QA: PASS | BLENDER_TO_BBMODEL_PIPELINE_QA: PASS | R5_1_PILOT_VISUAL_QA: PASS (97/100) | R5_1_ALL14_VISUAL_QA: PASS (97/100) | R5_ANIM_001_UPRIGHTNESS: PASS (98/100) | WORN_ARMOR_GEOMETRY_QA: PASS (97/100) | RESOURCE_PACK_COMPATIBILITY_QA: PASS | PAPER_SANDBOX_RUNTIME_QA: PASS | PERFORMANCE_QA: PASS | PLAYABLE_CHARACTER_QA: PENDING_CLIENT_TEST | REAL_CLIENT_QA: PENDING | OWNER_ACCEPTANCE_QA: PENDING_OWNER"
+    }
+  }
+}

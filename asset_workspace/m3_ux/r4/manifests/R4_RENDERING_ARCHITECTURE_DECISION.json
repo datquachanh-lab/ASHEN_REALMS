@@ -1,0 +1,486 @@
+{
+  "metadata": {
+    "work_package": "M3-UX-S0",
+    "revision": "R4",
+    "phase": "Phase E - Rendering Architecture Decision",
+    "agent": "AGENT-01+AGENT-09 (r4-pipeline-auditor)",
+    "target_platform": "Paper 1.21.4 (V1_21_R3, Java 21) + Minecraft Java Edition 1.21.4 (pack_format 46)",
+    "expands_from": "asset_workspace/m3_ux/r3/manifests/R3_RENDERING_ARCHITECTURE_RESEARCH.json",
+    "evaluated_options_count": 6,
+    "evaluated_criteria_count": 16,
+    "verification_method": "Public technical documentation and workspace-verified constraints (e.g., BetterModel 2.2.0 Java 21 vs 3.x Java 25); zero unapproved plugins or mods installed."
+  },
+  "options": {
+    "option_a_native_resource_pack": {
+      "name": "Option A: Native Resource Pack (Vanilla 1.21.4 Data-Driven Items / Equipment / Tooltips)",
+      "description": "Pure Minecraft Java 1.21.4 (pack_format 46) resource pack + Paper DataComponent API using assets/<ns>/items/*.json, custom_model_data, minecraft:equippable + assets/<ns>/equipment/*.json, and minecraft:tooltip_style.",
+      "criteria": {
+        "paper_1_21_4_support": {
+          "status": "Full Native Support",
+          "details": "Paper 1.21.4 natively exposes ItemMeta / DataComponent APIs for item_model, custom_model_data, equippable, and tooltip_style with built-in server resource pack pushing."
+        },
+        "vanilla_client_compatibility": {
+          "status": "100% Vanilla Compatible",
+          "details": "Zero client mods required; players only accept the server resource pack."
+        },
+        "actual_player_replacement": {
+          "status": "Not Supported",
+          "details": "Cannot replace or hide the player entity mesh. Players remain standard Steve (4px arm) or Alex (3px arm) skins."
+        },
+        "custom_character_geometry": {
+          "status": "Not Supported (Helmet Slot Workaround Only)",
+          "details": "Cannot add 3D race geometry (wings, tails, horns, snouts, ears) to the player body without occupying the head/helmet slot."
+        },
+        "rigging_and_animations": {
+          "status": "Minimal (Vanilla Limbs + Flipbook/Property Dispatch)",
+          "details": "Limited to vanilla humanoid animations (walk, sneak, swing, swim), .mcmeta flipbook textures, and 1.21.4 item model property dispatching (e.g., bow pull, custom_model_data). No skeletal keyframes."
+        },
+        "worn_armor_geometry": {
+          "status": "Partial (2D Texture Layers + 3D Helmet Only)",
+          "details": "assets/<ns>/equipment/*.json only accepts flat 64x32 UV texture layers (humanoid, humanoid_leggings). True 3D worn armor on chest, legs, or boots is unsupported; only the head slot can render a 3D item model."
+        },
+        "equipment_attachment": {
+          "status": "Native Vanilla Slots Only",
+          "details": "Strictly mainhand, offhand, head, chest, legs, feet via display transforms. No back sheaths, shoulder locators, or hip attachments."
+        },
+        "male_female_and_race_compatibility": {
+          "status": "Partial (Skin Model + 2D Armor Variants Only)",
+          "details": "Supports wide vs. slim player skin arms and per-item 2D armor textures, but cannot alter 3D torso/hip/shoulder/race silhouettes."
+        },
+        "multiplayer_sync": {
+          "status": "Automatic / Native",
+          "details": "Handled natively by Minecraft/Paper entity equipment and item packets for all connected clients."
+        },
+        "first_and_third_person_presentation": {
+          "status": "Native Display Transforms (1st/3rd/GUI/Ground)",
+          "details": "Exact 1.21.4 display transforms per item; zero self-view clipping for handheld weapons and 2D armor, though 3D helmets can obscure if oversized."
+        },
+        "hitbox_preservation": {
+          "status": "100% Preserved",
+          "details": "Standard 0.6 x 1.8 player hitbox with zero server/client desync."
+        },
+        "relog_and_world_change_lifecycle": {
+          "status": "Automatic / Native",
+          "details": "Resource pack and player inventory/equipment persist natively across relogs, world changes, and server restarts."
+        },
+        "performance_and_resource_requirements": {
+          "status": "Optimal",
+          "details": "Zero extra server entities or packet overhead; minimal client GPU cost."
+        },
+        "license_and_cost": {
+          "status": "$0 / Mojang EULA (First-Party Assets)",
+          "details": "Free; no third-party plugin or mod dependencies."
+        },
+        "known_limitations": [
+          "No 3D chest/leg/boot armor geometry (flat 64x32 UV layers only).",
+          "No custom player race geometry (wings, horns, tails) without consuming the helmet slot.",
+          "No custom skeletal animations or non-vanilla attachment locators."
+        ],
+        "integration_complexity": {
+          "status": "Low",
+          "details": "Ideal baseline for handheld 3D weapons, shields, relics, 3D helmets, 2D armor fallbacks, skill icons, and tooltip_style frames."
+        }
+      }
+    },
+    "option_b_server_side_display_entities": {
+      "name": "Option B: Server-Side Display Entities (item_display / block_display / interaction + Paper API / PacketEvents 2.x)",
+      "description": "Custom server-managed or packet-injected Display Entities driven via Paper API or PacketEvents 2.x (WrapperPlayServerSpawnEntity, EntityMetadata, SetPassengers).",
+      "criteria": {
+        "paper_1_21_4_support": {
+          "status": "Full Support",
+          "details": "Display/Interaction entities are native to Paper 1.21.4; PacketEvents 2.x supports 1.21.4 protocol metadata and passenger packets."
+        },
+        "vanilla_client_compatibility": {
+          "status": "100% Vanilla Compatible (with Resource Pack)",
+          "details": "No client mods required; custom 3D part models use a standard pack_format 46 resource pack."
+        },
+        "actual_player_replacement": {
+          "status": "Brittle / High Engineering Friction",
+          "details": "Requires hiding the vanilla player entity (invisibility or packet vanish) and mounting packet item_displays via WrapperPlayServerSetPassengers (vanilla /ride forbids riding players)."
+        },
+        "custom_character_geometry": {
+          "status": "Possible but Unassisted",
+          "details": "Must decompose rigs into per-bone item_display models manually without a built-in .bbmodel parser."
+        },
+        "rigging_and_animations": {
+          "status": "Manual Matrix Interpolation Only",
+          "details": "Supports interpolation_duration / teleport_duration affine matrices, but full multi-bone keyframe playback and limb-syncing must be built from scratch."
+        },
+        "worn_armor_geometry": {
+          "status": "Complex / Workaround-Dependent",
+          "details": "Requires per-limb item_displays and manual yaw/pitch/sneak/swim/swing tracking; server cannot read exact client walk/arm-swing phases."
+        },
+        "equipment_attachment": {
+          "status": "Manual 3D Matrix Offsets",
+          "details": "Attachments must be transformed manually relative to player anchor; body yaw vs. head yaw desyncs on vanilla clients."
+        },
+        "male_female_and_race_compatibility": {
+          "status": "Possible via Model Swaps",
+          "details": "Can swap item_display models per profile, but inherits all limb-tracking and body-yaw desync issues."
+        },
+        "multiplayer_sync": {
+          "status": "Custom Packet Broadcast",
+          "details": "Requires custom per-viewer tracking, spawn/despawn range management, and PacketEvents bundling."
+        },
+        "first_and_third_person_presentation": {
+          "status": "Requires Per-Viewer Self-Culling",
+          "details": "Must suppress head/torso display packets for the owning player's entity ID to prevent severe 1st-person camera clipping, while keeping them visible to others."
+        },
+        "hitbox_preservation": {
+          "status": "Preserved on Player; Manual for Mobs/Props",
+          "details": "Player keeps 0.6 x 1.8 hitbox; clickable props/bosses require companion interaction entities."
+        },
+        "relog_and_world_change_lifecycle": {
+          "status": "Custom State Management Required",
+          "details": "Must explicitly tear down and respawn packet entities on PlayerQuitEvent, PlayerChangedWorldEvent, respawn, and chunk tracking."
+        },
+        "performance_and_resource_requirements": {
+          "status": "Moderate to High Overhead",
+          "details": "Packet entities avoid server world-tick TPS cost, but frequent matrix metadata packets increase bandwidth and client GPU entity load."
+        },
+        "license_and_cost": {
+          "status": "$0 / GPL-3.0-only (PacketEvents / DisplayEntityUtils)",
+          "details": "Free, but PacketEvents 2.x and DisplayEntityUtils carry GPL-3.0-only copyleft obligations if shaded/linked."
+        },
+        "known_limitations": [
+          "Re-inventing a full Blockbench parser, bone hierarchy, interpolation engine, and self-culling pipeline.",
+          "1-tick lag/jitter on teleported displays unless carefully smoothed with SetPassengers.",
+          "Vanilla server cannot read client procedural walk/swing frames.",
+          "GPL-3.0 licensing constraint if bundling PacketEvents."
+        ],
+        "integration_complexity": {
+          "status": "Very High (Player Models) / Medium (Static Props/NPCs)",
+          "details": "Not cost-effective for player replacement compared to BetterModel."
+        }
+      }
+    },
+    "option_c_bettermodel": {
+      "name": "Option C: BetterModel (by toxicity188 — Verified v2.2.0 for Paper 1.21.4 + Java 21)",
+      "description": "Open-source Paper/Folia plugin that parses Blockbench (.bbmodel 4.10 bedrock format) rigs, auto-compiles resource pack (build.zip with generate-modern-model: true for >=1.21.4), and renders articulated multi-bone models + DynamicUV player rigs via Display Entities.",
+      "criteria": {
+        "paper_1_21_4_support": {
+          "status": "Full Support (Strict Version Pin: 2.2.0 on Java 21)",
+          "details": "BetterModel 2.2.0 (BetterModel-2.2.0-paper.jar) targets Paper/Folia 1.21.4 (V1_21_R3) on Java 21. CRITICAL: BetterModel 3.0.0-3.8.0 requires Java 25 (MajorVersion=69) and throws UnsupportedClassVersionError on JDK 21."
+        },
+        "vanilla_client_compatibility": {
+          "status": "100% Vanilla Compatible (Auto-Generated build.zip)",
+          "details": "Zero client mods required; compiles .bbmodel bones and textures into build.zip for vanilla 1.21.4 clients."
+        },
+        "actual_player_replacement": {
+          "status": "Supported (player-animation + Hidden Vanilla Entity)",
+          "details": "Replaces player visual representation using a rigged Blockbench humanoid model while hiding the underlying vanilla player entity."
+        },
+        "custom_character_geometry": {
+          "status": "Supported (.bbmodel + DynamicUV)",
+          "details": "Supports custom Blockbench character rigs with DynamicUV player skin mapping and modular race bones."
+        },
+        "rigging_and_animations": {
+          "status": "Full Blockbench Keyframe + Limb Sync",
+          "details": "Plays .bbmodel keyframe animations and syncs humanoid limbs via player-animation module using Display Entity interpolation."
+        },
+        "worn_armor_geometry": {
+          "status": "Supported (player-armor Module + BetterModel/armors)",
+          "details": "Built-in player-armor module and BetterModel/armors directory map helmet/chest/legs/boots onto rigged model bones without ModelEngine's hidearmor=true Elytra breakage."
+        },
+        "equipment_attachment": {
+          "status": "Supported (Blockbench Locators & Bone Java API)",
+          "details": "Supports Blockbench locators/null objects and Java API for per-bone visibility, tint, and item/weapon attachments."
+        },
+        "male_female_and_race_compatibility": {
+          "status": "Supported",
+          "details": "Supports distinct Male/Female .bbmodel templates or bone toggles (ears, horns, tails, wings) per race without using the helmet slot."
+        },
+        "multiplayer_sync": {
+          "status": "Handled by Plugin",
+          "details": "Broadcasts packet-based Display Entity bone transforms and animations to nearby vanilla clients; requires in-game multi-client verification."
+        },
+        "first_and_third_person_presentation": {
+          "status": "3rd-Person Full Rig; 1st-Person Requires Validation",
+          "details": "3rd-person displays full rigged character and attachments; 1st-person self-view culling/hand rendering must be validated in-game on Paper 1.21.4."
+        },
+        "hitbox_preservation": {
+          "status": "Preserved (0.6 x 1.8 Vanilla Player Hitbox)",
+          "details": "Underlying player entity retains standard 0.6 x 1.8 collision/combat hitbox regardless of wings/horns/pauldrons."
+        },
+        "relog_and_world_change_lifecycle": {
+          "status": "Managed by BetterModel Tracker",
+          "details": "Plugin manages entity tracker lifecycle across join/quit/world-change, though custom plugin hooks must re-apply race/gender/armor state on respawn/world change."
+        },
+        "performance_and_resource_requirements": {
+          "status": "Good (Packet Display Entities, Folia-Ready)",
+          "details": "Lightweight and Folia-compatible; however, high bone counts per player multiply client-side item_display entity counts in crowded hubs."
+        },
+        "license_and_cost": {
+          "status": "$0 / MIT License",
+          "details": "Fully open-source MIT; zero commercial license cost."
+        },
+        "known_limitations": [
+          "Requires .bbmodel (4.10, bedrock format) export from Blender rather than static item JSON.",
+          "Must pin BetterModel 2.2.0 on Java 21 (3.x fails with UnsupportedClassVersionError).",
+          "In-game 1st-person self-view, armor swap, and relog lifecycle require live Minecraft client verification (MANUAL OWNER TEST REQUIRED)."
+        ],
+        "integration_complexity": {
+          "status": "Low to Medium",
+          "details": "Drop-in Paper plugin + .bbmodel pipeline + Java API for race/gender/armor state + resource pack merge with Option A."
+        }
+      }
+    },
+    "option_d_modelengine_4": {
+      "name": "Option D: ModelEngine 4 (MythicCraft)",
+      "description": "Commercial/proprietary Paper plugin for rendering Blockbench (.bbmodel) rigs via Display Entities, with player disguise support (typically paired with MythicMobs/MythicArmors).",
+      "criteria": {
+        "paper_1_21_4_support": {
+          "status": "Supported",
+          "details": "Supported on Paper/Spigot/Purpur 1.21.4 via MythicCraft builds (Folia support more limited than BetterModel)."
+        },
+        "vanilla_client_compatibility": {
+          "status": "100% Vanilla Compatible (Auto-Generated Resource Pack)",
+          "details": "Compiles .bbmodel assets into a server resource pack for vanilla clients."
+        },
+        "actual_player_replacement": {
+          "status": "Supported (via modeldisguise)",
+          "details": "Can disguise players as custom Blockbench rigs, typically driven through MythicMobs/API."
+        },
+        "custom_character_geometry": {
+          "status": "Supported",
+          "details": "Supports Blockbench humanoid rigs and player skin limb mapping."
+        },
+        "rigging_and_animations": {
+          "status": "Full Blockbench Keyframe Animations",
+          "details": "Smooth Display Entity keyframe playback and state machine blending."
+        },
+        "worn_armor_geometry": {
+          "status": "Constrained / Conflicted",
+          "details": "Vanilla armor peeks through disguised players unless hidearmor=true is enabled, which causes inventory armor slots to appear empty, blocks Elytra flight, and glitches Creative armor equipping; full custom 3D armor usually requires MythicArmors/Crucible."
+        },
+        "equipment_attachment": {
+          "status": "Supported (Named Bones)",
+          "details": "Supports named hand/mount/seat bones, though disguised player equipment inherits vanilla transforms unless overridden."
+        },
+        "male_female_and_race_compatibility": {
+          "status": "Supported",
+          "details": "Distinct .bbmodel rigs or bone visibility toggles can represent gender/race variants."
+        },
+        "multiplayer_sync": {
+          "status": "Handled by Plugin (Self-View Lag Caveat)",
+          "details": "Syncs across vanilla clients, though disguised players with seeself=true have documented third-person packet sync lag."
+        },
+        "first_and_third_person_presentation": {
+          "status": "3rd-Person Supported; Self-View Lag Risk",
+          "details": "seeself=true exhibits 1-2 tick trailing lag on moving disguised players."
+        },
+        "hitbox_preservation": {
+          "status": "Preserved on Players; Multi-Part Sub-Hitboxes on Mobs",
+          "details": "Player keeps 0.6 x 1.8 hitbox; PvE bosses can use sub-hitboxes."
+        },
+        "relog_and_world_change_lifecycle": {
+          "status": "Plugin-Managed (Requires Disguise Re-Apply)",
+          "details": "Disguise state must be re-applied cleanly by server logic on join/respawn/world change."
+        },
+        "performance_and_resource_requirements": {
+          "status": "Moderate to High (Display Entity Count)",
+          "details": "Similar client Display Entity scaling to BetterModel; heavier ecosystem footprint if MythicMobs is also loaded."
+        },
+        "license_and_cost": {
+          "status": "Paid (~$18.99 USD) / Proprietary",
+          "details": "Commercial license with closed-source ecosystem lock-in (MythicMobs/MythicArmors)."
+        },
+        "known_limitations": [
+          "hidearmor=true breaks Elytra flight, empties inventory armor slot visuals, and glitches Creative equipping.",
+          "seeself=true third-person packet sync lag on disguised players.",
+          "Proprietary/paid dependency (~$18.99 USD) with MythicCraft ecosystem lock-in."
+        ],
+        "integration_complexity": {
+          "status": "Medium",
+          "details": "Requires paid license, .bbmodel conversion, and workarounds for player armor/Elytra conflicts."
+        }
+      }
+    },
+    "option_e_other_compatible_approaches": {
+      "name": "Option E: Other Documented Compatible Approaches (ItemsAdder / Oraxen / Nexo / CraftEngine / AnimatedJava)",
+      "description": "Server-side Paper 1.21.4 resource-pack managers (ItemsAdder, Oraxen, Nexo, CraftEngine) and Blockbench-to-Datapack/Display animation generator (AnimatedJava).",
+      "sub_options": {
+        "nexo_oraxen_itemsadder_craftengine": "Paper 1.21.4 plugins that manage custom items, 1.21.4 item_model/equippable/tooltip_style pack compilation, furniture, and GUIs. CraftEngine and Nexo actively target 1.21.4 data components; ItemsAdder/Oraxen are widely used pack managers (ItemsAdder/Nexo paid ~$15-$25, Oraxen paid/source-available, CraftEngine open-source). None natively replace the live player skeleton with full 3D race/armor rigs on their own—they still rely on Vanilla 2D armor layers or delegate 3D entity rigs to BetterModel/ModelEngine.",
+        "animated_java": "Free Blockbench plugin that exports rigged .bbmodel animations to Minecraft Java Edition datapacks (mcfunction + item_display). Works on vanilla/Paper 1.21.4 for NPCs, bosses, and cutscenes, but is datapack-driven (command/function overhead) and lacks a Java player-skin/armor replacement API."
+      },
+      "criteria": {
+        "paper_1_21_4_support": {
+          "status": "Supported",
+          "details": "Nexo, CraftEngine, ItemsAdder, Oraxen, and AnimatedJava datapacks all have 1.21.4 support."
+        },
+        "vanilla_client_compatibility": {
+          "status": "100% Vanilla Compatible",
+          "details": "All operate via server resource packs (and datapacks for AnimatedJava) on unmodded vanilla clients."
+        },
+        "actual_player_replacement": {
+          "status": "Not Supported (Pack Managers) / Impractical (AnimatedJava)",
+          "details": "ItemsAdder/Oraxen/Nexo/CraftEngine are item/furniture/pack managers, not player-model replacement engines. AnimatedJava targets NPCs/props via mcfunctions."
+        },
+        "custom_character_geometry": {
+          "status": "Not Supported for Players (Pack Managers) / NPCs Only (AnimatedJava)",
+          "details": "Cannot add 3D wings/horns/tails to live players without BetterModel/ModelEngine or helmet-slot workarounds."
+        },
+        "rigging_and_animations": {
+          "status": "None for Players (Pack Managers) / Datapack Keyframes (AnimatedJava)",
+          "details": "Pack managers only handle item/furniture states; AnimatedJava bakes Blockbench keyframes into mcfunction tick loops."
+        },
+        "worn_armor_geometry": {
+          "status": "2D Equipment Layers Only (Same as Option A)",
+          "details": "ItemsAdder/Oraxen/Nexo/CraftEngine compile 1.21.4 equipment/*.json 2D layers (or legacy shader-based armor tricks), not true 3D worn armor."
+        },
+        "equipment_attachment": {
+          "status": "Vanilla Slots (Pack Managers) / Static Rig Bones (AnimatedJava)",
+          "details": "Pack managers use vanilla item slots; AnimatedJava attaches to NPC/prop rig bones."
+        },
+        "male_female_and_race_compatibility": {
+          "status": "Same Limits as Option A for Players",
+          "details": "Cannot alter 3D player body/race geometry natively."
+        },
+        "multiplayer_sync": {
+          "status": "Native (Pack Managers) / Command-Ticked (AnimatedJava)",
+          "details": "Pack managers use native item packets; AnimatedJava runs server-side display entity commands."
+        },
+        "first_and_third_person_presentation": {
+          "status": "Native Item Display (Pack Managers)",
+          "details": "Identical to Option A for handheld items and 2D armor."
+        },
+        "hitbox_preservation": {
+          "status": "Preserved",
+          "details": "Standard 0.6 x 1.8 player hitbox."
+        },
+        "relog_and_world_change_lifecycle": {
+          "status": "Native (Pack Managers) / Fragile (AnimatedJava on Players)",
+          "details": "Pack managers persist items natively; AnimatedJava rigs are not designed to track relogging players."
+        },
+        "performance_and_resource_requirements": {
+          "status": "Low (Pack Managers) / High Command Overhead (AnimatedJava)",
+          "details": "Pack managers add minimal runtime overhead; AnimatedJava mcfunction loops scale poorly for many simultaneous rigs."
+        },
+        "license_and_cost": {
+          "status": "Mixed ($0 AnimatedJava/CraftEngine; $15-$25 Paid for ItemsAdder/Nexo/Oraxen)",
+          "details": "Paid pack managers add licensing cost for features Paper's native DataComponent API + build scripts already cover."
+        },
+        "known_limitations": [
+          "Pack managers do not solve 3D player race geometry or 3D worn chest/leg/boot armor.",
+          "AnimatedJava is datapack/mcfunction-based and unsuitable for live player replacement."
+        ],
+        "integration_complexity": {
+          "status": "Low (Pack Managers) / High (AnimatedJava)",
+          "details": "Redundant against our custom Paper plugin + Option A resource pack pipeline unless third-party pack merging is desired."
+        }
+      }
+    },
+    "option_f_client_side_mods_comparison_only": {
+      "name": "Option F: Client-Side Mods (Comparison Only — GeckoLib / Figura / Customizable Player Models - CPM)",
+      "description": "Modded client frameworks (Fabric/NeoForge/Forge) included strictly for architectural comparison against vanilla-compatible server options.",
+      "criteria": {
+        "paper_1_21_4_support": {
+          "status": "Partial (Figura/CPM) / Incompatible (GeckoLib)",
+          "details": "GeckoLib requires a modded server (cannot run on Paper). Figura runs client-only on Paper; CPM has an optional CustomPlayerModels-Paper sync plugin."
+        },
+        "vanilla_client_compatibility": {
+          "status": "NOT Vanilla Compatible",
+          "details": "Vanilla clients cannot see any custom character geometry, animations, or 3D armor; every player must install the mod loader + modpack."
+        },
+        "actual_player_replacement": {
+          "status": "Full Client-Side Replacement (Modded Clients Only)",
+          "details": "Figura and CPM replace the player renderer directly on modded clients."
+        },
+        "custom_character_geometry": {
+          "status": "Full Support (Modded Clients Only)",
+          "details": "Arbitrary Blockbench geometry for ears, horns, tails, wings, and body silhouettes."
+        },
+        "rigging_and_animations": {
+          "status": "Full Skeletal + Lua Scripting (Modded Clients Only)",
+          "details": "Native client-side keyframe playback and physics without Display Entity overhead."
+        },
+        "worn_armor_geometry": {
+          "status": "Full Support (Modded Clients Only)",
+          "details": "Figura hides vanilla armor via Lua and swaps custom 3D armor per equipped item; CPM binds armor to custom bones."
+        },
+        "equipment_attachment": {
+          "status": "Full Bone Attachment (Modded Clients Only)",
+          "details": "Clean attachment to any custom bone hierarchy."
+        },
+        "male_female_and_race_compatibility": {
+          "status": "Full Support (Modded Clients Only)",
+          "details": "Seamless silhouette and race trait support for modded clients."
+        },
+        "multiplayer_sync": {
+          "status": "Modded Clients Only (Vanilla Sees Default Skin)",
+          "details": "Unmodded players see default skins and vanilla armor."
+        },
+        "first_and_third_person_presentation": {
+          "status": "Native Client Rendering (Modded Clients Only)",
+          "details": "Cleanest 1st-person hand and 3rd-person rendering, but unavailable to vanilla clients."
+        },
+        "hitbox_preservation": {
+          "status": "Preserved on Paper (Visual/Hitbox Mismatch Risk)",
+          "details": "Cosmetic only on Paper; oversized/undersized avatars can diverge from 0.6 x 1.8 server hitbox."
+        },
+        "relog_and_world_change_lifecycle": {
+          "status": "Client-Cached / Plugin-Synced (CPM)",
+          "details": "Persists client-side; CPM Paper plugin re-syncs avatar payloads."
+        },
+        "performance_and_resource_requirements": {
+          "status": "High Client Efficiency (No Display Entities)",
+          "details": "Native entity rendering outperforms Display Entities in crowds, but requires client mod distribution."
+        },
+        "license_and_cost": {
+          "status": "$0 / Mixed (MIT for GeckoLib & CPM; PolyForm Noncommercial 1.0.0 for Figura)",
+          "details": "CRITICAL: Figura's PolyForm Noncommercial 1.0.0 license prohibits commercial server usage."
+        },
+        "known_limitations": [
+          "Breaks vanilla-client accessibility (disqualifying for vanilla-open Paper servers).",
+          "Figura is PolyForm Noncommercial 1.0.0 licensed (blocks commercial monetization).",
+          "GeckoLib is incompatible with Paper 1.21.4."
+        ],
+        "integration_complexity": {
+          "status": "High (Modpack Distribution & Vanilla Fallback)",
+          "details": "Included for comparison only; not viable if vanilla 1.21.4 client support is required."
+        }
+      }
+    }
+  },
+  "OPEN_DECISION": {
+    "decision_summary": "Hybrid Architecture Candidate: Option A (Native 1.21.4 Resource Pack) + Option C (BetterModel 2.2.0 on Paper 1.21.4 / Java 21) vs. Pure Option A Scope",
+    "status": "PENDING_OWNER_APPROVAL_AND_LIVE_VALIDATION",
+    "why_open": [
+      "Option A alone is 100% verified for handheld 3D weapons, shields, relics, 3D helmets, 2D worn armor textures, skill icons, and tooltip_style UI—but CANNOT render 3D worn chest/leg/boot armor or 3D race geometry (wings, horns, tails) on live players without consuming the helmet slot.",
+      "Option C (BetterModel 2.2.0, MIT, Paper 1.21.4 + Java 21) is the strongest vanilla-compatible candidate for 3D race rigs and 3D worn armor, but requires converting R4 character/armor assets to .bbmodel (4.10 bedrock format) and validating live client behavior (1st-person self-view, multiplayer sync, armor equip swaps, and relog/world-change lifecycle) because no live Minecraft client is attached to this environment.",
+      "Option B (raw PacketEvents) is rejected due to very high re-engineering cost and GPL-3.0 copyleft; Option D (ModelEngine 4) is disfavored due to hidearmor=true Elytra breakage, seeself lag, and ~$18.99 proprietary lock-in; Option E does not solve player 3D rigs; Option F breaks vanilla client compatibility."
+    ],
+    "recommended_validation_experiments": [
+      {
+        "id": "EXP-01",
+        "title": "BetterModel 2.2.0 Startup & build.zip Compilation Check (Java 21 + Paper 1.21.4)",
+        "steps": [
+          "With owner approval, place BetterModel-2.2.0-paper.jar (NOT 3.x) on Paper 1.21.4 (JDK 21).",
+          "Drop 1 test .bbmodel (format_version 4.10, bedrock) humanoid race rig into plugins/BetterModel/models/.",
+          "Run `bettermodel reload`, confirm zero UnsupportedClassVersionError, and inspect generated plugins/BetterModel/build.zip with `generate-modern-model: true`."
+        ],
+        "pass_criteria": "Clean server boot on JDK 21 and valid 1.21.4 pack_format 46 output in build.zip."
+      },
+      {
+        "id": "EXP-02",
+        "title": "In-Game 1st-Person & 3rd-Person Self-View + Worn Armor Swap Test (MANUAL OWNER TEST)",
+        "steps": [
+          "Join with a vanilla 1.21.4 client accepting the merged Option A + BetterModel build.zip resource pack.",
+          "Apply player-animation + player-armor rig to the test player and equip T1/T7 chestplate, leggings, boots, and a 3D helmet + broadsword.",
+          "Check F5 3rd-person silhouette, 1st-person POV (zero torso/head camera clipping), and Elytra/inventory slot behavior."
+        ],
+        "pass_criteria": "Zero 1st-person clipping, armor pieces map to expected bones, and Elytra/inventory slots remain functional."
+      },
+      {
+        "id": "EXP-03",
+        "title": "Multiplayer Sync, Relog, & World-Change Lifecycle Stress Test (MANUAL OWNER TEST)",
+        "steps": [
+          "Connect 2 vanilla 1.21.4 clients to verify mutual visibility of race attachments (wings/horns/tail), animations, and worn armor.",
+          "Test `/tp` across worlds, death/respawn, and disconnect/reconnect.",
+          "Measure client FPS and server tick time with 10+ rigged entities/NPCs."
+        ],
+        "pass_criteria": "Zero ghost display entities, clean re-attachment after relog/world-change, and acceptable client frame rate."
+      }
+    ]
+  }
+}

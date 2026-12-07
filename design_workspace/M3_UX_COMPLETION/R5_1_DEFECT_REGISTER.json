@@ -1,0 +1,37 @@
+[
+  {
+    "id": "R5-BM-001",
+    "severity": "LOW",
+    "status": "OPEN_UPSTREAM",
+    "title": "BetterModel 2.2.0 online version-check comparator exception on join/version command",
+    "evidence": "server_logs/r5_2_qa_session.log"
+  },
+  {
+    "id": "R5-BM-002",
+    "severity": "HIGH",
+    "status": "RESOLVED",
+    "title": "Missing model/texture on real client if pack.mcmeta overlays are overwritten",
+    "fix": "Preserved bettermodel_modern overlay in R5.2 pack.mcmeta; zero missing textures in MC 1.21.4"
+  },
+  {
+    "id": "R5-BM-003",
+    "severity": "HIGH",
+    "status": "PARTIAL_PASS_HARNESS_FIXED",
+    "title": "First-person camera obstructed by disguised player head/hair item_display",
+    "fix": "AshenR5SandboxHarness /r5cam selfhide (tracker.hide(self)) clears 100% of first-person obstruction; automatic F5 client detection remains OPEN_DECISION"
+  },
+  {
+    "id": "R5-ART-001",
+    "severity": "CRITICAL",
+    "status": "REJECTED_IN_R5_1_PILOT_FIXED_IN_R5_2",
+    "title": "R5.1 bald head sides, wood-plank/checkerboard hair, generic cloned faces",
+    "fix": "Reconstructed 3 pilots in R5.2 (`human_male_r52`, `human_female_r52`, `dwarf_female_r52`); awaiting Owner acceptance before expanding to remaining 11"
+  },
+  {
+    "id": "R5-ENV-001",
+    "severity": "MEDIUM",
+    "status": "OPEN_ENVIRONMENT_LIMIT",
+    "title": "Riot Vanguard (TFTClient) blocks Win32 SendInput for F3/F5 keystrokes and ffmpeg absent for MP4 recording",
+    "mitigation": "Launched MC 1.21.4 directly via --quickPlayMultiplayer, drove camera/commands via RCON, captured D3D11 frames via cua-driver"
+  }
+]

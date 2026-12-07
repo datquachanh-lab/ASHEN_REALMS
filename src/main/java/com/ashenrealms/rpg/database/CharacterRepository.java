@@ -505,4 +505,68 @@ public final class CharacterRepository {
         sb.append(']');
         return sb.toString();
     }
+
+    /**
+     * Atomically debits {@code amount} gold from {@code uuid} if {@code gold >= amount}.
+     *
+     * @return the updated gold balance if debited, or {@link Optional#empty()} if insufficient or missing
+     */
+    public Optional<Long> debitGold(Connection connection, UUID uuid, long amount, long updatedAt) throws SQLException {
+        Objects.requireNonNull(connection, "connection must not be null");
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        if (amount < 0L) {
+            throw new IllegalArgumentException("amount must be >= 0, got: " + amount);
+        }
+        if (amount == 0L) {
+            return findGold(connection, uuid);
+        }
+        try (PreparedStatement stmt = connection.prepareStatement(
+                "UPDATE players SET gold = gold - ?, updated_at = ? WHERE uuid = ? AND gold >= ?")) {
+            stmt.setLong(1, amount);
+            stmt.setLong(2, updatedAt);
+            stmt.setString(3, uuid.toString());
+            stmt.setLong(4, amount);
+            if (stmt.executeUpdate() != 1) {
+                return Optional.empty();
+            }
+        }
+        return findGold(connection, uuid);
+    }
+
+    /**
+     * Atomically credits {@code amount} gold to {@code uuid}.
+     *
+     * @return the updated gold balance, or {@link Optional#empty()} if the player row does not exist
+     */
+    public Optional<Long> creditGold(Connection connection, UUID uuid, long amount, long updatedAt) throws SQLException {
+        Objects.requireNonNull(connection, "connection must not be null");
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        if (amount < 0L) {
+            throw new IllegalArgumentException("amount must be >= 0, got: " + amount);
+        }
+        if (amount == 0L) {
+            return findGold(connection, uuid);
+        }
+        try (PreparedStatement stmt = connection.prepareStatement(
+                "UPDATE players SET gold = gold + ?, updated_at = ? WHERE uuid = ?")) {
+            stmt.setLong(1, amount);
+            stmt.setLong(2, updatedAt);
+            stmt.setString(3, uuid.toString());
+            if (stmt.executeUpdate() != 1) {
+                return Optional.empty();
+            }
+        }
+        return findGold(connection, uuid);
+    }
+
+    public Optional<Long> findGold(Connection connection, UUID uuid) throws SQLException {
+        Objects.requireNonNull(connection, "connection must not be null");
+        Objects.requireNonNull(uuid, "uuid must not be null");
+        try (PreparedStatement stmt = connection.prepareStatement("SELECT gold FROM players WHERE uuid = ?")) {
+            stmt.setString(1, uuid.toString());
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? Optional.of(rs.getLong("gold")) : Optional.empty();
+            }
+        }
+    }
 }

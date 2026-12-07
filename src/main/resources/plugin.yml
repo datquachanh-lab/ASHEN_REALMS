@@ -9,7 +9,7 @@ authors:
 commands:
   ashen:
     description: Lệnh chính của plugin AshenRPG
-    usage: /ashen <profile|race|class|admin>
+    usage: /ashen <profile|race|class|blacksmith|admin>
     aliases:
       - arpg
 
@@ -22,6 +22,9 @@ permissions:
     default: true
   ashenrpg.class:
     description: Cho phép mở giao diện chọn Class nếu đủ điều kiện
+    default: true
+  ashenrpg.blacksmith:
+    description: Cho phép mở giao diện Thợ Rèn
     default: true
   ashenrpg.admin:
     description: Quyền quản trị toàn bộ hệ thống AshenRPG

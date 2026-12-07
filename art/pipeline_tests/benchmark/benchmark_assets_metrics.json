@@ -1,0 +1,46 @@
+{
+  "texture_benchmark": [
+    {
+      "resolution": "16x16",
+      "png_bytes": 1005,
+      "base64_bytes": 1340
+    },
+    {
+      "resolution": "32x32",
+      "png_bytes": 3644,
+      "base64_bytes": 4860
+    },
+    {
+      "resolution": "64x64",
+      "png_bytes": 14222,
+      "base64_bytes": 18964
+    },
+    {
+      "resolution": "128x128",
+      "png_bytes": 56525,
+      "base64_bytes": 75368
+    }
+  ],
+  "geometry_benchmark": [
+    {
+      "cuboids": 8,
+      "bbmodel_bytes": 9282
+    },
+    {
+      "cuboids": 16,
+      "bbmodel_bytes": 13179
+    },
+    {
+      "cuboids": 32,
+      "bbmodel_bytes": 20975
+    },
+    {
+      "cuboids": 64,
+      "bbmodel_bytes": 36647
+    },
+    {
+      "cuboids": 128,
+      "bbmodel_bytes": 68052
+    }
+  ]
+}

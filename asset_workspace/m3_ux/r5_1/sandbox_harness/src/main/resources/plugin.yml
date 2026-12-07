@@ -1,0 +1,24 @@
+name: AshenR5SandboxHarness
+version: 1.0.1
+main: com.ashenrealms.r5harness.AshenR5SandboxHarness
+api-version: '1.21'
+depend: [BetterModel]
+commands:
+  r5cam:
+    description: R5-BM-003 First-person camera self-hide / head-hide harness
+    usage: /r5cam <selfhide|hidehead|status> [on|off] [player]
+  r5armor:
+    description: Phase 12 & R5.2 Dynamic per-piece armor & helmet-hair TogglePart harness
+    usage: /r5armor <init|equip|unequip|status> [helmet_t1|helmet_t7|chest_t1|leggings_t1|boots_t1|all] [player]
+  r5perf:
+    description: Phase 15 Performance telemetry snapshot
+    usage: /r5perf
+  r5exec:
+    description: Execute command as target player
+    usage: /r5exec <player> <command...>
+  r5slot:
+    description: Set target player held hotbar slot
+    usage: /r5slot <player> <0-8>
+  r5clear:
+    description: Clear all non-player BetterModel trackers and entities
+    usage: /r5clear

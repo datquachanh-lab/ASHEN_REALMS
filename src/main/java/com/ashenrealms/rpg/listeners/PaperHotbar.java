@@ -1,5 +1,6 @@
 package com.ashenrealms.rpg.listeners;
 
+import com.ashenrealms.rpg.items.AssetDescriptor;
 import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.*;
@@ -10,14 +11,30 @@ import java.util.*;
 import net.kyori.adventure.text.Component;
 
 final class PaperHotbar {
+    record WeaponProjection(UUID instanceId, String templateId, int revision, AssetDescriptor asset) {
+        WeaponProjection {
+            Objects.requireNonNull(instanceId, "instanceId must not be null");
+            if (templateId == null || templateId.isBlank()) {
+                throw new IllegalArgumentException("templateId must not be blank");
+            }
+            if (revision < 0) {
+                throw new IllegalArgumentException("revision must be >= 0, got: " + revision);
+            }
+        }
+    }
+
     private final String namespace;
     private final NamespacedKey protectedKey,slot,skill,owner,icon,issuance;
+    private final NamespacedKey itemInstanceId,itemTemplateId,itemRevision;
     PaperHotbar(Plugin plugin) { this(plugin.getName().toLowerCase(Locale.ROOT)); }
     PaperHotbar(String namespace) {
         this.namespace=namespace;
         protectedKey=new NamespacedKey(namespace,"protected");slot=new NamespacedKey(namespace,"hotbar_slot");
         skill=new NamespacedKey(namespace,"skill_id");owner=new NamespacedKey(namespace,"owner_uuid");
         icon=new NamespacedKey(namespace,"skill_icon");issuance=new NamespacedKey(namespace,"issuance");
+        itemInstanceId=new NamespacedKey(namespace,"item_instance_id");
+        itemTemplateId=new NamespacedKey(namespace,"item_template_id");
+        itemRevision=new NamespacedKey(namespace,"item_revision");
     }
     NamespacedKey cooldownGroup(String skillId) {
         return new NamespacedKey(namespace,"skill_"+skillId);
@@ -49,26 +66,56 @@ final class PaperHotbar {
             case "basic_warden","basic_arcanist" -> Material.BLAZE_ROD; default -> Material.IRON_SWORD;
         };
     }
+    private Material material(SkillHotbar.Binding b, WeaponProjection weapon) {
+        Material base = material(b);
+        if (!b.weapon() || weapon == null) {
+            return base;
+        }
+        return PaperAssetResolver.resolveMaterial(weapon.asset(), base);
+    }
     boolean matches(ItemStack stack,SkillHotbar.Binding b) {
-        if (b==null || !marked(stack) || stack.getAmount()!=1 || stack.getType()!=material(b)) return false;
-        return authentic(stack.getItemMeta().getPersistentDataContainer(),b);
+        return matches(stack, b, null);
+    }
+    boolean matches(ItemStack stack,SkillHotbar.Binding b, WeaponProjection weapon) {
+        WeaponProjection effective = (b != null && b.weapon()) ? weapon : null;
+        if (b==null || !marked(stack) || stack.getAmount()!=1 || stack.getType()!=material(b, effective)) return false;
+        return authentic(stack.getItemMeta().getPersistentDataContainer(),b, effective);
     }
     boolean authentic(PersistentDataContainer data,SkillHotbar.Binding b) {
-        return b!=null && Objects.equals(typed(data,protectedKey,PersistentDataType.BYTE),(byte)1)
+        return authentic(data, b, null);
+    }
+    boolean authentic(PersistentDataContainer data,SkillHotbar.Binding b, WeaponProjection expectedWeapon) {
+        boolean baseValid = b!=null && Objects.equals(typed(data,protectedKey,PersistentDataType.BYTE),(byte)1)
                 && Objects.equals(typed(data,slot,PersistentDataType.INTEGER),b.index())
                 && Objects.equals(typed(data,owner,PersistentDataType.STRING),b.owner().toString())
                 && Objects.equals(typed(data,issuance,PersistentDataType.STRING),b.issuance().toString())
                 && Objects.equals(typed(data,skill,PersistentDataType.STRING),b.skill())
                 && (b.weapon()?!data.has(icon):Objects.equals(typed(data,icon,PersistentDataType.BYTE),(byte)1));
+        if (!baseValid) {
+            return false;
+        }
+        if (b.weapon() && expectedWeapon != null) {
+            return Objects.equals(typed(data, itemInstanceId, PersistentDataType.STRING), expectedWeapon.instanceId().toString())
+                    && Objects.equals(typed(data, itemTemplateId, PersistentDataType.STRING), expectedWeapon.templateId())
+                    && Objects.equals(typed(data, itemRevision, PersistentDataType.INTEGER), expectedWeapon.revision());
+        }
+        return !data.has(itemInstanceId) && !data.has(itemTemplateId) && !data.has(itemRevision);
     }
     ItemStack create(SkillHotbar.Binding b) {
-        var stack=new ItemStack(material(b));
+        return create(b, null);
+    }
+    ItemStack create(SkillHotbar.Binding b, WeaponProjection weapon) {
+        WeaponProjection effective = b.weapon() ? weapon : null;
+        var stack=new ItemStack(material(b, effective));
         ItemMeta meta=stack.getItemMeta();var data=meta.getPersistentDataContainer();
-        stamp(data,b);
+        stamp(data,b,effective);
         var useCd=meta.getUseCooldown();
         useCd.setCooldownGroup(cooldownGroup(b.skill()));
         useCd.setCooldownSeconds(1.0f);
         meta.setUseCooldown(useCd);
+        if (effective != null) {
+            PaperAssetResolver.resolveModelKey(effective.asset()).ifPresent(meta::setItemModel);
+        }
         meta.displayName(Component.text(b.skill().replace('_',' ')));meta.setUnbreakable(true);stack.setItemMeta(meta);
         return stack;
     }
@@ -97,10 +144,18 @@ final class PaperHotbar {
         }
     }
     void stamp(PersistentDataContainer data,SkillHotbar.Binding b) {
+        stamp(data, b, null);
+    }
+    void stamp(PersistentDataContainer data,SkillHotbar.Binding b, WeaponProjection weapon) {
         data.set(protectedKey,PersistentDataType.BYTE,(byte)1);
         if (!b.weapon()) data.set(icon,PersistentDataType.BYTE,(byte)1);
         data.set(slot,PersistentDataType.INTEGER,b.index());data.set(owner,PersistentDataType.STRING,b.owner().toString());
         data.set(skill,PersistentDataType.STRING,b.skill());data.set(issuance,PersistentDataType.STRING,b.issuance().toString());
+        if (b.weapon() && weapon != null) {
+            data.set(itemInstanceId, PersistentDataType.STRING, weapon.instanceId().toString());
+            data.set(itemTemplateId, PersistentDataType.STRING, weapon.templateId());
+            data.set(itemRevision, PersistentDataType.INTEGER, weapon.revision());
+        }
     }
     void clean(Player player,int start) {
         var inv=player.getInventory();
@@ -108,13 +163,16 @@ final class PaperHotbar {
         if(generated(player.getItemOnCursor())) player.setItemOnCursor(null);
     }
     boolean sync(Player player,List<SkillHotbar.Binding> bindings) {
+        return sync(player, bindings, null);
+    }
+    boolean sync(Player player,List<SkillHotbar.Binding> bindings, WeaponProjection weapon) {
         clean(player,7);var inv=player.getInventory();
         return SkillHotbar.sync(new SkillHotbar.Bag<ItemStack>() {
             public ItemStack item(int i) { var s=inv.getItem(i);return s==null || s.getType().isAir()?null:s; }
             public void set(int i,ItemStack s) { inv.setItem(i,s); }
             public boolean marked(ItemStack s) { return generated(s); }
-            public boolean matches(ItemStack s,SkillHotbar.Binding b) { return PaperHotbar.this.matches(s,b); }
-            public ItemStack icon(SkillHotbar.Binding b) { return create(b); }
+            public boolean matches(ItemStack s,SkillHotbar.Binding b) { return PaperHotbar.this.matches(s,b,weapon); }
+            public ItemStack icon(SkillHotbar.Binding b) { return create(b,weapon); }
             public boolean drop(ItemStack s) {
                 Item dropped=player.getWorld().dropItem(player.getLocation(),s.clone(),e->e.setOwner(player.getUniqueId()));
                 return dropped.isValid();

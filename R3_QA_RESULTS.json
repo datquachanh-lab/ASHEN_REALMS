@@ -1,0 +1,89 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R3_HOTFIX_01",
+  "generated_at": "2026-12-07T01:13:00+07:00",
+  "overall_status": "CONDITIONAL_PASS (Hotfix 01 Static Prototype Ready for Owner Retest) | CLIENT_TEST_PENDING | OWNER_ACCEPTANCE: PENDING_OWNER_RETEST",
+  "six_axis_summary": {
+    "ARTISTIC_QA": "PASS (92-94/100 R3 Weapons/Armor/Skills/Tooltips) | CONDITIONAL_PASS (72/100 R3.1 Characters)",
+    "BLENDER_RENDER_QA": "PASS (94/100 R3 Pilots; 92/100 R3.1 14 Characters)",
+    "EXPORT_STATIC_QA": "PASS (95-96/100; 145 JSON/mcmeta validated, 0 missing refs, 16/16 worn alpha=0 cutouts, 14/14 R3.1 character bounds [-16,32])",
+    "CLIENT_PRESENTATION_QA": "PASS_HEADLESS (8/8 Hotfix 01 functions in Paper 1.21.4) | PENDING_CLIENT_RETEST (Live MC 1.21.4 Hotfix 01 not yet re-run)",
+    "RPG_DATA_MAPPING_QA": "PASS (96/100; 0 invented RPG fields, 31/31 skills.yml IDs, [DỮ LIỆU MÔ PHỎNG])",
+    "OWNER_VISUAL_ACCEPTANCE": "PENDING_OWNER_RETEST"
+  },
+  "hotfix_01_seven_axis_scorecard": {
+    "source_board_seq": 162,
+    "verdict": "CONDITIONAL_PASS (Static Prototype Hotfix Ready for Owner Retest; Not Final Hero-Craft / Not Playable Rig)",
+    "axes": {
+      "FUNCTION_LOADING_QA": { "score": 100, "status": "PASS", "evidence": "asset_workspace/m3_ux/r3/manifests/R3_HOTFIX01_PARSER_LOG.txt (8/8 functions loaded, 0 parse errors in Paper 1.21.4 headless sandbox)" },
+      "FUNCTION_EXECUTION_QA": { "score": 85, "status": "PASS_HEADLESS / PENDING_CLIENT_RETEST", "evidence": "8/8 functions executed in Paper 1.21.4 headless sandbox; live client gallery & /give retest pending" },
+      "CHARACTER_EXPORT_QA": { "score": 95, "status": "PASS", "evidence": "asset_workspace/m3_ux/r3/manifests/R3_1_CHARACTER_EXPORTS.json (14/14 STATIC_DISPLAY_ONLY, pack_format 46, 128x128 Closest sRGB, [-16,32] bounds)" },
+      "CHARACTER_STATIC_RENDER_QA": { "score": 92, "status": "PASS", "evidence": "asset_workspace/m3_ux/r3/renders/characters_r3_1/character_14_reference_comparison_sheet.png (seraphim_male flat black face fixed)" },
+      "CHARACTER_ARTISTIC_QA": { "score": 72, "status": "CONDITIONAL_PASS", "evidence": "M3_UX_77_R3_CHARACTER_ARTISTIC_AUDIT_AND_UPGRADE.md (tiled filigree, missing capes, color/motif divergences vs VREF-UI-MAIN)" },
+      "PLAYABLE_CHARACTER_QA": { "score": 0, "status": "NOT_APPLICABLE / NOT_PLAYABLE", "evidence": "All 14 assets are STATIC_DISPLAY_ONLY item displays with no .bbmodel rig or animations" },
+      "OWNER_ACCEPTANCE": { "score": 0, "status": "PENDING_OWNER_RETEST", "evidence": "Owner screenshot media_1796579935125_cb1fe1a8.jpg predates Hotfix 01" }
+    },
+    "hotfix_01_archives": {
+      "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK_HOTFIX_01.zip": {
+        "bytes": 8006,
+        "entries": 9,
+        "testzip": null,
+        "sha256": "2D17FE077D4F9EE3451236802126A9C23BAB969E98E44C403D0A7CCA4D3D74D2"
+      },
+      "ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK_HOTFIX_01.zip": {
+        "bytes": 743562,
+        "entries": 254,
+        "testzip": null,
+        "sha256": "146024E54A2B84DF782741854AAD9073AEDB27D179289B8E4CB563D40032FEF7"
+      }
+    }
+  },
+  "visual_qa_batches": [
+    {
+      "board_seq": 133,
+      "scope": "Pilot 6 Skill Icons",
+      "verdict": "PASS_WITH_EVIDENCE",
+      "score": 93,
+      "critical_high_defects": 0
+    },
+    {
+      "board_seq": 140,
+      "scope": "Full 31 Skills + 7 States + 30 Native Tooltips",
+      "verdict": "PASS_WITH_EVIDENCE",
+      "score": 95,
+      "critical_high_defects": 0
+    },
+    {
+      "board_seq": 141,
+      "scope": "9 Pilot Weapons (128x128 + fp_preview)",
+      "verdict": "PASS_WITH_EVIDENCE",
+      "score": 93,
+      "critical_high_defects": 0
+    },
+    {
+      "board_seq": 145,
+      "scope": "Human Vanguard T1 & T7 Armor Pilot + 64x32 Worn Preview",
+      "verdict": "PASS_WITH_EVIDENCE",
+      "score": 94,
+      "critical_high_defects": 0
+    },
+    {
+      "board_seq": 149,
+      "scope": "14/14 Characters (STATIC_DISPLAY_ONLY) + Umbrakin Female Profile",
+      "verdict": "PASS_WITH_EVIDENCE",
+      "score": 94,
+      "critical_high_defects": 0
+    }
+  ],
+  "tech_qa_verdict": {
+    "board_seq": 150,
+    "export_static_qa": "PASS",
+    "client_test_state": "CLIENT_TEST_PENDING",
+    "cross_zip_refs_checked": {
+      "item_model": 101,
+      "asset_id": 8,
+      "tooltip_style": 92,
+      "missing": 0
+    }
+  }
+}

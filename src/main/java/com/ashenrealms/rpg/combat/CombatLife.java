@@ -53,6 +53,16 @@ public final class CombatLife {
         return current(key)?states.get(key.uuid()).lastDodge:OptionalLong.empty();
     }
     public long deathId(SessionKey key) { return current(key)?states.get(key.uuid()).deathId:0; }
+
+    /**
+     * Ensures the process-wide death sequence starts strictly above any persisted {@code deathId}
+     * after a server restart so new deaths never collide with historical ledger entries.
+     */
+    public static void ensureDeathSequenceAtLeast(long minFloor) {
+        if (minFloor > 0L) {
+            deaths.updateAndGet(cur -> Math.max(cur, minFloor));
+        }
+    }
     public ShieldManager shields() { return shields; }
     private boolean closed;
 

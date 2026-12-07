@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 176,
+  "total_faces": 132,
+  "total_triangles": 264,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "dwarf_vanguard_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\dwarf_vanguard_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.15675,
+      0.3755,
+      -0.26513
+    ],
+    "max": [
+      0.84325,
+      0.6245,
+      1.6245
+    ],
+    "dimensions": [
+      0.6865,
+      0.249,
+      1.88963
+    ]
+  },
+  "bounding_box_px": [
+    10.984,
+    3.984,
+    30.234
+  ],
+  "objects": [
+    {
+      "name": "dwarf_vanguard_t1_Base",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.51463,
+        0.1865,
+        1.749
+      ]
+    },
+    {
+      "name": "dwarf_vanguard_t1_Trim",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.6865,
+        0.21775,
+        1.88963
+      ]
+    },
+    {
+      "name": "dwarf_vanguard_t1_Attachments",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.59275,
+        0.249,
+        1.42088
+      ]
+    }
+  ],
+  "weapon_id": "dwarf_vanguard_t1",
+  "race": "dwarf",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 22
+}

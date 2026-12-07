@@ -1,0 +1,259 @@
+{
+  "manifest_version": "1.0",
+  "milestone": "M3-UX-S0 R5",
+  "role": "BetterModel Integration Engineer & Runtime QA",
+  "timestamp_utc": "2026-12-06T19:58:00Z",
+  "sandbox": {
+    "path": ".runtime_sandbox/m3_ux_r5_bettermodel",
+    "bind_address": "127.0.0.1:25575",
+    "server_jar": "paper-1.21.4.jar",
+    "paper_version": "1.21.4-232-ver/1.21.4@12d8fe0 (Implementing API 1.21.4-R0.1-SNAPSHOT)",
+    "nms_version": "V1_21_R3",
+    "java_runtime": "OpenJDK 21.0.13.1+2-LTS (Eclipse Adoptium Temurin)",
+    "eula": true,
+    "server_properties": {
+      "server-ip": "127.0.0.1",
+      "server-port": 25575,
+      "online-mode": false,
+      "level-type": "minecraft:flat",
+      "level-name": "world_r5_bm",
+      "spawn-protection": 0
+    },
+    "plugins": [
+      "BetterModel-2.2.0-paper.jar"
+    ],
+    "other_plugins_count": 0
+  },
+  "plugin_verification": {
+    "name": "BetterModel",
+    "version": "2.2.0",
+    "main_class": "kr.toxicity.model.paper.BetterModelPaper",
+    "loader_class": "kr.toxicity.model.paper.BetterModelLoader",
+    "source_jar": "sandbox/model-integration/server/plugins/BetterModel-2.2.0-paper.jar",
+    "sha256": "625B96E1E710C530656EBA4973070B4433B349F4636C1FE92F4249D238FF83AF",
+    "bytecode_major_versions": [
+      52,
+      65
+    ],
+    "java21_compatible": true,
+    "folia_supported": true
+  },
+  "config_applied": {
+    "path": ".runtime_sandbox/m3_ux_r5_bettermodel/plugins/BetterModel/config.yml",
+    "debug.exception": true,
+    "pack.use-obfuscation": false,
+    "pack.generate-modern-model": true,
+    "pack.generate-legacy-model": true,
+    "pack-type": "zip",
+    "build-folder-location": "BetterModel/build"
+  },
+  "inspected_specs": {
+    "commands": {
+      "root": "/bettermodel",
+      "aliases": [
+        "/bm"
+      ],
+      "permission_root": "bettermodel",
+      "subcommands": [
+        {
+          "name": "reload",
+          "aliases": [
+            "re",
+            "rl"
+          ],
+          "permission": "bettermodel.reload",
+          "description": "Reloads BetterModel."
+        },
+        {
+          "name": "spawn",
+          "aliases": [
+            "s"
+          ],
+          "permission": "bettermodel.spawn",
+          "description": "Summons some model to given type"
+        },
+        {
+          "name": "test",
+          "aliases": [
+            "t"
+          ],
+          "permission": "bettermodel.test",
+          "description": "Tests some model's animation to specific player"
+        },
+        {
+          "name": "disguise",
+          "aliases": [
+            "d"
+          ],
+          "permission": "bettermodel.disguise",
+          "description": "Disguises self."
+        },
+        {
+          "name": "undisguise",
+          "aliases": [
+            "ud"
+          ],
+          "permission": "bettermodel.undisguise",
+          "description": "Undisguises self."
+        },
+        {
+          "name": "play",
+          "aliases": [
+            "p"
+          ],
+          "permission": "bettermodel.play",
+          "description": "Plays player animation"
+        },
+        {
+          "name": "hide",
+          "aliases": [],
+          "permission": "bettermodel.hide",
+          "description": "Hides some entities from target player."
+        },
+        {
+          "name": "show",
+          "aliases": [],
+          "permission": "bettermodel.show",
+          "description": "Shows some entities to target player."
+        },
+        {
+          "name": "version",
+          "aliases": [
+            "v"
+          ],
+          "permission": "bettermodel.version",
+          "description": "Checks BetterModel's version"
+        }
+      ]
+    },
+    "model_folders": {
+      "models": {
+        "path": "plugins/BetterModel/models/",
+        "purpose": "General entity, mob, boss, and prop models (.bbmodel, .ajmodel).",
+        "default_examples": [
+          "blue_wizard.bbmodel",
+          "demon_knight.bbmodel"
+        ]
+      },
+      "players": {
+        "path": "plugins/BetterModel/players/",
+        "purpose": "Player rig and limb-animation models (.bbmodel).",
+        "default_examples": [
+          "steve.bbmodel"
+        ]
+      }
+    },
+    "bone_tags": {
+      "parser": "kr.toxicity.model.api.bone.BoneTagRegistry.parse(String)",
+      "syntax": "Lowercase bone name split by '_'; leading tokens matching a registered tag are parsed as BoneTag prefixes, with at least one trailing token preserved as the bone name (e.g., h_head, b_hitbox, p_seat, pri_weapon).",
+      "tags": {
+        "HEAD": [
+          "h"
+        ],
+        "HEAD_WITH_CHILDREN": [
+          "hi"
+        ],
+        "HITBOX": [
+          "b",
+          "ob"
+        ],
+        "SEAT": [
+          "p"
+        ],
+        "SUB_SEAT": [
+          "sp"
+        ],
+        "TAG": [
+          "tag"
+        ],
+        "MOB_TAG": [
+          "mtag"
+        ],
+        "PLAYER_TAG": [
+          "ptag"
+        ],
+        "GLOW": [
+          "glow"
+        ],
+        "LEFT_ITEM": [
+          "pli",
+          "li"
+        ],
+        "RIGHT_ITEM": [
+          "pri",
+          "ri"
+        ],
+        "PLAYER_HEAD": [
+          "ph"
+        ],
+        "PLAYER_RIGHT_ARM": [
+          "pra"
+        ],
+        "PLAYER_RIGHT_FOREARM": [
+          "prfa"
+        ],
+        "PLAYER_LEFT_ARM": [
+          "pla"
+        ],
+        "PLAYER_LEFT_FOREARM": [
+          "plfa"
+        ],
+        "PLAYER_HIP": [
+          "phip"
+        ],
+        "PLAYER_WAIST": [
+          "pw"
+        ],
+        "PLAYER_CHEST": [
+          "pc"
+        ],
+        "PLAYER_RIGHT_LEG": [
+          "prl"
+        ],
+        "PLAYER_RIGHT_FORELEG": [
+          "prfl"
+        ],
+        "PLAYER_LEFT_LEG": [
+          "pll"
+        ],
+        "PLAYER_LEFT_FORELEG": [
+          "plfl"
+        ],
+        "CAPE": [
+          "cape"
+        ]
+      },
+      "important_notes": [
+        "Use 'b_' or 'ob_' for hitbox bones (NOT 'hitbox_').",
+        "Use 'pri_' or 'ri_' for right-hand item bones and 'pli_' or 'li_' for left-hand item bones (NOT 'item_r_').",
+        "Use 'p_' for primary seat and 'sp_' for sub-seat.",
+        "Use 'h_' for head tracking or 'hi_' for head with children."
+      ]
+    }
+  },
+  "runtime_measurements": {
+    "first_boot_seconds": 32.29,
+    "first_boot_paper_done_seconds": 24.069,
+    "first_boot_bettermodel_load_ms": 2483,
+    "second_boot_paper_done_seconds": 9.601,
+    "second_boot_bettermodel_load_ms": 802,
+    "ram_working_set_mb": 1364.75,
+    "baseline_mspt": {
+      "5s_avg_min_max": "0.9/0.2/5.6",
+      "10s_avg_min_max": "1.6/0.2/134.2",
+      "1m_avg_min_max": "0.3/0.2/134.2"
+    },
+    "commands_verified": {
+      "version": "Paper version 1.21.4-232-ver/1.21.4@12d8fe0 (Implementing API version 1.21.4-R0.1-SNAPSHOT)",
+      "bettermodel_version": "Current: 2.2.0",
+      "mspt": "0.9/0.2/5.6 (5s), 1.6/0.2/134.2 (10s), 0.3/0.2/134.2 (1m)"
+    },
+    "build_zip_entries": 6087,
+    "clean_shutdown_exit_code": 0,
+    "client_rendering_status": "MANUAL OWNER TEST REQUIRED (no Minecraft client attached in headless QA)"
+  },
+  "scripts": {
+    "start": "R5_BETTERMODEL_SANDBOX_START.ps1",
+    "stop": "R5_BETTERMODEL_SANDBOX_STOP.ps1"
+  }
+}

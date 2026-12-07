@@ -192,6 +192,10 @@ public final class PaperCombat implements AutoCloseable {
         return plugin.getStatManager().getStats(id).map(s -> s.getFinal(type)).orElse(0.0);
     }
 
+    boolean debugTelemetry() {
+        return config.getBoolean("debug-telemetry", false);
+    }
+
     boolean managed(World world) {
         return managedWorld(world.getName(), config.getStringList("combat-worlds"));
     }

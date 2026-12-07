@@ -121,6 +121,14 @@ public final class DatabaseManager {
         );
     }
 
+    public static List<DatabaseMigration> m3Migrations() {
+        return List.of(
+                new V1InitialSchemaMigration(),
+                new V2CharacterResourcesMigration(),
+                new V3ItemsAndEquipmentMigration()
+        );
+    }
+
     public DatabaseManager(File databaseFile, Logger logger) {
         this(
                 Objects.requireNonNull(databaseFile, "databaseFile must not be null"),

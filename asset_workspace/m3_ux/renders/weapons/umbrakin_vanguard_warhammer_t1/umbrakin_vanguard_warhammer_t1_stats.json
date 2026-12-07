@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 96,
+  "total_faces": 72,
+  "total_triangles": 144,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "umbrakin_vanguard_warhammer_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\umbrakin_vanguard_warhammer_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.07862,
+      0.34425,
+      -0.21825
+    ],
+    "max": [
+      0.92138,
+      0.65575,
+      1.65575
+    ],
+    "dimensions": [
+      0.84275,
+      0.3115,
+      1.874
+    ]
+  },
+  "bounding_box_px": [
+    13.484,
+    4.984,
+    29.984
+  ],
+  "objects": [
+    {
+      "name": "umbrakin_vanguard_warhammer_t1_Base",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 36,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.499,
+        0.28025,
+        1.6865
+      ]
+    },
+    {
+      "name": "umbrakin_vanguard_warhammer_t1_Trim",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.6865,
+        0.3115,
+        1.29588
+      ]
+    },
+    {
+      "name": "umbrakin_vanguard_warhammer_t1_Attachments",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.84275,
+        0.3115,
+        0.45213
+      ]
+    }
+  ],
+  "weapon_id": "umbrakin_vanguard_warhammer_t1",
+  "race": "umbrakin",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 12
+}

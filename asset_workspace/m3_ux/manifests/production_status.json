@@ -1,0 +1,58 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R2",
+  "phase": "M3_UX_S0_R2_COMPLETE_AWAITING_OWNER_ACCEPTANCE",
+  "blender_lock": "RELEASED",
+  "last_updated": "2026-12-06T23:05:30+07:00",
+  "gates": {
+    "internal_visual_qa": "INTERNAL_QA_PASSED (R2: Domains A, B, C, D, E-unblocked, F, VIS-10)",
+    "internal_tech_qa": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED (PROTOTYPE_PACK.zip 727 files)",
+    "client_runtime_test": "CLIENT_TEST_PENDING (Paper/Vanilla 1.21.4 live resource pack load not yet executed)",
+    "owner_acceptance": "AWAITING_OWNER_ACCEPTANCE",
+    "blocked_layouts": [
+      "VREF-HUD-BRONZE (MISSING_BLOCKED)",
+      "VREF-BLACKSMITH-BRONZE (MISSING_BLOCKED)"
+    ],
+    "ux_s1_to_s4_implementation": "NOT_GRANTED"
+  },
+  "totals": {
+    "weapon_r1_blends_preserved": 40,
+    "weapon_r2_blends": 82,
+    "weapon_3d_renders": 824,
+    "weapon_matrix_588": {
+      "PRODUCED_3D_MODEL": 96,
+      "MODULAR_REUSABLE_VARIANT": 492,
+      "MISSING_GEOMETRY_LINE": 0,
+      "MISSING_CONCEPT": 0
+    },
+    "weapon_2d_fallbacks": 28,
+    "character_r1_blends_preserved": 14,
+    "character_r2_blends": 14,
+    "character_3d_renders": 98,
+    "armor_r1_blends_preserved": 16,
+    "armor_r2_blends": 16,
+    "armor_3d_sets": 16,
+    "armor_3d_pieces": 64,
+    "armor_3d_renders": 272,
+    "armor_equipped_male_renders": 16,
+    "armor_equipped_female_renders": 16,
+    "armor_matrix_392": {
+      "PRODUCED_3D_ARMOR_SET": 16,
+      "CONCEPT_APPROVED_MISSING_3D_VARIANT": 321,
+      "MASTER_SHEET_ONLY_MISSING_ACB02_AND_3D": 55
+    },
+    "skill_icons_and_overlays_pngs": 39,
+    "tooltip_pngs": 41,
+    "ui_unblocked_pngs": 25,
+    "blacksmith_primary_tabs": 6,
+    "character_profile_umbrakin_female": 1,
+    "prototype_pack_files": 727,
+    "prototype_pack_zip_bytes": 1187835,
+    "client_give_commands": 58
+  },
+  "protected_baseline": {
+    "git_head": "f150f01",
+    "src_edits": 0,
+    "originals_count": 76
+  }
+}

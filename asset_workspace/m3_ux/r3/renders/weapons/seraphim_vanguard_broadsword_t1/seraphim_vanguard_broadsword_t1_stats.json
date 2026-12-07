@@ -1,0 +1,89 @@
+{
+  "blender_version": "5.3.0",
+  "pipeline_revision": "R3",
+  "object_count": 3,
+  "total_vertices": 152,
+  "total_faces": 114,
+  "total_triangles": 228,
+  "textures": [
+    {
+      "name": "seraphim_vanguard_broadsword_t1_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "C:\\Users\\Admin\\Desktop\\ASHEN_REALMS\\asset_workspace\\m3_ux\\r3\\textures\\weapons\\seraphim_vanguard_broadsword_t1_128.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.15668,
+      0.3754,
+      -0.26522
+    ],
+    "max": [
+      0.84332,
+      0.6246,
+      1.7496
+    ],
+    "dimensions": [
+      0.68665,
+      0.2492,
+      2.01483
+    ]
+  },
+  "bounding_box_px": [
+    10.986,
+    3.987,
+    32.237
+  ],
+  "objects": [
+    {
+      "name": "seraphim_vanguard_broadsword_t1_base",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.15545,
+        1.90545
+      ]
+    },
+    {
+      "name": "seraphim_vanguard_broadsword_t1_trim",
+      "vertices": 88,
+      "faces": 66,
+      "triangles": 132,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.68665,
+        0.21795,
+        0.879
+      ]
+    },
+    {
+      "name": "seraphim_vanguard_broadsword_t1_attach",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 36,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.09295,
+        0.2492,
+        1.54608
+      ]
+    }
+  ]
+}

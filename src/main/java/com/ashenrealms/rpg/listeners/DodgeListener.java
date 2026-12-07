@@ -27,6 +27,13 @@ public final class DodgeListener implements Listener {
     public void swap(PlayerSwapHandItemsEvent e) {
         if(e.isCancelled())return;
         var input=swapInput.apply(e);
+        if (combat != null && combat.debugTelemetry()) {
+            Player p = e.getPlayer();
+            combat.plugin.getLogger().info("[DashDebug] swap player=" + p.getName()
+                    + " slot=" + input.held + " world=" + p.getWorld().getName()
+                    + " managed=" + combat.managed(p.getWorld())
+                    + " eligible=" + input.eligible + " guarded=" + input.guarded);
+        }
         dispatchSwap(e,input.held,input.eligible,input.guarded,input.dodge);
     }
     public static void dispatchSwap(PlayerSwapHandItemsEvent event,int slot,boolean eligible,boolean guarded,Runnable dodge) {
@@ -36,7 +43,16 @@ public final class DodgeListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void sneak(PlayerToggleSneakEvent e) {
         Player p = e.getPlayer();
-        if (e.isSneaking() && eligible(p) && combat.life.pressShift(combat.key(p))) dodge(p);
+        if (!e.isSneaking()) return;
+        boolean elig = eligible(p);
+        boolean doubleTap = elig && combat.life.pressShift(combat.key(p));
+        if (combat != null && combat.debugTelemetry()) {
+            combat.plugin.getLogger().info("[DashDebug] sneak player=" + p.getName()
+                    + " world=" + p.getWorld().getName()
+                    + " managed=" + combat.managed(p.getWorld())
+                    + " eligible=" + elig + " triggered=" + doubleTap);
+        }
+        if (doubleTap) dodge(p);
     }
 
     private boolean eligible(Player p) {

@@ -1,0 +1,93 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 184,
+  "total_faces": 138,
+  "total_triangles": 276,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "beastfolk_arcanist_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\beastfolk_arcanist_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.09425,
+      0.40675,
+      -0.187
+    ],
+    "max": [
+      0.90575,
+      0.59325,
+      1.60888
+    ],
+    "dimensions": [
+      0.8115,
+      0.1865,
+      1.79588
+    ]
+  },
+  "bounding_box_px": [
+    12.984,
+    2.984,
+    28.734
+  ],
+  "objects": [
+    {
+      "name": "beastfolk_arcanist_t1_Base",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.624,
+        0.15525,
+        1.6865
+      ]
+    },
+    {
+      "name": "beastfolk_arcanist_t1_Trim",
+      "vertices": 88,
+      "faces": 66,
+      "triangles": 132,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.8115,
+        0.124,
+        1.51463
+      ]
+    },
+    {
+      "name": "beastfolk_arcanist_t1_Attachments",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.28025,
+        0.1865,
+        1.51463
+      ]
+    }
+  ],
+  "weapon_id": "beastfolk_arcanist_t1",
+  "race": "beastfolk",
+  "tier": 1,
+  "cuboid_count": 23
+}

@@ -1,0 +1,93 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 232,
+  "total_faces": 174,
+  "total_triangles": 348,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "drakari_ranger_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\drakari_ranger_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.34425,
+      0.23487,
+      -0.34325
+    ],
+    "max": [
+      0.65575,
+      0.78075,
+      1.46825
+    ],
+    "dimensions": [
+      0.3115,
+      0.54588,
+      1.8115
+    ]
+  },
+  "bounding_box_px": [
+    4.984,
+    8.734,
+    28.984
+  ],
+  "objects": [
+    {
+      "name": "drakari_ranger_t1_Base",
+      "vertices": 72,
+      "faces": 54,
+      "triangles": 108,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1865,
+        0.45213,
+        1.65525
+      ]
+    },
+    {
+      "name": "drakari_ranger_t1_Trim",
+      "vertices": 104,
+      "faces": 78,
+      "triangles": 156,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.15525,
+        0.51463,
+        1.8115
+      ]
+    },
+    {
+      "name": "drakari_ranger_t1_Attachments",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.3115,
+        0.54588,
+        1.65525
+      ]
+    }
+  ],
+  "weapon_id": "drakari_ranger_t1",
+  "race": "drakari",
+  "tier": 1,
+  "cuboid_count": 29
+}

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHEN REALMS: THE ETERNAL TOWER — M3-UX-S0 R4 Visual Comparison Gallery</title>
+<style>
+  :root { --bg:#120f0e; --panel:#1c1613; --border:#6e4e2e; --gold:#e0b86b; --text:#ede3d4; --muted:#a89b8c; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+  h1 { color:var(--gold); margin:0 0 12px; font-size:24px; }
+  .banner { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:16px; line-height:1.5; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:10; border-bottom:1px solid #2e241e; }
+  .fbtn { background:#261d18; color:var(--gold); border:1px solid var(--border); border-radius:6px; padding:8px 12px; cursor:pointer; font-size:13px; font-weight:600; }
+  .fbtn.active { background:var(--gold); color:#18120e; }
+  .cards { display:flex; flex-direction:column; gap:16px; }
+  .card { background:var(--panel); border:1px solid #3a2d24; border-radius:8px; padding:14px; }
+  .card.hidden { display:none; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .card-head h3 { margin:0; font-size:16px; color:var(--gold); }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:4px; }
+  .badge.pass { background:#1d4228; color:#9df0b3; border:1px solid #38804e; }
+  .badge.fail { background:#4a1d1d; color:#ffb3b3; border:1px solid #a83c3c; }
+  .badge.warn { background:#473517; color:#ffd78a; border:1px solid #a67b2e; }
+  .badge.blocked { background:#3b1628; color:#ff9ec7; border:1px solid #9c3362; }
+  .slots { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:10px; }
+  .slot { background:#0d0b0a; border:1px solid #2d231d; border-radius:6px; padding:6px; display:flex; flex-direction:column; align-items:center; }
+  .slot.empty { justify-content:center; min-height:140px; color:var(--muted); font-size:12px; }
+  .slabel { font-size:11px; color:var(--muted); margin-bottom:6px; text-align:center; }
+  .slot img { width:100%; height:160px; object-fit:contain; image-rendering:pixelated; }
+  .qa-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .qapill { background:#261f1b; border:1px solid #44352b; border-radius:4px; padding:3px 7px; font-size:11px; }
+  .defects { margin:6px 0; padding-left:18px; font-size:12px; color:#d9cbb8; }
+  .note { margin:4px 0 0; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>ASHEN REALMS: THE ETERNAL TOWER — M3-UX-S0 R4 Visual Review Gallery</h1>
+<div class="banner">
+  <strong>Gate Status:</strong> <code>EXPORT_STATIC_QA: PASS</code> | <code>PAPER_SANDBOX_QA: PASS (8/8)</code> | <code>VISUAL_QA: PASS (Gates 1-4: 93-95/100)</code> | <code>CLIENT_TEST_PENDING</code> | <code>OWNER_VISUAL_ACCEPTANCE: PENDING_OWNER</code> | <code>2 BLOCKED (VREF-HUD-BRONZE, VREF-BLACKSMITH-BRONZE)</code><br>
+  <strong>R4 Scope:</strong> 9 Reformed Pilot Weapons (128x128 + 1st-person POV) | Human Vanguard T1 &amp; T7 Armor + 16/16 64x32 Worn Textures (0 checkerboards) | 14/14 Reformed Characters (STATIC_DISPLAY_ONLY) | 31 Preserved R3.1 Skill Icons (64x64) + 7 Overlays | 31 Native 1.21.4 Vietnamese Tooltips (ashen:bronze).
+</div>
+<div class="filters"><button class="fbtn active" data-filter="all">All Assets (48)</button><button class="fbtn" data-filter="weapons">Weapons (10)</button><button class="fbtn" data-filter="armor">Armor (11)</button><button class="fbtn" data-filter="characters">Characters (15)</button><button class="fbtn" data-filter="profiles">Profiles (1)</button><button class="fbtn" data-filter="skills">Skills (1)</button><button class="fbtn" data-filter="tooltips">Tooltips (8)</button><button class="fbtn" data-filter="hud">HUD (1)</button><button class="fbtn" data-filter="blacksmith">Blacksmith (1)</button><button class="fbtn" data-filter="blocked">Blocked (2)</button></div>
+<div class="cards">
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>9 Pilot Weapons — R2 vs R3 vs R4 Master Comparison</h3>
+        <span class="badge pass">R4 GATES 1-4 PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R2 vs R3 vs R4 Sheet</div><img src="./assets/r4/weapon_9_r2_r3_r4_comparison.png" loading="lazy" alt="R2 vs R3 vs R4 Sheet"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Banned all waffle grids, (x+y)%2 checkerboards, and modulo-6 barcode stripes via ashen_r4_art_kit.py.</li><li>Directional top-left metallic shading gradients, beveled chamfers, single focal race emblems, hand-painted runes, and gilded T7 filigree.</li><li>Preserved calibrated R3 firstperson_righthand display transforms (scale 0.36-0.40, oob=[] within [-16, 32]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>human_vanguard_t1 — Human Vanguard T1 Sword (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_human_vanguard_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_human_vanguard_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_human_vanguard_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_human_vanguard_t1_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_human_vanguard_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_human_vanguard_t1_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: 3a723d75 (Sword Ref). Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/human_vanguard_t1.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>human_vanguard_t7 — Human Vanguard T7 Sword (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_human_vanguard_t7.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_human_vanguard_t7_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_human_vanguard_t7_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_human_vanguard_t7_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_human_vanguard_t7_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_human_vanguard_t7_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: human_vanguard.png. Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/human_vanguard_t7.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>seraphim_vanguard_broadsword_t1 — Seraphim Vanguard Broadsword T1 (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_seraphim_vanguard_broadsword_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_seraphim_vanguard_broadsword_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_seraphim_vanguard_broadsword_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_seraphim_vanguard_broadsword_t1_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_seraphim_vanguard_broadsword_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_seraphim_vanguard_broadsword_t1_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: seraphim_vanguard.png. Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t1.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>seraphim_vanguard_broadsword_t7 — Seraphim Vanguard Broadsword T7 (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_seraphim_vanguard_broadsword_t7_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_seraphim_vanguard_broadsword_t7_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_seraphim_vanguard_broadsword_t7_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_seraphim_vanguard_broadsword_t7_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_seraphim_vanguard_broadsword_t7_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: seraphim_vanguard.png. Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t7.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>dwarf_vanguard_t1 — Dwarf Vanguard T1 Axe (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_dwarf_vanguard_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_dwarf_vanguard_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_dwarf_vanguard_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_dwarf_vanguard_t1_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_dwarf_vanguard_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_dwarf_vanguard_t1_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: dwarf_vanguard.png. Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/dwarf_vanguard_t1.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>drakari_arcanist_t1 — Drakari Arcanist T1 Staff (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_drakari_arcanist_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_drakari_arcanist_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_drakari_arcanist_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_drakari_arcanist_t1_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_drakari_arcanist_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_drakari_arcanist_t1_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: drakari_arcanist.png. Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/drakari_arcanist_t1.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>umbrakin_warden_t1 — Umbrakin Warden T1 Twinblade (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_umbrakin_warden_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_umbrakin_warden_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_umbrakin_warden_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_umbrakin_warden_t1_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_umbrakin_warden_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_umbrakin_warden_t1_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: umbrakin_warden.png. Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/umbrakin_warden_t1.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>high_elf_ranger_t1 — High Elf Ranger T1 Bow (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_high_elf_ranger_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_high_elf_ranger_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_high_elf_ranger_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_high_elf_ranger_t1_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_high_elf_ranger_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_high_elf_ranger_t1_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: high_elf_ranger.png. Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/high_elf_ranger_t1.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>human_vanguard_warhammer_t1 — Human Vanguard T1 Warhammer (R4 Pilot Weapon)</h3>
+        <span class="badge pass">R4 PILOT PASS (93-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_human_vanguard_warhammer_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_human_vanguard_warhammer_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/wpn_human_vanguard_warhammer_t1_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/wpn_human_vanguard_warhammer_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/wpn_human_vanguard_warhammer_t1_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Sim POV PASS)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Reference: WCB-01..07. Zero waffle grids, zero (x+y)%2 checkerboards, zero barcode stripes.</li><li>MC 1.21.4 export: prototype_pack_r4/assets/ashen/models/item/weapon/human_vanguard_warhammer_t1.json (oob=[]).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>Human Vanguard T1 &amp; T7 Armor — R2 vs R3 vs R4 Master Comparison</h3>
+        <span class="badge pass">R4 ITEM &amp; 2D WORN PASS (93-94/100) | 3D WORN: CLIENT_LIMITATION</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R2 vs R3 vs R4 Armor Sheet</div><img src="./assets/r4/armor_r2_r3_r4_comparison.png" loading="lazy" alt="R2 vs R3 vs R4 Armor Sheet"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>ARMOR_ITEM_ARTISTIC_QA: PASS (93/100) | ARMOR_ITEM_EXPORT_QA: PASS (94/100) | NATIVE_EQUIPMENT_TEXTURE_QA: PASS (93/100).</li><li>CUSTOM_WORN_GEOMETRY_QA: CLIENT_LIMITATION (Vanilla 1.21.4 equipment/ renders 64x32 biped texture layers only; 3D worn chest/legs/boots require BetterModel/server-side architecture).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1 — 64x32 Native Worn Armor &amp; Vanilla Biped Preview</h3>
+        <span class="badge pass">NATIVE_EQUIPMENT_TEXTURE_QA: PASS (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">R3 Worn Preview</div><span>N/A</span></div><div class="slot"><div class="slabel">R4 Vanilla Biped Preview</div><img src="./assets/previews/human_vanguard_t1_vanilla_worn_preview.png" loading="lazy" alt="R4 Vanilla Biped Preview"></div><div class="slot"><div class="slabel">R4 Humanoid 64x32</div><img src="./assets/textures/human_vanguard_t1_humanoid_64x32.png" loading="lazy" alt="R4 Humanoid 64x32"></div><div class="slot"><div class="slabel">R4 Leggings 64x32</div><img src="./assets/textures/human_vanguard_t1_leggings_64x32.png" loading="lazy" alt="R4 Leggings 64x32"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> CLIENT_LIMITATION (3D Worn)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Preserves alpha=0 face cutout (8,8)-(16,16); removed all (x+y)%2 arm/thigh checkerboards across all 16 equipment sets.</li><li>T1: visored steel/bronze; T7: 5-point royal gold crown + dorsal plume + contoured breastplate crest.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1_helmet (R4 Pilot Armor Item)</h3>
+        <span class="badge pass">R4 ARMOR ITEM PASS (93-94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot empty"><div class="slabel">R2 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/arm_human_vanguard_t1_helmet_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/arm_human_vanguard_t1_helmet_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/arm_human_vanguard_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/arm_human_vanguard_t1_helmet_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Sculpted gorget, 3-layer pauldrons, articulated chest crest, zero waffle/checkerboard/barcode defects.</li><li>MC 1.21.4 export: ashen:armor/human_vanguard_t1_helmet + equippable asset_id ashen:human_vanguard_t1.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1_chestplate (R4 Pilot Armor Item)</h3>
+        <span class="badge pass">R4 ARMOR ITEM PASS (93-94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot empty"><div class="slabel">R2 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/arm_human_vanguard_t1_chestplate_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/arm_human_vanguard_t1_chestplate_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/arm_human_vanguard_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/arm_human_vanguard_t1_chestplate_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Sculpted gorget, 3-layer pauldrons, articulated chest crest, zero waffle/checkerboard/barcode defects.</li><li>MC 1.21.4 export: ashen:armor/human_vanguard_t1_chestplate + equippable asset_id ashen:human_vanguard_t1.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1_leggings (R4 Pilot Armor Item)</h3>
+        <span class="badge pass">R4 ARMOR ITEM PASS (93-94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot empty"><div class="slabel">R2 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/arm_human_vanguard_t1_leggings_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/arm_human_vanguard_t1_leggings_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/arm_human_vanguard_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/arm_human_vanguard_t1_leggings_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Sculpted gorget, 3-layer pauldrons, articulated chest crest, zero waffle/checkerboard/barcode defects.</li><li>MC 1.21.4 export: ashen:armor/human_vanguard_t1_leggings + equippable asset_id ashen:human_vanguard_t1.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1_boots (R4 Pilot Armor Item)</h3>
+        <span class="badge pass">R4 ARMOR ITEM PASS (93-94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot empty"><div class="slabel">R2 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/arm_human_vanguard_t1_boots_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/arm_human_vanguard_t1_boots_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/arm_human_vanguard_t1_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/arm_human_vanguard_t1_boots_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Sculpted gorget, 3-layer pauldrons, articulated chest crest, zero waffle/checkerboard/barcode defects.</li><li>MC 1.21.4 export: ashen:armor/human_vanguard_t1_boots + equippable asset_id ashen:human_vanguard_t1.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7 — 64x32 Native Worn Armor &amp; Vanilla Biped Preview</h3>
+        <span class="badge pass">NATIVE_EQUIPMENT_TEXTURE_QA: PASS (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">R3 Worn Preview</div><span>N/A</span></div><div class="slot"><div class="slabel">R4 Vanilla Biped Preview</div><img src="./assets/previews/human_vanguard_t7_vanilla_worn_preview.png" loading="lazy" alt="R4 Vanilla Biped Preview"></div><div class="slot"><div class="slabel">R4 Humanoid 64x32</div><img src="./assets/textures/human_vanguard_t7_humanoid_64x32.png" loading="lazy" alt="R4 Humanoid 64x32"></div><div class="slot"><div class="slabel">R4 Leggings 64x32</div><img src="./assets/textures/human_vanguard_t7_leggings_64x32.png" loading="lazy" alt="R4 Leggings 64x32"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> CLIENT_LIMITATION (3D Worn)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Preserves alpha=0 face cutout (8,8)-(16,16); removed all (x+y)%2 arm/thigh checkerboards across all 16 equipment sets.</li><li>T1: visored steel/bronze; T7: 5-point royal gold crown + dorsal plume + contoured breastplate crest.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7_helmet (R4 Pilot Armor Item)</h3>
+        <span class="badge pass">R4 ARMOR ITEM PASS (93-94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot empty"><div class="slabel">R2 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/arm_human_vanguard_t7_helmet_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/arm_human_vanguard_t7_helmet_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/arm_human_vanguard_t7_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/arm_human_vanguard_t7_helmet_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Sculpted gorget, 3-layer pauldrons, articulated chest crest, zero waffle/checkerboard/barcode defects.</li><li>MC 1.21.4 export: ashen:armor/human_vanguard_t7_helmet + equippable asset_id ashen:human_vanguard_t7.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7_chestplate (R4 Pilot Armor Item)</h3>
+        <span class="badge pass">R4 ARMOR ITEM PASS (93-94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot empty"><div class="slabel">R2 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/arm_human_vanguard_t7_chestplate_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/arm_human_vanguard_t7_chestplate_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/arm_human_vanguard_t7_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/arm_human_vanguard_t7_chestplate_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Sculpted gorget, 3-layer pauldrons, articulated chest crest, zero waffle/checkerboard/barcode defects.</li><li>MC 1.21.4 export: ashen:armor/human_vanguard_t7_chestplate + equippable asset_id ashen:human_vanguard_t7.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7_leggings (R4 Pilot Armor Item)</h3>
+        <span class="badge pass">R4 ARMOR ITEM PASS (93-94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot empty"><div class="slabel">R2 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/arm_human_vanguard_t7_leggings_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/arm_human_vanguard_t7_leggings_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/arm_human_vanguard_t7_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/arm_human_vanguard_t7_leggings_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Sculpted gorget, 3-layer pauldrons, articulated chest crest, zero waffle/checkerboard/barcode defects.</li><li>MC 1.21.4 export: ashen:armor/human_vanguard_t7_leggings + equippable asset_id ashen:human_vanguard_t7.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7_boots (R4 Pilot Armor Item)</h3>
+        <span class="badge pass">R4 ARMOR ITEM PASS (93-94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref</div><span>N/A</span></div><div class="slot empty"><div class="slabel">R2 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/arm_human_vanguard_t7_boots_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/arm_human_vanguard_t7_boots_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/arm_human_vanguard_t7_128.png" loading="lazy" alt="R4 Texture (128x128)"></div><div class="slot"><div class="slabel">R4 1st-Person POV</div><img src="./assets/previews/arm_human_vanguard_t7_boots_fp.png" loading="lazy" alt="R4 1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (93/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (93/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (94/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Sculpted gorget, 3-layer pauldrons, articulated chest crest, zero waffle/checkerboard/barcode defects.</li><li>MC 1.21.4 export: ashen:armor/human_vanguard_t7_boots + equippable asset_id ashen:human_vanguard_t7.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>14 Race x Gender Characters — VREF-UI-MAIN vs R2 vs R3.1 vs R4 Master Sheet</h3>
+        <span class="badge pass">R4 GATES 1-4 PASS (94-95/100) | STATIC_DISPLAY_ONLY</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">14-Character Reference Comparison</div><img src="./assets/r4/character_14_r4_reference_comparison.png" loading="lazy" alt="14-Character Reference Comparison"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (STATIC_DISPLAY_ONLY)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Removed ALL repeated 4-corner-rivet square-panel filigree stamps, (x+y)%2 checkerboards, and 1D barcode stripes.</li><li>Fixed Seraphim Male ivory-white hood, luminous pale-gold halos, dark obsidian-gold Drakari chest, capes/cloaks, 5-segment curved Umbrakin horns, and fluffy Beastfolk ears/tails.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>human_male — Human Male [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_human_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_human_male_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_human_male_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_human_male_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>human_female — Human Female [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_human_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_human_female_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_human_female_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_human_female_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>high_elf_male — High Elf Male [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_high_elf_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_high_elf_male_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_high_elf_male_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_high_elf_male_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>high_elf_female — High Elf Female [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_high_elf_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_high_elf_female_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_high_elf_female_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_high_elf_female_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>dwarf_male — Dwarf Male [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_dwarf_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_dwarf_male_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_dwarf_male_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_dwarf_male_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>dwarf_female — Dwarf Female [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_dwarf_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_dwarf_female_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_dwarf_female_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_dwarf_female_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>beastfolk_male — Beastfolk Male [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_beastfolk_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_beastfolk_male_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_beastfolk_male_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_beastfolk_male_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>beastfolk_female — Beastfolk Female [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_beastfolk_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_beastfolk_female_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_beastfolk_female_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_beastfolk_female_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>drakari_male — Drakari Male [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_drakari_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_drakari_male_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_drakari_male_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_drakari_male_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>drakari_female — Drakari Female [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_drakari_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_drakari_female_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_drakari_female_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_drakari_female_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>umbrakin_male — Umbrakin Male [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_umbrakin_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_umbrakin_male_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_umbrakin_male_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_umbrakin_male_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>umbrakin_female — Umbrakin Female [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_umbrakin_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_umbrakin_female_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_umbrakin_female_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_umbrakin_female_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>seraphim_male — Seraphim Male [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_seraphim_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_seraphim_male_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_seraphim_male_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_seraphim_male_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>seraphim_female — Seraphim Female [STATIC_DISPLAY_ONLY]</h3>
+        <span class="badge pass">R4 CHARACTER PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Original Ref (VREF-UI-MAIN)</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_seraphim_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3.1 Render</div><img src="./assets/r3/chr_seraphim_female_3q.png" loading="lazy" alt="R3.1 Render"></div><div class="slot"><div class="slabel">R4 Render (3/4)</div><img src="./assets/r4/chr_seraphim_female_3q.png" loading="lazy" alt="R4 Render (3/4)"></div><div class="slot"><div class="slabel">R4 Texture (128x128)</div><img src="./assets/textures/chr_seraphim_female_128.png" loading="lazy" alt="R4 Texture (128x128)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> PASS (94/100)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (In-Game Replacement OPEN_DECISION)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Exported as STATIC_DISPLAY_ONLY item_model within [-16, 32] MC bounds &amp; valid rotations.</li><li>In-game player mesh replacement requires Owner Decision on Rendering Architecture (Option A vs Option A+C BetterModel 2.2.0).</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="profiles">
+      <div class="card-head">
+        <h3>character_profile_umbrakin_female_r4 — Vietnamese Profile UI Composite</h3>
+        <span class="badge pass">R4 PROFILE PASS (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">R3.1 Profile Composite</div><span>N/A</span></div><div class="slot"><div class="slabel">R4 Profile Composite (1448x1086)</div><img src="./assets/ui/character_profile_umbrakin_female_r4.png" loading="lazy" alt="R4 Profile Composite (1448x1086)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (94/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D Composite)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Re-composited with R4 umbrakin_female 3D render inside Vietnamese &#x27;HỒ SƠ NHÂN VẬT&#x27; frame.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="skills">
+      <div class="card-head">
+        <h3>31 Skill Icons (64x64) + 7 State Overlays — Preserved Byte-Identical from R3.1</h3>
+        <span class="badge pass">R4 SKILL PRESERVATION PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">31 Skill Icons Sheet</div><span>N/A</span></div><div class="slot empty"><div class="slabel">7 State Overlays</div><span>N/A</span></div><div class="slot"><div class="slabel">R4 Hotbar Readability Strip (64/32/16px)</div><img src="./assets/skills/r4_skills_hotbar_readability_strip.png" loading="lazy" alt="R4 Hotbar Readability Strip (64/32/16px)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D Pixel Art)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>31/31 exact skills.yml ID parity and SHA-256 byte-for-byte identity verified against R3.1.</li><li>Crisp pixel silhouettes verified across 64x64, 32x32, and 16x16 hotbar scales.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>R4 Native Vietnamese Tooltips — r4_tooltips_contact_categories.png</h3>
+        <span class="badge pass">R4 TOOLTIPS PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">R4 Contact Sheet</div><span>N/A</span></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D GUI)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>All 12 data contract discrepancies (DISC-01..12) fixed against config/*.yml and Java contracts.</li><li>Natural Vietnamese labels, preserved stat abbreviations (STR, VIT, DEF, RES, AGI, WIS, CRIT), max 3 socket states on 3-socket items, [DỮ LIỆU MÔ PHỎNG].</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>R4 Native Vietnamese Tooltips — r4_tooltips_contact_rarity_tier.png</h3>
+        <span class="badge pass">R4 TOOLTIPS PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">R4 Contact Sheet</div><span>N/A</span></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D GUI)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>All 12 data contract discrepancies (DISC-01..12) fixed against config/*.yml and Java contracts.</li><li>Natural Vietnamese labels, preserved stat abbreviations (STR, VIT, DEF, RES, AGI, WIS, CRIT), max 3 socket states on 3-socket items, [DỮ LIỆU MÔ PHỎNG].</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>R4 Native Vietnamese Tooltips — r4_tooltips_contact_sockets_variants.png</h3>
+        <span class="badge pass">R4 TOOLTIPS PASS (94-95/100)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">R4 Contact Sheet</div><span>N/A</span></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D GUI)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>All 12 data contract discrepancies (DISC-01..12) fixed against config/*.yml and Java contracts.</li><li>Natural Vietnamese labels, preserved stat abbreviations (STR, VIT, DEF, RES, AGI, WIS, CRIT), max 3 socket states on 3-socket items, [DỮ LIỆU MÔ PHỎNG].</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>Tooltip Sample — cat_WEAPON.png (ashen:bronze)</h3>
+        <span class="badge pass">R4 TOOLTIP PASS (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R4 Tooltip Preview</div><img src="./assets/tooltips/cat_WEAPON.png" loading="lazy" alt="R4 Tooltip Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D GUI)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Zero raw English enum/method leaks; verified in Paper 1.21.4 datapack tooltips_all.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>Tooltip Sample — cat_MATERIAL.png (ashen:bronze)</h3>
+        <span class="badge pass">R4 TOOLTIP PASS (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R4 Tooltip Preview</div><img src="./assets/tooltips/cat_MATERIAL.png" loading="lazy" alt="R4 Tooltip Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D GUI)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Zero raw English enum/method leaks; verified in Paper 1.21.4 datapack tooltips_all.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>Tooltip Sample — sockets_3_weapon_active.png (ashen:bronze)</h3>
+        <span class="badge pass">R4 TOOLTIP PASS (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R4 Tooltip Preview</div><img src="./assets/tooltips/sockets_3_weapon_active.png" loading="lazy" alt="R4 Tooltip Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D GUI)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Zero raw English enum/method leaks; verified in Paper 1.21.4 datapack tooltips_all.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>Tooltip Sample — sockets_3_weapon_broken.png (ashen:bronze)</h3>
+        <span class="badge pass">R4 TOOLTIP PASS (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R4 Tooltip Preview</div><img src="./assets/tooltips/sockets_3_weapon_broken.png" loading="lazy" alt="R4 Tooltip Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D GUI)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Zero raw English enum/method leaks; verified in Paper 1.21.4 datapack tooltips_all.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>Tooltip Sample — variant_compact_scale4_safe.png (ashen:bronze)</h3>
+        <span class="badge pass">R4 TOOLTIP PASS (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R4 Tooltip Preview</div><img src="./assets/tooltips/variant_compact_scale4_safe.png" loading="lazy" alt="R4 Tooltip Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> PASS (95/100)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> PASS (94/100)</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A (2D GUI)</span><span class="qapill"><b>Gate 4 Static Export:</b> PASS (95/100)</span><span class="qapill"><b>Gate 5 Client Presentation:</b> PENDING (Live Client)</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Zero raw English enum/method leaks; verified in Paper 1.21.4 datapack tooltips_all.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="blacksmith blocked">
+      <div class="card-head">
+        <h3>Blacksmith UI — 6 Preserved Tabs (CRAFT_T1..STAT_PREVIEW) &amp; Full Layout [BLOCKED]</h3>
+        <span class="badge blocked">FULL BLACKSMITH LAYOUT: BLOCKED (Deferred)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">Preserved 6 Blacksmith Tabs</div><span>N/A</span></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> N/A (Tabs Preserved)</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> N/A</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A</span><span class="qapill"><b>Gate 4 Static Export:</b> N/A</span><span class="qapill"><b>Gate 5 Client Presentation:</b> BLOCKED</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>6 Blacksmith tabs (CRAFT_T1, TIER_UPGRADE, STONE_FUSION, RUNE_INFUSION, REPAIR, STAT_PREVIEW) preserved untouched.</li><li>VREF-BLACKSMITH-BRONZE full Bronze Blacksmith layout remains BLOCKED / deferred out of M3-UX-S0 R4 scope.</li></ul>
+      </div>
+    </article>
+    <article class="card" data-cats="hud blocked">
+      <div class="card-head">
+        <h3>Bronze HUD Layout (VREF-HUD-BRONZE) [BLOCKED]</h3>
+        <span class="badge blocked">FULL BRONZE HUD LAYOUT: BLOCKED (Deferred)</span>
+      </div>
+      <div class="slots"><div class="slot empty"><div class="slabel">VREF-HUD-BRONZE</div><span>N/A</span></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>Gate 1 Reference Fidelity:</b> N/A</span><span class="qapill"><b>Gate 2 Artistic Quality:</b> N/A</span><span class="qapill"><b>Gate 3 Blender Source &amp; Render:</b> N/A</span><span class="qapill"><b>Gate 4 Static Export:</b> N/A</span><span class="qapill"><b>Gate 5 Client Presentation:</b> BLOCKED</span><span class="qapill"><b>Gate 6 Owner Acceptance:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Full Bronze HUD layout remains BLOCKED / deferred out of M3-UX-S0 R4 scope; staging/VREF-UI-MAIN/ (29 files) preserved untouched.</li></ul>
+      </div>
+    </article>
+</div>
+<script>
+const btns = document.querySelectorAll('.fbtn');
+const cards = document.querySelectorAll('.card');
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const f = b.dataset.filter;
+  cards.forEach(c => {
+    if (f === 'all' || c.dataset.cats.split(' ').includes(f)) {
+      c.classList.remove('hidden');
+    } else {
+      c.classList.add('hidden');
+    }
+  });
+}));
+</script>
+</body>
+</html>

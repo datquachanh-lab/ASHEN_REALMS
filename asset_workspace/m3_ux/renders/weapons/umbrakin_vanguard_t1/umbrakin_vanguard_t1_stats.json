@@ -1,0 +1,93 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 152,
+  "total_faces": 114,
+  "total_triangles": 228,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "umbrakin_vanguard_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\umbrakin_vanguard_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.1255,
+      0.39112,
+      -0.2495
+    ],
+    "max": [
+      0.8745,
+      0.60887,
+      1.64013
+    ],
+    "dimensions": [
+      0.749,
+      0.21775,
+      1.88963
+    ]
+  },
+  "bounding_box_px": [
+    11.984,
+    3.484,
+    30.234
+  ],
+  "objects": [
+    {
+      "name": "umbrakin_vanguard_t1_Base",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.3115,
+        0.1865,
+        1.749
+      ]
+    },
+    {
+      "name": "umbrakin_vanguard_t1_Trim",
+      "vertices": 72,
+      "faces": 54,
+      "triangles": 108,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.59275,
+        0.124,
+        1.88963
+      ]
+    },
+    {
+      "name": "umbrakin_vanguard_t1_Attachments",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.749,
+        0.21775,
+        0.6865
+      ]
+    }
+  ],
+  "weapon_id": "umbrakin_vanguard_t1",
+  "race": "umbrakin",
+  "tier": 1,
+  "cuboid_count": 19
+}

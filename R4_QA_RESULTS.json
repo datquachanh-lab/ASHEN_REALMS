@@ -1,0 +1,59 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R4",
+  "generated_at": "2026-12-07T02:10:00+07:00",
+  "overall_status": "PENDING_OWNER",
+  "client_test_status": "CLIENT_TEST_PENDING",
+  "paper_sandbox_qa": {
+    "status": "PASS",
+    "functions_loaded_and_executed": "8/8",
+    "parse_errors": 0,
+    "log": "asset_workspace/m3_ux/r4/manifests/R4_PARSER_VERIFICATION_LOG.txt"
+  },
+  "domains": {
+    "pilot_weapons_9": {
+      "gate_1_reference": 93,
+      "gate_2_artistic": 94,
+      "gate_3_blender": 94,
+      "gate_4_export": 95,
+      "gate_5_client": "PENDING",
+      "gate_6_owner": "PENDING_OWNER"
+    },
+    "armor_pilot_and_worn_16": {
+      "gate_1_reference": 93,
+      "gate_2_artistic": 93,
+      "gate_3_blender": 94,
+      "gate_4_export": 94,
+      "gate_5_client": "PENDING",
+      "gate_6_owner": "PENDING_OWNER",
+      "armor_item_artistic_qa": "PASS (93/100)",
+      "armor_item_export_qa": "PASS (94/100)",
+      "native_equipment_texture_qa": "PASS (93/100)",
+      "custom_worn_geometry_qa": "CLIENT_LIMITATION"
+    },
+    "characters_14_and_profile": {
+      "gate_1_reference": 94,
+      "gate_2_artistic": 94,
+      "gate_3_blender": 94,
+      "gate_4_export": 95,
+      "gate_5_client": "PENDING",
+      "gate_6_owner": "PENDING_OWNER",
+      "export_classification": "STATIC_DISPLAY_ONLY"
+    },
+    "skills_31_and_tooltips_31": {
+      "gate_1_reference": 95,
+      "gate_2_artistic": 94,
+      "gate_3_blender": "N/A",
+      "gate_4_export": 95,
+      "gate_5_client": "PENDING",
+      "gate_6_owner": "PENDING_OWNER"
+    },
+    "hud_and_blacksmith_full": {
+      "status": "BLOCKED",
+      "blocked_refs": [
+        "VREF-HUD-BRONZE",
+        "VREF-BLACKSMITH-BRONZE"
+      ]
+    }
+  }
+}

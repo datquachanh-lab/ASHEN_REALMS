@@ -26,6 +26,7 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
     private final Map<Life,Map<HitReport.ImpactId,CombatClock.Deadline>> incomingSeen = new HashMap<>();
     private final Map<HitReport.ImpactId,Impact> pending = new HashMap<>();
     private BiConsumer<Life,StaggerResult> interrupts;
+    private WeaponPowerBridge weaponPowerBridge = WeaponPowerBridge.legacy();
     private boolean closed;
 
     SkillExecutor(CombatClock clock,WorldPort world,Ledger ledger,Sink sink,CastCooldowns cooldowns) {
@@ -34,6 +35,10 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
         passives=new PassiveEngine(clock,world,ledger,cooldowns,effects,this);
         support=new SupportKits(world,sink,effects,passives,cooldowns);
     }
+    public void setWeaponPowerBridge(WeaponPowerBridge weaponPowerBridge) {
+        this.weaponPowerBridge = Objects.requireNonNull(weaponPowerBridge, "weaponPowerBridge must not be null");
+    }
+    public WeaponPowerBridge weaponPowerBridge() { return weaponPowerBridge; }
     void interrupts(BiConsumer<Life,StaggerResult> listener) { interrupts=listener; }
     public ActiveEffectRegistry effects() { return effects; }
     public double poiseReduction(UUID target) {
@@ -49,6 +54,7 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
     void execute(Cast c) { execute(c,snapshot(c)); }
     void execute(Cast c,CastBuffs buffs) {
         if (closed || !world.current(c.life())) return;
+        if (c.skill().slot() == 1 && !weaponPowerBridge.resolve(c.actor(), c.skill()).allowed()) return;
         UUID id=c.life().id();
         SkillDefinition s=c.skill();
         world.committed(c);
@@ -129,7 +135,12 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
     private void self(Cast c,String name,Effect effect,double value) {
         support.buff(c,c.life().id(),name,effect,value,c.skill().durationSec());
     }
-    private double base(Cast c) { return c.skill().primaryPowerAtLevel(c.actor().level()); }
+    private double base(Cast c) {
+        if (c.skill().slot() == 1) {
+            return weaponPowerBridge.resolve(c.actor(), c.skill()).weaponPower();
+        }
+        return c.skill().primaryPowerAtLevel(c.actor().level());
+    }
     private double poise(Cast c) { return c.skill().poisePerHit(c.actor().level()); }
     private void schedule(Cast c,Kind kind,String name,double delay,double period,int count,IntConsumer run) {
         effects.schedule(key(c,c.life().id(),kind,name),delay,period,count,false,run);

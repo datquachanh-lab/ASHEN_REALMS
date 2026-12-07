@@ -1,0 +1,3680 @@
+{
+  "work_package": "M3-UX-S0",
+  "generated_at": "2026-12-06T23:05:30+07:00",
+  "status_taxonomy": [
+    "EXPECTED_SCOPE",
+    "ACTUAL_COMPLETED",
+    "INTERNAL_QA_PASSED",
+    "AWAITING_OWNER_ACCEPTANCE",
+    "CLIENT_TEST_PENDING",
+    "BLOCKED"
+  ],
+  "summary": {
+    "expected_scope_total_tasks": 182,
+    "actual_completed_internal_qa": 199,
+    "blocked_tasks": 2,
+    "awaiting_owner_acceptance": 199,
+    "client_test_pending": true,
+    "domain_counts": {
+      "weapons_3d": {
+        "expected": 40,
+        "completed": 40,
+        "total_tris": 11940
+      },
+      "weapons_2d_fallback": {
+        "expected": 28,
+        "completed": 28
+      },
+      "characters_3d": {
+        "expected": 14,
+        "completed": 14,
+        "total_tris": 3852
+      },
+      "character_profiles_missing_filled": {
+        "expected": 1,
+        "completed": 1
+      },
+      "armor_3d_sets": {
+        "expected": 16,
+        "completed": 16,
+        "pieces": 64,
+        "total_tris": 8016
+      },
+      "ui_unblocked_sprites": {
+        "expected": 23,
+        "completed": 23
+      },
+      "ui_blocked_full_layouts": {
+        "expected": 2,
+        "completed": 0,
+        "blocked": 2
+      },
+      "skill_icons_and_overlays": {
+        "expected": 39,
+        "completed": 39
+      },
+      "tooltips_vis10": {
+        "expected": 38,
+        "completed": 38
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "beastfolk_arcanist_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 276,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/beastfolk_arcanist_t1_r1.blend",
+      "atlas": "textures/weapons/beastfolk_arcanist_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/beastfolk_arcanist_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/beastfolk_arcanist_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/beastfolk_arcanist_t1/beastfolk_arcanist_t1_three_quarter.png",
+        "front": "renders/weapons/beastfolk_arcanist_t1/beastfolk_arcanist_t1_front.png",
+        "back": "renders/weapons/beastfolk_arcanist_t1/beastfolk_arcanist_t1_back.png",
+        "left": "renders/weapons/beastfolk_arcanist_t1/beastfolk_arcanist_t1_left.png",
+        "right": "renders/weapons/beastfolk_arcanist_t1/beastfolk_arcanist_t1_right.png",
+        "transparent": "renders/weapons/beastfolk_arcanist_t1/beastfolk_arcanist_t1_transparent.png",
+        "icon": "renders/weapons/beastfolk_arcanist_t1/beastfolk_arcanist_t1_icon.png",
+        "uv": "renders/weapons/beastfolk_arcanist_t1/beastfolk_arcanist_t1_uv.png"
+      }
+    },
+    {
+      "id": "beastfolk_ranger_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 348,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/beastfolk_ranger_t1_r1.blend",
+      "atlas": "textures/weapons/beastfolk_ranger_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/beastfolk_ranger_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/beastfolk_ranger_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/beastfolk_ranger_t1/beastfolk_ranger_t1_three_quarter.png",
+        "front": "renders/weapons/beastfolk_ranger_t1/beastfolk_ranger_t1_front.png",
+        "back": "renders/weapons/beastfolk_ranger_t1/beastfolk_ranger_t1_back.png",
+        "left": "renders/weapons/beastfolk_ranger_t1/beastfolk_ranger_t1_left.png",
+        "right": "renders/weapons/beastfolk_ranger_t1/beastfolk_ranger_t1_right.png",
+        "transparent": "renders/weapons/beastfolk_ranger_t1/beastfolk_ranger_t1_transparent.png",
+        "icon": "renders/weapons/beastfolk_ranger_t1/beastfolk_ranger_t1_icon.png",
+        "uv": "renders/weapons/beastfolk_ranger_t1/beastfolk_ranger_t1_uv.png"
+      }
+    },
+    {
+      "id": "beastfolk_vanguard_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 300,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/beastfolk_vanguard_t1_r1.blend",
+      "atlas": "textures/weapons/beastfolk_vanguard_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/beastfolk_vanguard_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/beastfolk_vanguard_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/beastfolk_vanguard_t1/beastfolk_vanguard_t1_three_quarter.png",
+        "front": "renders/weapons/beastfolk_vanguard_t1/beastfolk_vanguard_t1_front.png",
+        "back": "renders/weapons/beastfolk_vanguard_t1/beastfolk_vanguard_t1_back.png",
+        "left": "renders/weapons/beastfolk_vanguard_t1/beastfolk_vanguard_t1_left.png",
+        "right": "renders/weapons/beastfolk_vanguard_t1/beastfolk_vanguard_t1_right.png",
+        "transparent": "renders/weapons/beastfolk_vanguard_t1/beastfolk_vanguard_t1_transparent.png",
+        "icon": "renders/weapons/beastfolk_vanguard_t1/beastfolk_vanguard_t1_icon.png",
+        "uv": "renders/weapons/beastfolk_vanguard_t1/beastfolk_vanguard_t1_uv.png"
+      }
+    },
+    {
+      "id": "beastfolk_warden_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 312,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/beastfolk_warden_t1_r1.blend",
+      "atlas": "textures/weapons/beastfolk_warden_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/beastfolk_warden_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/beastfolk_warden_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/beastfolk_warden_t1/beastfolk_warden_t1_three_quarter.png",
+        "front": "renders/weapons/beastfolk_warden_t1/beastfolk_warden_t1_front.png",
+        "back": "renders/weapons/beastfolk_warden_t1/beastfolk_warden_t1_back.png",
+        "left": "renders/weapons/beastfolk_warden_t1/beastfolk_warden_t1_left.png",
+        "right": "renders/weapons/beastfolk_warden_t1/beastfolk_warden_t1_right.png",
+        "transparent": "renders/weapons/beastfolk_warden_t1/beastfolk_warden_t1_transparent.png",
+        "icon": "renders/weapons/beastfolk_warden_t1/beastfolk_warden_t1_icon.png",
+        "uv": "renders/weapons/beastfolk_warden_t1/beastfolk_warden_t1_uv.png"
+      }
+    },
+    {
+      "id": "drakari_arcanist_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 276,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/drakari_arcanist_t1_r1.blend",
+      "atlas": "textures/weapons/drakari_arcanist_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/drakari_arcanist_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/drakari_arcanist_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/drakari_arcanist_t1/drakari_arcanist_t1_three_quarter.png",
+        "front": "renders/weapons/drakari_arcanist_t1/drakari_arcanist_t1_front.png",
+        "back": "renders/weapons/drakari_arcanist_t1/drakari_arcanist_t1_back.png",
+        "left": "renders/weapons/drakari_arcanist_t1/drakari_arcanist_t1_left.png",
+        "right": "renders/weapons/drakari_arcanist_t1/drakari_arcanist_t1_right.png",
+        "transparent": "renders/weapons/drakari_arcanist_t1/drakari_arcanist_t1_transparent.png",
+        "icon": "renders/weapons/drakari_arcanist_t1/drakari_arcanist_t1_icon.png",
+        "uv": "renders/weapons/drakari_arcanist_t1/drakari_arcanist_t1_uv.png"
+      }
+    },
+    {
+      "id": "drakari_ranger_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 348,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/drakari_ranger_t1_r1.blend",
+      "atlas": "textures/weapons/drakari_ranger_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/drakari_ranger_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/drakari_ranger_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/drakari_ranger_t1/drakari_ranger_t1_three_quarter.png",
+        "front": "renders/weapons/drakari_ranger_t1/drakari_ranger_t1_front.png",
+        "back": "renders/weapons/drakari_ranger_t1/drakari_ranger_t1_back.png",
+        "left": "renders/weapons/drakari_ranger_t1/drakari_ranger_t1_left.png",
+        "right": "renders/weapons/drakari_ranger_t1/drakari_ranger_t1_right.png",
+        "transparent": "renders/weapons/drakari_ranger_t1/drakari_ranger_t1_transparent.png",
+        "icon": "renders/weapons/drakari_ranger_t1/drakari_ranger_t1_icon.png",
+        "uv": "renders/weapons/drakari_ranger_t1/drakari_ranger_t1_uv.png"
+      }
+    },
+    {
+      "id": "drakari_vanguard_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 228,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/drakari_vanguard_t1_r1.blend",
+      "atlas": "textures/weapons/drakari_vanguard_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/drakari_vanguard_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/drakari_vanguard_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/drakari_vanguard_t1/drakari_vanguard_t1_three_quarter.png",
+        "front": "renders/weapons/drakari_vanguard_t1/drakari_vanguard_t1_front.png",
+        "back": "renders/weapons/drakari_vanguard_t1/drakari_vanguard_t1_back.png",
+        "left": "renders/weapons/drakari_vanguard_t1/drakari_vanguard_t1_left.png",
+        "right": "renders/weapons/drakari_vanguard_t1/drakari_vanguard_t1_right.png",
+        "transparent": "renders/weapons/drakari_vanguard_t1/drakari_vanguard_t1_transparent.png",
+        "icon": "renders/weapons/drakari_vanguard_t1/drakari_vanguard_t1_icon.png",
+        "uv": "renders/weapons/drakari_vanguard_t1/drakari_vanguard_t1_uv.png"
+      }
+    },
+    {
+      "id": "drakari_warden_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 312,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/drakari_warden_t1_r1.blend",
+      "atlas": "textures/weapons/drakari_warden_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/drakari_warden_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/drakari_warden_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/drakari_warden_t1/drakari_warden_t1_three_quarter.png",
+        "front": "renders/weapons/drakari_warden_t1/drakari_warden_t1_front.png",
+        "back": "renders/weapons/drakari_warden_t1/drakari_warden_t1_back.png",
+        "left": "renders/weapons/drakari_warden_t1/drakari_warden_t1_left.png",
+        "right": "renders/weapons/drakari_warden_t1/drakari_warden_t1_right.png",
+        "transparent": "renders/weapons/drakari_warden_t1/drakari_warden_t1_transparent.png",
+        "icon": "renders/weapons/drakari_warden_t1/drakari_warden_t1_icon.png",
+        "uv": "renders/weapons/drakari_warden_t1/drakari_warden_t1_uv.png"
+      }
+    },
+    {
+      "id": "dwarf_arcanist_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 228,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/dwarf_arcanist_t1_r1.blend",
+      "atlas": "textures/weapons/dwarf_arcanist_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/dwarf_arcanist_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/dwarf_arcanist_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/dwarf_arcanist_t1/dwarf_arcanist_t1_three_quarter.png",
+        "front": "renders/weapons/dwarf_arcanist_t1/dwarf_arcanist_t1_front.png",
+        "back": "renders/weapons/dwarf_arcanist_t1/dwarf_arcanist_t1_back.png",
+        "left": "renders/weapons/dwarf_arcanist_t1/dwarf_arcanist_t1_left.png",
+        "right": "renders/weapons/dwarf_arcanist_t1/dwarf_arcanist_t1_right.png",
+        "transparent": "renders/weapons/dwarf_arcanist_t1/dwarf_arcanist_t1_transparent.png",
+        "icon": "renders/weapons/dwarf_arcanist_t1/dwarf_arcanist_t1_icon.png",
+        "uv": "renders/weapons/dwarf_arcanist_t1/dwarf_arcanist_t1_uv.png"
+      }
+    },
+    {
+      "id": "dwarf_ranger_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 348,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/dwarf_ranger_t1_r1.blend",
+      "atlas": "textures/weapons/dwarf_ranger_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/dwarf_ranger_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/dwarf_ranger_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/dwarf_ranger_t1/dwarf_ranger_t1_three_quarter.png",
+        "front": "renders/weapons/dwarf_ranger_t1/dwarf_ranger_t1_front.png",
+        "back": "renders/weapons/dwarf_ranger_t1/dwarf_ranger_t1_back.png",
+        "left": "renders/weapons/dwarf_ranger_t1/dwarf_ranger_t1_left.png",
+        "right": "renders/weapons/dwarf_ranger_t1/dwarf_ranger_t1_right.png",
+        "transparent": "renders/weapons/dwarf_ranger_t1/dwarf_ranger_t1_transparent.png",
+        "icon": "renders/weapons/dwarf_ranger_t1/dwarf_ranger_t1_icon.png",
+        "uv": "renders/weapons/dwarf_ranger_t1/dwarf_ranger_t1_uv.png"
+      }
+    },
+    {
+      "id": "dwarf_vanguard_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 228,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/dwarf_vanguard_t1_r1.blend",
+      "atlas": "textures/weapons/dwarf_vanguard_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/dwarf_vanguard_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/dwarf_vanguard_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/dwarf_vanguard_t1/dwarf_vanguard_t1_three_quarter.png",
+        "front": "renders/weapons/dwarf_vanguard_t1/dwarf_vanguard_t1_front.png",
+        "back": "renders/weapons/dwarf_vanguard_t1/dwarf_vanguard_t1_back.png",
+        "left": "renders/weapons/dwarf_vanguard_t1/dwarf_vanguard_t1_left.png",
+        "right": "renders/weapons/dwarf_vanguard_t1/dwarf_vanguard_t1_right.png",
+        "transparent": "renders/weapons/dwarf_vanguard_t1/dwarf_vanguard_t1_transparent.png",
+        "icon": "renders/weapons/dwarf_vanguard_t1/dwarf_vanguard_t1_icon.png",
+        "uv": "renders/weapons/dwarf_vanguard_t1/dwarf_vanguard_t1_uv.png"
+      }
+    },
+    {
+      "id": "dwarf_warden_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 192,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/dwarf_warden_t1_r1.blend",
+      "atlas": "textures/weapons/dwarf_warden_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/dwarf_warden_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/dwarf_warden_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/dwarf_warden_t1/dwarf_warden_t1_three_quarter.png",
+        "front": "renders/weapons/dwarf_warden_t1/dwarf_warden_t1_front.png",
+        "back": "renders/weapons/dwarf_warden_t1/dwarf_warden_t1_back.png",
+        "left": "renders/weapons/dwarf_warden_t1/dwarf_warden_t1_left.png",
+        "right": "renders/weapons/dwarf_warden_t1/dwarf_warden_t1_right.png",
+        "transparent": "renders/weapons/dwarf_warden_t1/dwarf_warden_t1_transparent.png",
+        "icon": "renders/weapons/dwarf_warden_t1/dwarf_warden_t1_icon.png",
+        "uv": "renders/weapons/dwarf_warden_t1/dwarf_warden_t1_uv.png"
+      }
+    },
+    {
+      "id": "high_elf_arcanist_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 276,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/high_elf_arcanist_t1_r1.blend",
+      "atlas": "textures/weapons/high_elf_arcanist_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/high_elf_arcanist_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/high_elf_arcanist_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/high_elf_arcanist_t1/high_elf_arcanist_t1_three_quarter.png",
+        "front": "renders/weapons/high_elf_arcanist_t1/high_elf_arcanist_t1_front.png",
+        "back": "renders/weapons/high_elf_arcanist_t1/high_elf_arcanist_t1_back.png",
+        "left": "renders/weapons/high_elf_arcanist_t1/high_elf_arcanist_t1_left.png",
+        "right": "renders/weapons/high_elf_arcanist_t1/high_elf_arcanist_t1_right.png",
+        "transparent": "renders/weapons/high_elf_arcanist_t1/high_elf_arcanist_t1_transparent.png",
+        "icon": "renders/weapons/high_elf_arcanist_t1/high_elf_arcanist_t1_icon.png",
+        "uv": "renders/weapons/high_elf_arcanist_t1/high_elf_arcanist_t1_uv.png"
+      }
+    },
+    {
+      "id": "high_elf_ranger_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 348,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/high_elf_ranger_t1_r1.blend",
+      "atlas": "textures/weapons/high_elf_ranger_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/high_elf_ranger_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/high_elf_ranger_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/high_elf_ranger_t1/high_elf_ranger_t1_three_quarter.png",
+        "front": "renders/weapons/high_elf_ranger_t1/high_elf_ranger_t1_front.png",
+        "back": "renders/weapons/high_elf_ranger_t1/high_elf_ranger_t1_back.png",
+        "left": "renders/weapons/high_elf_ranger_t1/high_elf_ranger_t1_left.png",
+        "right": "renders/weapons/high_elf_ranger_t1/high_elf_ranger_t1_right.png",
+        "transparent": "renders/weapons/high_elf_ranger_t1/high_elf_ranger_t1_transparent.png",
+        "icon": "renders/weapons/high_elf_ranger_t1/high_elf_ranger_t1_icon.png",
+        "uv": "renders/weapons/high_elf_ranger_t1/high_elf_ranger_t1_uv.png"
+      }
+    },
+    {
+      "id": "high_elf_vanguard_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 228,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/high_elf_vanguard_t1_r1.blend",
+      "atlas": "textures/weapons/high_elf_vanguard_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/high_elf_vanguard_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/high_elf_vanguard_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/high_elf_vanguard_t1/high_elf_vanguard_t1_three_quarter.png",
+        "front": "renders/weapons/high_elf_vanguard_t1/high_elf_vanguard_t1_front.png",
+        "back": "renders/weapons/high_elf_vanguard_t1/high_elf_vanguard_t1_back.png",
+        "left": "renders/weapons/high_elf_vanguard_t1/high_elf_vanguard_t1_left.png",
+        "right": "renders/weapons/high_elf_vanguard_t1/high_elf_vanguard_t1_right.png",
+        "transparent": "renders/weapons/high_elf_vanguard_t1/high_elf_vanguard_t1_transparent.png",
+        "icon": "renders/weapons/high_elf_vanguard_t1/high_elf_vanguard_t1_icon.png",
+        "uv": "renders/weapons/high_elf_vanguard_t1/high_elf_vanguard_t1_uv.png"
+      }
+    },
+    {
+      "id": "high_elf_warden_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 312,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/high_elf_warden_t1_r1.blend",
+      "atlas": "textures/weapons/high_elf_warden_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/high_elf_warden_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/high_elf_warden_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/high_elf_warden_t1/high_elf_warden_t1_three_quarter.png",
+        "front": "renders/weapons/high_elf_warden_t1/high_elf_warden_t1_front.png",
+        "back": "renders/weapons/high_elf_warden_t1/high_elf_warden_t1_back.png",
+        "left": "renders/weapons/high_elf_warden_t1/high_elf_warden_t1_left.png",
+        "right": "renders/weapons/high_elf_warden_t1/high_elf_warden_t1_right.png",
+        "transparent": "renders/weapons/high_elf_warden_t1/high_elf_warden_t1_transparent.png",
+        "icon": "renders/weapons/high_elf_warden_t1/high_elf_warden_t1_icon.png",
+        "uv": "renders/weapons/high_elf_warden_t1/high_elf_warden_t1_uv.png"
+      }
+    },
+    {
+      "id": "human_arcanist_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 276,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_arcanist_t1_r1.blend",
+      "atlas": "textures/weapons/human_arcanist_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_arcanist_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_arcanist_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_arcanist_t1/human_arcanist_t1_three_quarter.png",
+        "front": "renders/weapons/human_arcanist_t1/human_arcanist_t1_front.png",
+        "back": "renders/weapons/human_arcanist_t1/human_arcanist_t1_back.png",
+        "left": "renders/weapons/human_arcanist_t1/human_arcanist_t1_left.png",
+        "right": "renders/weapons/human_arcanist_t1/human_arcanist_t1_right.png",
+        "transparent": "renders/weapons/human_arcanist_t1/human_arcanist_t1_transparent.png",
+        "icon": "renders/weapons/human_arcanist_t1/human_arcanist_t1_icon.png",
+        "uv": "renders/weapons/human_arcanist_t1/human_arcanist_t1_uv.png"
+      }
+    },
+    {
+      "id": "human_ranger_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 348,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_ranger_t1_r1.blend",
+      "atlas": "textures/weapons/human_ranger_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_ranger_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_ranger_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_ranger_t1/human_ranger_t1_three_quarter.png",
+        "front": "renders/weapons/human_ranger_t1/human_ranger_t1_front.png",
+        "back": "renders/weapons/human_ranger_t1/human_ranger_t1_back.png",
+        "left": "renders/weapons/human_ranger_t1/human_ranger_t1_left.png",
+        "right": "renders/weapons/human_ranger_t1/human_ranger_t1_right.png",
+        "transparent": "renders/weapons/human_ranger_t1/human_ranger_t1_transparent.png",
+        "icon": "renders/weapons/human_ranger_t1/human_ranger_t1_icon.png",
+        "uv": "renders/weapons/human_ranger_t1/human_ranger_t1_uv.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 228,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_vanguard_t1_r1.blend",
+      "atlas": "textures/weapons/human_vanguard_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_vanguard_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_vanguard_t1/human_vanguard_t1_three_quarter.png",
+        "front": "renders/weapons/human_vanguard_t1/human_vanguard_t1_front.png",
+        "back": "renders/weapons/human_vanguard_t1/human_vanguard_t1_back.png",
+        "left": "renders/weapons/human_vanguard_t1/human_vanguard_t1_left.png",
+        "right": "renders/weapons/human_vanguard_t1/human_vanguard_t1_right.png",
+        "transparent": "renders/weapons/human_vanguard_t1/human_vanguard_t1_transparent.png",
+        "icon": "renders/weapons/human_vanguard_t1/human_vanguard_t1_icon.png",
+        "uv": "renders/weapons/human_vanguard_t1/human_vanguard_t1_uv.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t2",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 240,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_vanguard_t2_r1.blend",
+      "atlas": "textures/weapons/human_vanguard_t2.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t2.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_vanguard_t2.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_vanguard_t2/human_vanguard_t2_three_quarter.png",
+        "front": "renders/weapons/human_vanguard_t2/human_vanguard_t2_front.png",
+        "back": "renders/weapons/human_vanguard_t2/human_vanguard_t2_back.png",
+        "left": "renders/weapons/human_vanguard_t2/human_vanguard_t2_left.png",
+        "right": "renders/weapons/human_vanguard_t2/human_vanguard_t2_right.png",
+        "transparent": "renders/weapons/human_vanguard_t2/human_vanguard_t2_transparent.png",
+        "icon": "renders/weapons/human_vanguard_t2/human_vanguard_t2_icon.png",
+        "uv": "renders/weapons/human_vanguard_t2/human_vanguard_t2_uv.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t3",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 264,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_vanguard_t3_r1.blend",
+      "atlas": "textures/weapons/human_vanguard_t3.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t3.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_vanguard_t3.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_vanguard_t3/human_vanguard_t3_three_quarter.png",
+        "front": "renders/weapons/human_vanguard_t3/human_vanguard_t3_front.png",
+        "back": "renders/weapons/human_vanguard_t3/human_vanguard_t3_back.png",
+        "left": "renders/weapons/human_vanguard_t3/human_vanguard_t3_left.png",
+        "right": "renders/weapons/human_vanguard_t3/human_vanguard_t3_right.png",
+        "transparent": "renders/weapons/human_vanguard_t3/human_vanguard_t3_transparent.png",
+        "icon": "renders/weapons/human_vanguard_t3/human_vanguard_t3_icon.png",
+        "uv": "renders/weapons/human_vanguard_t3/human_vanguard_t3_uv.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t4",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 288,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_vanguard_t4_r1.blend",
+      "atlas": "textures/weapons/human_vanguard_t4.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t4.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_vanguard_t4.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_vanguard_t4/human_vanguard_t4_three_quarter.png",
+        "front": "renders/weapons/human_vanguard_t4/human_vanguard_t4_front.png",
+        "back": "renders/weapons/human_vanguard_t4/human_vanguard_t4_back.png",
+        "left": "renders/weapons/human_vanguard_t4/human_vanguard_t4_left.png",
+        "right": "renders/weapons/human_vanguard_t4/human_vanguard_t4_right.png",
+        "transparent": "renders/weapons/human_vanguard_t4/human_vanguard_t4_transparent.png",
+        "icon": "renders/weapons/human_vanguard_t4/human_vanguard_t4_icon.png",
+        "uv": "renders/weapons/human_vanguard_t4/human_vanguard_t4_uv.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t5",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 324,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_vanguard_t5_r1.blend",
+      "atlas": "textures/weapons/human_vanguard_t5.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t5.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_vanguard_t5.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_vanguard_t5/human_vanguard_t5_three_quarter.png",
+        "front": "renders/weapons/human_vanguard_t5/human_vanguard_t5_front.png",
+        "back": "renders/weapons/human_vanguard_t5/human_vanguard_t5_back.png",
+        "left": "renders/weapons/human_vanguard_t5/human_vanguard_t5_left.png",
+        "right": "renders/weapons/human_vanguard_t5/human_vanguard_t5_right.png",
+        "transparent": "renders/weapons/human_vanguard_t5/human_vanguard_t5_transparent.png",
+        "icon": "renders/weapons/human_vanguard_t5/human_vanguard_t5_icon.png",
+        "uv": "renders/weapons/human_vanguard_t5/human_vanguard_t5_uv.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t6",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 360,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_vanguard_t6_r1.blend",
+      "atlas": "textures/weapons/human_vanguard_t6.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t6.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_vanguard_t6.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_vanguard_t6/human_vanguard_t6_three_quarter.png",
+        "front": "renders/weapons/human_vanguard_t6/human_vanguard_t6_front.png",
+        "back": "renders/weapons/human_vanguard_t6/human_vanguard_t6_back.png",
+        "left": "renders/weapons/human_vanguard_t6/human_vanguard_t6_left.png",
+        "right": "renders/weapons/human_vanguard_t6/human_vanguard_t6_right.png",
+        "transparent": "renders/weapons/human_vanguard_t6/human_vanguard_t6_transparent.png",
+        "icon": "renders/weapons/human_vanguard_t6/human_vanguard_t6_icon.png",
+        "uv": "renders/weapons/human_vanguard_t6/human_vanguard_t6_uv.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t7",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 396,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_vanguard_t7_r1.blend",
+      "atlas": "textures/weapons/human_vanguard_t7.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t7.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_vanguard_t7.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_vanguard_t7/human_vanguard_t7_three_quarter.png",
+        "front": "renders/weapons/human_vanguard_t7/human_vanguard_t7_front.png",
+        "back": "renders/weapons/human_vanguard_t7/human_vanguard_t7_back.png",
+        "left": "renders/weapons/human_vanguard_t7/human_vanguard_t7_left.png",
+        "right": "renders/weapons/human_vanguard_t7/human_vanguard_t7_right.png",
+        "transparent": "renders/weapons/human_vanguard_t7/human_vanguard_t7_transparent.png",
+        "icon": "renders/weapons/human_vanguard_t7/human_vanguard_t7_icon.png",
+        "uv": "renders/weapons/human_vanguard_t7/human_vanguard_t7_uv.png"
+      }
+    },
+    {
+      "id": "human_warden_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 312,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/human_warden_t1_r1.blend",
+      "atlas": "textures/weapons/human_warden_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/human_warden_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/human_warden_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/human_warden_t1/human_warden_t1_three_quarter.png",
+        "front": "renders/weapons/human_warden_t1/human_warden_t1_front.png",
+        "back": "renders/weapons/human_warden_t1/human_warden_t1_back.png",
+        "left": "renders/weapons/human_warden_t1/human_warden_t1_left.png",
+        "right": "renders/weapons/human_warden_t1/human_warden_t1_right.png",
+        "transparent": "renders/weapons/human_warden_t1/human_warden_t1_transparent.png",
+        "icon": "renders/weapons/human_warden_t1/human_warden_t1_icon.png",
+        "uv": "renders/weapons/human_warden_t1/human_warden_t1_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_arcanist_focus_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "pilot_t1",
+      "cuboids": 3,
+      "triangles": 360,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_arcanist_focus_t1_r1.blend",
+      "atlas": "textures/weapons/seraphim_arcanist_focus_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_arcanist_focus_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_arcanist_focus_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_arcanist_focus_t1/seraphim_arcanist_focus_t1_three_quarter.png",
+        "front": "renders/weapons/seraphim_arcanist_focus_t1/seraphim_arcanist_focus_t1_front.png",
+        "back": "renders/weapons/seraphim_arcanist_focus_t1/seraphim_arcanist_focus_t1_back.png",
+        "left": "renders/weapons/seraphim_arcanist_focus_t1/seraphim_arcanist_focus_t1_left.png",
+        "right": "renders/weapons/seraphim_arcanist_focus_t1/seraphim_arcanist_focus_t1_right.png",
+        "transparent": "renders/weapons/seraphim_arcanist_focus_t1/seraphim_arcanist_focus_t1_transparent.png",
+        "icon": "renders/weapons/seraphim_arcanist_focus_t1/seraphim_arcanist_focus_t1_icon.png",
+        "uv": "renders/weapons/seraphim_arcanist_focus_t1/seraphim_arcanist_focus_t1_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_ranger_bow_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "pilot_t1",
+      "cuboids": 3,
+      "triangles": 348,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 93,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_ranger_bow_t1_r1.blend",
+      "atlas": "textures/weapons/seraphim_ranger_bow_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_ranger_bow_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_ranger_bow_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_ranger_bow_t1/seraphim_ranger_bow_t1_three_quarter.png",
+        "front": "renders/weapons/seraphim_ranger_bow_t1/seraphim_ranger_bow_t1_front.png",
+        "back": "renders/weapons/seraphim_ranger_bow_t1/seraphim_ranger_bow_t1_back.png",
+        "left": "renders/weapons/seraphim_ranger_bow_t1/seraphim_ranger_bow_t1_left.png",
+        "right": "renders/weapons/seraphim_ranger_bow_t1/seraphim_ranger_bow_t1_right.png",
+        "transparent": "renders/weapons/seraphim_ranger_bow_t1/seraphim_ranger_bow_t1_transparent.png",
+        "icon": "renders/weapons/seraphim_ranger_bow_t1/seraphim_ranger_bow_t1_icon.png",
+        "uv": "renders/weapons/seraphim_ranger_bow_t1/seraphim_ranger_bow_t1_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_vanguard_broadsword_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "pilot_t1",
+      "cuboids": 3,
+      "triangles": 288,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_vanguard_broadsword_t1_r1.blend",
+      "atlas": "textures/weapons/seraphim_vanguard_broadsword_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_vanguard_broadsword_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_vanguard_broadsword_t1/seraphim_vanguard_broadsword_t1_three_quarter.png",
+        "front": "renders/weapons/seraphim_vanguard_broadsword_t1/seraphim_vanguard_broadsword_t1_front.png",
+        "back": "renders/weapons/seraphim_vanguard_broadsword_t1/seraphim_vanguard_broadsword_t1_back.png",
+        "left": "renders/weapons/seraphim_vanguard_broadsword_t1/seraphim_vanguard_broadsword_t1_left.png",
+        "right": "renders/weapons/seraphim_vanguard_broadsword_t1/seraphim_vanguard_broadsword_t1_right.png",
+        "transparent": "renders/weapons/seraphim_vanguard_broadsword_t1/seraphim_vanguard_broadsword_t1_transparent.png",
+        "icon": "renders/weapons/seraphim_vanguard_broadsword_t1/seraphim_vanguard_broadsword_t1_icon.png",
+        "uv": "renders/weapons/seraphim_vanguard_broadsword_t1/seraphim_vanguard_broadsword_t1_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_vanguard_broadsword_t2",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 240,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_vanguard_broadsword_t2_r1.blend",
+      "atlas": "textures/weapons/seraphim_vanguard_broadsword_t2.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t2.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_vanguard_broadsword_t2.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_vanguard_broadsword_t2/seraphim_vanguard_broadsword_t2_three_quarter.png",
+        "front": "renders/weapons/seraphim_vanguard_broadsword_t2/seraphim_vanguard_broadsword_t2_front.png",
+        "back": "renders/weapons/seraphim_vanguard_broadsword_t2/seraphim_vanguard_broadsword_t2_back.png",
+        "left": "renders/weapons/seraphim_vanguard_broadsword_t2/seraphim_vanguard_broadsword_t2_left.png",
+        "right": "renders/weapons/seraphim_vanguard_broadsword_t2/seraphim_vanguard_broadsword_t2_right.png",
+        "transparent": "renders/weapons/seraphim_vanguard_broadsword_t2/seraphim_vanguard_broadsword_t2_transparent.png",
+        "icon": "renders/weapons/seraphim_vanguard_broadsword_t2/seraphim_vanguard_broadsword_t2_icon.png",
+        "uv": "renders/weapons/seraphim_vanguard_broadsword_t2/seraphim_vanguard_broadsword_t2_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_vanguard_broadsword_t3",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 264,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_vanguard_broadsword_t3_r1.blend",
+      "atlas": "textures/weapons/seraphim_vanguard_broadsword_t3.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t3.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_vanguard_broadsword_t3.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_vanguard_broadsword_t3/seraphim_vanguard_broadsword_t3_three_quarter.png",
+        "front": "renders/weapons/seraphim_vanguard_broadsword_t3/seraphim_vanguard_broadsword_t3_front.png",
+        "back": "renders/weapons/seraphim_vanguard_broadsword_t3/seraphim_vanguard_broadsword_t3_back.png",
+        "left": "renders/weapons/seraphim_vanguard_broadsword_t3/seraphim_vanguard_broadsword_t3_left.png",
+        "right": "renders/weapons/seraphim_vanguard_broadsword_t3/seraphim_vanguard_broadsword_t3_right.png",
+        "transparent": "renders/weapons/seraphim_vanguard_broadsword_t3/seraphim_vanguard_broadsword_t3_transparent.png",
+        "icon": "renders/weapons/seraphim_vanguard_broadsword_t3/seraphim_vanguard_broadsword_t3_icon.png",
+        "uv": "renders/weapons/seraphim_vanguard_broadsword_t3/seraphim_vanguard_broadsword_t3_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_vanguard_broadsword_t4",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 288,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_vanguard_broadsword_t4_r1.blend",
+      "atlas": "textures/weapons/seraphim_vanguard_broadsword_t4.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t4.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_vanguard_broadsword_t4.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_vanguard_broadsword_t4/seraphim_vanguard_broadsword_t4_three_quarter.png",
+        "front": "renders/weapons/seraphim_vanguard_broadsword_t4/seraphim_vanguard_broadsword_t4_front.png",
+        "back": "renders/weapons/seraphim_vanguard_broadsword_t4/seraphim_vanguard_broadsword_t4_back.png",
+        "left": "renders/weapons/seraphim_vanguard_broadsword_t4/seraphim_vanguard_broadsword_t4_left.png",
+        "right": "renders/weapons/seraphim_vanguard_broadsword_t4/seraphim_vanguard_broadsword_t4_right.png",
+        "transparent": "renders/weapons/seraphim_vanguard_broadsword_t4/seraphim_vanguard_broadsword_t4_transparent.png",
+        "icon": "renders/weapons/seraphim_vanguard_broadsword_t4/seraphim_vanguard_broadsword_t4_icon.png",
+        "uv": "renders/weapons/seraphim_vanguard_broadsword_t4/seraphim_vanguard_broadsword_t4_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_vanguard_broadsword_t5",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 324,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_vanguard_broadsword_t5_r1.blend",
+      "atlas": "textures/weapons/seraphim_vanguard_broadsword_t5.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t5.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_vanguard_broadsword_t5.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_vanguard_broadsword_t5/seraphim_vanguard_broadsword_t5_three_quarter.png",
+        "front": "renders/weapons/seraphim_vanguard_broadsword_t5/seraphim_vanguard_broadsword_t5_front.png",
+        "back": "renders/weapons/seraphim_vanguard_broadsword_t5/seraphim_vanguard_broadsword_t5_back.png",
+        "left": "renders/weapons/seraphim_vanguard_broadsword_t5/seraphim_vanguard_broadsword_t5_left.png",
+        "right": "renders/weapons/seraphim_vanguard_broadsword_t5/seraphim_vanguard_broadsword_t5_right.png",
+        "transparent": "renders/weapons/seraphim_vanguard_broadsword_t5/seraphim_vanguard_broadsword_t5_transparent.png",
+        "icon": "renders/weapons/seraphim_vanguard_broadsword_t5/seraphim_vanguard_broadsword_t5_icon.png",
+        "uv": "renders/weapons/seraphim_vanguard_broadsword_t5/seraphim_vanguard_broadsword_t5_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_vanguard_broadsword_t6",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 360,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_vanguard_broadsword_t6_r1.blend",
+      "atlas": "textures/weapons/seraphim_vanguard_broadsword_t6.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t6.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_vanguard_broadsword_t6.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_vanguard_broadsword_t6/seraphim_vanguard_broadsword_t6_three_quarter.png",
+        "front": "renders/weapons/seraphim_vanguard_broadsword_t6/seraphim_vanguard_broadsword_t6_front.png",
+        "back": "renders/weapons/seraphim_vanguard_broadsword_t6/seraphim_vanguard_broadsword_t6_back.png",
+        "left": "renders/weapons/seraphim_vanguard_broadsword_t6/seraphim_vanguard_broadsword_t6_left.png",
+        "right": "renders/weapons/seraphim_vanguard_broadsword_t6/seraphim_vanguard_broadsword_t6_right.png",
+        "transparent": "renders/weapons/seraphim_vanguard_broadsword_t6/seraphim_vanguard_broadsword_t6_transparent.png",
+        "icon": "renders/weapons/seraphim_vanguard_broadsword_t6/seraphim_vanguard_broadsword_t6_icon.png",
+        "uv": "renders/weapons/seraphim_vanguard_broadsword_t6/seraphim_vanguard_broadsword_t6_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_vanguard_broadsword_t7",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "tier_showcase",
+      "cuboids": 3,
+      "triangles": 396,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_vanguard_broadsword_t7_r1.blend",
+      "atlas": "textures/weapons/seraphim_vanguard_broadsword_t7.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_vanguard_broadsword_t7.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_vanguard_broadsword_t7.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_vanguard_broadsword_t7/seraphim_vanguard_broadsword_t7_three_quarter.png",
+        "front": "renders/weapons/seraphim_vanguard_broadsword_t7/seraphim_vanguard_broadsword_t7_front.png",
+        "back": "renders/weapons/seraphim_vanguard_broadsword_t7/seraphim_vanguard_broadsword_t7_back.png",
+        "left": "renders/weapons/seraphim_vanguard_broadsword_t7/seraphim_vanguard_broadsword_t7_left.png",
+        "right": "renders/weapons/seraphim_vanguard_broadsword_t7/seraphim_vanguard_broadsword_t7_right.png",
+        "transparent": "renders/weapons/seraphim_vanguard_broadsword_t7/seraphim_vanguard_broadsword_t7_transparent.png",
+        "icon": "renders/weapons/seraphim_vanguard_broadsword_t7/seraphim_vanguard_broadsword_t7_icon.png",
+        "uv": "renders/weapons/seraphim_vanguard_broadsword_t7/seraphim_vanguard_broadsword_t7_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_warden_mace_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "pilot_t1",
+      "cuboids": 3,
+      "triangles": 312,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/seraphim_warden_mace_t1_r1.blend",
+      "atlas": "textures/weapons/seraphim_warden_mace_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/seraphim_warden_mace_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/seraphim_warden_mace_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/seraphim_warden_mace_t1/seraphim_warden_mace_t1_three_quarter.png",
+        "front": "renders/weapons/seraphim_warden_mace_t1/seraphim_warden_mace_t1_front.png",
+        "back": "renders/weapons/seraphim_warden_mace_t1/seraphim_warden_mace_t1_back.png",
+        "left": "renders/weapons/seraphim_warden_mace_t1/seraphim_warden_mace_t1_left.png",
+        "right": "renders/weapons/seraphim_warden_mace_t1/seraphim_warden_mace_t1_right.png",
+        "transparent": "renders/weapons/seraphim_warden_mace_t1/seraphim_warden_mace_t1_transparent.png",
+        "icon": "renders/weapons/seraphim_warden_mace_t1/seraphim_warden_mace_t1_icon.png",
+        "uv": "renders/weapons/seraphim_warden_mace_t1/seraphim_warden_mace_t1_uv.png"
+      }
+    },
+    {
+      "id": "umbrakin_arcanist_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 276,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/umbrakin_arcanist_t1_r1.blend",
+      "atlas": "textures/weapons/umbrakin_arcanist_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/umbrakin_arcanist_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/umbrakin_arcanist_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/umbrakin_arcanist_t1/umbrakin_arcanist_t1_three_quarter.png",
+        "front": "renders/weapons/umbrakin_arcanist_t1/umbrakin_arcanist_t1_front.png",
+        "back": "renders/weapons/umbrakin_arcanist_t1/umbrakin_arcanist_t1_back.png",
+        "left": "renders/weapons/umbrakin_arcanist_t1/umbrakin_arcanist_t1_left.png",
+        "right": "renders/weapons/umbrakin_arcanist_t1/umbrakin_arcanist_t1_right.png",
+        "transparent": "renders/weapons/umbrakin_arcanist_t1/umbrakin_arcanist_t1_transparent.png",
+        "icon": "renders/weapons/umbrakin_arcanist_t1/umbrakin_arcanist_t1_icon.png",
+        "uv": "renders/weapons/umbrakin_arcanist_t1/umbrakin_arcanist_t1_uv.png"
+      }
+    },
+    {
+      "id": "umbrakin_ranger_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 348,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/umbrakin_ranger_t1_r1.blend",
+      "atlas": "textures/weapons/umbrakin_ranger_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/umbrakin_ranger_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/umbrakin_ranger_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/umbrakin_ranger_t1/umbrakin_ranger_t1_three_quarter.png",
+        "front": "renders/weapons/umbrakin_ranger_t1/umbrakin_ranger_t1_front.png",
+        "back": "renders/weapons/umbrakin_ranger_t1/umbrakin_ranger_t1_back.png",
+        "left": "renders/weapons/umbrakin_ranger_t1/umbrakin_ranger_t1_left.png",
+        "right": "renders/weapons/umbrakin_ranger_t1/umbrakin_ranger_t1_right.png",
+        "transparent": "renders/weapons/umbrakin_ranger_t1/umbrakin_ranger_t1_transparent.png",
+        "icon": "renders/weapons/umbrakin_ranger_t1/umbrakin_ranger_t1_icon.png",
+        "uv": "renders/weapons/umbrakin_ranger_t1/umbrakin_ranger_t1_uv.png"
+      }
+    },
+    {
+      "id": "umbrakin_vanguard_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 228,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/umbrakin_vanguard_t1_r1.blend",
+      "atlas": "textures/weapons/umbrakin_vanguard_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/umbrakin_vanguard_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/umbrakin_vanguard_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/umbrakin_vanguard_t1/umbrakin_vanguard_t1_three_quarter.png",
+        "front": "renders/weapons/umbrakin_vanguard_t1/umbrakin_vanguard_t1_front.png",
+        "back": "renders/weapons/umbrakin_vanguard_t1/umbrakin_vanguard_t1_back.png",
+        "left": "renders/weapons/umbrakin_vanguard_t1/umbrakin_vanguard_t1_left.png",
+        "right": "renders/weapons/umbrakin_vanguard_t1/umbrakin_vanguard_t1_right.png",
+        "transparent": "renders/weapons/umbrakin_vanguard_t1/umbrakin_vanguard_t1_transparent.png",
+        "icon": "renders/weapons/umbrakin_vanguard_t1/umbrakin_vanguard_t1_icon.png",
+        "uv": "renders/weapons/umbrakin_vanguard_t1/umbrakin_vanguard_t1_uv.png"
+      }
+    },
+    {
+      "id": "umbrakin_warden_t1",
+      "domain": "Domain A (Weapons 3D)",
+      "category": "weapons_3d",
+      "subtype": "racial_t1",
+      "cuboids": 3,
+      "triangles": 312,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/weapons/umbrakin_warden_t1_r1.blend",
+      "atlas": "textures/weapons/umbrakin_warden_t1.png",
+      "mc_model": "prototype_pack/assets/ashen/models/item/weapon/umbrakin_warden_t1.json",
+      "mc_item": "prototype_pack/assets/ashen/items/weapon/umbrakin_warden_t1.json",
+      "renders": {
+        "three_quarter": "renders/weapons/umbrakin_warden_t1/umbrakin_warden_t1_three_quarter.png",
+        "front": "renders/weapons/umbrakin_warden_t1/umbrakin_warden_t1_front.png",
+        "back": "renders/weapons/umbrakin_warden_t1/umbrakin_warden_t1_back.png",
+        "left": "renders/weapons/umbrakin_warden_t1/umbrakin_warden_t1_left.png",
+        "right": "renders/weapons/umbrakin_warden_t1/umbrakin_warden_t1_right.png",
+        "transparent": "renders/weapons/umbrakin_warden_t1/umbrakin_warden_t1_transparent.png",
+        "icon": "renders/weapons/umbrakin_warden_t1/umbrakin_warden_t1_icon.png",
+        "uv": "renders/weapons/umbrakin_warden_t1/umbrakin_warden_t1_uv.png"
+      }
+    },
+    {
+      "id": "fallback_beastfolk_arcanist",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/beastfolk_arcanist.png"
+      }
+    },
+    {
+      "id": "fallback_beastfolk_ranger",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/beastfolk_ranger.png"
+      }
+    },
+    {
+      "id": "fallback_beastfolk_vanguard",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/beastfolk_vanguard.png"
+      }
+    },
+    {
+      "id": "fallback_beastfolk_warden",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/beastfolk_warden.png"
+      }
+    },
+    {
+      "id": "fallback_drakari_arcanist",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/drakari_arcanist.png"
+      }
+    },
+    {
+      "id": "fallback_drakari_ranger",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/drakari_ranger.png"
+      }
+    },
+    {
+      "id": "fallback_drakari_vanguard",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/drakari_vanguard.png"
+      }
+    },
+    {
+      "id": "fallback_drakari_warden",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/drakari_warden.png"
+      }
+    },
+    {
+      "id": "fallback_dwarf_arcanist",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/dwarf_arcanist.png"
+      }
+    },
+    {
+      "id": "fallback_dwarf_ranger",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/dwarf_ranger.png"
+      }
+    },
+    {
+      "id": "fallback_dwarf_vanguard",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/dwarf_vanguard.png"
+      }
+    },
+    {
+      "id": "fallback_dwarf_warden",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/dwarf_warden.png"
+      }
+    },
+    {
+      "id": "fallback_high_elf_arcanist",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/high_elf_arcanist.png"
+      }
+    },
+    {
+      "id": "fallback_high_elf_ranger",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/high_elf_ranger.png"
+      }
+    },
+    {
+      "id": "fallback_high_elf_vanguard",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/high_elf_vanguard.png"
+      }
+    },
+    {
+      "id": "fallback_high_elf_warden",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/high_elf_warden.png"
+      }
+    },
+    {
+      "id": "fallback_human_arcanist",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/human_arcanist.png"
+      }
+    },
+    {
+      "id": "fallback_human_ranger",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/human_ranger.png"
+      }
+    },
+    {
+      "id": "fallback_human_vanguard",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/human_vanguard.png"
+      }
+    },
+    {
+      "id": "fallback_human_warden",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/human_warden.png"
+      }
+    },
+    {
+      "id": "fallback_seraphim_arcanist",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/seraphim_arcanist.png"
+      }
+    },
+    {
+      "id": "fallback_seraphim_ranger",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/seraphim_ranger.png"
+      }
+    },
+    {
+      "id": "fallback_seraphim_vanguard",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/seraphim_vanguard.png"
+      }
+    },
+    {
+      "id": "fallback_seraphim_warden",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/seraphim_warden.png"
+      }
+    },
+    {
+      "id": "fallback_umbrakin_arcanist",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/umbrakin_arcanist.png"
+      }
+    },
+    {
+      "id": "fallback_umbrakin_ranger",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/umbrakin_ranger.png"
+      }
+    },
+    {
+      "id": "fallback_umbrakin_vanguard",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/umbrakin_vanguard.png"
+      }
+    },
+    {
+      "id": "fallback_umbrakin_warden",
+      "domain": "Domain A (Weapons 2D Fallback)",
+      "category": "weapons_2d_fallback",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "defect_history": "DEF-UX-S0-WPN-FALLBACK-01 (MEDIUM) resolved & verified PASS (#66)",
+      "renders": {
+        "icon_256": "textures/weapons/fallback_256/umbrakin_warden.png"
+      }
+    },
+    {
+      "id": "beastfolk_female",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 11,
+      "triangles": 288,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/beastfolk_female_r1.blend",
+      "atlas": "textures/characters/beastfolk_female.png",
+      "renders": {
+        "three_quarter": "renders/characters/beastfolk_female/beastfolk_female_three_quarter.png",
+        "front": "renders/characters/beastfolk_female/beastfolk_female_front.png",
+        "back": "renders/characters/beastfolk_female/beastfolk_female_back.png",
+        "left": "renders/characters/beastfolk_female/beastfolk_female_left.png",
+        "right": "renders/characters/beastfolk_female/beastfolk_female_right.png",
+        "transparent": "renders/characters/beastfolk_female/beastfolk_female_transparent.png",
+        "uv": "renders/characters/beastfolk_female/beastfolk_female_uv.png"
+      }
+    },
+    {
+      "id": "beastfolk_male",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 11,
+      "triangles": 264,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/beastfolk_male_r1.blend",
+      "atlas": "textures/characters/beastfolk_male.png",
+      "renders": {
+        "three_quarter": "renders/characters/beastfolk_male/beastfolk_male_three_quarter.png",
+        "front": "renders/characters/beastfolk_male/beastfolk_male_front.png",
+        "back": "renders/characters/beastfolk_male/beastfolk_male_back.png",
+        "left": "renders/characters/beastfolk_male/beastfolk_male_left.png",
+        "right": "renders/characters/beastfolk_male/beastfolk_male_right.png",
+        "transparent": "renders/characters/beastfolk_male/beastfolk_male_transparent.png",
+        "uv": "renders/characters/beastfolk_male/beastfolk_male_uv.png"
+      }
+    },
+    {
+      "id": "drakari_female",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 12,
+      "triangles": 336,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/drakari_female_r1.blend",
+      "atlas": "textures/characters/drakari_female.png",
+      "renders": {
+        "three_quarter": "renders/characters/drakari_female/drakari_female_three_quarter.png",
+        "front": "renders/characters/drakari_female/drakari_female_front.png",
+        "back": "renders/characters/drakari_female/drakari_female_back.png",
+        "left": "renders/characters/drakari_female/drakari_female_left.png",
+        "right": "renders/characters/drakari_female/drakari_female_right.png",
+        "transparent": "renders/characters/drakari_female/drakari_female_transparent.png",
+        "uv": "renders/characters/drakari_female/drakari_female_uv.png"
+      }
+    },
+    {
+      "id": "drakari_male",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 12,
+      "triangles": 336,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/drakari_male_r1.blend",
+      "atlas": "textures/characters/drakari_male.png",
+      "renders": {
+        "three_quarter": "renders/characters/drakari_male/drakari_male_three_quarter.png",
+        "front": "renders/characters/drakari_male/drakari_male_front.png",
+        "back": "renders/characters/drakari_male/drakari_male_back.png",
+        "left": "renders/characters/drakari_male/drakari_male_left.png",
+        "right": "renders/characters/drakari_male/drakari_male_right.png",
+        "transparent": "renders/characters/drakari_male/drakari_male_transparent.png",
+        "uv": "renders/characters/drakari_male/drakari_male_uv.png"
+      }
+    },
+    {
+      "id": "dwarf_female",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 9,
+      "triangles": 216,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/dwarf_female_r1.blend",
+      "atlas": "textures/characters/dwarf_female.png",
+      "renders": {
+        "three_quarter": "renders/characters/dwarf_female/dwarf_female_three_quarter.png",
+        "front": "renders/characters/dwarf_female/dwarf_female_front.png",
+        "back": "renders/characters/dwarf_female/dwarf_female_back.png",
+        "left": "renders/characters/dwarf_female/dwarf_female_left.png",
+        "right": "renders/characters/dwarf_female/dwarf_female_right.png",
+        "transparent": "renders/characters/dwarf_female/dwarf_female_transparent.png",
+        "uv": "renders/characters/dwarf_female/dwarf_female_uv.png"
+      }
+    },
+    {
+      "id": "dwarf_male",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 9,
+      "triangles": 216,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/dwarf_male_r1.blend",
+      "atlas": "textures/characters/dwarf_male.png",
+      "renders": {
+        "three_quarter": "renders/characters/dwarf_male/dwarf_male_three_quarter.png",
+        "front": "renders/characters/dwarf_male/dwarf_male_front.png",
+        "back": "renders/characters/dwarf_male/dwarf_male_back.png",
+        "left": "renders/characters/dwarf_male/dwarf_male_left.png",
+        "right": "renders/characters/dwarf_male/dwarf_male_right.png",
+        "transparent": "renders/characters/dwarf_male/dwarf_male_transparent.png",
+        "uv": "renders/characters/dwarf_male/dwarf_male_uv.png"
+      }
+    },
+    {
+      "id": "high_elf_female",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 11,
+      "triangles": 312,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/high_elf_female_r1.blend",
+      "atlas": "textures/characters/high_elf_female.png",
+      "renders": {
+        "three_quarter": "renders/characters/high_elf_female/high_elf_female_three_quarter.png",
+        "front": "renders/characters/high_elf_female/high_elf_female_front.png",
+        "back": "renders/characters/high_elf_female/high_elf_female_back.png",
+        "left": "renders/characters/high_elf_female/high_elf_female_left.png",
+        "right": "renders/characters/high_elf_female/high_elf_female_right.png",
+        "transparent": "renders/characters/high_elf_female/high_elf_female_transparent.png",
+        "uv": "renders/characters/high_elf_female/high_elf_female_uv.png"
+      }
+    },
+    {
+      "id": "high_elf_male",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 11,
+      "triangles": 300,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/high_elf_male_r1.blend",
+      "atlas": "textures/characters/high_elf_male.png",
+      "renders": {
+        "three_quarter": "renders/characters/high_elf_male/high_elf_male_three_quarter.png",
+        "front": "renders/characters/high_elf_male/high_elf_male_front.png",
+        "back": "renders/characters/high_elf_male/high_elf_male_back.png",
+        "left": "renders/characters/high_elf_male/high_elf_male_left.png",
+        "right": "renders/characters/high_elf_male/high_elf_male_right.png",
+        "transparent": "renders/characters/high_elf_male/high_elf_male_transparent.png",
+        "uv": "renders/characters/high_elf_male/high_elf_male_uv.png"
+      }
+    },
+    {
+      "id": "human_female",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 8,
+      "triangles": 192,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/human_female_r1.blend",
+      "atlas": "textures/characters/human_female.png",
+      "renders": {
+        "three_quarter": "renders/characters/human_female/human_female_three_quarter.png",
+        "front": "renders/characters/human_female/human_female_front.png",
+        "back": "renders/characters/human_female/human_female_back.png",
+        "left": "renders/characters/human_female/human_female_left.png",
+        "right": "renders/characters/human_female/human_female_right.png",
+        "transparent": "renders/characters/human_female/human_female_transparent.png",
+        "uv": "renders/characters/human_female/human_female_uv.png"
+      }
+    },
+    {
+      "id": "human_male",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 9,
+      "triangles": 180,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/human_male_r1.blend",
+      "atlas": "textures/characters/human_male.png",
+      "renders": {
+        "three_quarter": "renders/characters/human_male/human_male_three_quarter.png",
+        "front": "renders/characters/human_male/human_male_front.png",
+        "back": "renders/characters/human_male/human_male_back.png",
+        "left": "renders/characters/human_male/human_male_left.png",
+        "right": "renders/characters/human_male/human_male_right.png",
+        "transparent": "renders/characters/human_male/human_male_transparent.png",
+        "uv": "renders/characters/human_male/human_male_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_female",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 11,
+      "triangles": 372,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/seraphim_female_r1.blend",
+      "atlas": "textures/characters/seraphim_female.png",
+      "renders": {
+        "three_quarter": "renders/characters/seraphim_female/seraphim_female_three_quarter.png",
+        "front": "renders/characters/seraphim_female/seraphim_female_front.png",
+        "back": "renders/characters/seraphim_female/seraphim_female_back.png",
+        "left": "renders/characters/seraphim_female/seraphim_female_left.png",
+        "right": "renders/characters/seraphim_female/seraphim_female_right.png",
+        "transparent": "renders/characters/seraphim_female/seraphim_female_transparent.png",
+        "uv": "renders/characters/seraphim_female/seraphim_female_uv.png"
+      }
+    },
+    {
+      "id": "seraphim_male",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 11,
+      "triangles": 336,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/seraphim_male_r1.blend",
+      "atlas": "textures/characters/seraphim_male.png",
+      "renders": {
+        "three_quarter": "renders/characters/seraphim_male/seraphim_male_three_quarter.png",
+        "front": "renders/characters/seraphim_male/seraphim_male_front.png",
+        "back": "renders/characters/seraphim_male/seraphim_male_back.png",
+        "left": "renders/characters/seraphim_male/seraphim_male_left.png",
+        "right": "renders/characters/seraphim_male/seraphim_male_right.png",
+        "transparent": "renders/characters/seraphim_male/seraphim_male_transparent.png",
+        "uv": "renders/characters/seraphim_male/seraphim_male_uv.png"
+      }
+    },
+    {
+      "id": "umbrakin_female",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 9,
+      "triangles": 252,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/umbrakin_female_r1.blend",
+      "atlas": "textures/characters/umbrakin_female.png",
+      "renders": {
+        "three_quarter": "renders/characters/umbrakin_female/umbrakin_female_three_quarter.png",
+        "front": "renders/characters/umbrakin_female/umbrakin_female_front.png",
+        "back": "renders/characters/umbrakin_female/umbrakin_female_back.png",
+        "left": "renders/characters/umbrakin_female/umbrakin_female_left.png",
+        "right": "renders/characters/umbrakin_female/umbrakin_female_right.png",
+        "transparent": "renders/characters/umbrakin_female/umbrakin_female_transparent.png",
+        "uv": "renders/characters/umbrakin_female/umbrakin_female_uv.png"
+      }
+    },
+    {
+      "id": "umbrakin_male",
+      "domain": "Domain B (Characters 3D)",
+      "category": "characters_3d",
+      "cuboids": 11,
+      "triangles": 252,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED (EXPORT_STATIC_VALIDATED N/A)",
+      "blend": "blender/characters/umbrakin_male_r1.blend",
+      "atlas": "textures/characters/umbrakin_male.png",
+      "renders": {
+        "three_quarter": "renders/characters/umbrakin_male/umbrakin_male_three_quarter.png",
+        "front": "renders/characters/umbrakin_male/umbrakin_male_front.png",
+        "back": "renders/characters/umbrakin_male/umbrakin_male_back.png",
+        "left": "renders/characters/umbrakin_male/umbrakin_male_left.png",
+        "right": "renders/characters/umbrakin_male/umbrakin_male_right.png",
+        "transparent": "renders/characters/umbrakin_male/umbrakin_male_transparent.png",
+        "uv": "renders/characters/umbrakin_male/umbrakin_male_uv.png"
+      }
+    },
+    {
+      "id": "character_profile_umbrakin_female",
+      "domain": "Domain C (Character Profile)",
+      "category": "character_profiles",
+      "dimensions": "1448x1086",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 96,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "profile": "textures/ui/character_profile_umbrakin_female.png"
+      }
+    },
+    {
+      "id": "beastfolk_armor",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 516,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/beastfolk_armor_r1.blend",
+      "atlas": "textures/armor/beastfolk_armor.png",
+      "renders": {
+        "three_quarter": "renders/armor/beastfolk_armor/beastfolk_armor_three_quarter.png",
+        "equipped": "renders/armor/beastfolk_armor/beastfolk_armor_equipped.png",
+        "front": "renders/armor/beastfolk_armor/beastfolk_armor_front.png",
+        "back": "renders/armor/beastfolk_armor/beastfolk_armor_back.png",
+        "left": "renders/armor/beastfolk_armor/beastfolk_armor_left.png",
+        "right": "renders/armor/beastfolk_armor/beastfolk_armor_right.png",
+        "transparent": "renders/armor/beastfolk_armor/beastfolk_armor_transparent.png",
+        "uv": "renders/armor/beastfolk_armor/beastfolk_armor_uv.png",
+        "piece_helmet": "renders/armor/beastfolk_armor/pieces/beastfolk_armor_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/beastfolk_armor/pieces/beastfolk_armor_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/beastfolk_armor/pieces/beastfolk_armor_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/beastfolk_armor/pieces/beastfolk_armor_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "drakari_armor",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 588,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/drakari_armor_r1.blend",
+      "atlas": "textures/armor/drakari_armor.png",
+      "renders": {
+        "three_quarter": "renders/armor/drakari_armor/drakari_armor_three_quarter.png",
+        "equipped": "renders/armor/drakari_armor/drakari_armor_equipped.png",
+        "front": "renders/armor/drakari_armor/drakari_armor_front.png",
+        "back": "renders/armor/drakari_armor/drakari_armor_back.png",
+        "left": "renders/armor/drakari_armor/drakari_armor_left.png",
+        "right": "renders/armor/drakari_armor/drakari_armor_right.png",
+        "transparent": "renders/armor/drakari_armor/drakari_armor_transparent.png",
+        "uv": "renders/armor/drakari_armor/drakari_armor_uv.png",
+        "piece_helmet": "renders/armor/drakari_armor/pieces/drakari_armor_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/drakari_armor/pieces/drakari_armor_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/drakari_armor/pieces/drakari_armor_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/drakari_armor/pieces/drakari_armor_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "dwarf_armor",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 540,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/dwarf_armor_r1.blend",
+      "atlas": "textures/armor/dwarf_armor.png",
+      "renders": {
+        "three_quarter": "renders/armor/dwarf_armor/dwarf_armor_three_quarter.png",
+        "equipped": "renders/armor/dwarf_armor/dwarf_armor_equipped.png",
+        "front": "renders/armor/dwarf_armor/dwarf_armor_front.png",
+        "back": "renders/armor/dwarf_armor/dwarf_armor_back.png",
+        "left": "renders/armor/dwarf_armor/dwarf_armor_left.png",
+        "right": "renders/armor/dwarf_armor/dwarf_armor_right.png",
+        "transparent": "renders/armor/dwarf_armor/dwarf_armor_transparent.png",
+        "uv": "renders/armor/dwarf_armor/dwarf_armor_uv.png",
+        "piece_helmet": "renders/armor/dwarf_armor/pieces/dwarf_armor_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/dwarf_armor/pieces/dwarf_armor_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/dwarf_armor/pieces/dwarf_armor_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/dwarf_armor/pieces/dwarf_armor_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "high_elf_armor",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 504,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/high_elf_armor_r1.blend",
+      "atlas": "textures/armor/high_elf_armor.png",
+      "renders": {
+        "three_quarter": "renders/armor/high_elf_armor/high_elf_armor_three_quarter.png",
+        "equipped": "renders/armor/high_elf_armor/high_elf_armor_equipped.png",
+        "front": "renders/armor/high_elf_armor/high_elf_armor_front.png",
+        "back": "renders/armor/high_elf_armor/high_elf_armor_back.png",
+        "left": "renders/armor/high_elf_armor/high_elf_armor_left.png",
+        "right": "renders/armor/high_elf_armor/high_elf_armor_right.png",
+        "transparent": "renders/armor/high_elf_armor/high_elf_armor_transparent.png",
+        "uv": "renders/armor/high_elf_armor/high_elf_armor_uv.png",
+        "piece_helmet": "renders/armor/high_elf_armor/pieces/high_elf_armor_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/high_elf_armor/pieces/high_elf_armor_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/high_elf_armor/pieces/high_elf_armor_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/high_elf_armor/pieces/high_elf_armor_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_arcanist",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 480,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_arcanist_r1.blend",
+      "atlas": "textures/armor/human_arcanist.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_arcanist/human_arcanist_three_quarter.png",
+        "equipped": "renders/armor/human_arcanist/human_arcanist_equipped.png",
+        "front": "renders/armor/human_arcanist/human_arcanist_front.png",
+        "back": "renders/armor/human_arcanist/human_arcanist_back.png",
+        "left": "renders/armor/human_arcanist/human_arcanist_left.png",
+        "right": "renders/armor/human_arcanist/human_arcanist_right.png",
+        "transparent": "renders/armor/human_arcanist/human_arcanist_transparent.png",
+        "uv": "renders/armor/human_arcanist/human_arcanist_uv.png",
+        "piece_helmet": "renders/armor/human_arcanist/pieces/human_arcanist_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_arcanist/pieces/human_arcanist_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_arcanist/pieces/human_arcanist_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_arcanist/pieces/human_arcanist_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_ranger",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 480,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_ranger_r1.blend",
+      "atlas": "textures/armor/human_ranger.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_ranger/human_ranger_three_quarter.png",
+        "equipped": "renders/armor/human_ranger/human_ranger_equipped.png",
+        "front": "renders/armor/human_ranger/human_ranger_front.png",
+        "back": "renders/armor/human_ranger/human_ranger_back.png",
+        "left": "renders/armor/human_ranger/human_ranger_left.png",
+        "right": "renders/armor/human_ranger/human_ranger_right.png",
+        "transparent": "renders/armor/human_ranger/human_ranger_transparent.png",
+        "uv": "renders/armor/human_ranger/human_ranger_uv.png",
+        "piece_helmet": "renders/armor/human_ranger/pieces/human_ranger_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_ranger/pieces/human_ranger_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_ranger/pieces/human_ranger_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_ranger/pieces/human_ranger_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t1",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 288,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_vanguard_t1_r1.blend",
+      "atlas": "textures/armor/human_vanguard_t1.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_vanguard_t1/human_vanguard_t1_three_quarter.png",
+        "equipped": "renders/armor/human_vanguard_t1/human_vanguard_t1_equipped.png",
+        "front": "renders/armor/human_vanguard_t1/human_vanguard_t1_front.png",
+        "back": "renders/armor/human_vanguard_t1/human_vanguard_t1_back.png",
+        "left": "renders/armor/human_vanguard_t1/human_vanguard_t1_left.png",
+        "right": "renders/armor/human_vanguard_t1/human_vanguard_t1_right.png",
+        "transparent": "renders/armor/human_vanguard_t1/human_vanguard_t1_transparent.png",
+        "uv": "renders/armor/human_vanguard_t1/human_vanguard_t1_uv.png",
+        "piece_helmet": "renders/armor/human_vanguard_t1/pieces/human_vanguard_t1_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_vanguard_t1/pieces/human_vanguard_t1_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_vanguard_t1/pieces/human_vanguard_t1_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_vanguard_t1/pieces/human_vanguard_t1_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t2",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 336,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_vanguard_t2_r1.blend",
+      "atlas": "textures/armor/human_vanguard_t2.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_vanguard_t2/human_vanguard_t2_three_quarter.png",
+        "equipped": "renders/armor/human_vanguard_t2/human_vanguard_t2_equipped.png",
+        "front": "renders/armor/human_vanguard_t2/human_vanguard_t2_front.png",
+        "back": "renders/armor/human_vanguard_t2/human_vanguard_t2_back.png",
+        "left": "renders/armor/human_vanguard_t2/human_vanguard_t2_left.png",
+        "right": "renders/armor/human_vanguard_t2/human_vanguard_t2_right.png",
+        "transparent": "renders/armor/human_vanguard_t2/human_vanguard_t2_transparent.png",
+        "uv": "renders/armor/human_vanguard_t2/human_vanguard_t2_uv.png",
+        "piece_helmet": "renders/armor/human_vanguard_t2/pieces/human_vanguard_t2_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_vanguard_t2/pieces/human_vanguard_t2_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_vanguard_t2/pieces/human_vanguard_t2_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_vanguard_t2/pieces/human_vanguard_t2_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t3",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 456,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_vanguard_t3_r1.blend",
+      "atlas": "textures/armor/human_vanguard_t3.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_vanguard_t3/human_vanguard_t3_three_quarter.png",
+        "equipped": "renders/armor/human_vanguard_t3/human_vanguard_t3_equipped.png",
+        "front": "renders/armor/human_vanguard_t3/human_vanguard_t3_front.png",
+        "back": "renders/armor/human_vanguard_t3/human_vanguard_t3_back.png",
+        "left": "renders/armor/human_vanguard_t3/human_vanguard_t3_left.png",
+        "right": "renders/armor/human_vanguard_t3/human_vanguard_t3_right.png",
+        "transparent": "renders/armor/human_vanguard_t3/human_vanguard_t3_transparent.png",
+        "uv": "renders/armor/human_vanguard_t3/human_vanguard_t3_uv.png",
+        "piece_helmet": "renders/armor/human_vanguard_t3/pieces/human_vanguard_t3_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_vanguard_t3/pieces/human_vanguard_t3_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_vanguard_t3/pieces/human_vanguard_t3_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_vanguard_t3/pieces/human_vanguard_t3_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t4",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 480,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_vanguard_t4_r1.blend",
+      "atlas": "textures/armor/human_vanguard_t4.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_vanguard_t4/human_vanguard_t4_three_quarter.png",
+        "equipped": "renders/armor/human_vanguard_t4/human_vanguard_t4_equipped.png",
+        "front": "renders/armor/human_vanguard_t4/human_vanguard_t4_front.png",
+        "back": "renders/armor/human_vanguard_t4/human_vanguard_t4_back.png",
+        "left": "renders/armor/human_vanguard_t4/human_vanguard_t4_left.png",
+        "right": "renders/armor/human_vanguard_t4/human_vanguard_t4_right.png",
+        "transparent": "renders/armor/human_vanguard_t4/human_vanguard_t4_transparent.png",
+        "uv": "renders/armor/human_vanguard_t4/human_vanguard_t4_uv.png",
+        "piece_helmet": "renders/armor/human_vanguard_t4/pieces/human_vanguard_t4_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_vanguard_t4/pieces/human_vanguard_t4_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_vanguard_t4/pieces/human_vanguard_t4_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_vanguard_t4/pieces/human_vanguard_t4_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t5",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 504,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_vanguard_t5_r1.blend",
+      "atlas": "textures/armor/human_vanguard_t5.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_vanguard_t5/human_vanguard_t5_three_quarter.png",
+        "equipped": "renders/armor/human_vanguard_t5/human_vanguard_t5_equipped.png",
+        "front": "renders/armor/human_vanguard_t5/human_vanguard_t5_front.png",
+        "back": "renders/armor/human_vanguard_t5/human_vanguard_t5_back.png",
+        "left": "renders/armor/human_vanguard_t5/human_vanguard_t5_left.png",
+        "right": "renders/armor/human_vanguard_t5/human_vanguard_t5_right.png",
+        "transparent": "renders/armor/human_vanguard_t5/human_vanguard_t5_transparent.png",
+        "uv": "renders/armor/human_vanguard_t5/human_vanguard_t5_uv.png",
+        "piece_helmet": "renders/armor/human_vanguard_t5/pieces/human_vanguard_t5_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_vanguard_t5/pieces/human_vanguard_t5_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_vanguard_t5/pieces/human_vanguard_t5_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_vanguard_t5/pieces/human_vanguard_t5_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t6",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 552,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_vanguard_t6_r1.blend",
+      "atlas": "textures/armor/human_vanguard_t6.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_vanguard_t6/human_vanguard_t6_three_quarter.png",
+        "equipped": "renders/armor/human_vanguard_t6/human_vanguard_t6_equipped.png",
+        "front": "renders/armor/human_vanguard_t6/human_vanguard_t6_front.png",
+        "back": "renders/armor/human_vanguard_t6/human_vanguard_t6_back.png",
+        "left": "renders/armor/human_vanguard_t6/human_vanguard_t6_left.png",
+        "right": "renders/armor/human_vanguard_t6/human_vanguard_t6_right.png",
+        "transparent": "renders/armor/human_vanguard_t6/human_vanguard_t6_transparent.png",
+        "uv": "renders/armor/human_vanguard_t6/human_vanguard_t6_uv.png",
+        "piece_helmet": "renders/armor/human_vanguard_t6/pieces/human_vanguard_t6_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_vanguard_t6/pieces/human_vanguard_t6_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_vanguard_t6/pieces/human_vanguard_t6_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_vanguard_t6/pieces/human_vanguard_t6_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_vanguard_t7",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 588,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 95,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_vanguard_t7_r1.blend",
+      "atlas": "textures/armor/human_vanguard_t7.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_vanguard_t7/human_vanguard_t7_three_quarter.png",
+        "equipped": "renders/armor/human_vanguard_t7/human_vanguard_t7_equipped.png",
+        "front": "renders/armor/human_vanguard_t7/human_vanguard_t7_front.png",
+        "back": "renders/armor/human_vanguard_t7/human_vanguard_t7_back.png",
+        "left": "renders/armor/human_vanguard_t7/human_vanguard_t7_left.png",
+        "right": "renders/armor/human_vanguard_t7/human_vanguard_t7_right.png",
+        "transparent": "renders/armor/human_vanguard_t7/human_vanguard_t7_transparent.png",
+        "uv": "renders/armor/human_vanguard_t7/human_vanguard_t7_uv.png",
+        "piece_helmet": "renders/armor/human_vanguard_t7/pieces/human_vanguard_t7_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_vanguard_t7/pieces/human_vanguard_t7_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_vanguard_t7/pieces/human_vanguard_t7_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_vanguard_t7/pieces/human_vanguard_t7_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "human_warden",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 504,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/human_warden_r1.blend",
+      "atlas": "textures/armor/human_warden.png",
+      "renders": {
+        "three_quarter": "renders/armor/human_warden/human_warden_three_quarter.png",
+        "equipped": "renders/armor/human_warden/human_warden_equipped.png",
+        "front": "renders/armor/human_warden/human_warden_front.png",
+        "back": "renders/armor/human_warden/human_warden_back.png",
+        "left": "renders/armor/human_warden/human_warden_left.png",
+        "right": "renders/armor/human_warden/human_warden_right.png",
+        "transparent": "renders/armor/human_warden/human_warden_transparent.png",
+        "uv": "renders/armor/human_warden/human_warden_uv.png",
+        "piece_helmet": "renders/armor/human_warden/pieces/human_warden_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/human_warden/pieces/human_warden_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/human_warden/pieces/human_warden_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/human_warden/pieces/human_warden_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "seraphim_armor",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 624,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/seraphim_armor_r1.blend",
+      "atlas": "textures/armor/seraphim_armor.png",
+      "renders": {
+        "three_quarter": "renders/armor/seraphim_armor/seraphim_armor_three_quarter.png",
+        "equipped": "renders/armor/seraphim_armor/seraphim_armor_equipped.png",
+        "front": "renders/armor/seraphim_armor/seraphim_armor_front.png",
+        "back": "renders/armor/seraphim_armor/seraphim_armor_back.png",
+        "left": "renders/armor/seraphim_armor/seraphim_armor_left.png",
+        "right": "renders/armor/seraphim_armor/seraphim_armor_right.png",
+        "transparent": "renders/armor/seraphim_armor/seraphim_armor_transparent.png",
+        "uv": "renders/armor/seraphim_armor/seraphim_armor_uv.png",
+        "piece_helmet": "renders/armor/seraphim_armor/pieces/seraphim_armor_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/seraphim_armor/pieces/seraphim_armor_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/seraphim_armor/pieces/seraphim_armor_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/seraphim_armor/pieces/seraphim_armor_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "umbrakin_armor",
+      "domain": "Domain D (Armor 3D)",
+      "category": "armor_3d",
+      "cuboids": 4,
+      "triangles": 576,
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; 3D armor renders in inventory/hand",
+      "visual_qa_score": 94,
+      "tech_qa_status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+      "blend": "blender/armor/umbrakin_armor_r1.blend",
+      "atlas": "textures/armor/umbrakin_armor.png",
+      "renders": {
+        "three_quarter": "renders/armor/umbrakin_armor/umbrakin_armor_three_quarter.png",
+        "equipped": "renders/armor/umbrakin_armor/umbrakin_armor_equipped.png",
+        "front": "renders/armor/umbrakin_armor/umbrakin_armor_front.png",
+        "back": "renders/armor/umbrakin_armor/umbrakin_armor_back.png",
+        "left": "renders/armor/umbrakin_armor/umbrakin_armor_left.png",
+        "right": "renders/armor/umbrakin_armor/umbrakin_armor_right.png",
+        "transparent": "renders/armor/umbrakin_armor/umbrakin_armor_transparent.png",
+        "uv": "renders/armor/umbrakin_armor/umbrakin_armor_uv.png",
+        "piece_helmet": "renders/armor/umbrakin_armor/pieces/umbrakin_armor_helmet_three_quarter.png",
+        "piece_chestplate": "renders/armor/umbrakin_armor/pieces/umbrakin_armor_chestplate_three_quarter.png",
+        "piece_leggings": "renders/armor/umbrakin_armor/pieces/umbrakin_armor_leggings_three_quarter.png",
+        "piece_boots": "renders/armor/umbrakin_armor/pieces/umbrakin_armor_boots_three_quarter.png"
+      }
+    },
+    {
+      "id": "_domain_e_unblocked_sheet",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/_domain_e_unblocked_sheet.png"
+      }
+    },
+    {
+      "id": "tab_FORGE_CRAFT_active",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_FORGE_CRAFT_active.png"
+      }
+    },
+    {
+      "id": "tab_FORGE_CRAFT_inactive",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_FORGE_CRAFT_inactive.png"
+      }
+    },
+    {
+      "id": "tab_REPAIR_active",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_REPAIR_active.png"
+      }
+    },
+    {
+      "id": "tab_REPAIR_inactive",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_REPAIR_inactive.png"
+      }
+    },
+    {
+      "id": "tab_RUNE_INFUSION_active",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_RUNE_INFUSION_active.png"
+      }
+    },
+    {
+      "id": "tab_RUNE_INFUSION_inactive",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_RUNE_INFUSION_inactive.png"
+      }
+    },
+    {
+      "id": "tab_SOCKET_REPAIR_active",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_SOCKET_REPAIR_active.png"
+      }
+    },
+    {
+      "id": "tab_SOCKET_REPAIR_inactive",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_SOCKET_REPAIR_inactive.png"
+      }
+    },
+    {
+      "id": "tab_STONE_FUSION_active",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_STONE_FUSION_active.png"
+      }
+    },
+    {
+      "id": "tab_STONE_FUSION_inactive",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_STONE_FUSION_inactive.png"
+      }
+    },
+    {
+      "id": "tab_TIER_UPGRADE_active",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_TIER_UPGRADE_active.png"
+      }
+    },
+    {
+      "id": "tab_TIER_UPGRADE_inactive",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/blacksmith_tabs/tab_TIER_UPGRADE_inactive.png"
+      }
+    },
+    {
+      "id": "vis_bar_hp",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_bar_hp.png"
+      }
+    },
+    {
+      "id": "vis_bar_mp",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_bar_mp.png"
+      }
+    },
+    {
+      "id": "vis_bar_poise",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_bar_poise.png"
+      }
+    },
+    {
+      "id": "vis_bar_sta",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_bar_sta.png"
+      }
+    },
+    {
+      "id": "vis_btn_primary",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_btn_primary.png"
+      }
+    },
+    {
+      "id": "vis_btn_secondary",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_btn_secondary.png"
+      }
+    },
+    {
+      "id": "vis_divider_bronze",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_divider_bronze.png"
+      }
+    },
+    {
+      "id": "vis_header_bar",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_header_bar.png"
+      }
+    },
+    {
+      "id": "vis_slot_bronze",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_slot_bronze.png"
+      }
+    },
+    {
+      "id": "vis_slot_selected",
+      "domain": "Domain E (UI Components)",
+      "category": "ui_components",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 92,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "sprite": "textures/ui/components/vis_slot_selected.png"
+      }
+    },
+    {
+      "id": "_skills_and_overlays_sheet",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/_skills_and_overlays_sheet.png"
+      }
+    },
+    {
+      "id": "arcane_bolt",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/arcane_bolt.png"
+      }
+    },
+    {
+      "id": "arcane_shield",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/arcane_shield.png"
+      }
+    },
+    {
+      "id": "basic_arcanist",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/basic_arcanist.png"
+      }
+    },
+    {
+      "id": "basic_ranger",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/basic_ranger.png"
+      }
+    },
+    {
+      "id": "basic_vanguard",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/basic_vanguard.png"
+      }
+    },
+    {
+      "id": "basic_warden",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/basic_warden.png"
+      }
+    },
+    {
+      "id": "celestial_blessing",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/celestial_blessing.png"
+      }
+    },
+    {
+      "id": "counter_stance",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/counter_stance.png"
+      }
+    },
+    {
+      "id": "divine_sanctuary",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/divine_sanctuary.png"
+      }
+    },
+    {
+      "id": "dragon_roar",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/dragon_roar.png"
+      }
+    },
+    {
+      "id": "elven_focus",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/elven_focus.png"
+      }
+    },
+    {
+      "id": "flame_burst",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/flame_burst.png"
+      }
+    },
+    {
+      "id": "frost_nova",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/frost_nova.png"
+      }
+    },
+    {
+      "id": "guardian_bond",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/guardian_bond.png"
+      }
+    },
+    {
+      "id": "healing_light",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/healing_light.png"
+      }
+    },
+    {
+      "id": "heavy_strike",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/heavy_strike.png"
+      }
+    },
+    {
+      "id": "human_resolve",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/human_resolve.png"
+      }
+    },
+    {
+      "id": "hunter_trap",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/hunter_trap.png"
+      }
+    },
+    {
+      "id": "iron_wall",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/iron_wall.png"
+      }
+    },
+    {
+      "id": "meteor_fall",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/meteor_fall.png"
+      }
+    },
+    {
+      "id": "mountain_stance",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/mountain_stance.png"
+      }
+    },
+    {
+      "id": "CASTING",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/overlays/CASTING.png"
+      }
+    },
+    {
+      "id": "COOLDOWN",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/overlays/COOLDOWN.png"
+      }
+    },
+    {
+      "id": "DISABLED",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/overlays/DISABLED.png"
+      }
+    },
+    {
+      "id": "INSUFFICIENT_RESOURCE",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/overlays/INSUFFICIENT_RESOURCE.png"
+      }
+    },
+    {
+      "id": "READY",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/overlays/READY.png"
+      }
+    },
+    {
+      "id": "SELECTED",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/overlays/SELECTED.png"
+      }
+    },
+    {
+      "id": "ULTIMATE_READY",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/overlays/ULTIMATE_READY.png"
+      }
+    },
+    {
+      "id": "precise_shot",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/precise_shot.png"
+      }
+    },
+    {
+      "id": "predator_instinct",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/predator_instinct.png"
+      }
+    },
+    {
+      "id": "purifying_wave",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/purifying_wave.png"
+      }
+    },
+    {
+      "id": "rain_of_arrows",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/rain_of_arrows.png"
+      }
+    },
+    {
+      "id": "rapid_volley",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/rapid_volley.png"
+      }
+    },
+    {
+      "id": "sacred_shield",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/sacred_shield.png"
+      }
+    },
+    {
+      "id": "shadow_step",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/shadow_step.png"
+      }
+    },
+    {
+      "id": "shield_bash",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/shield_bash.png"
+      }
+    },
+    {
+      "id": "unbreakable",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/unbreakable.png"
+      }
+    },
+    {
+      "id": "veil_of_shadow",
+      "domain": "Domain F (Skill Icons & Overlays)",
+      "category": "skill_icons",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 95,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "icon": "textures/skills/veil_of_shadow.png"
+      }
+    },
+    {
+      "id": "cat_AMULET",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_AMULET.png"
+      }
+    },
+    {
+      "id": "cat_BOOTS",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_BOOTS.png"
+      }
+    },
+    {
+      "id": "cat_CHESTPLATE",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_CHESTPLATE.png"
+      }
+    },
+    {
+      "id": "cat_ENHANCEMENT_STONE",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_ENHANCEMENT_STONE.png"
+      }
+    },
+    {
+      "id": "cat_HELMET",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_HELMET.png"
+      }
+    },
+    {
+      "id": "cat_LEGGINGS",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_LEGGINGS.png"
+      }
+    },
+    {
+      "id": "cat_MATERIAL",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_MATERIAL.png"
+      }
+    },
+    {
+      "id": "cat_RING",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_RING.png"
+      }
+    },
+    {
+      "id": "cat_RUNE",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_RUNE.png"
+      }
+    },
+    {
+      "id": "cat_SKILL_ICON",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_SKILL_ICON.png"
+      }
+    },
+    {
+      "id": "cat_WEAPON",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/cat_WEAPON.png"
+      }
+    },
+    {
+      "id": "item_comparison_preview",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/item_comparison_preview.png"
+      }
+    },
+    {
+      "id": "item_comparison_stacked",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/item_comparison_stacked.png"
+      }
+    },
+    {
+      "id": "mode_compact_vs_detailed",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/mode_compact_vs_detailed.png"
+      }
+    },
+    {
+      "id": "rarity_COMMON",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/rarity_COMMON.png"
+      }
+    },
+    {
+      "id": "rarity_EPIC",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/rarity_EPIC.png"
+      }
+    },
+    {
+      "id": "rarity_LEGENDARY",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/rarity_LEGENDARY.png"
+      }
+    },
+    {
+      "id": "rarity_MYTHIC",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/rarity_MYTHIC.png"
+      }
+    },
+    {
+      "id": "rarity_RARE",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/rarity_RARE.png"
+      }
+    },
+    {
+      "id": "rarity_UNCOMMON",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/rarity_UNCOMMON.png"
+      }
+    },
+    {
+      "id": "socket_BROKEN",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/socket_BROKEN.png"
+      }
+    },
+    {
+      "id": "socket_EMPTY",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/socket_EMPTY.png"
+      }
+    },
+    {
+      "id": "socket_INFUSED",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/socket_INFUSED.png"
+      }
+    },
+    {
+      "id": "socket_LOCKED",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/socket_LOCKED.png"
+      }
+    },
+    {
+      "id": "socket_states_4",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/socket_states_4.png"
+      }
+    },
+    {
+      "id": "state_broken",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/state_broken.png"
+      }
+    },
+    {
+      "id": "state_class_restricted",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/state_class_restricted.png"
+      }
+    },
+    {
+      "id": "state_equipped",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/state_equipped.png"
+      }
+    },
+    {
+      "id": "tier_T1",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tier_T1.png"
+      }
+    },
+    {
+      "id": "tier_T2",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tier_T2.png"
+      }
+    },
+    {
+      "id": "tier_T3",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tier_T3.png"
+      }
+    },
+    {
+      "id": "tier_T4",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tier_T4.png"
+      }
+    },
+    {
+      "id": "tier_T5",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tier_T5.png"
+      }
+    },
+    {
+      "id": "tier_T6",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tier_T6.png"
+      }
+    },
+    {
+      "id": "tier_T7",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tier_T7.png"
+      }
+    },
+    {
+      "id": "tooltip_categories_11_sheet",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tooltip_categories_11_sheet.png"
+      }
+    },
+    {
+      "id": "tooltip_rarities_6_sheet",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tooltip_rarities_6_sheet.png"
+      }
+    },
+    {
+      "id": "tooltip_tiers_t1_t7_sheet",
+      "domain": "VIS-10 (Antique Bronze Tooltips)",
+      "category": "tooltips",
+      "qa_status": "INTERNAL_QA_PASSED",
+      "acceptance_status": "AWAITING_OWNER_ACCEPTANCE",
+      "client_status": "CLIENT_TEST_PENDING",
+      "visual_qa_score": 98,
+      "tech_qa_status": "EXPORT_STATIC_VALIDATED",
+      "renders": {
+        "tooltip": "textures/tooltips/tooltip_tiers_t1_t7_sheet.png"
+      }
+    },
+    {
+      "id": "VREF-HUD-BRONZE_full_layout",
+      "domain": "Domain E (UI HUD)",
+      "category": "blocked",
+      "qa_status": "BLOCKED",
+      "acceptance_status": "BLOCKED",
+      "client_status": "BLOCKED",
+      "reason": "VREF-HUD-BRONZE reference image MISSING_BLOCKED from Drive and .user_uploaded/*.zip (#39, DOMAIN_E_STATUS.json)",
+      "renders": {}
+    },
+    {
+      "id": "VREF-BLACKSMITH-BRONZE_full_layout",
+      "domain": "Domain E (Blacksmith GUI)",
+      "category": "blocked",
+      "qa_status": "BLOCKED",
+      "acceptance_status": "BLOCKED",
+      "client_status": "BLOCKED",
+      "reason": "VREF-BLACKSMITH-BRONZE reference image MISSING_BLOCKED from Drive and .user_uploaded/*.zip (#39, DOMAIN_E_STATUS.json)",
+      "renders": {}
+    }
+  ],
+  "revision": "R2",
+  "r2_summary": {
+    "weapon_matrix_588": {
+      "PRODUCED_3D_MODEL": 96,
+      "MODULAR_REUSABLE_VARIANT": 492,
+      "MISSING_GEOMETRY_LINE": 0,
+      "MISSING_CONCEPT": 0
+    },
+    "armor_matrix_392": {
+      "PRODUCED_3D_ARMOR_SET": 16,
+      "CONCEPT_APPROVED_MISSING_3D_VARIANT": 321,
+      "MASTER_SHEET_ONLY_MISSING_ACB02_AND_3D": 55
+    },
+    "characters_r2": 14,
+    "armor_r2_sets": 16,
+    "armor_male_female_equipped_verified": 16,
+    "blacksmith_primary_tabs": 6,
+    "tooltip_pngs": 41,
+    "r2_defects_closed": 11,
+    "blocked_layouts": [
+      "VREF-HUD-BRONZE",
+      "VREF-BLACKSMITH-BRONZE"
+    ]
+  }
+}

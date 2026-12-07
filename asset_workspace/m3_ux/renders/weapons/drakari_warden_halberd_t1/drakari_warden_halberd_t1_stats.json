@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 96,
+  "total_faces": 72,
+  "total_triangles": 144,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "drakari_warden_halberd_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\drakari_warden_halberd_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.23136,
+      0.39112,
+      -0.2495
+    ],
+    "max": [
+      0.92138,
+      0.60887,
+      1.8745
+    ],
+    "dimensions": [
+      0.69001,
+      0.21775,
+      2.124
+    ]
+  },
+  "bounding_box_px": [
+    11.04,
+    3.484,
+    33.984
+  ],
+  "objects": [
+    {
+      "name": "drakari_warden_halberd_t1_Base",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.48338,
+        0.1865,
+        1.8115
+      ]
+    },
+    {
+      "name": "drakari_warden_halberd_t1_Trim",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.69001,
+        0.124,
+        1.79588
+      ]
+    },
+    {
+      "name": "drakari_warden_halberd_t1_Attachments",
+      "vertices": 16,
+      "faces": 12,
+      "triangles": 24,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.09275,
+        0.21775,
+        0.5615
+      ]
+    }
+  ],
+  "weapon_id": "drakari_warden_halberd_t1",
+  "race": "drakari",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 12
+}

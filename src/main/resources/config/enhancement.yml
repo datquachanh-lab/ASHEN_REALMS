@@ -1,0 +1,73 @@
+schema-version: 1
+
+# ==============================================================================
+# ASHEN REALMS: Milestone 3 Enhancement, Stone Fusion, Repair & Rune Config
+# Locked: M3-Q02=A (no +0..+10; 5:1 Stone Fusion), M3-Q03=B (Tier T1..T7 + Pity)
+# All numeric economy defaults (rates, stone costs, gold costs, pity thresholds):
+# PROPOSED / PENDING_OWNER
+# ==============================================================================
+
+tier-upgrades:
+  - from: T1
+    to: T2
+    stone-tier: T1
+    stone-cost: 2 # PROPOSED / PENDING_OWNER
+    gold-cost: 200 # PROPOSED / PENDING_OWNER
+    success-rate: 0.85 # PROPOSED / PENDING_OWNER
+    pity-threshold: 3 # PROPOSED / PENDING_OWNER
+
+  - from: T2
+    to: T3
+    stone-tier: T2
+    stone-cost: 3 # PROPOSED / PENDING_OWNER
+    gold-cost: 400 # PROPOSED / PENDING_OWNER
+    success-rate: 0.70 # PROPOSED / PENDING_OWNER
+    pity-threshold: 4 # PROPOSED / PENDING_OWNER
+
+  - from: T3
+    to: T4
+    stone-tier: T3
+    stone-cost: 4 # PROPOSED / PENDING_OWNER
+    gold-cost: 800 # PROPOSED / PENDING_OWNER
+    success-rate: 0.55 # PROPOSED / PENDING_OWNER
+    pity-threshold: 5 # PROPOSED / PENDING_OWNER
+
+  - from: T4
+    to: T5
+    stone-tier: T4
+    stone-cost: 5 # PROPOSED / PENDING_OWNER
+    gold-cost: 1500 # PROPOSED / PENDING_OWNER
+    success-rate: 0.40 # PROPOSED / PENDING_OWNER
+    pity-threshold: 6 # PROPOSED / PENDING_OWNER
+
+  - from: T5
+    to: T6
+    stone-tier: T5
+    stone-cost: 6 # PROPOSED / PENDING_OWNER
+    gold-cost: 3000 # PROPOSED / PENDING_OWNER
+    success-rate: 0.25 # PROPOSED / PENDING_OWNER
+    pity-threshold: 8 # PROPOSED / PENDING_OWNER
+
+  - from: T6
+    to: T7
+    stone-tier: T6
+    stone-cost: 8 # PROPOSED / PENDING_OWNER
+    gold-cost: 6000 # PROPOSED / PENDING_OWNER
+    success-rate: 0.15 # PROPOSED / PENDING_OWNER
+    pity-threshold: 10 # PROPOSED / PENDING_OWNER
+
+stone-fusion:
+  ratio: 5 # LOCKED M3-Q02=A (5:1)
+  gold-cost: 100 # PROPOSED / PENDING_OWNER
+  max-tier: T7
+
+repair:
+  base-gold-cost: 10 # PROPOSED / PENDING_OWNER
+  gold-per-durability: 2 # PROPOSED / PENDING_OWNER
+
+rune-infusion:
+  unlock-socket-gold-cost: 250 # PROPOSED / PENDING_OWNER
+  infusion-gold-cost: 300 # PROPOSED / PENDING_OWNER
+  infusion-success-rate: 0.75 # PROPOSED / PENDING_OWNER
+  repair-broken-socket-gold-cost: 500 # PROPOSED / PENDING_OWNER
+  broken-socket-on-fail: true # PROPOSED / PENDING_OWNER

@@ -1,0 +1,457 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R3_HOTFIX_01",
+  "artifact_type": "R3_DEFECT_REGISTER",
+  "auditor": "AGENT-01+AGENT-08 (r3-root-cause) + AGENT-12 (r3h-docs-auditor)",
+  "generated_at": "2026-12-07T01:13:00+07:00",
+  "taxonomy": {
+    "A": "Artistic",
+    "B": "Export",
+    "C": "Resource Pack mapping",
+    "D": "Client presentation",
+    "E": "Vanilla limit",
+    "F": "Test command",
+    "G": "QA assumption"
+  },
+  "summary": {
+    "total_defects": 14,
+    "critical": 8,
+    "high": 6,
+    "by_category": {
+      "A": 4,
+      "B": 2,
+      "C": 2,
+      "D": 2,
+      "E": 1,
+      "F": 2,
+      "G": 1
+    }
+  },
+  "defects": [
+    {
+      "id": "R3-DEF-001",
+      "severity": "CRITICAL",
+      "primary_category": "B",
+      "secondary_categories": [
+        "D"
+      ],
+      "title": "Oversized weapon model bounds (~30-34u) with 0.68 firstperson_righthand scale",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t1.json",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t7.json",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/weapon/*.json"
+      ],
+      "measured_evidence": {
+        "human_vanguard_t1_y_range": [
+          -4.0,
+          26.25
+        ],
+        "human_vanguard_t1_y_span": 30.25,
+        "human_vanguard_t7_y_range": [
+          -4.75,
+          28.5
+        ],
+        "human_vanguard_t7_y_span": 33.25,
+        "firstperson_righthand_scale": [
+          0.68,
+          0.68,
+          0.68
+        ],
+        "thirdperson_righthand_scale": [
+          0.85,
+          0.85,
+          0.85
+        ],
+        "weapons_exceeding_16u_box": "96/131",
+        "max_span_across_weapons": 34.0,
+        "armor_exceeding_16u_box": "16/64 (max_span=25.25)"
+      },
+      "client_impact": "Weapons appear massive in first-person and third-person hand, clipping camera/HUD space.",
+      "r3_resolution_status": "FIXED_IN_PILOT (9/9 R3 pilot weapons calibrated [0.36..0.40]; non-pilot R2 weapons remain unremediated)"
+    },
+    {
+      "id": "R3-DEF-002",
+      "severity": "CRITICAL",
+      "primary_category": "A",
+      "secondary_categories": [
+        "B",
+        "D"
+      ],
+      "title": "Uniform 4x4 UV swatch mapping on 8-swatch striped 64x64 weapon/armor atlases",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t1.json",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/item/weapon/human_vanguard_t1.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/item/weapon/human_vanguard_t7.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/armor/human_vanguard_t1_helmet.json"
+      ],
+      "measured_evidence": {
+        "human_vanguard_t1_unique_uvs": 5,
+        "uv_swatch_list": [
+          [
+            0,
+            0,
+            4,
+            4
+          ],
+          [
+            0,
+            4,
+            4,
+            8
+          ],
+          [
+            4,
+            0,
+            8,
+            4
+          ],
+          [
+            8,
+            0,
+            12,
+            4
+          ],
+          [
+            12,
+            0,
+            16,
+            4
+          ]
+        ],
+        "weapons_using_only_4x4_swatches": "103/131",
+        "atlas_size": "64x64",
+        "non_trivial_16x16_blocks": "8/16 (bottom 32x64 half is solid 1-color fill)",
+        "unique_rgba_in_t1_atlas": 25
+      },
+      "client_impact": "Every cuboid face samples a repetitive 4-color striped swatch instead of per-face pixel art (no fuller, bevel, rune, or woodgrain detail), looking flat and plastic in-game.",
+      "r3_resolution_status": "FIXED_IN_PILOT (9/9 R3 pilot weapons + 8/8 T1/T7 armor pieces use 128x128 bespoke atlases; non-pilot R2 weapons remain unremediated)"
+    },
+    {
+      "id": "R3-DEF-003",
+      "severity": "CRITICAL",
+      "primary_category": "C",
+      "secondary_categories": [
+        "D"
+      ],
+      "title": "64x32 worn humanoid armor textures are 100% opaque with zero alpha=0 face cutout",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid/human_vanguard_t1.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid/human_vanguard_t7.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid/*.png"
+      ],
+      "measured_evidence": {
+        "dimensions": "64x32",
+        "alpha0_pixels_total": "0/2048",
+        "face_cutout_region_8_8_to_16_16_alpha0_count": "0/64",
+        "face_cutout_min_alpha": 255,
+        "affected_humanoid_textures": "16/16"
+      },
+      "client_impact": "Helmet layer completely covers the player's face/eyes with solid opaque pixels when worn.",
+      "r3_resolution_status": "FIXED_ALL_16_SETS (16/16 humanoid/ 64x32 textures verified alpha=0 at (8,8)-(16,16) in prototype_pack_r3)"
+    },
+    {
+      "id": "R3-DEF-004",
+      "severity": "HIGH",
+      "primary_category": "A",
+      "secondary_categories": [
+        "C"
+      ],
+      "title": "Worn humanoid armor 64x32 textures use crude 5-color flat biped grid",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid/human_vanguard_t1.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid/human_vanguard_t7.png"
+      ],
+      "measured_evidence": {
+        "unique_rgba_colors": 5,
+        "head_front_unique_rgba": 2,
+        "body_front_unique_rgba": 2,
+        "leg_front_unique_rgba": 2,
+        "arm_front_unique_rgba": 2
+      },
+      "client_impact": "Worn armor looks like unshaded flat blocks with misaligned/primitive 2-color biped regions.",
+      "r3_resolution_status": "FIXED_IN_PILOT (human_vanguard_t1 & t7 64x32 hand-painted with armor relief & Hat-layer crest)"
+    },
+    {
+      "id": "R3-DEF-005",
+      "severity": "CRITICAL",
+      "primary_category": "B",
+      "secondary_categories": [
+        "A"
+      ],
+      "title": "Zero visual differentiation between T1 and T7 worn armor textures",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid/human_vanguard_t1.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid/human_vanguard_t7.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid_leggings/human_vanguard_t1.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/entity/equipment/humanoid_leggings/human_vanguard_t7.png"
+      ],
+      "measured_evidence": {
+        "humanoid_t1_vs_t7_diff_pixels": "0/2048",
+        "humanoid_sha256_prefix": "ec93b9ce7f20b5e6",
+        "humanoid_leggings_t1_vs_t7_diff_pixels": "0/2048"
+      },
+      "client_impact": "Equipping T7 Sovereign armor renders the exact same worn texture as T1 starter armor.",
+      "r3_resolution_status": "FIXED_IN_PILOT (human_vanguard_t1 steel/navy vs t7 sovereign gold/azure runes verified)"
+    },
+    {
+      "id": "R3-DEF-006",
+      "severity": "HIGH",
+      "primary_category": "E",
+      "secondary_categories": [
+        "D"
+      ],
+      "title": "Vanilla 1.21.4 equippable system renders 2D 64x32 worn layers instead of 3D voxel armor",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/equipment/human_vanguard_t1.json",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/equipment/*.json"
+      ],
+      "measured_evidence": {
+        "equipment_layers_defined": [
+          "humanoid",
+          "humanoid_leggings"
+        ],
+        "bettermodel_status": "UNAPPROVED"
+      },
+      "client_impact": "3D voxel armor geometry only appears in inventory/hand; worn player entity relies entirely on 64x32 2D textures, amplifying defects R3-DEF-003..005.",
+      "r3_resolution_status": "MITIGATED_VANILLA_LIMIT (Documented CLIENT_LIMITATION; BetterModel UNAPPROVED; Architecture research complete)"
+    },
+    {
+      "id": "R3-DEF-007",
+      "severity": "CRITICAL",
+      "primary_category": "C",
+      "secondary_categories": [
+        "B",
+        "D"
+      ],
+      "title": "Missing models/item/character/ and items/character/ in resource pack",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/items/"
+      ],
+      "measured_evidence": {
+        "models_item_subdirs": [
+          "armor",
+          "skill",
+          "weapon"
+        ],
+        "items_subdirs": [
+          "armor",
+          "skill",
+          "weapon"
+        ],
+        "character_folder_present": false,
+        "blender_character_r2_models": 14
+      },
+      "client_impact": "Any character item_model reference (ashen:character/*) renders as a black-magenta missing model checkerboard in client.",
+      "r3_resolution_status": "FIXED_ALL_14 (14/14 STATIC_DISPLAY_ONLY items/models/textures exported in prototype_pack_r3)"
+    },
+    {
+      "id": "R3-DEF-008",
+      "severity": "HIGH",
+      "primary_category": "A",
+      "secondary_categories": [
+        "D"
+      ],
+      "title": "Skill icons are 32x32 opaque framed squares with simplistic flat line art",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/item/skill/arcane_bolt.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/item/skill/*.png",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/skill/arcane_bolt.json"
+      ],
+      "measured_evidence": {
+        "dimensions": "32x32",
+        "arcane_bolt_alpha0_pixels": "0/1024",
+        "arcane_bolt_unique_rgba": 8,
+        "skill_icons_with_zero_transparency": "31/31",
+        "model_parent": "minecraft:item/generated"
+      },
+      "client_impact": "Skill icons render as boxy opaque dark-brown/purple tiles with minimal diagonal line shapes instead of crisp transparent-background RPG icons.",
+      "r3_resolution_status": "FIXED_ALL_31 (31/31 64x64 painterly skill icons + 7 overlays exported in prototype_pack_r3)"
+    },
+    {
+      "id": "R3-DEF-009",
+      "severity": "HIGH",
+      "primary_category": "F",
+      "secondary_categories": [
+        "D"
+      ],
+      "title": "CLIENT_GIVE_COMMANDS.txt omits minecraft:attribute_modifiers suppression",
+      "affected_paths": [
+        "asset_workspace/m3_ux/exports/CLIENT_GIVE_COMMANDS.txt"
+      ],
+      "measured_evidence": {
+        "total_give_commands": 58,
+        "commands_with_attribute_modifiers_hidden": 0
+      },
+      "client_impact": "Vanilla 1.21.4 green/blue base item attributes (+6 Attack Damage, +1.6 Attack Speed, +2 Armor) leak onto custom RPG tooltips.",
+      "r3_resolution_status": "FIXED_IN_R3_COMMANDS (attribute_modifiers={modifiers:[],show_in_tooltip:false} applied on isolated mock /give & datapack)"
+    },
+    {
+      "id": "R3-DEF-010",
+      "severity": "HIGH",
+      "primary_category": "F",
+      "secondary_categories": [
+        "D"
+      ],
+      "title": "CLIENT_GIVE_COMMANDS.txt uses English prototype mock lore and omits armor lore",
+      "affected_paths": [
+        "asset_workspace/m3_ux/exports/CLIENT_GIVE_COMMANDS.txt"
+      ],
+      "measured_evidence": {
+        "weapon_commands_mock_lore": "13/13 ('ASHEN REALMS M3-UX-S0 Prototype')",
+        "armor_commands_missing_lore": "40/40",
+        "line_71_mock_english_stats": "Tier 7 • Vanguard • Legendary / Physical Damage: +142 (+18)"
+      },
+      "client_impact": "In-client test items display placeholder English text or bare names instead of production-aligned RPG tooltips.",
+      "r3_resolution_status": "FIXED_IN_R3_COMMANDS (Vietnamese [DỮ LIỆU MÔ PHỎNG] lore across 30 tooltip specs; 0 invented RPG fields)"
+    },
+    {
+      "id": "R3-DEF-011",
+      "severity": "CRITICAL",
+      "primary_category": "D",
+      "secondary_categories": [
+        "B"
+      ],
+      "title": "First-person and GUI item display transforms uncalibrated for oversized bounds",
+      "affected_paths": [
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/weapon/human_vanguard_t1.json",
+        "asset_workspace/m3_ux/prototype_pack/assets/ashen/models/item/armor/human_vanguard_t1_helmet.json"
+      ],
+      "measured_evidence": {
+        "weapon_t1_firstperson_scale": [
+          0.68,
+          0.68,
+          0.68
+        ],
+        "weapon_t1_gui_scale": [
+          0.75,
+          0.75,
+          0.75
+        ],
+        "weapon_t1_y_span": 30.25,
+        "armor_helmet_max_span": 25.25
+      },
+      "client_impact": "Items exceed normal 16x16x16 viewport framing in hand and inventory slots.",
+      "r3_resolution_status": "FIXED_IN_PILOT (9/9 R3 pilot weapons + 8/8 armor pilot pieces calibrated; verified via 1280x720 fp_preview.png)"
+    },
+    {
+      "id": "R3-DEF-012",
+      "severity": "CRITICAL",
+      "primary_category": "G",
+      "secondary_categories": [
+        "D"
+      ],
+      "title": "R2 QA scored Blender studio renders (90+) and static JSON schema without live client visual verification",
+      "affected_paths": [
+        "design_workspace/M3_UX_COMPLETION/M3_UX_43_INDEPENDENT_VISUAL_QA_REPORT.md",
+        "design_workspace/M3_UX_COMPLETION/M3_UX_44_TECHNICAL_QA_AND_EXPORT_REPORT.md",
+        "asset_workspace/m3_ux/manifests/qa_results.json",
+        "asset_workspace/m3_ux/manifests/final_audit_report_r2.json"
+      ],
+      "measured_evidence": {
+        "r2_visual_qa_scores": {
+          "weapons_avg": 92,
+          "characters_avg": 93,
+          "armor_avg": 92,
+          "skills_score": 95
+        },
+        "client_test_state_at_r2_pass": "CLIENT_TEST_PENDING",
+        "unchecked_client_failure_modes": [
+          "first-person weapon scale vs 30-34u model span",
+          "4x4 UV swatch repetition on 64x64 striped atlas",
+          "64x32 worn armor alpha=0 face cutout and T1==T7 parity",
+          "missing models/item/character/ folder",
+          "32x32 skill icon alpha=0 background",
+          "attribute_modifiers tooltip leakage in /give commands"
+        ]
+      },
+      "client_impact": "False-positive INTERNAL_AUDIT_PASS (92-95/100) failed to predict immediate Owner rejection in Minecraft 1.21.4.",
+      "r3_resolution_status": "PROCESS_FIXED_CLIENT_PENDING (R3 gated on fp_preview, vanilla biped worn preview, pixel/alpha/bounds assertions; live MC 1.21.4 CLIENT_TEST_PENDING)"
+    },
+    {
+      "id": "R3-DEF-013",
+      "severity": "CRITICAL",
+      "primary_category": "F",
+      "secondary_categories": [
+        "B"
+      ],
+      "title": "R3 test datapack failed to load 5/7 functions on line 3 due to unquoted SNBT objects in MC 1.21.4",
+      "affected_paths": [
+        "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK.zip",
+        "R3_CLIENT_TEST_COMMANDS.txt"
+      ],
+      "measured_evidence": {
+        "client_log": "C:/Users/Admin/AppData/Roaming/.minecraft/logs/latest.log",
+        "failed_functions": [
+          "ashen_r3:armor",
+          "ashen_r3:characters",
+          "ashen_r3:skills",
+          "ashen_r3:tooltips_all",
+          "ashen_r3:weapons"
+        ],
+        "error_message": "Whilst parsing command on line 3: Thành phần 'minecraft:custom_name' không đúng định dạng: 'Not a string'",
+        "parser_report": "asset_workspace/m3_ux/r3/manifests/R3_DATAPACK_PARSER_ERROR_REPORT.json"
+      },
+      "client_impact": "5/7 datapack functions failed to register on /reload, preventing live testing of weapons, armor, characters, skills, and tooltips.",
+      "r3_resolution_status": "FIXED_IN_HOTFIX_01 (8/8 functions verified loaded & executed with 0 parse errors in Paper 1.21.4 headless sandbox; R3_HOTFIX01_PARSER_LOG.txt)"
+    },
+    {
+      "id": "R3-DEF-014",
+      "severity": "HIGH",
+      "primary_category": "A",
+      "secondary_categories": [
+        "D"
+      ],
+      "title": "R3 seraphim_male flat black box face and coarse 64x64 character textures vs VREF-UI-MAIN",
+      "affected_paths": [
+        "asset_workspace/m3_ux/r3/textures/characters_r3_1/*.png",
+        "asset_workspace/m3_ux/r3/blender/characters/*_r3_1.blend"
+      ],
+      "measured_evidence": {
+        "owner_screenshot": "media_1796579935125_cb1fe1a8.jpg",
+        "r3_1_texture_resolution": "128x128",
+        "character_static_render_qa": 92,
+        "character_artistic_qa": 72,
+        "remaining_gaps": [
+          "repeated square-panel filigree stamp on 128x128 armor tiles",
+          "missing capes/cloaks on Human, High Elf, Dwarf, Umbrakin and reduced 3D ear/horn/tail relief",
+          "color/motif divergences (seraphim_male golden-bronze hood vs ivory-white, dark brown halos, drakari_male yellow chest cross)"
+        ]
+      },
+      "client_impact": "R3 seraphim_male rendered with a flat black face and two yellow dots; R3.1 fixes the black face and upgrades all 14 characters to 128x128 but remains prototype-grade (72/100).",
+      "r3_resolution_status": "PARTIALLY_FIXED_IN_HOTFIX_01 (seraphim_male black face fixed; 14/14 upgraded to 128x128; CHARACTER_ARTISTIC_QA 72/100 CONDITIONAL_PASS; PENDING_OWNER_RETEST)"
+    }
+  ],
+  "hotfix_01_remediation_summary": {
+    "fixed_in_hotfix_01": [
+      "R3-DEF-013"
+    ],
+    "partially_fixed_in_hotfix_01": [
+      "R3-DEF-014"
+    ],
+    "live_client_retest": "PENDING_OWNER_RETEST"
+  },
+  "r3_remediation_summary": {
+    "fixed_across_full_pack": [
+      "R3-DEF-003",
+      "R3-DEF-007",
+      "R3-DEF-008",
+      "R3-DEF-009",
+      "R3-DEF-010"
+    ],
+    "fixed_in_pilot_scope": [
+      "R3-DEF-001",
+      "R3-DEF-002",
+      "R3-DEF-004",
+      "R3-DEF-005",
+      "R3-DEF-011"
+    ],
+    "mitigated_vanilla_limit": [
+      "R3-DEF-006"
+    ],
+    "process_remediated_client_pending": [
+      "R3-DEF-012"
+    ],
+    "live_client_verification": "CLIENT_TEST_PENDING"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "blender_version": "5.3.0",
+  "pipeline_revision": "R4",
+  "object_count": 11,
+  "total_vertices": 272,
+  "total_faces": 204,
+  "total_triangles": 408,
+  "textures": [
+    {
+      "name": "drakari_male_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\characters\\drakari_male_128.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      -0.54647,
+      -0.29647,
+      0.0004
+    ],
+    "max": [
+      0.54647,
+      0.8746,
+      2.40585
+    ],
+    "dimensions": [
+      1.09295,
+      1.17107,
+      2.40545
+    ]
+  },
+  "bounding_box_px": [
+    17.487,
+    18.737,
+    38.487
+  ],
+  "objects": [
+    {
+      "name": "Head",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.4992,
+        0.4992,
+        0.4992
+      ]
+    },
+    {
+      "name": "Torso",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.4992,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Arm_L",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Arm_R",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Leg_L",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Leg_R",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Head_Trim",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.5617,
+        0.57732,
+        0.6867
+      ]
+    },
+    {
+      "name": "Armor_Shared",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        1.09295,
+        0.3117,
+        1.63982
+      ]
+    },
+    {
+      "name": "Horn_L",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.13983,
+        0.40545,
+        0.38982
+      ]
+    },
+    {
+      "name": "Horn_R",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.13983,
+        0.40545,
+        0.38982
+      ]
+    },
+    {
+      "name": "Tail_01",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.5617,
+        0.7492,
+        0.82732
+      ]
+    }
+  ]
+}

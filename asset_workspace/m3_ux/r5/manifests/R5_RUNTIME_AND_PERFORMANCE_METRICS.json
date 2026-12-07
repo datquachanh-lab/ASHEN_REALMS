@@ -1,0 +1,95 @@
+{
+  "manifest_version": "1.0",
+  "milestone": "M3-UX-S0 R5",
+  "phase": "R5-3 Live BetterModel 2.2.0 Load, Pack Merge & Performance QA",
+  "timestamp_utc": "2026-12-06T20:09:00Z",
+  "sandbox": {
+    "path": ".runtime_sandbox/m3_ux_r5_bettermodel",
+    "bind_address": "127.0.0.1:25575",
+    "paper_version": "1.21.4-232-ver/1.21.4@12d8fe0 (Implementing API 1.21.4-R0.1-SNAPSHOT)",
+    "nms_version": "V1_21_R3",
+    "java_runtime": "OpenJDK 21.0.13.1+2-LTS",
+    "bettermodel_version": "2.2.0",
+    "other_plugins_count": 0
+  },
+  "models_loaded": {
+    "models_folder_count": 10,
+    "models_folder_files": [
+      "blue_wizard.bbmodel",
+      "demon_knight.bbmodel",
+      "human_male.bbmodel",
+      "human_male_vanguard_t1.bbmodel",
+      "human_male_vanguard_t7.bbmodel",
+      "human_vanguard_t1_armor.bbmodel",
+      "human_vanguard_t7_armor.bbmodel",
+      "seraphim_male.bbmodel",
+      "umbrakin_female.bbmodel",
+      "umbrakin_female_vanguard_t1.bbmodel"
+    ],
+    "players_folder_files": [
+      "steve.bbmodel"
+    ],
+    "players_folder_behavior": "Separate player-limb animation registry loaded from plugins/BetterModel/players/ (used by /bm play <limb> <animation> [loop_type]); entity/mob/armor models belong in plugins/BetterModel/models/ (used by /bm spawn, /bm disguise, /bm test).",
+    "load_errors": 0,
+    "build_zip_size_bytes": 3039947,
+    "build_zip_size_mb_reported": "2.899 MB",
+    "build_zip_entries": 6287
+  },
+  "performance_comparison": {
+    "baseline_2_default_models": {
+      "paper_done_seconds": 9.601,
+      "bettermodel_load_ms": 802,
+      "ram_working_set_mb": 1364.75,
+      "mspt_5s_avg_min_max": "0.9/0.2/5.6",
+      "mspt_10s_avg_min_max": "1.6/0.2/134.2",
+      "mspt_1m_avg_min_max": "0.3/0.2/134.2"
+    },
+    "r5_10_models_loaded": {
+      "paper_done_seconds": 14.543,
+      "bettermodel_load_ms": 1193,
+      "bm_reload_total_ms": 403,
+      "bm_reload_assets_ms": 134,
+      "bm_reload_packing_ms": 270,
+      "ram_working_set_at_done_mb": 1325.92,
+      "ram_working_set_after_cmds_mb": 1347.57,
+      "cpu_seconds_at_done": 48.4375,
+      "cpu_seconds_after_cmds": 53.859375,
+      "mspt_before_kill_5s_10s_1m": "0.6/0.2/6.6, 0.8/0.2/47.3, 0.4/0.2/222.3",
+      "mspt_after_kill_5s_10s_1m": "0.9/0.2/38.1, 0.9/0.2/47.3, 0.4/0.2/222.3",
+      "clean_shutdown_exit_code": 0
+    }
+  },
+  "command_verification": {
+    "console_supported": [
+      "bm reload -> Reload completed. (403ms), 10 of models are loaded successfully. (2.899 MB)",
+      "mspt -> 0.6/0.2/6.6 (5s) before cleanup, 0.9/0.2/38.1 (5s) after kill @e[type=!player]",
+      "kill @e[type=!player] -> Killed 13 entities"
+    ],
+    "player_only_note": "CommandsKt registers spawn, play, test, disguise, and undisguise with CommandContext<AudiencePlayer>, so they require an in-game Player sender (console invocation returns 'Incorrect argument for command')."
+  },
+  "log_excerpts": [
+    "[03:07:50 INFO]: [BetterModel] Plugin is loaded. (1,193 ms)",
+    "[03:07:50 INFO]: [BetterModel] Minecraft version: 1.21.4, NMS version: V1_21_R3",
+    "[03:07:50 INFO]: Done (14.543s)! For help, type \"help\"",
+    "[03:07:53 INFO]:  [!] Reload completed. (403ms)",
+    "[03:07:53 INFO]:  [!] Assets reload time - 134ms",
+    "[03:07:53 INFO]:  [!] Packing time - 270ms",
+    "[03:07:53 INFO]:  [!] 10 of models are loaded successfully. (2.899 MB)",
+    "[03:08:02 INFO]: ◴ 0.6/0.2/6.6, 0.8/0.2/47.3, 0.4/0.2/222.3",
+    "[03:08:04 INFO]: Killed 13 entities",
+    "[03:08:07 INFO]: [BetterModel] Disabling BetterModel v2.2.0"
+  ],
+  "merged_pack": {
+    "path": "ASHEN_REALMS_M3_UX_S0_R5_BETTERMODEL_PROTOTYPE_PACK.zip",
+    "size_bytes": 3739633,
+    "total_entries": 6540,
+    "bettermodel_entries": 6286,
+    "r4_entries": 253,
+    "collisions": 0,
+    "testzip_result": null,
+    "pack_format": 46,
+    "sha256": "fe43f6b91c62c541c177462446a7971317780f1c96979090af03bc3201799a7b",
+    "sha1": "8d2f7c7d372fab8980f79d2b2feb24f698ebf415"
+  },
+  "client_rendering_status": "MANUAL OWNER TEST REQUIRED (in-game client rendering & player-only /bm spawn, /bm disguise, /bm play verification)"
+}

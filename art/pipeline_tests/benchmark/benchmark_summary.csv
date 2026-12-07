@@ -1,0 +1,13 @@
+category,case_name,metric_1_name,metric_1_val,metric_2_name,metric_2_val,notes
+texture,16x16,png_bytes,1005,base64_bytes,1340,Measured RGBA PNG (zlib-9)
+texture,32x32,png_bytes,3644,base64_bytes,4860,Measured RGBA PNG (zlib-9)
+texture,64x64,png_bytes,14222,base64_bytes,18964,Measured RGBA PNG (zlib-9)
+texture,128x128,png_bytes,56525,base64_bytes,75368,Measured RGBA PNG (zlib-9)
+geometry,8_cuboids,bbmodel_bytes,9282,cuboids,8,Measured .bbmodel with 32x32 tex
+geometry,16_cuboids,bbmodel_bytes,13179,cuboids,16,Measured .bbmodel with 32x32 tex
+geometry,32_cuboids,bbmodel_bytes,20975,cuboids,32,Measured .bbmodel with 32x32 tex
+geometry,64_cuboids,bbmodel_bytes,36647,cuboids,64,Measured .bbmodel with 32x32 tex
+geometry,128_cuboids,bbmodel_bytes,68052,cuboids,128,Measured .bbmodel with 32x32 tex
+server_load,3_models_22_cuboids,bettermodel_load_ms,1102,build_zip_bytes,2676794,Paper 1.21.4 #232 -Xms512M -Xmx1024M
+server_load,8_models_270_cuboids,bettermodel_load_ms,1240,build_zip_bytes,2703939,Paper 1.21.4 #232 -Xms512M -Xmx1024M
+server_tps,baseline_3_models,tps_1m,20.0,tps_5m,20.0,Idle sandbox 127.0.0.1:25575

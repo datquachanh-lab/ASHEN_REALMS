@@ -1,0 +1,654 @@
+{
+  "work_package": "M3-UX-S0",
+  "owner": "AGENT-05 (ui-artist-r2)",
+  "defects_resolved": [
+    "DEF-R2-TTP-01",
+    "DEF-R2-TTP-02"
+  ],
+  "logical_viewports": {
+    "1280x720_scale_2": {
+      "screen": "1280x720",
+      "gui_scale": 2,
+      "logical_w": 640,
+      "logical_h": 360
+    },
+    "1280x720_scale_3": {
+      "screen": "1280x720",
+      "gui_scale": 3,
+      "logical_w": 426,
+      "logical_h": 240
+    },
+    "1280x720_scale_4": {
+      "screen": "1280x720",
+      "gui_scale": 4,
+      "logical_w": 320,
+      "logical_h": 180
+    },
+    "1920x1080_scale_2": {
+      "screen": "1920x1080",
+      "gui_scale": 2,
+      "logical_w": 960,
+      "logical_h": 540
+    },
+    "1920x1080_scale_3": {
+      "screen": "1920x1080",
+      "gui_scale": 3,
+      "logical_w": 640,
+      "logical_h": 360
+    },
+    "1920x1080_scale_4": {
+      "screen": "1920x1080",
+      "gui_scale": 4,
+      "logical_w": 480,
+      "logical_h": 270
+    }
+  },
+  "rendering_architecture_distinction": {
+    "static_png_mockups": {
+      "location": "asset_workspace/m3_ux/textures/tooltips/*.png",
+      "description": "Fixed-pixel design mockups and QA contact sheets. Standard 360px-wide mockups overflow 1280x720 @ Scale 4 (320x180) as literal unscaled images; compact_scale4_300px.png (296x144) provides a Scale-4-safe single-item mockup. item_comparison_stacked.png (370x410) is explicitly labeled OVERFLOW_DEMO_ONLY.",
+      "scale_safe_mockups": {
+        "single_item_scale_4_safe_1280x720": "compact_scale4_300px.png (296x144 <= 300x168)",
+        "comparison_scale_4_safe_1280x720": "item_comparison_compact_320x180.png (300x164 <= 300x168)",
+        "comparison_scale_3_safe_1280x720_and_scale_4_1920x1080": "item_comparison_paginated_420x230.png (416x224 <= 420x230)"
+      }
+    },
+    "vanilla_dynamic_lore_rendering": {
+      "location": "asset_workspace/m3_ux/prototype_pack/assets/ashen/textures/gui/sprites/tooltip/",
+      "sprites": [
+        "background.png (9-slice 48x48)",
+        "frame.png (9-slice 48x48)",
+        "bronze_background.png (9-slice 48x48)",
+        "bronze_frame.png (9-slice 48x48)",
+        "rarity_bar_*.png (32x4)",
+        "socket_*.png (16x16)"
+      ],
+      "description": "Minecraft 1.21.4 GuiGraphics dynamically sizes the 9-slice tooltip box to the rendered Component lore lines at the client's active GUI Scale. Runtime overflow is prevented by keeping lore lines <= 38 chars and using Compact/Paginated comparison modes at Scale 3/4."
+    }
+  },
+  "tooltip_png_count": 41,
+  "assets": [
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_AMULET.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_BOOTS.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_CHESTPLATE.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_ENHANCEMENT_STONE.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 122,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x122 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_HELMET.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_LEGGINGS.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_MATERIAL.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 122,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x122 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_RING.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_RUNE.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 122,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x122 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_SKILL_ICON.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 122,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x122 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/cat_WEAPON.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 166,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x166 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/compact_scale4_300px.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 296,
+      "height_px": 144,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "qa_status": "SCALE_SAFE_VERIFIED"
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/item_comparison_compact_320x180.png",
+      "kind": "comparison_mockup",
+      "width_px": 300,
+      "height_px": 164,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "qa_status": "SCALE_SAFE_VERIFIED"
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/item_comparison_paginated_420x230.png",
+      "kind": "comparison_mockup",
+      "width_px": 416,
+      "height_px": 224,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (416x224 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "qa_status": "SCALE_SAFE_VERIFIED"
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/item_comparison_preview.png",
+      "kind": "comparison_mockup",
+      "width_px": 720,
+      "height_px": 200,
+      "viewport_fit": {
+        "1280x720_scale_2": "OVERFLOW (720x200 > 640x360)",
+        "1280x720_scale_3": "OVERFLOW (720x200 > 426x240)",
+        "1280x720_scale_4": "OVERFLOW (720x200 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "OVERFLOW (720x200 > 640x360)",
+        "1920x1080_scale_4": "OVERFLOW (720x200 > 480x270)"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/item_comparison_stacked.png",
+      "kind": "comparison_mockup",
+      "width_px": 370,
+      "height_px": 410,
+      "viewport_fit": {
+        "1280x720_scale_2": "OVERFLOW (370x410 > 640x360)",
+        "1280x720_scale_3": "OVERFLOW (370x410 > 426x240)",
+        "1280x720_scale_4": "OVERFLOW (370x410 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "OVERFLOW (370x410 > 640x360)",
+        "1920x1080_scale_4": "OVERFLOW (370x410 > 480x270)"
+      },
+      "qa_status": "OVERFLOW_DEMO_ONLY (370x410 > 1280x720 Scale 3/4 & 1920x1080 Scale 4)",
+      "replacement_assets": [
+        "item_comparison_compact_320x180.png",
+        "item_comparison_paginated_420x230.png"
+      ]
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/mode_compact_vs_detailed.png",
+      "kind": "comparison_mockup",
+      "width_px": 730,
+      "height_px": 226,
+      "viewport_fit": {
+        "1280x720_scale_2": "OVERFLOW (730x226 > 640x360)",
+        "1280x720_scale_3": "OVERFLOW (730x226 > 426x240)",
+        "1280x720_scale_4": "OVERFLOW (730x226 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "OVERFLOW (730x226 > 640x360)",
+        "1920x1080_scale_4": "OVERFLOW (730x226 > 480x270)"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/rarity_COMMON.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/rarity_EPIC.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/rarity_LEGENDARY.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/rarity_MYTHIC.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/rarity_RARE.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/rarity_UNCOMMON.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/socket_BROKEN.png",
+      "kind": "socket_icon",
+      "width_px": 16,
+      "height_px": 16,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/socket_EMPTY.png",
+      "kind": "socket_icon",
+      "width_px": 16,
+      "height_px": 16,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/socket_INFUSED.png",
+      "kind": "socket_icon",
+      "width_px": 16,
+      "height_px": 16,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/socket_LOCKED.png",
+      "kind": "socket_icon",
+      "width_px": 16,
+      "height_px": 16,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/socket_states_4.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 400,
+      "height_px": 130,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (400x130 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/state_broken.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/state_class_restricted.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/state_equipped.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tier_T1.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tier_T2.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tier_T3.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tier_T4.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tier_T5.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tier_T6.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tier_T7.png",
+      "kind": "tooltip_card_mockup",
+      "width_px": 360,
+      "height_px": 148,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "OVERFLOW (360x148 > 320x180)",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tooltip_categories_11_sheet.png",
+      "kind": "gallery_sheet",
+      "width_px": 1128,
+      "height_px": 784,
+      "viewport_fit": {
+        "1280x720_scale_2": "GALLERY_SHEET_ONLY",
+        "1280x720_scale_3": "GALLERY_SHEET_ONLY",
+        "1280x720_scale_4": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_2": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_3": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_4": "GALLERY_SHEET_ONLY"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tooltip_rarities_6_sheet.png",
+      "kind": "gallery_sheet",
+      "width_px": 752,
+      "height_px": 588,
+      "viewport_fit": {
+        "1280x720_scale_2": "GALLERY_SHEET_ONLY",
+        "1280x720_scale_3": "GALLERY_SHEET_ONLY",
+        "1280x720_scale_4": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_2": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_3": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_4": "GALLERY_SHEET_ONLY"
+      }
+    },
+    {
+      "file": "asset_workspace/m3_ux/textures/tooltips/tooltip_tiers_t1_t7_sheet.png",
+      "kind": "gallery_sheet",
+      "width_px": 752,
+      "height_px": 784,
+      "viewport_fit": {
+        "1280x720_scale_2": "GALLERY_SHEET_ONLY",
+        "1280x720_scale_3": "GALLERY_SHEET_ONLY",
+        "1280x720_scale_4": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_2": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_3": "GALLERY_SHEET_ONLY",
+        "1920x1080_scale_4": "GALLERY_SHEET_ONLY"
+      }
+    }
+  ]
+}

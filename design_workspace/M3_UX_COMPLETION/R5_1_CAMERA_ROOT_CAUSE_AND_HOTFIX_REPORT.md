@@ -1,0 +1,4 @@
+# R5-BM-003 Camera Root Cause & Hotfix Report
+- **BEFORE (`camera/r5_bm_003_before_obstruction.png`):** `/bm disguise human_male_r52` causes head/hair `item_display` geometry to protrude into the top-left and top-right corners of the first-person viewport.
+- **AFTER (`camera/r5_bm_003_after_selfhide.png`):** `AshenR5SandboxHarness` `/r5cam selfhide on` invokes BetterModel 2.2.0 `tracker.hide(BukkitAdapter.adapt(player))`, yielding a **100% unobstructed first-person view**.
+- **Limitation (`OPEN_DECISION`):** Vanilla Paper cannot automatically detect when a client presses `F5` (third-person toggle), so `FIRST_PERSON_CAMERA_QA` is `PARTIAL_PASS` (self-hide works cleanly via command/state, automatic F5 sync requires client mod or toggle bind) and `THIRD_PERSON_CAMERA_QA` / `AUTOMATIC_MOVEMENT_ANIMATION_QA` remain `PENDING` due to Vanguard `SendInput` block on `F5`/`W`.

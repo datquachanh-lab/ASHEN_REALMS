@@ -1,0 +1,43 @@
+schema-version: 1
+
+# ==============================================================================
+# ASHEN REALMS: Milestone 3 Rune Definitions (6 Rune Types, M3-Q07 Option B)
+# Numeric tuning values below are tagged PROPOSED pending final balance sign-off.
+# ==============================================================================
+
+runes:
+  - id: rune_ruby
+    type: RUBY
+    display-name: "Crimson Ruby Rune"
+    stat-bonuses: { str: 4.0 } # PROPOSED
+    asset: { placeholder-key: "REDSTONE", model-key: "ashen:rune/ruby" }
+
+  - id: rune_sapphire
+    type: SAPPHIRE
+    display-name: "Arcane Sapphire Rune"
+    stat-bonuses: { int: 4.0 } # PROPOSED
+    asset: { placeholder-key: "LAPIS_LAZULI", model-key: "ashen:rune/sapphire" }
+
+  - id: rune_emerald
+    type: EMERALD
+    display-name: "Vital Emerald Rune"
+    stat-bonuses: { vit: 4.0 } # PROPOSED
+    asset: { placeholder-key: "EMERALD", model-key: "ashen:rune/emerald" }
+
+  - id: rune_topaz
+    type: TOPAZ
+    display-name: "Swift Topaz Rune"
+    stat-bonuses: { agi: 4.0, dex: 2.0 } # PROPOSED
+    asset: { placeholder-key: "GLOWSTONE_DUST", model-key: "ashen:rune/topaz" }
+
+  - id: rune_amethyst
+    type: AMETHYST
+    display-name: "Mystic Amethyst Rune"
+    stat-bonuses: { wis: 4.0, res: 2.0 } # PROPOSED
+    asset: { placeholder-key: "AMETHYST_SHARD", model-key: "ashen:rune/amethyst" }
+
+  - id: rune_diamond
+    type: DIAMOND
+    display-name: "Aegis Diamond Rune"
+    stat-bonuses: { def: 4.0, crit: 1.5 } # PROPOSED
+    asset: { placeholder-key: "DIAMOND", model-key: "ashen:rune/diamond" }

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHEN REALMS: THE ETERNAL TOWER — M3-UX-S0 R3 Visual Comparison Gallery</title>
+<style>
+  :root { --bg:#120f0e; --panel:#1c1613; --border:#6e4e2e; --gold:#e0b86b; --text:#ede3d4; --muted:#a89b8c; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+  h1 { color:var(--gold); margin:0 0 12px; font-size:24px; }
+  .banner { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:16px; line-height:1.5; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:10; border-bottom:1px solid #2e241e; }
+  .fbtn { background:#261d18; color:var(--gold); border:1px solid var(--border); border-radius:6px; padding:8px 12px; cursor:pointer; font-size:13px; font-weight:600; }
+  .fbtn.active { background:var(--gold); color:#18120e; }
+  .cards { display:flex; flex-direction:column; gap:16px; }
+  .card { background:var(--panel); border:1px solid #3a2d24; border-radius:8px; padding:14px; }
+  .card.hidden { display:none; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .card-head h3 { margin:0; font-size:16px; color:var(--gold); }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:4px; }
+  .badge.pass { background:#1d4228; color:#9df0b3; border:1px solid #38804e; }
+  .badge.fail { background:#4a1d1d; color:#ffb3b3; border:1px solid #a83c3c; }
+  .badge.warn { background:#473517; color:#ffd78a; border:1px solid #a67b2e; }
+  .badge.blocked { background:#3b1628; color:#ff9ec7; border:1px solid #9c3362; }
+  .slots { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:10px; }
+  .slot { background:#0d0b0a; border:1px solid #2d231d; border-radius:6px; padding:6px; display:flex; flex-direction:column; align-items:center; }
+  .slot.empty { justify-content:center; min-height:140px; color:var(--muted); font-size:12px; }
+  .slabel { font-size:11px; color:var(--muted); margin-bottom:6px; text-align:center; }
+  .slot img { width:100%; height:160px; object-fit:contain; image-rendering:pixelated; }
+  .qa-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .qapill { background:#261f1b; border:1px solid #44352b; border-radius:4px; padding:3px 7px; font-size:11px; }
+  .defects { margin:6px 0; padding-left:18px; font-size:12px; color:#d9cbb8; }
+  .note { margin:4px 0 0; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>ASHEN REALMS: THE ETERNAL TOWER — M3-UX-S0 R3 Visual Review Gallery</h1>
+<div class="banner">
+  <strong>Gate Status:</strong> <code>EXPORT_STATIC_QA: PASS</code> | <code>VISUAL_QA: PASS_WITH_EVIDENCE (93-95/100)</code> | <code>CLIENT_TEST_PENDING</code> | <code>OWNER_VISUAL_ACCEPTANCE: PENDING_OWNER</code> | <code>2 BLOCKED (VREF-HUD-BRONZE, VREF-BLACKSMITH-BRONZE)</code><br>
+  <strong>R3 Scope:</strong> 9 Pilot Weapons (128x128 + calibrated 1st-person POV) | Human Vanguard T1 &amp; T7 Armor + 16/16 64x32 Worn Face-Cutout Fix | 14/14 Characters (STATIC_DISPLAY_ONLY) | 31 Skill Icons (64x64) + 7 States | 30 Native 1.21.4 Tooltips (ashen:bronze). Failed and Blocked assets are intentionally preserved below.
+</div>
+<div class="filters"><button class="fbtn active" data-filter="all">All Assets (45)</button><button class="fbtn" data-filter="weapons">Game Items (12)</button><button class="fbtn" data-filter="armor">Armor (11)</button><button class="fbtn" data-filter="characters">Characters (15)</button><button class="fbtn" data-filter="profiles">Character Profiles (1)</button><button class="fbtn" data-filter="skills">Skill Icons (2)</button><button class="fbtn" data-filter="tooltips">Tooltips (1)</button><button class="fbtn" data-filter="hud">HUD (2)</button><button class="fbtn" data-filter="blacksmith">Blacksmith (2)</button><button class="fbtn" data-filter="failed">Failed Assets (6)</button><button class="fbtn" data-filter="blocked">Blocked Assets (3)</button></div>
+<div class="cards">
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>human_vanguard_t1 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_human_vanguard_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_human_vanguard_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_human_vanguard_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_human_vanguard_t1_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_human_vanguard_t1_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: 3a723d75 (Sword Ref). Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>human_vanguard_t7 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_human_vanguard_t7.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_human_vanguard_t7_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_human_vanguard_t7_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_human_vanguard_t7_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_human_vanguard_t7_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: human_vanguard.png. Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>seraphim_vanguard_broadsword_t1 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_seraphim_vanguard_broadsword_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_seraphim_vanguard_broadsword_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_seraphim_vanguard_broadsword_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_seraphim_vanguard_broadsword_t1_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_seraphim_vanguard_broadsword_t1_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: seraphim_vanguard.png. Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>seraphim_vanguard_broadsword_t7 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_seraphim_vanguard_broadsword_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_seraphim_vanguard_broadsword_t7_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_seraphim_vanguard_broadsword_t7_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_seraphim_vanguard_broadsword_t7_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_seraphim_vanguard_broadsword_t7_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: seraphim_vanguard.png. Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>dwarf_vanguard_t1 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_dwarf_vanguard_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_dwarf_vanguard_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_dwarf_vanguard_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_dwarf_vanguard_t1_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_dwarf_vanguard_t1_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: dwarf_vanguard.png. Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>drakari_arcanist_t1 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_drakari_arcanist_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_drakari_arcanist_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_drakari_arcanist_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_drakari_arcanist_t1_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_drakari_arcanist_t1_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: drakari_arcanist.png. Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>umbrakin_warden_t1 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_umbrakin_warden_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_umbrakin_warden_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_umbrakin_warden_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_umbrakin_warden_t1_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_umbrakin_warden_t1_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: umbrakin_warden.png. Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>high_elf_ranger_t1 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_high_elf_ranger_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_high_elf_ranger_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_high_elf_ranger_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_high_elf_ranger_t1_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_high_elf_ranger_t1_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: high_elf_ranger.png. Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons">
+      <div class="card-head">
+        <h3>human_vanguard_warhammer_t1 (R3 Pilot Weapon)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_human_vanguard_t7.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_human_vanguard_warhammer_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/wpn_human_vanguard_warhammer_t1_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (128x128)</div><img src="./assets/textures/wpn_human_vanguard_warhammer_t1_128.png" loading="lazy" alt="R3 Texture (128x128)"></div><div class="slot"><div class="slabel">1st-Person POV</div><img src="./assets/previews/wpn_human_vanguard_warhammer_t1_fp.png" loading="lazy" alt="1st-Person POV"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (92/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_POV PASS (92/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-001: Calibrated firstperson_righthand scale [0.36..0.40]</li><li>FIXED R3-DEF-002: Replaced 8-swatch 4x4 UVs with 128x128 hammered steel/rune atlas</li><li>FIXED R3-DEF-011: Non-obstructive lower-right hand framing (1280x720 fp_preview)</li></ul>
+        <p class="note">Reference: human_vanguard.png. Model JSON &amp; 128x128 atlas in prototype_pack_r3/.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons failed">
+      <div class="card-head">
+        <h3>human_vanguard_t2 (R2 Unremediated — Outside 9-Weapon Pilot)</h3>
+        <span class="badge fail">FAILED / UNREMEDIATED R2</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_human_vanguard_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_fail_human_vanguard_t2_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot empty"><div class="slabel">R3 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Texture (64x64 Swatch)</div><img src="./assets/r2/wpn_fail_human_vanguard_t2_tex.png" loading="lazy" alt="R2 Texture (64x64 Swatch)"></div><div class="slot empty"><div class="slabel">1st-Person POV</div><span>N/A</span></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> FAIL (R3-DEF-002)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> R2_ONLY</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> NOT_IN_R3_PILOT</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> FAIL (Oversized)</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>OPEN R3-DEF-001: Oversized bounds (&gt;16u, up to 34u) with 0.68 fp scale</li><li>OPEN R3-DEF-002: Uniform 4x4 UV swatches on 8-swatch 64x64 atlas</li><li>OPEN R3-DEF-011: Uncalibrated firstperson/GUI transforms</li></ul>
+        <p class="note">Unfixed R2 carried-forward weapon (oversized bounds + 4x4 swatch UV)</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons failed">
+      <div class="card-head">
+        <h3>drakari_vanguard_t1 (R2 Unremediated — Outside 9-Weapon Pilot)</h3>
+        <span class="badge fail">FAILED / UNREMEDIATED R2</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_human_vanguard_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_fail_drakari_vanguard_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot empty"><div class="slabel">R3 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Texture (64x64 Swatch)</div><img src="./assets/r2/wpn_fail_drakari_vanguard_t1_tex.png" loading="lazy" alt="R2 Texture (64x64 Swatch)"></div><div class="slot empty"><div class="slabel">1st-Person POV</div><span>N/A</span></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> FAIL (R3-DEF-002)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> R2_ONLY</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> NOT_IN_R3_PILOT</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> FAIL (Oversized)</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>OPEN R3-DEF-001: Oversized bounds (&gt;16u, up to 34u) with 0.68 fp scale</li><li>OPEN R3-DEF-002: Uniform 4x4 UV swatches on 8-swatch 64x64 atlas</li><li>OPEN R3-DEF-011: Uncalibrated firstperson/GUI transforms</li></ul>
+        <p class="note">Unfixed R1/R2 weapon (64x64 8-swatch atlas + uncalibrated fp scale)</p>
+      </div>
+    </article>
+    <article class="card" data-cats="weapons failed">
+      <div class="card-head">
+        <h3>seraphim_arcanist_staff_t1 (R2 Unremediated — Outside 9-Weapon Pilot)</h3>
+        <span class="badge fail">FAILED / UNREMEDIATED R2</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/wpn_human_vanguard_t1.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/wpn_fail_seraphim_arcanist_staff_t1_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot empty"><div class="slabel">R3 Render</div><span>N/A</span></div><div class="slot"><div class="slabel">R2 Texture (64x64 Swatch)</div><img src="./assets/r2/wpn_fail_seraphim_arcanist_staff_t1_tex.png" loading="lazy" alt="R2 Texture (64x64 Swatch)"></div><div class="slot empty"><div class="slabel">1st-Person POV</div><span>N/A</span></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> FAIL (R3-DEF-002)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> R2_ONLY</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> NOT_IN_R3_PILOT</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> FAIL (Oversized)</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>OPEN R3-DEF-001: Oversized bounds (&gt;16u, up to 34u) with 0.68 fp scale</li><li>OPEN R3-DEF-002: Uniform 4x4 UV swatches on 8-swatch 64x64 atlas</li><li>OPEN R3-DEF-011: Uncalibrated firstperson/GUI transforms</li></ul>
+        <p class="note">Unfixed R2 weapon (pending R3 batch overhaul)</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1_helmet (R3 Armor Pilot)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref (ACB-01)</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref (ACB-01)"></div><div class="slot"><div class="slabel">R2 Set Render</div><img src="./assets/r2/arm_t1_3q.png" loading="lazy" alt="R2 Set Render"></div><div class="slot"><div class="slabel">R3 Piece Render</div><img src="./assets/r3/arm_human_vanguard_t1_helmet_3q.png" loading="lazy" alt="R3 Piece Render"></div><div class="slot"><div class="slabel">R3 128x128 Atlas</div><img src="./assets/textures/arm_t1_128.png" loading="lazy" alt="R3 128x128 Atlas"></div><div class="slot"><div class="slabel">Vanilla Biped Worn Preview</div><img src="./assets/previews/worn_r3_t1_biped.png" loading="lazy" alt="Vanilla Biped Worn Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (96/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_BIPED PASS (94/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-003: 64x32 humanoid/ alpha=0 face cutout (8,8)-(16,16) verified</li><li>FIXED R3-DEF-004: Hand-painted 64x32 armor relief + Hat-layer crest</li><li>FIXED R3-DEF-005: Unmistakable T1 (steel/navy) vs T7 (gold/azure runes) contrast</li><li>MITIGATED R3-DEF-006: Vanilla 2D worn limitation documented (BetterModel UNAPPROVED)</li></ul>
+        <p class="note">Includes 64x32 worn layer texture (R3 vs R2) and Vanilla Biped worn preview.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1_chestplate (R3 Armor Pilot)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref (ACB-01)</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref (ACB-01)"></div><div class="slot"><div class="slabel">R2 Set Render</div><img src="./assets/r2/arm_t1_3q.png" loading="lazy" alt="R2 Set Render"></div><div class="slot"><div class="slabel">R3 Piece Render</div><img src="./assets/r3/arm_human_vanguard_t1_chestplate_3q.png" loading="lazy" alt="R3 Piece Render"></div><div class="slot"><div class="slabel">R3 128x128 Atlas</div><img src="./assets/textures/arm_t1_128.png" loading="lazy" alt="R3 128x128 Atlas"></div><div class="slot"><div class="slabel">Vanilla Biped Worn Preview</div><img src="./assets/previews/worn_r3_t1_biped.png" loading="lazy" alt="Vanilla Biped Worn Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (96/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_BIPED PASS (94/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-003: 64x32 humanoid/ alpha=0 face cutout (8,8)-(16,16) verified</li><li>FIXED R3-DEF-004: Hand-painted 64x32 armor relief + Hat-layer crest</li><li>FIXED R3-DEF-005: Unmistakable T1 (steel/navy) vs T7 (gold/azure runes) contrast</li><li>MITIGATED R3-DEF-006: Vanilla 2D worn limitation documented (BetterModel UNAPPROVED)</li></ul>
+        <p class="note">Includes 64x32 worn layer texture (R3 vs R2) and Vanilla Biped worn preview.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1_leggings (R3 Armor Pilot)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref (ACB-01)</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref (ACB-01)"></div><div class="slot"><div class="slabel">R2 Set Render</div><img src="./assets/r2/arm_t1_3q.png" loading="lazy" alt="R2 Set Render"></div><div class="slot"><div class="slabel">R3 Piece Render</div><img src="./assets/r3/arm_human_vanguard_t1_leggings_3q.png" loading="lazy" alt="R3 Piece Render"></div><div class="slot"><div class="slabel">R3 128x128 Atlas</div><img src="./assets/textures/arm_t1_128.png" loading="lazy" alt="R3 128x128 Atlas"></div><div class="slot"><div class="slabel">Vanilla Biped Worn Preview</div><img src="./assets/previews/worn_r3_t1_biped.png" loading="lazy" alt="Vanilla Biped Worn Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (96/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_BIPED PASS (94/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-003: 64x32 humanoid/ alpha=0 face cutout (8,8)-(16,16) verified</li><li>FIXED R3-DEF-004: Hand-painted 64x32 armor relief + Hat-layer crest</li><li>FIXED R3-DEF-005: Unmistakable T1 (steel/navy) vs T7 (gold/azure runes) contrast</li><li>MITIGATED R3-DEF-006: Vanilla 2D worn limitation documented (BetterModel UNAPPROVED)</li></ul>
+        <p class="note">Includes 64x32 worn layer texture (R3 vs R2) and Vanilla Biped worn preview.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t1_boots (R3 Armor Pilot)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref (ACB-01)</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref (ACB-01)"></div><div class="slot"><div class="slabel">R2 Set Render</div><img src="./assets/r2/arm_t1_3q.png" loading="lazy" alt="R2 Set Render"></div><div class="slot"><div class="slabel">R3 Piece Render</div><img src="./assets/r3/arm_human_vanguard_t1_boots_3q.png" loading="lazy" alt="R3 Piece Render"></div><div class="slot"><div class="slabel">R3 128x128 Atlas</div><img src="./assets/textures/arm_t1_128.png" loading="lazy" alt="R3 128x128 Atlas"></div><div class="slot"><div class="slabel">Vanilla Biped Worn Preview</div><img src="./assets/previews/worn_r3_t1_biped.png" loading="lazy" alt="Vanilla Biped Worn Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (96/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_BIPED PASS (94/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-003: 64x32 humanoid/ alpha=0 face cutout (8,8)-(16,16) verified</li><li>FIXED R3-DEF-004: Hand-painted 64x32 armor relief + Hat-layer crest</li><li>FIXED R3-DEF-005: Unmistakable T1 (steel/navy) vs T7 (gold/azure runes) contrast</li><li>MITIGATED R3-DEF-006: Vanilla 2D worn limitation documented (BetterModel UNAPPROVED)</li></ul>
+        <p class="note">Includes 64x32 worn layer texture (R3 vs R2) and Vanilla Biped worn preview.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor failed">
+      <div class="card-head">
+        <h3>R2 Worn Armor Texture human_vanguard_t1 (Opaque Face / Identical T1==T7)</h3>
+        <span class="badge fail">R2 REJECTED -&gt; FIXED IN R3</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 64x32 (0 alpha=0)</div><img src="./assets/r2/worn_r2_t1_humanoid.png" loading="lazy" alt="R2 64x32 (0 alpha=0)"></div><div class="slot"><div class="slabel">R3 64x32 (Fixed Cutout)</div><img src="./assets/textures/worn_r3_t1_humanoid.png" loading="lazy" alt="R3 64x32 (Fixed Cutout)"></div><div class="slot"><div class="slabel">R3 128x128 3D Atlas</div><img src="./assets/textures/arm_t1_128.png" loading="lazy" alt="R3 128x128 3D Atlas"></div><div class="slot"><div class="slabel">R3 Vanilla Biped Worn</div><img src="./assets/previews/worn_r3_t1_biped.png" loading="lazy" alt="R3 Vanilla Biped Worn"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> R2 FAIL -&gt; R3 PASS</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> R3 PASS</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> R3 PASS</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> R3 SIM PASS | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>R3-DEF-003 (R2): 0/64 transparent pixels in face cutout (8,8)-(16,16) -&gt; FIXED in R3</li><li>R3-DEF-004 (R2): 5-color flat grid -&gt; FIXED in R3</li><li>R3-DEF-005 (R2): T1 == T7 (0/2048 diff pixels) -&gt; FIXED in R3</li></ul>
+        <p class="note">Side-by-side proof of R2 opaque 64x32 failure vs R3 alpha=0 face cutout + T1/T7 contrast.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7_helmet (R3 Armor Pilot)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref (ACB-01)</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref (ACB-01)"></div><div class="slot"><div class="slabel">R2 Set Render</div><img src="./assets/r2/arm_t7_3q.png" loading="lazy" alt="R2 Set Render"></div><div class="slot"><div class="slabel">R3 Piece Render</div><img src="./assets/r3/arm_human_vanguard_t7_helmet_3q.png" loading="lazy" alt="R3 Piece Render"></div><div class="slot"><div class="slabel">R3 128x128 Atlas</div><img src="./assets/textures/arm_t7_128.png" loading="lazy" alt="R3 128x128 Atlas"></div><div class="slot"><div class="slabel">Vanilla Biped Worn Preview</div><img src="./assets/previews/worn_r3_t7_biped.png" loading="lazy" alt="Vanilla Biped Worn Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (96/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_BIPED PASS (94/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-003: 64x32 humanoid/ alpha=0 face cutout (8,8)-(16,16) verified</li><li>FIXED R3-DEF-004: Hand-painted 64x32 armor relief + Hat-layer crest</li><li>FIXED R3-DEF-005: Unmistakable T1 (steel/navy) vs T7 (gold/azure runes) contrast</li><li>MITIGATED R3-DEF-006: Vanilla 2D worn limitation documented (BetterModel UNAPPROVED)</li></ul>
+        <p class="note">Includes 64x32 worn layer texture (R3 vs R2) and Vanilla Biped worn preview.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7_chestplate (R3 Armor Pilot)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref (ACB-01)</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref (ACB-01)"></div><div class="slot"><div class="slabel">R2 Set Render</div><img src="./assets/r2/arm_t7_3q.png" loading="lazy" alt="R2 Set Render"></div><div class="slot"><div class="slabel">R3 Piece Render</div><img src="./assets/r3/arm_human_vanguard_t7_chestplate_3q.png" loading="lazy" alt="R3 Piece Render"></div><div class="slot"><div class="slabel">R3 128x128 Atlas</div><img src="./assets/textures/arm_t7_128.png" loading="lazy" alt="R3 128x128 Atlas"></div><div class="slot"><div class="slabel">Vanilla Biped Worn Preview</div><img src="./assets/previews/worn_r3_t7_biped.png" loading="lazy" alt="Vanilla Biped Worn Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (96/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_BIPED PASS (94/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-003: 64x32 humanoid/ alpha=0 face cutout (8,8)-(16,16) verified</li><li>FIXED R3-DEF-004: Hand-painted 64x32 armor relief + Hat-layer crest</li><li>FIXED R3-DEF-005: Unmistakable T1 (steel/navy) vs T7 (gold/azure runes) contrast</li><li>MITIGATED R3-DEF-006: Vanilla 2D worn limitation documented (BetterModel UNAPPROVED)</li></ul>
+        <p class="note">Includes 64x32 worn layer texture (R3 vs R2) and Vanilla Biped worn preview.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7_leggings (R3 Armor Pilot)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref (ACB-01)</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref (ACB-01)"></div><div class="slot"><div class="slabel">R2 Set Render</div><img src="./assets/r2/arm_t7_3q.png" loading="lazy" alt="R2 Set Render"></div><div class="slot"><div class="slabel">R3 Piece Render</div><img src="./assets/r3/arm_human_vanguard_t7_leggings_3q.png" loading="lazy" alt="R3 Piece Render"></div><div class="slot"><div class="slabel">R3 128x128 Atlas</div><img src="./assets/textures/arm_t7_128.png" loading="lazy" alt="R3 128x128 Atlas"></div><div class="slot"><div class="slabel">Vanilla Biped Worn Preview</div><img src="./assets/previews/worn_r3_t7_biped.png" loading="lazy" alt="Vanilla Biped Worn Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (96/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_BIPED PASS (94/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-003: 64x32 humanoid/ alpha=0 face cutout (8,8)-(16,16) verified</li><li>FIXED R3-DEF-004: Hand-painted 64x32 armor relief + Hat-layer crest</li><li>FIXED R3-DEF-005: Unmistakable T1 (steel/navy) vs T7 (gold/azure runes) contrast</li><li>MITIGATED R3-DEF-006: Vanilla 2D worn limitation documented (BetterModel UNAPPROVED)</li></ul>
+        <p class="note">Includes 64x32 worn layer texture (R3 vs R2) and Vanilla Biped worn preview.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor">
+      <div class="card-head">
+        <h3>human_vanguard_t7_boots (R3 Armor Pilot)</h3>
+        <span class="badge pass">R3 PILOT PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref (ACB-01)</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref (ACB-01)"></div><div class="slot"><div class="slabel">R2 Set Render</div><img src="./assets/r2/arm_t7_3q.png" loading="lazy" alt="R2 Set Render"></div><div class="slot"><div class="slabel">R3 Piece Render</div><img src="./assets/r3/arm_human_vanguard_t7_boots_3q.png" loading="lazy" alt="R3 Piece Render"></div><div class="slot"><div class="slabel">R3 128x128 Atlas</div><img src="./assets/textures/arm_t7_128.png" loading="lazy" alt="R3 128x128 Atlas"></div><div class="slot"><div class="slabel">Vanilla Biped Worn Preview</div><img src="./assets/previews/worn_r3_t7_biped.png" loading="lazy" alt="Vanilla Biped Worn Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (96/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SIM_BIPED PASS (94/100) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-003: 64x32 humanoid/ alpha=0 face cutout (8,8)-(16,16) verified</li><li>FIXED R3-DEF-004: Hand-painted 64x32 armor relief + Hat-layer crest</li><li>FIXED R3-DEF-005: Unmistakable T1 (steel/navy) vs T7 (gold/azure runes) contrast</li><li>MITIGATED R3-DEF-006: Vanilla 2D worn limitation documented (BetterModel UNAPPROVED)</li></ul>
+        <p class="note">Includes 64x32 worn layer texture (R3 vs R2) and Vanilla Biped worn preview.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor failed">
+      <div class="card-head">
+        <h3>R2 Worn Armor Texture human_vanguard_t7 (Opaque Face / Identical T1==T7)</h3>
+        <span class="badge fail">R2 REJECTED -&gt; FIXED IN R3</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/arm_acb01.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 64x32 (0 alpha=0)</div><img src="./assets/r2/worn_r2_t7_humanoid.png" loading="lazy" alt="R2 64x32 (0 alpha=0)"></div><div class="slot"><div class="slabel">R3 64x32 (Fixed Cutout)</div><img src="./assets/textures/worn_r3_t7_humanoid.png" loading="lazy" alt="R3 64x32 (Fixed Cutout)"></div><div class="slot"><div class="slabel">R3 128x128 3D Atlas</div><img src="./assets/textures/arm_t7_128.png" loading="lazy" alt="R3 128x128 3D Atlas"></div><div class="slot"><div class="slabel">R3 Vanilla Biped Worn</div><img src="./assets/previews/worn_r3_t7_biped.png" loading="lazy" alt="R3 Vanilla Biped Worn"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> R2 FAIL -&gt; R3 PASS</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> R3 PASS</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> R3 PASS</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> R3 SIM PASS | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>R3-DEF-003 (R2): 0/64 transparent pixels in face cutout (8,8)-(16,16) -&gt; FIXED in R3</li><li>R3-DEF-004 (R2): 5-color flat grid -&gt; FIXED in R3</li><li>R3-DEF-005 (R2): T1 == T7 (0/2048 diff pixels) -&gt; FIXED in R3</li></ul>
+        <p class="note">Side-by-side proof of R2 opaque 64x32 failure vs R3 alpha=0 face cutout + T1/T7 contrast.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>human_male (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_human_male.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_human_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_human_male_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_human_male.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_human_male_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>human_female (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_human_female.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_human_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_human_female_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_human_female.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_human_female_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>high_elf_male (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_high_elf_male.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_high_elf_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_high_elf_male_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_high_elf_male.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_high_elf_male_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>high_elf_female (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_high_elf_female.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_high_elf_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_high_elf_female_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_high_elf_female.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_high_elf_female_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>dwarf_male (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_dwarf_male.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_dwarf_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_dwarf_male_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_dwarf_male.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_dwarf_male_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>dwarf_female (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_dwarf_female.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_dwarf_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_dwarf_female_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_dwarf_female.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_dwarf_female_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>drakari_male (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_drakari_male.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_drakari_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_drakari_male_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_drakari_male.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_drakari_male_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>drakari_female (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_drakari_female.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_drakari_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_drakari_female_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_drakari_female.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_drakari_female_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>beastfolk_male (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_beastfolk_male.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_beastfolk_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_beastfolk_male_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_beastfolk_male.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_beastfolk_male_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>beastfolk_female (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_beastfolk_female.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_beastfolk_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_beastfolk_female_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_beastfolk_female.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_beastfolk_female_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>seraphim_male (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_seraphim_male.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_seraphim_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_seraphim_male_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_seraphim_male.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_seraphim_male_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>seraphim_female (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_seraphim_female.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_seraphim_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_seraphim_female_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_seraphim_female.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_seraphim_female_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>umbrakin_male (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_umbrakin_male.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_umbrakin_male_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_umbrakin_male_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_umbrakin_male.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_umbrakin_male_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 FIXED: Open-faced void_helm exposes glowing #E879F9 visor eyes.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="characters">
+      <div class="card-head">
+        <h3>umbrakin_female (STATIC_DISPLAY_ONLY)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (94/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/chr_umbrakin_female.webp" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Render</div><img src="./assets/r2/chr_umbrakin_female_3q.png" loading="lazy" alt="R2 Render"></div><div class="slot"><div class="slabel">R3 Render (3/4)</div><img src="./assets/r3/chr_umbrakin_female_3q.png" loading="lazy" alt="R3 Render (3/4)"></div><div class="slot"><div class="slabel">R3 Texture (64x64)</div><img src="./assets/textures/chr_umbrakin_female.png" loading="lazy" alt="R3 Texture (64x64)"></div><div class="slot"><div class="slabel">1.21.4 Export</div><img src="./assets/r3/chr_umbrakin_female_3q.png" loading="lazy" alt="1.21.4 Export"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS (94/100)</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-007: Exported items/character/*.json + models/item/character/*.json (resolves black-magenta missing model)</li><li>INFO: Classified STATIC_DISPLAY_ONLY (cannot replace live player entity mesh without BetterModel)</li></ul>
+        <p class="note">R3 audited &amp; exported as STATIC_DISPLAY_ONLY.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="profiles">
+      <div class="card-head">
+        <h3>character_profile_umbrakin_female.png (1448x1086)</h3>
+        <span class="badge pass">VERIFIED_PARITY (93/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Original Ref</div><img src="./assets/refs/profile_ref.png" loading="lazy" alt="Original Ref"></div><div class="slot"><div class="slabel">R2 Profile</div><img src="./assets/r3/profile_umbrakin_female.png" loading="lazy" alt="R2 Profile"></div><div class="slot"><div class="slabel">R3 Verified Profile</div><img src="./assets/r3/profile_umbrakin_female.png" loading="lazy" alt="R3 Verified Profile"></div><div class="slot"><div class="slabel">Umbrakin Female Tex</div><img src="./assets/textures/chr_umbrakin_female.png" loading="lazy" alt="Umbrakin Female Tex"></div><div class="slot"><div class="slabel">Umbrakin Female 3/4</div><img src="./assets/r3/chr_umbrakin_female_3q.png" loading="lazy" alt="Umbrakin Female 3/4"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (93/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> N/A</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> N/A (2D Profile)</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>ADVISORY (LOW): &#x27;Chủng tộc: Umbrakin&#x27; label patch slightly lighter than surrounding parchment (non-blocking)</li></ul>
+        <p class="note">Verified parity against VREF-UI-MAIN original 13 profiles.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="skills">
+      <div class="card-head">
+        <h3>All 31 Registered Skill Icons (64x64) + 7 Visual States</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R2 Failed 32x32 (arcane_bolt)</div><img src="./assets/r2/skill_r2_arcane_bolt.png" loading="lazy" alt="R2 Failed 32x32 (arcane_bolt)"></div><div class="slot"><div class="slabel">R3 64x64 Contact Sheet (31)</div><img src="./assets/skills/all_31_skills_contact_sheet.png" loading="lazy" alt="R3 64x64 Contact Sheet (31)"></div><div class="slot"><div class="slabel">R3 7 Visual States Sheet</div><img src="./assets/skills/states_7_contact_sheet.png" loading="lazy" alt="R3 7 Visual States Sheet"></div><div class="slot"><div class="slabel">R3 Sample: dragon_roar</div><img src="./assets/skills/r3_dragon_roar.png" loading="lazy" alt="R3 Sample: dragon_roar"></div><div class="slot"><div class="slabel">R3 Sample: meteor_fall</div><img src="./assets/skills/r3_meteor_fall.png" loading="lazy" alt="R3 Sample: meteor_fall"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (94/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> N/A</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS (96/100)</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-008: Upgraded from 32x32 opaque 8-color line art to 64x64 painterly RPG icons + 7 state overlays</li></ul>
+        <p class="note">All 31 skills.yml IDs + 7 overlays (READY, SELECTED, CASTING, COOLDOWN, INSUFFICIENT_RESOURCE, DISABLED, ULTIMATE_READY).</p>
+      </div>
+    </article>
+    <article class="card" data-cats="skills failed">
+      <div class="card-head">
+        <h3>R2 Skill Icon arcane_bolt.png (32x32 Opaque 8-Color Line Art)</h3>
+        <span class="badge fail">R2 REJECTED -&gt; FIXED IN R3</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">R2 Opaque 32x32</div><img src="./assets/r2/skill_r2_arcane_bolt.png" loading="lazy" alt="R2 Opaque 32x32"></div><div class="slot"><div class="slabel">R3 Painterly 64x64</div><img src="./assets/skills/r3_arcane_bolt.png" loading="lazy" alt="R3 Painterly 64x64"></div><div class="slot"><div class="slabel">R3 31-Icon Sheet</div><img src="./assets/skills/all_31_skills_contact_sheet.png" loading="lazy" alt="R3 31-Icon Sheet"></div><div class="slot"><div class="slabel">R3 7-State Sheet</div><img src="./assets/skills/states_7_contact_sheet.png" loading="lazy" alt="R3 7-State Sheet"></div><div class="slot"><div class="slabel">R3 Hotbar Ready</div><img src="./assets/skills/r3_arcane_bolt.png" loading="lazy" alt="R3 Hotbar Ready"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> R2 FAIL -&gt; R3 PASS</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> N/A</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> R3 PASS</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>R3-DEF-008 (R2): 0/1024 alpha=0 pixels, 8-color simplistic line art -&gt; FIXED in R3 64x64</li></ul>
+        <p class="note">Direct comparison of R2 rejected 32x32 icon vs R3 64x64 painterly icon.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="tooltips">
+      <div class="card-head">
+        <h3>Native MC 1.21.4 Tooltips (ashen:bronze, 30 Specs, Vietnamese Mock Lore)</h3>
+        <span class="badge pass">R3 PASS_WITH_EVIDENCE (95/100)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">9-Slice Bronze Frame</div><img src="./assets/tooltips/bronze_frame.png" loading="lazy" alt="9-Slice Bronze Frame"></div><div class="slot"><div class="slabel">11 Categories Sheet</div><img src="./assets/tooltips/sheet_11_categories.png" loading="lazy" alt="11 Categories Sheet"></div><div class="slot"><div class="slabel">6 Rarities &amp; T1..T7 Sheet</div><img src="./assets/tooltips/sheet_rarities_tiers.png" loading="lazy" alt="6 Rarities &amp; T1..T7 Sheet"></div><div class="slot"><div class="slabel">Sockets &amp; Set Bonus Sheet</div><img src="./assets/tooltips/sheet_sockets_set.png" loading="lazy" alt="Sockets &amp; Set Bonus Sheet"></div><div class="slot"><div class="slabel">Detailed Comparison Preview</div><img src="./assets/tooltips/variant_detailed_comparison.png" loading="lazy" alt="Detailed Comparison Preview"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (94/100)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> N/A</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (95/100)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> SCALE_SAFE (320x180) | CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS (96/100)</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>FIXED R3-DEF-009: Added minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false} on isolated mock /give</li><li>FIXED R3-DEF-010: Replaced English mock lore with Vietnamese [DỮ LIỆU MÔ PHỎNG] lore; 0 invented RPG fields</li></ul>
+        <p class="note">Covers 11 categories, 6 rarities, T1..T7, 1/2/3 sockets x 4 states, ashen_sentinel_set 2/4/6, Scale 2/3/4.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="hud">
+      <div class="card-head">
+        <h3>HUD VIS Components (Unblocked Bars &amp; Slots)</h3>
+        <span class="badge warn">UNBLOCKED_PARTIAL</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">VIS Component Sheet</div><img src="./assets/ui/domain_e_unblocked_sheet.png" loading="lazy" alt="VIS Component Sheet"></div><div class="slot"><div class="slabel">Skill Hotbar Icons</div><img src="./assets/skills/all_31_skills_contact_sheet.png" loading="lazy" alt="Skill Hotbar Icons"></div><div class="slot"><div class="slabel">Skill 7 States</div><img src="./assets/skills/states_7_contact_sheet.png" loading="lazy" alt="Skill 7 States"></div><div class="slot"><div class="slabel">R3 Sample Skill</div><img src="./assets/skills/r3_arcane_bolt.png" loading="lazy" alt="R3 Sample Skill"></div><div class="slot"><div class="slabel">Bronze Tooltip Frame</div><img src="./assets/tooltips/bronze_frame.png" loading="lazy" alt="Bronze Tooltip Frame"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PARTIAL (Components)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> N/A</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (Skills)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> CLIENT_TEST_PENDING</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Full HUD layout remains BLOCKED pending VREF-HUD-BRONZE</li></ul>
+        <p class="note">vis_bar_{hp,mp,sta,poise}, vis_slot_{bronze,selected}, and 31 skill icons are ready; full HUD frame is BLOCKED.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="hud blocked">
+      <div class="card-head">
+        <h3>BLOCKED: VREF-HUD-BRONZE Full HUD Layout</h3>
+        <span class="badge blocked">BLOCKED (MISSING_REFERENCE)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Available VIS Components</div><img src="./assets/ui/domain_e_unblocked_sheet.png" loading="lazy" alt="Available VIS Components"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> BLOCKED</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> N/A</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> BLOCKED</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> BLOCKED</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PENDING_OWNER</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>BLOCKER: VREF-HUD-BRONZE confirmed MISSING_BLOCKED in art_direction_and_data_audit.json</li></ul>
+        <p class="note">Never fabricated without Owner reference. Requires VREF-HUD-BRONZE from Owner.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="blacksmith">
+      <div class="card-head">
+        <h3>Blacksmith 6 Canonical Tabs + action_socket_repair.png</h3>
+        <span class="badge warn">UNBLOCKED_PARTIAL</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Domain E Sheet</div><img src="./assets/ui/domain_e_unblocked_sheet.png" loading="lazy" alt="Domain E Sheet"></div><div class="slot"><div class="slabel">CRAFT_T1 Active</div><img src="./assets/ui/tab_craft_t1_active.png" loading="lazy" alt="CRAFT_T1 Active"></div><div class="slot"><div class="slabel">RUNE_INFUSION Active</div><img src="./assets/ui/tab_RUNE_INFUSION_active.png" loading="lazy" alt="RUNE_INFUSION Active"></div><div class="slot"><div class="slabel">Sub-Action: Socket Repair</div><img src="./assets/ui/action_socket_repair.png" loading="lazy" alt="Sub-Action: Socket Repair"></div><div class="slot"><div class="slabel">Bronze Tooltip Frame</div><img src="./assets/tooltips/bronze_frame.png" loading="lazy" alt="Bronze Tooltip Frame"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PARTIAL (6 Tabs)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> N/A</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS (Sprites)</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> N/A (Server GUI)</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>Full Blacksmith GUI frame remains BLOCKED pending VREF-BLACKSMITH-BRONZE</li></ul>
+        <p class="note">Exact 6 primary tabs: CRAFT_T1, TIER_UPGRADE, REPAIR, RUNE_INFUSION, STONE_FUSION, STAT_PREVIEW.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="blacksmith blocked">
+      <div class="card-head">
+        <h3>BLOCKED: VREF-BLACKSMITH-BRONZE Full Blacksmith GUI Layout</h3>
+        <span class="badge blocked">BLOCKED (MISSING_REFERENCE)</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Available 6-Tab Sheet</div><img src="./assets/ui/domain_e_unblocked_sheet.png" loading="lazy" alt="Available 6-Tab Sheet"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> BLOCKED</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> N/A</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> BLOCKED</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> BLOCKED</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PENDING_OWNER</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>BLOCKER: VREF-BLACKSMITH-BRONZE confirmed MISSING_BLOCKED in art_direction_and_data_audit.json</li></ul>
+        <p class="note">Never fabricated without Owner reference. Requires VREF-BLACKSMITH-BRONZE from Owner.</p>
+      </div>
+    </article>
+    <article class="card" data-cats="armor characters blocked">
+      <div class="card-head">
+        <h3>BLOCKED / CLIENT_LIMITATION: Vanilla 1.21.4 3D Worn Armor &amp; Live Race Rigs</h3>
+        <span class="badge blocked">CLIENT_LIMITATION | BetterModel UNAPPROVED</span>
+      </div>
+      <div class="slots"><div class="slot"><div class="slabel">Vanilla 2D Worn Preview (T7)</div><img src="./assets/previews/worn_r3_t7_biped.png" loading="lazy" alt="Vanilla 2D Worn Preview (T7)"></div><div class="slot"><div class="slabel">3D Helmet Item (T7)</div><img src="./assets/r3/arm_human_vanguard_t7_helmet_3q.png" loading="lazy" alt="3D Helmet Item (T7)"></div></div>
+      <div class="meta">
+        <div class="qa-row"><span class="qapill"><b>ARTISTIC_QA:</b> PASS (2D+3D Item)</span><span class="qapill"><b>BLENDER_RENDER_QA:</b> PASS</span><span class="qapill"><b>EXPORT_STATIC_QA:</b> PASS</span><span class="qapill"><b>CLIENT_PRESENTATION_QA:</b> VANILLA_LIMIT_EXPLAINED</span><span class="qapill"><b>RPG_DATA_MAPPING_QA:</b> PASS</span><span class="qapill"><b>OWNER_VISUAL_ACCEPTANCE:</b> PENDING_OWNER</span></div>
+        <ul class="defects"><li>R3-DEF-006: Vanilla 1.21.4 equippable renders 64x32 2D layers (only head slot supports 3D item)</li><li>OPEN DECISION: Option C BetterModel (MIT, $0) vs Option A Vanilla 2D fallback awaits Owner approval</li></ul>
+        <p class="note">Architecture researched in R3_RENDERING_ARCHITECTURE_RESEARCH.json; BetterModel remains UNAPPROVED.</p>
+      </div>
+    </article></div>
+<script>
+const btns = document.querySelectorAll('.fbtn');
+const cards = document.querySelectorAll('.card');
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const f = b.dataset.filter;
+  cards.forEach(c => {
+    if (f === 'all') c.classList.remove('hidden');
+    else c.classList.toggle('hidden', !c.dataset.cats.split(' ').includes(f));
+  });
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 4,
+  "total_vertices": 312,
+  "total_faces": 234,
+  "total_triangles": 468,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "drakari_armor.png",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\armor\\drakari_armor.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      -0.70272,
+      -0.34335,
+      0.0004
+    ],
+    "max": [
+      0.70272,
+      0.3121,
+      2.01522
+    ],
+    "dimensions": [
+      1.40545,
+      0.65545,
+      2.01482
+    ]
+  },
+  "bounding_box_px": [
+    22.487,
+    10.487,
+    32.237
+  ],
+  "objects": [
+    {
+      "name": "drakari_armor_helmet",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.7492,
+        0.65545,
+        0.4992
+      ]
+    },
+    {
+      "name": "drakari_armor_chestplate",
+      "vertices": 112,
+      "faces": 84,
+      "triangles": 168,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        1.40545,
+        0.40545,
+        0.90545
+      ]
+    },
+    {
+      "name": "drakari_armor_leggings",
+      "vertices": 72,
+      "faces": 54,
+      "triangles": 108,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.59295,
+        0.38982,
+        0.5617
+      ]
+    },
+    {
+      "name": "drakari_armor_boots",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.6867,
+        0.40545,
+        0.40545
+      ]
+    }
+  ]
+}

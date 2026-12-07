@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 176,
+  "total_faces": 132,
+  "total_triangles": 264,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "umbrakin_warden_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\umbrakin_warden_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.03175,
+      0.28175,
+      -0.29638
+    ],
+    "max": [
+      0.96825,
+      0.71825,
+      1.687
+    ],
+    "dimensions": [
+      0.9365,
+      0.4365,
+      1.98338
+    ]
+  },
+  "bounding_box_px": [
+    14.984,
+    6.984,
+    31.734
+  ],
+  "objects": [
+    {
+      "name": "umbrakin_warden_t1_Base",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.65525,
+        0.34275,
+        1.749
+      ]
+    },
+    {
+      "name": "umbrakin_warden_t1_Trim",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.50682,
+        0.15525,
+        1.40916
+      ]
+    },
+    {
+      "name": "umbrakin_warden_t1_Attachments",
+      "vertices": 88,
+      "faces": 66,
+      "triangles": 132,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.9365,
+        0.4365,
+        1.98338
+      ]
+    }
+  ],
+  "weapon_id": "umbrakin_warden_t1",
+  "race": "umbrakin",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 22
+}

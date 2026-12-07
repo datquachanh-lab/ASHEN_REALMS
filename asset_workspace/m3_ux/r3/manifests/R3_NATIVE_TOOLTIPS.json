@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "milestone": "M3-UX-S0-R3",
+  "mc_version": "1.21.4",
+  "pack_format": 46,
+  "tooltip_style": "ashen:bronze",
+  "isolated_mock_note": "All tooltips carry [DỮ LIỆU MÔ PHỎNG]. attribute_modifiers={modifiers:[],show_in_tooltip:false} is used ONLY on isolated /give mock previews.",
+  "forbidden_invented_fields": [
+    "ASPD",
+    "Attack Speed",
+    "Soulbound",
+    "Crit Damage %",
+    "Level Restriction"
+  ],
+  "viewport_analysis": {
+    "1280x720_scale_2": {
+      "logical_w": 640,
+      "logical_h": 360,
+      "max_safe_card_w": 600,
+      "max_safe_card_h": 340
+    },
+    "1280x720_scale_3": {
+      "logical_w": 426,
+      "logical_h": 240,
+      "max_safe_card_w": 400,
+      "max_safe_card_h": 224
+    },
+    "1280x720_scale_4": {
+      "logical_w": 320,
+      "logical_h": 180,
+      "max_safe_card_w": 300,
+      "max_safe_card_h": 168
+    },
+    "1920x1080_scale_2": {
+      "logical_w": 960,
+      "logical_h": 540,
+      "max_safe_card_w": 900,
+      "max_safe_card_h": 510
+    },
+    "1920x1080_scale_3": {
+      "logical_w": 640,
+      "logical_h": 360,
+      "max_safe_card_w": 600,
+      "max_safe_card_h": 340
+    },
+    "1920x1080_scale_4": {
+      "logical_w": 480,
+      "logical_h": 270,
+      "max_safe_card_w": 450,
+      "max_safe_card_h": 250
+    }
+  },
+  "specs": [
+    {
+      "id": "cat_WEAPON",
+      "group": "CATEGORY",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_WEAPON.png",
+      "preview_px": [
+        260,
+        146
+      ],
+      "max_line_chars": 40,
+      "line_count": 7,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Tro Tàn [T3]\", \"color\": \"light_purple\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Vũ Khí (GREATSWORD) | Hiếm: Sử Thi\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Weapon Power: +23.8\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +7.9  |  VIT: +4.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Độ Bền: 140 / 140\", \"color\": \"#FFFFFF\", \"italic\": false},{\"text\": \"Khảm (3): [* Ruby] [○ Trống] [× Khóa]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_HELMET",
+      "group": "CATEGORY",
+      "base_item": "minecraft:iron_helmet",
+      "item_model": "ashen:armor/ashen_helmet",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_HELMET.png",
+      "preview_px": [
+        255,
+        130
+      ],
+      "max_line_chars": 35,
+      "line_count": 6,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_helmet[minecraft:item_model=\"ashen:armor/ashen_helmet\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Mũ Hộ Vệ Tro Tàn [T2]\", \"color\": \"aqua\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Giáp Đầu | Bộ: Ashen Sentinel\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"DEF: +8.5  |  VIT: +5.2\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Độ Bền: 120 / 120\", \"color\": \"#FFFFFF\", \"italic\": false},{\"text\": \"Khảm (2): [○ Trống] [× Khóa]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_CHESTPLATE",
+      "group": "CATEGORY",
+      "base_item": "minecraft:iron_chestplate",
+      "item_model": "ashen:armor/ashen_chestplate",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_CHESTPLATE.png",
+      "preview_px": [
+        269,
+        130
+      ],
+      "max_line_chars": 43,
+      "line_count": 6,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_chestplate[minecraft:item_model=\"ashen:armor/ashen_chestplate\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Giáp Ngực Hộ Vệ [T4]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Giáp Ngực | Bộ: Ashen Sentinel\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"DEF: +14.2  |  VIT: +9.6  |  RES: +5.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Độ Bền: 160 / 160\", \"color\": \"#FFFFFF\", \"italic\": false},{\"text\": \"Khảm (3): [* Diamond] [* Emerald] [○ Trống]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_LEGGINGS",
+      "group": "CATEGORY",
+      "base_item": "minecraft:iron_leggings",
+      "item_model": "ashen:armor/ashen_leggings",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_LEGGINGS.png",
+      "preview_px": [
+        255,
+        130
+      ],
+      "max_line_chars": 36,
+      "line_count": 6,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_leggings[minecraft:item_model=\"ashen:armor/ashen_leggings\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Quần Giáp Hộ Vệ [T2]\", \"color\": \"aqua\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Giáp Chân | Bộ: Ashen Sentinel\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"DEF: +10.0  |  AGI: +4.5\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Độ Bền: 135 / 135\", \"color\": \"#FFFFFF\", \"italic\": false},{\"text\": \"Khảm (2): [* Emerald] [× Khóa]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_BOOTS",
+      "group": "CATEGORY",
+      "base_item": "minecraft:iron_boots",
+      "item_model": "ashen:armor/ashen_boots",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_BOOTS.png",
+      "preview_px": [
+        255,
+        130
+      ],
+      "max_line_chars": 31,
+      "line_count": 6,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_boots[minecraft:item_model=\"ashen:armor/ashen_boots\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Ủng Chiến Hộ Vệ [T2]\", \"color\": \"aqua\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Giày | Bộ: Ashen Sentinel\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"DEF: +6.5  |  AGI: +6.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Độ Bền: 115 / 115\", \"color\": \"#FFFFFF\", \"italic\": false},{\"text\": \"Khảm (2): [○ Trống] [× Khóa]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_RING",
+      "group": "CATEGORY",
+      "base_item": "minecraft:gold_nugget",
+      "item_model": "ashen:acc/ashen_ring",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_RING.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 31,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:gold_nugget[minecraft:item_model=\"ashen:acc/ashen_ring\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Nhẫn Hộ Vệ Tro Tàn [T3]\", \"color\": \"light_purple\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Nhẫn | Bộ: Ashen Sentinel\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"CRIT: +4.2  |  STR: +4.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Khảm (1): [* Ruby]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_AMULET",
+      "group": "CATEGORY",
+      "base_item": "minecraft:gold_ingot",
+      "item_model": "ashen:acc/ashen_amulet",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_AMULET.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 37,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:gold_ingot[minecraft:item_model=\"ashen:acc/ashen_amulet\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Bùa Hộ Mệnh Tro Tàn [T3]\", \"color\": \"light_purple\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Dây Chuyền | Bộ: Ashen Sentinel\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"RES: +6.0  |  WIS: +5.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Khảm (1): [* Amethyst]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_RUNE",
+      "group": "CATEGORY",
+      "base_item": "minecraft:redstone",
+      "item_model": "ashen:rune/ruby",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_RUNE.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 31,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:redstone[minecraft:item_model=\"ashen:rune/ruby\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Ngọc Hồng Lựu (Ruby Rune)\", \"color\": \"red\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Ngọc Khảm (RUBY)\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Chỉ Số: STR +4.0 (x Độ Hiếm)\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Phí Khảm: 300 Gold | Tỉ Lệ: 75%\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_ENHANCEMENT_STONE",
+      "group": "CATEGORY",
+      "base_item": "minecraft:quartz",
+      "item_model": "ashen:stone/t3",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_ENHANCEMENT_STONE.png",
+      "preview_px": [
+        255,
+        98
+      ],
+      "max_line_chars": 31,
+      "line_count": 4,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:quartz[minecraft:item_model=\"ashen:stone/t3\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đá Cường Hóa [T3]\", \"color\": \"aqua\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Đá Nâng Cấp (T3 -> T4)\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Ghép Đá: 5 viên T3 -> 1 viên T4\", \"color\": \"#FFFF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_MATERIAL",
+      "group": "CATEGORY",
+      "base_item": "minecraft:iron_nugget",
+      "item_model": "ashen:mat/floor_01",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_MATERIAL.png",
+      "preview_px": [
+        255,
+        98
+      ],
+      "max_line_chars": 35,
+      "line_count": 4,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_nugget[minecraft:item_model=\"ashen:mat/floor_01\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Mảnh Sắt Tro Tàn (Valthera)\", \"color\": \"white\", \"italic\": false},minecraft:lore=[{\"text\": \"Loại: Nguyên Liệu Thế Giới (Tầng 1)\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Dùng để chế tạo trang bị T1\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "cat_SKILL_ICON",
+      "group": "CATEGORY",
+      "base_item": "minecraft:blaze_powder",
+      "item_model": "ashen:item/skill/arcane_bolt",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/cat_SKILL_ICON.png",
+      "preview_px": [
+        259,
+        114
+      ],
+      "max_line_chars": 39,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:blaze_powder[minecraft:item_model=\"ashen:item/skill/arcane_bolt\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Hỏa Tiễn Bí Thuật (Arcane Bolt)\", \"color\": \"light_purple\", \"italic\": false},minecraft:lore=[{\"text\": \"Hệ: Arcanist | Ô: 2 | Nguyên Tố: ARCANE\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Tiêu Hao: 10 MP | Hồi Chiêu: 2.5s\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"Sát Thương: 12 + 1.35x INT\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "rarity_COMMON",
+      "group": "RARITY",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/rarity_COMMON.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 32,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm [COMMON]\", \"color\": \"white\", \"italic\": false},minecraft:lore=[{\"text\": \"Độ Hiếm: Thường (Common) (x1.00)\", \"color\": \"#FFFFFF\", \"italic\": false},{\"text\": \"Weapon Power: +18.0\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +6.0  |  VIT: +3.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "rarity_UNCOMMON",
+      "group": "RARITY",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/rarity_UNCOMMON.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 31,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm [UNCOMMON]\", \"color\": \"green\", \"italic\": false},minecraft:lore=[{\"text\": \"Độ Hiếm: Khá (Uncommon) (x1.08)\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Weapon Power: +19.4\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +6.5  |  VIT: +3.2\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "rarity_RARE",
+      "group": "RARITY",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/rarity_RARE.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 28,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm [RARE]\", \"color\": \"aqua\", \"italic\": false},minecraft:lore=[{\"text\": \"Độ Hiếm: Hiếm (Rare) (x1.18)\", \"color\": \"#55AAFF\", \"italic\": false},{\"text\": \"Weapon Power: +21.2\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +7.1  |  VIT: +3.5\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "rarity_EPIC",
+      "group": "RARITY",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/rarity_EPIC.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 30,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm [EPIC]\", \"color\": \"light_purple\", \"italic\": false},minecraft:lore=[{\"text\": \"Độ Hiếm: Sử Thi (Epic) (x1.32)\", \"color\": \"#C864FF\", \"italic\": false},{\"text\": \"Weapon Power: +23.8\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +7.9  |  VIT: +4.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "rarity_LEGENDARY",
+      "group": "RARITY",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/rarity_LEGENDARY.png",
+      "preview_px": [
+        259,
+        114
+      ],
+      "max_line_chars": 40,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm [LEGENDARY]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Độ Hiếm: Huyền Thoại (Legendary) (x1.50)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"Weapon Power: +27.0\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +9.0  |  VIT: +4.5\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "rarity_MYTHIC",
+      "group": "RARITY",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/rarity_MYTHIC.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 36,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm [MYTHIC]\", \"color\": \"red\", \"italic\": false},minecraft:lore=[{\"text\": \"Độ Hiếm: Thần Thoại (Mythic) (x1.75)\", \"color\": \"#FF5555\", \"italic\": false},{\"text\": \"Weapon Power: +31.5\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +10.5  |  VIT: +5.2\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "tier_T1",
+      "group": "TIER",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/tier_T1.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 30,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Tro Tàn [T1]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Bậc Trang Bị: T1 (Hệ Số x1.00)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"Weapon Power: +18.0\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +6.0  |  VIT: +3.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "tier_T2",
+      "group": "TIER",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/tier_T2.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 30,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Tro Tàn [T2]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Bậc Trang Bị: T2 (Hệ Số x1.15)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"Weapon Power: +20.7\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +6.9  |  VIT: +3.4\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "tier_T3",
+      "group": "TIER",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/tier_T3.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 30,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Tro Tàn [T3]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Bậc Trang Bị: T3 (Hệ Số x1.32)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"Weapon Power: +23.8\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +7.9  |  VIT: +4.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "tier_T4",
+      "group": "TIER",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/tier_T4.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 30,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Tro Tàn [T4]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Bậc Trang Bị: T4 (Hệ Số x1.52)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"Weapon Power: +27.4\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +9.1  |  VIT: +4.6\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "tier_T5",
+      "group": "TIER",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/tier_T5.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 30,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Tro Tàn [T5]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Bậc Trang Bị: T5 (Hệ Số x1.75)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"Weapon Power: +31.5\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +10.5  |  VIT: +5.2\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "tier_T6",
+      "group": "TIER",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/tier_T6.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 30,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Tro Tàn [T6]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Bậc Trang Bị: T6 (Hệ Số x2.02)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"Weapon Power: +36.4\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +12.1  |  VIT: +6.1\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "tier_T7",
+      "group": "TIER",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/tier_T7.png",
+      "preview_px": [
+        255,
+        114
+      ],
+      "max_line_chars": 30,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Tro Tàn [T7]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Bậc Trang Bị: T7 (Hệ Số x2.35)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"Weapon Power: +42.3\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"STR: +14.1  |  VIT: +7.1\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "sockets_1_ring",
+      "group": "SOCKETS",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/sockets_1_ring.png",
+      "preview_px": [
+        255,
+        98
+      ],
+      "max_line_chars": 34,
+      "line_count": 4,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Nhẫn Khảm 1 Ô\", \"color\": \"aqua\", \"italic\": false},minecraft:lore=[{\"text\": \"Sức Chứa: 1 Ô (RING/AMULET)\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Ô 1: [* INFUSED - Ruby (+4.0 STR)]\", \"color\": \"#FF5555\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "sockets_2_helm",
+      "group": "SOCKETS",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/sockets_2_helm.png",
+      "preview_px": [
+        265,
+        114
+      ],
+      "max_line_chars": 37,
+      "line_count": 5,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Mũ Giáp Khảm 2 Ô\", \"color\": \"aqua\", \"italic\": false},minecraft:lore=[{\"text\": \"Sức Chứa: 2 Ô (HELMET/LEGGINGS/BOOTS)\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Ô 1: [○ EMPTY - Có Thể Khảm]\", \"color\": \"#FFFFFF\", \"italic\": false},{\"text\": \"Ô 2: [× LOCKED - Mở Khóa: 250G]\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "sockets_3_weapon_all_states",
+      "group": "SOCKETS",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/sockets_3_weapon_all_states.png",
+      "preview_px": [
+        276,
+        146
+      ],
+      "max_line_chars": 34,
+      "line_count": 7,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm Khảm 3 Ô (4 Trạng Thái)\", \"color\": \"aqua\", \"italic\": false},minecraft:lore=[{\"text\": \"Sức Chứa: 3 Ô (WEAPON/CHESTPLATE)\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Ô 1: [* INFUSED - Ruby (+5.3 STR)]\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Ô 2: [○ EMPTY - Sẵn Sàng Khảm]\", \"color\": \"#FFFFFF\", \"italic\": false},{\"text\": \"Ô 3: [! BROKEN - Sửa: 500G]\", \"color\": \"#FF5555\", \"italic\": false},{\"text\": \"Tham Chiếu: [× LOCKED - 250G]\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "set_ashen_sentinel_2_4_6",
+      "group": "SET_BONUS",
+      "base_item": "minecraft:iron_chestplate",
+      "item_model": "ashen:armor/ashen_chestplate",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/set_ashen_sentinel_2_4_6.png",
+      "preview_px": [
+        255,
+        146
+      ],
+      "max_line_chars": 40,
+      "line_count": 7,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_chestplate[minecraft:item_model=\"ashen:armor/ashen_chestplate\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Giáp Ngực Hộ Vệ [4/6 Bộ]\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"Bộ: Ashen Sentinel Set (4/6 Món)\", \"color\": \"#FFAA00\", \"italic\": false},{\"text\": \"(2) DEF +8.0  |  VIT +4.0 [ĐÃ KÍCH HOẠT]\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"(4) STR +6.0  |  RES +6.0 [ĐÃ KÍCH HOẠT]\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"(6) VIT +12.0 |  CRIT +5.0 [CHƯA ĐỦ]\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Lưu ý: Đồ hỏng (0/max) = 0 chỉ số bộ\", \"color\": \"#FF5555\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "variant_compact_scale4_safe",
+      "group": "COMPACT",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_greatsword",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/variant_compact_scale4_safe.png",
+      "preview_px": [
+        220,
+        98
+      ],
+      "max_line_chars": 26,
+      "line_count": 4,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_greatsword\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"Đại Kiếm [T3|Sử Thi]\", \"color\": \"light_purple\", \"italic\": false},minecraft:lore=[{\"text\": \"WP:+23.8 STR:+7.9 VIT:+4.0\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Bền:140/140 | Ô:[*][○][×]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    },
+    {
+      "id": "variant_detailed_comparison",
+      "group": "COMPARISON",
+      "base_item": "minecraft:iron_sword",
+      "item_model": "ashen:weapon/vanguard_warhammer",
+      "tooltip_style": "ashen:bronze",
+      "preview_png": "asset_workspace/m3_ux/r3/textures/tooltips/variant_detailed_comparison.png",
+      "preview_px": [
+        295,
+        146
+      ],
+      "max_line_chars": 35,
+      "line_count": 7,
+      "viewport_fit": {
+        "1280x720_scale_2": "SAFE",
+        "1280x720_scale_3": "SAFE",
+        "1280x720_scale_4": "SAFE",
+        "1920x1080_scale_2": "SAFE",
+        "1920x1080_scale_3": "SAFE",
+        "1920x1080_scale_4": "SAFE"
+      },
+      "give_command": "/give @p minecraft:iron_sword[minecraft:item_model=\"ashen:weapon/vanguard_warhammer\",minecraft:tooltip_style=\"ashen:bronze\",minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false},minecraft:custom_name={\"text\": \"So Sánh: Búa Chiến [T4] vs Đang Đeo\", \"color\": \"gold\", \"italic\": false},minecraft:lore=[{\"text\": \"PreviewEquip (Không Đổi Dữ Liệu):\", \"color\": \"#AAAAAA\", \"italic\": false},{\"text\": \"Weapon Power: 23.8 -> 30.4 (+6.6)\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"STR: +7.9 -> +7.6 (-0.3)\", \"color\": \"#FF5555\", \"italic\": false},{\"text\": \"VIT: +4.0 -> +6.1 (+2.1)\", \"color\": \"#55FF55\", \"italic\": false},{\"text\": \"Độ Bền: 150 / 150 | Khảm: [○][○][×]\", \"color\": \"#55FFFF\", \"italic\": false},{\"text\": \"[DỮ LIỆU MÔ PHỎNG]\", \"color\": \"#555555\", \"italic\": false}]] 1"
+    }
+  ]
+}

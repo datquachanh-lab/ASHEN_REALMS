@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "milestone": "M3-UX-S0-R4",
+  "auditor": "r4-data-tooltip-ui (AGENT-06 + RPG Data Contract Auditor)",
+  "sources_verified": {
+    "configs": [
+      "items.yml",
+      "runes.yml",
+      "enhancement.yml",
+      "skills.yml",
+      "races.yml",
+      "classes.yml",
+      "stats.yml"
+    ],
+    "java_contracts": [
+      "ItemTemplate.java",
+      "ItemBuilder.java",
+      "EquipmentManager.java",
+      "WeaponPowerBridge.java",
+      "TierUpgradeEngine.java",
+      "EquipmentStatProvider.java",
+      "Tier.java",
+      "Rarity.java",
+      "SkillDefinition.java"
+    ],
+    "r3_artifact": "asset_workspace/m3_ux/r3/manifests/R3_NATIVE_TOOLTIPS.json"
+  },
+  "verified_contract_summary": {
+    "tier_multipliers": {
+      "T1": 1.0,
+      "T2": 1.15,
+      "T3": 1.32,
+      "T4": 1.52,
+      "T5": 1.75,
+      "T6": 2.02,
+      "T7": 2.35
+    },
+    "rarity_multipliers": {
+      "COMMON": 1.0,
+      "UNCOMMON": 1.08,
+      "RARE": 1.18,
+      "EPIC": 1.32,
+      "LEGENDARY": 1.5,
+      "MYTHIC": 1.75
+    },
+    "tier_upgrades": [
+      {
+        "from": "T1",
+        "to": "T2",
+        "stone-tier": "T1",
+        "stone-cost": 2,
+        "gold-cost": 200,
+        "success-rate": 0.85,
+        "pity-threshold": 3
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "stone-tier": "T2",
+        "stone-cost": 3,
+        "gold-cost": 400,
+        "success-rate": 0.7,
+        "pity-threshold": 4
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "stone-tier": "T3",
+        "stone-cost": 4,
+        "gold-cost": 800,
+        "success-rate": 0.55,
+        "pity-threshold": 5
+      },
+      {
+        "from": "T4",
+        "to": "T5",
+        "stone-tier": "T4",
+        "stone-cost": 5,
+        "gold-cost": 1500,
+        "success-rate": 0.4,
+        "pity-threshold": 6
+      },
+      {
+        "from": "T5",
+        "to": "T6",
+        "stone-tier": "T5",
+        "stone-cost": 6,
+        "gold-cost": 3000,
+        "success-rate": 0.25,
+        "pity-threshold": 8
+      },
+      {
+        "from": "T6",
+        "to": "T7",
+        "stone-tier": "T6",
+        "stone-cost": 8,
+        "gold-cost": 6000,
+        "success-rate": 0.15,
+        "pity-threshold": 10
+      }
+    ],
+    "stone_fusion": {
+      "ratio": 5,
+      "gold-cost": 100,
+      "max-tier": "T7"
+    },
+    "repair": {
+      "base-gold-cost": 10,
+      "gold-per-durability": 2
+    },
+    "rune_infusion": {
+      "unlock-socket-gold-cost": 250,
+      "infusion-gold-cost": 300,
+      "infusion-success-rate": 0.75,
+      "repair-broken-socket-gold-cost": 500,
+      "broken-socket-on-fail": true
+    },
+    "runes": {
+      "rune_ruby": {
+        "str": 4.0
+      },
+      "rune_sapphire": {
+        "int": 4.0
+      },
+      "rune_emerald": {
+        "vit": 4.0
+      },
+      "rune_topaz": {
+        "agi": 4.0,
+        "dex": 2.0
+      },
+      "rune_amethyst": {
+        "wis": 4.0,
+        "res": 2.0
+      },
+      "rune_diamond": {
+        "def": 4.0,
+        "crit": 1.5
+      }
+    },
+    "set_ashen_sentinel": {
+      "2": {
+        "def": 8.0,
+        "vit": 4.0
+      },
+      "4": {
+        "str": 6.0,
+        "res": 6.0
+      },
+      "6": {
+        "vit": 12.0,
+        "crit": 5.0
+      }
+    },
+    "socket_capacities": {
+      "WEAPON": 3,
+      "CHESTPLATE": 3,
+      "HELMET": 2,
+      "LEGGINGS": 2,
+      "BOOTS": 2,
+      "RING": 1,
+      "AMULET": 1
+    },
+    "arcane_bolt": {
+      "base_power": 12,
+      "level_growth": 0.05,
+      "multiplier": 1.35,
+      "scaling_stat": "INT",
+      "base_cost_mp": 10,
+      "cooldown_sec": 2.5,
+      "cast_time_sec": 0.2,
+      "range": 22
+    },
+    "weapon_power_bridge_states": [
+      "LEGACY",
+      "TUTORIAL",
+      "UNEQUIPPED",
+      "EQUIPPED_VALID",
+      "BROKEN",
+      "INVALID"
+    ],
+    "classes_count": 4,
+    "races_count": 7,
+    "base_stats": {
+      "str": 10.0,
+      "int": 10.0,
+      "vit": 10.0,
+      "agi": 10.0,
+      "dex": 10.0,
+      "wis": 10.0,
+      "def": 10.0,
+      "crit": 5.0,
+      "res": 10.0
+    }
+  },
+  "r3_specs_audited": 30,
+  "discrepancy_count": 12,
+  "discrepancies": [
+    {
+      "id": "DISC-01",
+      "spec_id": "cat_WEAPON",
+      "field": "scaledWeaponPower & scaledStats",
+      "severity": "CRITICAL",
+      "r3_mock_value": "Weapon Power: +23.8, STR: +7.9, VIT: +4.0 (T3 EPIC)",
+      "contract_formula": "ItemTemplate.scaledWeaponPower(T3, EPIC) = 18.0 * 1.32 * 1.32 = 31.3632 (+31.4); STR = 6.0 * 1.7424 = 10.45 (+10.5); VIT = 3.0 * 1.7424 = 5.23 (+5.2)",
+      "source": "items.yml#wpn_vanguard_greatsword, ItemTemplate.java:L104-L122, Tier.java, Rarity.java",
+      "note": "R3 omitted Rarity.EPIC (1.32x) multiplier and used raw English 'Weapon Power' & 'GREATSWORD'."
+    },
+    {
+      "id": "DISC-02",
+      "spec_id": "cat_HELMET",
+      "field": "scaledStats",
+      "severity": "CRITICAL",
+      "r3_mock_value": "DEF: +8.5 | VIT: +5.2 (T2 RARE)",
+      "contract_formula": "ItemTemplate.scaledStats(T2, RARE): factor = 1.15 * 1.18 = 1.357; DEF = 5.0 * 1.357 = 6.785 (+6.8); VIT = 3.0 * 1.357 = 4.071 (+4.1)",
+      "source": "items.yml#armor_ashen_helmet, ItemTemplate.java:L110-L122",
+      "note": "R3 used arbitrary invented stat numbers instead of config base-stats * Tier * Rarity."
+    },
+    {
+      "id": "DISC-03",
+      "spec_id": "cat_CHESTPLATE",
+      "field": "scaledStats & unconfigured stat",
+      "severity": "CRITICAL",
+      "r3_mock_value": "DEF: +14.2 | VIT: +9.6 | RES: +5.0 (T4 LEGENDARY, sockets: Diamond + Emerald)",
+      "contract_formula": "ItemTemplate.scaledStats(T4, LEGENDARY): factor = 1.52 * 1.50 = 2.28; DEF = 9.0 * 2.28 = 20.52 (+20.5); VIT = 5.0 * 2.28 = 11.40 (+11.4); RES is NOT in armor_ashen_chestplate base-stats nor in Diamond/Emerald runes.",
+      "source": "items.yml#armor_ashen_chestplate, runes.yml",
+      "note": "R3 fabricated RES +5.0 and under-scaled DEF/VIT; also used raw English rune names 'Diamond'/'Emerald'."
+    },
+    {
+      "id": "DISC-04",
+      "spec_id": "cat_LEGGINGS",
+      "field": "scaledStats & base-max-durability",
+      "severity": "CRITICAL",
+      "r3_mock_value": "DEF: +10.0 | AGI: +4.5, Độ Bền: 135 / 135 (T2 RARE)",
+      "contract_formula": "scaledStats(T2, RARE): factor = 1.357; DEF = 7.0 * 1.357 = 9.5; AGI = 2.0 * 1.357 = 2.7; base-max-durability = 140",
+      "source": "items.yml#armor_ashen_leggings",
+      "note": "R3 had wrong durability (135 vs 140) and arbitrary stats."
+    },
+    {
+      "id": "DISC-05",
+      "spec_id": "cat_BOOTS",
+      "field": "scaledStats & base-max-durability",
+      "severity": "CRITICAL",
+      "r3_mock_value": "DEF: +6.5 | AGI: +6.0, Độ Bền: 115 / 115 (T2 RARE)",
+      "contract_formula": "scaledStats(T2, RARE): factor = 1.357; DEF = 4.0 * 1.357 = 5.4; AGI = 4.0 * 1.357 = 5.4; base-max-durability = 110",
+      "source": "items.yml#armor_ashen_boots",
+      "note": "R3 had wrong durability (115 vs 110) and arbitrary stats."
+    },
+    {
+      "id": "DISC-06",
+      "spec_id": "cat_RING",
+      "field": "scaledStats & durability",
+      "severity": "MAJOR",
+      "r3_mock_value": "CRIT: +4.2 | STR: +4.0, durability omitted (T3 EPIC)",
+      "contract_formula": "scaledStats(T3, EPIC): factor = 1.32 * 1.32 = 1.7424; CRIT = 2.5 * 1.7424 = 4.4; STR = 3.0 * 1.7424 = 5.2; base-max-durability = 100",
+      "source": "items.yml#acc_ashen_ring",
+      "note": "R3 under-scaled CRIT/STR and omitted durability 100/100."
+    },
+    {
+      "id": "DISC-07",
+      "spec_id": "cat_AMULET",
+      "field": "scaledStats & durability",
+      "severity": "MAJOR",
+      "r3_mock_value": "RES: +6.0 | WIS: +5.0, durability omitted (T3 EPIC)",
+      "contract_formula": "scaledStats(T3, EPIC): factor = 1.7424; RES = 4.0 * 1.7424 = 7.0; WIS = 3.0 * 1.7424 = 5.2; base-max-durability = 100",
+      "source": "items.yml#acc_ashen_amulet",
+      "note": "R3 under-scaled RES, used arbitrary WIS, and omitted durability 100/100."
+    },
+    {
+      "id": "DISC-08",
+      "spec_id": "cat_RUNE",
+      "field": "rune scaling formula & raw English labels",
+      "severity": "MINOR",
+      "r3_mock_value": "Ngọc Hồng Lựu (Ruby Rune) | Loại: Ngọc Khảm (RUBY) | Chỉ Số: STR +4.0 (x Độ Hiếm)",
+      "contract_formula": "EquipmentStatProvider.java:L81: runeFactor = spec.level() * item.rarity().getMultiplier(); Ruby base STR = 4.0; infusion-gold-cost = 300, success-rate = 0.75",
+      "source": "runes.yml#rune_ruby, enhancement.yml#rune-infusion, EquipmentStatProvider.java:L81",
+      "note": "Base STR +4.0, 300G, 75% match config, but R3 omitted Rune Level multiplier and left raw English '(Ruby Rune)' and '(RUBY)'."
+    },
+    {
+      "id": "DISC-09",
+      "spec_id": "cat_SKILL_ICON",
+      "field": "arcane_bolt damage formula & raw English labels",
+      "severity": "MAJOR",
+      "r3_mock_value": "Hỏa Tiễn Bí Thuật (Arcane Bolt) | Hệ: Arcanist | Nguyên Tố: ARCANE | Sát Thương: 12 + 1.35x INT",
+      "contract_formula": "SkillDefinition.primaryPowerAtLevel(level) = 12.0 * (1 + 0.05 * (level - 1)); scaling = 1.35 * INT; cost = 10 MP, cd = 2.5s, cast = 0.2s, range = 22",
+      "source": "skills.yml#arcane_bolt, SkillDefinition.java:L14-L22",
+      "note": "R3 omitted skill level scaling (Cấp 1 = 12) and left raw English 'Arcane Bolt', 'Arcanist', 'ARCANE'."
+    },
+    {
+      "id": "DISC-10",
+      "spec_id": "sockets_3_weapon_all_states",
+      "field": "socket capacity violation & Ruby rarity mismatch",
+      "severity": "CRITICAL",
+      "r3_mock_value": "4 socket lines shown on 3-socket weapon (INFUSED, EMPTY, BROKEN, plus Tham Chiếu LOCKED); Ruby +5.3 STR on aqua (RARE) card",
+      "contract_formula": "wpn_vanguard_greatsword max-sockets = 3; Ruby on RARE (1.18) = 4.72 STR, on EPIC (1.32) = 5.28 (+5.3) STR",
+      "source": "items.yml#wpn_vanguard_greatsword, EquipmentStatProvider.java:L81",
+      "note": "Violates 3-socket capacity by showing 4 socket states simultaneously; also used raw English INFUSED/EMPTY/BROKEN/LOCKED."
+    },
+    {
+      "id": "DISC-11",
+      "spec_id": "variant_compact_scale4_safe & variant_detailed_comparison",
+      "field": "scaledWeaponPower & scaledStats missing Rarity multiplier + raw Java method name",
+      "severity": "CRITICAL",
+      "r3_mock_value": "Compact [T3|Sử Thi]: WP:+23.8 STR:+7.9 VIT:+4.0; Comparison Warhammer [T4]: WP 30.4, STR +7.6, VIT +6.1; 'PreviewEquip'",
+      "contract_formula": "Greatsword [T3|EPIC]: WP=31.4, STR=10.5, VIT=5.2; Warhammer [T4|LEGENDARY]: 20.0*1.52*1.50=45.6 WP, STR=5.0*2.28=11.4, VIT=4.0*2.28=9.1",
+      "source": "items.yml, ItemTemplate.java, EquipmentManager.java#previewEquip",
+      "note": "R3 omitted Rarity multiplier on both variants and leaked Java method name 'PreviewEquip'."
+    },
+    {
+      "id": "DISC-12",
+      "spec_id": "rarity_COMMON..MYTHIC & tier_T1..T7",
+      "field": "raw English enum names in player-facing text",
+      "severity": "MAJOR",
+      "r3_mock_value": "Đại Kiếm [COMMON]..[MYTHIC], Độ Hiếm: Thường (Common), Weapon Power:",
+      "contract_formula": "Multipliers verified accurate: Tier T1..T7 = [1.00, 1.15, 1.32, 1.52, 1.75, 2.02, 2.35]; Rarity = [1.00, 1.08, 1.18, 1.32, 1.50, 1.75]",
+      "source": "Tier.java, Rarity.java",
+      "note": "Multipliers matched Java contracts, but raw English enum strings and 'Weapon Power' must be replaced with natural Vietnamese."
+    }
+  ],
+  "resolution_status": "ALL_12_DISCREPANCIES_FIXED_IN_R4_NATIVE_TOOLTIPS"
+}

@@ -1,0 +1,123 @@
+ASHEN REALMS M3-UX-S0 R5.1 — BetterModel 2.2.0 & Prototype Pack Client Test Guide
+==================================================================================
+
+1. STARTUP & SANDBOX SERVER CONNECTION
+   - Address: 127.0.0.1:25575 (offline-mode, flat world `world_r5_bm`, Paper 1.21.4 + BetterModel 2.2.0)
+   - Start sandbox (PowerShell):
+     powershell -ExecutionPolicy Bypass -File .\R5_BETTERMODEL_SANDBOX_START.ps1
+   - Stop sandbox (PowerShell):
+     powershell -ExecutionPolicy Bypass -File .\R5_BETTERMODEL_SANDBOX_STOP.ps1
+   - Install R5.1 Merged Resource Pack (MC 1.21.4, pack_format: 46):
+     Copy `ASHEN_REALMS_M3_UX_S0_R5_1_BETTERMODEL_PROTOTYPE_PACK.zip` into `.minecraft/resourcepacks/` and enable it in Options -> Resource Packs.
+     - SHA-256: 8e24b95022b2aa87da00c5818d563214f62e9af508d5d336fda4c045fd468aa9
+     - SHA-1:   b6856bb4a4b81f87faa4c2ecb6d933d3975f5514
+   - OP your test player (run in server console):
+     /op <your_username>
+   - Verify BetterModel loaded & reload (works from Console or In-Game):
+     /bm version
+     /bm reload
+
+2. DISGUISE (In-Game Player-Only; syntax: /bm disguise <model> [scaling: true|false])
+   - All 14 Base Race/Gender Models:
+     /bm disguise human_male
+     /bm disguise human_female
+     /bm disguise high_elf_male
+     /bm disguise high_elf_female
+     /bm disguise dwarf_male
+     /bm disguise dwarf_female
+     /bm disguise drakari_male
+     /bm disguise drakari_female
+     /bm disguise beastfolk_male
+     /bm disguise beastfolk_female
+     /bm disguise umbrakin_male
+     /bm disguise umbrakin_female
+     /bm disguise seraphim_male
+     /bm disguise seraphim_female
+   - Equipped Vanguard Armor Models:
+     /bm disguise human_male_vanguard_t1
+     /bm disguise human_male_vanguard_t7
+     /bm disguise umbrakin_female_vanguard_t1
+
+3. PLAY ANIMATION
+   A. Preview animations in front of you via DummyTracker (syntax: /bm test <model> <animation> [player] [location]):
+      NOTE: Argument order is <model> <animation> [player], NOT <player> <model> <animation>.
+      All 19 R5.1 models support: idle, walk, run, jump, fall, landing, sneak, turn, equip_interact, rpg_skill, dash, defeat.
+      /bm test human_male idle
+      /bm test human_male walk
+      /bm test human_male run
+      /bm test human_male jump
+      /bm test human_male rpg_skill
+      /bm test human_male dash
+      /bm test human_male equip_interact
+      /bm test human_male turn
+      /bm test human_female idle
+      /bm test seraphim_male rpg_skill
+      /bm test seraphim_female idle
+      /bm test umbrakin_female walk
+      /bm test drakari_male rpg_skill
+      /bm test human_male_vanguard_t7 rpg_skill
+      /bm test umbrakin_female_vanguard_t1 walk
+
+   B. Play limb animation on self (In-Game Player-Only; syntax: /bm play <limb> <animation> [PLAY_ONCE|LOOP|HOLD_ON_LAST] [hide]):
+      NOTE: `plugins/BetterModel/players/steve.bbmodel` only contains `roll` (not `idle`).
+      /bm play steve roll PLAY_ONCE
+      /bm play steve roll LOOP
+
+4. STOP / RESET ANIMATION & DISGUISE
+   - `/bm test` automatically stops and despawns after 1 cycle (PLAY_ONCE).
+   - There is NO `/bm stop` command in BetterModel 2.2.0. To stop a looping `/bm play` animation or clear `/bm disguise`:
+     /bm undisguise
+     /bm undisguise steve
+
+5. SPAWN TEST (In-Game Player-Only; syntax: /bm spawn <model> [entity_type=HUSK] [scale=1.0] [location])
+   - All 14 Base Race/Gender Characters:
+     /bm spawn human_male
+     /bm spawn human_female
+     /bm spawn high_elf_male
+     /bm spawn high_elf_female
+     /bm spawn dwarf_male
+     /bm spawn dwarf_female
+     /bm spawn drakari_male
+     /bm spawn drakari_female
+     /bm spawn beastfolk_male
+     /bm spawn beastfolk_female
+     /bm spawn umbrakin_male
+     /bm spawn umbrakin_female
+     /bm spawn seraphim_male
+     /bm spawn seraphim_female
+   - 5 Armor / Equipped Models (Standalone & Equipped Classic/Slim):
+     /bm spawn human_vanguard_t1_armor
+     /bm spawn human_vanguard_t7_armor
+     /bm spawn human_male_vanguard_t1
+     /bm spawn human_male_vanguard_t7
+     /bm spawn umbrakin_female_vanguard_t1
+
+6. ARMOR TEST (Verified `ashen:armor/*` R4 Item Models)
+   - Human Vanguard T1 Armor Items:
+     /give @s minecraft:iron_helmet[minecraft:item_model="ashen:armor/human_vanguard_t1_helmet"]
+     /give @s minecraft:iron_chestplate[minecraft:item_model="ashen:armor/human_vanguard_t1_chestplate"]
+     /give @s minecraft:iron_leggings[minecraft:item_model="ashen:armor/human_vanguard_t1_leggings"]
+     /give @s minecraft:iron_boots[minecraft:item_model="ashen:armor/human_vanguard_t1_boots"]
+   - Human Vanguard T7 Armor Items:
+     /give @s minecraft:diamond_helmet[minecraft:item_model="ashen:armor/human_vanguard_t7_helmet"]
+     /give @s minecraft:diamond_chestplate[minecraft:item_model="ashen:armor/human_vanguard_t7_chestplate"]
+     /give @s minecraft:diamond_leggings[minecraft:item_model="ashen:armor/human_vanguard_t7_leggings"]
+     /give @s minecraft:diamond_boots[minecraft:item_model="ashen:armor/human_vanguard_t7_boots"]
+
+7. WEAPON / TOOLTIP TEST (Verified `ashen:weapon/*` & `ashen:skill/*` IDs)
+   - Verified `ashen:weapon/*` Items:
+     /give @s minecraft:iron_sword[minecraft:item_model="ashen:weapon/human_vanguard_t1"]
+     /give @s minecraft:netherite_sword[minecraft:item_model="ashen:weapon/human_vanguard_t7"]
+     /give @s minecraft:iron_axe[minecraft:item_model="ashen:weapon/human_vanguard_warhammer_t1"]
+     /give @s minecraft:iron_sword[minecraft:item_model="ashen:weapon/seraphim_vanguard_broadsword_t1"]
+     /give @s minecraft:netherite_sword[minecraft:item_model="ashen:weapon/seraphim_vanguard_broadsword_t7"]
+     /give @s minecraft:blaze_rod[minecraft:item_model="ashen:weapon/drakari_arcanist_t1"]
+     /give @s minecraft:iron_axe[minecraft:item_model="ashen:weapon/dwarf_vanguard_t1"]
+     /give @s minecraft:bow[minecraft:item_model="ashen:weapon/high_elf_ranger_t1"]
+     /give @s minecraft:iron_sword[minecraft:item_model="ashen:weapon/umbrakin_warden_t1"]
+   - Sample Skill Icon & Tooltip Check:
+     /give @s minecraft:paper[minecraft:item_model="ashen:skill/heavy_strike",minecraft:custom_name='{"text":"Heavy Strike","color":"gold","italic":false}']
+
+8. RESET / CLEANUP
+   /bm undisguise
+   /kill @e[type=!player,distance=..64]

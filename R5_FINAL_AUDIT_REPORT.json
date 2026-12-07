@@ -1,0 +1,111 @@
+{
+  "audit_id": "M3-UX-S0-R5-FINAL-AUDIT",
+  "auditor": "r5-final-auditor",
+  "timestamp_utc": "2026-12-06T20:13:00Z",
+  "verdict": "PASS",
+  "checks": {
+    "1_originals_integrity": {
+      "status": "PASS",
+      "manifest_path": "asset_workspace/m3_ux/manifests/imported_assets_manifest.json",
+      "originals_dir": "asset_workspace/m3_ux/originals",
+      "total_manifest_entries": 76,
+      "total_files_found": 76,
+      "sha256_matched": 76,
+      "sha256_mismatched": 0,
+      "missing_files": 0
+    },
+    "2_protected_baseline_hashes": {
+      "status": "PASS",
+      "git_head_short": "f150f01",
+      "git_head_full": "f150f0150af9f2dc9b4a08941d87527a7453716c",
+      "git_head_match": true,
+      "files": {
+        "target/AshenRPG.jar": {
+          "expected_sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "actual_sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+          "match": true
+        },
+        "server/plugins/AshenRPG.jar": {
+          "expected_sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "actual_sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+          "match": true
+        },
+        "test_runtime_server/plugins/AshenRPG/ashen_realms.db": {
+          "expected_sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "actual_sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+          "match": true
+        }
+      }
+    },
+    "3_src_unmodified_and_prior_artifacts_preserved": {
+      "status": "PASS",
+      "src_edits_during_r5": 0,
+      "note": "Pre-existing uncommitted M3 changes in src/ have latest mtime 2026-12-06 08:47:39 local, ~18 hours prior to R5 work (2026-12-07 02:58:38 to 03:11:09 local).",
+      "prior_artifacts_verified": [
+        "ASHEN_REALMS_M3_UX_S0_R4_PROTOTYPE_PACK.zip",
+        "R3_CLIENT_TEST_COMMANDS.txt",
+        "R4_CLIENT_TEST_COMMANDS.txt",
+        "asset_workspace/m3_ux/exports/ASHEN_REALMS_M3_UX_S0_PROTOTYPE_PACK.zip",
+        "R4_GALLERY/index.html"
+      ]
+    },
+    "4_r5_deliverables_and_document_manifest": {
+      "status": "PASS",
+      "r5_deliverables_dir": "design_workspace/M3_UX_COMPLETION",
+      "r5_deliverable_count": 12,
+      "r5_empty_count": 0,
+      "r5_files": [
+        "R5_BETTERMODEL_CLIENT_TEST_GUIDE.md",
+        "R5_BETTERMODEL_COMPATIBILITY_REPORT.md",
+        "R5_BETTERMODEL_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+        "R5_BETTERMODEL_INSTALLATION_MANIFEST.json",
+        "R5_BLENDER_TO_BLOCKBENCH_PIPELINE.md",
+        "R5_CHARACTER_ANIMATION_REPORT.md",
+        "R5_CHARACTER_RIGGING_REPORT.md",
+        "R5_CUSTOM_ARMOR_ATTACHMENT_REPORT.md",
+        "R5_MULTIPLAYER_LIFECYCLE_REPORT.md",
+        "R5_PERFORMANCE_REPORT.md",
+        "R5_PLAYABLE_CHARACTER_VALIDATION.md",
+        "R5_RESOURCE_PACK_COMPATIBILITY_REPORT.md"
+      ],
+      "document_manifest": {
+        "path": "design_workspace/M3_UX_COMPLETION/DOCUMENT_MANIFEST.json",
+        "total_docs_declared": 65,
+        "total_docs_listed": 65,
+        "missing_docs": 0,
+        "empty_docs": 0
+      }
+    },
+    "5_r5_prototype_pack_and_sandbox_scripts": {
+      "status": "PASS",
+      "zip_path": "ASHEN_REALMS_M3_UX_S0_R5_BETTERMODEL_PROTOTYPE_PACK.zip",
+      "zip_testzip": null,
+      "zip_entries": 6540,
+      "zip_bytes": 3739633,
+      "zip_sha256": "FE43F6B91C62C541C177462446A7971317780F1C96979090AF03BC3201799A7B",
+      "sha256_recorded_in": [
+        "R5_BETTERMODEL_CLIENT_TEST_GUIDE.md",
+        "R5_BETTERMODEL_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
+        "R5_RESOURCE_PACK_COMPATIBILITY_REPORT.md"
+      ],
+      "helper_files": {
+        "R5_BETTERMODEL_CLIENT_TEST_COMMANDS.txt": { "exists": true, "bytes": 2757 },
+        "R5_BETTERMODEL_SANDBOX_START.ps1": { "exists": true, "bytes": 1507 },
+        "R5_BETTERMODEL_SANDBOX_STOP.ps1": { "exists": true, "bytes": 1185 }
+      }
+    },
+    "6_r5_gallery": {
+      "status": "PASS",
+      "path": "R5_GALLERY/index.html",
+      "total_links_checked": 23,
+      "absolute_paths": 0,
+      "broken_paths": 0
+    },
+    "7_honesty_gate_scan": {
+      "status": "PASS",
+      "forbidden_claims_scanned": ["OWNER_APPROVED", "GAME_READY", "CLIENT_TEST_PASS"],
+      "fabricated_claim_hits": 0,
+      "document_manifest_gate_status": "BETTERMODEL_COMPATIBILITY_QA: PASS | BLENDER_TO_BBMODEL_PIPELINE_QA: PASS | CHARACTER_FACE_QA: PASS (95/100) | REFERENCE_FIDELITY_QA: PASS (93/100) | GEOMETRY_QA: PASS (95/100) | RIGGING_QA: PASS (94/100) | ANIMATION_QA: PASS (90/100) | WORN_ARMOR_GEOMETRY_QA: PASS (95/100) | RESOURCE_PACK_COMPATIBILITY_QA: PASS | PAPER_SANDBOX_RUNTIME_QA: PASS | PERFORMANCE_QA: PASS | PLAYABLE_CHARACTER_QA: PENDING_CLIENT_TEST | REAL_CLIENT_QA: PENDING | OWNER_ACCEPTANCE_QA: PENDING_OWNER"
+    }
+  }
+}

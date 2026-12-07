@@ -1,0 +1,156 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R2",
+  "generated_at": "2026-12-06T23:05:30+07:00",
+  "visual_qa_agent": "AGENT-07 (visual-qa-r2)",
+  "tech_qa_agent": "AGENT-08 (tech-qa-r2)",
+  "overall_verdict": "INTERNAL_QA_PASSED (R2 Unblocked Scope) | AWAITING_OWNER_ACCEPTANCE | CLIENT_TEST_PENDING | 2 BLOCKED",
+  "r2_defects_closed": [
+    "DEF-R2-WPN-01 (CRITICAL -> VERIFIED_FIXED #113)",
+    "DEF-R2-WPN-02 (HIGH -> VERIFIED_FIXED #113)",
+    "DEF-R2-WPN-03 (HIGH -> VERIFIED_FIXED #113)",
+    "DEF-R2-CHR-01 (HIGH -> VERIFIED_FIXED #103)",
+    "DEF-R2-CHR-02 (HIGH -> VERIFIED_FIXED #103)",
+    "DEF-R2-ARM-01 (CRITICAL -> VERIFIED_FIXED #118)",
+    "DEF-R2-ARM-02 (CRITICAL -> VERIFIED_FIXED #118)",
+    "DEF-R2-ARM-03 (HIGH -> VERIFIED_FIXED #118)",
+    "DEF-R2-TTP-01 (HIGH -> VERIFIED_FIXED #97)",
+    "DEF-R2-TTP-02 (MEDIUM -> VERIFIED_FIXED #97)",
+    "UX-TAB-ALIGN-R2 (HIGH -> VERIFIED_FIXED #97, #112)"
+  ],
+  "records": [
+    {
+      "batch": "Domain A R2 (82 _r2.blend + 40 _r1.blend preserved, 12/12 Weapon Lines)",
+      "board_refs": ["#108", "#112", "#113"],
+      "visual_qa": {
+        "status": "INTERNAL_QA_PASSED",
+        "score_avg": 92,
+        "score_range": "90-94/100",
+        "inspected_count": 17,
+        "critical_high_defects": 0
+      },
+      "tech_qa": {
+        "status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+        "r2_blends": 82,
+        "r1_blends_preserved": 40,
+        "mc_models": 131,
+        "mc_items": 131,
+        "mc_textures": 131,
+        "weapon_matrix_588": {"PRODUCED_3D_MODEL": 96, "MODULAR_REUSABLE_VARIANT": 492, "MISSING_GEOMETRY_LINE": 0, "MISSING_CONCEPT": 0},
+        "ngons": 0,
+        "non_manifold": 0,
+        "client_status": "CLIENT_TEST_PENDING"
+      }
+    },
+    {
+      "batch": "Domain B R2 (14 Race/Gender _r2.blend Characters)",
+      "board_refs": ["#98", "#103"],
+      "visual_qa": {
+        "status": "INTERNAL_QA_PASSED",
+        "score_avg": 93,
+        "score_range": "92-94/100",
+        "critical_high_defects": 0
+      },
+      "tech_qa": {
+        "status": "BLENDER_RENDER_VALIDATED",
+        "r2_blends": 14,
+        "r1_blends_preserved": 14,
+        "renders": 98,
+        "ngons": 0,
+        "non_manifold": 0,
+        "transforms_applied": true,
+        "client_status": "CLIENT_TEST_PENDING"
+      }
+    },
+    {
+      "batch": "Domain C R2 (umbrakin_female Profile Recomposited with _r2 Render)",
+      "board_refs": ["#102"],
+      "visual_qa": {
+        "status": "INTERNAL_QA_PASSED",
+        "critical_high_defects": 0
+      },
+      "tech_qa": {
+        "status": "EXPORT_STATIC_VALIDATED",
+        "dimensions": "1448x1086",
+        "client_status": "CLIENT_TEST_PENDING"
+      }
+    },
+    {
+      "batch": "Domain D R2 (16 Modular Armor Sets / 64 Pieces + 16 Male/16 Female Equipped)",
+      "board_refs": ["#114", "#117", "#118"],
+      "visual_qa": {
+        "status": "INTERNAL_QA_PASSED",
+        "score_avg": 92,
+        "score_range": "91-93/100",
+        "critical_high_defects": 0
+      },
+      "tech_qa": {
+        "status": "BLENDER_RENDER_VALIDATED + EXPORT_STATIC_VALIDATED",
+        "r2_blends": 16,
+        "r1_blends_preserved": 16,
+        "mc_items": 64,
+        "mc_models": 64,
+        "mc_equipment": 16,
+        "male_female_attachment_checks_verified_count": 16,
+        "client_limitation": "Vanilla 1.21.4 worn equipment/ renders 2D 64x32 biped layers; BetterModel UNAPPROVED",
+        "client_status": "CLIENT_TEST_PENDING"
+      }
+    },
+    {
+      "batch": "Domain E R2 (Blacksmith Exact 6 Primary Tabs + Unblocked UI Components)",
+      "board_refs": ["#90", "#97", "#112"],
+      "visual_qa": {
+        "status": "INTERNAL_QA_PASSED",
+        "critical_high_defects": 0
+      },
+      "tech_qa": {
+        "status": "EXPORT_STATIC_VALIDATED",
+        "blacksmith_primary_tabs": ["CRAFT_T1", "TIER_UPGRADE", "REPAIR", "RUNE_INFUSION", "STONE_FUSION", "STAT_PREVIEW"],
+        "sub_action": "rune_infusion/action_socket_repair.png",
+        "blocked": ["VREF-HUD-BRONZE", "VREF-BLACKSMITH-BRONZE"],
+        "client_status": "CLIENT_TEST_PENDING"
+      }
+    },
+    {
+      "batch": "Domain F (31 Skill Icons + 7 Overlays)",
+      "board_refs": ["#47", "#48", "#117"],
+      "visual_qa": {
+        "status": "INTERNAL_QA_PASSED",
+        "score": 95,
+        "critical_high_defects": 0
+      },
+      "tech_qa": {
+        "status": "EXPORT_STATIC_VALIDATED",
+        "skills_yml_parity": "31/31",
+        "client_status": "CLIENT_TEST_PENDING"
+      }
+    },
+    {
+      "batch": "VIS-10 R2 (41 Antique Bronze Tooltips + ashen:bronze 1.21.4 Sprites)",
+      "board_refs": ["#95", "#97", "#112"],
+      "visual_qa": {
+        "status": "INTERNAL_QA_PASSED",
+        "critical_high_defects": 0
+      },
+      "tech_qa": {
+        "status": "EXPORT_STATIC_VALIDATED",
+        "tooltip_pngs": 41,
+        "viewport_matrix_verified": "41/41",
+        "client_status": "CLIENT_TEST_PENDING"
+      }
+    },
+    {
+      "batch": "Packaged Resource Pack & /give Commands",
+      "board_refs": ["#117"],
+      "tech_qa": {
+        "status": "EXPORT_STATIC_VALIDATED",
+        "zip_path": "asset_workspace/m3_ux/exports/ASHEN_REALMS_M3_UX_S0_PROTOTYPE_PACK.zip",
+        "zip_bytes": 1187835,
+        "zip_files": 727,
+        "testzip": null,
+        "give_commands_count": 58,
+        "client_status": "CLIENT_TEST_PENDING"
+      }
+    }
+  ]
+}

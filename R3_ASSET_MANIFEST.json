@@ -1,0 +1,102 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R3",
+  "generated_at": "2026-12-07T00:24:00+07:00",
+  "gate_status": "EXPORT_STATIC_QA: PASS | VISUAL_QA: PASS_WITH_EVIDENCE | CLIENT_TEST_PENDING | OWNER_VISUAL_ACCEPTANCE: PENDING_OWNER | 2 BLOCKED (VREF-HUD-BRONZE, VREF-BLACKSMITH-BRONZE)",
+  "prototype_pack_r3": {
+    "path": "asset_workspace/m3_ux/prototype_pack_r3/",
+    "pack_format": 46,
+    "zip_path": "ASHEN_REALMS_M3_UX_S0_R3_PROTOTYPE_PACK.zip",
+    "zip_entries": 254,
+    "zip_sha256": "fc4ce5bcf23723909afbe1fb93741629993dcc2d78460bfdf0333b12cc4645e7",
+    "validated_json_mcmeta_files": 145
+  },
+  "test_datapack_r3": {
+    "zip_path": "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK.zip",
+    "pack_format": 61,
+    "zip_entries": 8,
+    "zip_sha256": "02fd12fae394935c6e25d2d23c78bc25e06a27e421eece40222718453227cf5b",
+    "functions": [
+      "ashen_r3:weapons",
+      "ashen_r3:armor",
+      "ashen_r3:characters",
+      "ashen_r3:spawn_character_gallery",
+      "ashen_r3:clear_gallery",
+      "ashen_r3:skills",
+      "ashen_r3:tooltips_all"
+    ],
+    "client_commands_file": "R3_CLIENT_TEST_COMMANDS.txt"
+  },
+  "domains": {
+    "weapons_pilot": {
+      "count": 9,
+      "texture_resolution": "128x128",
+      "ids": [
+        "human_vanguard_t1",
+        "human_vanguard_t7",
+        "seraphim_vanguard_broadsword_t1",
+        "seraphim_vanguard_broadsword_t7",
+        "dwarf_vanguard_t1",
+        "drakari_arcanist_t1",
+        "umbrakin_warden_t1",
+        "high_elf_ranger_t1",
+        "human_vanguard_warhammer_t1"
+      ]
+    },
+    "armor_pilot": {
+      "sets": [
+        "human_vanguard_t1",
+        "human_vanguard_t7"
+      ],
+      "pieces": 8,
+      "texture_resolution": "128x128",
+      "worn_equipment_sets_with_alpha0_cutout": 16
+    },
+    "characters": {
+      "count": 14,
+      "classification": "STATIC_DISPLAY_ONLY",
+      "ids": [
+        "human_male",
+        "human_female",
+        "high_elf_male",
+        "high_elf_female",
+        "dwarf_male",
+        "dwarf_female",
+        "drakari_male",
+        "drakari_female",
+        "beastfolk_male",
+        "beastfolk_female",
+        "umbrakin_male",
+        "umbrakin_female",
+        "seraphim_male",
+        "seraphim_female"
+      ],
+      "profile_verified": "asset_workspace/m3_ux/textures/ui/character_profile_umbrakin_female.png"
+    },
+    "skills": {
+      "count": 31,
+      "overlays": 7,
+      "states": [
+        "READY",
+        "SELECTED",
+        "CASTING",
+        "COOLDOWN",
+        "INSUFFICIENT_RESOURCE",
+        "DISABLED",
+        "ULTIMATE_READY"
+      ],
+      "canonical_resolution": "64x64"
+    },
+    "tooltips": {
+      "tooltip_style": "ashen:bronze",
+      "sprite_files": 18,
+      "specs_count": 30,
+      "localization": "Vietnamese [DỮ LIỆU MÔ PHỎNG]"
+    },
+    "blocked_assets": [
+      "VREF-HUD-BRONZE (MISSING_REFERENCE)",
+      "VREF-BLACKSMITH-BRONZE (MISSING_REFERENCE)",
+      "Vanilla 1.21.4 3D Worn Armor (CLIENT_LIMITATION; BetterModel UNAPPROVED)"
+    ]
+  }
+}

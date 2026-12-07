@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 192,
+  "total_faces": 144,
+  "total_triangles": 288,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "drakari_arcanist_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\drakari_arcanist_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.09425,
+      0.3755,
+      -0.312
+    ],
+    "max": [
+      0.90575,
+      0.6245,
+      1.50688
+    ],
+    "dimensions": [
+      0.8115,
+      0.249,
+      1.81888
+    ]
+  },
+  "bounding_box_px": [
+    12.984,
+    3.984,
+    29.102
+  ],
+  "objects": [
+    {
+      "name": "drakari_arcanist_t1_Base",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.67358,
+        0.1865,
+        1.23817
+      ]
+    },
+    {
+      "name": "drakari_arcanist_t1_Trim",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.60447,
+        0.15525,
+        1.62866
+      ]
+    },
+    {
+      "name": "drakari_arcanist_t1_Attachments",
+      "vertices": 96,
+      "faces": 72,
+      "triangles": 144,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.8115,
+        0.249,
+        1.81888
+      ]
+    }
+  ],
+  "weapon_id": "drakari_arcanist_t1",
+  "race": "drakari",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 24
+}

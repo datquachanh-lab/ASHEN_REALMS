@@ -1,0 +1,61 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R4",
+  "generated_at": "2026-12-07T02:10:00+07:00",
+  "defects": [
+    {
+      "id": "DEF-R31-ART-01",
+      "category": "waffle_grids",
+      "status": "FIXED_IN_R4",
+      "evidence": "board:#170, board:#174, board:#177"
+    },
+    {
+      "id": "DEF-R31-ART-02",
+      "category": "barcode_stripes",
+      "status": "FIXED_IN_R4",
+      "evidence": "board:#170, board:#174, board:#182"
+    },
+    {
+      "id": "DEF-R31-ART-03",
+      "category": "x_plus_y_mod_2_checkerboards",
+      "status": "FIXED_IN_R4",
+      "evidence": "board:#170, board:#178, board:#181"
+    },
+    {
+      "id": "DEF-R31-CHR-01",
+      "category": "uniform_character_filigree_stamps",
+      "status": "FIXED_IN_R4",
+      "evidence": "board:#182, board:#184"
+    },
+    {
+      "id": "DEF-R31-CHR-02",
+      "category": "seraphim_and_drakari_palette_drift",
+      "status": "FIXED_IN_R4",
+      "evidence": "board:#182, board:#184"
+    },
+    {
+      "id": "DEF-R31-CHR-03",
+      "category": "missing_capes_horns_ears_and_gallery_overlap",
+      "status": "FIXED_IN_R4",
+      "evidence": "board:#182, board:#186"
+    },
+    {
+      "id": "DEF-R31-TTP-01",
+      "category": "data_contract_and_english_leaks_DISC_01_12",
+      "status": "FIXED_IN_R4",
+      "evidence": "board:#171, board:#173"
+    },
+    {
+      "id": "DEF-R31-ARM-01",
+      "category": "3d_worn_armor_geometry",
+      "status": "CLIENT_LIMITATION",
+      "evidence": "board:#170, board:#181, M3_UX_83"
+    },
+    {
+      "id": "DEF-R31-UI-01",
+      "category": "full_bronze_hud_and_blacksmith",
+      "status": "BLOCKED",
+      "evidence": "board:#171, R4_PHASE_H_UI_STATUS.json"
+    }
+  ]
+}

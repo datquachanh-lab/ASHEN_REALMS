@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 336,
+  "total_faces": 252,
+  "total_triangles": 504,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "seraphim_vanguard_broadsword_t7_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\seraphim_vanguard_broadsword_t7.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.00458,
+      0.39112,
+      -0.29638
+    ],
+    "max": [
+      0.99542,
+      0.60887,
+      1.78075
+    ],
+    "dimensions": [
+      0.99084,
+      0.21775,
+      2.07713
+    ]
+  },
+  "bounding_box_px": [
+    15.853,
+    3.484,
+    33.234
+  ],
+  "objects": [
+    {
+      "name": "seraphim_vanguard_broadsword_t7_Base",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.374,
+        0.1865,
+        1.8115
+      ]
+    },
+    {
+      "name": "seraphim_vanguard_broadsword_t7_Trim",
+      "vertices": 144,
+      "faces": 108,
+      "triangles": 216,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.71775,
+        0.15525,
+        1.96775
+      ]
+    },
+    {
+      "name": "seraphim_vanguard_broadsword_t7_Attachments",
+      "vertices": 144,
+      "faces": 108,
+      "triangles": 216,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.99084,
+        0.21775,
+        2.07713
+      ]
+    }
+  ],
+  "weapon_id": "seraphim_vanguard_broadsword_t7",
+  "race": "seraphim",
+  "tier": 7,
+  "revision": "R2",
+  "cuboid_count": 42
+}

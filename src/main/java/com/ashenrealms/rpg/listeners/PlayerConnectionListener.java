@@ -4,7 +4,11 @@ import com.ashenrealms.rpg.AshenRPG;
 import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.character.CharacterManager;
 import com.ashenrealms.rpg.combat.SessionKey;
+import com.ashenrealms.rpg.database.DatabaseManager;
+import com.ashenrealms.rpg.database.EquipmentRepository;
+import com.ashenrealms.rpg.database.ItemInstanceRepository;
 import com.ashenrealms.rpg.gui.GuiManager;
+import com.ashenrealms.rpg.items.EquipmentManager;
 import com.ashenrealms.rpg.resources.ResourceManager;
 import com.ashenrealms.rpg.stats.CharacterStats;
 import com.ashenrealms.rpg.stats.StatManager;
@@ -45,13 +49,17 @@ public final class PlayerConnectionListener implements Listener {
     private final GuiManager guiManager;
     private final StatManager statManager;
     private final ResourceManager resourceManager;
+    private final DatabaseManager databaseManager;
+    private final EquipmentManager equipmentManager;
+    private final EquipmentRepository equipmentRepository;
+    private final ItemInstanceRepository itemRepository;
 
     public PlayerConnectionListener(
             AshenRPG plugin,
             CharacterManager characterManager,
             GuiManager guiManager
     ) {
-        this(plugin, characterManager, guiManager, null, null);
+        this(plugin, characterManager, guiManager, null, null, null, null, null, null);
     }
 
     public PlayerConnectionListener(
@@ -61,11 +69,29 @@ public final class PlayerConnectionListener implements Listener {
             StatManager statManager,
             ResourceManager resourceManager
     ) {
+        this(plugin, characterManager, guiManager, statManager, resourceManager, null, null, null, null);
+    }
+
+    public PlayerConnectionListener(
+            AshenRPG plugin,
+            CharacterManager characterManager,
+            GuiManager guiManager,
+            StatManager statManager,
+            ResourceManager resourceManager,
+            DatabaseManager databaseManager,
+            EquipmentManager equipmentManager,
+            EquipmentRepository equipmentRepository,
+            ItemInstanceRepository itemRepository
+    ) {
         this.plugin = plugin;
         this.characterManager = characterManager;
         this.guiManager = guiManager;
         this.statManager = statManager;
         this.resourceManager = resourceManager;
+        this.databaseManager = databaseManager;
+        this.equipmentManager = equipmentManager;
+        this.equipmentRepository = equipmentRepository;
+        this.itemRepository = itemRepository;
     }
 
     @EventHandler(priority = EventPriority.NORMAL)
@@ -126,6 +152,9 @@ public final class PlayerConnectionListener implements Listener {
                                 "Chào mừng trở lại, " + online.getName() + "! [Race: " + raceName
                                         + " | Class: " + className
                                         + " | Level " + data.getLevel() + "]"));
+                        if (plugin.getBlacksmithGui() != null) {
+                            plugin.getBlacksmithGui().reconcilePendingDeliveriesForPlayer(online);
+                        }
                     });
                 });
     }
@@ -175,45 +204,75 @@ public final class PlayerConnectionListener implements Listener {
                     CharacterData data = dataOpt != null ? dataOpt.orElse(null) : null;
                     boolean persistedCharacter = (data != null);
 
-                    if (statManager != null) {
-                        CharacterStats stats = persistedCharacter
-                                ? statManager.recalculate(data, joinEpoch)
-                                : statManager.recalculateUnassigned(uuid, joinEpoch);
+                    CompletableFuture<Void> equipmentLoadFuture = (persistedCharacter
+                            && databaseManager != null
+                            && equipmentManager != null
+                            && equipmentRepository != null
+                            && itemRepository != null)
+                            ? databaseManager.supplyAsync(conn -> {
+                                equipmentManager.loadFromDatabase(conn, equipmentRepository, itemRepository, uuid);
+                                return null;
+                            })
+                            : CompletableFuture.completedFuture(null);
+
+                    return equipmentLoadFuture.thenCompose(ignored -> {
                         if (!stillOnlineCheck.getAsBoolean() || !characterManager.isOnlineSession(uuid)) {
-                            statManager.invalidateIfEpoch(uuid, joinEpoch);
+                            if (equipmentManager != null) {
+                                equipmentManager.invalidate(uuid);
+                            }
+                            if (statManager != null) {
+                                statManager.invalidateIfEpoch(uuid, joinEpoch);
+                            }
                             return CompletableFuture.completedFuture(
                                     new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null));
                         }
-                        if (resourceManager != null) {
-                            return resourceManager.loadOrInitializeAsync(uuid, stats, persistedCharacter)
-                                    .thenApply(resources -> {
-                                        if (resources == null || !stillOnlineCheck.getAsBoolean()
-                                                || !characterManager.isOnlineSession(uuid)) {
-                                            boolean untrackedSessionInvalidated = joinEpoch == UNBOUND_SESSION_EPOCH
-                                                    && !stillOnlineCheck.getAsBoolean();
-                                            if (resources != null && (!characterManager.isOnlineSession(uuid)
-                                                    || untrackedSessionInvalidated)) {
-                                                resourceManager.unloadAndSaveAsync(uuid);
-                                            }
-                                            if (statManager != null) {
-                                                statManager.invalidateIfEpoch(uuid, joinEpoch);
-                                            }
-                                            return new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null);
-                                        }
-                                        return new JoinLoadResult(
-                                                persistedCharacter ? JoinOutcome.LOADED : JoinOutcome.NEW_PLAYER_PRE_RACE,
-                                                data,
-                                                null
-                                        );
-                                    });
-                        }
-                    }
 
-                    return CompletableFuture.completedFuture(new JoinLoadResult(
-                            persistedCharacter ? JoinOutcome.LOADED : JoinOutcome.NEW_PLAYER_PRE_RACE,
-                            data,
-                            null
-                    ));
+                        if (statManager != null) {
+                            CharacterStats stats = persistedCharacter
+                                    ? statManager.recalculate(data, joinEpoch)
+                                    : statManager.recalculateUnassigned(uuid, joinEpoch);
+                            if (!stillOnlineCheck.getAsBoolean() || !characterManager.isOnlineSession(uuid)) {
+                                if (equipmentManager != null) {
+                                    equipmentManager.invalidate(uuid);
+                                }
+                                statManager.invalidateIfEpoch(uuid, joinEpoch);
+                                return CompletableFuture.completedFuture(
+                                        new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null));
+                            }
+                            if (resourceManager != null) {
+                                return resourceManager.loadOrInitializeAsync(uuid, stats, persistedCharacter)
+                                        .thenApply(resources -> {
+                                            if (resources == null || !stillOnlineCheck.getAsBoolean()
+                                                    || !characterManager.isOnlineSession(uuid)) {
+                                                boolean untrackedSessionInvalidated = joinEpoch == UNBOUND_SESSION_EPOCH
+                                                        && !stillOnlineCheck.getAsBoolean();
+                                                if (resources != null && (!characterManager.isOnlineSession(uuid)
+                                                        || untrackedSessionInvalidated)) {
+                                                    resourceManager.unloadAndSaveAsync(uuid);
+                                                }
+                                                if (equipmentManager != null) {
+                                                    equipmentManager.invalidate(uuid);
+                                                }
+                                                if (statManager != null) {
+                                                    statManager.invalidateIfEpoch(uuid, joinEpoch);
+                                                }
+                                                return new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null);
+                                            }
+                                            return new JoinLoadResult(
+                                                    persistedCharacter ? JoinOutcome.LOADED : JoinOutcome.NEW_PLAYER_PRE_RACE,
+                                                    data,
+                                                    null
+                                            );
+                                        });
+                            }
+                        }
+
+                        return CompletableFuture.completedFuture(new JoinLoadResult(
+                                persistedCharacter ? JoinOutcome.LOADED : JoinOutcome.NEW_PLAYER_PRE_RACE,
+                                data,
+                                null
+                        ));
+                    });
                 })
                 .exceptionally(throwable -> {
                     if (statManager != null) {
@@ -233,6 +292,9 @@ public final class PlayerConnectionListener implements Listener {
         guiManager.clearPending(uuid);
         if (resourceManager != null) {
             resourceManager.unloadAndSaveAsync(uuid);
+        }
+        if (equipmentManager != null) {
+            equipmentManager.invalidate(uuid);
         }
         if (statManager != null) {
             statManager.invalidate(uuid);

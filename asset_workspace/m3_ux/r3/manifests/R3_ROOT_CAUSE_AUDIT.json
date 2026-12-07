@@ -1,0 +1,66 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R3",
+  "artifact_type": "R3_ROOT_CAUSE_AUDIT",
+  "auditor": "AGENT-01+AGENT-08 (r3-root-cause)",
+  "generated_at": "2026-12-06T23:59:30+07:00",
+  "scope": "Forensic root-cause analysis of R2 Minecraft 1.21.4 client rejection and R2 QA scoring blind spots",
+  "root_causes": [
+    {
+      "rc_id": "RC-01",
+      "category": "B/D (Export & Client Presentation)",
+      "related_defects": ["R3-DEF-001", "R3-DEF-011"],
+      "symptom": "Weapons render way too large in first-person and third-person hand in Minecraft 1.21.4.",
+      "root_cause": "R2 export scripts normalized weapon geometry into [-16, 32] JSON bounds (reaching y=[-4.0, 26.25] on human_vanguard_t1.json and y=[-4.75, 28.5] on t7.json, max 34.0u across 96/131 weapons) while applying vanilla 16u-calibrated display transforms (firstperson_righthand scale [0.68,0.68,0.68], thirdperson_righthand scale [0.85,0.85,0.85]).",
+      "why_missed_in_r2": "Static validator only checked hard Minecraft JSON bounds [-16, 32] rather than effective rendered size (span * display.scale) relative to a 16u vanilla item."
+    },
+    {
+      "rc_id": "RC-02",
+      "category": "A/B (Artistic & Export)",
+      "related_defects": ["R3-DEF-002"],
+      "symptom": "Weapon and armor 3D models look flat, striped, and low-craft in-client despite clean silhouettes.",
+      "root_cause": "Exporter packed 8 procedural 16x16 color-stripe swatches into the top half of a 64x64 PNG (leaving bottom 32x64 solid fill) and assigned uniform [0,0,4,4]..[12,0,16,4] UVs to all 6 faces of each cuboid (103/131 weapons). Per-face pixel-art texture authoring was never performed for R2 JSON exports.",
+      "why_missed_in_r2": "Blender Cycles/EEVEE studio renders relied on lighting/ambient occlusion to make striped swatches look shaded, and static QA only verified UV coordinates were within [0, 16]."
+    },
+    {
+      "rc_id": "RC-03",
+      "category": "C/A/B/E (Resource Pack Mapping, Artistic, Export, Vanilla Limit)",
+      "related_defects": ["R3-DEF-003", "R3-DEF-004", "R3-DEF-005", "R3-DEF-006"],
+      "symptom": "Worn armor covers the player's face, looks like a crude 5-color grid, and T7 looks identical to T1.",
+      "root_cause": "Vanilla 1.21.4 equippable renders 64x32 2D biped layers (BetterModel UNAPPROVED). R2 generated all 16 humanoid/*.png textures as 100% opaque (0/2048 alpha=0 pixels, 0/64 transparent pixels in face cutout (8,8)-(16,16)) with a 5-color flat grid, and copied identical pixel data for T1 and T7 (0/2048 diff pixels).",
+      "why_missed_in_r2": "Visual QA (AGENT-07) inspected 3D Blender *_equipped.png renders instead of Minecraft's 2D 64x32 equippable layer textures; Tech QA (AGENT-08) only checked 64x32 dimensions and file existence."
+    },
+    {
+      "rc_id": "RC-04",
+      "category": "C (Resource Pack Mapping)",
+      "related_defects": ["R3-DEF-007"],
+      "symptom": "Character models render as black-magenta missing model cubes in Minecraft client.",
+      "root_cause": "Domain B produced 14 _r2.blend character models and PNG gallery renders, but no Minecraft item models or item definitions were exported into prototype_pack/assets/ashen/models/item/character/ or items/character/.",
+      "why_missed_in_r2": "Tech QA validated only armor/, skill/, and weapon/ subdirectories and never checked whether character/ existed in the resource pack."
+    },
+    {
+      "rc_id": "RC-05",
+      "category": "A/D (Artistic & Client Presentation)",
+      "related_defects": ["R3-DEF-008"],
+      "symptom": "Skill icons look like boxy opaque tiles with simplistic diagonal lines in hotbar/inventory.",
+      "root_cause": "All 31/31 skill icons in textures/item/skill/ (including arcane_bolt.png) were authored as 32x32 fully opaque (0/1024 alpha=0) framed squares with 8-color minimal line shapes, then wrapped in minecraft:item/generated.",
+      "why_missed_in_r2": "Visual QA scored Domain F (95/100) from gallery sheets where dark backgrounds blended with the opaque square frame; Tech QA did not check alpha transparency."
+    },
+    {
+      "rc_id": "RC-06",
+      "category": "F/D (Test Command & Client Presentation)",
+      "related_defects": ["R3-DEF-009", "R3-DEF-010"],
+      "symptom": "In-game /give test items show vanilla Attack Damage/Armor stats and English placeholder lore.",
+      "root_cause": "CLIENT_GIVE_COMMANDS.txt omitted minecraft:attribute_modifiers={modifiers:[],show_in_tooltip:false} on all 58 commands, used English mock lore on weapons and line 71, and omitted lore on all 40 armor commands.",
+      "why_missed_in_r2": "Command validation checked only asset ID existence (0 missing IDs) and did not parse/test rendered tooltips in a live 1.21.4 client."
+    },
+    {
+      "rc_id": "RC-07",
+      "category": "G (QA Assumption)",
+      "related_defects": ["R3-DEF-012"],
+      "symptom": "R2 reported 92-95/100 Visual QA and INTERNAL_AUDIT_PASS yet failed immediate live client inspection.",
+      "root_cause": "R2 QA substituted Blender Cycles renders and static JSON/PNG schema checks for actual Minecraft 1.21.4 client rendering. Passing static syntax/bounds/dimensions does not validate first-person scale, UV texel craft, alpha cutouts, tier differentiation, pack completeness, or tooltip component suppression.",
+      "remediation_gate": "R3 QA must gate on live Minecraft 1.21.4 client screenshots (or automated pack-level pixel/UV/scale/alpha/diff assertions) before issuing any PASS."
+    }
+  ]
+}

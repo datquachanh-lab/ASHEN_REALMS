@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 112,
+  "total_faces": 84,
+  "total_triangles": 168,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "human_ranger_twin_daggers_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\human_ranger_twin_daggers_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.17237,
+      0.438,
+      0.0005
+    ],
+    "max": [
+      0.82763,
+      0.562,
+      1.03075
+    ],
+    "dimensions": [
+      0.65525,
+      0.124,
+      1.03025
+    ]
+  },
+  "bounding_box_px": [
+    10.484,
+    1.984,
+    16.484
+  ],
+  "objects": [
+    {
+      "name": "human_ranger_twin_daggers_t1_Base",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.5615,
+        0.09275,
+        0.90525
+      ]
+    },
+    {
+      "name": "human_ranger_twin_daggers_t1_Trim",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.65525,
+        0.09275,
+        0.54587
+      ]
+    },
+    {
+      "name": "human_ranger_twin_daggers_t1_Attachments",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.499,
+        0.124,
+        1.01463
+      ]
+    }
+  ],
+  "weapon_id": "human_ranger_twin_daggers_t1",
+  "race": "human",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 14
+}

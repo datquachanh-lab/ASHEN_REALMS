@@ -1,0 +1,104 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 4,
+  "total_vertices": 384,
+  "total_faces": 288,
+  "total_triangles": 576,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "human_vanguard_t6.png",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\armor\\human_vanguard_t6.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      -0.70272,
+      -0.34335,
+      0.0004
+    ],
+    "max": [
+      0.70272,
+      0.3121,
+      2.1871
+    ],
+    "dimensions": [
+      1.40545,
+      0.65545,
+      2.1867
+    ]
+  },
+  "bounding_box_px": [
+    22.487,
+    10.487,
+    34.987
+  ],
+  "objects": [
+    {
+      "name": "human_vanguard_t6_helmet",
+      "vertices": 120,
+      "faces": 90,
+      "triangles": 180,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.8117,
+        0.65545,
+        0.65545
+      ]
+    },
+    {
+      "name": "human_vanguard_t6_chestplate",
+      "vertices": 128,
+      "faces": 96,
+      "triangles": 192,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        1.40545,
+        0.46795,
+        1.42108
+      ]
+    },
+    {
+      "name": "human_vanguard_t6_leggings",
+      "vertices": 72,
+      "faces": 54,
+      "triangles": 108,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.59295,
+        0.38982,
+        0.5617
+      ]
+    },
+    {
+      "name": "human_vanguard_t6_boots",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.6867,
+        0.40545,
+        0.40545
+      ]
+    }
+  ]
+}

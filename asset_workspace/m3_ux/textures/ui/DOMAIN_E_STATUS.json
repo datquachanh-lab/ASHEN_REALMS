@@ -1,0 +1,48 @@
+{
+  "domain": "E (UI / HUD / Blacksmith)",
+  "source_audit": "asset_workspace/m3_ux/manifests/art_direction_and_data_audit.json",
+  "unblocked_components": {
+    "status": "READY_UNBLOCKED",
+    "vis_components": [
+      "vis_slot_bronze",
+      "vis_slot_selected",
+      "vis_bar_hp",
+      "vis_bar_mp",
+      "vis_bar_sta",
+      "vis_bar_poise",
+      "vis_btn_primary",
+      "vis_btn_secondary",
+      "vis_divider_bronze",
+      "vis_header_bar"
+    ],
+    "blacksmith_tabs_6": [
+      "CRAFT_T1",
+      "TIER_UPGRADE",
+      "REPAIR",
+      "RUNE_INFUSION",
+      "STONE_FUSION",
+      "STAT_PREVIEW"
+    ],
+    "blacksmith_sub_actions": {
+      "RUNE_INFUSION": [
+        "action_socket_repair.png"
+      ]
+    },
+    "removed_primary_tabs": [
+      "FORGE_CRAFT",
+      "SOCKET_REPAIR"
+    ]
+  },
+  "blocked_items": [
+    {
+      "task": "VREF-HUD-BRONZE full HUD layout & bronze HUD frame mockups",
+      "status": "BLOCKED",
+      "reason": "VREF-HUD-BRONZE confirmed MISSING_BLOCKED in art_direction_and_data_audit.json"
+    },
+    {
+      "task": "VREF-BLACKSMITH-BRONZE full Blacksmith GUI layout mockups",
+      "status": "BLOCKED",
+      "reason": "VREF-BLACKSMITH-BRONZE confirmed MISSING_BLOCKED in art_direction_and_data_audit.json"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "milestone": "M3-UX-S0",
+  "revision": "R5.3",
+  "scope": "human_male_r53_single_character_reference_driven_reconstruction",
+  "timestamp": "2026-12-07T14:34:49.562340+07:00",
+  "verifier": "r53-art-verifier",
+  "numerical_rubber_stamp_scores_issued": false,
+  "internal_recommended_candidate": "cand_1 (16x16 Authentic Voxel-Knight)",
+  "preserved_candidates": [
+    "cand_1",
+    "cand_2",
+    "cand_3"
+  ],
+  "stage1_verifier_hold_and_rework_enforced": {
+    "initial_submission_seq": 241,
+    "rejection_directive_seq": 242,
+    "defects_flagged_and_resolved": 7,
+    "reverified_seq": 245
+  },
+  "section_14_mandatory_gates": {
+    "1_FACE_REFERENCE_FIDELITY": "PASS",
+    "2_FACE_PIXEL_ART_QUALITY": "PASS",
+    "3_HAIR_SILHOUETTE_FIDELITY": "PASS",
+    "4_HAIR_GEOMETRY_QUALITY": "PASS",
+    "5_HAIR_TEXTURE_QUALITY": "PASS",
+    "6_COSTUME_REFERENCE_FIDELITY": "PASS",
+    "7_MATERIAL_ARTWORK_QUALITY": "PASS",
+    "8_FULL_CHARACTER_REFERENCE_FIDELITY": "PASS",
+    "9_MINECRAFT_CLIENT_PRESENTATION": "PASS",
+    "10_OWNER_ART_DIRECTION_APPROVAL": "PENDING",
+    "11_OWNER_FINAL_VISUAL_ACCEPTANCE": "PENDING"
+  },
+  "owner_governance_state": "AWAITING OWNER ART DIRECTION APPROVAL",
+  "section_13_technical_qa_gates": {
+    "BETTERMODEL_STARTUP_AND_RELOAD_QA": "PASS",
+    "RESOURCE_PACK_CLIENT_QA": "PASS",
+    "THIRD_PERSON_CAMERA_QA_F5": "PASS",
+    "FIRST_PERSON_CAMERA_QA_R5_BM_003": "PARTIAL_PASS",
+    "ANIMATION_PLAYBACK_QA_FFMPEG_PIXEL_DIFF": "PARTIAL_PASS",
+    "AUTOMATIC_MOVEMENT_ANIMATION_QA": "PASS",
+    "DYNAMIC_ARMOR_ATTACHMENT_QA_TOGGLEPART": "PASS",
+    "PERFORMANCE_QA_F3_FPS_AND_MSPT": "PASS",
+    "MULTIPLAYER_2ND_CLIENT_QA": "PENDING",
+    "logged_open_technical_items": [
+      "R53-TECH-ANIM-TURN: PLAY_ONCE 'turn' clip maps root Z-yaw to Blockbench Z-roll (~45 deg sideways tilt); walk/run/idle/equip_interact/rpg_skill and automatic Villager host locomotion are 100% upright.",
+      "R5-BM-003: Vanilla Paper 1.21.4 receives no F5 toggle packet; selfhide=on keeps 1st-person 100% clear while hiding self-tracker in F5 until toggled off.",
+      "MULTIPLAYER_QA: Single local authorized client (AshenTester1) tested; 2nd simultaneous client remains PENDING."
+    ]
+  },
+  "section_17_hard_guardrails": {
+    "git_head_short": "f150f01",
+    "git_head_full": "f150f0150af9f2dc9b4a08941d87527a7453716c",
+    "git_head_matches_f150f01": true,
+    "zero_new_src_or_pom_edits": true,
+    "src_newest_mtime": "2026-12-06T08:47:39.190150",
+    "src_newest_file": "src/test/java/com/ashenrealms/rpg/listeners/M3RuntimeIntegrationHardeningTest.java",
+    "pom_mtime": "2026-12-01T12:50:52.724965",
+    "originals_total": 76,
+    "originals_sha256_matched": 76,
+    "human_male_webp_sha256": "8E6CF23FFD987330B2443C59E9A44A47AB5F655812CF9821B9FF57E70E16DF4F",
+    "protected_baselines": {
+      "target/AshenRPG.jar": {
+        "sha256": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+        "expected": "974171BC745F5754EDDB6C1C49AD9E6B42323322DCDAAE43C8C973500DBF4154",
+        "verified": true
+      },
+      "server/plugins/AshenRPG.jar": {
+        "sha256": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+        "expected": "00762C3F80281C5101FA1E60FF172EF13126D9B2AA2870BCBF45BE973724EDF2",
+        "verified": true
+      },
+      "test_runtime_server/plugins/AshenRPG/ashen_realms.db": {
+        "sha256": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+        "expected": "B83CB63A5FFD47013E9174184C6D1745B1776D57E84C5A59BF53E20B9124379C",
+        "verified": true
+      },
+      "ASHEN_REALMS_M3_UX_S0_R5_1_BETTERMODEL_PROTOTYPE_PACK.zip": {
+        "sha256": "8E24B95022B2AA87DA00C5818D563214F62E9AF508D5D336FDA4C045FD468AA9",
+        "expected": "8E24B95022B2AA87DA00C5818D563214F62E9AF508D5D336FDA4C045FD468AA9",
+        "verified": true
+      },
+      "ASHEN_REALMS_M3_UX_S0_R5_2_CHARACTER_PILOT_PACK.zip": {
+        "sha256": "893868897247D7660AAA5A22859242FE253C7ADF25C01F6CE723F54C58A4E986",
+        "expected": "893868897247D7660AAA5A22859242FE253C7ADF25C01F6CE723F54C58A4E986",
+        "verified": true
+      }
+    },
+    "other_13_characters_modified": false,
+    "mass_expansion_to_13_chars": false,
+    "production_integration": false,
+    "human_male_r53_bbmodel_elements": 59,
+    "human_male_r53_bbmodel_test_armor_elements": 0,
+    "sandbox_port_25575_listening": false,
+    "sandbox_port_25576_listening": false,
+    "test_mc_client_pid": 22320,
+    "test_mc_client_running": false
+  },
+  "packages": {
+    "r5_3_pilot_resource_pack": {
+      "path": "ASHEN_REALMS_M3_UX_S0_R5_3_HUMAN_MALE_PILOT_PACK.zip",
+      "bytes": 4026916,
+      "entries": 6928,
+      "testzip_ok": true,
+      "sha256": "2B6F1920C68D8A447459D6F7E96F695F3C72F59D5C0F39F9DECC906EE5017449"
+    },
+    "r5_3_art_direction_review_archive": {
+      "path": "ASHEN_REALMS_M3_UX_S0_R5_3_ART_DIRECTION_REVIEW.zip",
+      "bytes": 83765042,
+      "entries": 116,
+      "testzip_ok": true,
+      "sha256": "B80B8E260BC79C33615934735FB5ABD02E5B74E1AAD9130BB6E729265F0FE4B4"
+    }
+  },
+  "deliverable_hashes": {
+    "design_workspace/M3_UX_COMPLETION/R5_3_HUMAN_MALE_FACE_COMPARISON.png": {
+      "bytes": 1191117,
+      "sha256": "69CC685ADBA99B0903BE389A5B8DA0E8773B2262044EEB5EFFC66A1D7172D45B"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_HUMAN_MALE_HAIR_COMPARISON.png": {
+      "bytes": 2122137,
+      "sha256": "10501D43E36EA0A9D25075CFFAE3C04530B9B11482C3C89FC336DF96AB671AEA"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_HUMAN_MALE_HEAD_CANDIDATES.png": {
+      "bytes": 2497228,
+      "sha256": "A028CA838AD22220FF68B4D339458823776F3AE7D2C8C04783894750325CD58D"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_HUMAN_MALE_FULLBODY_COMPARISON.png": {
+      "bytes": 1958083,
+      "sha256": "9BC75236BAB3E7A9BC458B951406BCF19FA7A0813708E3BCDB87060B7CD9FCE8"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_HUMAN_MALE_REAL_CLIENT_COMPARISON.png": {
+      "bytes": 2435900,
+      "sha256": "183C5F32E671DF165D4D7E21089C9847E6DC9D825731AD331469BC6037E08616"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_OWNER_ART_DIRECTION_PACKAGE.md": {
+      "bytes": 14862,
+      "sha256": "C7B8358477177CD32447638CD0D4B27D4B277C83BC8C1C7737228168C10FB3CC"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_INDEPENDENT_ARTISTIC_QA_REPORT.md": {
+      "bytes": 26302,
+      "sha256": "0A7935A63CB6EF39D5DA7D5A56EBFF8CF4EA0CA3BCEC6499DD882F5451A1883B"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_TECHNICAL_QA_CONTINUATION_REPORT.md": {
+      "bytes": 18968,
+      "sha256": "05AEF76546C502E9304C598A3641EA5D9A7936D1E199E7ADEAFC6B00632079DB"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_REFERENCE_DECOMPOSITION_REPORT.md": {
+      "bytes": 19972,
+      "sha256": "95AA2214176FC80136223446A2CD2AC9FD2075B379524C50A1CFF803692AD60C"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_ARTISTIC_PIPELINE_ROOT_CAUSE_REPORT.md": {
+      "bytes": 21755,
+      "sha256": "3323B3D2A1A80480ED344C89E944EFD8ABF9E1B6758EF235E7EF6EB2F07706EF"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_FACE_ARTWORK_CANDIDATES_REPORT.md": {
+      "bytes": 5898,
+      "sha256": "18C385118A726C6625DA0F00E3695CFF4F372E6426DA3E57B10B08203560C85A"
+    },
+    "design_workspace/M3_UX_COMPLETION/R5_3_HAIR_RECONSTRUCTION_REPORT.md": {
+      "bytes": 4269,
+      "sha256": "917BDC88B8D3EA8F2F38AC416BE094AC2299C1F66EC0A046F761AA3CE07FCC05"
+    },
+    "asset_workspace/m3_ux/r5_3/reference_board/R5_3_HUMAN_MALE_REFERENCE_BOARD.png": {
+      "bytes": 964109,
+      "sha256": "39DD861D6EA0ED4D24E481A84396997595494A5BFFCB1D43A5543E6E915FA83B"
+    },
+    "asset_workspace/m3_ux/r5_3/reference_board/human_male_palette_and_metrics.json": {
+      "bytes": 10603,
+      "sha256": "EE1F6735E3509CB6960DB034E581B1FF876A5A672DE1DE3A1CEC2A469CBFE469"
+    },
+    "asset_workspace/m3_ux/r5_3/bbmodel/human_male_r53.bbmodel": {
+      "bytes": 240924,
+      "sha256": "D96F8AC719F0CCE72CD54C4EB0FD426B8B12F60F6D4A7C3666F55D87406DDBC4"
+    },
+    "asset_workspace/m3_ux/r5_3/textures/human_male_r53.png": {
+      "bytes": 6059,
+      "sha256": "FE5CF8BC50ED5963F47967E61E086E351F2683861866353EE78EC5AB05731BE7"
+    },
+    "ASHEN_REALMS_M3_UX_S0_R5_3_HUMAN_MALE_PILOT_PACK.zip": {
+      "bytes": 4026916,
+      "sha256": "2B6F1920C68D8A447459D6F7E96F695F3C72F59D5C0F39F9DECC906EE5017449"
+    },
+    "ASHEN_REALMS_M3_UX_S0_R5_3_ART_DIRECTION_REVIEW.zip": {
+      "bytes": 83765042,
+      "sha256": "B80B8E260BC79C33615934735FB5ABD02E5B74E1AAD9130BB6E729265F0FE4B4"
+    }
+  }
+}

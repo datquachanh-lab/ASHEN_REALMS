@@ -1,0 +1,179 @@
+{
+  "blender_version": "5.3.0",
+  "pipeline_revision": "R4",
+  "object_count": 9,
+  "total_vertices": 152,
+  "total_faces": 114,
+  "total_triangles": 228,
+  "textures": [
+    {
+      "name": "dwarf_male_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\characters\\dwarf_male_128.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      -0.57772,
+      -0.32772,
+      0.0004
+    ],
+    "max": [
+      0.57772,
+      0.28085,
+      1.78085
+    ],
+    "dimensions": [
+      1.15545,
+      0.60857,
+      1.78045
+    ]
+  },
+  "bounding_box_px": [
+    18.487,
+    9.737,
+    28.487
+  ],
+  "objects": [
+    {
+      "name": "Head",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.4992,
+        0.4992,
+        0.4992
+      ]
+    },
+    {
+      "name": "Torso",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.5617,
+        0.2492,
+        0.6242
+      ]
+    },
+    {
+      "name": "Arm_L",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.2492,
+        0.6242
+      ]
+    },
+    {
+      "name": "Arm_R",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.2492,
+        0.6242
+      ]
+    },
+    {
+      "name": "Leg_L",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.28045,
+        0.2492,
+        0.6242
+      ]
+    },
+    {
+      "name": "Leg_R",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.28045,
+        0.2492,
+        0.6242
+      ]
+    },
+    {
+      "name": "Head_Trim",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.5617,
+        0.60857,
+        0.90545
+      ]
+    },
+    {
+      "name": "Armor_Shared",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        1.15545,
+        0.3117,
+        1.29607
+      ]
+    },
+    {
+      "name": "Cape",
+      "vertices": 16,
+      "faces": 12,
+      "triangles": 24,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.59295,
+        0.0617,
+        1.09295
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "blender_version": "5.3.0",
+  "pipeline_revision": "R4",
+  "object_count": 9,
+  "total_vertices": 256,
+  "total_faces": 192,
+  "total_triangles": 384,
+  "textures": [
+    {
+      "name": "umbrakin_female_128",
+      "resolution": [
+        128,
+        128
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\characters\\umbrakin_female_128.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      -0.48397,
+      -0.32772,
+      0.0004
+    ],
+    "max": [
+      0.48397,
+      0.29647,
+      2.20272
+    ],
+    "dimensions": [
+      0.96795,
+      0.6242,
+      2.20232
+    ]
+  },
+  "bounding_box_px": [
+    15.487,
+    9.987,
+    35.237
+  ],
+  "objects": [
+    {
+      "name": "Head",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.4992,
+        0.4992,
+        0.4992
+      ]
+    },
+    {
+      "name": "Torso",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.4992,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Arm_L",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1867,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Arm_R",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1867,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Leg_L",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Leg_R",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.2492,
+        0.2492,
+        0.7492
+      ]
+    },
+    {
+      "name": "Head_Trim",
+      "vertices": 112,
+      "faces": 84,
+      "triangles": 168,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.6242,
+        0.6242,
+        0.85857
+      ]
+    },
+    {
+      "name": "Armor_Shared",
+      "vertices": 56,
+      "faces": 42,
+      "triangles": 84,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.96795,
+        0.3117,
+        1.54607
+      ]
+    },
+    {
+      "name": "Cape",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.53045,
+        0.0617,
+        1.46795
+      ]
+    }
+  ]
+}

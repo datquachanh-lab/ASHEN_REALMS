@@ -3,17 +3,40 @@ package com.ashenrealms.rpg;
 import com.ashenrealms.rpg.character.CharacterManager;
 import com.ashenrealms.rpg.character.ProgressionRuleConfig;
 import com.ashenrealms.rpg.commands.AshenCommand;
+import com.ashenrealms.rpg.crafting.CraftingConfigLoader;
+import com.ashenrealms.rpg.crafting.CraftingRecipeRegistry;
+import com.ashenrealms.rpg.crafting.DualMaterialCraftingEngine;
+import com.ashenrealms.rpg.crafting.EnhancementConfig;
+import com.ashenrealms.rpg.crafting.EquipmentRepairService;
+import com.ashenrealms.rpg.crafting.RuneInfusionService;
+import com.ashenrealms.rpg.crafting.StoneFusionEngine;
+import com.ashenrealms.rpg.crafting.TierUpgradeEngine;
+import com.ashenrealms.rpg.crafting.TransactionCoordinator;
 import com.ashenrealms.rpg.database.CharacterRepository;
 import com.ashenrealms.rpg.database.DatabaseManager;
+import com.ashenrealms.rpg.database.DurabilityDeathLedger;
+import com.ashenrealms.rpg.database.EquipmentRepository;
+import com.ashenrealms.rpg.database.ItemInstanceRepository;
+import com.ashenrealms.rpg.database.ItemTransactionLedger;
+import com.ashenrealms.rpg.database.MaterialWalletRepository;
+import com.ashenrealms.rpg.database.PityRepository;
 import com.ashenrealms.rpg.database.ResourceRepository;
 import com.ashenrealms.rpg.database.ShutdownResult;
+import com.ashenrealms.rpg.gui.BlacksmithGui;
 import com.ashenrealms.rpg.gui.GuiManager;
+import com.ashenrealms.rpg.items.EquipmentManager;
+import com.ashenrealms.rpg.items.EquipmentStatProvider;
+import com.ashenrealms.rpg.items.ItemConfigLoader;
+import com.ashenrealms.rpg.items.ItemRegistry;
+import com.ashenrealms.rpg.listeners.BlacksmithMenuListener;
+import com.ashenrealms.rpg.listeners.EquipmentDurabilityExtension;
 import com.ashenrealms.rpg.listeners.GuiListener;
 import com.ashenrealms.rpg.listeners.PlayerConnectionListener;
 import com.ashenrealms.rpg.listeners.PaperCombat;
 import com.ashenrealms.rpg.resources.ResourceManager;
 import com.ashenrealms.rpg.resources.ResourceRecoveryLog;
 import com.ashenrealms.rpg.resources.RetryPolicy;
+import com.ashenrealms.rpg.skills.WeaponPowerBridge;
 import com.ashenrealms.rpg.stats.ClassModifierRegistry;
 import com.ashenrealms.rpg.stats.RaceModifierRegistry;
 import com.ashenrealms.rpg.stats.StatConfig;
@@ -42,9 +65,16 @@ public final class AshenRPG extends JavaPlugin {
     private StatManager statManager;
     private ResourceManager resourceManager;
     private GuiManager guiManager;
+    private ItemRegistry itemRegistry;
+    private EquipmentManager equipmentManager;
+    private ItemInstanceRepository itemRepository;
+    private EquipmentRepository equipmentRepository;
+    private TransactionCoordinator transactionCoordinator;
+    private BlacksmithGui blacksmithGui;
     private PaperCombat combat;
     private com.ashenrealms.rpg.listeners.PaperSkills skills;
     private com.ashenrealms.rpg.listeners.PaperHudBridge hud;
+    private AutoCloseable durabilityExtensionHandle;
 
     public PaperCombat getCombat() { return combat; }
     public com.ashenrealms.rpg.listeners.PaperHudBridge getHud() { return hud; }
@@ -81,7 +111,7 @@ public final class AshenRPG extends JavaPlugin {
 
         String dbFileName = getConfig().getString("database.file", "ashen_realms.db");
         File dbFile = new File(getDataFolder(), dbFileName);
-        this.databaseManager = new DatabaseManager(dbFile, getLogger());
+        this.databaseManager = new DatabaseManager(dbFile, DatabaseManager.m3Migrations(), getLogger());
 
         try {
             this.databaseManager.initialize();
@@ -121,11 +151,74 @@ public final class AshenRPG extends JavaPlugin {
         }
         this.guiManager = new GuiManager(this, characterManager, statManager, resourceManager);
         try {
+            File itemsFile = ensureResourceFile("config/items.yml");
+            File runesFile = ensureResourceFile("config/runes.yml");
+            File recipesFile = ensureResourceFile("config/recipes.yml");
+            File enhancementFile = ensureResourceFile("config/enhancement.yml");
+
+            this.itemRegistry = ItemConfigLoader.loadFromPaths(itemsFile.toPath(), runesFile.toPath());
+            CraftingRecipeRegistry recipeRegistry = CraftingConfigLoader.loadRecipes(recipesFile.toPath());
+            EnhancementConfig enhancementConfig = CraftingConfigLoader.loadEnhancement(enhancementFile.toPath());
+
+            this.equipmentManager = new EquipmentManager(itemRegistry);
+            this.statManager.registerProvider(new EquipmentStatProvider(equipmentManager));
+
+            this.itemRepository = new ItemInstanceRepository();
+            this.equipmentRepository = new EquipmentRepository();
+            MaterialWalletRepository walletRepository = new MaterialWalletRepository(Clock.systemUTC());
+            ItemTransactionLedger txLedger = new ItemTransactionLedger(Clock.systemUTC());
+            PityRepository pityRepository = new PityRepository(Clock.systemUTC());
+            DurabilityDeathLedger deathLedger = new DurabilityDeathLedger(Clock.systemUTC());
+
+            this.transactionCoordinator = new TransactionCoordinator(
+                    databaseManager,
+                    characterManager,
+                    repository,
+                    itemRepository,
+                    walletRepository,
+                    txLedger,
+                    pityRepository,
+                    equipmentManager,
+                    statManager,
+                    Clock.systemUTC()
+            );
+
+            DualMaterialCraftingEngine craftingEngine = new DualMaterialCraftingEngine(
+                    transactionCoordinator, itemRegistry, recipeRegistry);
+            TierUpgradeEngine upgradeEngine = new TierUpgradeEngine(
+                    transactionCoordinator, itemRegistry, enhancementConfig, java.util.concurrent.ThreadLocalRandom.current()::nextDouble);
+            StoneFusionEngine fusionEngine = new StoneFusionEngine(
+                    transactionCoordinator, itemRegistry, enhancementConfig);
+            EquipmentRepairService repairService = new EquipmentRepairService(
+                    transactionCoordinator, enhancementConfig);
+            RuneInfusionService runeService = new RuneInfusionService(
+                    transactionCoordinator, itemRegistry, enhancementConfig, java.util.concurrent.ThreadLocalRandom.current()::nextDouble);
+
+            this.blacksmithGui = new BlacksmithGui(
+                    this, characterManager, itemRegistry, recipeRegistry, enhancementConfig,
+                    equipmentManager, statManager, transactionCoordinator,
+                    craftingEngine, upgradeEngine, fusionEngine, repairService, runeService
+            );
+
             var catalog=com.ashenrealms.rpg.config.SkillConfigLoader.load(loadYamlConfig("config/skills.yml"));
             combat = new PaperCombat(this);
             skills=com.ashenrealms.rpg.listeners.PaperSkills.open(combat,catalog,statConfig,classModifiers);
+            skills.attachWeaponPowerBridge(new WeaponPowerBridge(equipmentManager, itemRegistry));
+            EquipmentDurabilityExtension durabilityExtension = new EquipmentDurabilityExtension(
+                    databaseManager,
+                    equipmentManager,
+                    itemRepository,
+                    equipmentRepository,
+                    deathLedger,
+                    key -> combat.life().deathId(key),
+                    EquipmentDurabilityExtension.DEFAULT_DURABILITY_LOSS_PER_DEATH,
+                    getLogger()
+            );
+            this.durabilityExtensionHandle = combat.registerExtension(durabilityExtension);
+            long maxDeathId = databaseManager.supplyAsync(deathLedger::maxLastDeathId).join();
+            com.ashenrealms.rpg.combat.CombatLife.ensureDeathSequenceAtLeast(maxDeathId);
             hud=com.ashenrealms.rpg.listeners.PaperHudBridge.open(combat,skills);
-        } catch (RuntimeException failure) {
+        } catch (IOException | RuntimeException failure) {
             if (hud != null) {
                 try { hud.close(); } catch (RuntimeException ignored) {}
                 hud = null;
@@ -171,6 +264,11 @@ public final class AshenRPG extends JavaPlugin {
 
         getLogger().info("Disabling " + pluginName + " v" + pluginVersion + "...");
 
+        try {
+            if (durabilityExtensionHandle != null) durabilityExtensionHandle.close();
+        } catch (Exception ex) {
+            getLogger().log(java.util.logging.Level.SEVERE, "Durability extension shutdown failed", ex);
+        }
         try {
             if (hud != null) hud.close();
         } catch (RuntimeException ex) {
@@ -224,21 +322,47 @@ public final class AshenRPG extends JavaPlugin {
         return guiManager;
     }
 
-    private FileConfiguration loadYamlConfig(String resourcePath) {
+    public ItemRegistry getItemRegistry() {
+        return itemRegistry;
+    }
+
+    public EquipmentManager getEquipmentManager() {
+        return equipmentManager;
+    }
+
+    public TransactionCoordinator getTransactionCoordinator() {
+        return transactionCoordinator;
+    }
+
+    public BlacksmithGui getBlacksmithGui() {
+        return blacksmithGui;
+    }
+
+    private File ensureResourceFile(String resourcePath) {
         File file = new File(getDataFolder(), resourcePath);
         if (!file.exists()) {
             saveResource(resourcePath, false);
         }
-        return YamlConfiguration.loadConfiguration(file);
+        return file;
+    }
+
+    private FileConfiguration loadYamlConfig(String resourcePath) {
+        return YamlConfiguration.loadConfiguration(ensureResourceFile(resourcePath));
     }
 
     private void registerListeners() {
         PluginManager pluginManager = getServer().getPluginManager();
         pluginManager.registerEvents(
-                new PlayerConnectionListener(this, characterManager, guiManager, statManager, resourceManager),
+                new PlayerConnectionListener(
+                        this, characterManager, guiManager, statManager, resourceManager,
+                        databaseManager, equipmentManager, equipmentRepository, itemRepository
+                ),
                 this
         );
         pluginManager.registerEvents(new GuiListener(characterManager, guiManager), this);
+        if (blacksmithGui != null) {
+            pluginManager.registerEvents(new BlacksmithMenuListener(blacksmithGui), this);
+        }
     }
 
     private void registerCommands() {
@@ -248,6 +372,7 @@ public final class AshenRPG extends JavaPlugin {
             return;
         }
         AshenCommand executor = new AshenCommand(this, characterManager, guiManager, statManager, resourceManager);
+        executor.attachBlacksmithGui(blacksmithGui);
         ashenCommand.setExecutor(executor);
         ashenCommand.setTabCompleter(executor);
     }

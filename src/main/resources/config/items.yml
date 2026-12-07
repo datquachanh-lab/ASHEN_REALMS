@@ -1,0 +1,364 @@
+schema-version: 1
+
+# ==============================================================================
+# ASHEN REALMS: Milestone 3 Item, Material, Stone & Set Templates
+# Numeric tuning values below are tagged PROPOSED pending final balance sign-off.
+# ==============================================================================
+
+# 14 World Materials (7 Worlds x 2 Materials per World; M3-Q04: Dual-Material T1 Crafting)
+# Worlds: 1=Valthera, 2=Sylvaris, 3=Khaz Drumm, 4=Drak'Thar, 5=Fenrir, 6=Noctharis, 7=Aurelion
+materials:
+  - id: mat_floor_01
+    display-name: "Ashen Iron Shard"
+    floor: 1
+    asset: { placeholder-key: "IRON_NUGGET", model-key: "ashen:mat/floor_01" }
+  - id: mat_floor_02
+    display-name: "Mossy Stone Core"
+    floor: 1
+    asset: { placeholder-key: "FLINT", model-key: "ashen:mat/floor_02" }
+  - id: mat_floor_03
+    display-name: "Crypt Bone Fragment"
+    floor: 2
+    asset: { placeholder-key: "BONE_MEAL", model-key: "ashen:mat/floor_03" }
+  - id: mat_floor_04
+    display-name: "Sunken Copper Ingot"
+    floor: 2
+    asset: { placeholder-key: "COPPER_INGOT", model-key: "ashen:mat/floor_04" }
+  - id: mat_floor_05
+    display-name: "Blighted Resin"
+    floor: 3
+    asset: { placeholder-key: "SLIME_BALL", model-key: "ashen:mat/floor_05" }
+  - id: mat_floor_06
+    display-name: "Ember Cinder"
+    floor: 3
+    asset: { placeholder-key: "BLAZE_POWDER", model-key: "ashen:mat/floor_06" }
+  - id: mat_floor_07
+    display-name: "Frostbitten Crystal"
+    floor: 4
+    asset: { placeholder-key: "PRISMARINE_CRYSTALS", model-key: "ashen:mat/floor_07" }
+  - id: mat_floor_08
+    display-name: "Obsidian Plate"
+    floor: 4
+    asset: { placeholder-key: "NETHERITE_SCRAP", model-key: "ashen:mat/floor_08" }
+  - id: mat_floor_09
+    display-name: "Stormforged Coil"
+    floor: 5
+    asset: { placeholder-key: "AMETHYST_SHARD", model-key: "ashen:mat/floor_09" }
+  - id: mat_floor_10
+    display-name: "Abyssal Pearl"
+    floor: 5
+    asset: { placeholder-key: "ENDER_PEARL", model-key: "ashen:mat/floor_10" }
+  - id: mat_floor_11
+    display-name: "Solar Brass"
+    floor: 6
+    asset: { placeholder-key: "GOLD_INGOT", model-key: "ashen:mat/floor_11" }
+  - id: mat_floor_12
+    display-name: "Voidtouched Silk"
+    floor: 6
+    asset: { placeholder-key: "PHANTOM_MEMBRANE", model-key: "ashen:mat/floor_12" }
+  - id: mat_floor_13
+    display-name: "Starsteel Alloy"
+    floor: 7
+    asset: { placeholder-key: "DIAMOND", model-key: "ashen:mat/floor_13" }
+  - id: mat_floor_14
+    display-name: "Eternal Aether Heart"
+    floor: 7
+    asset: { placeholder-key: "NETHER_STAR", model-key: "ashen:mat/floor_14" }
+
+# 7 Enhancement Stone Tiers (T1..T7, Stone Fusion 5:1 preserved per M3-Q02 Option A)
+stones:
+  - id: stone_t1
+    tier: T1
+    display-name: "Enhancement Stone (T1)"
+    asset: { placeholder-key: "QUARTZ", model-key: "ashen:stone/t1" }
+  - id: stone_t2
+    tier: T2
+    display-name: "Enhancement Stone (T2)"
+    asset: { placeholder-key: "LAPIS_LAZULI", model-key: "ashen:stone/t2" }
+  - id: stone_t3
+    tier: T3
+    display-name: "Enhancement Stone (T3)"
+    asset: { placeholder-key: "EMERALD", model-key: "ashen:stone/t3" }
+  - id: stone_t4
+    tier: T4
+    display-name: "Enhancement Stone (T4)"
+    asset: { placeholder-key: "AMETHYST_CLUSTER", model-key: "ashen:stone/t4" }
+  - id: stone_t5
+    tier: T5
+    display-name: "Enhancement Stone (T5)"
+    asset: { placeholder-key: "ECHO_SHARD", model-key: "ashen:stone/t5" }
+  - id: stone_t6
+    tier: T6
+    display-name: "Enhancement Stone (T6)"
+    asset: { placeholder-key: "NETHERITE_INGOT", model-key: "ashen:stone/t6" }
+  - id: stone_t7
+    tier: T7
+    display-name: "Enhancement Stone (T7)"
+    asset: { placeholder-key: "HEART_OF_THE_SEA", model-key: "ashen:stone/t7" }
+
+# Equipment Sets (2 / 4 / 6 piece thresholds per M3-Q07 Option B)
+sets:
+  - id: ashen_sentinel_set
+    display-name: "Ashen Sentinel Set"
+    pieces:
+      - armor_ashen_helmet
+      - armor_ashen_chestplate
+      - armor_ashen_leggings
+      - armor_ashen_boots
+      - acc_ashen_ring
+      - acc_ashen_amulet
+    bonuses:
+      # PROPOSED tuning
+      2: { def: 8.0, vit: 4.0 }
+      4: { str: 6.0, res: 6.0 }
+      6: { vit: 12.0, crit: 5.0 }
+
+# Equipment Templates: 12 Weapon Lines (3 per class) + 4 Armor + 2 Accessories
+items:
+  # --- Vanguard (3 weapon lines) ---
+  - id: wpn_vanguard_greatsword
+    display-name: "Ashen Greatsword"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [vanguard]
+    weapon-type: GREATSWORD
+    base-weapon-power: 18.0 # PROPOSED
+    base-stats: { str: 6.0, vit: 3.0 } # PROPOSED
+    base-max-durability: 140 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_01
+    craft-material-b: mat_floor_02
+    asset: { placeholder-key: "IRON_SWORD", model-key: "ashen:weapon/vanguard_greatsword" }
+
+  - id: wpn_vanguard_longsword
+    display-name: "Ashen Longsword"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [vanguard]
+    weapon-type: LONGSWORD
+    base-weapon-power: 14.0 # PROPOSED
+    base-stats: { str: 4.0, def: 3.0 } # PROPOSED
+    base-max-durability: 130 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_01
+    craft-material-b: mat_floor_03
+    asset: { placeholder-key: "IRON_SWORD", model-key: "ashen:weapon/vanguard_longsword" }
+
+  - id: wpn_vanguard_warhammer
+    display-name: "Ashen Warhammer"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [vanguard]
+    weapon-type: WARHAMMER
+    base-weapon-power: 20.0 # PROPOSED
+    base-stats: { str: 5.0, vit: 4.0 } # PROPOSED
+    base-max-durability: 150 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_02
+    craft-material-b: mat_floor_04
+    asset: { placeholder-key: "IRON_AXE", model-key: "ashen:weapon/vanguard_warhammer" }
+
+  # --- Arcanist (3 weapon lines) ---
+  - id: wpn_arcanist_staff
+    display-name: "Ashen Staff"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [arcanist]
+    weapon-type: STAFF
+    base-weapon-power: 16.0 # PROPOSED
+    base-stats: { int: 7.0, wis: 3.0 } # PROPOSED
+    base-max-durability: 110 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_01
+    craft-material-b: mat_floor_05
+    asset: { placeholder-key: "BLAZE_ROD", model-key: "ashen:weapon/arcanist_staff" }
+
+  - id: wpn_arcanist_grimoire
+    display-name: "Ashen Grimoire"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [arcanist]
+    weapon-type: GRIMOIRE
+    base-weapon-power: 14.0 # PROPOSED
+    base-stats: { int: 5.0, wis: 5.0 } # PROPOSED
+    base-max-durability: 100 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_03
+    craft-material-b: mat_floor_06
+    asset: { placeholder-key: "BOOK", model-key: "ashen:weapon/arcanist_grimoire" }
+
+  - id: wpn_arcanist_wand
+    display-name: "Ashen Wand"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [arcanist]
+    weapon-type: WAND
+    base-weapon-power: 13.0 # PROPOSED
+    base-stats: { int: 6.0, crit: 2.0 } # PROPOSED
+    base-max-durability: 105 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_02
+    craft-material-b: mat_floor_07
+    asset: { placeholder-key: "STICK", model-key: "ashen:weapon/arcanist_wand" }
+
+  # --- Ranger (3 weapon lines) ---
+  - id: wpn_ranger_longbow
+    display-name: "Ashen Longbow"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [ranger]
+    weapon-type: LONGBOW
+    base-weapon-power: 16.0 # PROPOSED
+    base-stats: { dex: 6.0, crit: 3.0 } # PROPOSED
+    base-max-durability: 120 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_01
+    craft-material-b: mat_floor_04
+    asset: { placeholder-key: "BOW", model-key: "ashen:weapon/ranger_longbow" }
+
+  - id: wpn_ranger_crossbow
+    display-name: "Ashen Crossbow"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [ranger]
+    weapon-type: CROSSBOW
+    base-weapon-power: 17.5 # PROPOSED
+    base-stats: { dex: 5.0, agi: 3.0 } # PROPOSED
+    base-max-durability: 125 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_04
+    craft-material-b: mat_floor_08
+    asset: { placeholder-key: "CROSSBOW", model-key: "ashen:weapon/ranger_crossbow" }
+
+  - id: wpn_ranger_twin_daggers
+    display-name: "Ashen Twin Daggers"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [ranger]
+    weapon-type: TWIN_DAGGERS
+    base-weapon-power: 14.5 # PROPOSED
+    base-stats: { agi: 6.0, crit: 4.0 } # PROPOSED
+    base-max-durability: 115 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_03
+    craft-material-b: mat_floor_09
+    asset: { placeholder-key: "IRON_SWORD", model-key: "ashen:weapon/ranger_twin_daggers" }
+
+  # --- Warden (3 weapon lines) ---
+  - id: wpn_warden_tower_mace
+    display-name: "Ashen Tower Mace"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [warden]
+    weapon-type: TOWER_MACE
+    base-weapon-power: 15.0 # PROPOSED
+    base-stats: { wis: 5.0, vit: 4.0 } # PROPOSED
+    base-max-durability: 135 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_01
+    craft-material-b: mat_floor_06
+    asset: { placeholder-key: "MACE", model-key: "ashen:weapon/warden_tower_mace" }
+
+  - id: wpn_warden_halberd
+    display-name: "Ashen Halberd"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [warden]
+    weapon-type: HALBERD
+    base-weapon-power: 16.5 # PROPOSED
+    base-stats: { vit: 5.0, res: 4.0 } # PROPOSED
+    base-max-durability: 140 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_05
+    craft-material-b: mat_floor_10
+    asset: { placeholder-key: "TRIDENT", model-key: "ashen:weapon/warden_halberd" }
+
+  - id: wpn_warden_runic_blade
+    display-name: "Ashen Runic Blade"
+    slot: WEAPON
+    category: CLASS_BOUND
+    allowed-classes: [warden]
+    weapon-type: RUNIC_BLADE
+    base-weapon-power: 15.5 # PROPOSED
+    base-stats: { wis: 4.0, res: 5.0 } # PROPOSED
+    base-max-durability: 130 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_07
+    craft-material-b: mat_floor_11
+    asset: { placeholder-key: "GOLDEN_SWORD", model-key: "ashen:weapon/warden_runic_blade" }
+
+  # --- 4 Armor Pieces (Universal Set) ---
+  - id: armor_ashen_helmet
+    display-name: "Ashen Sentinel Helmet"
+    slot: HELMET
+    category: UNIVERSAL
+    set-id: ashen_sentinel_set
+    base-stats: { def: 5.0, vit: 3.0 } # PROPOSED
+    base-max-durability: 120 # PROPOSED
+    max-sockets: 2 # PROPOSED
+    craft-material-a: mat_floor_01
+    craft-material-b: mat_floor_02
+    asset: { placeholder-key: "IRON_HELMET", model-key: "ashen:armor/ashen_helmet", armor-layer-key: "ashen:layer/ashen_sentinel" }
+
+  - id: armor_ashen_chestplate
+    display-name: "Ashen Sentinel Chestplate"
+    slot: CHESTPLATE
+    category: UNIVERSAL
+    set-id: ashen_sentinel_set
+    base-stats: { def: 9.0, vit: 5.0 } # PROPOSED
+    base-max-durability: 160 # PROPOSED
+    max-sockets: 3 # PROPOSED
+    craft-material-a: mat_floor_02
+    craft-material-b: mat_floor_04
+    asset: { placeholder-key: "IRON_CHESTPLATE", model-key: "ashen:armor/ashen_chestplate", armor-layer-key: "ashen:layer/ashen_sentinel" }
+
+  - id: armor_ashen_leggings
+    display-name: "Ashen Sentinel Leggings"
+    slot: LEGGINGS
+    category: UNIVERSAL
+    set-id: ashen_sentinel_set
+    base-stats: { def: 7.0, agi: 2.0 } # PROPOSED
+    base-max-durability: 140 # PROPOSED
+    max-sockets: 2 # PROPOSED
+    craft-material-a: mat_floor_03
+    craft-material-b: mat_floor_05
+    asset: { placeholder-key: "IRON_LEGGINGS", model-key: "ashen:armor/ashen_leggings", armor-layer-key: "ashen:layer/ashen_sentinel" }
+
+  - id: armor_ashen_boots
+    display-name: "Ashen Sentinel Boots"
+    slot: BOOTS
+    category: UNIVERSAL
+    set-id: ashen_sentinel_set
+    base-stats: { def: 4.0, agi: 4.0 } # PROPOSED
+    base-max-durability: 110 # PROPOSED
+    max-sockets: 2 # PROPOSED
+    craft-material-a: mat_floor_01
+    craft-material-b: mat_floor_03
+    asset: { placeholder-key: "IRON_BOOTS", model-key: "ashen:armor/ashen_boots", armor-layer-key: "ashen:layer/ashen_sentinel" }
+
+  # --- 2 Accessory Pieces (Ring & Amulet) ---
+  - id: acc_ashen_ring
+    display-name: "Ashen Sentinel Ring"
+    slot: RING
+    category: UNIVERSAL
+    accessory-type: RING
+    set-id: ashen_sentinel_set
+    base-stats: { crit: 2.5, str: 3.0 } # PROPOSED
+    base-max-durability: 100 # PROPOSED
+    max-sockets: 1 # PROPOSED
+    craft-material-a: mat_floor_04
+    craft-material-b: mat_floor_06
+    asset: { placeholder-key: "GOLD_NUGGET", model-key: "ashen:accessory/ashen_ring" }
+
+  - id: acc_ashen_amulet
+    display-name: "Ashen Sentinel Amulet"
+    slot: AMULET
+    category: UNIVERSAL
+    accessory-type: AMULET
+    set-id: ashen_sentinel_set
+    base-stats: { res: 4.0, wis: 3.0 } # PROPOSED
+    base-max-durability: 100 # PROPOSED
+    max-sockets: 1 # PROPOSED
+    craft-material-a: mat_floor_05
+    craft-material-b: mat_floor_07
+    asset: { placeholder-key: "EMERALD", model-key: "ashen:accessory/ashen_amulet" }

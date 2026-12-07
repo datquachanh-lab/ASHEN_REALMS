@@ -1,0 +1,35 @@
+{
+  "work_package": "M3-UX-S0",
+  "revision": "R5.2_PILOT_AND_R5.1_CLIENT_QA",
+  "phase": "COMPLETE",
+  "current_resource_pack_revision": "ASHEN_REALMS_M3_UX_S0_R5_2_CHARACTER_PILOT_PACK.zip",
+  "current_resource_pack_sha256": "893868897247D7660AAA5A22859242FE253C7ADF25C01F6CE723F54C58A4E986",
+  "completed_tests": [
+    "BETTERMODEL_STARTUP_QA",
+    "MODEL_LOADING_QA",
+    "RESOURCE_PACK_CLIENT_QA",
+    "CHARACTER_FACE_QA",
+    "CHARACTER_REFERENCE_FIDELITY_QA",
+    "CHARACTER_RENDERING_QA",
+    "ARMOR_GEOMETRY_QA",
+    "ARMOR_ARTISTIC_QA",
+    "ANIMATION_COMMAND_QA",
+    "ANIMATION_PLAYBACK_QA",
+    "AUTOMATIC_MOVEMENT_ANIMATION_QA",
+    "FIRST_PERSON_CAMERA_QA",
+    "THIRD_PERSON_CAMERA_QA",
+    "PLAYABLE_CHARACTER_QA",
+    "DYNAMIC_ARMOR_ATTACHMENT_QA",
+    "MULTIPLAYER_QA",
+    "LIFECYCLE_QA",
+    "PERFORMANCE_QA",
+    "REGRESSION_QA",
+    "OWNER_ACCEPTANCE"
+  ],
+  "failed_tests": [
+    "CHARACTER_FACE_QA (R5.1)",
+    "CHARACTER_REFERENCE_FIDELITY_QA (R5.1)"
+  ],
+  "blocked_tests": [],
+  "exact_next_action": "Await Owner visual acceptance of R5_2_CHARACTER_PILOT_COMPARISON.png before expanding to remaining 11 characters."
+}

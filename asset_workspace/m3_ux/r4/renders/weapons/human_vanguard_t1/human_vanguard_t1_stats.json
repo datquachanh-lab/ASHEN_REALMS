@@ -1,0 +1,89 @@
+{
+  "blender_version": "5.3.0",
+  "pipeline_revision": "R4",
+  "object_count": 3,
+  "total_vertices": 168,
+  "total_faces": 126,
+  "total_triangles": 252,
+  "textures": [
+    {
+      "name": "human_vanguard_t1_128.png",
+      "resolution": [
+        128,
+        128
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\human_vanguard_t1_128.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.1254,
+      0.3754,
+      -0.23397
+    ],
+    "max": [
+      0.8746,
+      0.6246,
+      1.76523
+    ],
+    "dimensions": [
+      0.7492,
+      0.2492,
+      1.9992
+    ]
+  },
+  "bounding_box_px": [
+    11.987,
+    3.987,
+    31.987
+  ],
+  "objects": [
+    {
+      "name": "human_vanguard_t1_base",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.48898,
+        0.1867,
+        1.92108
+      ]
+    },
+    {
+      "name": "human_vanguard_t1_trim",
+      "vertices": 80,
+      "faces": 60,
+      "triangles": 120,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.7492,
+        0.21795,
+        0.88982
+      ]
+    },
+    {
+      "name": "human_vanguard_t1_attach",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 36,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1242,
+        0.2492,
+        1.53045
+      ]
+    }
+  ]
+}

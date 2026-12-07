@@ -1,0 +1,89 @@
+{
+  "blender_version": "5.3.0",
+  "pipeline_revision": "R4",
+  "object_count": 3,
+  "total_vertices": 104,
+  "total_faces": 78,
+  "total_triangles": 156,
+  "textures": [
+    {
+      "name": "human_vanguard_t1_128.png",
+      "resolution": [
+        128,
+        128
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\armor\\human_vanguard_t1_128.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.21915,
+      0.1879,
+      0.03165
+    ],
+    "max": [
+      0.78085,
+      0.78085,
+      0.8121
+    ],
+    "dimensions": [
+      0.5617,
+      0.59295,
+      0.78045
+    ]
+  },
+  "bounding_box_px": [
+    8.987,
+    9.487,
+    12.487
+  ],
+  "objects": [
+    {
+      "name": "human_vanguard_t1_helmet_base",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.53045,
+        0.5617,
+        0.73357
+      ]
+    },
+    {
+      "name": "human_vanguard_t1_helmet_trim",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.5617,
+        0.59295,
+        0.4992
+      ]
+    },
+    {
+      "name": "human_vanguard_t1_helmet_attach",
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.09295,
+        0.53045,
+        0.10857
+      ]
+    }
+  ]
+}

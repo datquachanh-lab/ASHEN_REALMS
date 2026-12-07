@@ -1,0 +1,121 @@
+{
+  "report_id": "R3_DATAPACK_PARSER_ERROR_REPORT",
+  "target_minecraft_version": "1.21.4",
+  "datapack_pack_format": 61,
+  "inspected_log_path": "C:/Users/Admin/AppData/Roaming/.minecraft/logs/latest.log",
+  "inspected_datapack_zip": "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK.zip",
+  "status": "CONFIRMED_PARSE_FAILURES_5_OF_7_FUNCTIONS",
+  "root_cause": {
+    "summary": "Minecraft Java 1.21.4 item component syntax requires minecraft:custom_name and minecraft:lore entries (as well as text_display 'text' NBT) to be JSON-encoded text strings wrapped in single quotes, NOT inline SNBT compound objects.",
+    "broken_syntax_examples": [
+      "minecraft:custom_name={\"text\":\"...\"}",
+      "minecraft:lore=[{\"text\":\"...\"}]",
+      "text:{\"text\":\"...\"}"
+    ],
+    "required_1_21_4_syntax_examples": [
+      "minecraft:custom_name='{\"text\":\"...\"}'",
+      "minecraft:lore=['{\"text\":\"...\"}']",
+      "text:'{\"text\":\"...\"}'"
+    ],
+    "secondary_failure_masked": "Because Minecraft aborts parsing a function file on the first invalid line (line 3: minecraft:custom_name), the equally invalid inline SNBT objects in minecraft:lore on the same lines were also invalid and would have failed immediately after custom_name."
+  },
+  "function_load_results": {
+    "total_functions_in_r3_zip": 7,
+    "failed_count": 5,
+    "loaded_count": 2,
+    "failed_functions": [
+      {
+        "function_id": "ashen_r3:armor",
+        "file_path": "data/ashen_r3/function/armor.mcfunction",
+        "error_line_number": 3,
+        "error_position": 286,
+        "exception": "java.lang.IllegalArgumentException",
+        "raw_error_message": "Whilst parsing command on line 3: Thành phần 'minecraft:custom_name' không đúng định dạng: 'Not a string' at position 286: ...stom_name=<--[HERE]",
+        "log_line_ranges": [
+          "51-66 (initial load [00:52:31])",
+          "148-163 (/reload [00:52:37])"
+        ],
+        "runtime_chat_error": "Hàm 'ashen_r3:armor' không rõ (line 291)"
+      },
+      {
+        "function_id": "ashen_r3:characters",
+        "file_path": "data/ashen_r3/function/characters.mcfunction",
+        "error_line_number": 3,
+        "error_position": 141,
+        "exception": "java.lang.IllegalArgumentException",
+        "raw_error_message": "Whilst parsing command on line 3: Thành phần 'minecraft:custom_name' không đúng định dạng: 'Not a string' at position 141: ...stom_name=<--[HERE]",
+        "log_line_ranges": [
+          "67-82 (initial load [00:52:31])",
+          "164-179 (/reload [00:52:37])"
+        ],
+        "runtime_chat_error": null
+      },
+      {
+        "function_id": "ashen_r3:skills",
+        "file_path": "data/ashen_r3/function/skills.mcfunction",
+        "error_line_number": 3,
+        "error_position": 132,
+        "exception": "java.lang.IllegalArgumentException",
+        "raw_error_message": "Whilst parsing command on line 3: Thành phần 'minecraft:custom_name' không đúng định dạng: 'Not a string' at position 132: ...stom_name=<--[HERE]",
+        "log_line_ranges": [
+          "83-98 (initial load [00:52:31])",
+          "180-195 (/reload [00:52:37])"
+        ],
+        "runtime_chat_error": "Hàm 'ashen_r3:skills' không rõ (line 296)"
+      },
+      {
+        "function_id": "ashen_r3:tooltips_all",
+        "file_path": "data/ashen_r3/function/tooltips_all.mcfunction",
+        "error_line_number": 3,
+        "error_position": 211,
+        "exception": "java.lang.IllegalArgumentException",
+        "raw_error_message": "Whilst parsing command on line 3: Thành phần 'minecraft:custom_name' không đúng định dạng: 'Not a string' at position 211: ...stom_name=<--[HERE]",
+        "log_line_ranges": [
+          "99-114 (initial load [00:52:31])",
+          "196-211 (/reload [00:52:37])"
+        ],
+        "runtime_chat_error": "Hàm 'ashen_r3:tooltips_all' không rõ (line 297)"
+      },
+      {
+        "function_id": "ashen_r3:weapons",
+        "file_path": "data/ashen_r3/function/weapons.mcfunction",
+        "error_line_number": 3,
+        "error_position": 213,
+        "exception": "java.lang.IllegalArgumentException",
+        "raw_error_message": "Whilst parsing command on line 3: Thành phần 'minecraft:custom_name' không đúng định dạng: 'Not a string' at position 213: ...stom_name=<--[HERE]",
+        "log_line_ranges": [
+          "115-130 (initial load [00:52:31])",
+          "212-227 (/reload [00:52:37])"
+        ],
+        "runtime_chat_error": "Hàm 'ashen_r3:weapons' không rõ (lines 235, 244, 268)"
+      }
+    ],
+    "loaded_functions": [
+      {
+        "function_id": "ashen_r3:spawn_character_gallery",
+        "file_path": "data/ashen_r3/function/spawn_character_gallery.mcfunction",
+        "runtime_observed": "Executed successfully at line 273 ([00:56:17])"
+      },
+      {
+        "function_id": "ashen_r3:clear_gallery",
+        "file_path": "data/ashen_r3/function/clear_gallery.mcfunction",
+        "runtime_observed": "Executed successfully at line 284 ([00:56:58])"
+      }
+    ]
+  },
+  "hotfix_01_remediation_plan": {
+    "output_datapack": "ASHEN_REALMS_M3_UX_S0_R3_TEST_DATAPACK_HOTFIX_01.zip",
+    "functions_to_ship": 8,
+    "functions": [
+      "ashen_r3:ping",
+      "ashen_r3:weapons",
+      "ashen_r3:armor",
+      "ashen_r3:characters",
+      "ashen_r3:skills",
+      "ashen_r3:tooltips_all",
+      "ashen_r3:spawn_character_gallery",
+      "ashen_r3:clear_gallery"
+    ],
+    "verification_method": "Headless Paper 1.21.4 isolated parser test (.runtime_sandbox/r3_hotfix01_parse_test/, zero plugins) confirming 'Loaded 8 functions' and zero 'Failed to load function' errors."
+  }
+}

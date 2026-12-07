@@ -103,6 +103,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
         Player p=Bukkit.getPlayer(l.id());return p!=null && p.isOnline() && !p.isDead() && p.getWorld().getUID().equals(l.world())?p:null;
     }
     CombatSkillBridge bridge() { return bridge; }
+    public void attachWeaponPowerBridge(WeaponPowerBridge weaponPowerBridge) {
+        bridge.casts().setWeaponPowerBridge(weaponPowerBridge);
+    }
     PaperHotbar hotbar() { return items; }
     Collection<Life> activeLives() { return List.copyOf(sessions.current.values()); }
     boolean isAdmitted(Life life) { return life!=null && open && admitted.contains(life.id()) && sessions.valid(life); }
@@ -241,12 +244,32 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(!open)return false;
         var inv=p.getInventory();int index=inv.getHeldItemSlot();ItemStack stack=inv.getItemInMainHand();
         boolean marked=items.marked(stack);
-        if(index>=7 || !combat.managed(p.getWorld()))return marked;
-        if(!ready(p) || combat.life.staggered(combat.key(p)))return marked || left;
+        if(index>=7 || !combat.managed(p.getWorld())) {
+            if (combat.debugTelemetry()) {
+                combat.plugin.getLogger().info("[SkillDebug] reject player=" + p.getName()
+                        + " slot=" + index + " left=" + left + " world=" + p.getWorld().getName()
+                        + " reason=" + (index >= 7 ? "SLOT_OUT_OF_RANGE" : "WORLD_NOT_MANAGED"));
+            }
+            return marked;
+        }
+        if(!ready(p) || combat.life.staggered(combat.key(p))) {
+            if (combat.debugTelemetry()) {
+                combat.plugin.getLogger().info("[SkillDebug] reject player=" + p.getName()
+                        + " slot=" + index + " left=" + left + " ready=" + ready(p)
+                        + " staggered=" + combat.life.staggered(combat.key(p)));
+            }
+            return marked || left;
+        }
         CharacterData data=combat.data(p);Profile profile=profile(data);
         var b=binding(p,profile,index);
-        boolean accepted=input.dispatch(Bukkit.getCurrentTick(),index,left,mainHand,b,items.matches(stack,b),
+        boolean matches=items.matches(stack,b);
+        boolean accepted=input.dispatch(Bukkit.getCurrentTick(),index,left,mainHand,b,matches,
                 ()->actor(p,data),bridge,this::track,this::tutorial);
+        if (combat.debugTelemetry()) {
+            combat.plugin.getLogger().info("[SkillDebug] dispatch player=" + p.getName()
+                    + " slot=" + index + " left=" + left + " main=" + mainHand
+                    + " skill=" + (b != null ? b.skill() : "null") + " matches=" + matches + " accepted=" + accepted);
+        }
         return accepted || marked || left;
     }
     private void track(Cast c) {

@@ -1,0 +1,3 @@
+# R5.1 Animation Runtime QA Report
+- **Command Matrix (`ANIMATION_COMMAND_QA`):** **PASS** — `264/264` `/bm test <model> <anim> AshenTester1` commands succeeded across `22` models (`19` R5.1 + `3` R5.2) × `12` `.bbmodel` animations (`0` `No player found` errors). Prompt names absent from `.bbmodel` (`dodge`, `attack_light`, `attack_heavy`, `cast`, `death`) marked `NOT_APPLICABLE`.
+- **Runtime Playback (`ANIMATION_PLAYBACK_QA`):** **PARTIAL_PASS** — `bm test` `PLAY_ONCE` animations executed cleanly on server without errors, but `cua-driver` video recording lacked `ffmpeg` for MP4 capture and turn-latency prevented mid-frame capture of `PLAY_ONCE` clips (`f0->f1` pixel diff `0.0` after clip finished).

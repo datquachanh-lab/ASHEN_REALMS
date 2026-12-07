@@ -1,0 +1,285 @@
+============================================================
+ASHEN REALMS M3-UX-S0 R4 — PAPER 1.21.4 HEADLESS VERIFICATION
+============================================================
+Datapack: ASHEN_REALMS_M3_UX_S0_R4_TEST_DATAPACK.zip
+Plugins: 0 (isolated sandbox)
+Parse errors detected: 0
+Functions loaded & executed: 8/8
+
+--- Executed Function Results ---
+Running function ashen_r3:ping
+Running function ashen_r3:weapons
+Running function ashen_r3:armor
+Running function ashen_r3:characters
+Running function ashen_r3:skills
+Running function ashen_r3:tooltips_all
+Running function ashen_r3:spawn_character_gallery
+Running function ashen_r3:clear_gallery
+
+--- Parse Errors (if any) ---
+(none)
+
+--- Full Sandbox Console Log ---
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+*** Warning, you've not updated in a while! ***
+*** Please download a new build from https://papermc.io/downloads/paper ***
+[02:06:32 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Windows 11 10.0 (amd64)
+[02:06:32 INFO]: [bootstrap] Loading Paper 1.21.4-232-ver/1.21.4@12d8fe0 (2025-06-09T10:15:42Z) for Minecraft 1.21.4
+[02:06:32 INFO]: [PluginInitializerManager] Initializing plugins...
+[02:06:33 INFO]: [PluginInitializerManager] Initialized 0 plugins
+[02:06:33 INFO]: [ReobfServer] Remapping server...
+[02:06:37 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[02:06:37 INFO]: Found new data pack file/ASHEN_REALMS_M3_UX_S0_R4_TEST_DATAPACK.zip, loading it automatically
+[02:06:37 INFO]: Found new data pack file/bukkit, loading it automatically
+[02:06:37 INFO]: Found new data pack paper, loading it automatically
+[02:06:38 INFO]: No existing world data, creating new world
+[31;1m[02:06:38 ERROR]: No key layers in MapLike[{}]
+[m[02:06:38 INFO]: [ReobfServer] Done remapping server in 4571ms.
+[02:06:38 INFO]: Loaded 1370 recipes
+[02:06:38 INFO]: Loaded 1481 advancements
+[02:06:38 INFO]: [MCTypeRegistry] Initialising converters for DataConverter...
+[02:06:38 INFO]: [MCTypeRegistry] Finished initialising converters for DataConverter in 149.6ms
+[02:06:38 INFO]: Starting minecraft server version 1.21.4
+[02:06:38 INFO]: Loading properties
+[02:06:38 INFO]: This server is running Paper version 1.21.4-232-ver/1.21.4@12d8fe0 (2025-06-09T10:15:42Z) (Implementing API version 1.21.4-R0.1-SNAPSHOT)
+[02:06:39 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[02:06:39 INFO]: Server Ping Player Sample Count: 12
+[02:06:39 INFO]: Using 4 threads for Netty based IO
+[02:06:39 INFO]: [MoonriseCommon] Paper is using 3 worker threads, 1 I/O threads
+[02:06:39 INFO]: [ChunkTaskScheduler] Chunk system is using population gen parallelism: true
+> 
+  
+[02:06:39 INFO]: Default game type: SURVIVAL
+> 
+  
+[02:06:39 INFO]: Generating keypair
+> 
+  
+[02:06:39 INFO]: Starting Minecraft server on *:25599
+> 
+  
+[02:06:39 INFO]: Using default channel type
+> 
+  
+[02:06:39 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[02:06:39 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[33;1m[02:06:39 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[02:06:39 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[02:06:39 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[02:06:39 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[02:06:39 INFO]: Preparing level "world"
+> 
+  
+[31;1m[02:06:39 ERROR]: No key layers in MapLike[{}]
+[m> 
+  
+[31;1m[02:06:40 ERROR]: No key layers in MapLike[{}]
+[m> 
+  
+[31;1m[02:06:40 ERROR]: No key layers in MapLike[{}]
+[m> 
+  
+[02:06:41 INFO]: Preparing start region for dimension minecraft:overworld
+> 
+  
+[02:06:41 INFO]: Preparing spawn area: 2%
+> 
+  
+[02:06:41 INFO]: Time elapsed: 114 ms
+> 
+  
+[02:06:41 INFO]: Preparing start region for dimension minecraft:the_nether
+> 
+  
+[02:06:41 INFO]: Preparing spawn area: 2%
+> 
+  
+[02:06:41 INFO]: Preparing spawn area: 28%
+> 
+  
+[02:06:42 INFO]: Time elapsed: 880 ms
+> 
+  
+[02:06:42 INFO]: Preparing start region for dimension minecraft:the_end
+> 
+  
+[02:06:42 INFO]: Preparing spawn area: 2%
+> 
+  
+[02:06:42 INFO]: Time elapsed: 190 ms
+> 
+  
+[02:06:42 INFO]: [spark] Starting background profiler...
+> 
+  
+[02:06:42 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[02:06:42 INFO]: Done preparing level "world" (2.547s)
+> 
+  
+[02:06:42 INFO]: Running delayed init tasks
+> 
+  
+[02:06:42 INFO]: Done (10.641s)! For help, type "help"
+> 
+  
+[02:06:42 INFO]: *************************************************************************************
+> 
+  
+[02:06:42 INFO]: This is the first time you're starting this server.
+> 
+  
+[02:06:42 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+> 
+  
+[02:06:42 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+> 
+  
+[02:06:42 INFO]: *************************************************************************************
+> > 
+  
+[02:06:42 INFO]: [96mℹ [97mServer Plugins (0):[0m
+> > 
+  
+[02:06:42 INFO]: There are 4 data pack(s) enabled: [92m[[37mvanilla (built-in)[92m][37m, [92m[[37mfile/ASHEN_REALMS_M3_UX_S0_R4_TEST_DATAPACK.zip (world)[92m][37m, [92m[[37mfile/bukkit (world)[92m][37m, [92m[[37mpaper (built-in)[92m][0m
+> 
+  
+[02:06:42 INFO]: There are no more data packs available
+> > 
+  
+[02:06:43 INFO]: Running function ashen_r3:ping
+> > 
+  
+[02:06:43 INFO]: Running function ashen_r3:weapons
+> > 
+  
+[02:06:44 INFO]: Running function ashen_r3:armor
+> > 
+  
+[02:06:44 INFO]: Running function ashen_r3:characters
+> > 
+  
+[02:06:44 INFO]: Running function ashen_r3:skills
+> > 
+  
+[02:06:45 INFO]: Running function ashen_r3:tooltips_all
+> > 
+  
+[02:06:45 INFO]: Running function ashen_r3:spawn_character_gallery
+> > 
+  
+[02:06:46 INFO]: Running function ashen_r3:clear_gallery
+> > 
+  
+[02:06:46 INFO]: Stopping the server
+> 
+  
+[02:06:46 INFO]: Stopping server
+> 
+  
+[02:06:46 INFO]: Saving players
+> 
+  
+[02:06:46 INFO]: Saving worlds
+> 
+  
+[02:06:46 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Saved 841 block chunks, 49 entity chunks, 0 poi chunks in world 'world' in 0.23s
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+> 
+  
+[02:06:46 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+> 
+  
+[02:06:46 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Saved 841 block chunks, 49 entity chunks, 0 poi chunks in world 'world_nether' in 0.18s
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+> 
+  
+[02:06:47 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Saved 841 block chunks, 49 entity chunks, 0 poi chunks in world 'world_the_end' in 0.11s
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+> 
+  
+[02:06:47 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+> 
+  
+[02:06:47 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> 
+  
+[02:06:47 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> 
+  
+[02:06:47 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> 
+  
+[02:06:47 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> 
+  
+[02:06:47 INFO]: Waiting for I/O tasks to complete...
+> 
+  
+[02:06:47 INFO]: All I/O tasks to complete
+> 
+  
+[02:06:47 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[02:06:47 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 

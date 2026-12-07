@@ -1,0 +1,94 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 96,
+  "total_faces": 72,
+  "total_triangles": 144,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "drakari_ranger_crossbow_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\drakari_ranger_crossbow_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.07865,
+      0.03175,
+      0.21925
+    ],
+    "max": [
+      0.92135,
+      0.96825,
+      0.70262
+    ],
+    "dimensions": [
+      0.8427,
+      0.9365,
+      0.48337
+    ]
+  },
+  "bounding_box_px": [
+    13.483,
+    14.984,
+    7.734
+  ],
+  "objects": [
+    {
+      "name": "drakari_ranger_crossbow_t1_Base",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.8427,
+        0.81918,
+        0.374
+      ]
+    },
+    {
+      "name": "drakari_ranger_crossbow_t1_Trim",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 36,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.1865,
+        0.9365,
+        0.21775
+      ]
+    },
+    {
+      "name": "drakari_ranger_crossbow_t1_Attachments",
+      "vertices": 32,
+      "faces": 24,
+      "triangles": 48,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.73004,
+        0.499,
+        0.1865
+      ]
+    }
+  ],
+  "weapon_id": "drakari_ranger_crossbow_t1",
+  "race": "drakari",
+  "tier": 1,
+  "revision": "R2",
+  "cuboid_count": 12
+}

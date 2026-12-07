@@ -1,0 +1,104 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 4,
+  "total_vertices": 352,
+  "total_faces": 264,
+  "total_triangles": 528,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "human_warden.png",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\armor\\human_warden.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      -0.64022,
+      -0.34335,
+      0.0004
+    ],
+    "max": [
+      0.64022,
+      0.3121,
+      2.23397
+    ],
+    "dimensions": [
+      1.28045,
+      0.65545,
+      2.23357
+    ]
+  },
+  "bounding_box_px": [
+    20.487,
+    10.487,
+    35.737
+  ],
+  "objects": [
+    {
+      "name": "human_warden_helmet",
+      "vertices": 104,
+      "faces": 78,
+      "triangles": 156,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.6242,
+        0.65545,
+        0.70232
+      ]
+    },
+    {
+      "name": "human_warden_chestplate",
+      "vertices": 112,
+      "faces": 84,
+      "triangles": 168,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        1.28045,
+        0.46795,
+        1.35858
+      ]
+    },
+    {
+      "name": "human_warden_leggings",
+      "vertices": 72,
+      "faces": 54,
+      "triangles": 108,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.59295,
+        0.38982,
+        0.71795
+      ]
+    },
+    {
+      "name": "human_warden_boots",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.6867,
+        0.40545,
+        0.40545
+      ]
+    }
+  ]
+}

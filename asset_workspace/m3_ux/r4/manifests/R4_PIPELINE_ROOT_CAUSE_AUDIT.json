@@ -1,0 +1,163 @@
+{
+  "metadata": {
+    "work_package": "M3-UX-S0",
+    "revision": "R4",
+    "phase": "Phase A - Root-Cause Audit",
+    "agent": "AGENT-01+AGENT-09 (r4-pipeline-auditor)",
+    "audited_files": [
+      "asset_workspace/m3_ux/r3/scripts/ashen_r3_kit.py",
+      "asset_workspace/m3_ux/r3/scripts/build_r3_worn_armor.py",
+      "asset_workspace/m3_ux/r3/scripts/build_r3_1_characters.py",
+      "asset_workspace/m3_ux/scripts/build_domain_b_characters_r2.py (inherited specs)",
+      "asset_workspace/m3_ux/r3/scripts/build_r3_armor_pilot.py (caller reference)",
+      "asset_workspace/m3_ux/r3/scripts/build_r3_pilot_weapons.py (caller reference)"
+    ],
+    "epistemic_note": "All findings are directly observed from static source inspection of the listed Python scripts."
+  },
+  "defect_categories": {
+    "1_waffle_grids_4x4_loops_and_16_box_accent_strips": {
+      "severity": "HIGH",
+      "summary": "Modulo-8 grid dividers and centered dot stamps create mechanical 4x4 waffle grids on 32x32 guard/trim tiles and 16-box repeating strips on 128x16 accent bands.",
+      "root_causes": [
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/ashen_r3_kit.py",
+          "function": "PixelCanvas.paint_guard_filigree",
+          "lines": "291-320 (specifically 314-317)",
+          "uv_region": "UV128_GUARD = (48, 0, 80, 32) [32x32]",
+          "mechanism": "On a 32x32 region, `(lx % 8 == 0 or ly % 8 == 0) and 3 <= lx <= w - 4 and 3 <= ly <= h - 4` draws dark grid lines every 8px, partitioning the tile into a 4x4 grid of 8x8 square cells. Line 316 `(lx % 8 in (3, 4) and ly % 8 in (3, 4))` stamps a 2x2 bright dot in the center of every cell, producing a 4x4 waffle-grid pattern.",
+          "callers": [
+            "asset_workspace/m3_ux/r3/scripts/ashen_r3_kit.py:576 (generate_weapon_texture_128)",
+            "asset_workspace/m3_ux/r3/scripts/build_r3_armor_pilot.py:122"
+          ],
+          "remediation": "Replace modulo-8 grid loops with bespoke asymmetric scrollwork/bevel trim, forged rivets only at structural corners, and organic specular/cavity shading."
+        },
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/ashen_r3_kit.py",
+          "function": "PixelCanvas.paint_accent_strip",
+          "lines": "499-526 (specifically 520-523)",
+          "uv_regions": [
+            "UV128_T7_ACCENT = (0, 112, 128, 128) [128x16]",
+            "UV128_STRING_TRIM = (96, 64, 128, 112) [32x48]"
+          ],
+          "mechanism": "Line 522 `lx % 8 in (0, 7) or ly in (3, h - 4)` draws vertical dividers every 8px across the 128px-wide strip (= 16 identical boxes) framed by horizontal bars. Line 520 `(lx % 8 in (3, 4)) and (h // 2 - 2 <= ly <= h // 2 + 1)` stamps a 2x4 glowing gem/dot inside each of the 16 boxes.",
+          "callers": [
+            "asset_workspace/m3_ux/r3/scripts/ashen_r3_kit.py:582-583 (generate_weapon_texture_128)",
+            "asset_workspace/m3_ux/r3/scripts/build_r3_armor_pilot.py:147"
+          ],
+          "remediation": "Paint continuous trim bands with varied rune/filigree motifs, directional bevels, and non-periodic gem/engraving placement rather than repeating 8px box cells."
+        }
+      ]
+    },
+    "2_barcode_stripes": {
+      "severity": "HIGH",
+      "summary": "Modulo-6 axial brightness striping paints uniform parallel barcode lines across entire secondary surfaces.",
+      "root_causes": [
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/ashen_r3_kit.py",
+          "function": "PixelCanvas.paint_secondary_surface",
+          "lines": "469-497 (specifically 494-496)",
+          "uv_region": "UV128_SECONDARY = (48, 64, 96, 112) [48x48]",
+          "mechanism": "Line 494 `stripe = (lx if grain_dir == 'vertical' else ly) % 6` followed by line 495 `shade_color(sec, 0.92 if stripe == 0 else (1.06 if stripe == 3 else 1.0))` creates uniform 1px dark and 1px light parallel bands every 6px across the entire 48x48 surface, reading as a barcode.",
+          "callers": [
+            "asset_workspace/m3_ux/r3/scripts/ashen_r3_kit.py:581 (generate_weapon_texture_128)",
+            "asset_workspace/m3_ux/r3/scripts/build_r3_armor_pilot.py:132"
+          ],
+          "remediation": "Replace periodic `% 6` stripes with seeded multi-octave pixel grain, subtle curved cloth/leather creases, or brushed metallic wear broken up along both axes."
+        },
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/build_r3_1_characters.py",
+          "function": "_paint_cape_tile & _paint_hair_tile",
+          "lines": "186-217 (_paint_hair_tile), 510-520 (_paint_cape_tile)",
+          "uv_regions": [
+            "UV128_HAIR = (64, 0, 96, 32)",
+            "UV128_CAPE = (0, 64, 32, 96)"
+          ],
+          "mechanism": "Secondary contributor: `_paint_cape_tile` uses a pure 1D `math.sin(lx * 0.55)` with zero `ly` variation (uniform vertical stripes), and `_paint_hair_tile` uses `sx = (lx + wave) % 8` with fixed highlight/shadow columns.",
+          "remediation": "Add vertical fold taper, hem wear, and organic cluster variation in `_paint_cape_tile` and vary strand lengths/clusters in `_paint_hair_tile`."
+        }
+      ]
+    },
+    "3_x_plus_y_mod_2_checkerboards": {
+      "severity": "HIGH",
+      "summary": "Direct `(x + y) % 2` / `(lx + ly) % 2` parity checks create harsh 1px high-frequency checkerboards on chainmail, visors, crests, and cape borders.",
+      "root_causes": [
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/build_r3_worn_armor.py",
+          "function": "paint_vanguard_humanoid_64x32",
+          "lines": "180-183",
+          "region": "Chainmail sleeves (40, 24)-(56, 28) on 64x32 Layer-1 armor",
+          "mechanism": "`px[x, y] = chain_hi if ((x + y) % 2 == 0) else chain` produces an unshaded 1px checkerboard across the entire arm band."
+        },
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/build_r3_worn_armor.py",
+          "function": "paint_vanguard_leggings_64x32",
+          "lines": "234-236",
+          "region": "Chainmail inner thigh (8, 20)-(12, 25) on 64x32 Layer-2 leggings",
+          "mechanism": "`px[x, y] = chain if ((x + y) % 2 == 0) else _shade(chain, 1.25)` produces a 1px checkerboard."
+        },
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/build_r3_1_characters.py",
+          "function": "_paint_face_tile, _paint_chest_tile, _paint_cape_tile",
+          "lines": "262, 401, 427, 433, 446, 513",
+          "mechanism": "Six separate `(lx + ly) % 2 == 0` parity branches: line 262 (Umbrakin visor dark core), line 401 (Beastfolk medallion), line 427 (Umbrakin void-rune), line 433 (Drakari chest harness), line 446 (Human/Dwarf chest crest), and line 513 (Cape trim border).",
+          "remediation": "Replace `(x + y) % 2` with staggered 2x2/3x2 interlocking ring motifs for chainmail (with ambient occlusion) and deliberate pixel-art shading/highlights for crests, medallions, and trims."
+        }
+      ]
+    },
+    "4_uniform_character_filigree_stamps": {
+      "severity": "HIGH",
+      "summary": "A single generic 32x32 beveled-box stamp (`_paint_armor_tile`) with fixed borders, corner rivets, and diagonal sheen is stamped across almost all character armor/material tiles and mapped 1:1 onto every cuboid face.",
+      "root_causes": [
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/build_r3_1_characters.py",
+          "function": "_paint_armor_tile",
+          "lines": "347-368",
+          "mechanism": "Hardcodes a uniform 32x32 framed box: 1px outer dark border (351-352), 1px inner bevel (353-354), 1px ornate trim ring (355-356), 4 identical corner rivets at `(4, 27) x (4, 27)` (358-359), and a fixed `12 <= lx + ly <= 16` diagonal sheen (361-365)."
+        },
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/build_r3_1_characters.py",
+          "function": "create_character_atlas_r3_1",
+          "lines": "523-586 (specifically 543, 550, 552, 558, 567, 574, 576, 580, 582)",
+          "mechanism": "Calls `_paint_armor_tile` for up to 9 of the 16 atlas tiles (`primary`, `secondary`, `trim`, `legs`, `attach_1`, `attach_2`, `accent`, `back_plate`, `dark_core`)."
+        },
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/build_r3_1_characters.py",
+          "function": "_paint_chest_tile & capturing_build_voxel_batch",
+          "lines": "418-452 (_paint_chest_tile), 744-776 (capturing_build_voxel_batch)",
+          "mechanism": "`_paint_chest_tile` stamps rigid rectangular/cross filigree emblems (lines 418-448) on top of `_paint_armor_tile` (line 452). Worse, `capturing_build_voxel_batch` (lines 744-776) maps the entire 32x32 tile UV `[0..1]` onto every face of every cuboid regardless of cuboid pixel dimensions, causing thin trims, pauldrons, limbs, and attachments to repeat the same squashed corner-rivet box stamp on every face.",
+          "remediation": "Differentiate material shaders (cloth weave, brushed plate, carved bone, leather, runic obsidian) per race/slot, remove generic 4-corner rivets from non-plate tiles, and use proportional/box-UV sub-rects so thin cuboids do not squash a full 32x32 framed tile."
+        }
+      ]
+    },
+    "5_seraphim_and_drakari_palette_drift": {
+      "severity": "HIGH",
+      "summary": "R3.1 inherits R2 `CHARACTER_SPECS` palettes verbatim, causing dark charcoal skin bleed on Seraphim Male, low-contrast yellow-on-gold on Seraphim Female, and neon orange/yellow-on-black contrast on Drakari.",
+      "root_causes": [
+        {
+          "file": "asset_workspace/m3_ux/r3/scripts/build_r3_1_characters.py",
+          "function": "main & build_and_export_character_r3_1",
+          "lines": "885 (`for spec in r2.CHARACTER_SPECS:`)",
+          "inherited_from": "asset_workspace/m3_ux/scripts/build_domain_b_characters_r2.py:974-1029 (Drakari), 1134-1181 (Seraphim)",
+          "details": [
+            {
+              "character": "seraphim_male",
+              "source_lines": "build_domain_b_characters_r2.py:1135-1157 & build_r3_1_characters.py:232-256, 415, 655",
+              "drift": "R2 defined `skin: ('#524844', '#383230', '#221E1C')` (dark charcoal) as a hood-shadow hack. R3.1 `_paint_face_tile` (lines 232-256) hardcoded warm brown overrides (`#4A3520`, `#6B4B2E`, `#8C623E`) for the face tile only, but `_paint_skin_tile` (`(1,0)`) and `_paint_chest_tile` V-neck (line 415) still read `pal['skin']`, producing dark charcoal skin patches on neck/hands. Additionally, `primary` is amber-gold (`#F4B83A/#C47F17/#9E6410`) and `legs/boots` are dark brown-amber (`#C47F17/#9E6410/#784A0A`) instead of ivory-white + radiant gold, and `Hood_Cowl` (line 655) references `UV_CAPE` even though `cape: False`."
+            },
+            {
+              "character": "seraphim_female",
+              "source_lines": "build_domain_b_characters_r2.py:1159-1181",
+              "drift": "`hair` (`#FEF08A/#FDE047/#EAB308`) and `trim`/`secondary` (`#FFE573/#F4B83A/#C47F17`) share nearly identical saturated yellow-gold hues, washing out contrast between hair, crown/trim, and white-gold robes."
+            },
+            {
+              "character": "drakari_male & drakari_female",
+              "source_lines": "build_domain_b_characters_r2.py:974-1029 & build_r3_1_characters.py:288",
+              "drift": "Both use bright yellow-orange `hair` (`#FACC15/#F97316/#EA580C` and `#FB923C/#F97316/#EA580C`) and bright yellow `trim` (`#FACC15/#EAB308/#B45309`) against flat near-black zinc `primary`/`legs` (`#27272A/#18181B/#09090B`), drifting toward harsh neon-on-black rather than volcanic obsidian, ember-bronze, and deep crimson. Moreover, `drakari_female` omits `half_dragon: True` (unlike `drakari_male` at line 984) and uses near-black `boots` (`#27272A`) instead of crimson."
+            }
+          ],
+          "remediation": "Decouple R4 character palettes from `r2.CHARACTER_SPECS`: give `seraphim_male` warm ivory-gold robes + consistent warm-shadowed skin, separate `seraphim_female` hair (platinum/pale-gold) from burnished antique-gold trim, and shift Drakari to volcanic charcoal/obsidian, deep crimson-ember, and burnished bronze-gold with consistent `half_dragon` racial traits."
+        }
+      ]
+    }
+  }
+}

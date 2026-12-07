@@ -1,0 +1,47 @@
+{
+  "manifest_version": "1.0",
+  "milestone": "M3-UX-S0",
+  "revision": "R5",
+  "generated_at_utc": "2026-12-06T20:11:00Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 1,
+    "pending_gates": 3
+  },
+  "defects": [
+    {
+      "id": "R5-ANIM-001",
+      "severity": "Low",
+      "blocking": false,
+      "category": "Animation",
+      "source": "board:#199",
+      "affected_assets": [
+        "asset_workspace/m3_ux/r5/renders/characters/pilot3_animations_sheet.png",
+        "asset_workspace/m3_ux/r5/bbmodel/characters/human_male.bbmodel",
+        "asset_workspace/m3_ux/r5/bbmodel/characters/umbrakin_female.bbmodel",
+        "asset_workspace/m3_ux/r5/bbmodel/characters/seraphim_male.bbmodel"
+      ],
+      "description": "In pilot3_animations_sheet.png, poses 8-10 (turn, equip_interact, rpg_skill) share a ~45 deg forward root/hip pitch similar to dash; keeping turn and equip_interact upright would improve readability in-engine.",
+      "status": "OPEN_NON_BLOCKING"
+    }
+  ],
+  "pending_verifications": [
+    {
+      "gate": "PLAYABLE_CHARACTER_QA",
+      "status": "PENDING_CLIENT_TEST",
+      "reason": "CommandsKt registers /bm spawn, /bm disguise, /bm undisguise, /bm play, and /bm test with CommandContext<AudiencePlayer>, requiring a live in-game Minecraft 1.21.4 player."
+    },
+    {
+      "gate": "REAL_CLIENT_QA",
+      "status": "PENDING",
+      "reason": "No Minecraft 1.21.4 client attached during headless sandbox QA."
+    },
+    {
+      "gate": "OWNER_ACCEPTANCE_QA",
+      "status": "PENDING_OWNER",
+      "reason": "Awaiting Owner live client test and final sign-off."
+    }
+  ]
+}

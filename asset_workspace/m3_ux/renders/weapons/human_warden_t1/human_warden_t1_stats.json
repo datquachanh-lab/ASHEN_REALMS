@@ -1,0 +1,93 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 3,
+  "total_vertices": 208,
+  "total_faces": 156,
+  "total_triangles": 312,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "human_warden_t1_atlas",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\weapons\\human_warden_t1.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      0.07862,
+      0.07862,
+      -0.26513
+    ],
+    "max": [
+      0.92138,
+      0.92138,
+      1.65575
+    ],
+    "dimensions": [
+      0.84275,
+      0.84275,
+      1.92088
+    ]
+  },
+  "bounding_box_px": [
+    13.484,
+    13.484,
+    30.734
+  ],
+  "objects": [
+    {
+      "name": "human_warden_t1_Base",
+      "vertices": 88,
+      "faces": 66,
+      "triangles": 132,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.624,
+        0.624,
+        1.73338
+      ]
+    },
+    {
+      "name": "human_warden_t1_Trim",
+      "vertices": 80,
+      "faces": 60,
+      "triangles": 120,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.84275,
+        0.84275,
+        1.92088
+      ]
+    },
+    {
+      "name": "human_warden_t1_Attachments",
+      "vertices": 40,
+      "faces": 30,
+      "triangles": 60,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.3115,
+        0.3115,
+        1.59275
+      ]
+    }
+  ],
+  "weapon_id": "human_warden_t1",
+  "race": "human",
+  "tier": 1,
+  "cuboid_count": 26
+}

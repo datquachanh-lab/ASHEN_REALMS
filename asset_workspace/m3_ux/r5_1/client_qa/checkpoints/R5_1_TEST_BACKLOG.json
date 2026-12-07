@@ -1,0 +1,16 @@
+{
+  "backlog": [
+    {"id": "P2_SANDBOX_START", "status": "PENDING", "description": "Start .runtime_sandbox/m3_ux_r5_bettermodel and verify 21/21 models"},
+    {"id": "P2_HARNESS_PLUGIN", "status": "PENDING", "description": "Build AshenR5SandboxHarness.jar for R5-BM-003 camera fix, Phase 12 dynamic armor, Phase 15 perf"},
+    {"id": "P3_CLIENT_LAUNCH", "status": "PENDING", "description": "Launch Minecraft 1.21.4 as AshenTester1 and connect to 127.0.0.1:25575"},
+    {"id": "P5_6_14_CHARS", "status": "PENDING", "description": "Spawn and capture all 14 characters across 6 camera angles + face QA"},
+    {"id": "P7_5_ARMOR", "status": "PENDING", "description": "Spawn and capture all 5 armor models"},
+    {"id": "P8_9_ANIMATIONS", "status": "PENDING", "description": "Test 19x12 animation matrix + multi-frame/video proof for R5-ANIM-001"},
+    {"id": "P10_11_DISGUISE_CAM", "status": "PENDING", "description": "Test /bm disguise, movement, reproduce R5-BM-003 BEFORE, apply fix, verify AFTER"},
+    {"id": "P12_DYNAMIC_ARMOR", "status": "PENDING", "description": "Test 10-step per-piece TogglePart dynamic armor attachment"},
+    {"id": "P13_LIFECYCLE", "status": "PENDING", "description": "Test relog, teleport, respawn, reload, stop/restart, cleanup (multiplayer PENDING if 1 client)"},
+    {"id": "P14_REGRESSION", "status": "PENDING", "description": "Test R4 weapons, armor items, skill icons, tooltips"},
+    {"id": "P15_PERFORMANCE", "status": "PENDING", "description": "Measure 0/1/3/7/14/animated FPS, MSPT, TPS, CPU, RAM"},
+    {"id": "P17_18_DELIVERABLES", "status": "PENDING", "description": "Generate 13 reports, review ZIP, final audit, stop sandbox"}
+  ]
+}

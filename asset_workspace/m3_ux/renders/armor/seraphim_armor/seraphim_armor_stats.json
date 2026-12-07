@@ -1,0 +1,104 @@
+{
+  "blender_version": "5.3.0",
+  "object_count": 4,
+  "total_vertices": 320,
+  "total_faces": 240,
+  "total_triangles": 480,
+  "material_count": 1,
+  "textures": [
+    {
+      "name": "seraphim_armor.png",
+      "resolution": [
+        64,
+        64
+      ],
+      "colorspace": "sRGB",
+      "interpolation": "Closest",
+      "filepath": "//..\\..\\textures\\armor\\seraphim_armor.png"
+    }
+  ],
+  "bounding_box_m": {
+    "min": [
+      -0.76522,
+      -0.34335,
+      0.0004
+    ],
+    "max": [
+      0.76522,
+      0.20272,
+      2.1246
+    ],
+    "dimensions": [
+      1.53045,
+      0.54607,
+      2.1242
+    ]
+  },
+  "bounding_box_px": [
+    24.487,
+    8.737,
+    33.987
+  ],
+  "objects": [
+    {
+      "name": "seraphim_armor_helmet",
+      "vertices": 48,
+      "faces": 36,
+      "triangles": 72,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.84295,
+        0.53045,
+        0.20232
+      ]
+    },
+    {
+      "name": "seraphim_armor_chestplate",
+      "vertices": 136,
+      "faces": 102,
+      "triangles": 204,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        1.53045,
+        0.42107,
+        1.57733
+      ]
+    },
+    {
+      "name": "seraphim_armor_leggings",
+      "vertices": 72,
+      "faces": 54,
+      "triangles": 108,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.59295,
+        0.38982,
+        0.5617
+      ]
+    },
+    {
+      "name": "seraphim_armor_boots",
+      "vertices": 64,
+      "faces": 48,
+      "triangles": 96,
+      "ngons": 0,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0,
+      "transforms_applied": true,
+      "dimensions_m": [
+        0.6867,
+        0.40545,
+        0.40545
+      ]
+    }
+  ]
+}
