@@ -1,0 +1,137 @@
+{
+  "artistic_shots": [
+    "R541_FRONT_FACE.png",
+    "R541_THREE_QUARTER_FACE.png",
+    "R541_LEFT_SIDE.png",
+    "R541_RIGHT_SIDE.png",
+    "R541_BACK_HAIR.png",
+    "R541_ELEVATED_VIEW.png",
+    "R541_FULLBODY_FRONT.png",
+    "R541_FULLBODY_THREE_QUARTER.png",
+    "R541_GAMEPLAY_DISTANCE.png"
+  ],
+  "technical_shots": [
+    "R541_HELMET_T1_FRONT.png",
+    "R541_HELMET_T1_SIDE.png",
+    "R541_HELMET_T1_BACK.png",
+    "R541_HELMET_T7_FRONT.png",
+    "R541_HELMET_T7_SIDE.png",
+    "R541_HELMET_T7_BACK.png",
+    "R541_HELMET_REMOVED.png",
+    "R541_PLAYER_F5_FRONT.png",
+    "R541_PLAYER_F5_BACK.png",
+    "R541_FIRST_PERSON_CAMERA.png",
+    "R541_TURN_POSTURE.png"
+  ],
+  "videos": [
+    "R541_HELMET_TOGGLE_DEMO.mp4",
+    "R541_TURN_VALIDATION.mp4",
+    "R541_PLAYER_LOCOMOTION.mp4",
+    "R541_CAMERA_TRANSITION_DEMO.mp4"
+  ],
+  "helmet_matrix": [
+    {
+      "state": "no_helmet",
+      "status": "PASS"
+    },
+    {
+      "state": "equip_t1",
+      "status": "PASS"
+    },
+    {
+      "state": "remove_t1",
+      "status": "PASS"
+    },
+    {
+      "state": "equip_t7",
+      "status": "PASS"
+    },
+    {
+      "state": "t7_to_t1",
+      "status": "PASS"
+    },
+    {
+      "state": "t1_to_t7",
+      "status": "PASS"
+    },
+    {
+      "state": "repeat_remove",
+      "status": "PASS"
+    },
+    {
+      "state": "repeat_t1",
+      "status": "PASS"
+    },
+    {
+      "state": "repeat_t7",
+      "status": "PASS"
+    },
+    {
+      "state": "final_remove",
+      "status": "PASS"
+    },
+    {
+      "state": "head_tracking",
+      "status": "PASS"
+    },
+    {
+      "state": "relog_restore_via_onJoin",
+      "status": "PASS_IN_HARNESS"
+    }
+  ],
+  "turn_check": {
+    "command": "bm test human_male_r541_turn_hotfix turn AshenTester1 0.5 -60 8.5",
+    "rcon_response": "",
+    "frames": 24
+  },
+  "locomotion": [
+    {
+      "action": "idle_before",
+      "frames": 6,
+      "roi_mad": 0.453,
+      "state_before": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=true animState=idle trackers=[human_male_r541(bones=19,hide=false,spawned=true)]",
+      "state_during": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=true animState=idle trackers=[human_male_r541(bones=19,hide=false,spawned=true)]"
+    },
+    {
+      "action": "walk_W",
+      "frames": 12,
+      "roi_mad": 0.663,
+      "state_before": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=true animState=idle trackers=[human_male_r541(bones=19,hide=false,spawned=true)]",
+      "state_during": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=true animState=idle trackers=[human_male_r541(bones=19,hide=false,spawned=true)]"
+    },
+    {
+      "action": "sprint_Ctrl_W",
+      "frames": 12,
+      "roi_mad": 13.467,
+      "state_before": "[R5STATE] AshenTester1 pos=(0.50,-60.00,6.00) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=true animState=idle trackers=[human_male_r541(bones=19,hide=false,spawned=true)]",
+      "state_during": "[R5STATE] AshenTester1 pos=(0.50,-60.00,12.96) yaw=0.0 pitch=0.0 sprint=true sneak=false onGround=true animState=run trackers=[human_male_r541(bones=19,hide=false,spawned=true)]"
+    },
+    {
+      "action": "jump_Space",
+      "frames": 8,
+      "roi_mad": 14.124,
+      "state_before": "[R5STATE] AshenTester1 pos=(0.50,-60.00,12.96) yaw=0.0 pitch=0.0 sprint=true sneak=false onGround=true animState=run trackers=[human_male_r541(bones=19,hide=false,spawned=true)]",
+      "state_during": "[R5STATE] AshenTester1 pos=(0.50,-58.75,13.81) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=false animState=jump trackers=[human_male_r541(bones=19,hide=false,spawned=true)]"
+    },
+    {
+      "action": "sneak_Shift",
+      "frames": 9,
+      "roi_mad": 17.314,
+      "state_before": "[R5STATE] AshenTester1 pos=(0.50,-58.75,13.81) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=false animState=idle trackers=[human_male_r541(bones=19,hide=false,spawned=true)]",
+      "state_during": "[R5STATE] AshenTester1 pos=(0.50,-60.00,13.87) yaw=0.0 pitch=0.0 sprint=false sneak=true onGround=true animState=sneak trackers=[human_male_r541(bones=19,hide=false,spawned=true)]"
+    },
+    {
+      "action": "idle_restored",
+      "frames": 6,
+      "roi_mad": 17.829,
+      "state_before": "[R5STATE] AshenTester1 pos=(0.50,-60.00,13.87) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=true animState=sneak trackers=[human_male_r541(bones=19,hide=false,spawned=true)]",
+      "state_during": "[R5STATE] AshenTester1 pos=(0.50,-60.00,13.87) yaw=0.0 pitch=0.0 sprint=false sneak=false onGround=true animState=idle trackers=[human_male_r541(bones=19,hide=false,spawned=true)]"
+    }
+  ],
+  "camera": {},
+  "performance": {
+    "0_models": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.61ms | Heap=622/2048MB | Registries=0 | Trackers=0 | WorldEntities=1",
+    "1_model_r541": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.81ms | Heap=624/2048MB | Registries=1 | Trackers=1 | WorldEntities=2",
+    "14_models_r541": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=3.75ms | Heap=645/2048MB | Registries=14 | Trackers=14 | WorldEntities=15"
+  }
+}

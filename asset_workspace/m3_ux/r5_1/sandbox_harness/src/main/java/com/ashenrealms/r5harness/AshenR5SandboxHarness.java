@@ -24,6 +24,8 @@ public final class AshenR5SandboxHarness extends JavaPlugin implements CommandEx
 
     private final Map<UUID, Set<String>> mockEquipped = new HashMap<>();
     private final Set<UUID> selfHidePlayers = new HashSet<>();
+    private final Map<UUID, double[]> lastPlayerPos = new HashMap<>();
+    private final Map<UUID, String> lastAnimState = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -33,8 +35,52 @@ public final class AshenR5SandboxHarness extends JavaPlugin implements CommandEx
         Objects.requireNonNull(getCommand("r5exec")).setExecutor(this);
         Objects.requireNonNull(getCommand("r5slot")).setExecutor(this);
         Objects.requireNonNull(getCommand("r5clear")).setExecutor(this);
+        Objects.requireNonNull(getCommand("r5state")).setExecutor(this);
         Bukkit.getPluginManager().registerEvents(this, this);
+        Bukkit.getScheduler().runTaskTimer(this, this::tickPlayerLocomotion, 2L, 2L);
         getLogger().info("AshenR5SandboxHarness enabled (ISOLATED SANDBOX ONLY).");
+    }
+
+    private void tickPlayerLocomotion() {
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            EntityTrackerRegistry reg = EntityTrackerRegistry.registry(p.getUniqueId());
+            if (reg == null || reg.trackers().isEmpty()) {
+                lastPlayerPos.remove(p.getUniqueId());
+                lastAnimState.remove(p.getUniqueId());
+                continue;
+            }
+            var loc = p.getLocation();
+            double[] prev = lastPlayerPos.get(p.getUniqueId());
+            double horizDist = 0.0;
+            if (prev != null) {
+                double dx = loc.getX() - prev[0];
+                double dz = loc.getZ() - prev[1];
+                horizDist = Math.hypot(dx, dz);
+            }
+            lastPlayerPos.put(p.getUniqueId(), new double[]{loc.getX(), loc.getZ()});
+
+            String nextState;
+            if (!p.isOnGround() && p.getVelocity().getY() > 0.05) {
+                nextState = "jump";
+            } else if (p.isSneaking()) {
+                nextState = "sneak";
+            } else if (horizDist > 0.04) {
+                nextState = p.isSprinting() ? "run" : "walk";
+            } else {
+                nextState = "idle";
+            }
+
+            String prevState = lastAnimState.getOrDefault(p.getUniqueId(), "idle");
+            if (!nextState.equals(prevState)) {
+                lastAnimState.put(p.getUniqueId(), nextState);
+                for (EntityTracker tr : reg.trackers()) {
+                    if (!prevState.equals("idle")) {
+                        tr.stopAnimation(b -> true, prevState);
+                    }
+                    tr.animate(nextState);
+                }
+            }
+        }
     }
 
     @EventHandler
@@ -80,6 +126,9 @@ public final class AshenR5SandboxHarness extends JavaPlugin implements CommandEx
                 sender.sendMessage("[R5SLOT] " + p.getName() + " slot=" + slot);
             }
             return true;
+        }
+        if (name.equals("r5state")) {
+            return handleState(sender, args);
         }
         if (name.equals("r5clear")) {
             int closed = 0, killed = 0;
@@ -232,6 +281,31 @@ public final class AshenR5SandboxHarness extends JavaPlugin implements CommandEx
         return true;
     }
 
+    private boolean handleState(CommandSender sender, String[] args) {
+        Player p = resolvePlayer(sender, args, 0);
+        if (p == null) {
+            sender.sendMessage("[R5STATE] No target player online.");
+            return true;
+        }
+        EntityTrackerRegistry reg = EntityTrackerRegistry.registry(p.getUniqueId());
+        List<String> trInfo = new ArrayList<>();
+        if (reg != null) {
+            PlatformPlayer pp = BukkitAdapter.adapt(p);
+            for (EntityTracker tr : reg.trackers()) {
+                trInfo.add(tr.name() + "(bones=" + tr.bones().size() + ",hide=" + tr.isHide(pp) + ",spawned=" + tr.isSpawned(pp) + ")");
+            }
+        }
+        var loc = p.getLocation();
+        String animState = lastAnimState.getOrDefault(p.getUniqueId(), "idle");
+        String msg = String.format(Locale.US,
+                "[R5STATE] %s pos=(%.2f,%.2f,%.2f) yaw=%.1f pitch=%.1f sprint=%s sneak=%s onGround=%s animState=%s trackers=%s",
+                p.getName(), loc.getX(), loc.getY(), loc.getZ(), loc.getYaw(), loc.getPitch(),
+                p.isSprinting(), p.isSneaking(), p.isOnGround(), animState, trInfo);
+        getLogger().info(msg);
+        sender.sendMessage(msg);
+        return true;
+    }
+
     private int applyArmorState(Player p) {
         Set<String> eq = mockEquipped.getOrDefault(p.getUniqueId(), Collections.emptySet());
         List<EntityTracker> targets = new ArrayList<>();
@@ -246,7 +320,10 @@ public final class AshenR5SandboxHarness extends JavaPlugin implements CommandEx
             toggle(tr, "armor_t7_helmet", eq.contains("helmet_t7"));
             boolean anyHelmet = eq.contains("helmet_t1") || eq.contains("helmet_t7");
             toggle(tr, "hair_crown", !anyHelmet);
-            toggle(tr, "hair_fringe", !eq.contains("helmet_t7"));
+            toggle(tr, "hair_side_r", !anyHelmet);
+            toggle(tr, "hair_side_l", !anyHelmet);
+            toggle(tr, "hair_back", !anyHelmet);
+            toggle(tr, "hair_fringe", !anyHelmet);
             toggle(tr, "armor_t1_chest", eq.contains("chest_t1"));
             toggle(tr, "armor_t1_arm_l", eq.contains("chest_t1"));
             toggle(tr, "armor_t1_arm_r", eq.contains("chest_t1"));

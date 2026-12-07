@@ -1,0 +1,86 @@
+{
+  "revision": "R5.4.1",
+  "updated_at": "2026-12-07T19:04:53.559338+07:00",
+  "defects": [
+    {
+      "id": "R541-FACE-001",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Native 48x48 3:2 eye aspect ratio, crisp outer sclera, chestnut iris+pupil, 2x2 catchlight."
+    },
+    {
+      "id": "R541-FACE-002",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Sleek tapered dark-espresso brows with clean 2px skin gap above eyes."
+    },
+    {
+      "id": "R541-FACE-003",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Removed prominent central nose rectangle; replaced with <5% delta warm peach tint (#ECC095)."
+    },
+    {
+      "id": "R541-FACE-004",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Thinned mouth to crisp 1px-tall horizontal line at 48x48 (#A36645) with soft corner tips."
+    },
+    {
+      "id": "R541-FACE-005",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Removed horizontal color bands across lower face/chin."
+    },
+    {
+      "id": "R541-FACE-006",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Calibrated skin albedo (#F6C9A0/#F1BF94) for MC 1.21.4 daylight."
+    },
+    {
+      "id": "R541-HAIR-001",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Replaced thin wooden-strip slats with 35 bold chunky interlocking voxel locks."
+    },
+    {
+      "id": "R541-HAIR-002",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Redesigned hair_back with asymmetric lock widths, Y-depths, and uneven nape heights."
+    },
+    {
+      "id": "R541-HAIR-003",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Sculpted bold directional overlapping front fringe + preserved viewer-right open forehead notch."
+    },
+    {
+      "id": "R541-HAIR-004",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Separated crown, side-sweep, and rear cascade planes clearly."
+    },
+    {
+      "id": "R541-HAIR-005",
+      "status": "RESOLVED_PENDING_OWNER",
+      "fix": "Lifted chestnut palette (#74472B..#2C160B) for readable plane contrast under MC lighting."
+    },
+    {
+      "id": "R541-TECH-001",
+      "status": "RESOLVED",
+      "fix": "Fixed dynamic_armor outliner UUIDs; AshenR5SandboxHarness hides all 5 hair bones on T1 & T7 and restores 100% on unequip."
+    },
+    {
+      "id": "R541-TECH-002",
+      "status": "RESOLVED",
+      "fix": "Removed arbitrary 1.25x scaling; exact Z-up->Y-up yaw (-35/-70 root, -14 chest, -10 head); clean runtime video with zero chat errors."
+    },
+    {
+      "id": "R541-TECH-003",
+      "status": "RESOLVED_WITH_HARNESS_DRIVER",
+      "fix": "Added 2-tick player locomotion driver in AshenR5SandboxHarness; verified visible arm/leg swing in R541_PLAYER_LOCOMOTION.mp4."
+    },
+    {
+      "id": "R541-TECH-004",
+      "status": "DOCUMENTED_LIMITATION",
+      "fix": "Confirmed 3D hair obstructs 1st-person viewport when selfhide=off; server-side selfhide/hidehead mitigates on Vanilla; client mods remain OPEN_OWNER_DECISION."
+    },
+    {
+      "id": "R541-TECH-005",
+      "status": "PENDING",
+      "fix": "Requires second authorized Minecraft client for live multiplayer sync verification."
+    }
+  ]
+}

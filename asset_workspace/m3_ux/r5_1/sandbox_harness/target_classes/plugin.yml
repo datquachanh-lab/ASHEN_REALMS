@@ -22,3 +22,6 @@ commands:
   r5clear:
     description: Clear all non-player BetterModel trackers and entities
     usage: /r5clear
+  r5state:
+    description: Inspect player motion and BetterModel tracker state
+    usage: /r5state [player]
