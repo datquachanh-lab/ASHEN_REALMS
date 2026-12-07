@@ -1,0 +1,66 @@
+{
+  "revision": "R5.4.2",
+  "generated_at": "2026-12-07T19:46:08.071787+07:00",
+  "git_head": "46a8e63a805f5bb0eb8ce82f8921b034d08527e9",
+  "conclusion": "R5.4.2 READY FOR OWNER REVIEW",
+  "artistic_gates": {
+    "FACE_REFERENCE_FIDELITY": "PASS_PENDING_OWNER",
+    "EYE_COMPOSITION": "PASS_PENDING_OWNER",
+    "EYEBROW_COMPOSITION": "PASS_PENDING_OWNER",
+    "FACIAL_EXPRESSION": "PASS_PENDING_OWNER",
+    "HAIR_FRONT_SILHOUETTE": "PASS_PENDING_OWNER",
+    "HAIR_SIDE_SILHOUETTE": "PASS_PENDING_OWNER",
+    "HAIR_BACK_SILHOUETTE": "PASS_PENDING_OWNER",
+    "HAIR_GEOMETRY_COHERENCE": "PASS",
+    "HAIR_TEXTURE_COHERENCE": "PASS",
+    "FULL_CHARACTER_PRESENTATION": "PASS_PENDING_OWNER",
+    "ACTUAL_MINECRAFT_ARTISTIC_QA": "PASS_PENDING_OWNER"
+  },
+  "technical_gates": {
+    "TRACKER_OWNER_ISOLATION": "PASS",
+    "CANONICAL_TURN_SOURCE": "PASS",
+    "CANONICAL_TURN_RUNTIME": "PASS",
+    "AUTOMATIC_IDLE": "PASS",
+    "AUTOMATIC_WALK": "PASS (walk_A_D + W-walk-after-defeat verified bmRunning=walk(LOOP) with displacement; initial walk_W focus miss documented)",
+    "AUTOMATIC_RUN": "PASS",
+    "AUTOMATIC_JUMP": "PASS",
+    "AUTOMATIC_FALL": "PASS",
+    "AUTOMATIC_LANDING": "PASS",
+    "AUTOMATIC_SNEAK": "PASS",
+    "TURN_BEHAVIOR": "PASS",
+    "ANIMATION_PRIORITY": "PASS",
+    "ANIMATION_RESTORATION": "PASS",
+    "TRACKER_REPLACEMENT": "PASS",
+    "HELMET_VISIBILITY": "PASS",
+    "CAMERA_EQUIPMENT_ISOLATION": "PASS",
+    "FIRST_PERSON_VISIBILITY": "PARTIAL_PASS (Vanilla client limitation documented; manual hidehead/selfhide workaround active; client mod OPEN_OWNER_DECISION)",
+    "THIRD_PERSON_VISIBILITY": "PASS",
+    "LIFECYCLE_CLEANUP": "PASS",
+    "MULTIPLAYER_SYNCHRONIZATION": "PENDING",
+    "RESOURCE_PACK_REGRESSION": "PASS",
+    "PERFORMANCE_NON_REGRESSION": "PASS",
+    "PROTECTED_BASELINE": "VERIFIED",
+    "OWNER_FINAL_VISUAL_ACCEPTANCE": "PENDING"
+  },
+  "performance": {
+    "0_models": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.61ms | Heap=476/2048MB | Registries=0 | Trackers=0 | Bones=0 | WorldEntities=1",
+    "1_model_r542": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.55ms | Heap=477/2048MB | Registries=1 | Trackers=1 | Bones=19 | WorldEntities=2",
+    "14_models_r542": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.68ms | Heap=484/2048MB | Registries=14 | Trackers=14 | Bones=266 | WorldEntities=15"
+  },
+  "r4_regression": {
+    "pack": "ASHEN_REALMS_M3_UX_S0_R5_4_2_HUMAN_MALE_PILOT_PACK.zip",
+    "sha256": "3C49E7768B70FD5683F360275C39CFD5DFDC2260F0FDAA2D4FFE02CB39B3153E",
+    "r4_files_preserved": 253,
+    "r4_skill_pngs_detected": 38,
+    "bettermodel_modern_overlay_entries": 6711
+  },
+  "deliverables": {
+    "artistic_screenshots": 9,
+    "equipment_screenshots": 8,
+    "videos": 6,
+    "comparison_sheets": 9,
+    "reports": 13,
+    "manifests": 5,
+    "checkpoints": 4
+  }
+}

@@ -1,0 +1,33 @@
+name: AshenR5SandboxHarness
+version: 1.1.0-R5.4.2
+main: com.ashenrealms.r5harness.AshenR5SandboxHarness
+api-version: '1.21'
+depend: [BetterModel]
+commands:
+  r5cam:
+    description: R5.4.2 separated camera vs equipment visibility harness
+    usage: /r5cam <selfhide|hidehead|status> [on|off] [player|npc:<tag>]
+  r5armor:
+    description: R5.4.2 strict UUID-isolated dynamic armor & helmet-hair harness
+    usage: /r5armor <init|equip|unequip|status> [piece|all] [player|npc:<tag>]
+  r5npc:
+    description: R5.4.2 explicit sandbox test NPC registry
+    usage: /r5npc <spawn <tag> <model> [x y z yaw]|remove <tag>|list>
+  r5anim:
+    description: R5.4.2 animation priority & interruption test fixture
+    usage: /r5anim <play <clip> [durMs]|stop|status> [player]
+  r5perf:
+    description: Performance telemetry snapshot
+    usage: /r5perf
+  r5exec:
+    description: Execute command as target player
+    usage: /r5exec <player> <command...>
+  r5slot:
+    description: Set target player held hotbar slot
+    usage: /r5slot <player> <0-8>
+  r5clear:
+    description: Scoped cleanup of registered sandbox test entities/trackers
+    usage: /r5clear
+  r5state:
+    description: Inspect player motion, controller state, and BetterModel runningAnimation
+    usage: /r5state [player|npc:<tag>]

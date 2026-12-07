@@ -1,0 +1,15 @@
+{
+  "revision": "R5.4.2",
+  "updated_at": "2026-12-07T19:46:08.071787+07:00",
+  "server": "Paper 1.21.4 (Java 21, BetterModel 2.2.0)",
+  "r541_baseline": {
+    "0_models": "0.61ms MSPT",
+    "1_model": "0.81ms MSPT",
+    "14_models": "3.75ms MSPT, Heap 645/2048MB"
+  },
+  "r542_measured": {
+    "0_models": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.61ms | Heap=476/2048MB | Registries=0 | Trackers=0 | Bones=0 | WorldEntities=1",
+    "1_model_r542": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.55ms | Heap=477/2048MB | Registries=1 | Trackers=1 | Bones=19 | WorldEntities=2",
+    "14_models_r542": "[R5PERF] TPS=20.00,20.00,20.00 | MSPT=0.68ms | Heap=484/2048MB | Registries=14 | Trackers=14 | Bones=266 | WorldEntities=15"
+  }
+}

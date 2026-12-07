@@ -3,7 +3,7 @@
   "revision": "R5.1",
   "generated_at": "2026-12-07T04:34:30+07:00",
   "gate_status": "BETTERMODEL_COMPATIBILITY_QA: PASS | BLENDER_TO_BBMODEL_PIPELINE_QA: PASS | R5_1_PILOT_VISUAL_QA: PASS (97/100) | R5_1_ALL14_VISUAL_QA: PASS (97/100) | R5_ANIM_001_UPRIGHTNESS: PASS (98/100) | WORN_ARMOR_GEOMETRY_QA: PASS (97/100) | RESOURCE_PACK_COMPATIBILITY_QA: PASS | PAPER_SANDBOX_RUNTIME_QA: PASS | PERFORMANCE_QA: PASS | PLAYABLE_CHARACTER_QA: PENDING_CLIENT_TEST | REAL_CLIENT_QA: PENDING | OWNER_ACCEPTANCE_QA: PENDING_OWNER",
-  "total_docs": 68,
+  "total_docs": 91,
   "documents": [
     {
       "filename": "M3_UX_40_AUTONOMOUS_AGENT_EXECUTION_REPORT.md",
@@ -542,91 +542,270 @@
       "filename": "R5_BETTERMODEL_INSTALLATION_MANIFEST.json",
       "h1_heading": "JSON Manifest",
       "purpose": "BetterModel 2.2.0 Paper 1.21.4 (Java 21) sandbox installation, SHA-256, BoneTagRegistry, and baseline metrics.",
-      "verified_evidence": ["board:#195", "asset_workspace/m3_ux/r5/manifests/R5_BETTERMODEL_INSTALLATION_MANIFEST.json"]
+      "verified_evidence": [
+        "board:#195",
+        "asset_workspace/m3_ux/r5/manifests/R5_BETTERMODEL_INSTALLATION_MANIFEST.json"
+      ]
     },
     {
       "filename": "R5_BETTERMODEL_COMPATIBILITY_REPORT.md",
       "h1_heading": "# R5_BETTERMODEL_COMPATIBILITY_REPORT.md",
       "purpose": "BetterModel 2.2.0 compatibility with Paper 1.21.4-232 (V1_21_R3), Java 21, commands, and models/ vs players/.",
-      "verified_evidence": ["board:#195", "board:#204", "R5_BETTERMODEL_INSTALLATION_MANIFEST.json"]
+      "verified_evidence": [
+        "board:#195",
+        "board:#204",
+        "R5_BETTERMODEL_INSTALLATION_MANIFEST.json"
+      ]
     },
     {
       "filename": "R5_BLENDER_TO_BLOCKBENCH_PIPELINE.md",
       "h1_heading": "# R5_BLENDER_TO_BLOCKBENCH_PIPELINE.md",
       "purpose": "Blender 5.3.0 to .bbmodel 4.10 (bedrock, box_uv: false) pipeline and 8/8 verified R5 exports.",
-      "verified_evidence": ["board:#196", "board:#200", "R5_PILOT3_BUILD_MANIFEST.json"]
+      "verified_evidence": [
+        "board:#196",
+        "board:#200",
+        "R5_PILOT3_BUILD_MANIFEST.json"
+      ]
     },
     {
       "filename": "R5_CHARACTER_RIGGING_REPORT.md",
       "h1_heading": "# R5_CHARACTER_RIGGING_REPORT.md",
       "purpose": "Pilot 3 rigged characters (15 bones + 5 locators), BoneTag compliance, and facial/geometry/rig QA scores (93-95/100).",
-      "verified_evidence": ["board:#196", "board:#199", "R5_PILOT3_BUILD_MANIFEST.json"]
+      "verified_evidence": [
+        "board:#196",
+        "board:#199",
+        "R5_PILOT3_BUILD_MANIFEST.json"
+      ]
     },
     {
       "filename": "R5_CHARACTER_ANIMATION_REPORT.md",
       "h1_heading": "# R5_CHARACTER_ANIMATION_REPORT.md",
       "purpose": "12 Blender 5.3 channelbag animations per model, ANIMATION_QA (90/100), and R5-ANIM-001.",
-      "verified_evidence": ["board:#196", "board:#199", "R5_PILOT3_BUILD_MANIFEST.json"]
+      "verified_evidence": [
+        "board:#196",
+        "board:#199",
+        "R5_PILOT3_BUILD_MANIFEST.json"
+      ]
     },
     {
       "filename": "R5_PLAYABLE_CHARACTER_VALIDATION.md",
       "h1_heading": "# R5_PLAYABLE_CHARACTER_VALIDATION.md",
       "purpose": "Honest validation boundary marking PLAYABLE_CHARACTER_QA: PENDING_CLIENT_TEST and REAL_CLIENT_QA: PENDING.",
-      "verified_evidence": ["board:#195", "board:#204", "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"]
+      "verified_evidence": [
+        "board:#195",
+        "board:#204",
+        "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"
+      ]
     },
     {
       "filename": "R5_CUSTOM_ARMOR_ATTACHMENT_REPORT.md",
       "h1_heading": "# R5_CUSTOM_ARMOR_ATTACHMENT_REPORT.md",
       "purpose": "5 modular/equipped Human Vanguard T1/T7 armor .bbmodel rigs (Classic-4px & Slim-3px) and WORN_ARMOR_GEOMETRY_QA (95/100).",
-      "verified_evidence": ["board:#200", "board:#203", "asset_workspace/m3_ux/r5/renders/armor/armor_t1_t7_rigged_comparison.png"]
+      "verified_evidence": [
+        "board:#200",
+        "board:#203",
+        "asset_workspace/m3_ux/r5/renders/armor/armor_t1_t7_rigged_comparison.png"
+      ]
     },
     {
       "filename": "R5_RESOURCE_PACK_COMPATIBILITY_REPORT.md",
       "h1_heading": "# R5_RESOURCE_PACK_COMPATIBILITY_REPORT.md",
       "purpose": "Merged BetterModel build.zip + R4 pack (6,540 entries, 0 collisions, pack_format: 46, SHA-256).",
-      "verified_evidence": ["board:#204", "asset_workspace/m3_ux/r5/scripts/compose_r5_pack.py", "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"]
+      "verified_evidence": [
+        "board:#204",
+        "asset_workspace/m3_ux/r5/scripts/compose_r5_pack.py",
+        "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"
+      ]
     },
     {
       "filename": "R5_MULTIPLAYER_LIFECYCLE_REPORT.md",
       "h1_heading": "# R5_MULTIPLAYER_LIFECYCLE_REPORT.md",
       "purpose": "Headless server lifecycle/reload/cleanup verification and pending live-client multiplayer sync gates.",
-      "verified_evidence": ["board:#195", "board:#204", "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"]
+      "verified_evidence": [
+        "board:#195",
+        "board:#204",
+        "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"
+      ]
     },
     {
       "filename": "R5_PERFORMANCE_REPORT.md",
       "h1_heading": "# R5_PERFORMANCE_REPORT.md",
       "purpose": "Baseline vs R5 (10 loaded models) boot time, reload time, RAM, CPU, and MSPT measurements.",
-      "verified_evidence": ["board:#195", "board:#204", "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"]
+      "verified_evidence": [
+        "board:#195",
+        "board:#204",
+        "R5_RUNTIME_AND_PERFORMANCE_METRICS.json"
+      ]
     },
     {
       "filename": "R5_BETTERMODEL_CLIENT_TEST_GUIDE.md",
       "h1_heading": "# R5_BETTERMODEL_CLIENT_TEST_GUIDE.md",
       "purpose": "Step-by-step live Minecraft 1.21.4 client test guide for 127.0.0.1:25575 and merged R5 pack.",
-      "verified_evidence": ["board:#204", "R5_BETTERMODEL_CLIENT_TEST_COMMANDS.txt"]
+      "verified_evidence": [
+        "board:#204",
+        "R5_BETTERMODEL_CLIENT_TEST_COMMANDS.txt"
+      ]
     },
     {
       "filename": "R5_BETTERMODEL_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
       "h1_heading": "# R5_BETTERMODEL_FINAL_OWNER_ACCEPTANCE_PACKAGE.md",
       "purpose": "Final R5 Owner Acceptance Package with all 14 separate QA statuses and deliverable inventory.",
-      "verified_evidence": ["board:#195", "board:#199", "board:#203", "board:#204", "R5_DEFECT_REGISTER.json"]
+      "verified_evidence": [
+        "board:#195",
+        "board:#199",
+        "board:#203",
+        "board:#204",
+        "R5_DEFECT_REGISTER.json"
+      ]
     },
     {
       "filename": "R5_1_COMMAND_ROOT_CAUSE_REPORT.md",
       "h1_heading": "# R5.1 BetterModel 2.2.0 Command Root-Cause Report",
       "purpose": "Bytecode disassembly of BetterModel 2.2.0 CommandsKt resolving /bm test arg order, /bm stop absence, steve roll-only, and singular ashen:weapon/* IDs.",
-      "verified_evidence": ["board:#213", "R5_1_BETTERMODEL_CLIENT_TEST_COMMANDS.txt"]
+      "verified_evidence": [
+        "board:#213",
+        "R5_1_BETTERMODEL_CLIENT_TEST_COMMANDS.txt"
+      ]
     },
     {
       "filename": "R5_1_FACE_REWORK_AND_QA_REPORT.md",
       "h1_heading": "# R5_1_FACE_REWORK_AND_QA_REPORT.md",
       "purpose": "R5.1 16x16 Minecraft-style blocky face rework across all 14 Race/Gender + 5 armor/equipped .bbmodel rigs, R5-ANIM-001 upright fix, and 97/100 Visual QA.",
-      "verified_evidence": ["board:#214", "board:#216", "board:#218", "board:#221", "asset_workspace/m3_ux/r5_1/manifests/R5_1_ALL19_BUILD_MANIFEST.json"]
+      "verified_evidence": [
+        "board:#214",
+        "board:#216",
+        "board:#218",
+        "board:#221",
+        "asset_workspace/m3_ux/r5_1/manifests/R5_1_ALL19_BUILD_MANIFEST.json"
+      ]
     },
     {
       "filename": "R5_1_FINAL_SUMMARY.md",
       "h1_heading": "# R5_1_FINAL_SUMMARY.md",
       "purpose": "R5.1 final summary covering command fixes, 19 .bbmodel rebuild, headless BetterModel reload (21/21, 0 errors), R5.1 pack merge, gallery, and pending client gates.",
-      "verified_evidence": ["board:#213", "board:#222", "board:#223", "asset_workspace/m3_ux/r5_1/manifests/R5_1_SANDBOX_LOG_EVIDENCE.txt"]
+      "verified_evidence": [
+        "board:#213",
+        "board:#222",
+        "board:#223",
+        "asset_workspace/m3_ux/r5_1/manifests/R5_1_SANDBOX_LOG_EVIDENCE.txt"
+      ]
+    },
+    {
+      "filename": "R5_4_2_ANIMATION_PRIORITY_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_ANIMATION_PRIORITY_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_ANIMATION_STATE_MACHINE_SPECIFICATION.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_ANIMATION_STATE_MACHINE_SPECIFICATION.md"
+    },
+    {
+      "filename": "R5_4_2_CAMERA_VISIBILITY_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_CAMERA_VISIBILITY_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_CANONICAL_TURN_FIX_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_CANONICAL_TURN_FIX_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_HELMET_REGRESSION_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_HELMET_REGRESSION_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_INDEPENDENT_ARTISTIC_QA_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_INDEPENDENT_ARTISTIC_QA_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_INDEPENDENT_TECHNICAL_QA_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_INDEPENDENT_TECHNICAL_QA_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_LIFECYCLE_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_LIFECYCLE_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_MULTIPLAYER_QA_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_MULTIPLAYER_QA_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_OWNER_ACCEPTANCE_PACKAGE.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_OWNER_ACCEPTANCE_PACKAGE.md"
+    },
+    {
+      "filename": "R5_4_2_PLAYER_LOCOMOTION_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_PLAYER_LOCOMOTION_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_TECHNICAL_DEFECT_CLOSURE_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_TECHNICAL_DEFECT_CLOSURE_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_TRACKER_ISOLATION_REPORT.md",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 deliverable R5_4_2_TRACKER_ISOLATION_REPORT.md"
+    },
+    {
+      "filename": "R5_4_2_BLENDER_BLOCKBENCH_CLIENT_COMPARISON.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_CLAY_GEOMETRY_COMPARISON.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_FACE_COMPARISON.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_FULLBODY_COMPARISON.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_HAIR_BACK_COMPARISON.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_HAIR_FRONT_COMPARISON.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_HAIR_SIDE_COMPARISON.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_HELMET_COMPATIBILITY_COMPARISON.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_REFERENCE_FEATURE_MAP.png",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 comparison sheet / audit"
+    },
+    {
+      "filename": "R5_4_2_FINAL_AUDIT_REPORT.json",
+      "revision": "R5.4.2",
+      "purpose": "R5.4.2 final audit JSON"
     }
-  ]
+  ],
+  "latest_revision": "R5.4.2",
+  "latest_updated_at": "2026-12-07T19:46:08.071787+07:00"
 }

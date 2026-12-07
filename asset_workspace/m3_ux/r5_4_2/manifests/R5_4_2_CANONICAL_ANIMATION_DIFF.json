@@ -1,0 +1,133 @@
+{
+  "revision": "R5.4.2",
+  "clips_compared": {
+    "dash": "UNCHANGED",
+    "defeat": "UNCHANGED",
+    "equip_interact": "UNCHANGED",
+    "fall": "UNCHANGED",
+    "idle": "UNCHANGED",
+    "jump": "UNCHANGED",
+    "landing": "UNCHANGED",
+    "rpg_skill": "UNCHANGED",
+    "run": "UNCHANGED",
+    "sneak": "UNCHANGED",
+    "turn": "CANONICAL_TURN_PATCHED (4 keyframes)",
+    "walk": "UNCHANGED"
+  },
+  "turn_changes_base": [
+    {
+      "bone": "root",
+      "time": 0.25,
+      "before": {
+        "x": "0.0",
+        "y": "0.0",
+        "z": "-35.0"
+      },
+      "after": {
+        "x": "0.0",
+        "y": "-35.0",
+        "z": "0.0"
+      }
+    },
+    {
+      "bone": "root",
+      "time": 0.5,
+      "before": {
+        "x": "0.0",
+        "y": "0.0",
+        "z": "-70.0"
+      },
+      "after": {
+        "x": "0.0",
+        "y": "-70.0",
+        "z": "0.0"
+      }
+    },
+    {
+      "bone": "chest",
+      "time": 0.25,
+      "before": {
+        "x": "2.0",
+        "y": "0.0",
+        "z": "-14.0"
+      },
+      "after": {
+        "x": "2.0",
+        "y": "-14.0",
+        "z": "0.0"
+      }
+    },
+    {
+      "bone": "head",
+      "time": 0.25,
+      "before": {
+        "x": "0.0",
+        "y": "0.0",
+        "z": "-10.0"
+      },
+      "after": {
+        "x": "0.0",
+        "y": "-10.0",
+        "z": "0.0"
+      }
+    }
+  ],
+  "turn_changes_dynamic_armor": [
+    {
+      "bone": "root",
+      "time": 0.25,
+      "before": {
+        "x": "0.0",
+        "y": "0.0",
+        "z": "-35.0"
+      },
+      "after": {
+        "x": "0.0",
+        "y": "-35.0",
+        "z": "0.0"
+      }
+    },
+    {
+      "bone": "root",
+      "time": 0.5,
+      "before": {
+        "x": "0.0",
+        "y": "0.0",
+        "z": "-70.0"
+      },
+      "after": {
+        "x": "0.0",
+        "y": "-70.0",
+        "z": "0.0"
+      }
+    },
+    {
+      "bone": "chest",
+      "time": 0.25,
+      "before": {
+        "x": "2.0",
+        "y": "0.0",
+        "z": "-14.0"
+      },
+      "after": {
+        "x": "2.0",
+        "y": "-14.0",
+        "z": "0.0"
+      }
+    },
+    {
+      "bone": "head",
+      "time": 0.25,
+      "before": {
+        "x": "0.0",
+        "y": "0.0",
+        "z": "-10.0"
+      },
+      "after": {
+        "x": "0.0",
+        "y": "-10.0",
+        "z": "0.0"
+      }
+    }
+  ]
+}
