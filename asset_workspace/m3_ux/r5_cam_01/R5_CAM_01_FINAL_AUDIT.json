@@ -1,0 +1,41 @@
+{
+  "revision": "R5-CAM-01",
+  "artifact": "R5.4.3.1 historical JAR, unchanged",
+  "artifact_sha256": "26EBEB84831FCAD2CEAA8A78E52136D281E541FA2AB8A9981A98B8487EA175B1",
+  "gates": {
+    "FIRST_PERSON_OBSTRUCTION": "PARTIAL",
+    "VANILLA_HAND_RENDERING": "FAIL",
+    "VANILLA_GAMEPLAY_CAMERA": "PARTIAL",
+    "THIRD_PERSON_MODEL": "PARTIAL",
+    "AUTOMATIC_F5_TRANSITION": "BLOCKED_BY_API",
+    "OTHER_VIEWER_ISOLATION": "PENDING_MULTIPLAYER",
+    "R5.4.2_ARTISTIC_ASSETS": "PRESERVED",
+    "R5.4.3.1_HISTORICAL_JAR": "PRESERVED",
+    "TECHNICAL_FOUNDATION_FREEZE": "NOT_GRANTED",
+    "ARTISTIC_LOCK": "NOT_GRANTED",
+    "PRODUCTION_INTEGRATION": "NOT_AUTHORIZED"
+  },
+  "implementation_changes": [],
+  "tests_total": 18,
+  "tests_by_verdict": {
+    "FAIL": 2,
+    "NOT_RUN": 6,
+    "PARTIAL": 7,
+    "PASS": 2,
+    "PENDING_MULTIPLAYER": 1
+  },
+  "missing_requested_visual_evidence": [
+    "CAM_FIRST_PERSON_WALK.png",
+    "CAM_FIRST_PERSON_SPRINT.png",
+    "CAM_FIRST_PERSON_JUMP.png"
+  ],
+  "reason_for_missing_visuals": "No verified movement/sprint/jump interval with selfhide on; synthetic hold produced no server motion and Owner could not continue physical input.",
+  "limitations": [
+    "Vanilla hand/items absent while disguised",
+    "No automatic F5",
+    "No verified movement under selfhide",
+    "No second authorized client",
+    "Relog not retested",
+    "Two invalid window captures excluded from review"
+  ]
+}

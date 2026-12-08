@@ -1,0 +1,362 @@
+{
+  "rpg_skill": {
+    "command": "[R5ANIM] generation=3/1 clip=rpg_skill result=PLAYBACK_ACCEPTED_PENDING_VERIFICATION\n[R5ANIM] clip=rpg_skill durMs=1200 backendAcceptedTrackers=1",
+    "state": {
+      "trackers": [
+        {
+          "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+          "trackerIdentity": "7717340a",
+          "trackerGeneration": 3,
+          "playbackGeneration": 1,
+          "model": "human_male_r542_dynamic_armor",
+          "ownership": "OWNED_TRACKER",
+          "closed": false,
+          "locomotion": "UNKNOWN",
+          "override": "rpg_skill",
+          "pendingStops": [],
+          "entityRequestedEquipment": [],
+          "entityRequestedHideHead": false,
+          "equipped": [],
+          "hideHead": false,
+          "visibilityEvidence": "SUBMITTED_TRACKER_PLAN",
+          "selfHidden": true,
+          "bones": {
+            "root": {
+              "iterator": "LOOP",
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip": "idle",
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "hip": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                0.0,
+                0.7,
+                0.0
+              ]
+            },
+            "waist": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                0.0,
+                0.825,
+                0.0
+              ]
+            },
+            "chest": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                -4.031746,
+                0.0,
+                9.071428
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                -0.18475358,
+                1.0589274,
+                0.012800589
+              ]
+            },
+            "head": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                -0.06443804,
+                1.4443514,
+                0.0044602845
+              ]
+            },
+            "arm_l": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                -25.198412,
+                0.0,
+                8.063492
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                -0.758513,
+                1.0658599,
+                -0.22273242
+              ]
+            },
+            "arm_r": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                -60.47619,
+                0.0,
+                -8.063492
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                -0.19737804,
+                0.6119241,
+                -1.2656251
+              ]
+            },
+            "leg_l": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                -16.0,
+                0.0,
+                0.0
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                -0.2010489,
+                0.67288315,
+                -0.111501396
+              ]
+            },
+            "leg_r": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                18.0,
+                0.0,
+                0.0
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                0.21203652,
+                0.6657396,
+                0.13212253
+              ]
+            },
+            "cloak": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                28.0,
+                0.0,
+                0.0
+              ],
+              "clip": "rpg_skill",
+              "position": [
+                0.19632274,
+                1.3097805,
+                0.478041
+              ]
+            }
+          }
+        }
+      ],
+      "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+      "entityOwnership": "PLAYER",
+      "timestampMs": 1796746429038,
+      "entityPresent": true,
+      "world": "world_r5_bm",
+      "x": -11.00895814676528,
+      "y": -60.0,
+      "z": 44.75035427260119,
+      "yaw": -28.05017,
+      "vy": -0.0784000015258789,
+      "onGround": true,
+      "sprint": false,
+      "sneak": false
+    }
+  },
+  "dash": {
+    "command": "[R5ANIM] generation=3/3 clip=dash result=PLAYBACK_ACCEPTED_PENDING_VERIFICATION\n[R5ANIM] clip=dash durMs=1200 backendAcceptedTrackers=1",
+    "state": {
+      "trackers": [
+        {
+          "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+          "trackerIdentity": "7717340a",
+          "trackerGeneration": 3,
+          "playbackGeneration": 3,
+          "model": "human_male_r542_dynamic_armor",
+          "ownership": "OWNED_TRACKER",
+          "closed": false,
+          "locomotion": "UNKNOWN",
+          "override": "dash",
+          "pendingStops": [],
+          "entityRequestedEquipment": [],
+          "entityRequestedHideHead": false,
+          "equipped": [],
+          "hideHead": false,
+          "visibilityEvidence": "SUBMITTED_TRACKER_PLAN",
+          "selfHidden": true,
+          "bones": {
+            "root": {
+              "iterator": "LOOP",
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip": "idle",
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "hip": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip": "dash",
+              "position": [
+                0.044435307,
+                0.70275295,
+                0.083394416
+              ]
+            },
+            "waist": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip": "dash",
+              "position": [
+                0.044435307,
+                0.82775295,
+                0.083394416
+              ]
+            },
+            "chest": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                16.126984,
+                0.0,
+                0.0
+              ],
+              "clip": "dash",
+              "position": [
+                0.18346113,
+                1.0090944,
+                0.34431252
+              ]
+            },
+            "head": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                -26.0,
+                0.0,
+                0.0
+              ],
+              "clip": "dash",
+              "position": [
+                -0.21246368,
+                1.3794333,
+                -0.39874336
+              ]
+            },
+            "arm_l": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                29.230158,
+                0.0,
+                7.0555553
+              ],
+              "clip": "dash",
+              "position": [
+                -0.07455838,
+                1.0158328,
+                0.93098253
+              ]
+            },
+            "arm_r": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                29.230158,
+                0.0,
+                -7.0555553
+              ],
+              "clip": "dash",
+              "position": [
+                0.8143142,
+                1.0158328,
+                0.45736176
+              ]
+            },
+            "leg_l": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                -32.0,
+                0.0,
+                0.0
+              ],
+              "clip": "dash",
+              "position": [
+                -0.2477539,
+                0.6460425,
+                -0.1991555
+              ]
+            },
+            "leg_r": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                38.0,
+                0.0,
+                0.0
+              ],
+              "clip": "dash",
+              "position": [
+                0.34878755,
+                0.49560058,
+                0.3887714
+              ]
+            },
+            "cloak": {
+              "iterator": "PLAY_ONCE",
+              "rotation": [
+                58.0,
+                0.0,
+                0.0
+              ],
+              "clip": "dash",
+              "position": [
+                0.58827156,
+                0.7154916,
+                1.1040446
+              ]
+            }
+          }
+        }
+      ],
+      "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+      "entityOwnership": "PLAYER",
+      "timestampMs": 1796746430703,
+      "entityPresent": true,
+      "world": "world_r5_bm",
+      "x": -11.00895814676528,
+      "y": -60.0,
+      "z": 44.75035427260119,
+      "yaw": -28.05017,
+      "vy": -0.0784000015258789,
+      "onGround": true,
+      "sprint": false,
+      "sneak": false
+    }
+  }
+}

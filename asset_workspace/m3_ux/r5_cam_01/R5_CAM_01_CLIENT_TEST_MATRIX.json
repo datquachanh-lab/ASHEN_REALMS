@@ -1,0 +1,268 @@
+{
+  "revision": "R5-CAM-01",
+  "environment": "Minecraft 1.21.4 / Paper 1.21.4 / BetterModel 2.2.0 / Java 21",
+  "artifact_sha256": "26EBEB84831FCAD2CEAA8A78E52136D281E541FA2AB8A9981A98B8487EA175B1",
+  "cases": [
+    {
+      "id": "CAM-01",
+      "title": "Idle",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "stationary, r5state onGround=true",
+      "current_equipment": "none",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "Custom geometry absent from owner camera; Vanilla hand and held items absent while disguised",
+      "evidence": [
+        "evidence/CAM_FIRST_PERSON_IDLE.png"
+      ],
+      "verdict": "PARTIAL",
+      "remaining_limitations": "Vanilla hand missing"
+    },
+    {
+      "id": "CAM-02",
+      "title": "Walk",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "NOT OBSERVED: synthetic W did not move server position",
+      "current_equipment": "none",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "No verified walking interval",
+      "evidence": [
+        "evidence/CAM_SELFHIDE_MOVEMENT/observations.jsonl"
+      ],
+      "verdict": "NOT_RUN",
+      "remaining_limitations": "Physical input unavailable during recording"
+    },
+    {
+      "id": "CAM-03",
+      "title": "Sprint",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "NOT OBSERVED: sprint=false throughout recorded selfhide interval",
+      "current_equipment": "none",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "No verified sprint interval",
+      "evidence": [
+        "evidence/CAM_SELFHIDE_MOVEMENT/observations.jsonl"
+      ],
+      "verdict": "NOT_RUN",
+      "remaining_limitations": "Physical input unavailable during recording"
+    },
+    {
+      "id": "CAM-04",
+      "title": "Strafe/backward",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "NOT OBSERVED",
+      "current_equipment": "none",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "No verified strafe/backward interval",
+      "evidence": [],
+      "verdict": "NOT_RUN",
+      "remaining_limitations": "Physical input unavailable"
+    },
+    {
+      "id": "CAM-05",
+      "title": "Jump/fall/landing",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "NOT OBSERVED: onGround=true throughout recorded selfhide interval",
+      "current_equipment": "none",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "No verified airborne interval",
+      "evidence": [
+        "evidence/CAM_SELFHIDE_MOVEMENT/observations.jsonl"
+      ],
+      "verdict": "NOT_RUN",
+      "remaining_limitations": "Physical input unavailable"
+    },
+    {
+      "id": "CAM-06",
+      "title": "Sneak",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "NOT OBSERVED: sneak=false throughout recorded selfhide interval",
+      "current_equipment": "none",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "No verified sneak interval",
+      "evidence": [
+        "evidence/CAM_SELFHIDE_MOVEMENT/observations.jsonl"
+      ],
+      "verdict": "NOT_RUN",
+      "remaining_limitations": "Physical input unavailable"
+    },
+    {
+      "id": "CAM-07",
+      "title": "Look up/down/rotate",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "Owner rotated camera during a prior first-person interval without selfhide",
+      "current_equipment": "T7",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "Obstruction visible after owner movement; no complete selfhide angle sweep",
+      "evidence": [
+        "evidence/CAM_AFTER_OWNER_MOVEMENT.png",
+        "evidence/CAM_GAMEPLAY_MOVEMENT.mp4"
+      ],
+      "verdict": "PARTIAL",
+      "remaining_limitations": "Selfhide angle sweep not verified"
+    },
+    {
+      "id": "CAM-08",
+      "title": "RPG Skill/Dash",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "stationary; server accepted both animation requests",
+      "current_equipment": "none",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "Both override states observed, camera clear; hand missing",
+      "evidence": [
+        "evidence/CAM_SKILL_DASH.json",
+        "evidence/CAM_FIRST_PERSON_RPG_SKILL.png",
+        "evidence/CAM_FIRST_PERSON_DASH.png"
+      ],
+      "verdict": "PARTIAL",
+      "remaining_limitations": "Motion + both clips not observed together"
+    },
+    {
+      "id": "CAM-09",
+      "title": "Empty hand",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "stationary",
+      "current_equipment": "none",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "Custom geometry absent from owner camera; Vanilla hand and held items absent while disguised",
+      "evidence": [
+        "evidence/CAM_FIRST_PERSON_IDLE.png",
+        "evidence/CAM_VANILLA_BASELINE.png"
+      ],
+      "verdict": "PARTIAL",
+      "remaining_limitations": "Vanilla hand missing while disguised"
+    },
+    {
+      "id": "CAM-10",
+      "title": "Held weapon/offhand",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "stationary",
+      "current_equipment": "iron_sword + shield in server SelectedItem/offhand",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "Disguised screenshot lacks sword, shield and hotbar item; undisguised screenshot shows both",
+      "evidence": [
+        "evidence/CAM_FIRST_PERSON_WEAPON.png",
+        "evidence/CAM_VANILLA_WITH_SWORD.png"
+      ],
+      "verdict": "FAIL",
+      "remaining_limitations": "Held item rendering requirement unmet"
+    },
+    {
+      "id": "CAM-11",
+      "title": "T1 helmet",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "stationary",
+      "current_equipment": "helmet_t1",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "Camera clear; hand missing",
+      "evidence": [
+        "evidence/CAM_FIRST_PERSON_HELMET.png"
+      ],
+      "verdict": "PARTIAL",
+      "remaining_limitations": "No movement/other viewer test"
+    },
+    {
+      "id": "CAM-12",
+      "title": "T7 helmet",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "stationary",
+      "current_equipment": "helmet_t7",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "Camera clear; hand missing",
+      "evidence": [
+        "evidence/CAM_FIRST_PERSON_T7_CLEAN.png"
+      ],
+      "verdict": "PARTIAL",
+      "remaining_limitations": "No movement/other viewer test"
+    },
+    {
+      "id": "CAM-13",
+      "title": "Helmet removed",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "stationary",
+      "current_equipment": "none after unequip helmet_t7",
+      "expected_visibility": "Owner camera clear of custom geometry; Vanilla hand and held items present",
+      "actual_visibility": "Runtime unequip confirmed, but the captured frame was invalid and is excluded",
+      "evidence": [],
+      "verdict": "NOT_RUN",
+      "remaining_limitations": "No valid screenshot after helmet removal"
+    },
+    {
+      "id": "CAM-14",
+      "title": "Third-person back",
+      "camera_perspective": "third person back; selfhide off",
+      "actual_movement": "stationary",
+      "current_equipment": "helmet_t1",
+      "expected_visibility": "Complete R5.4.2 custom model",
+      "actual_visibility": "Model body and costume visible from back",
+      "evidence": [
+        "evidence/CAM_THIRD_PERSON_BACK.png"
+      ],
+      "verdict": "PASS",
+      "remaining_limitations": "Other viewer not tested"
+    },
+    {
+      "id": "CAM-15",
+      "title": "Third-person front",
+      "camera_perspective": "third person front; selfhide off",
+      "actual_movement": "stationary",
+      "current_equipment": "none and helmet_t1",
+      "expected_visibility": "Complete R5.4.2 face, hair, costume",
+      "actual_visibility": "Face/hair and T1 states visible",
+      "evidence": [
+        "evidence/CAM_THIRD_PERSON_FRONT_HAIR.png",
+        "evidence/CAM_THIRD_PERSON_FRONT.png"
+      ],
+      "verdict": "PASS",
+      "remaining_limitations": "Locomotion in this perspective not tested"
+    },
+    {
+      "id": "CAM-16",
+      "title": "Repeated F5",
+      "camera_perspective": "first > third back > third front > first",
+      "actual_movement": "stationary",
+      "current_equipment": "none",
+      "expected_visibility": "Automatic perspective-aware hide/show",
+      "actual_visibility": "F5 changes client perspective; server selfhide remains until command; model disappears in third person when hidden and obstructs first when shown",
+      "evidence": [
+        "evidence/CAM_F5_TRANSITION.mp4",
+        "evidence/CAM_F5_OWNER_PRESSED.png",
+        "evidence/CAM_AFTER_OWNER_MOVEMENT.png"
+      ],
+      "verdict": "FAIL",
+      "remaining_limitations": "No automatic F5 perspective signal in installed API"
+    },
+    {
+      "id": "CAM-17",
+      "title": "Tracker replacement/relog",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "stationary",
+      "current_equipment": "none",
+      "expected_visibility": "Viewer hide state re-applied to replacement and after relog",
+      "actual_visibility": "Identity changed 4a7b7dd1 > 5d42caf0; replacement selfHidden=true; relog not run",
+      "evidence": [
+        "evidence/CAM_TRACKER_REPLACEMENT.json"
+      ],
+      "verdict": "PARTIAL",
+      "remaining_limitations": "Relog and replacement screenshot unverified"
+    },
+    {
+      "id": "CAM-18",
+      "title": "Other player",
+      "camera_perspective": "first person; selfhide on",
+      "actual_movement": "NOT OBSERVED",
+      "current_equipment": "none",
+      "expected_visibility": "Other authorized player sees complete custom model",
+      "actual_visibility": "Only one authorized client connected",
+      "evidence": [],
+      "verdict": "PENDING_MULTIPLAYER",
+      "remaining_limitations": "No second client; NPC is not substitute"
+    }
+  ],
+  "verdict_counts": {
+    "FAIL": 2,
+    "NOT_RUN": 6,
+    "PARTIAL": 7,
+    "PASS": 2,
+    "PENDING_MULTIPLAYER": 1
+  }
+}

@@ -1,0 +1,2155 @@
+Compiled from "RenderPipeline.java"
+public final class kr.toxicity.model.api.data.renderer.RenderPipeline implements kr.toxicity.model.api.bone.BoneEventHandler, java.lang.Iterable<kr.toxicity.model.api.bone.RenderedBone> {
+  private final kr.toxicity.model.api.data.renderer.ModelRenderer parent;
+
+  private final kr.toxicity.model.api.data.renderer.RenderSource<?> source;
+
+  private final kr.toxicity.model.api.bone.RenderedBone[] bones;
+
+  private final kr.toxicity.model.api.bone.RenderedBone[] flattenBones;
+
+  private final java.util.SequencedMap<kr.toxicity.model.api.bone.BoneName, kr.toxicity.model.api.bone.RenderedBone> byIdMap;
+
+  private final int displayAmount;
+
+  private final java.util.Map<java.util.UUID, kr.toxicity.model.api.data.renderer.RenderPipeline$SpawnedPlayer> playerMap;
+
+  private final java.util.Set<java.util.UUID> hidePlayerSet;
+
+  private final kr.toxicity.model.api.bone.BoneEventDispatcher eventDispatcher;
+
+  private final kr.toxicity.model.api.bone.BoneIKSolver ikSolver;
+
+  private java.util.function.Predicate<kr.toxicity.model.api.platform.PlatformPlayer> viewFilter;
+
+  private java.util.function.Predicate<kr.toxicity.model.api.platform.PlatformPlayer> hideFilter;
+
+  private java.util.function.Consumer<kr.toxicity.model.api.nms.PacketBundler> spawnPacketHandler;
+
+  private java.util.function.Consumer<kr.toxicity.model.api.nms.PacketBundler> despawnPacketHandler;
+
+  private java.util.function.Consumer<kr.toxicity.model.api.nms.PacketBundler> hidePacketHandler;
+
+  private java.util.function.Consumer<kr.toxicity.model.api.nms.PacketBundler> showPacketHandler;
+
+  private kr.toxicity.model.api.tracker.ModelRotation rotation;
+
+  public kr.toxicity.model.api.data.renderer.RenderPipeline(kr.toxicity.model.api.data.renderer.ModelRenderer, kr.toxicity.model.api.data.renderer.RenderSource<?>, kr.toxicity.model.api.bone.RenderedBone[]);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #7                  // class java/util/concurrent/ConcurrentHashMap
+       8: dup
+       9: invokespecial #9                  // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+      12: putfield      #10                 // Field playerMap:Ljava/util/Map;
+      15: aload_0
+      16: invokestatic  #16                 // Method java/util/concurrent/ConcurrentHashMap.newKeySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+      19: putfield      #20                 // Field hidePlayerSet:Ljava/util/Set;
+      22: aload_0
+      23: new           #24                 // class kr/toxicity/model/api/bone/BoneEventDispatcher
+      26: dup
+      27: invokespecial #26                 // Method kr/toxicity/model/api/bone/BoneEventDispatcher."<init>":()V
+      30: putfield      #27                 // Field eventDispatcher:Lkr/toxicity/model/api/bone/BoneEventDispatcher;
+      33: aload_0
+      34: invokedynamic #31,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      39: putfield      #35                 // Field viewFilter:Ljava/util/function/Predicate;
+      42: aload_0
+      43: aload_0
+      44: invokedynamic #39,  0             // InvokeDynamic #1:test:(Lkr/toxicity/model/api/data/renderer/RenderPipeline;)Ljava/util/function/Predicate;
+      49: putfield      #42                 // Field hideFilter:Ljava/util/function/Predicate;
+      52: aload_0
+      53: invokedynamic #45,  0             // InvokeDynamic #2:accept:()Ljava/util/function/Consumer;
+      58: putfield      #49                 // Field spawnPacketHandler:Ljava/util/function/Consumer;
+      61: aload_0
+      62: invokedynamic #53,  0             // InvokeDynamic #3:accept:()Ljava/util/function/Consumer;
+      67: putfield      #54                 // Field despawnPacketHandler:Ljava/util/function/Consumer;
+      70: aload_0
+      71: invokedynamic #57,  0             // InvokeDynamic #4:accept:()Ljava/util/function/Consumer;
+      76: putfield      #58                 // Field hidePacketHandler:Ljava/util/function/Consumer;
+      79: aload_0
+      80: invokedynamic #61,  0             // InvokeDynamic #5:accept:()Ljava/util/function/Consumer;
+      85: putfield      #62                 // Field showPacketHandler:Ljava/util/function/Consumer;
+      88: aload_0
+      89: getstatic     #65                 // Field kr/toxicity/model/api/tracker/ModelRotation.INVALID:Lkr/toxicity/model/api/tracker/ModelRotation;
+      92: putfield      #71                 // Field rotation:Lkr/toxicity/model/api/tracker/ModelRotation;
+      95: aload_0
+      96: aload_1
+      97: putfield      #74                 // Field parent:Lkr/toxicity/model/api/data/renderer/ModelRenderer;
+     100: aload_0
+     101: aload_2
+     102: putfield      #78                 // Field source:Lkr/toxicity/model/api/data/renderer/RenderSource;
+     105: aload_0
+     106: aload_3
+     107: putfield      #82                 // Field bones:[Lkr/toxicity/model/api/bone/RenderedBone;
+     110: aload_0
+     111: aload_3
+     112: invokestatic  #86                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+     115: invokedynamic #92,  0             // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+     120: invokeinterface #96,  2           // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+     125: invokedynamic #102,  0            // InvokeDynamic #7:apply:()Ljava/util/function/IntFunction;
+     130: invokeinterface #105,  2          // InterfaceMethod java/util/stream/Stream.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+     135: checkcast     #109                // class "[Lkr/toxicity/model/api/bone/RenderedBone;"
+     138: putfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+     141: aload_0
+     142: aload_0
+     143: getfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+     146: invokestatic  #86                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+     149: invokedynamic #113,  0            // InvokeDynamic #8:apply:()Ljava/util/function/Function;
+     154: invokestatic  #114                // Method kr/toxicity/model/api/util/CollectionUtil.associateSequenced:(Ljava/util/stream/Stream;Ljava/util/function/Function;)Ljava/util/SequencedMap;
+     157: putfield      #120                // Field byIdMap:Ljava/util/SequencedMap;
+     160: aload_0
+     161: new           #124                // class kr/toxicity/model/api/bone/BoneIKSolver
+     164: dup
+     165: aload_0
+     166: getfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+     169: invokestatic  #86                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+     172: invokedynamic #126,  0            // InvokeDynamic #9:apply:()Ljava/util/function/Function;
+     177: invokestatic  #127                // Method kr/toxicity/model/api/util/CollectionUtil.associate:(Ljava/util/stream/Stream;Ljava/util/function/Function;)Ljava/util/Map;
+     180: invokespecial #131                // Method kr/toxicity/model/api/bone/BoneIKSolver."<init>":(Ljava/util/Map;)V
+     183: putfield      #134                // Field ikSolver:Lkr/toxicity/model/api/bone/BoneIKSolver;
+     186: aload_0
+     187: aload_0
+     188: getfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+     191: invokestatic  #86                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+     194: aload_0
+     195: invokedynamic #138,  0            // InvokeDynamic #10:accept:(Lkr/toxicity/model/api/data/renderer/RenderPipeline;)Ljava/util/function/Consumer;
+     200: invokeinterface #141,  2          // InterfaceMethod java/util/stream/Stream.peek:(Ljava/util/function/Consumer;)Ljava/util/stream/Stream;
+     205: aload_0
+     206: invokedynamic #145,  0            // InvokeDynamic #11:accept:(Lkr/toxicity/model/api/data/renderer/RenderPipeline;)Ljava/util/function/Consumer;
+     211: invokeinterface #141,  2          // InterfaceMethod java/util/stream/Stream.peek:(Ljava/util/function/Consumer;)Ljava/util/stream/Stream;
+     216: invokedynamic #146,  0            // InvokeDynamic #12:test:()Ljava/util/function/Predicate;
+     221: invokeinterface #147,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+     226: invokeinterface #151,  1          // InterfaceMethod java/util/stream/Stream.count:()J
+     231: l2i
+     232: putfield      #155                // Field displayAmount:I
+     235: return
+
+  public kr.toxicity.model.api.nms.PacketBundler createBundler();
+    Code:
+       0: invokestatic  #159                // Method kr/toxicity/model/api/BetterModel.nms:()Lkr/toxicity/model/api/nms/NMS;
+       3: aload_0
+       4: getfield      #155                // Field displayAmount:I
+       7: iconst_1
+       8: iadd
+       9: invokeinterface #165,  2          // InterfaceMethod kr/toxicity/model/api/nms/NMS.createBundler:(I)Lkr/toxicity/model/api/nms/PacketBundler;
+      14: areturn
+
+  public kr.toxicity.model.api.nms.PlayerChannelHandler channel(java.util.UUID);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field playerMap:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #171,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #177                // class kr/toxicity/model/api/data/renderer/RenderPipeline$SpawnedPlayer
+      13: astore_2
+      14: aload_2
+      15: ifnull        25
+      18: aload_2
+      19: getfield      #179                // Field kr/toxicity/model/api/data/renderer/RenderPipeline$SpawnedPlayer.handler:Lkr/toxicity/model/api/nms/PlayerChannelHandler;
+      22: goto          26
+      25: aconst_null
+      26: areturn
+
+  public kr.toxicity.model.api.nms.PacketBundler createParallelBundler();
+    Code:
+       0: invokestatic  #183                // Method kr/toxicity/model/api/BetterModel.config:()Lkr/toxicity/model/api/BetterModelConfig;
+       3: invokeinterface #187,  1          // InterfaceMethod kr/toxicity/model/api/BetterModelConfig.packetBundlingSize:()I
+       8: istore_1
+       9: iload_1
+      10: ifgt          20
+      13: aload_0
+      14: invokevirtual #193                // Method createBundler:()Lkr/toxicity/model/api/nms/PacketBundler;
+      17: goto          29
+      20: invokestatic  #159                // Method kr/toxicity/model/api/BetterModel.nms:()Lkr/toxicity/model/api/nms/NMS;
+      23: iload_1
+      24: invokeinterface #196,  2          // InterfaceMethod kr/toxicity/model/api/nms/NMS.createParallelBundler:(I)Lkr/toxicity/model/api/nms/PacketBundler;
+      29: areturn
+
+  public kr.toxicity.model.api.bone.BoneEventDispatcher eventDispatcher();
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field eventDispatcher:Lkr/toxicity/model/api/bone/BoneEventDispatcher;
+       4: areturn
+
+  public void viewFilter(java.util.function.Predicate<kr.toxicity.model.api.platform.PlatformPlayer>);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #35                 // Field viewFilter:Ljava/util/function/Predicate;
+       5: aload_1
+       6: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: checkcast     #204                // class java/util/function/Predicate
+      12: invokeinterface #206,  2          // InterfaceMethod java/util/function/Predicate.and:(Ljava/util/function/Predicate;)Ljava/util/function/Predicate;
+      17: putfield      #35                 // Field viewFilter:Ljava/util/function/Predicate;
+      20: return
+
+  public void hideFilter(java.util.function.Predicate<kr.toxicity.model.api.platform.PlatformPlayer>);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #42                 // Field hideFilter:Ljava/util/function/Predicate;
+       5: aload_1
+       6: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: checkcast     #204                // class java/util/function/Predicate
+      12: invokeinterface #210,  2          // InterfaceMethod java/util/function/Predicate.or:(Ljava/util/function/Predicate;)Ljava/util/function/Predicate;
+      17: putfield      #42                 // Field hideFilter:Ljava/util/function/Predicate;
+      20: return
+
+  public void spawnPacketHandler(java.util.function.Consumer<kr.toxicity.model.api.nms.PacketBundler>);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #49                 // Field spawnPacketHandler:Ljava/util/function/Consumer;
+       5: aload_1
+       6: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: checkcast     #213                // class java/util/function/Consumer
+      12: invokeinterface #215,  2          // InterfaceMethod java/util/function/Consumer.andThen:(Ljava/util/function/Consumer;)Ljava/util/function/Consumer;
+      17: putfield      #49                 // Field spawnPacketHandler:Ljava/util/function/Consumer;
+      20: return
+
+  public void despawnPacketHandler(java.util.function.Consumer<kr.toxicity.model.api.nms.PacketBundler>);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #54                 // Field despawnPacketHandler:Ljava/util/function/Consumer;
+       5: aload_1
+       6: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: checkcast     #213                // class java/util/function/Consumer
+      12: invokeinterface #215,  2          // InterfaceMethod java/util/function/Consumer.andThen:(Ljava/util/function/Consumer;)Ljava/util/function/Consumer;
+      17: putfield      #54                 // Field despawnPacketHandler:Ljava/util/function/Consumer;
+      20: return
+
+  public void hidePacketHandler(java.util.function.Consumer<kr.toxicity.model.api.nms.PacketBundler>);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #58                 // Field hidePacketHandler:Ljava/util/function/Consumer;
+       5: aload_1
+       6: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: checkcast     #213                // class java/util/function/Consumer
+      12: invokeinterface #215,  2          // InterfaceMethod java/util/function/Consumer.andThen:(Ljava/util/function/Consumer;)Ljava/util/function/Consumer;
+      17: putfield      #58                 // Field hidePacketHandler:Ljava/util/function/Consumer;
+      20: return
+
+  public void showPacketHandler(java.util.function.Consumer<kr.toxicity.model.api.nms.PacketBundler>);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #62                 // Field showPacketHandler:Ljava/util/function/Consumer;
+       5: aload_1
+       6: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: checkcast     #213                // class java/util/function/Consumer
+      12: invokeinterface #215,  2          // InterfaceMethod java/util/function/Consumer.andThen:(Ljava/util/function/Consumer;)Ljava/util/function/Consumer;
+      17: putfield      #62                 // Field showPacketHandler:Ljava/util/function/Consumer;
+      20: return
+
+  public boolean isSpawned(java.util.UUID);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field playerMap:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #219,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      10: ireturn
+
+  public kr.toxicity.model.api.animation.RunningAnimation runningAnimation();
+    Code:
+       0: aload_0
+       1: invokedynamic #223,  0            // InvokeDynamic #13:apply:()Ljava/util/function/Function;
+       6: invokevirtual #224                // Method firstNotNull:(Ljava/util/function/Function;)Ljava/lang/Object;
+       9: checkcast     #228                // class kr/toxicity/model/api/animation/RunningAnimation
+      12: areturn
+
+  public java.lang.String name();
+    Code:
+       0: aload_0
+       1: getfield      #74                 // Field parent:Lkr/toxicity/model/api/data/renderer/ModelRenderer;
+       4: invokevirtual #230                // Method kr/toxicity/model/api/data/renderer/ModelRenderer.name:()Ljava/lang/String;
+       7: areturn
+
+  public void despawn();
+    Code:
+       0: aload_0
+       1: invokevirtual #236                // Method hitboxes:()Ljava/util/stream/Stream;
+       4: invokedynamic #240,  0            // InvokeDynamic #14:accept:()Ljava/util/function/Consumer;
+       9: invokeinterface #241,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+      14: aload_0
+      15: invokevirtual #193                // Method createBundler:()Lkr/toxicity/model/api/nms/PacketBundler;
+      18: astore_1
+      19: aload_0
+      20: aload_1
+      21: invokevirtual #245                // Method remove0:(Lkr/toxicity/model/api/nms/PacketBundler;)V
+      24: aload_1
+      25: invokeinterface #249,  1          // InterfaceMethod kr/toxicity/model/api/nms/PacketBundler.isNotEmpty:()Z
+      30: ifeq          53
+      33: aload_0
+      34: invokevirtual #255                // Method allPlayer:()Ljava/util/stream/Stream;
+      37: aload_1
+      38: dup
+      39: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      42: pop
+      43: invokedynamic #258,  0            // InvokeDynamic #15:accept:(Lkr/toxicity/model/api/nms/PacketBundler;)Ljava/util/function/Consumer;
+      48: invokeinterface #241,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+      53: aload_0
+      54: getfield      #10                 // Field playerMap:Ljava/util/Map;
+      57: invokeinterface #261,  1          // InterfaceMethod java/util/Map.clear:()V
+      62: return
+
+  public boolean rotate(kr.toxicity.model.api.tracker.ModelRotation, kr.toxicity.model.api.nms.PacketBundler);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #71                 // Field rotation:Lkr/toxicity/model/api/tracker/ModelRotation;
+       5: invokevirtual #264                // Method kr/toxicity/model/api/tracker/ModelRotation.equals:(Ljava/lang/Object;)Z
+       8: ifeq          13
+      11: iconst_0
+      12: ireturn
+      13: aload_0
+      14: aload_1
+      15: putfield      #71                 // Field rotation:Lkr/toxicity/model/api/tracker/ModelRotation;
+      18: aload_0
+      19: aload_1
+      20: aload_2
+      21: invokedynamic #267,  0            // InvokeDynamic #16:test:(Lkr/toxicity/model/api/tracker/ModelRotation;Lkr/toxicity/model/api/nms/PacketBundler;)Ljava/util/function/Predicate;
+      26: invokevirtual #270                // Method matchTree:(Ljava/util/function/Predicate;)Z
+      29: ireturn
+
+  public boolean tick(kr.toxicity.model.api.nms.PacketBundler);
+    Code:
+       0: aload_0
+       1: invokedynamic #274,  0            // InvokeDynamic #17:test:()Ljava/util/function/Predicate;
+       6: invokevirtual #270                // Method matchTree:(Ljava/util/function/Predicate;)Z
+       9: istore_2
+      10: iload_2
+      11: ifeq          31
+      14: aload_0
+      15: getfield      #134                // Field ikSolver:Lkr/toxicity/model/api/bone/BoneIKSolver;
+      18: invokevirtual #275                // Method kr/toxicity/model/api/bone/BoneIKSolver.solve:()V
+      21: aload_0
+      22: aload_1
+      23: invokedynamic #278,  0            // InvokeDynamic #18:accept:(Lkr/toxicity/model/api/nms/PacketBundler;)Ljava/util/function/Consumer;
+      28: invokevirtual #279                // Method forEach:(Ljava/util/function/Consumer;)V
+      31: iload_2
+      32: ireturn
+
+  public boolean tick(java.util.UUID, kr.toxicity.model.api.nms.PacketBundler);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #280,  0            // InvokeDynamic #19:test:(Ljava/util/UUID;)Ljava/util/function/Predicate;
+       7: invokevirtual #270                // Method matchTree:(Ljava/util/function/Predicate;)Z
+      10: istore_3
+      11: iload_3
+      12: ifeq          34
+      15: aload_0
+      16: getfield      #134                // Field ikSolver:Lkr/toxicity/model/api/bone/BoneIKSolver;
+      19: aload_1
+      20: invokevirtual #283                // Method kr/toxicity/model/api/bone/BoneIKSolver.solve:(Ljava/util/UUID;)V
+      23: aload_0
+      24: aload_1
+      25: aload_2
+      26: invokedynamic #286,  0            // InvokeDynamic #20:accept:(Ljava/util/UUID;Lkr/toxicity/model/api/nms/PacketBundler;)Ljava/util/function/Consumer;
+      31: invokevirtual #279                // Method forEach:(Ljava/util/function/Consumer;)V
+      34: iload_3
+      35: ireturn
+
+  public void defaultPosition(java.util.function.Function<org.joml.Vector3f, org.joml.Vector3f>);
+    Code:
+       0: new           #289                // class org/joml/Vector3f
+       3: dup
+       4: invokespecial #291                // Method org/joml/Vector3f."<init>":()V
+       7: astore_2
+       8: aload_1
+       9: aload_2
+      10: invokedynamic #292,  0            // InvokeDynamic #21:get:(Ljava/util/function/Function;Lorg/joml/Vector3f;)Ljava/util/function/Supplier;
+      15: invokestatic  #295                // Method kr/toxicity/model/api/util/FunctionUtil.throttleTick:(Ljava/util/function/Supplier;)Ljava/util/function/Supplier;
+      18: astore_3
+      19: aload_0
+      20: aload_3
+      21: invokedynamic #301,  0            // InvokeDynamic #22:accept:(Ljava/util/function/Supplier;)Ljava/util/function/Consumer;
+      26: invokevirtual #279                // Method forEach:(Ljava/util/function/Consumer;)V
+      29: return
+
+  public void scale(kr.toxicity.model.api.util.function.FloatSupplier);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #304,  0            // InvokeDynamic #23:accept:(Lkr/toxicity/model/api/util/function/FloatSupplier;)Ljava/util/function/Consumer;
+       7: invokevirtual #279                // Method forEach:(Ljava/util/function/Consumer;)V
+      10: return
+
+  public boolean addRotationModifier(kr.toxicity.model.api.util.function.BonePredicate, java.util.function.Function<org.joml.Quaternionf, org.joml.Quaternionf>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokedynamic #307,  0            // InvokeDynamic #24:test:(Ljava/util/function/Function;)Ljava/util/function/BiPredicate;
+       8: invokevirtual #310                // Method matchTree:(Lkr/toxicity/model/api/util/function/BonePredicate;Ljava/util/function/BiPredicate;)Z
+      11: ireturn
+
+  public boolean addPositionModifier(kr.toxicity.model.api.util.function.BonePredicate, java.util.function.Function<org.joml.Vector3f, org.joml.Vector3f>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokedynamic #313,  0            // InvokeDynamic #25:test:(Ljava/util/function/Function;)Ljava/util/function/BiPredicate;
+       8: invokevirtual #310                // Method matchTree:(Lkr/toxicity/model/api/util/function/BonePredicate;Ljava/util/function/BiPredicate;)Z
+      11: ireturn
+
+  public java.util.Collection<kr.toxicity.model.api.bone.RenderedBone> bones();
+    Code:
+       0: aload_0
+       1: getfield      #120                // Field byIdMap:Ljava/util/SequencedMap;
+       4: invokeinterface #314,  1          // InterfaceMethod java/util/SequencedMap.values:()Ljava/util/Collection;
+       9: areturn
+
+  public java.util.stream.Stream<kr.toxicity.model.api.nms.HitBox> hitboxes();
+    Code:
+       0: aload_0
+       1: invokevirtual #320                // Method stream:()Ljava/util/stream/Stream;
+       4: invokedynamic #322,  0            // InvokeDynamic #26:apply:()Ljava/util/function/Function;
+       9: invokeinterface #323,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      14: invokedynamic #326,  0            // InvokeDynamic #27:test:()Ljava/util/function/Predicate;
+      19: invokeinterface #147,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      24: areturn
+
+  public kr.toxicity.model.api.bone.RenderedBone boneOf(kr.toxicity.model.api.bone.BoneName);
+    Code:
+       0: aload_0
+       1: getfield      #120                // Field byIdMap:Ljava/util/SequencedMap;
+       4: aload_1
+       5: invokeinterface #327,  2          // InterfaceMethod java/util/SequencedMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #328                // class kr/toxicity/model/api/bone/RenderedBone
+      13: areturn
+
+  public boolean spawn(kr.toxicity.model.api.platform.PlatformPlayer, kr.toxicity.model.api.nms.PacketBundler, java.util.function.Consumer<kr.toxicity.model.api.data.renderer.RenderPipeline$SpawnedPlayer>);
+    Code:
+       0: invokestatic  #330                // Method kr/toxicity/model/api/BetterModel.platform:()Lkr/toxicity/model/api/BetterModelPlatform;
+       3: invokeinterface #334,  1          // InterfaceMethod kr/toxicity/model/api/BetterModelPlatform.playerManager:()Lkr/toxicity/model/api/manager/PlayerManager;
+       8: aload_1
+       9: invokeinterface #340,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      14: invokeinterface #346,  2          // InterfaceMethod kr/toxicity/model/api/manager/PlayerManager.player:(Ljava/util/UUID;)Lkr/toxicity/model/api/nms/PlayerChannelHandler;
+      19: astore        4
+      21: aload         4
+      23: ifnonnull     28
+      26: iconst_0
+      27: ireturn
+      28: new           #177                // class kr/toxicity/model/api/data/renderer/RenderPipeline$SpawnedPlayer
+      31: dup
+      32: aload_0
+      33: aload         4
+      35: invokespecial #352                // Method kr/toxicity/model/api/data/renderer/RenderPipeline$SpawnedPlayer."<init>":(Lkr/toxicity/model/api/data/renderer/RenderPipeline;Lkr/toxicity/model/api/nms/PlayerChannelHandler;)V
+      38: astore        5
+      40: aload_0
+      41: getfield      #10                 // Field playerMap:Ljava/util/Map;
+      44: aload_1
+      45: invokeinterface #340,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      50: aload         5
+      52: invokeinterface #355,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      57: pop
+      58: aload_0
+      59: getfield      #49                 // Field spawnPacketHandler:Ljava/util/function/Consumer;
+      62: aload_2
+      63: invokeinterface #359,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      68: aload_0
+      69: aload_1
+      70: invokevirtual #362                // Method isHide:(Lkr/toxicity/model/api/platform/PlatformPlayer;)Z
+      73: istore        6
+      75: aload_0
+      76: iload         6
+      78: aload_2
+      79: invokedynamic #366,  0            // InvokeDynamic #28:accept:(ZLkr/toxicity/model/api/nms/PacketBundler;)Ljava/util/function/Consumer;
+      84: invokevirtual #279                // Method forEach:(Ljava/util/function/Consumer;)V
+      87: aload_3
+      88: aload         5
+      90: invokeinterface #359,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      95: iconst_1
+      96: ireturn
+
+  public boolean remove(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field playerMap:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #340,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      10: invokeinterface #369,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: ifnonnull     20
+      18: iconst_0
+      19: ireturn
+      20: aload_0
+      21: invokevirtual #193                // Method createBundler:()Lkr/toxicity/model/api/nms/PacketBundler;
+      24: astore_2
+      25: aload_0
+      26: aload_2
+      27: invokevirtual #245                // Method remove0:(Lkr/toxicity/model/api/nms/PacketBundler;)V
+      30: aload_2
+      31: aload_1
+      32: invokeinterface #372,  2          // InterfaceMethod kr/toxicity/model/api/nms/PacketBundler.send:(Lkr/toxicity/model/api/platform/PlatformPlayer;)V
+      37: iconst_1
+      38: ireturn
+
+  private void remove0(kr.toxicity.model.api.nms.PacketBundler);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field despawnPacketHandler:Ljava/util/function/Consumer;
+       4: aload_1
+       5: invokeinterface #359,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      10: aload_0
+      11: aload_1
+      12: invokedynamic #376,  0            // InvokeDynamic #29:accept:(Lkr/toxicity/model/api/nms/PacketBundler;)Ljava/util/function/Consumer;
+      17: invokevirtual #279                // Method forEach:(Ljava/util/function/Consumer;)V
+      20: return
+
+  public boolean matchTree(kr.toxicity.model.api.util.function.BonePredicate, java.util.function.BiPredicate<kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.util.function.BonePredicate>);
+    Code:
+       0: aload_1
+       1: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       4: pop
+       5: aload_2
+       6: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: pop
+      10: aload_1
+      11: getstatic     #377                // Field kr/toxicity/model/api/util/function/BonePredicate.FALSE:Lkr/toxicity/model/api/util/function/BonePredicate;
+      14: if_acmpne     19
+      17: iconst_0
+      18: ireturn
+      19: aload_1
+      20: getstatic     #383                // Field kr/toxicity/model/api/util/function/BonePredicate.TRUE:Lkr/toxicity/model/api/util/function/BonePredicate;
+      23: if_acmpeq     38
+      26: aload_1
+      27: invokeinterface #386,  1          // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate.applyAtChildren:()Lkr/toxicity/model/api/util/function/BonePredicate$State;
+      32: getstatic     #390                // Field kr/toxicity/model/api/util/function/BonePredicate$State.NOT_SET:Lkr/toxicity/model/api/util/function/BonePredicate$State;
+      35: if_acmpne     50
+      38: aload_0
+      39: aload_2
+      40: aload_1
+      41: invokedynamic #396,  0            // InvokeDynamic #30:test:(Ljava/util/function/BiPredicate;Lkr/toxicity/model/api/util/function/BonePredicate;)Ljava/util/function/Predicate;
+      46: invokevirtual #270                // Method matchTree:(Ljava/util/function/Predicate;)Z
+      49: ireturn
+      50: iconst_0
+      51: istore_3
+      52: aload_0
+      53: getfield      #82                 // Field bones:[Lkr/toxicity/model/api/bone/RenderedBone;
+      56: astore        4
+      58: aload         4
+      60: arraylength
+      61: istore        5
+      63: iconst_0
+      64: istore        6
+      66: iload         6
+      68: iload         5
+      70: if_icmpge     98
+      73: aload         4
+      75: iload         6
+      77: aaload
+      78: astore        7
+      80: aload         7
+      82: aload_1
+      83: aload_2
+      84: invokevirtual #399                // Method kr/toxicity/model/api/bone/RenderedBone.matchTree:(Lkr/toxicity/model/api/util/function/BonePredicate;Ljava/util/function/BiPredicate;)Z
+      87: ifeq          92
+      90: iconst_1
+      91: istore_3
+      92: iinc          6, 1
+      95: goto          66
+      98: iload_3
+      99: ireturn
+
+  public boolean matchAnimation(java.util.function.BiPredicate<kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.animation.AnimationOverrideState>);
+    Code:
+       0: aload_1
+       1: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       4: pop
+       5: iconst_0
+       6: istore_2
+       7: aload_0
+       8: getfield      #82                 // Field bones:[Lkr/toxicity/model/api/bone/RenderedBone;
+      11: astore_3
+      12: aload_3
+      13: arraylength
+      14: istore        4
+      16: iconst_0
+      17: istore        5
+      19: iload         5
+      21: iload         4
+      23: if_icmpge     52
+      26: aload_3
+      27: iload         5
+      29: aaload
+      30: astore        6
+      32: aload         6
+      34: getstatic     #400                // Field kr/toxicity/model/api/animation/AnimationOverrideState.NOT_MATCHED:Lkr/toxicity/model/api/animation/AnimationOverrideState;
+      37: aload_1
+      38: invokevirtual #406                // Method kr/toxicity/model/api/bone/RenderedBone.matchAnimation:(Lkr/toxicity/model/api/animation/AnimationOverrideState;Ljava/util/function/BiPredicate;)Z
+      41: ifeq          46
+      44: iconst_1
+      45: istore_2
+      46: iinc          5, 1
+      49: goto          19
+      52: iload_2
+      53: ireturn
+
+  public boolean matchTree(java.util.function.Predicate<kr.toxicity.model.api.bone.RenderedBone>);
+    Code:
+       0: aload_1
+       1: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       4: pop
+       5: iconst_0
+       6: istore_2
+       7: aload_0
+       8: getfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+      11: astore_3
+      12: aload_3
+      13: arraylength
+      14: istore        4
+      16: iconst_0
+      17: istore        5
+      19: iload         5
+      21: iload         4
+      23: if_icmpge     51
+      26: aload_3
+      27: iload         5
+      29: aaload
+      30: astore        6
+      32: aload_1
+      33: aload         6
+      35: invokeinterface #410,  2          // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+      40: ifeq          45
+      43: iconst_1
+      44: istore_2
+      45: iinc          5, 1
+      48: goto          19
+      51: iload_2
+      52: ireturn
+
+  public <T> T firstNotNull(java.util.function.Function<kr.toxicity.model.api.bone.RenderedBone, T>);
+    Code:
+       0: aload_1
+       1: invokestatic  #199                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       4: pop
+       5: aload_0
+       6: getfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+       9: astore_2
+      10: aload_2
+      11: arraylength
+      12: istore_3
+      13: iconst_0
+      14: istore        4
+      16: iload         4
+      18: iload_3
+      19: if_icmpge     52
+      22: aload_2
+      23: iload         4
+      25: aaload
+      26: astore        5
+      28: aload_1
+      29: aload         5
+      31: invokeinterface #412,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      36: astore        6
+      38: aload         6
+      40: ifnull        46
+      43: aload         6
+      45: areturn
+      46: iinc          4, 1
+      49: goto          16
+      52: aconst_null
+      53: areturn
+
+  public int playerCount();
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field playerMap:Ljava/util/Map;
+       4: invokeinterface #416,  1          // InterfaceMethod java/util/Map.size:()I
+       9: ireturn
+
+  public java.util.stream.Stream<kr.toxicity.model.api.platform.PlatformPlayer> allPlayer();
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field playerMap:Ljava/util/Map;
+       4: invokeinterface #419,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: invokeinterface #420,  1          // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+      14: invokedynamic #423,  0            // InvokeDynamic #31:apply:()Ljava/util/function/Function;
+      19: invokeinterface #323,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      24: areturn
+
+  public java.util.stream.Stream<kr.toxicity.model.api.platform.PlatformPlayer> nonHidePlayer();
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field playerMap:Ljava/util/Map;
+       4: invokeinterface #419,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: invokeinterface #420,  1          // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+      14: invokedynamic #424,  0            // InvokeDynamic #32:test:()Ljava/util/function/Predicate;
+      19: invokeinterface #147,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      24: invokedynamic #425,  0            // InvokeDynamic #33:apply:()Ljava/util/function/Function;
+      29: invokeinterface #323,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      34: aload_0
+      35: invokedynamic #426,  0            // InvokeDynamic #34:test:(Lkr/toxicity/model/api/data/renderer/RenderPipeline;)Ljava/util/function/Predicate;
+      40: invokeinterface #147,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      45: areturn
+
+  public java.util.stream.Stream<kr.toxicity.model.api.platform.PlatformPlayer> viewedPlayer();
+    Code:
+       0: aload_0
+       1: invokevirtual #255                // Method allPlayer:()Ljava/util/stream/Stream;
+       4: aload_0
+       5: getfield      #35                 // Field viewFilter:Ljava/util/function/Predicate;
+       8: invokeinterface #147,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      13: areturn
+
+  public boolean hide(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #362                // Method isHide:(Lkr/toxicity/model/api/platform/PlatformPlayer;)Z
+       5: ifne          26
+       8: aload_0
+       9: getfield      #20                 // Field hidePlayerSet:Ljava/util/Set;
+      12: aload_1
+      13: invokeinterface #340,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      18: invokeinterface #427,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      23: ifne          28
+      26: iconst_0
+      27: ireturn
+      28: aload_0
+      29: aload_1
+      30: invokeinterface #340,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      35: invokevirtual #432                // Method isSpawned:(Ljava/util/UUID;)Z
+      38: ifeq          82
+      41: aload_0
+      42: invokevirtual #193                // Method createBundler:()Lkr/toxicity/model/api/nms/PacketBundler;
+      45: astore_2
+      46: aload_0
+      47: aload_2
+      48: invokedynamic #436,  0            // InvokeDynamic #35:accept:(Lkr/toxicity/model/api/nms/PacketBundler;)Ljava/util/function/Consumer;
+      53: invokevirtual #279                // Method forEach:(Ljava/util/function/Consumer;)V
+      56: aload_0
+      57: getfield      #58                 // Field hidePacketHandler:Ljava/util/function/Consumer;
+      60: aload_2
+      61: invokeinterface #359,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      66: aload_2
+      67: invokeinterface #249,  1          // InterfaceMethod kr/toxicity/model/api/nms/PacketBundler.isNotEmpty:()Z
+      72: ifeq          82
+      75: aload_2
+      76: aload_1
+      77: invokeinterface #372,  2          // InterfaceMethod kr/toxicity/model/api/nms/PacketBundler.send:(Lkr/toxicity/model/api/platform/PlatformPlayer;)V
+      82: aload_1
+      83: aload_0
+      84: aload_1
+      85: invokedynamic #437,  0            // InvokeDynamic #36:run:(Lkr/toxicity/model/api/data/renderer/RenderPipeline;Lkr/toxicity/model/api/platform/PlatformPlayer;)Ljava/lang/Runnable;
+      90: invokeinterface #441,  2          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.task:(Ljava/lang/Runnable;)Lkr/toxicity/model/api/scheduler/ModelTask;
+      95: pop
+      96: iconst_1
+      97: ireturn
+
+  public boolean isHide(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field hideFilter:Ljava/util/function/Predicate;
+       4: aload_1
+       5: invokeinterface #410,  2          // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+      10: ireturn
+
+  public boolean show(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #362                // Method isHide:(Lkr/toxicity/model/api/platform/PlatformPlayer;)Z
+       5: ifeq          26
+       8: aload_0
+       9: getfield      #20                 // Field hidePlayerSet:Ljava/util/Set;
+      12: aload_1
+      13: invokeinterface #340,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      18: invokeinterface #445,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+      23: ifne          28
+      26: iconst_0
+      27: ireturn
+      28: aload_0
+      29: aload_1
+      30: invokeinterface #340,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      35: invokevirtual #432                // Method isSpawned:(Ljava/util/UUID;)Z
+      38: ifeq          82
+      41: aload_0
+      42: invokevirtual #193                // Method createBundler:()Lkr/toxicity/model/api/nms/PacketBundler;
+      45: astore_2
+      46: aload_0
+      47: aload_2
+      48: invokedynamic #447,  0            // InvokeDynamic #37:accept:(Lkr/toxicity/model/api/nms/PacketBundler;)Ljava/util/function/Consumer;
+      53: invokevirtual #279                // Method forEach:(Ljava/util/function/Consumer;)V
+      56: aload_0
+      57: getfield      #62                 // Field showPacketHandler:Ljava/util/function/Consumer;
+      60: aload_2
+      61: invokeinterface #359,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      66: aload_2
+      67: invokeinterface #249,  1          // InterfaceMethod kr/toxicity/model/api/nms/PacketBundler.isNotEmpty:()Z
+      72: ifeq          82
+      75: aload_2
+      76: aload_1
+      77: invokeinterface #372,  2          // InterfaceMethod kr/toxicity/model/api/nms/PacketBundler.send:(Lkr/toxicity/model/api/platform/PlatformPlayer;)V
+      82: aload_1
+      83: aload_0
+      84: aload_1
+      85: invokedynamic #448,  0            // InvokeDynamic #38:run:(Lkr/toxicity/model/api/data/renderer/RenderPipeline;Lkr/toxicity/model/api/platform/PlatformPlayer;)Ljava/lang/Runnable;
+      90: invokeinterface #441,  2          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.task:(Ljava/lang/Runnable;)Lkr/toxicity/model/api/scheduler/ModelTask;
+      95: pop
+      96: iconst_1
+      97: ireturn
+
+  public void forEach(java.util.function.Consumer<? super kr.toxicity.model.api.bone.RenderedBone>);
+    Code:
+       0: aload_0
+       1: getfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+       4: astore_2
+       5: aload_2
+       6: arraylength
+       7: istore_3
+       8: iconst_0
+       9: istore        4
+      11: iload         4
+      13: iload_3
+      14: if_icmpge     37
+      17: aload_2
+      18: iload         4
+      20: aaload
+      21: astore        5
+      23: aload_1
+      24: aload         5
+      26: invokeinterface #359,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      31: iinc          4, 1
+      34: goto          11
+      37: return
+
+  public java.util.Iterator<kr.toxicity.model.api.bone.RenderedBone> iterator();
+    Code:
+       0: aload_0
+       1: invokevirtual #449                // Method bones:()Ljava/util/Collection;
+       4: invokeinterface #451,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+       9: areturn
+
+  public java.util.Spliterator<kr.toxicity.model.api.bone.RenderedBone> spliterator();
+    Code:
+       0: aload_0
+       1: getfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+       4: invokestatic  #455                // Method java/util/Arrays.spliterator:([Ljava/lang/Object;)Ljava/util/Spliterator;
+       7: areturn
+
+  public java.util.stream.Stream<kr.toxicity.model.api.bone.RenderedBone> stream();
+    Code:
+       0: aload_0
+       1: getfield      #110                // Field flattenBones:[Lkr/toxicity/model/api/bone/RenderedBone;
+       4: invokestatic  #86                 // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+       7: areturn
+
+  public kr.toxicity.model.api.data.renderer.ModelRenderer getParent();
+    Code:
+       0: aload_0
+       1: getfield      #74                 // Field parent:Lkr/toxicity/model/api/data/renderer/ModelRenderer;
+       4: areturn
+
+  public kr.toxicity.model.api.data.renderer.RenderSource<?> getSource();
+    Code:
+       0: aload_0
+       1: getfield      #78                 // Field source:Lkr/toxicity/model/api/data/renderer/RenderSource;
+       4: areturn
+
+  public kr.toxicity.model.api.tracker.ModelRotation getRotation();
+    Code:
+       0: aload_0
+       1: getfield      #71                 // Field rotation:Lkr/toxicity/model/api/tracker/ModelRotation;
+       4: areturn
+
+  private void lambda$show$31(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: invokevirtual #236                // Method hitboxes:()Ljava/util/stream/Stream;
+       4: aload_1
+       5: invokedynamic #459,  0            // InvokeDynamic #39:accept:(Lkr/toxicity/model/api/platform/PlatformPlayer;)Ljava/util/function/Consumer;
+      10: invokeinterface #241,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+      15: return
+
+  private static void lambda$show$30(kr.toxicity.model.api.platform.PlatformPlayer, kr.toxicity.model.api.nms.HitBox);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #462,  2          // InterfaceMethod kr/toxicity/model/api/nms/HitBox.show:(Lkr/toxicity/model/api/platform/PlatformPlayer;)V
+       7: return
+
+  private static void lambda$show$29(kr.toxicity.model.api.nms.PacketBundler, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: iconst_1
+       2: aload_0
+       3: invokevirtual #467                // Method kr/toxicity/model/api/bone/RenderedBone.forceUpdate:(ZLkr/toxicity/model/api/nms/PacketBundler;)V
+       6: return
+
+  private void lambda$hide$28(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: invokevirtual #236                // Method hitboxes:()Ljava/util/stream/Stream;
+       4: aload_1
+       5: invokedynamic #471,  0            // InvokeDynamic #40:accept:(Lkr/toxicity/model/api/platform/PlatformPlayer;)Ljava/util/function/Consumer;
+      10: invokeinterface #241,  2          // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+      15: return
+
+  private static void lambda$hide$27(kr.toxicity.model.api.platform.PlatformPlayer, kr.toxicity.model.api.nms.HitBox);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #472,  2          // InterfaceMethod kr/toxicity/model/api/nms/HitBox.hide:(Lkr/toxicity/model/api/platform/PlatformPlayer;)V
+       7: return
+
+  private static void lambda$hide$26(kr.toxicity.model.api.nms.PacketBundler, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: iconst_0
+       2: aload_0
+       3: invokevirtual #467                // Method kr/toxicity/model/api/bone/RenderedBone.forceUpdate:(ZLkr/toxicity/model/api/nms/PacketBundler;)V
+       6: return
+
+  private boolean lambda$nonHidePlayer$25(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field hideFilter:Ljava/util/function/Predicate;
+       4: aload_1
+       5: invokeinterface #410,  2          // InterfaceMethod java/util/function/Predicate.test:(Ljava/lang/Object;)Z
+      10: ifne          17
+      13: iconst_1
+      14: goto          18
+      17: iconst_0
+      18: ireturn
+
+  private static kr.toxicity.model.api.platform.PlatformPlayer lambda$nonHidePlayer$24(kr.toxicity.model.api.data.renderer.RenderPipeline$SpawnedPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #179                // Field kr/toxicity/model/api/data/renderer/RenderPipeline$SpawnedPlayer.handler:Lkr/toxicity/model/api/nms/PlayerChannelHandler;
+       4: invokeinterface #475,  1          // InterfaceMethod kr/toxicity/model/api/nms/PlayerChannelHandler.player:()Lkr/toxicity/model/api/platform/PlatformPlayer;
+       9: areturn
+
+  private static boolean lambda$nonHidePlayer$23(kr.toxicity.model.api.data.renderer.RenderPipeline$SpawnedPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #480                // Field kr/toxicity/model/api/data/renderer/RenderPipeline$SpawnedPlayer.initialLoad:Z
+       4: ireturn
+
+  private static kr.toxicity.model.api.platform.PlatformPlayer lambda$allPlayer$22(kr.toxicity.model.api.data.renderer.RenderPipeline$SpawnedPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #179                // Field kr/toxicity/model/api/data/renderer/RenderPipeline$SpawnedPlayer.handler:Lkr/toxicity/model/api/nms/PlayerChannelHandler;
+       4: invokeinterface #475,  1          // InterfaceMethod kr/toxicity/model/api/nms/PlayerChannelHandler.player:()Lkr/toxicity/model/api/platform/PlatformPlayer;
+       9: areturn
+
+  private static boolean lambda$matchTree$21(java.util.function.BiPredicate, kr.toxicity.model.api.util.function.BonePredicate, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: aload_1
+       3: invokeinterface #484,  3          // InterfaceMethod java/util/function/BiPredicate.test:(Ljava/lang/Object;Ljava/lang/Object;)Z
+       8: ireturn
+
+  private static void lambda$remove0$20(kr.toxicity.model.api.nms.PacketBundler, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #489                // Method kr/toxicity/model/api/bone/RenderedBone.remove:(Lkr/toxicity/model/api/nms/PacketBundler;)V
+       5: return
+
+  private static void lambda$spawn$19(boolean, kr.toxicity.model.api.nms.PacketBundler, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_2
+       1: iload_0
+       2: aload_1
+       3: invokevirtual #491                // Method kr/toxicity/model/api/bone/RenderedBone.spawn:(ZLkr/toxicity/model/api/nms/PacketBundler;)V
+       6: return
+
+  private static boolean lambda$addPositionModifier$18(java.util.function.Function, kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.util.function.BonePredicate);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_0
+       3: invokevirtual #494                // Method kr/toxicity/model/api/bone/RenderedBone.addPositionModifier:(Ljava/util/function/Predicate;Ljava/util/function/Function;)Z
+       6: ireturn
+
+  private static boolean lambda$addRotationModifier$17(java.util.function.Function, kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.util.function.BonePredicate);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_0
+       3: invokevirtual #498                // Method kr/toxicity/model/api/bone/RenderedBone.addRotationModifier:(Ljava/util/function/Predicate;Ljava/util/function/Function;)Z
+       6: ireturn
+
+  private static void lambda$scale$16(kr.toxicity.model.api.util.function.FloatSupplier, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #501                // Method kr/toxicity/model/api/bone/RenderedBone.scale:(Lkr/toxicity/model/api/util/function/FloatSupplier;)V
+       5: return
+
+  private static void lambda$defaultPosition$15(java.util.function.Supplier, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #505                // Method kr/toxicity/model/api/bone/RenderedBone.defaultPosition:(Ljava/util/function/Supplier;)V
+       5: return
+
+  private static org.joml.Vector3f lambda$defaultPosition$14(java.util.function.Function, org.joml.Vector3f);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #412,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+       7: checkcast     #289                // class org/joml/Vector3f
+      10: areturn
+
+  private static void lambda$tick$13(java.util.UUID, kr.toxicity.model.api.nms.PacketBundler, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_2
+       1: aload_0
+       2: aload_1
+       3: invokevirtual #509                // Method kr/toxicity/model/api/bone/RenderedBone.sendTransformation:(Ljava/util/UUID;Lkr/toxicity/model/api/nms/PacketBundler;)V
+       6: return
+
+  private static boolean lambda$tick$12(java.util.UUID, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #513                // Method kr/toxicity/model/api/bone/RenderedBone.tick:(Ljava/util/UUID;)Z
+       5: ireturn
+
+  private static void lambda$tick$11(kr.toxicity.model.api.nms.PacketBundler, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: aconst_null
+       2: aload_0
+       3: invokevirtual #509                // Method kr/toxicity/model/api/bone/RenderedBone.sendTransformation:(Ljava/util/UUID;Lkr/toxicity/model/api/nms/PacketBundler;)V
+       6: return
+
+  private static boolean lambda$rotate$10(kr.toxicity.model.api.tracker.ModelRotation, kr.toxicity.model.api.nms.PacketBundler, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_2
+       1: aload_0
+       2: aload_1
+       3: invokevirtual #516                // Method kr/toxicity/model/api/bone/RenderedBone.rotate:(Lkr/toxicity/model/api/tracker/ModelRotation;Lkr/toxicity/model/api/nms/PacketBundler;)Z
+       6: ireturn
+
+  private static boolean lambda$new$9(kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_0
+       1: invokevirtual #520                // Method kr/toxicity/model/api/bone/RenderedBone.getDisplay:()Lkr/toxicity/model/api/nms/ModelDisplay;
+       4: ifnull        11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  private void lambda$new$8(kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #134                // Field ikSolver:Lkr/toxicity/model/api/bone/BoneIKSolver;
+       5: invokevirtual #524                // Method kr/toxicity/model/api/bone/RenderedBone.locator:(Lkr/toxicity/model/api/bone/BoneIKSolver;)V
+       8: return
+
+  private void lambda$new$7(kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #528                // Method kr/toxicity/model/api/bone/RenderedBone.extend:(Lkr/toxicity/model/api/bone/BoneEventHandler;)V
+       5: return
+
+  private static kr.toxicity.model.api.bone.RenderedBone[] lambda$new$6(int);
+    Code:
+       0: iload_0
+       1: anewarray     #328                // class kr/toxicity/model/api/bone/RenderedBone
+       4: areturn
+
+  private static void lambda$new$5(kr.toxicity.model.api.nms.PacketBundler);
+    Code:
+       0: return
+
+  private static void lambda$new$4(kr.toxicity.model.api.nms.PacketBundler);
+    Code:
+       0: return
+
+  private static void lambda$new$3(kr.toxicity.model.api.nms.PacketBundler);
+    Code:
+       0: return
+
+  private static void lambda$new$2(kr.toxicity.model.api.nms.PacketBundler);
+    Code:
+       0: return
+
+  private boolean lambda$new$1(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field hidePlayerSet:Ljava/util/Set;
+       4: aload_1
+       5: invokeinterface #340,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      10: invokeinterface #532,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      15: ireturn
+
+  private static boolean lambda$new$0(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: iconst_1
+       1: ireturn
+}
+Compiled from "EntityTracker.java"
+public class kr.toxicity.model.api.tracker.EntityTracker extends kr.toxicity.model.api.tracker.Tracker {
+  private static final kr.toxicity.model.api.util.function.BonePredicate CREATE_HITBOX_PREDICATE;
+
+  private static final kr.toxicity.model.api.util.function.BonePredicate CREATE_NAMETAG_PREDICATE;
+
+  private static final kr.toxicity.model.api.util.function.BonePredicate HITBOX_REFRESH_PREDICATE;
+
+  private static final kr.toxicity.model.api.util.function.BonePredicate HEAD_PREDICATE;
+
+  private static final kr.toxicity.model.api.util.function.BonePredicate HEAD_WITH_CHILDREN_PREDICATE;
+
+  private final kr.toxicity.model.api.tracker.EntityTrackerRegistry registry;
+
+  private final java.util.concurrent.atomic.AtomicInteger damageTintValue;
+
+  private final java.util.concurrent.atomic.AtomicLong damageTint;
+
+  private final java.util.Set<java.util.UUID> markForSpawn;
+
+  private final kr.toxicity.model.api.tracker.EntityBodyRotator bodyRotator;
+
+  private kr.toxicity.model.api.tracker.EntityHideOption hideOption;
+
+  private volatile kr.toxicity.model.api.platform.PlatformLocation location;
+
+  public kr.toxicity.model.api.tracker.EntityTracker(kr.toxicity.model.api.tracker.EntityTrackerRegistry, kr.toxicity.model.api.data.renderer.RenderPipeline, kr.toxicity.model.api.tracker.TrackerModifier, java.util.function.Consumer<kr.toxicity.model.api.tracker.EntityTracker>);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: aload_3
+       3: invokespecial #1                  // Method kr/toxicity/model/api/tracker/Tracker."<init>":(Lkr/toxicity/model/api/data/renderer/RenderPipeline;Lkr/toxicity/model/api/tracker/TrackerModifier;)V
+       6: aload_0
+       7: new           #7                  // class java/util/concurrent/atomic/AtomicInteger
+      10: dup
+      11: ldc           #9                  // int 16744576
+      13: invokespecial #10                 // Method java/util/concurrent/atomic/AtomicInteger."<init>":(I)V
+      16: putfield      #13                 // Field damageTintValue:Ljava/util/concurrent/atomic/AtomicInteger;
+      19: aload_0
+      20: new           #19                 // class java/util/concurrent/atomic/AtomicLong
+      23: dup
+      24: ldc2_w        #21                 // long -1l
+      27: invokespecial #23                 // Method java/util/concurrent/atomic/AtomicLong."<init>":(J)V
+      30: putfield      #26                 // Field damageTint:Ljava/util/concurrent/atomic/AtomicLong;
+      33: aload_0
+      34: invokestatic  #30                 // Method java/util/concurrent/ConcurrentHashMap.newKeySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+      37: putfield      #36                 // Field markForSpawn:Ljava/util/Set;
+      40: aload_0
+      41: getstatic     #40                 // Field kr/toxicity/model/api/tracker/EntityHideOption.DEFAULT:Lkr/toxicity/model/api/tracker/EntityHideOption;
+      44: putfield      #46                 // Field hideOption:Lkr/toxicity/model/api/tracker/EntityHideOption;
+      47: aload_0
+      48: aload_1
+      49: putfield      #49                 // Field registry:Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;
+      52: aload_0
+      53: aload_1
+      54: invokevirtual #53                 // Method kr/toxicity/model/api/tracker/EntityTrackerRegistry.entity:()Lkr/toxicity/model/api/entity/BaseEntity;
+      57: invokeinterface #59,  1           // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.location:()Lkr/toxicity/model/api/platform/PlatformLocation;
+      62: putfield      #65                 // Field location:Lkr/toxicity/model/api/platform/PlatformLocation;
+      65: aload_0
+      66: new           #68                 // class kr/toxicity/model/api/tracker/EntityBodyRotator
+      69: dup
+      70: aload_1
+      71: invokespecial #70                 // Method kr/toxicity/model/api/tracker/EntityBodyRotator."<init>":(Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;)V
+      74: putfield      #73                 // Field bodyRotator:Lkr/toxicity/model/api/tracker/EntityBodyRotator;
+      77: aload_1
+      78: invokevirtual #53                 // Method kr/toxicity/model/api/tracker/EntityTrackerRegistry.entity:()Lkr/toxicity/model/api/entity/BaseEntity;
+      81: astore        5
+      83: aload_0
+      84: invokedynamic #77,  0             // InvokeDynamic #0:getAsFloat:(Lkr/toxicity/model/api/tracker/EntityTracker;)Lkr/toxicity/model/api/util/function/FloatSupplier;
+      89: invokestatic  #81                 // Method kr/toxicity/model/api/util/FunctionUtil.throttleTickFloat:(Lkr/toxicity/model/api/util/function/FloatSupplier;)Lkr/toxicity/model/api/util/function/FloatSupplier;
+      92: astore        6
+      94: aload_0
+      95: ldc           #87                 // String shadow
+      97: invokevirtual #89                 // Method bone:(Ljava/lang/String;)Lkr/toxicity/model/api/bone/RenderedBone;
+     100: invokestatic  #93                 // Method java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+     103: aload_0
+     104: aload         5
+     106: aload         6
+     108: aload_2
+     109: invokedynamic #99,  0             // InvokeDynamic #1:accept:(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/entity/BaseEntity;Lkr/toxicity/model/api/util/function/FloatSupplier;Lkr/toxicity/model/api/data/renderer/RenderPipeline;)Ljava/util/function/Consumer;
+     114: invokevirtual #103                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     117: aload_2
+     118: aload         5
+     120: invokedynamic #107,  0            // InvokeDynamic #2:apply:(Lkr/toxicity/model/api/entity/BaseEntity;)Ljava/util/function/Function;
+     125: invokevirtual #111                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.defaultPosition:(Ljava/util/function/Function;)V
+     128: aload_2
+     129: aload         6
+     131: invokevirtual #117                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.scale:(Lkr/toxicity/model/api/util/function/FloatSupplier;)V
+     134: aload_0
+     135: invokedynamic #121,  0            // InvokeDynamic #3:apply:(Lkr/toxicity/model/api/tracker/EntityTracker;)Ljava/util/function/Function;
+     140: astore        7
+     142: aload_2
+     143: getstatic     #124                // Field HEAD_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+     146: aload         7
+     148: invokevirtual #128                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.addRotationModifier:(Lkr/toxicity/model/api/util/function/BonePredicate;Ljava/util/function/Function;)Z
+     151: pop
+     152: aload_2
+     153: getstatic     #132                // Field HEAD_WITH_CHILDREN_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+     156: aload         7
+     158: invokevirtual #128                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.addRotationModifier:(Lkr/toxicity/model/api/util/function/BonePredicate;Ljava/util/function/Function;)Z
+     161: pop
+     162: aload_0
+     163: getstatic     #135                // Field CREATE_NAMETAG_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+     166: aload         5
+     168: invokedynamic #138,  0            // InvokeDynamic #4:accept:(Lkr/toxicity/model/api/entity/BaseEntity;)Ljava/util/function/BiConsumer;
+     173: invokevirtual #141                // Method createNametag:(Lkr/toxicity/model/api/util/function/BonePredicate;Ljava/util/function/BiConsumer;)Z
+     176: pop
+     177: aload_0
+     178: aload_0
+     179: aload_1
+     180: invokedynamic #145,  0            // InvokeDynamic #5:apply:(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;)Ljava/util/function/BiFunction;
+     185: invokevirtual #148                // Method listenHitBox:(Ljava/util/function/BiFunction;)V
+     188: aload         5
+     190: invokeinterface #152,  1          // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.platform:()Lkr/toxicity/model/api/platform/PlatformEntity;
+     195: aload_0
+     196: invokedynamic #156,  0            // InvokeDynamic #6:run:(Lkr/toxicity/model/api/tracker/EntityTracker;)Ljava/lang/Runnable;
+     201: invokeinterface #160,  2          // InterfaceMethod kr/toxicity/model/api/platform/PlatformEntity.task:(Ljava/lang/Runnable;)Lkr/toxicity/model/api/scheduler/ModelTask;
+     206: pop
+     207: aload_0
+     208: aload_0
+     209: invokedynamic #166,  0            // InvokeDynamic #7:handle:(Lkr/toxicity/model/api/tracker/EntityTracker;)Lkr/toxicity/model/api/tracker/Tracker$ScheduledPacketHandler;
+     214: invokevirtual #170                // Method tick:(Lkr/toxicity/model/api/tracker/Tracker$ScheduledPacketHandler;)V
+     217: aload_0
+     218: aload_0
+     219: invokedynamic #174,  0            // InvokeDynamic #8:handle:(Lkr/toxicity/model/api/tracker/EntityTracker;)Lkr/toxicity/model/api/tracker/Tracker$ScheduledPacketHandler;
+     224: invokevirtual #170                // Method tick:(Lkr/toxicity/model/api/tracker/Tracker$ScheduledPacketHandler;)V
+     227: aload_0
+     228: aload_0
+     229: getfield      #73                 // Field bodyRotator:Lkr/toxicity/model/api/tracker/EntityBodyRotator;
+     232: dup
+     233: invokestatic  #175                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     236: pop
+     237: invokedynamic #181,  0            // InvokeDynamic #9:get:(Lkr/toxicity/model/api/tracker/EntityBodyRotator;)Ljava/util/function/Supplier;
+     242: invokevirtual #185                // Method rotation:(Ljava/util/function/Supplier;)V
+     245: aload         4
+     247: aload_0
+     248: invokeinterface #189,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+     253: ldc           #194                // class kr/toxicity/model/api/event/CreateEntityTrackerEvent
+     255: aload_0
+     256: invokedynamic #196,  0            // InvokeDynamic #10:get:(Lkr/toxicity/model/api/tracker/EntityTracker;)Ljava/util/function/Supplier;
+     261: invokestatic  #199                // Method kr/toxicity/model/api/util/EventUtil.call:(Ljava/lang/Class;Ljava/util/function/Supplier;)Lkr/toxicity/model/api/BetterModelEventBus$Result;
+     264: pop
+     265: return
+
+  public kr.toxicity.model.api.tracker.ModelRotation rotation();
+    Code:
+       0: aload_0
+       1: invokevirtual #205                // Method sourceEntity:()Lkr/toxicity/model/api/entity/BaseEntity;
+       4: invokeinterface #208,  1          // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.dead:()Z
+       9: ifeq          22
+      12: aload_0
+      13: getfield      #212                // Field pipeline:Lkr/toxicity/model/api/data/renderer/RenderPipeline;
+      16: invokevirtual #216                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.getRotation:()Lkr/toxicity/model/api/tracker/ModelRotation;
+      19: goto          26
+      22: aload_0
+      23: invokespecial #220                // Method kr/toxicity/model/api/tracker/Tracker.rotation:()Lkr/toxicity/model/api/tracker/ModelRotation;
+      26: areturn
+
+  public void updateBaseEntity();
+    Code:
+       0: aload_0
+       1: invokevirtual #205                // Method sourceEntity:()Lkr/toxicity/model/api/entity/BaseEntity;
+       4: invokeinterface #208,  1          // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.dead:()Z
+       9: ifne          19
+      12: aload_0
+      13: invokevirtual #222                // Method isClosed:()Z
+      16: ifeq          20
+      19: return
+      20: invokestatic  #225                // Method kr/toxicity/model/api/BetterModel.platform:()Lkr/toxicity/model/api/BetterModelPlatform;
+      23: invokeinterface #230,  1          // InterfaceMethod kr/toxicity/model/api/BetterModelPlatform.scheduler:()Lkr/toxicity/model/api/scheduler/ModelScheduler;
+      28: lconst_1
+      29: aload_0
+      30: invokedynamic #236,  0            // InvokeDynamic #11:run:(Lkr/toxicity/model/api/tracker/EntityTracker;)Ljava/lang/Runnable;
+      35: invokeinterface #237,  4          // InterfaceMethod kr/toxicity/model/api/scheduler/ModelScheduler.asyncTaskLater:(JLjava/lang/Runnable;)Lkr/toxicity/model/api/scheduler/ModelTask;
+      40: pop
+      41: return
+
+  private void updateLocation();
+    Code:
+       0: aload_0
+       1: invokevirtual #205                // Method sourceEntity:()Lkr/toxicity/model/api/entity/BaseEntity;
+       4: invokeinterface #59,  1           // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.location:()Lkr/toxicity/model/api/platform/PlatformLocation;
+       9: astore_1
+      10: aload_0
+      11: getfield      #65                 // Field location:Lkr/toxicity/model/api/platform/PlatformLocation;
+      14: aload_1
+      15: invokeinterface #243,  2          // InterfaceMethod kr/toxicity/model/api/platform/PlatformLocation.distanceSquared:(Lkr/toxicity/model/api/platform/PlatformLocation;)D
+      20: ldc2_w        #251                // double 9.99999993922529E-9d
+      23: dcmpg
+      24: ifge          28
+      27: return
+      28: aload_0
+      29: dup
+      30: astore_2
+      31: monitorenter
+      32: aload_0
+      33: aload_1
+      34: putfield      #65                 // Field location:Lkr/toxicity/model/api/platform/PlatformLocation;
+      37: aload_2
+      38: monitorexit
+      39: goto          47
+      42: astore_3
+      43: aload_2
+      44: monitorexit
+      45: aload_3
+      46: athrow
+      47: aload_0
+      48: getfield      #212                // Field pipeline:Lkr/toxicity/model/api/data/renderer/RenderPipeline;
+      51: aload_1
+      52: invokedynamic #253,  0            // InvokeDynamic #12:accept:(Lkr/toxicity/model/api/platform/PlatformLocation;)Ljava/util/function/Consumer;
+      57: invokevirtual #256                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.forEach:(Ljava/util/function/Consumer;)V
+      60: return
+    Exception table:
+       from    to  target type
+          32    39    42   any
+          42    45    42   any
+
+  public kr.toxicity.model.api.tracker.EntityTrackerRegistry registry();
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field registry:Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;
+       4: areturn
+
+  public boolean createHitBox(kr.toxicity.model.api.nms.HitBoxListener, kr.toxicity.model.api.util.function.BonePredicate);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #49                 // Field registry:Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;
+       5: invokevirtual #53                 // Method kr/toxicity/model/api/tracker/EntityTrackerRegistry.entity:()Lkr/toxicity/model/api/entity/BaseEntity;
+       8: aload_1
+       9: aload_2
+      10: invokevirtual #259                // Method createHitBox:(Lkr/toxicity/model/api/entity/BaseEntity;Lkr/toxicity/model/api/nms/HitBoxListener;Lkr/toxicity/model/api/util/function/BonePredicate;)Z
+      13: ireturn
+
+  public kr.toxicity.model.api.nms.HitBox hitbox(kr.toxicity.model.api.nms.HitBoxListener, java.util.function.Predicate<kr.toxicity.model.api.bone.RenderedBone>);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #49                 // Field registry:Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;
+       5: invokevirtual #53                 // Method kr/toxicity/model/api/tracker/EntityTrackerRegistry.entity:()Lkr/toxicity/model/api/entity/BaseEntity;
+       8: aload_1
+       9: aload_2
+      10: invokevirtual #263                // Method hitbox:(Lkr/toxicity/model/api/entity/BaseEntity;Lkr/toxicity/model/api/nms/HitBoxListener;Ljava/util/function/Predicate;)Lkr/toxicity/model/api/nms/HitBox;
+      13: areturn
+
+  public int damageTintValue();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field damageTintValue:Ljava/util/concurrent/atomic/AtomicInteger;
+       4: invokevirtual #267                // Method java/util/concurrent/atomic/AtomicInteger.get:()I
+       7: ireturn
+
+  public void damageTintValue(int);
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field damageTintValue:Ljava/util/concurrent/atomic/AtomicInteger;
+       4: iload_1
+       5: invokevirtual #270                // Method java/util/concurrent/atomic/AtomicInteger.set:(I)V
+       8: return
+
+  public void damageTint();
+    Code:
+       0: aload_0
+       1: invokevirtual #273                // Method modifier:()Lkr/toxicity/model/api/tracker/TrackerModifier;
+       4: invokevirtual #277                // Method kr/toxicity/model/api/tracker/TrackerModifier.damageTint:()Z
+       7: ifne          11
+      10: return
+      11: aload_0
+      12: getfield      #26                 // Field damageTint:Ljava/util/concurrent/atomic/AtomicLong;
+      15: invokevirtual #281                // Method java/util/concurrent/atomic/AtomicLong.get:()J
+      18: lstore_1
+      19: lload_1
+      20: lconst_0
+      21: lcmp
+      22: ifge          49
+      25: aload_0
+      26: getfield      #26                 // Field damageTint:Ljava/util/concurrent/atomic/AtomicLong;
+      29: lload_1
+      30: ldc2_w        #284                // long 10l
+      33: invokevirtual #286                // Method java/util/concurrent/atomic/AtomicLong.compareAndSet:(JJ)Z
+      36: ifeq          49
+      39: aload_0
+      40: aload_0
+      41: invokedynamic #290,  0            // InvokeDynamic #13:run:(Lkr/toxicity/model/api/tracker/EntityTracker;)Ljava/lang/Runnable;
+      46: invokevirtual #291                // Method task:(Ljava/lang/Runnable;)V
+      49: return
+
+  public void despawn();
+    Code:
+       0: aload_0
+       1: invokevirtual #205                // Method sourceEntity:()Lkr/toxicity/model/api/entity/BaseEntity;
+       4: invokeinterface #208,  1          // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.dead:()Z
+       9: ifeq          20
+      12: aload_0
+      13: getstatic     #294                // Field kr/toxicity/model/api/tracker/Tracker$CloseReason.DESPAWN:Lkr/toxicity/model/api/tracker/Tracker$CloseReason;
+      16: invokevirtual #300                // Method close:(Lkr/toxicity/model/api/tracker/Tracker$CloseReason;)V
+      19: return
+      20: aload_0
+      21: invokespecial #304                // Method kr/toxicity/model/api/tracker/Tracker.despawn:()V
+      24: return
+
+  public kr.toxicity.model.api.platform.PlatformLocation location();
+    Code:
+       0: aload_0
+       1: getfield      #65                 // Field location:Lkr/toxicity/model/api/platform/PlatformLocation;
+       4: areturn
+
+  public kr.toxicity.model.api.entity.BaseEntity sourceEntity();
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field registry:Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;
+       4: invokevirtual #53                 // Method kr/toxicity/model/api/tracker/EntityTrackerRegistry.entity:()Lkr/toxicity/model/api/entity/BaseEntity;
+       7: areturn
+
+  public void cancelDamageTint();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field damageTint:Ljava/util/concurrent/atomic/AtomicLong;
+       4: ldc2_w        #21                 // long -1l
+       7: invokevirtual #308                // Method java/util/concurrent/atomic/AtomicLong.set:(J)V
+      10: return
+
+  public void refresh();
+    Code:
+       0: aload_0
+       1: invokevirtual #310                // Method updateLocation:()V
+       4: aload_0
+       5: getfield      #49                 // Field registry:Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;
+       8: invokevirtual #53                 // Method kr/toxicity/model/api/tracker/EntityTrackerRegistry.entity:()Lkr/toxicity/model/api/entity/BaseEntity;
+      11: invokeinterface #152,  1          // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.platform:()Lkr/toxicity/model/api/platform/PlatformEntity;
+      16: aload_0
+      17: invokedynamic #313,  0            // InvokeDynamic #14:run:(Lkr/toxicity/model/api/tracker/EntityTracker;)Ljava/lang/Runnable;
+      22: invokeinterface #160,  2          // InterfaceMethod kr/toxicity/model/api/platform/PlatformEntity.task:(Ljava/lang/Runnable;)Lkr/toxicity/model/api/scheduler/ModelTask;
+      27: pop
+      28: return
+
+  public boolean markPlayerForSpawn(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field markForSpawn:Ljava/util/Set;
+       4: aload_1
+       5: invokeinterface #314,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      10: invokeinterface #320,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      15: ireturn
+
+  public boolean markPlayerForSpawn(java.util.Set<java.util.UUID>);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field markForSpawn:Ljava/util/Set;
+       4: aload_1
+       5: invokeinterface #326,  2          // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+      10: ireturn
+
+  public boolean unmarkPlayerForSpawn(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field markForSpawn:Ljava/util/Set;
+       4: aload_1
+       5: invokeinterface #314,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      10: invokeinterface #330,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+      15: ireturn
+
+  public kr.toxicity.model.api.tracker.TrackerData asTrackerData();
+    Code:
+       0: new           #333                // class kr/toxicity/model/api/tracker/TrackerData
+       3: dup
+       4: aload_0
+       5: invokevirtual #335                // Method name:()Ljava/lang/String;
+       8: aload_0
+       9: getfield      #339                // Field scaler:Lkr/toxicity/model/api/tracker/ModelScaler;
+      12: aload_0
+      13: getfield      #343                // Field rotator:Lkr/toxicity/model/api/tracker/ModelRotator;
+      16: aload_0
+      17: getfield      #347                // Field modifier:Lkr/toxicity/model/api/tracker/TrackerModifier;
+      20: aload_0
+      21: getfield      #73                 // Field bodyRotator:Lkr/toxicity/model/api/tracker/EntityBodyRotator;
+      24: invokevirtual #350                // Method kr/toxicity/model/api/tracker/EntityBodyRotator.createData:()Lkr/toxicity/model/api/tracker/EntityBodyRotator$RotatorData;
+      27: aload_0
+      28: getfield      #46                 // Field hideOption:Lkr/toxicity/model/api/tracker/EntityHideOption;
+      31: aload_0
+      32: getfield      #36                 // Field markForSpawn:Ljava/util/Set;
+      35: invokespecial #354                // Method kr/toxicity/model/api/tracker/TrackerData."<init>":(Ljava/lang/String;Lkr/toxicity/model/api/tracker/ModelScaler;Lkr/toxicity/model/api/tracker/ModelRotator;Lkr/toxicity/model/api/tracker/TrackerModifier;Lkr/toxicity/model/api/tracker/EntityBodyRotator$RotatorData;Lkr/toxicity/model/api/tracker/EntityHideOption;Ljava/util/Set;)V
+      38: areturn
+
+  public kr.toxicity.model.api.tracker.EntityBodyRotator bodyRotator();
+    Code:
+       0: aload_0
+       1: getfield      #73                 // Field bodyRotator:Lkr/toxicity/model/api/tracker/EntityBodyRotator;
+       4: areturn
+
+  public boolean canBeSpawnedAt(kr.toxicity.model.api.platform.PlatformPlayer);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field markForSpawn:Ljava/util/Set;
+       4: invokeinterface #357,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+       9: ifne          30
+      12: aload_0
+      13: getfield      #36                 // Field markForSpawn:Ljava/util/Set;
+      16: aload_1
+      17: invokeinterface #314,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformPlayer.uuid:()Ljava/util/UUID;
+      22: invokeinterface #360,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      27: ifeq          34
+      30: iconst_1
+      31: goto          35
+      34: iconst_0
+      35: ireturn
+
+  public kr.toxicity.model.api.tracker.EntityHideOption hideOption();
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field hideOption:Lkr/toxicity/model/api/tracker/EntityHideOption;
+       4: areturn
+
+  public void hideOption(kr.toxicity.model.api.tracker.EntityHideOption);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #175                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       5: checkcast     #41                 // class kr/toxicity/model/api/tracker/EntityHideOption
+       8: putfield      #46                 // Field hideOption:Lkr/toxicity/model/api/tracker/EntityHideOption;
+      11: return
+
+  public boolean canBeSaved();
+    Code:
+       0: aload_0
+       1: getfield      #212                // Field pipeline:Lkr/toxicity/model/api/data/renderer/RenderPipeline;
+       4: invokevirtual #363                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.getParent:()Lkr/toxicity/model/api/data/renderer/ModelRenderer;
+       7: invokevirtual #367                // Method kr/toxicity/model/api/data/renderer/ModelRenderer.type:()Lkr/toxicity/model/api/data/renderer/ModelRenderer$Type;
+      10: invokevirtual #373                // Method kr/toxicity/model/api/data/renderer/ModelRenderer$Type.isCanBeSaved:()Z
+      13: ireturn
+
+  private void lambda$refresh$26();
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: getstatic     #378                // Field HITBOX_REFRESH_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+       5: invokevirtual #381                // Method createHitBox:(Lkr/toxicity/model/api/nms/HitBoxListener;Lkr/toxicity/model/api/util/function/BonePredicate;)Z
+       8: pop
+       9: return
+
+  private void lambda$damageTint$25();
+    Code:
+       0: aload_0
+       1: aload_0
+       2: invokevirtual #384                // Method damageTintValue:()I
+       5: invokestatic  #386                // InterfaceMethod kr/toxicity/model/api/tracker/TrackerUpdateAction.tint:(I)Lkr/toxicity/model/api/tracker/TrackerUpdateAction$Tint;
+       8: invokevirtual #392                // Method update:(Lkr/toxicity/model/api/tracker/TrackerUpdateAction;)V
+      11: return
+
+  private static void lambda$updateLocation$24(kr.toxicity.model.api.platform.PlatformLocation, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: getstatic     #396                // Field kr/toxicity/model/api/util/function/BonePredicate.TRUE:Lkr/toxicity/model/api/util/function/BonePredicate;
+       4: aload_0
+       5: invokedynamic #401,  0            // InvokeDynamic #15:accept:(Lkr/toxicity/model/api/platform/PlatformLocation;)Ljava/util/function/Consumer;
+      10: invokevirtual #402                // Method kr/toxicity/model/api/bone/RenderedBone.applyAtDisplay:(Ljava/util/function/Predicate;Ljava/util/function/Consumer;)Z
+      13: pop
+      14: return
+
+  private static void lambda$updateLocation$23(kr.toxicity.model.api.platform.PlatformLocation, kr.toxicity.model.api.nms.ModelDisplay);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #408,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelDisplay.syncPosition:(Lkr/toxicity/model/api/platform/PlatformLocation;)V
+       7: return
+
+  private void lambda$updateBaseEntity$22();
+    Code:
+       0: aload_0
+       1: invokevirtual #205                // Method sourceEntity:()Lkr/toxicity/model/api/entity/BaseEntity;
+       4: astore_1
+       5: aload_0
+       6: getfield      #212                // Field pipeline:Lkr/toxicity/model/api/data/renderer/RenderPipeline;
+       9: aload_1
+      10: invokedynamic #414,  0            // InvokeDynamic #16:accept:(Lkr/toxicity/model/api/entity/BaseEntity;)Ljava/util/function/Consumer;
+      15: invokevirtual #256                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.forEach:(Ljava/util/function/Consumer;)V
+      18: aload_0
+      19: invokevirtual #310                // Method updateLocation:()V
+      22: aload_0
+      23: iconst_1
+      24: invokevirtual #417                // Method forceUpdate:(Z)Z
+      27: pop
+      28: return
+
+  private static void lambda$updateBaseEntity$21(kr.toxicity.model.api.entity.BaseEntity, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_1
+       1: getstatic     #396                // Field kr/toxicity/model/api/util/function/BonePredicate.TRUE:Lkr/toxicity/model/api/util/function/BonePredicate;
+       4: aload_0
+       5: invokedynamic #421,  0            // InvokeDynamic #17:accept:(Lkr/toxicity/model/api/entity/BaseEntity;)Ljava/util/function/Consumer;
+      10: invokevirtual #402                // Method kr/toxicity/model/api/bone/RenderedBone.applyAtDisplay:(Ljava/util/function/Predicate;Ljava/util/function/Consumer;)Z
+      13: pop
+      14: return
+
+  private static void lambda$updateBaseEntity$20(kr.toxicity.model.api.entity.BaseEntity, kr.toxicity.model.api.nms.ModelDisplay);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #422,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelDisplay.syncPotionEffect:(Lkr/toxicity/model/api/entity/BaseEntity;)V
+       7: return
+
+  private kr.toxicity.model.api.event.CreateEntityTrackerEvent lambda$new$19();
+    Code:
+       0: new           #194                // class kr/toxicity/model/api/event/CreateEntityTrackerEvent
+       3: dup
+       4: aload_0
+       5: invokespecial #426                // Method kr/toxicity/model/api/event/CreateEntityTrackerEvent."<init>":(Lkr/toxicity/model/api/tracker/EntityTracker;)V
+       8: areturn
+
+  private void lambda$new$18(kr.toxicity.model.api.tracker.Tracker, kr.toxicity.model.api.tracker.Tracker$BundlerSet);
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field damageTint:Ljava/util/concurrent/atomic/AtomicLong;
+       4: invokevirtual #429                // Method java/util/concurrent/atomic/AtomicLong.getAndDecrement:()J
+       7: lconst_0
+       8: lcmp
+       9: ifne          19
+      12: aload_0
+      13: invokestatic  #432                // InterfaceMethod kr/toxicity/model/api/tracker/TrackerUpdateAction.previousTint:()Lkr/toxicity/model/api/tracker/TrackerUpdateAction$PreviousTint;
+      16: invokevirtual #392                // Method update:(Lkr/toxicity/model/api/tracker/TrackerUpdateAction;)V
+      19: return
+
+  private void lambda$new$17(kr.toxicity.model.api.tracker.Tracker, kr.toxicity.model.api.tracker.Tracker$BundlerSet);
+    Code:
+       0: aload_0
+       1: invokevirtual #310                // Method updateLocation:()V
+       4: return
+
+  private void lambda$new$16();
+    Code:
+       0: aload_0
+       1: invokevirtual #222                // Method isClosed:()Z
+       4: ifeq          8
+       7: return
+       8: aload_0
+       9: aconst_null
+      10: getstatic     #436                // Field CREATE_HITBOX_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+      13: invokevirtual #381                // Method createHitBox:(Lkr/toxicity/model/api/nms/HitBoxListener;Lkr/toxicity/model/api/util/function/BonePredicate;)Z
+      16: pop
+      17: return
+
+  private kr.toxicity.model.api.nms.HitBoxListener$Builder lambda$new$15(kr.toxicity.model.api.tracker.EntityTrackerRegistry, kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.nms.HitBoxListener$Builder);
+    Code:
+       0: aload_3
+       1: aload_1
+       2: invokedynamic #439,  0            // InvokeDynamic #18:accept:(Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;)Ljava/util/function/Consumer;
+       7: invokevirtual #442                // Method kr/toxicity/model/api/nms/HitBoxListener$Builder.create:(Ljava/util/function/Consumer;)Lkr/toxicity/model/api/nms/HitBoxListener$Builder;
+      10: aload_1
+      11: invokedynamic #448,  0            // InvokeDynamic #19:accept:(Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;)Ljava/util/function/Consumer;
+      16: invokevirtual #449                // Method kr/toxicity/model/api/nms/HitBoxListener$Builder.remove:(Ljava/util/function/Consumer;)Lkr/toxicity/model/api/nms/HitBoxListener$Builder;
+      19: aload_0
+      20: aload_1
+      21: aload_2
+      22: invokedynamic #451,  0            // InvokeDynamic #20:accept:(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;Lkr/toxicity/model/api/bone/RenderedBone;)Ljava/util/function/BiConsumer;
+      27: invokevirtual #454                // Method kr/toxicity/model/api/nms/HitBoxListener$Builder.mount:(Ljava/util/function/BiConsumer;)Lkr/toxicity/model/api/nms/HitBoxListener$Builder;
+      30: aload_0
+      31: aload_1
+      32: aload_2
+      33: invokedynamic #458,  0            // InvokeDynamic #21:accept:(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/tracker/EntityTrackerRegistry;Lkr/toxicity/model/api/bone/RenderedBone;)Ljava/util/function/BiConsumer;
+      38: invokevirtual #459                // Method kr/toxicity/model/api/nms/HitBoxListener$Builder.dismount:(Ljava/util/function/BiConsumer;)Lkr/toxicity/model/api/nms/HitBoxListener$Builder;
+      41: areturn
+
+  private void lambda$new$14(kr.toxicity.model.api.tracker.EntityTrackerRegistry, kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.nms.HitBox, kr.toxicity.model.api.platform.PlatformEntity);
+    Code:
+       0: aload_1
+       1: getfield      #462                // Field kr/toxicity/model/api/tracker/EntityTrackerRegistry.mountedHitBoxCache:Ljava/util/Map;
+       4: aload         4
+       6: invokeinterface #466,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformEntity.uuid:()Ljava/util/UUID;
+      11: invokeinterface #467,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      16: pop
+      17: ldc_w         #471                // class kr/toxicity/model/api/event/DismountModelEvent
+      20: aload_0
+      21: aload_2
+      22: aload_3
+      23: aload         4
+      25: invokedynamic #473,  0            // InvokeDynamic #22:get:(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/bone/RenderedBone;Lkr/toxicity/model/api/nms/HitBox;Lkr/toxicity/model/api/platform/PlatformEntity;)Ljava/util/function/Supplier;
+      30: invokestatic  #199                // Method kr/toxicity/model/api/util/EventUtil.call:(Ljava/lang/Class;Ljava/util/function/Supplier;)Lkr/toxicity/model/api/BetterModelEventBus$Result;
+      33: pop
+      34: return
+
+  private kr.toxicity.model.api.event.DismountModelEvent lambda$new$13(kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.nms.HitBox, kr.toxicity.model.api.platform.PlatformEntity);
+    Code:
+       0: new           #471                // class kr/toxicity/model/api/event/DismountModelEvent
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: aload_2
+       7: aload_3
+       8: invokespecial #476                // Method kr/toxicity/model/api/event/DismountModelEvent."<init>":(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/bone/RenderedBone;Lkr/toxicity/model/api/nms/HitBox;Lkr/toxicity/model/api/platform/PlatformEntity;)V
+      11: areturn
+
+  private void lambda$new$12(kr.toxicity.model.api.tracker.EntityTrackerRegistry, kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.nms.HitBox, kr.toxicity.model.api.platform.PlatformEntity);
+    Code:
+       0: aload_1
+       1: getfield      #462                // Field kr/toxicity/model/api/tracker/EntityTrackerRegistry.mountedHitBoxCache:Ljava/util/Map;
+       4: aload         4
+       6: invokeinterface #466,  1          // InterfaceMethod kr/toxicity/model/api/platform/PlatformEntity.uuid:()Ljava/util/UUID;
+      11: new           #479                // class kr/toxicity/model/api/tracker/EntityTrackerRegistry$MountedHitBox
+      14: dup
+      15: aload         4
+      17: aload_3
+      18: invokespecial #481                // Method kr/toxicity/model/api/tracker/EntityTrackerRegistry$MountedHitBox."<init>":(Lkr/toxicity/model/api/platform/PlatformEntity;Lkr/toxicity/model/api/nms/HitBox;)V
+      21: invokeinterface #484,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      26: pop
+      27: ldc_w         #488                // class kr/toxicity/model/api/event/MountModelEvent
+      30: aload_0
+      31: aload_2
+      32: aload_3
+      33: aload         4
+      35: invokedynamic #490,  0            // InvokeDynamic #23:get:(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/bone/RenderedBone;Lkr/toxicity/model/api/nms/HitBox;Lkr/toxicity/model/api/platform/PlatformEntity;)Ljava/util/function/Supplier;
+      40: invokestatic  #199                // Method kr/toxicity/model/api/util/EventUtil.call:(Ljava/lang/Class;Ljava/util/function/Supplier;)Lkr/toxicity/model/api/BetterModelEventBus$Result;
+      43: pop
+      44: return
+
+  private kr.toxicity.model.api.event.MountModelEvent lambda$new$11(kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.nms.HitBox, kr.toxicity.model.api.platform.PlatformEntity);
+    Code:
+       0: new           #488                // class kr/toxicity/model/api/event/MountModelEvent
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: aload_2
+       7: aload_3
+       8: invokespecial #491                // Method kr/toxicity/model/api/event/MountModelEvent."<init>":(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/bone/RenderedBone;Lkr/toxicity/model/api/nms/HitBox;Lkr/toxicity/model/api/platform/PlatformEntity;)V
+      11: areturn
+
+  private static void lambda$new$10(kr.toxicity.model.api.tracker.EntityTrackerRegistry, kr.toxicity.model.api.nms.HitBox);
+    Code:
+       0: aload_0
+       1: getfield      #492                // Field kr/toxicity/model/api/tracker/EntityTrackerRegistry.hitBoxCache:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #495,  1          // InterfaceMethod kr/toxicity/model/api/nms/HitBox.uuid:()Ljava/util/UUID;
+      10: invokeinterface #467,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      15: pop
+      16: return
+
+  private static void lambda$new$9(kr.toxicity.model.api.tracker.EntityTrackerRegistry, kr.toxicity.model.api.nms.HitBox);
+    Code:
+       0: aload_0
+       1: getfield      #492                // Field kr/toxicity/model/api/tracker/EntityTrackerRegistry.hitBoxCache:Ljava/util/Map;
+       4: aload_1
+       5: invokeinterface #495,  1          // InterfaceMethod kr/toxicity/model/api/nms/HitBox.uuid:()Ljava/util/UUID;
+      10: aload_1
+      11: invokeinterface #484,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      16: pop
+      17: return
+
+  private static void lambda$new$8(kr.toxicity.model.api.entity.BaseEntity, kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.nms.ModelNametag);
+    Code:
+       0: aload_1
+       1: invokevirtual #498                // Method kr/toxicity/model/api/bone/RenderedBone.name:()Lkr/toxicity/model/api/bone/BoneName;
+       4: iconst_1
+       5: anewarray     #501                // class kr/toxicity/model/api/bone/BoneTag
+       8: dup
+       9: iconst_0
+      10: getstatic     #503                // Field kr/toxicity/model/api/bone/BoneTags.PLAYER_TAG:Lkr/toxicity/model/api/bone/BoneTags;
+      13: aastore
+      14: invokevirtual #509                // Method kr/toxicity/model/api/bone/BoneName.tagged:([Lkr/toxicity/model/api/bone/BoneTag;)Z
+      17: ifeq          30
+      20: aload_2
+      21: iconst_1
+      22: invokeinterface #515,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelNametag.alwaysVisible:(Z)V
+      27: goto          70
+      30: aload_1
+      31: invokevirtual #498                // Method kr/toxicity/model/api/bone/RenderedBone.name:()Lkr/toxicity/model/api/bone/BoneName;
+      34: iconst_1
+      35: anewarray     #501                // class kr/toxicity/model/api/bone/BoneTag
+      38: dup
+      39: iconst_0
+      40: getstatic     #521                // Field kr/toxicity/model/api/bone/BoneTags.MOB_TAG:Lkr/toxicity/model/api/bone/BoneTags;
+      43: aastore
+      44: invokevirtual #509                // Method kr/toxicity/model/api/bone/BoneName.tagged:([Lkr/toxicity/model/api/bone/BoneTag;)Z
+      47: ifeq          60
+      50: aload_2
+      51: iconst_0
+      52: invokeinterface #515,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelNametag.alwaysVisible:(Z)V
+      57: goto          70
+      60: aload_2
+      61: aload_0
+      62: instanceof    #524                // class kr/toxicity/model/api/entity/BasePlayer
+      65: invokeinterface #515,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelNametag.alwaysVisible:(Z)V
+      70: aload_2
+      71: aload_0
+      72: invokeinterface #526,  1          // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.customName:()Lnet/kyori/adventure/text/Component;
+      77: invokeinterface #530,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelNametag.component:(Lnet/kyori/adventure/text/Component;)V
+      82: return
+
+  private org.joml.Quaternionf lambda$new$7(org.joml.Quaternionf);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #73                 // Field bodyRotator:Lkr/toxicity/model/api/tracker/EntityBodyRotator;
+       5: invokevirtual #534                // Method kr/toxicity/model/api/tracker/EntityBodyRotator.headRotation:()Lorg/joml/Quaternionf;
+       8: invokevirtual #538                // Method org/joml/Quaternionf.mul:(Lorg/joml/Quaternionfc;)Lorg/joml/Quaternionf;
+      11: areturn
+
+  private static org.joml.Vector3f lambda$new$6(kr.toxicity.model.api.entity.BaseEntity, org.joml.Vector3f);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #544,  2          // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.passengerPosition:(Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+       7: ldc_w         #548                // float -1.0f
+      10: invokevirtual #549                // Method org/joml/Vector3f.mul:(F)Lorg/joml/Vector3f;
+      13: areturn
+
+  private void lambda$new$5(kr.toxicity.model.api.entity.BaseEntity, kr.toxicity.model.api.util.function.FloatSupplier, kr.toxicity.model.api.data.renderer.RenderPipeline, kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload         4
+       2: invokevirtual #554                // Method kr/toxicity/model/api/bone/RenderedBone.getGroup:()Lkr/toxicity/model/api/data/renderer/RendererGroup;
+       5: invokevirtual #558                // Method kr/toxicity/model/api/data/renderer/RendererGroup.getHitBox:()Lkr/toxicity/model/api/data/blueprint/ModelBoundingBox;
+       8: astore        5
+      10: aload         5
+      12: ifnonnull     16
+      15: return
+      16: invokestatic  #564                // Method kr/toxicity/model/api/BetterModel.nms:()Lkr/toxicity/model/api/nms/NMS;
+      19: aload_1
+      20: invokeinterface #59,  1           // InterfaceMethod kr/toxicity/model/api/entity/BaseEntity.location:()Lkr/toxicity/model/api/platform/PlatformLocation;
+      25: aload_1
+      26: invokedynamic #568,  0            // InvokeDynamic #24:accept:(Lkr/toxicity/model/api/entity/BaseEntity;)Ljava/util/function/Consumer;
+      31: invokeinterface #569,  3          // InterfaceMethod kr/toxicity/model/api/nms/NMS.create:(Lkr/toxicity/model/api/platform/PlatformLocation;Ljava/util/function/Consumer;)Lkr/toxicity/model/api/nms/ModelDisplay;
+      36: astore        6
+      38: aload         5
+      40: invokevirtual #574                // Method kr/toxicity/model/api/data/blueprint/ModelBoundingBox.x:()D
+      43: aload         5
+      45: invokevirtual #580                // Method kr/toxicity/model/api/data/blueprint/ModelBoundingBox.z:()D
+      48: dadd
+      49: d2f
+      50: ldc_w         #583                // float 4.0f
+      53: fdiv
+      54: fstore        7
+      56: new           #584                // class kr/toxicity/model/api/bone/BoneMovement
+      59: dup
+      60: invokespecial #586                // Method kr/toxicity/model/api/bone/BoneMovement."<init>":()V
+      63: astore        8
+      65: aload_0
+      66: aload_0
+      67: aload         4
+      69: aload         8
+      71: aload         6
+      73: aload_2
+      74: fload         7
+      76: aload_1
+      77: invokedynamic #588,  0            // InvokeDynamic #25:handle:(Lkr/toxicity/model/api/tracker/EntityTracker;Lkr/toxicity/model/api/bone/RenderedBone;Lkr/toxicity/model/api/bone/BoneMovement;Lkr/toxicity/model/api/nms/ModelDisplay;Lkr/toxicity/model/api/util/function/FloatSupplier;FLkr/toxicity/model/api/entity/BaseEntity;)Lkr/toxicity/model/api/tracker/Tracker$ScheduledPacketHandler;
+      82: invokevirtual #170                // Method tick:(Lkr/toxicity/model/api/tracker/Tracker$ScheduledPacketHandler;)V
+      85: aload_3
+      86: aload         6
+      88: dup
+      89: invokestatic  #175                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      92: pop
+      93: invokedynamic #591,  0            // InvokeDynamic #26:accept:(Lkr/toxicity/model/api/nms/ModelDisplay;)Ljava/util/function/Consumer;
+      98: invokevirtual #594                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.spawnPacketHandler:(Ljava/util/function/Consumer;)V
+     101: aload_3
+     102: aload         6
+     104: dup
+     105: invokestatic  #175                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     108: pop
+     109: invokedynamic #591,  0            // InvokeDynamic #26:accept:(Lkr/toxicity/model/api/nms/ModelDisplay;)Ljava/util/function/Consumer;
+     114: invokevirtual #597                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.showPacketHandler:(Ljava/util/function/Consumer;)V
+     117: aload_3
+     118: aload         6
+     120: dup
+     121: invokestatic  #175                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     124: pop
+     125: invokedynamic #600,  0            // InvokeDynamic #27:accept:(Lkr/toxicity/model/api/nms/ModelDisplay;)Ljava/util/function/Consumer;
+     130: invokevirtual #601                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.despawnPacketHandler:(Ljava/util/function/Consumer;)V
+     133: aload_3
+     134: aload         6
+     136: dup
+     137: invokestatic  #175                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     140: pop
+     141: invokedynamic #600,  0            // InvokeDynamic #27:accept:(Lkr/toxicity/model/api/nms/ModelDisplay;)Ljava/util/function/Consumer;
+     146: invokevirtual #604                // Method kr/toxicity/model/api/data/renderer/RenderPipeline.hidePacketHandler:(Ljava/util/function/Consumer;)V
+     149: return
+
+  private void lambda$new$4(kr.toxicity.model.api.bone.RenderedBone, kr.toxicity.model.api.bone.BoneMovement, kr.toxicity.model.api.nms.ModelDisplay, kr.toxicity.model.api.util.function.FloatSupplier, float, kr.toxicity.model.api.entity.BaseEntity, kr.toxicity.model.api.tracker.Tracker, kr.toxicity.model.api.tracker.Tracker$BundlerSet);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokevirtual #607                // Method kr/toxicity/model/api/bone/RenderedBone.hitBoxPosition:(Lkr/toxicity/model/api/bone/BoneMovement;)Lorg/joml/Vector3f;
+       5: astore        9
+       7: aload_3
+       8: aload         4
+      10: invokeinterface #611,  1          // InterfaceMethod kr/toxicity/model/api/util/function/FloatSupplier.getAsFloat:()F
+      15: fload         5
+      17: fmul
+      18: invokeinterface #616,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelDisplay.shadowRadius:(F)V
+      23: aload_3
+      24: aload         6
+      26: invokeinterface #422,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelDisplay.syncPotionEffect:(Lkr/toxicity/model/api/entity/BaseEntity;)V
+      31: aload_3
+      32: aload_0
+      33: invokevirtual #620                // Method location:()Lkr/toxicity/model/api/platform/PlatformLocation;
+      36: aload         9
+      38: getfield      #621                // Field org/joml/Vector3f.x:F
+      41: f2d
+      42: aload         9
+      44: getfield      #624                // Field org/joml/Vector3f.y:F
+      47: f2d
+      48: aload         9
+      50: getfield      #627                // Field org/joml/Vector3f.z:F
+      53: f2d
+      54: invokeinterface #629,  7          // InterfaceMethod kr/toxicity/model/api/platform/PlatformLocation.add:(DDD)Lkr/toxicity/model/api/platform/PlatformLocation;
+      59: invokeinterface #408,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelDisplay.syncPosition:(Lkr/toxicity/model/api/platform/PlatformLocation;)V
+      64: aload_3
+      65: aload         8
+      67: invokevirtual #632                // Method kr/toxicity/model/api/tracker/Tracker$BundlerSet.getDataBundler:()Lkr/toxicity/model/api/nms/PacketBundler;
+      70: invokeinterface #638,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelDisplay.sendDirtyEntityData:(Lkr/toxicity/model/api/nms/PacketBundler;)V
+      75: aload_3
+      76: aload         6
+      78: aload         8
+      80: invokevirtual #642                // Method kr/toxicity/model/api/tracker/Tracker$BundlerSet.getTickBundler:()Lkr/toxicity/model/api/nms/PacketBundler;
+      83: invokeinterface #645,  3          // InterfaceMethod kr/toxicity/model/api/nms/ModelDisplay.sendPosition:(Lkr/toxicity/model/api/entity/BaseEntity;Lkr/toxicity/model/api/nms/PacketBundler;)V
+      88: return
+
+  private static void lambda$new$3(kr.toxicity.model.api.entity.BaseEntity, kr.toxicity.model.api.nms.ModelDisplay);
+    Code:
+       0: aload_0
+       1: instanceof    #524                // class kr/toxicity/model/api/entity/BasePlayer
+       4: ifeq          14
+       7: aload_1
+       8: iconst_1
+       9: invokeinterface #649,  2          // InterfaceMethod kr/toxicity/model/api/nms/ModelDisplay.moveDuration:(I)V
+      14: return
+
+  private float lambda$new$2();
+    Code:
+       0: aload_0
+       1: invokevirtual #652                // Method scaler:()Lkr/toxicity/model/api/tracker/ModelScaler;
+       4: aload_0
+       5: invokeinterface #655,  2          // InterfaceMethod kr/toxicity/model/api/tracker/ModelScaler.scale:(Lkr/toxicity/model/api/tracker/Tracker;)F
+      10: freturn
+
+  private static boolean lambda$static$1(kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_0
+       1: invokevirtual #660                // Method kr/toxicity/model/api/bone/RenderedBone.getHitBox:()Lkr/toxicity/model/api/nms/HitBox;
+       4: ifnull        11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  private static boolean lambda$static$0(kr.toxicity.model.api.bone.RenderedBone);
+    Code:
+       0: aload_0
+       1: invokevirtual #554                // Method kr/toxicity/model/api/bone/RenderedBone.getGroup:()Lkr/toxicity/model/api/data/renderer/RendererGroup;
+       4: invokevirtual #663                // Method kr/toxicity/model/api/data/renderer/RendererGroup.getMountController:()Lkr/toxicity/model/api/mount/MountController;
+       7: invokeinterface #667,  1          // InterfaceMethod kr/toxicity/model/api/mount/MountController.canMount:()Z
+      12: ireturn
+
+  static {};
+    Code:
+       0: ldc_w         #672                // String hitbox
+       3: invokestatic  #673                // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate.name:(Ljava/lang/String;)Lkr/toxicity/model/api/util/function/BonePredicate$Builder;
+       6: iconst_1
+       7: anewarray     #501                // class kr/toxicity/model/api/bone/BoneTag
+      10: dup
+      11: iconst_0
+      12: getstatic     #676                // Field kr/toxicity/model/api/bone/BoneTags.HITBOX:Lkr/toxicity/model/api/bone/BoneTags;
+      15: aastore
+      16: invokestatic  #679                // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate.tag:([Lkr/toxicity/model/api/bone/BoneTag;)Lkr/toxicity/model/api/util/function/BonePredicate$Builder;
+      19: invokeinterface #683,  2          // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate$Builder.or:(Ljava/util/function/Predicate;)Lkr/toxicity/model/api/util/function/BonePredicate$Builder;
+      24: invokedynamic #689,  0            // InvokeDynamic #28:test:()Ljava/util/function/Predicate;
+      29: invokeinterface #683,  2          // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate$Builder.or:(Ljava/util/function/Predicate;)Lkr/toxicity/model/api/util/function/BonePredicate$Builder;
+      34: invokeinterface #693,  1          // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate$Builder.notSet:()Lkr/toxicity/model/api/util/function/BonePredicate;
+      39: putstatic     #436                // Field CREATE_HITBOX_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+      42: iconst_3
+      43: anewarray     #501                // class kr/toxicity/model/api/bone/BoneTag
+      46: dup
+      47: iconst_0
+      48: getstatic     #697                // Field kr/toxicity/model/api/bone/BoneTags.TAG:Lkr/toxicity/model/api/bone/BoneTags;
+      51: aastore
+      52: dup
+      53: iconst_1
+      54: getstatic     #521                // Field kr/toxicity/model/api/bone/BoneTags.MOB_TAG:Lkr/toxicity/model/api/bone/BoneTags;
+      57: aastore
+      58: dup
+      59: iconst_2
+      60: getstatic     #503                // Field kr/toxicity/model/api/bone/BoneTags.PLAYER_TAG:Lkr/toxicity/model/api/bone/BoneTags;
+      63: aastore
+      64: invokestatic  #679                // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate.tag:([Lkr/toxicity/model/api/bone/BoneTag;)Lkr/toxicity/model/api/util/function/BonePredicate$Builder;
+      67: invokeinterface #693,  1          // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate$Builder.notSet:()Lkr/toxicity/model/api/util/function/BonePredicate;
+      72: putstatic     #135                // Field CREATE_NAMETAG_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+      75: invokedynamic #700,  0            // InvokeDynamic #29:test:()Ljava/util/function/Predicate;
+      80: invokestatic  #701                // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate.from:(Ljava/util/function/Predicate;)Lkr/toxicity/model/api/util/function/BonePredicate;
+      83: putstatic     #378                // Field HITBOX_REFRESH_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+      86: iconst_1
+      87: anewarray     #501                // class kr/toxicity/model/api/bone/BoneTag
+      90: dup
+      91: iconst_0
+      92: getstatic     #705                // Field kr/toxicity/model/api/bone/BoneTags.HEAD:Lkr/toxicity/model/api/bone/BoneTags;
+      95: aastore
+      96: invokestatic  #679                // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate.tag:([Lkr/toxicity/model/api/bone/BoneTag;)Lkr/toxicity/model/api/util/function/BonePredicate$Builder;
+      99: invokeinterface #693,  1          // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate$Builder.notSet:()Lkr/toxicity/model/api/util/function/BonePredicate;
+     104: putstatic     #124                // Field HEAD_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+     107: iconst_1
+     108: anewarray     #501                // class kr/toxicity/model/api/bone/BoneTag
+     111: dup
+     112: iconst_0
+     113: getstatic     #708                // Field kr/toxicity/model/api/bone/BoneTags.HEAD_WITH_CHILDREN:Lkr/toxicity/model/api/bone/BoneTags;
+     116: aastore
+     117: invokestatic  #679                // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate.tag:([Lkr/toxicity/model/api/bone/BoneTag;)Lkr/toxicity/model/api/util/function/BonePredicate$Builder;
+     120: invokeinterface #711,  1          // InterfaceMethod kr/toxicity/model/api/util/function/BonePredicate$Builder.withChildren:()Lkr/toxicity/model/api/util/function/BonePredicate;
+     125: putstatic     #132                // Field HEAD_WITH_CHILDREN_PREDICATE:Lkr/toxicity/model/api/util/function/BonePredicate;
+     128: return
+}
+Compiled from "EntityHideOption.java"
+public final class kr.toxicity.model.api.tracker.EntityHideOption extends java.lang.Record {
+  private final boolean equipment;
+
+  private final boolean fire;
+
+  private final boolean visibility;
+
+  private final boolean glowing;
+
+  public static final kr.toxicity.model.api.tracker.EntityHideOption DEFAULT;
+
+  public static final kr.toxicity.model.api.tracker.EntityHideOption FALSE;
+
+  public kr.toxicity.model.api.tracker.EntityHideOption(boolean, boolean, boolean, boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #7                  // Field equipment:Z
+       9: aload_0
+      10: iload_2
+      11: putfield      #13                 // Field fire:Z
+      14: aload_0
+      15: iload_3
+      16: putfield      #16                 // Field visibility:Z
+      19: aload_0
+      20: iload         4
+      22: putfield      #19                 // Field glowing:Z
+      25: return
+
+  public static kr.toxicity.model.api.tracker.EntityHideOption composite(java.util.stream.Stream<kr.toxicity.model.api.tracker.EntityHideOption>);
+    Code:
+       0: invokestatic  #22                 // Method builder:()Lkr/toxicity/model/api/tracker/EntityHideOption$Builder;
+       3: aload_0
+       4: invokevirtual #26                 // Method kr/toxicity/model/api/tracker/EntityHideOption$Builder.composite:(Ljava/util/stream/Stream;)Lkr/toxicity/model/api/tracker/EntityHideOption$Builder;
+       7: invokevirtual #32                 // Method kr/toxicity/model/api/tracker/EntityHideOption$Builder.build:()Lkr/toxicity/model/api/tracker/EntityHideOption;
+      10: areturn
+
+  public static kr.toxicity.model.api.tracker.EntityHideOption deserialize(com.google.gson.JsonArray);
+    Code:
+       0: new           #8                  // class kr/toxicity/model/api/tracker/EntityHideOption
+       3: dup
+       4: aload_0
+       5: iconst_0
+       6: invokevirtual #36                 // Method com/google/gson/JsonArray.get:(I)Lcom/google/gson/JsonElement;
+       9: invokevirtual #42                 // Method com/google/gson/JsonElement.getAsBoolean:()Z
+      12: aload_0
+      13: iconst_1
+      14: invokevirtual #36                 // Method com/google/gson/JsonArray.get:(I)Lcom/google/gson/JsonElement;
+      17: invokevirtual #42                 // Method com/google/gson/JsonElement.getAsBoolean:()Z
+      20: aload_0
+      21: iconst_2
+      22: invokevirtual #36                 // Method com/google/gson/JsonArray.get:(I)Lcom/google/gson/JsonElement;
+      25: invokevirtual #42                 // Method com/google/gson/JsonElement.getAsBoolean:()Z
+      28: aload_0
+      29: iconst_3
+      30: invokevirtual #36                 // Method com/google/gson/JsonArray.get:(I)Lcom/google/gson/JsonElement;
+      33: invokevirtual #42                 // Method com/google/gson/JsonElement.getAsBoolean:()Z
+      36: invokespecial #48                 // Method "<init>":(ZZZZ)V
+      39: areturn
+
+  public com.google.gson.JsonArray serialize();
+    Code:
+       0: new           #37                 // class com/google/gson/JsonArray
+       3: dup
+       4: iconst_4
+       5: invokespecial #51                 // Method com/google/gson/JsonArray."<init>":(I)V
+       8: astore_1
+       9: aload_1
+      10: aload_0
+      11: getfield      #7                  // Field equipment:Z
+      14: invokestatic  #54                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      17: invokevirtual #60                 // Method com/google/gson/JsonArray.add:(Ljava/lang/Boolean;)V
+      20: aload_1
+      21: aload_0
+      22: getfield      #13                 // Field fire:Z
+      25: invokestatic  #54                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      28: invokevirtual #60                 // Method com/google/gson/JsonArray.add:(Ljava/lang/Boolean;)V
+      31: aload_1
+      32: aload_0
+      33: getfield      #16                 // Field visibility:Z
+      36: invokestatic  #54                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      39: invokevirtual #60                 // Method com/google/gson/JsonArray.add:(Ljava/lang/Boolean;)V
+      42: aload_1
+      43: aload_0
+      44: getfield      #19                 // Field glowing:Z
+      47: invokestatic  #54                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      50: invokevirtual #60                 // Method com/google/gson/JsonArray.add:(Ljava/lang/Boolean;)V
+      53: aload_1
+      54: areturn
+
+  public static kr.toxicity.model.api.tracker.EntityHideOption$Builder builder();
+    Code:
+       0: new           #27                 // class kr/toxicity/model/api/tracker/EntityHideOption$Builder
+       3: dup
+       4: invokespecial #64                 // Method kr/toxicity/model/api/tracker/EntityHideOption$Builder."<init>":()V
+       7: areturn
+
+  public final java.lang.String toString();
+    Code:
+       0: aload_0
+       1: invokedynamic #65,  0             // InvokeDynamic #0:toString:(Lkr/toxicity/model/api/tracker/EntityHideOption;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #69,  0             // InvokeDynamic #0:hashCode:(Lkr/toxicity/model/api/tracker/EntityHideOption;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #73,  0             // InvokeDynamic #0:equals:(Lkr/toxicity/model/api/tracker/EntityHideOption;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public boolean equipment();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field equipment:Z
+       4: ireturn
+
+  public boolean fire();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field fire:Z
+       4: ireturn
+
+  public boolean visibility();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field visibility:Z
+       4: ireturn
+
+  public boolean glowing();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field glowing:Z
+       4: ireturn
+
+  static {};
+    Code:
+       0: new           #8                  // class kr/toxicity/model/api/tracker/EntityHideOption
+       3: dup
+       4: iconst_1
+       5: iconst_1
+       6: iconst_1
+       7: iconst_1
+       8: invokespecial #48                 // Method "<init>":(ZZZZ)V
+      11: putstatic     #77                 // Field DEFAULT:Lkr/toxicity/model/api/tracker/EntityHideOption;
+      14: invokestatic  #22                 // Method builder:()Lkr/toxicity/model/api/tracker/EntityHideOption$Builder;
+      17: invokevirtual #32                 // Method kr/toxicity/model/api/tracker/EntityHideOption$Builder.build:()Lkr/toxicity/model/api/tracker/EntityHideOption;
+      20: putstatic     #81                 // Field FALSE:Lkr/toxicity/model/api/tracker/EntityHideOption;
+      23: return
+}
