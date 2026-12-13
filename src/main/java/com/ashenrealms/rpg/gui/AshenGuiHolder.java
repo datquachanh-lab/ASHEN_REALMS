@@ -11,6 +11,7 @@ public final class AshenGuiHolder implements InventoryHolder {
 
     public enum GuiType {
         RACE_SELECTION,
+        GENDER_SELECTION,
         CLASS_SELECTION,
         BLACKSMITH
     }

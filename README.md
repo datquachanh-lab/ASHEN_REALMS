@@ -1,5 +1,7 @@
 # ASHEN REALMS: THE ETERNAL TOWER
 
+**[Đọc tiến độ và bằng chứng kiểm thử ngày 13/12/2026](PROJECT_REVIEW.md)** · Nhánh rà soát R4 HD. Bản Maven tắt R4 theo mặc định. Bản thử xử lý trùng ô Split01 nằm riêng trong [hồ sơ thử nghiệm](review/r4-hd/split01/QA.md).
+
 Dự án Minecraft MMORPG – High Fantasy – Soulslike chạy trên **Paper 1.21.4**, sử dụng **Java 21**, **Apache Maven 3.10.2**, **SQLite** và plugin lõi **AshenRPG**.
 
 > Tài liệu thiết kế tổng thể gốc: [MASTER_BLUEPRINT.md](MASTER_BLUEPRINT.md) (không chỉnh sửa trực tiếp khi triển khai code).

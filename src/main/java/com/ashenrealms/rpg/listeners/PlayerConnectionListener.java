@@ -145,6 +145,7 @@ public final class PlayerConnectionListener implements Listener {
                         }
 
                         String raceName = data.getRace().getDisplayName();
+                        if (plugin.getAppearance() != null) plugin.getAppearance().loaded(online, false);
                         String className = data.hasPlayerClass()
                                 ? data.getPlayerClass().getDisplayName()
                                 : "Chưa chọn";

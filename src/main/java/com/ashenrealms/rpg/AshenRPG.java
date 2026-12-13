@@ -24,6 +24,7 @@ import com.ashenrealms.rpg.database.ResourceRepository;
 import com.ashenrealms.rpg.database.ShutdownResult;
 import com.ashenrealms.rpg.gui.BlacksmithGui;
 import com.ashenrealms.rpg.gui.GuiManager;
+import com.ashenrealms.rpg.appearance.R4Appearance;
 import com.ashenrealms.rpg.items.EquipmentManager;
 import com.ashenrealms.rpg.items.EquipmentStatProvider;
 import com.ashenrealms.rpg.items.ItemConfigLoader;
@@ -65,6 +66,9 @@ public final class AshenRPG extends JavaPlugin {
     private StatManager statManager;
     private ResourceManager resourceManager;
     private GuiManager guiManager;
+    private R4Appearance appearance;
+
+    public R4Appearance getAppearance() { return appearance; }
     private ItemRegistry itemRegistry;
     private EquipmentManager equipmentManager;
     private ItemInstanceRepository itemRepository;
@@ -238,6 +242,7 @@ public final class AshenRPG extends JavaPlugin {
 
         registerListeners();
         registerCommands();
+        appearance = R4Appearance.start(this);
 
         long dirtySaveTicks = statConfig.getDirtySaveIntervalSeconds() * 20L;
         getServer().getScheduler().runTaskTimer(
@@ -263,6 +268,11 @@ public final class AshenRPG extends JavaPlugin {
         String pluginVersion = getPluginMeta().getVersion();
 
         getLogger().info("Disabling " + pluginName + " v" + pluginVersion + "...");
+        try {
+            if (appearance != null) appearance.close();
+        } catch (RuntimeException error) {
+            getLogger().log(Level.WARNING, "R4 shutdown failed", error);
+        }
 
         try {
             if (durabilityExtensionHandle != null) durabilityExtensionHandle.close();

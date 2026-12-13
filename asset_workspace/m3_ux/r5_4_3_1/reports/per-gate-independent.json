@@ -1,0 +1,414 @@
+{
+  "candidate_sha256": "26EBEB84831FCAD2CEAA8A78E52136D281E541FA2AB8A9981A98B8487EA175B1",
+  "independent_build": "reports/independent-execution/20261208-115419-890455/regression.log",
+  "independent_unit_tests": 207,
+  "reviewed_utc": "2026-12-08T04:59:46.507180+00:00",
+  "findings": {
+    "R543-RES-01": {
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "Admission propagates the BetterModel boolean and failures preserve/recover state. Required client evidence: A06-13 NO_FINAL_RESULT, A06-14 NO_FINAL_RESULT, RES01-T03 NO_FINAL_RESULT, A06-17 NO_FINAL_RESULT, A06-16 NO_FINAL_RESULT, A06-18 NO_FINAL_RESULT, A06-15 NO_FINAL_RESULT, RES01-T08 NO_FINAL_RESULT."
+    },
+    "R543-RES-02": {
+      "independent_verdict": "PASS",
+      "justification": "All priority pairs, duplicate policy, unknown/missing clips, bounded durations and finite/infinite defeat were independently exercised."
+    },
+    "R543-RES-03": {
+      "independent_verdict": "PASS",
+      "justification": "Synchronized completion mailbox, owner-thread-only mutation, generation invalidation and two completion/timeout orderings passed adversarial JUnit tests. Callbacks do not submit Bukkit tasks."
+    },
+    "R543-RES-04": {
+      "independent_verdict": "FAIL",
+      "justification": "Actual case-insensitive duplicate and pure registration/cleanup failure fixtures preserve one-to-one indexes."
+    },
+    "R543-RES-05": {
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "Automatic stress: RES05-AUTOMATIC_STRESS NO_FINAL_RESULT. Distinct quit/relog, respawn and restoration evidence is still required."
+    },
+    "R543-RES-06": {
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "Shared and whole registry fixture status: RES06-ENTITY_CLEANUP NO_FINAL_RESULT, RES06-SHARED_REGISTRY NO_FINAL_RESULT."
+    },
+    "R543-RES-07": {
+      "independent_verdict": "PASS",
+      "justification": "Diagnostic-builder tests check per-tracker identity, generation, missing bones, independent clips and ownership. Requested entity settings are separated from submitted tracker settings and actual viewer selfHide."
+    }
+  },
+  "gates": [
+    {
+      "original_id": "G01",
+      "requirement": "CENTRALIZED_ANIMATION_ARBITRATION",
+      "source_evidence": "AnimationController.requestOverride / applyTrackerLocomotion",
+      "regression_test_ids": "priorityPairs",
+      "runtime_evidence": [],
+      "observed_result": "One controller arbitrates requests and movement for each registered tracker.",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "One controller arbitrates requests and movement for each registered tracker."
+    },
+    {
+      "original_id": "G02",
+      "requirement": "OVERRIDE_PRIORITY_ENFORCEMENT",
+      "source_evidence": "AnimationController.CLIP_PRIORITY",
+      "regression_test_ids": "priorityPairs",
+      "runtime_evidence": [],
+      "observed_result": "All 144 ordered pairs followed the independently encoded tier ordering.",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "All 144 ordered pairs followed the independently encoded tier ordering."
+    },
+    {
+      "original_id": "G03",
+      "requirement": "DUPLICATE_ANIMATION_POLICY",
+      "source_evidence": "AnimationController.requestOverride",
+      "regression_test_ids": "duplicateBursts",
+      "runtime_evidence": [],
+      "observed_result": "RES02-T01 NO_FINAL_RESULT",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "Two 128-request bursts left the deadline, generation and number of backend starts unchanged."
+    },
+    {
+      "original_id": "G04",
+      "requirement": "PLAYBACK_GENERATION_OWNERSHIP",
+      "source_evidence": "AnimationController.Completion / retireTicket",
+      "regression_test_ids": "staleSameNameCannotCompleteReplay",
+      "runtime_evidence": [],
+      "observed_result": "Retired same-name ticket cannot clear a later generation.",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "Retired same-name ticket cannot clear a later generation."
+    },
+    {
+      "original_id": "G05",
+      "requirement": "CALLBACK_THREAD_CONTEXT",
+      "source_evidence": "AnimationController.signal / drainCompletions",
+      "regression_test_ids": "concurrentWorkerTransferAndDuplicateSignal",
+      "runtime_evidence": [],
+      "observed_result": "A deterministic eight-worker barrier produced 128 signals and one owner-thread completion.",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "A deterministic eight-worker barrier produced 128 signals and one owner-thread completion."
+    },
+    {
+      "original_id": "G06",
+      "requirement": "STALE_CALLBACK_REJECTION",
+      "source_evidence": "AnimationController.handleMainThreadCallback",
+      "regression_test_ids": "closureReplacementAndMultipleIndependentTrackers",
+      "runtime_evidence": [],
+      "observed_result": "Stale identity, generation and clip guard the completion boundary.",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "Stale identity, generation and clip guard the completion boundary."
+    },
+    {
+      "original_id": "G07",
+      "requirement": "TRACKER_IDENTITY",
+      "source_evidence": "AnimationController.trackerStates",
+      "regression_test_ids": "testTrackerLifecycleAndStressCycles",
+      "runtime_evidence": [],
+      "observed_result": "RES05-AUTOMATIC_STRESS NO_FINAL_RESULT",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "IdentityHashMap stores exact tracker objects and fresh monotonic generations."
+    },
+    {
+      "original_id": "G08",
+      "requirement": "CLOSED_TRACKER_STATE_CLEANUP",
+      "source_evidence": "AshenR5SandboxHarness.finishClose",
+      "regression_test_ids": "testTrackerLifecycleAndStressCycles",
+      "runtime_evidence": [],
+      "observed_result": "RES05-AUTOMATIC_STRESS NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "The installed close listener must remove all 100 trackers without an explicit controller removal in the stress loop."
+    },
+    {
+      "original_id": "G09",
+      "requirement": "TRACKER_REPLACEMENT_RESTORATION",
+      "source_evidence": "AshenR5SandboxHarness.initializeTracker / recomputeVisibility",
+      "regression_test_ids": "trackerRecords",
+      "runtime_evidence": [],
+      "observed_result": "A06-20 NO_FINAL_RESULT",
+      "remaining_limitation": "Explicit replacement with a helmet and enabled owner-only selfhide requires a directly observed restoration.",
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "Replacement reinstalls controller state and submits the current visibility plan."
+    },
+    {
+      "original_id": "G10",
+      "requirement": "STRICT_CLEANUP_OWNERSHIP",
+      "source_evidence": "AshenR5SandboxHarness.closeOwnedTracker / disposeEntity",
+      "regression_test_ids": "cleanupFailureRetainsOnlyFailedEntity_RES04_T08_RES06_T09",
+      "runtime_evidence": [],
+      "observed_result": "RES06-ENTITY_CLEANUP NO_FINAL_RESULT, RES06-SHARED_REGISTRY NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Whole-entity disposal and a surviving unrelated tracker in the same registry are independently necessary."
+    },
+    {
+      "original_id": "G11",
+      "requirement": "UNOWNED_ENTITY_PRESERVATION",
+      "source_evidence": "AshenR5SandboxHarness.cleanupOwnedNpcs",
+      "regression_test_ids": "testStrictScopedCleanupIsolation",
+      "runtime_evidence": [],
+      "observed_result": "RES06-ENTITY_CLEANUP NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Exact unowned fixture UUIDs and the foreign entity tracker survive scoped cleanup."
+    },
+    {
+      "original_id": "G12",
+      "requirement": "EQUIPMENT_SLOT_EXCLUSIVITY",
+      "source_evidence": "EquipmentLoadout.equip",
+      "regression_test_ids": "swapAndRecompose",
+      "runtime_evidence": [],
+      "observed_result": "VIS_HELMET_T1_FRONT NO_FINAL_RESULT, VIS_HELMET_T7_FRONT NO_FINAL_RESULT",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "Both swap directions, repeat equips and equip-all preserve one helmet slot."
+    },
+    {
+      "original_id": "G13",
+      "requirement": "HELMET_VISIBILITY_INVARIANT",
+      "source_evidence": "VisibilityComposer.compose",
+      "regression_test_ids": "swapAndRecompose",
+      "runtime_evidence": [],
+      "observed_result": "VIS_HELMET_T1_FRONT NO_FINAL_RESULT, VIS_HELMET_T7_FRONT NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Source bone masks and the two front images show the individual helmet configurations."
+    },
+    {
+      "original_id": "G14",
+      "requirement": "HAIR_RESTORATION",
+      "source_evidence": "VisibilityComposer.compose",
+      "regression_test_ids": "removingHiddenHelmetRestoresAllHairOnlyAfterDebugHideEnds",
+      "runtime_evidence": [],
+      "observed_result": "VIS_HELMET_REMOVED NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "The unequip fixture and comparison view restore the bare hair silhouette."
+    },
+    {
+      "original_id": "G15",
+      "requirement": "CAMERA_EQUIPMENT_COMPOSITION",
+      "source_evidence": "AshenR5SandboxHarness.recomputeVisibility",
+      "regression_test_ids": "swapAndRecompose",
+      "runtime_evidence": [],
+      "observed_result": "CAMERA_COMPOSITION NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Owner whole-tracker selfhide composes with the submitted head plan and preserves T7."
+    },
+    {
+      "original_id": "G16",
+      "requirement": "VIEWER_VISIBILITY_ISOLATION",
+      "source_evidence": "AshenR5SandboxHarness.setSelfHide",
+      "regression_test_ids": "swapAndRecompose",
+      "runtime_evidence": [],
+      "observed_result": "CAMERA_COMPOSITION NO_FINAL_RESULT",
+      "remaining_limitation": "Independent second-viewer behavior remains unobserved.",
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "Single-client selfhide was sampled through BetterModel isHide."
+    },
+    {
+      "original_id": "G17",
+      "requirement": "FIRST_PERSON_LIMITATION",
+      "source_evidence": "AshenR5SandboxHarness.setSelfHide / handleCam",
+      "regression_test_ids": "swapAndRecompose",
+      "runtime_evidence": [],
+      "observed_result": "CAMERA_COMPOSITION NO_FINAL_RESULT",
+      "remaining_limitation": "No independent per-viewer head-bone visibility or Vanilla F5 notification established.",
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "The tested mitigations offer whole-tracker viewer hiding and entity-scoped head hiding."
+    },
+    {
+      "original_id": "G18",
+      "requirement": "ACTUAL_FORWARD_WALK",
+      "source_evidence": "AnimationController.stepLocomotionSample / requestOverride",
+      "regression_test_ids": "testLocomotionTransitionsAndHysteresis",
+      "runtime_evidence": [],
+      "observed_result": "A06-01 NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Requires the specified physical input, controller state and sampled backend motion in order."
+    },
+    {
+      "original_id": "G19",
+      "requirement": "ACTUAL_SNEAK_MOVEMENT",
+      "source_evidence": "AnimationController.stepLocomotionSample / requestOverride",
+      "regression_test_ids": "testLocomotionTransitionsAndHysteresis",
+      "runtime_evidence": [],
+      "observed_result": "A06-10 NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Requires the specified physical input, controller state and sampled backend motion in order."
+    },
+    {
+      "original_id": "G20",
+      "requirement": "WALK_SKILL_INTERRUPTION_POLICY",
+      "source_evidence": "AnimationController.stepLocomotionSample / requestOverride",
+      "regression_test_ids": "testLocomotionTransitionsAndHysteresis",
+      "runtime_evidence": [],
+      "observed_result": "A06-13 NO_FINAL_RESULT, A06-15 NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Requires the specified physical input, controller state and sampled backend motion in order."
+    },
+    {
+      "original_id": "G21",
+      "requirement": "RUN_SKILL_INTERRUPTION_POLICY",
+      "source_evidence": "AnimationController.stepLocomotionSample / requestOverride",
+      "regression_test_ids": "testLocomotionTransitionsAndHysteresis",
+      "runtime_evidence": [],
+      "observed_result": "A06-14 NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Requires the specified physical input, controller state and sampled backend motion in order."
+    },
+    {
+      "original_id": "G22",
+      "requirement": "AIRBORNE_TRANSITIONS",
+      "source_evidence": "AnimationController.stepLocomotionSample / requestOverride",
+      "regression_test_ids": "testLocomotionTransitionsAndHysteresis",
+      "runtime_evidence": [],
+      "observed_result": "A06-07 NO_FINAL_RESULT, A06-08 NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Requires the specified physical input, controller state and sampled backend motion in order."
+    },
+    {
+      "original_id": "G23",
+      "requirement": "TURN_BEHAVIOR",
+      "source_evidence": "AnimationController.stepLocomotionSample / requestOverride",
+      "regression_test_ids": "stationaryYawAndWorldSuppression",
+      "runtime_evidence": [],
+      "observed_result": "A06-12 NO_FINAL_RESULT",
+      "remaining_limitation": "See individual raw case outcomes.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Requires the specified physical input, controller state and sampled backend motion in order."
+    },
+    {
+      "original_id": "G24",
+      "requirement": "LIFECYCLE_CANCELLATION",
+      "source_evidence": "AshenR5SandboxHarness.onQuit / onRespawn",
+      "regression_test_ids": "disableDropsQueuedAndLateSignals",
+      "runtime_evidence": [],
+      "observed_result": "RES05-AUTOMATIC_STRESS NO_FINAL_RESULT",
+      "remaining_limitation": "Real quit/relog and respawn lifecycle coverage must be established separately.",
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "Per-tracker retirement and cancellation passed."
+    },
+    {
+      "original_id": "G25",
+      "requirement": "SHUTDOWN_CLEANUP",
+      "source_evidence": "AshenR5SandboxHarness.onDisable / runCleanup",
+      "regression_test_ids": "disableDropsQueuedAndLateSignals",
+      "runtime_evidence": [],
+      "observed_result": "Disabling rejects new callbacks and cleanup continues after individual failures.",
+      "remaining_limitation": "Final shutdown evidence belongs in the runtime log. Explicit pending-close review is required after backend failure.",
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "Disabling rejects new callbacks and cleanup continues after individual failures."
+    },
+    {
+      "original_id": "G26",
+      "requirement": "MULTIPLAYER_SYNCHRONIZATION",
+      "source_evidence": "AshenR5SandboxHarness.setSelfHide",
+      "regression_test_ids": "None",
+      "runtime_evidence": [],
+      "observed_result": "Only one authorized client was observed.",
+      "remaining_limitation": "",
+      "independent_verdict": "PENDING",
+      "justification": "Only one authorized client was observed."
+    },
+    {
+      "original_id": "G27",
+      "requirement": "AUTOMATED_TEST_SUITE",
+      "source_evidence": "reports/independent-execution/20261208-115419-890455/regression.log",
+      "regression_test_ids": "204 JUnit executions",
+      "runtime_evidence": [],
+      "observed_result": "Independent Java 21 build and 204 executable cases passed.",
+      "remaining_limitation": "JUnit coverage alone does not execute all required real Bukkit lifecycle entry points.",
+      "independent_verdict": "PARTIAL_PASS",
+      "justification": "Independent Java 21 build and 204 executable cases passed."
+    },
+    {
+      "original_id": "G28",
+      "requirement": "RESOURCE_PACK_REGRESSION",
+      "source_evidence": "manifests/R5_4_3_1_ARTISTIC_PRESERVATION_MANIFEST.json",
+      "regression_test_ids": "independent-execution/protection-check.json",
+      "runtime_evidence": [],
+      "observed_result": "VIS_FRONT_FACE NO_FINAL_RESULT",
+      "remaining_limitation": "",
+      "independent_verdict": "PASS",
+      "justification": "Client resource log and unchanged pack digest support reuse."
+    },
+    {
+      "original_id": "G29",
+      "requirement": "PERFORMANCE_NON_REGRESSION",
+      "source_evidence": "scripts/r5431_performance.py",
+      "regression_test_ids": "None",
+      "runtime_evidence": [
+        "manifests/R5_4_3_1_PERFORMANCE_METRICS.json"
+      ],
+      "observed_result": "See exact windows with tracker counts, sample sizes, and run times.",
+      "remaining_limitation": "Full matched repetitions and client and server timing distributions are needed.",
+      "independent_verdict": "INCONCLUSIVE",
+      "justification": "Previous candidate measurements include one complete comparator repetition."
+    },
+    {
+      "original_id": "G30",
+      "requirement": "ARTISTIC_ASSET_PRESERVATION",
+      "source_evidence": "manifests/R5_4_3_1_ARTISTIC_PRESERVATION_MANIFEST.json",
+      "regression_test_ids": "independent-execution/protection-check.json",
+      "runtime_evidence": [],
+      "observed_result": "VIS_FRONT_FACE NO_FINAL_RESULT, VIS_THREE_QUARTER_FACE NO_FINAL_RESULT, VIS_RIGHT_SIDE NO_FINAL_RESULT, VIS_BACK_HAIR NO_FINAL_RESULT, VIS_FULLBODY_FRONT NO_FINAL_RESULT, VIS_HELMET_T1_FRONT NO_FINAL_RESULT, VIS_HELMET_T7_FRONT NO_FINAL_RESULT, VIS_HELMET_REMOVED NO_FINAL_RESULT",
+      "remaining_limitation": "HUD toast overlays some upper-right pixels.",
+      "independent_verdict": "VERIFIED",
+      "justification": "Five protected source files and reused pack match. Eight inspected view pairs preserve the rendered character."
+    },
+    {
+      "original_id": "G31",
+      "requirement": "HISTORICAL_ARTIFACT_PRESERVATION",
+      "source_evidence": "reports/independent-execution/protection-check.json",
+      "regression_test_ids": "435 protected files",
+      "runtime_evidence": [],
+      "observed_result": "Tracked historical asset tree had an empty diff from 3381a9e. All monitored file hashes matched.",
+      "remaining_limitation": "",
+      "independent_verdict": "VERIFIED",
+      "justification": "Tracked historical asset tree had an empty diff from 3381a9e. All monitored file hashes matched."
+    },
+    {
+      "original_id": "G32",
+      "requirement": "PROTECTED_PRODUCTION_BASELINE",
+      "source_evidence": "reports/independent-execution/protection-check.json",
+      "regression_test_ids": "435 protected files",
+      "runtime_evidence": [],
+      "observed_result": "Candidate JAR, live JAR and database matched the provided expected hashes.",
+      "remaining_limitation": "",
+      "independent_verdict": "VERIFIED",
+      "justification": "Candidate JAR, live JAR and database matched the provided expected hashes."
+    },
+    {
+      "original_id": "G33",
+      "requirement": "OWNER_ARTISTIC_ACCEPTANCE",
+      "source_evidence": "Owner instruction",
+      "regression_test_ids": "None",
+      "runtime_evidence": [],
+      "observed_result": "Owner artistic acceptance remains pending.",
+      "remaining_limitation": "",
+      "independent_verdict": "PENDING",
+      "justification": "Owner artistic acceptance remains pending."
+    },
+    {
+      "original_id": "G34",
+      "requirement": "OWNER_PRODUCTION_AUTHORIZATION",
+      "source_evidence": "Owner instruction",
+      "regression_test_ids": "None",
+      "runtime_evidence": [],
+      "observed_result": "Owner has withheld production authorization.",
+      "remaining_limitation": "",
+      "independent_verdict": "NOT_AUTHORIZED",
+      "justification": "Owner has withheld production authorization."
+    }
+  ]
+}

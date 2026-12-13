@@ -65,6 +65,7 @@ public final class GuiListener implements Listener {
 
         switch (holder.getGuiType()) {
             case RACE_SELECTION -> guiManager.handleRaceClick(player, rawSlot, event.getCurrentItem());
+            case GENDER_SELECTION -> guiManager.handleGenderClick(player, rawSlot, event.getCurrentItem());
             case CLASS_SELECTION -> guiManager.handleClassClick(player, rawSlot, event.getCurrentItem());
         }
     }

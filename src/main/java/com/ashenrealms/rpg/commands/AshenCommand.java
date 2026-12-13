@@ -132,6 +132,14 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         return switch (sub) {
             case "profile" -> handleProfile(sender);
             case "race" -> handleRace(sender);
+            case "gender" -> {
+                if (plugin == null || plugin.getAppearance() == null) {
+                    sender.sendMessage(MessageUtils.warn("Ngoại hình R4 chưa bật trên máy chủ này."));
+                } else if (sender instanceof Player player && player.hasPermission(PERM_RACE)) {
+                    guiManager.openGenderSelection(player);
+                } else sender.sendMessage(MessageUtils.warn("Chỉ người chơi có quyền chọn tộc mới dùng được lệnh này."));
+                yield true;
+            }
             case "class" -> handleClass(sender);
             case "blacksmith" -> handleBlacksmith(sender);
             case "admin" -> handleAdmin(sender, Arrays.copyOfRange(args, 1, args.length));
@@ -186,6 +194,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
 
         CharacterData data = cached.get();
         sendFormattedProfile(player, data);
+        if (plugin != null && plugin.getAppearance() != null) {
+            player.sendMessage(MessageUtils.info("Giới tính: " + plugin.getAppearance().gender(player)
+                    .map(g -> g.label).orElse("Chưa chọn") + " • /ashen gender"));
+        }
         return true;
     }
 
@@ -378,6 +390,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                     }
                     if (Boolean.TRUE.equals(ok)) {
                         syncAndPersistAfterRace(target.uuid());
+                        if (plugin != null && plugin.getAppearance() != null) {
+                            Player online = plugin.getServer().getPlayer(target.uuid());
+                            if (online != null) plugin.getAppearance().loaded(online, false);
+                        }
                         sender.sendMessage(MessageUtils.success(
                                 "Đã cập nhật Race của " + target.name() + " thành " + race.getDisplayName()));
                     } else {
@@ -546,6 +562,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                         if (plugin != null) {
                             Player onlineTarget = Bukkit.getPlayer(target.uuid());
                             if (onlineTarget != null && onlineTarget.isOnline()) {
+                                if (plugin.getAppearance() != null) plugin.getAppearance().reset(onlineTarget);
                                 onlineTarget.closeInventory();
                             }
                         }
@@ -566,6 +583,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     ) {
         if (args.length == 1) {
             List<String> options = new ArrayList<>(List.of("profile", "race", "class", "blacksmith"));
+            if (plugin != null && plugin.getAppearance() != null) options.add("gender");
             if (sender.hasPermission(PERM_ADMIN)) {
                 options.add("admin");
             }
@@ -705,6 +723,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
 
     private void sendUsage(CommandSender sender) {
         sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile|race|class|blacksmith"
+                + (plugin != null && plugin.getAppearance() != null ? "|gender" : "")
                 + (sender.hasPermission(PERM_ADMIN) ? "|admin" : "") + ">"));
     }
 

@@ -1,0 +1,44 @@
+{
+  "scope": "R5.4.3.1 targeted isolated sandbox",
+  "stage": "Final sandbox review package assembled",
+  "workers": {
+    "runtime": "exclusive sandbox/client QA",
+    "auditor": "independent final review",
+    "ownership": "packaging and gate reconciliation"
+  },
+  "next": "Review open findings and evidence in the final closure matrix before any freeze decision.",
+  "initial_candidate_sha256": "EC183F141D8ECBA770F2F172278287F3B07A9DCC21031710E9D05255D478B2BB",
+  "runtime": "See client_qa/staging.jsonl, final_startup.log and baseline/runtime_preflight.json",
+  "open": [
+    "G08 PASS",
+    "G09 PASS",
+    "G10 PASS",
+    "G11 PASS",
+    "G13 PASS",
+    "G14 PASS",
+    "G15 PASS",
+    "G16 PARTIAL_PASS",
+    "G17 PARTIAL_PASS",
+    "G18 PASS",
+    "G19 PASS",
+    "G20 PASS",
+    "G21 PASS",
+    "G22 PASS",
+    "G23 PASS",
+    "G24 PASS",
+    "G25 PARTIAL_PASS",
+    "G26 PENDING",
+    "G27 PASS",
+    "G29 INCONCLUSIVE",
+    "G33 PENDING",
+    "G34 NOT_AUTHORIZED"
+  ],
+  "evidence": [
+    "manifests/R5_4_3_1_FINAL_AUDIT_REPORT.json",
+    "reports/per-gate-independent.json",
+    "client_qa/staging.jsonl"
+  ],
+  "final_sha256": "26EBEB84831FCAD2CEAA8A78E52136D281E541FA2AB8A9981A98B8487EA175B1",
+  "technical_readiness": "NOT_READY",
+  "client_failures": []
+}

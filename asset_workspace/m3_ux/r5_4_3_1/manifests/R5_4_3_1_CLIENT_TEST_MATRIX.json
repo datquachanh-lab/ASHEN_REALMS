@@ -1,0 +1,762 @@
+{
+  "artifact_sha256": "26EBEB84831FCAD2CEAA8A78E52136D281E541FA2AB8A9981A98B8487EA175B1",
+  "staged": {
+    "previous": "5BBB8140F915ED6525B77A06FB8FACD08B47A53177C65778440019CC68892840",
+    "serverPid": 25332,
+    "staged": "26EBEB84831FCAD2CEAA8A78E52136D281E541FA2AB8A9981A98B8487EA175B1",
+    "utc": "2026-12-08T04:59:42.3485261Z"
+  },
+  "semantics": "Latest recorded case attempt on this artifact. Older attempts remain indexed. Independent review can downgrade a runner verdict.",
+  "locomotion_counts": {
+    "PASS": 22
+  },
+  "cases": [
+    {
+      "id": "A06-01",
+      "requirement": "Idle → W walk → Idle.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-01/result.json",
+      "original_frames": 14,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-01/result.json",
+          "original_frames": 14
+        }
+      ]
+    },
+    {
+      "id": "A06-02",
+      "requirement": "A strafe.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-02/result.json",
+      "original_frames": 5,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-02/result.json",
+          "original_frames": 5
+        }
+      ]
+    },
+    {
+      "id": "A06-03",
+      "requirement": "D strafe.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-03/result.json",
+      "original_frames": 5,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-03/result.json",
+          "original_frames": 5
+        }
+      ]
+    },
+    {
+      "id": "A06-04",
+      "requirement": "S backward walk.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-04/result.json",
+      "original_frames": 5,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-04/result.json",
+          "original_frames": 5
+        }
+      ]
+    },
+    {
+      "id": "A06-05",
+      "requirement": "Walk → Sprint → Walk.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-05/result.json",
+      "original_frames": 17,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-05/result.json",
+          "original_frames": 17
+        }
+      ]
+    },
+    {
+      "id": "A06-06",
+      "requirement": "Sprint → Idle.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-06/result.json",
+      "original_frames": 10,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-06/result.json",
+          "original_frames": 10
+        }
+      ]
+    },
+    {
+      "id": "A06-07",
+      "requirement": "Jump → Fall → Landing → Idle.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-07/result.json",
+      "original_frames": 9,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-07/result.json",
+          "original_frames": 9
+        }
+      ]
+    },
+    {
+      "id": "A06-08",
+      "requirement": "Jump while moving → Fall → Landing → Walk.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-08/result.json",
+      "original_frames": 14,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-08/result.json",
+          "original_frames": 14
+        }
+      ]
+    },
+    {
+      "id": "A06-09",
+      "requirement": "Stationary Sneak.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-09/result.json",
+      "original_frames": 5,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-09/result.json",
+          "original_frames": 5
+        }
+      ]
+    },
+    {
+      "id": "A06-10",
+      "requirement": "Sneak while moving with confirmed displacement.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-10/result.json",
+      "original_frames": 6,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-10/result.json",
+          "original_frames": 6
+        }
+      ]
+    },
+    {
+      "id": "A06-11",
+      "requirement": "Sneak → Walk.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-11/result.json",
+      "original_frames": 10,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-11/result.json",
+          "original_frames": 10
+        }
+      ]
+    },
+    {
+      "id": "A06-12",
+      "requirement": "Turn in place with verified yaw changes.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-12/result.json",
+      "original_frames": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120001/A06-12/result.json",
+          "original_frames": 4
+        },
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-12/result.json",
+          "original_frames": 4
+        }
+      ]
+    },
+    {
+      "id": "A06-13",
+      "requirement": "RPG Skill while actually walking.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-13/result.json",
+      "original_frames": 9,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-13/result.json",
+          "original_frames": 9
+        }
+      ]
+    },
+    {
+      "id": "A06-14",
+      "requirement": "RPG Skill while actually sprinting.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-14/result.json",
+      "original_frames": 10,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-14/result.json",
+          "original_frames": 10
+        }
+      ]
+    },
+    {
+      "id": "A06-15",
+      "requirement": "Skill completion while movement continues.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-15/result.json",
+      "original_frames": 16,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-15/result.json",
+          "original_frames": 16
+        }
+      ]
+    },
+    {
+      "id": "A06-16",
+      "requirement": "Dash animation while moving.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-16/result.json",
+      "original_frames": 9,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-16/result.json",
+          "original_frames": 9
+        }
+      ]
+    },
+    {
+      "id": "A06-17",
+      "requirement": "Equipment interaction while moving.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-17/result.json",
+      "original_frames": 9,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-17/result.json",
+          "original_frames": 9
+        }
+      ]
+    },
+    {
+      "id": "A06-18",
+      "requirement": "Defeat while locomotion input continues.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-18/result.json",
+      "original_frames": 9,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-18/result.json",
+          "original_frames": 9
+        }
+      ]
+    },
+    {
+      "id": "A06-19",
+      "requirement": "Explicitly stop Defeat and restore appropriate locomotion.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-19/result.json",
+      "original_frames": 14,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-19/result.json",
+          "original_frames": 14
+        }
+      ]
+    },
+    {
+      "id": "A06-20",
+      "requirement": "Tracker replacement while moving.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-20/result.json",
+      "original_frames": 12,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-20/result.json",
+          "original_frames": 12
+        }
+      ]
+    },
+    {
+      "id": "A06-21",
+      "requirement": "Teleport does not cause false sustained Walk or Run.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-21/result.json",
+      "original_frames": 12,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-21/result.json",
+          "original_frames": 12
+        }
+      ]
+    },
+    {
+      "id": "A06-22",
+      "requirement": "World transition does not preserve stale motion state.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/A06-22/result.json",
+      "original_frames": 12,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120001/A06-22/result.json",
+          "original_frames": 11
+        },
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/A06-22/result.json",
+          "original_frames": 12
+        }
+      ]
+    },
+    {
+      "id": "RES01-T03",
+      "requirement": "Equip Interaction while idle.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/RES01-T03/result.json",
+      "original_frames": 8,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/RES01-T03/result.json",
+          "original_frames": 8
+        }
+      ]
+    },
+    {
+      "id": "RES01-T08",
+      "requirement": "Invalid animation request does not corrupt current playback.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/RES01-T08/result.json",
+      "original_frames": 9,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/RES01-T08/result.json",
+          "original_frames": 9
+        }
+      ]
+    },
+    {
+      "id": "RES02-T01",
+      "requirement": "Duplicate active RPG Skill.",
+      "verdict": "PASS",
+      "failure_reason": "",
+      "evidence": "client_qa/run_20261208T120038/RES02-T01/result.json",
+      "original_frames": 12,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "failure_reason": "",
+          "evidence": "client_qa/run_20261208T120038/RES02-T01/result.json",
+          "original_frames": 12
+        }
+      ]
+    }
+  ],
+  "fixtures": {
+    "CAMERA_COMPOSITION": [
+      {
+        "id": "CAMERA_COMPOSITION",
+        "verdict": "PASS",
+        "assertions": {
+          "head debug state set": true,
+          "owner whole tracker hidden": true,
+          "mitigations cleared": true,
+          "T7 stayed equipped": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/CAMERA_COMPOSITION.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_CAMERA_OWNER_SELFHIDE.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "RES04-T02_T03_T10_T11": [
+      {
+        "id": "RES04-T02_T03_T10_T11",
+        "verdict": "PASS",
+        "assertions": {
+          "unique UUID recorded": true,
+          "duplicate specifically rejected": true,
+          "same UUID and world count": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/RES04-T02_T03_T10_T11.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_DUPLICATE_NPC_TAG.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "RES05-AUTOMATIC_STRESS": [
+      {
+        "id": "RES05-AUTOMATIC_STRESS",
+        "verdict": "PASS",
+        "assertions": {
+          "100 cycles": true,
+          "balanced managed count": true,
+          "100 handlers": true,
+          "100 actual close callbacks": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/RES05-AUTOMATIC_STRESS.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "RES06-ENTITY_CLEANUP": [
+      {
+        "id": "RES06-ENTITY_CLEANUP",
+        "verdict": "PASS",
+        "assertions": {
+          "owned entity removed": true,
+          "exact fixtures preserved": true,
+          "single owned entity removed": true,
+          "unowned tracker preserved": true,
+          "unowned state preserved": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/RES06-ENTITY_CLEANUP.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_SCOPED_CLEANUP.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "RES06-SHARED_REGISTRY": [
+      {
+        "id": "RES06-SHARED_REGISTRY",
+        "verdict": "FAIL",
+        "assertions": {
+          "shared registry present": false,
+          "foreign tracker untouched": false,
+          "only foreign tracker survives": false
+        },
+        "failure_reason": [
+          "shared registry present",
+          "foreign tracker untouched",
+          "only foreign tracker survives"
+        ],
+        "evidence": "client_qa/fixtures_20261208T120017/RES06-SHARED_REGISTRY.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_SHARED_REGISTRY.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      },
+      {
+        "id": "RES06-SHARED_REGISTRY",
+        "verdict": "PASS",
+        "assertions": {
+          "external model confirmed": true,
+          "two distinct ownership categories": true,
+          "only managed tracker hidden": true,
+          "exact borrowed tracker survives": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/shared_20261208T120024/results.json",
+        "frames": [
+          "client_qa/shared_20261208T120024/R5431_SHARED_SCOPED_CLEANUP.png",
+          "client_qa/shared_20261208T120024/console.jsonl"
+        ]
+      }
+    ],
+    "VIS_BACK_HAIR": [
+      {
+        "id": "VIS_BACK_HAIR",
+        "verdict": "PASS",
+        "assertions": {
+          "expected model present": true,
+          "foreground window captured": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/VIS_BACK_HAIR.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_BACK_HAIR.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "VIS_FRONT_FACE": [
+      {
+        "id": "VIS_FRONT_FACE",
+        "verdict": "PASS",
+        "assertions": {
+          "expected model present": true,
+          "foreground window captured": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/VIS_FRONT_FACE.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_FRONT_FACE.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "VIS_FULLBODY_FRONT": [
+      {
+        "id": "VIS_FULLBODY_FRONT",
+        "verdict": "PASS",
+        "assertions": {
+          "expected model present": true,
+          "foreground window captured": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/VIS_FULLBODY_FRONT.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_FULLBODY_FRONT.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "VIS_HELMET_REMOVED": [
+      {
+        "id": "VIS_HELMET_REMOVED",
+        "verdict": "PASS",
+        "assertions": {
+          "expected model present": true,
+          "foreground window captured": true,
+          "head slot consistent": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/VIS_HELMET_REMOVED.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_HELMET_REMOVED.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "VIS_HELMET_T1_FRONT": [
+      {
+        "id": "VIS_HELMET_T1_FRONT",
+        "verdict": "PASS",
+        "assertions": {
+          "expected model present": true,
+          "foreground window captured": true,
+          "head slot consistent": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/VIS_HELMET_T1_FRONT.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_HELMET_T1_FRONT.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "VIS_HELMET_T7_FRONT": [
+      {
+        "id": "VIS_HELMET_T7_FRONT",
+        "verdict": "PASS",
+        "assertions": {
+          "expected model present": true,
+          "foreground window captured": true,
+          "head slot consistent": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/VIS_HELMET_T7_FRONT.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_HELMET_T7_FRONT.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "VIS_RIGHT_SIDE": [
+      {
+        "id": "VIS_RIGHT_SIDE",
+        "verdict": "PASS",
+        "assertions": {
+          "expected model present": true,
+          "foreground window captured": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/VIS_RIGHT_SIDE.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_RIGHT_SIDE.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ],
+    "VIS_THREE_QUARTER_FACE": [
+      {
+        "id": "VIS_THREE_QUARTER_FACE",
+        "verdict": "PASS",
+        "assertions": {
+          "expected model present": true,
+          "foreground window captured": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/VIS_THREE_QUARTER_FACE.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_THREE_QUARTER_FACE.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ]
+      }
+    ]
+  },
+  "lifecycle": [
+    {
+      "id": "RES07-T08",
+      "assertions": {
+        "empty": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES06-T07_RES07-T09",
+      "assertions": {
+        "unknown": true,
+        "empty": true,
+        "refused": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T08",
+      "assertions": {
+        "previous_override": true,
+        "new_identity": true,
+        "restored": true,
+        "helmet": true,
+        "owner_hide": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T10",
+      "assertions": {
+        "two": true,
+        "distinct": true,
+        "both_playing": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T04_T05",
+      "assertions": {
+        "three_online_cycles": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T12",
+      "assertions": {
+        "death": true,
+        "online": true,
+        "registered": true,
+        "clear": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T11",
+      "assertions": {
+        "actual old HOLD": true,
+        "old process left": true,
+        "offline zero managed states": true,
+        "same entity UUID on rejoin": true,
+        "active override cleared": true,
+        "new managed generation": true,
+        "idle backend restored": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/rejoin_20261208T120028/result.json"
+    }
+  ],
+  "superseded_artifact_or_preflight_directories": [
+    "client_qa/fixtures_20261208T114305",
+    "client_qa/fixtures_20261208T114317",
+    "client_qa/fixtures_20261208T114326",
+    "client_qa/fixtures_20261208T114349",
+    "client_qa/fixtures_20261208T114427",
+    "client_qa/fixtures_20261208T115506",
+    "client_qa/lifecycle_20261208T115638",
+    "client_qa/lifecycle_20261208T115822",
+    "client_qa/run_20261208T114438",
+    "client_qa/run_20261208T115413",
+    "client_qa/run_20261208T115516",
+    "client_qa/run_20261208T115834",
+    "client_qa/run_20261208T115840",
+    "client_qa/run_20261208T115914",
+    "client_qa/run_20261208T115921",
+    "client_qa/shared_20261208T115715",
+    "client_qa/shared_20261208T115751"
+  ]
+}

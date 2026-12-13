@@ -1,0 +1,2168 @@
+{
+  "artifact_sha256": "26EBEB84831FCAD2CEAA8A78E52136D281E541FA2AB8A9981A98B8487EA175B1",
+  "fixture_runs": {
+    "RES04-T02_T03_T10_T11": [
+      {
+        "id": "RES04-T02_T03_T10_T11",
+        "verdict": "PASS",
+        "assertions": {
+          "unique UUID recorded": true,
+          "duplicate specifically rejected": true,
+          "same UUID and world count": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/RES04-T02_T03_T10_T11.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_DUPLICATE_NPC_TAG.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ],
+        "observed_result": [
+          {
+            "fixtures": {},
+            "owned": {},
+            "worldEntities": 53
+          },
+          {
+            "fixtures": {},
+            "owned": {
+              "dupe": "ab5102da-9c90-4f01-86a1-ea921f173343"
+            },
+            "worldEntities": 54
+          },
+          "[R5NPC] duplicate tag=dupe",
+          {
+            "fixtures": {},
+            "owned": {
+              "dupe": "ab5102da-9c90-4f01-86a1-ea921f173343"
+            },
+            "worldEntities": 54
+          }
+        ]
+      }
+    ],
+    "RES05-AUTOMATIC_STRESS": [
+      {
+        "id": "RES05-AUTOMATIC_STRESS",
+        "verdict": "PASS",
+        "assertions": {
+          "100 cycles": true,
+          "balanced managed count": true,
+          "100 handlers": true,
+          "100 actual close callbacks": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/RES05-AUTOMATIC_STRESS.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ],
+        "observed_result": {
+          "requested": 100,
+          "completed": 100,
+          "baseline": 0,
+          "peak": 1,
+          "final": 0,
+          "closeHandlers": 100,
+          "automaticCloseCallbacks": 100,
+          "callbackThreads": {
+            "Server thread": 114
+          },
+          "pendingCompletions": 0,
+          "maxClosureLatencyNs": 2511500,
+          "ownedEntityCountDuring": 1,
+          "ownedEntityCountAfter": 0,
+          "managedTrackerIdentitiesAfter": 0,
+          "staleCallbacksRejectedDelta": 0
+        }
+      }
+    ],
+    "RES06-ENTITY_CLEANUP": [
+      {
+        "id": "RES06-ENTITY_CLEANUP",
+        "verdict": "PASS",
+        "assertions": {
+          "owned entity removed": true,
+          "exact fixtures preserved": true,
+          "single owned entity removed": true,
+          "unowned tracker preserved": true,
+          "unowned state preserved": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/fixtures_20261208T120017/RES06-ENTITY_CLEANUP.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_SCOPED_CLEANUP.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ],
+        "observed_result": [
+          {
+            "fixtures": {
+              "neutral": "fb80fa35-d9e7-4d12-9519-034686d7fc7e",
+              "bystander": "cbe84ef6-10a4-4e3f-aef2-3cd3ce311c68"
+            },
+            "owned": {
+              "dupe": "ab5102da-9c90-4f01-86a1-ea921f173343"
+            },
+            "worldEntities": 56
+          },
+          {
+            "fixtures": {
+              "neutral": "fb80fa35-d9e7-4d12-9519-034686d7fc7e",
+              "bystander": "cbe84ef6-10a4-4e3f-aef2-3cd3ce311c68"
+            },
+            "owned": {},
+            "worldEntities": 55
+          },
+          {
+            "trackers": [
+              {
+                "entityUuid": "fb80fa35-d9e7-4d12-9519-034686d7fc7e",
+                "trackerIdentity": "6a808d5e",
+                "trackerGeneration": "UNKNOWN",
+                "playbackGeneration": "UNKNOWN",
+                "model": "human_male_r542",
+                "ownership": "ADVERSARIAL_TEST_FIXTURE",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "UNKNOWN",
+                "pendingStops": "UNKNOWN",
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": "UNKNOWN",
+                "hideHead": "UNKNOWN",
+                "visibilityEvidence": "UNKNOWN",
+                "selfHidden": "NOT_OBSERVED",
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0024916828,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0029069632,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0037375242,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0049833655,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0066444874,
+                      0.0,
+                      0.009966731
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      0.001246636,
+                      0.0045678685,
+                      -5.298615e-07
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -0.0066444874,
+                      0.0,
+                      -0.009966731
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.001246636,
+                      0.0045678685,
+                      5.298615e-07
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      0.00041528046,
+                      0.0024916828,
+                      -3.630497e-11
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.00041528046,
+                      0.0024916828,
+                      3.630497e-11
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.013288975,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      3.983695e-11,
+                      0.0048588873,
+                      0.00045568158
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "fb80fa35-d9e7-4d12-9519-034686d7fc7e",
+            "entityOwnership": "ADVERSARIAL_TEST_FIXTURE",
+            "timestampMs": 1796706024383,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 3.5,
+            "y": -60.0,
+            "z": 8.5,
+            "yaw": -180.0,
+            "vy": 0.0,
+            "onGround": false
+          },
+          {
+            "trackers": [
+              {
+                "entityUuid": "fb80fa35-d9e7-4d12-9519-034686d7fc7e",
+                "trackerIdentity": "6a808d5e",
+                "trackerGeneration": "UNKNOWN",
+                "playbackGeneration": "UNKNOWN",
+                "model": "human_male_r542",
+                "ownership": "ADVERSARIAL_TEST_FIXTURE",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "UNKNOWN",
+                "pendingStops": "UNKNOWN",
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": "UNKNOWN",
+                "hideHead": "UNKNOWN",
+                "visibilityEvidence": "UNKNOWN",
+                "selfHidden": "NOT_OBSERVED",
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0024916828,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0029069632,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0037375242,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.0,
+                      0.0049833655,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0066444874,
+                      0.0,
+                      0.009966731
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      0.001246636,
+                      0.0045678685,
+                      -5.298615e-07
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -0.0066444874,
+                      0.0,
+                      -0.009966731
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.001246636,
+                      0.0045678685,
+                      5.298615e-07
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      0.00041528046,
+                      0.0024916828,
+                      -3.630497e-11
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      -0.00041528046,
+                      0.0024916828,
+                      3.630497e-11
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.013288975,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "idle",
+                    "position": [
+                      3.983695e-11,
+                      0.0048588873,
+                      0.00045568158
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "fb80fa35-d9e7-4d12-9519-034686d7fc7e",
+            "entityOwnership": "ADVERSARIAL_TEST_FIXTURE",
+            "timestampMs": 1796706024385,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 3.5,
+            "y": -60.0,
+            "z": 8.5,
+            "yaw": -180.0,
+            "vy": 0.0,
+            "onGround": false
+          }
+        ]
+      }
+    ],
+    "RES06-SHARED_REGISTRY": [
+      {
+        "id": "RES06-SHARED_REGISTRY",
+        "verdict": "FAIL",
+        "assertions": {
+          "shared registry present": false,
+          "foreign tracker untouched": false,
+          "only foreign tracker survives": false
+        },
+        "failure_reason": [
+          "shared registry present",
+          "foreign tracker untouched",
+          "only foreign tracker survives"
+        ],
+        "evidence": "client_qa/fixtures_20261208T120017/RES06-SHARED_REGISTRY.json",
+        "frames": [
+          "client_qa\\fixtures_20261208T120017\\R5431_SHARED_REGISTRY.png",
+          "client_qa\\fixtures_20261208T120017\\commands.jsonl"
+        ],
+        "observed_result": [
+          {
+            "trackers": [
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "4021c244",
+                "trackerGeneration": 116,
+                "playbackGeneration": 0,
+                "model": "human_male_r542",
+                "ownership": "OWNED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "NONE",
+                "pendingStops": [],
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": [],
+                "hideHead": false,
+                "visibilityEvidence": "SUBMITTED_TRACKER_PLAN",
+                "selfHidden": false,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0024916828,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0029069632,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0037375242,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0049833655,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.0010335081,
+                      0.0045678685,
+                      -0.00069711
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      -0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0010335081,
+                      0.0045678685,
+                      0.00069711
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.00034428312,
+                      0.0024916828,
+                      -0.00023222188
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00034428312,
+                      0.0024916828,
+                      0.00023222188
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.02657795,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00025418372,
+                      0.0048589925,
+                      -0.0003768429
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+            "entityOwnership": "PLAYER",
+            "timestampMs": 1796706024690,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 1.65,
+            "y": -60.0,
+            "z": 6.85,
+            "yaw": 34.0,
+            "vy": -0.0784000015258789,
+            "onGround": true,
+            "sprint": false,
+            "sneak": false
+          },
+          "Incorrect argument for command\n...@s run bm disguise human_male_r542_dynamic_armor<--[HERE]",
+          {
+            "trackers": [
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "4021c244",
+                "trackerGeneration": 116,
+                "playbackGeneration": 0,
+                "model": "human_male_r542",
+                "ownership": "OWNED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "NONE",
+                "pendingStops": [],
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": [],
+                "hideHead": false,
+                "visibilityEvidence": "SUBMITTED_TRACKER_PLAN",
+                "selfHidden": false,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0024916828,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0029069632,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0037375242,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0049833655,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.0010335081,
+                      0.0045678685,
+                      -0.00069711
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      -0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0010335081,
+                      0.0045678685,
+                      0.00069711
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.00034428312,
+                      0.0024916828,
+                      -0.00023222188
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00034428312,
+                      0.0024916828,
+                      0.00023222188
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.02657795,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00025418372,
+                      0.0048589925,
+                      -0.0003768429
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+            "entityOwnership": "PLAYER",
+            "timestampMs": 1796706024708,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 1.65,
+            "y": -60.0,
+            "z": 6.85,
+            "yaw": 34.0,
+            "vy": -0.0784000015258789,
+            "onGround": true,
+            "sprint": false,
+            "sneak": false
+          },
+          {
+            "trackers": [
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "4021c244",
+                "trackerGeneration": 116,
+                "playbackGeneration": 0,
+                "model": "human_male_r542",
+                "ownership": "OWNED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "NONE",
+                "pendingStops": [],
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": [],
+                "hideHead": false,
+                "visibilityEvidence": "SUBMITTED_TRACKER_PLAN",
+                "selfHidden": true,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0024916828,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0029069632,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0037375242,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0049833655,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.0010335081,
+                      0.0045678685,
+                      -0.00069711
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      -0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0010335081,
+                      0.0045678685,
+                      0.00069711
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.00034428312,
+                      0.0024916828,
+                      -0.00023222188
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00034428312,
+                      0.0024916828,
+                      0.00023222188
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.02657795,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00025418372,
+                      0.0048589925,
+                      -0.0003768429
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+            "entityOwnership": "PLAYER",
+            "timestampMs": 1796706024710,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 1.65,
+            "y": -60.0,
+            "z": 6.85,
+            "yaw": 34.0,
+            "vy": -0.0784000015258789,
+            "onGround": true,
+            "sprint": false,
+            "sneak": false
+          },
+          {
+            "trackers": [],
+            "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+            "entityOwnership": "PLAYER",
+            "timestampMs": 1796706024714,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 1.65,
+            "y": -60.0,
+            "z": 6.85,
+            "yaw": 34.0,
+            "vy": -0.0784000015258789,
+            "onGround": true,
+            "sprint": false,
+            "sneak": false
+          }
+        ]
+      },
+      {
+        "id": "RES06-SHARED_REGISTRY",
+        "verdict": "PASS",
+        "assertions": {
+          "external model confirmed": true,
+          "two distinct ownership categories": true,
+          "only managed tracker hidden": true,
+          "exact borrowed tracker survives": true
+        },
+        "failure_reason": [],
+        "evidence": "client_qa/shared_20261208T120024/results.json",
+        "frames": [
+          "client_qa/shared_20261208T120024/R5431_SHARED_SCOPED_CLEANUP.png",
+          "client_qa/shared_20261208T120024/console.jsonl"
+        ],
+        "observed_result": {
+          "id": "RES06-SHARED_REGISTRY",
+          "assertions": {
+            "external model confirmed": true,
+            "two distinct ownership categories": true,
+            "only managed tracker hidden": true,
+            "exact borrowed tracker survives": true
+          },
+          "verdict": "PASS",
+          "fixture": {
+            "trackers": [
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "72db895",
+                "trackerGeneration": "UNKNOWN",
+                "playbackGeneration": "UNKNOWN",
+                "model": "human_male_r542_dynamic_armor",
+                "ownership": "BORROWED_OR_OBSERVED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "UNKNOWN",
+                "pendingStops": "UNKNOWN",
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": "UNKNOWN",
+                "hideHead": "UNKNOWN",
+                "visibilityEvidence": "UNKNOWN",
+                "selfHidden": false,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.78067726,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      4.207171,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.90567726,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      1.1556773,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      1.5306773,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -18.231075,
+                      0.0,
+                      3.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.13625623,
+                      1.3223226,
+                      -0.5908706
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      18.231075,
+                      0.0,
+                      -3.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.13625623,
+                      1.3223226,
+                      0.5908706
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      19.633465,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.25031096,
+                      0.7352897,
+                      0.14756483
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -19.633465,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.25031096,
+                      0.7352897,
+                      -0.14756483
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      12.2071705,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.1100461,
+                      1.488378,
+                      0.14512758
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+            "entityOwnership": "PLAYER",
+            "timestampMs": 1796706026473,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 1.65,
+            "y": -60.0,
+            "z": 6.85,
+            "yaw": 34.0,
+            "vy": -0.0784000015258789,
+            "onGround": true,
+            "sprint": false,
+            "sneak": false
+          },
+          "joint": {
+            "trackers": [
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "53dabb27",
+                "trackerGeneration": 117,
+                "playbackGeneration": 0,
+                "model": "human_male_r542",
+                "ownership": "OWNED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "NONE",
+                "pendingStops": [],
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": [],
+                "hideHead": false,
+                "visibilityEvidence": "SUBMITTED_TRACKER_PLAN",
+                "selfHidden": false,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0024916828,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0029069632,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0037375242,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0049833655,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.0010335081,
+                      0.0045678685,
+                      -0.00069711
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      -0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0010335081,
+                      0.0045678685,
+                      0.00069711
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.00034428312,
+                      0.0024916828,
+                      -0.00023222188
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00034428312,
+                      0.0024916828,
+                      0.00023222188
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.02657795,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00025418372,
+                      0.0048589925,
+                      -0.0003768429
+                    ]
+                  }
+                }
+              },
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "72db895",
+                "trackerGeneration": "UNKNOWN",
+                "playbackGeneration": "UNKNOWN",
+                "model": "human_male_r542_dynamic_armor",
+                "ownership": "BORROWED_OR_OBSERVED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "UNKNOWN",
+                "pendingStops": "UNKNOWN",
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": "UNKNOWN",
+                "hideHead": "UNKNOWN",
+                "visibilityEvidence": "UNKNOWN",
+                "selfHidden": false,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.78503484,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      4.804781,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.91003484,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      1.1600349,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      1.5350349,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -20.820717,
+                      0.0,
+                      3.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.102914184,
+                      1.3077517,
+                      -0.6385703
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      20.820717,
+                      0.0,
+                      -3.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.102914184,
+                      1.3077517,
+                      0.6385703
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      22.42231,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.27107224,
+                      0.7256843,
+                      0.17834467
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -22.42231,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.27107224,
+                      0.7256843,
+                      -0.17834467
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      12.804781,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.12048917,
+                      1.490633,
+                      0.15805006
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+            "entityOwnership": "PLAYER",
+            "timestampMs": 1796706026476,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 1.65,
+            "y": -60.0,
+            "z": 6.85,
+            "yaw": 34.0,
+            "vy": -0.0784000015258789,
+            "onGround": true,
+            "sprint": false,
+            "sneak": false
+          },
+          "hidden": {
+            "trackers": [
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "53dabb27",
+                "trackerGeneration": 117,
+                "playbackGeneration": 0,
+                "model": "human_male_r542",
+                "ownership": "OWNED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "NONE",
+                "pendingStops": [],
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": [],
+                "hideHead": false,
+                "visibilityEvidence": "SUBMITTED_TRACKER_PLAN",
+                "selfHidden": true,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0024916828,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0029069632,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0037375242,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0049833655,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.0010335081,
+                      0.0045678685,
+                      -0.00069711
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      -0.009966731
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0010335081,
+                      0.0045678685,
+                      0.00069711
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.00034428312,
+                      0.0024916828,
+                      -0.00023222188
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00034428312,
+                      0.0024916828,
+                      0.00023222188
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.02657795,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.00025418372,
+                      0.0048589925,
+                      -0.0003768429
+                    ]
+                  }
+                }
+              },
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "72db895",
+                "trackerGeneration": "UNKNOWN",
+                "playbackGeneration": "UNKNOWN",
+                "model": "human_male_r542_dynamic_armor",
+                "ownership": "BORROWED_OR_OBSERVED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "UNKNOWN",
+                "pendingStops": "UNKNOWN",
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": "UNKNOWN",
+                "hideHead": "UNKNOWN",
+                "visibilityEvidence": "UNKNOWN",
+                "selfHidden": false,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.78503484,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      4.804781,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.91003484,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      1.1600349,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      1.5350349,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -20.820717,
+                      0.0,
+                      3.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.102914184,
+                      1.3077517,
+                      -0.6385703
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      20.820717,
+                      0.0,
+                      -3.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.102914184,
+                      1.3077517,
+                      0.6385703
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      22.42231,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.27107224,
+                      0.7256843,
+                      0.17834467
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -22.42231,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.27107224,
+                      0.7256843,
+                      -0.17834467
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      12.804781,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.12048917,
+                      1.490633,
+                      0.15805006
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+            "entityOwnership": "PLAYER",
+            "timestampMs": 1796706026478,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 1.65,
+            "y": -60.0,
+            "z": 6.85,
+            "yaw": 34.0,
+            "vy": -0.0784000015258789,
+            "onGround": true,
+            "sprint": false,
+            "sneak": false
+          },
+          "remaining": {
+            "trackers": [
+              {
+                "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+                "trackerIdentity": "72db895",
+                "trackerGeneration": "UNKNOWN",
+                "playbackGeneration": "UNKNOWN",
+                "model": "human_male_r542_dynamic_armor",
+                "ownership": "BORROWED_OR_OBSERVED_TRACKER",
+                "closed": false,
+                "locomotion": "UNKNOWN",
+                "override": "UNKNOWN",
+                "pendingStops": "UNKNOWN",
+                "entityRequestedEquipment": [],
+                "entityRequestedHideHead": false,
+                "equipped": "UNKNOWN",
+                "hideHead": "UNKNOWN",
+                "visibilityEvidence": "UNKNOWN",
+                "selfHidden": false,
+                "bones": {
+                  "root": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  "hip": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.78503484,
+                      0.0
+                    ]
+                  },
+                  "waist": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      4.804781,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      0.91003484,
+                      0.0
+                    ]
+                  },
+                  "chest": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      1.1600349,
+                      0.0
+                    ]
+                  },
+                  "head": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.0,
+                      1.5350349,
+                      0.0
+                    ]
+                  },
+                  "arm_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -20.820717,
+                      0.0,
+                      3.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.102914184,
+                      1.3077517,
+                      -0.6385703
+                    ]
+                  },
+                  "arm_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      20.820717,
+                      0.0,
+                      -3.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.102914184,
+                      1.3077517,
+                      0.6385703
+                    ]
+                  },
+                  "leg_l": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      22.42231,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.27107224,
+                      0.7256843,
+                      0.17834467
+                    ]
+                  },
+                  "leg_r": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      -22.42231,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      0.27107224,
+                      0.7256843,
+                      -0.17834467
+                    ]
+                  },
+                  "cloak": {
+                    "iterator": "LOOP",
+                    "rotation": [
+                      12.804781,
+                      0.0,
+                      0.0
+                    ],
+                    "clip": "walk",
+                    "position": [
+                      -0.12048917,
+                      1.490633,
+                      0.15805006
+                    ]
+                  }
+                }
+              }
+            ],
+            "entityUuid": "c7f9d343-b29f-3ace-8933-77b48e5cbc0d",
+            "entityOwnership": "PLAYER",
+            "timestampMs": 1796706026480,
+            "entityPresent": true,
+            "world": "world_r5_bm",
+            "x": 1.65,
+            "y": -60.0,
+            "z": 6.85,
+            "yaw": 34.0,
+            "vy": -0.0784000015258789,
+            "onGround": true,
+            "sprint": false,
+            "sneak": false
+          }
+        }
+      }
+    ]
+  },
+  "lifecycle": [
+    {
+      "id": "RES07-T08",
+      "assertions": {
+        "empty": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES06-T07_RES07-T09",
+      "assertions": {
+        "unknown": true,
+        "empty": true,
+        "refused": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T08",
+      "assertions": {
+        "previous_override": true,
+        "new_identity": true,
+        "restored": true,
+        "helmet": true,
+        "owner_hide": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T10",
+      "assertions": {
+        "two": true,
+        "distinct": true,
+        "both_playing": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T04_T05",
+      "assertions": {
+        "three_online_cycles": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T12",
+      "assertions": {
+        "death": true,
+        "online": true,
+        "registered": true,
+        "clear": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/lifecycle_20261208T120007/results.json"
+    },
+    {
+      "id": "RES05-T11",
+      "assertions": {
+        "actual old HOLD": true,
+        "old process left": true,
+        "offline zero managed states": true,
+        "same entity UUID on rejoin": true,
+        "active override cleared": true,
+        "new managed generation": true,
+        "idle backend restored": true
+      },
+      "verdict": "PASS",
+      "evidence": "client_qa/rejoin_20261208T120028/result.json"
+    }
+  ]
+}

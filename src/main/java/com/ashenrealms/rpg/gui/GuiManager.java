@@ -1,6 +1,11 @@
 package com.ashenrealms.rpg.gui;
 
 import com.ashenrealms.rpg.AshenRPG;
+import com.ashenrealms.rpg.appearance.R4Roster.Gender;
+import com.ashenrealms.rpg.utils.ItemBuilder;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Material;
 import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.character.CharacterManager;
 import com.ashenrealms.rpg.character.SelectionResult;
@@ -35,6 +40,7 @@ public final class GuiManager {
     private final StatManager statManager;
     private final ResourceManager resourceManager;
     private final NamespacedKey raceKey;
+    private final NamespacedKey genderKey;
     private final NamespacedKey classKey;
     private final Set<UUID> pendingSelections = ConcurrentHashMap.newKeySet();
     private final Map<UUID, AshenGuiHolder.GuiType> openGuis = new ConcurrentHashMap<>();
@@ -54,6 +60,7 @@ public final class GuiManager {
         this.statManager = statManager;
         this.resourceManager = resourceManager;
         this.raceKey = new NamespacedKey(plugin, "race_id");
+        this.genderKey = new NamespacedKey(plugin, "r4_choice");
         this.classKey = new NamespacedKey(plugin, "class_id");
     }
 
@@ -78,6 +85,49 @@ public final class GuiManager {
         openGuis.put(uuid, AshenGuiHolder.GuiType.RACE_SELECTION);
         player.openInventory(RaceSelectionGui.create(raceKey));
         return true;
+    }
+
+    public void openGenderSelection(Player player) {
+        var service = plugin.getAppearance();
+        UUID id = player.getUniqueId();
+        var data = characterManager.getCached(id).filter(CharacterData::hasRace);
+        if (service == null || characterManager.isLoading(id) || data.isEmpty() || pendingSelections.contains(id)) {
+            player.sendMessage(MessageUtils.warn("Cần tải nhân vật và chọn tộc trước bằng /ashen race."));
+            return;
+        }
+        var holder = new AshenGuiHolder(AshenGuiHolder.GuiType.GENDER_SELECTION);
+        var inventory = plugin.getServer().createInventory(holder, 27,
+                Component.text(data.get().getRace().getDisplayName() + " • Chọn giới tính", NamedTextColor.GOLD));
+        holder.setInventory(inventory);
+        var current = service.gender(player);
+        for (Gender gender : Gender.values()) {
+            inventory.setItem(gender.slot, ItemBuilder.of(gender == Gender.MALE ? Material.LAPIS_LAZULI : Material.AMETHYST_SHARD)
+                    .name(Component.text(gender.label + (current.orElse(null) == gender ? " ✓" : ""), NamedTextColor.AQUA))
+                    .lore(java.util.List.of(Component.text("Chỉ thay đổi ngoại hình R4", NamedTextColor.GRAY)))
+                    .persistentString(genderKey, gender.encode(data.get().getCreatedAt()))
+                    .build());
+        }
+        player.openInventory(inventory);
+        openGuis.put(id, AshenGuiHolder.GuiType.GENDER_SELECTION);
+    }
+
+    public void handleGenderClick(Player player, int slot, ItemStack item) {
+        if (plugin.getAppearance() == null || !isValidOpenGui(player, AshenGuiHolder.GuiType.GENDER_SELECTION)
+                || item == null || !item.hasItemMeta()) return;
+        var data = characterManager.getCached(player.getUniqueId()).filter(CharacterData::hasRace);
+        if (data.isEmpty()) return;
+        String value = item.getItemMeta().getPersistentDataContainer().get(genderKey, PersistentDataType.STRING);
+        var menu = player.getOpenInventory().getTopInventory().getHolder();
+        Gender.stored(value, data.get().getCreatedAt()).filter(g -> g.slot == slot).ifPresent(g ->
+                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    if (!isValidOpenGui(player, AshenGuiHolder.GuiType.GENDER_SELECTION)
+                            || player.getOpenInventory().getTopInventory().getHolder() != menu
+                            || characterManager.getCached(player.getUniqueId()).filter(latest ->
+                                    latest.getCreatedAt() == data.get().getCreatedAt()
+                                            && latest.getRace() == data.get().getRace()).isEmpty()) return;
+                    player.closeInventory();
+                    plugin.getAppearance().select(player, g);
+                }));
     }
 
     public boolean openClassSelection(Player player) {
@@ -158,6 +208,7 @@ public final class GuiManager {
                 }
                 if (result.isSuccess()) {
                     recalculateAndSavePersistedResources(uuid);
+                    if (plugin.getAppearance() != null) plugin.getAppearance().loaded(player, true);
                     player.sendMessage(MessageUtils.success(
                             "Bạn đã chọn Chủng tộc " + chosenRace.getDisplayName()
                                     + " (Tầng " + chosenRace.getHomeFloor() + " - " + chosenRace.getHomeRegion() + ")."));

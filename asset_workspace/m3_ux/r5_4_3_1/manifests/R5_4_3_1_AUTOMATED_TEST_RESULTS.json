@@ -1,0 +1,1045 @@
+{
+  "revision": "R5.4.3.1",
+  "found": 207,
+  "passed": 207,
+  "failed": 0,
+  "skipped": 0,
+  "aborted": 0,
+  "executions": [
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:rejectedRegistrationAfterSpawnUsesOnlyFreshObject_RES04_T06()]",
+      "name": "rejectedRegistrationAfterSpawnUsesOnlyFreshObject_RES04_T06()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:trackerRecords()]/[dynamic-test:#1]",
+      "name": "RES07-T01 valid running",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:trackerRecords()]/[dynamic-test:#2]",
+      "name": "RES07-T02 second has no animation",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:trackerRecords()]/[dynamic-test:#3]",
+      "name": "RES07-T03 two clips",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:trackerRecords()]/[dynamic-test:#4]",
+      "name": "RES07-T04 missing arm",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:trackerRecords()]/[dynamic-test:#5]",
+      "name": "RES07-T05 missing state",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:trackerRecords()]/[dynamic-test:#6]",
+      "name": "RES07-T06 closed",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:trackerRecords()]/[dynamic-test:#7]",
+      "name": "RES07-T07 fixture",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:trackerRecords()]/[dynamic-test:#8]",
+      "name": "RES07-T10 after replacement",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:existingUuidCannotBeRemovedByFailedRegistration()]",
+      "name": "existingUuidCannotBeRemovedByFailedRegistration()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:emptyRegistryResponse_RES07_T08()]",
+      "name": "emptyRegistryResponse_RES07_T08()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:rejectsIndexCollisions()]/[dynamic-test:#1]",
+      "name": "RES04-T02",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:rejectsIndexCollisions()]/[dynamic-test:#2]",
+      "name": "RES04-T03",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:rejectsIndexCollisions()]/[dynamic-test:#3]",
+      "name": "RES04-T04",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:rejectsIndexCollisions()]/[dynamic-test:#4]",
+      "name": "RES04-T05",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:rejectsIndexCollisions()]/[dynamic-test:#5]",
+      "name": "invalid tag",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[test-factory:rejectsIndexCollisions()]/[dynamic-test:#6]",
+      "name": "missing UUID",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:uniqueTagRegistration_RES04_T01()]",
+      "name": "uniqueTagRegistration_RES04_T01()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:unknownEntityResponse_RES07_T09()]",
+      "name": "unknownEntityResponse_RES07_T09()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:failedAdoptionAttemptsExactCloseAndPreservesCleanupFailure()]",
+      "name": "failedAdoptionAttemptsExactCloseAndPreservesCleanupFailure()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:cleanupFailureRetainsOnlyFailedEntity_RES04_T08_RES06_T09()]",
+      "name": "cleanupFailureRetainsOnlyFailedEntity_RES04_T08_RES06_T09()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:preflightRejectsBeforeSpawn_RES04_T11()]",
+      "name": "preflightRejectsBeforeSpawn_RES04_T11()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:nullAdoptionRollsBackAndNeverReportsSuccessfulPlayback()]",
+      "name": "nullAdoptionRollsBackAndNeverReportsSuccessfulPlayback()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:failedPlayerCloseStillRunsOtherTrackersNpcCleanupAndPersistence()]",
+      "name": "failedPlayerCloseStillRunsOtherTrackersNpcCleanupAndPersistence()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:crossWorldAndDeathTransferOnlyRemoveAndRememberOwnedIdentities()]",
+      "name": "crossWorldAndDeathTransferOnlyRemoveAndRememberOwnedIdentities()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:borrowedTrackerCannotInheritEquipmentAndDebugVisibility()]",
+      "name": "borrowedTrackerCannotInheritEquipmentAndDebugVisibility()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:rollbackFailureAfterTagCollisionRetainsBothUuidsAndBothErrors()]",
+      "name": "rollbackFailureAfterTagCollisionRetainsBothUuidsAndBothErrors()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:cleanupFailureDuringInitializationRetainsRecoveryIndexes()]",
+      "name": "cleanupFailureDuringInitializationRetainsRecoveryIndexes()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.OwnershipDiagnosticsTest]/[method:trackerCreationFailureRollsBackOnlyNewEntity_RES04_T06_T07()]",
+      "name": "trackerCreationFailureRollsBackOnlyNewEntity_RES04_T06_T07()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:closedBeforeOrDuringPlayback()]",
+      "name": "closedBeforeOrDuringPlayback()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:synchronousPlayStopAndReplacement()]",
+      "name": "synchronousPlayStopAndReplacement()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:closureReplacementAndMultipleIndependentTrackers()]",
+      "name": "closureReplacementAndMultipleIndependentTrackers()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:rejectedOrThrowingReplacementKeepsPreviousPlayback()]",
+      "name": "rejectedOrThrowingReplacementKeepsPreviousPlayback()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:staleSameNameCannotCompleteReplay()]",
+      "name": "staleSameNameCannotCompleteReplay()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:stopFailureDuringReplacementEntersRetryableSafeState()]",
+      "name": "stopFailureDuringReplacementEntersRetryableSafeState()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:finiteAndIndefiniteDefeat()]",
+      "name": "finiteAndIndefiniteDefeat()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:commandDurationRejectsMalformedInput()]",
+      "name": "commandDurationRejectsMalformedInput()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:duplicateBursts()]/[dynamic-test:#1]",
+      "name": "RES02-T01/02/03/04 dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:duplicateBursts()]/[dynamic-test:#2]",
+      "name": "RES02-T01/02/03/04 rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:partialStartWithSameNameAsLocomotionRequiresFreshLoop()]",
+      "name": "partialStartWithSameNameAsLocomotionRequiresFreshLoop()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:stationaryYawAndWorldSuppression()]",
+      "name": "stationaryYawAndWorldSuppression()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:naturalAndTimeoutCoincide()]/[dynamic-test:#1]",
+      "name": "RES02-T15 RES03-T13 completion first\u003dtrue",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:naturalAndTimeoutCoincide()]/[dynamic-test:#2]",
+      "name": "RES02-T15 RES03-T13 completion first\u003dfalse",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:concurrentWorkerTransferAndDuplicateSignal()]",
+      "name": "concurrentWorkerTransferAndDuplicateSignal()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#1]",
+      "name": "RES02-T11/12/13 defeat -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#2]",
+      "name": "RES02-T11/12/13 defeat -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#3]",
+      "name": "RES02-T11/12/13 defeat -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#4]",
+      "name": "RES02-T11/12/13 defeat -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#5]",
+      "name": "RES02-T11/12/13 defeat -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#6]",
+      "name": "RES02-T11/12/13 defeat -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#7]",
+      "name": "RES02-T11/12/13 defeat -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#8]",
+      "name": "RES02-T11/12/13 defeat -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#9]",
+      "name": "RES02-T11/12/13 defeat -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#10]",
+      "name": "RES02-T11/12/13 defeat -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#11]",
+      "name": "RES02-T11/12/13 defeat -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#12]",
+      "name": "RES02-T11/12/13 defeat -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#13]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#14]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#15]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#16]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#17]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#18]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#19]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#20]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#21]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#22]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#23]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#24]",
+      "name": "RES02-T11/12/13 rpg_skill -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#25]",
+      "name": "RES02-T11/12/13 dash -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#26]",
+      "name": "RES02-T11/12/13 dash -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#27]",
+      "name": "RES02-T11/12/13 dash -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#28]",
+      "name": "RES02-T11/12/13 dash -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#29]",
+      "name": "RES02-T11/12/13 dash -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#30]",
+      "name": "RES02-T11/12/13 dash -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#31]",
+      "name": "RES02-T11/12/13 dash -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#32]",
+      "name": "RES02-T11/12/13 dash -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#33]",
+      "name": "RES02-T11/12/13 dash -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#34]",
+      "name": "RES02-T11/12/13 dash -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#35]",
+      "name": "RES02-T11/12/13 dash -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#36]",
+      "name": "RES02-T11/12/13 dash -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#37]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#38]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#39]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#40]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#41]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#42]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#43]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#44]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#45]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#46]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#47]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#48]",
+      "name": "RES02-T11/12/13 equip_interact -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#49]",
+      "name": "RES02-T11/12/13 turn -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#50]",
+      "name": "RES02-T11/12/13 landing -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#51]",
+      "name": "RES02-T11/12/13 turn -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#52]",
+      "name": "RES02-T11/12/13 landing -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#53]",
+      "name": "RES02-T11/12/13 turn -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#54]",
+      "name": "RES02-T11/12/13 landing -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#55]",
+      "name": "RES02-T11/12/13 turn -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#56]",
+      "name": "RES02-T11/12/13 landing -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#57]",
+      "name": "RES02-T11/12/13 turn -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#58]",
+      "name": "RES02-T11/12/13 turn -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#59]",
+      "name": "RES02-T11/12/13 landing -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#60]",
+      "name": "RES02-T11/12/13 landing -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#61]",
+      "name": "RES02-T11/12/13 turn -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#62]",
+      "name": "RES02-T11/12/13 turn -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#63]",
+      "name": "RES02-T11/12/13 landing -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#64]",
+      "name": "RES02-T11/12/13 landing -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#65]",
+      "name": "RES02-T11/12/13 turn -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#66]",
+      "name": "RES02-T11/12/13 landing -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#67]",
+      "name": "RES02-T11/12/13 turn -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#68]",
+      "name": "RES02-T11/12/13 landing -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#69]",
+      "name": "RES02-T11/12/13 turn -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#70]",
+      "name": "RES02-T11/12/13 landing -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#71]",
+      "name": "RES02-T11/12/13 turn -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#72]",
+      "name": "RES02-T11/12/13 landing -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#73]",
+      "name": "RES02-T11/12/13 fall -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#74]",
+      "name": "RES02-T11/12/13 jump -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#75]",
+      "name": "RES02-T11/12/13 fall -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#76]",
+      "name": "RES02-T11/12/13 jump -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#77]",
+      "name": "RES02-T11/12/13 fall -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#78]",
+      "name": "RES02-T11/12/13 jump -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#79]",
+      "name": "RES02-T11/12/13 fall -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#80]",
+      "name": "RES02-T11/12/13 jump -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#81]",
+      "name": "RES02-T11/12/13 fall -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#82]",
+      "name": "RES02-T11/12/13 fall -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#83]",
+      "name": "RES02-T11/12/13 jump -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#84]",
+      "name": "RES02-T11/12/13 jump -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#85]",
+      "name": "RES02-T11/12/13 fall -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#86]",
+      "name": "RES02-T11/12/13 fall -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#87]",
+      "name": "RES02-T11/12/13 jump -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#88]",
+      "name": "RES02-T11/12/13 jump -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#89]",
+      "name": "RES02-T11/12/13 fall -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#90]",
+      "name": "RES02-T11/12/13 jump -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#91]",
+      "name": "RES02-T11/12/13 fall -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#92]",
+      "name": "RES02-T11/12/13 jump -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#93]",
+      "name": "RES02-T11/12/13 fall -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#94]",
+      "name": "RES02-T11/12/13 jump -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#95]",
+      "name": "RES02-T11/12/13 fall -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#96]",
+      "name": "RES02-T11/12/13 jump -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#97]",
+      "name": "RES02-T11/12/13 sneak -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#98]",
+      "name": "RES02-T11/12/13 sneak -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#99]",
+      "name": "RES02-T11/12/13 sneak -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#100]",
+      "name": "RES02-T11/12/13 sneak -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#101]",
+      "name": "RES02-T11/12/13 sneak -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#102]",
+      "name": "RES02-T11/12/13 sneak -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#103]",
+      "name": "RES02-T11/12/13 sneak -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#104]",
+      "name": "RES02-T11/12/13 sneak -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#105]",
+      "name": "RES02-T11/12/13 sneak -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#106]",
+      "name": "RES02-T11/12/13 sneak -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#107]",
+      "name": "RES02-T11/12/13 sneak -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#108]",
+      "name": "RES02-T11/12/13 sneak -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#109]",
+      "name": "RES02-T11/12/13 run -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#110]",
+      "name": "RES02-T11/12/13 run -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#111]",
+      "name": "RES02-T11/12/13 run -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#112]",
+      "name": "RES02-T11/12/13 run -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#113]",
+      "name": "RES02-T11/12/13 run -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#114]",
+      "name": "RES02-T11/12/13 run -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#115]",
+      "name": "RES02-T11/12/13 run -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#116]",
+      "name": "RES02-T11/12/13 run -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#117]",
+      "name": "RES02-T11/12/13 run -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#118]",
+      "name": "RES02-T11/12/13 run -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#119]",
+      "name": "RES02-T11/12/13 run -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#120]",
+      "name": "RES02-T11/12/13 run -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#121]",
+      "name": "RES02-T11/12/13 walk -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#122]",
+      "name": "RES02-T11/12/13 walk -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#123]",
+      "name": "RES02-T11/12/13 walk -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#124]",
+      "name": "RES02-T11/12/13 walk -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#125]",
+      "name": "RES02-T11/12/13 walk -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#126]",
+      "name": "RES02-T11/12/13 walk -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#127]",
+      "name": "RES02-T11/12/13 walk -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#128]",
+      "name": "RES02-T11/12/13 walk -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#129]",
+      "name": "RES02-T11/12/13 walk -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#130]",
+      "name": "RES02-T11/12/13 walk -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#131]",
+      "name": "RES02-T11/12/13 walk -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#132]",
+      "name": "RES02-T11/12/13 walk -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#133]",
+      "name": "RES02-T11/12/13 idle -\u003e defeat",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#134]",
+      "name": "RES02-T11/12/13 idle -\u003e rpg_skill",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#135]",
+      "name": "RES02-T11/12/13 idle -\u003e dash",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#136]",
+      "name": "RES02-T11/12/13 idle -\u003e equip_interact",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#137]",
+      "name": "RES02-T11/12/13 idle -\u003e turn",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#138]",
+      "name": "RES02-T11/12/13 idle -\u003e landing",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#139]",
+      "name": "RES02-T11/12/13 idle -\u003e fall",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#140]",
+      "name": "RES02-T11/12/13 idle -\u003e jump",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#141]",
+      "name": "RES02-T11/12/13 idle -\u003e sneak",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#142]",
+      "name": "RES02-T11/12/13 idle -\u003e run",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#143]",
+      "name": "RES02-T11/12/13 idle -\u003e walk",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[test-factory:priorityPairs()]/[dynamic-test:#144]",
+      "name": "RES02-T11/12/13 idle -\u003e idle",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:disableDropsQueuedAndLateSignals()]",
+      "name": "disableDropsQueuedAndLateSignals()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.AnimationRegressionTest]/[method:invalidInputsDoNotMutateActiveOrFreshState()]",
+      "name": "invalidInputsDoNotMutateActiveOrFreshState()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testAnimationGenerationTokenBumpAndCallbackRejection()]",
+      "name": "testAnimationGenerationTokenBumpAndCallbackRejection()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testStateReportingIsolationBetweenMultipleEntities()]",
+      "name": "testStateReportingIsolationBetweenMultipleEntities()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testAnimationPriorityArbitration()]",
+      "name": "testAnimationPriorityArbitration()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testEquipmentSlotExclusivityAndAllowlist()]",
+      "name": "testEquipmentSlotExclusivityAndAllowlist()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testLifecycleCancellationOnPluginDisable()]",
+      "name": "testLifecycleCancellationOnPluginDisable()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testLocomotionTransitionsAndHysteresis()]",
+      "name": "testLocomotionTransitionsAndHysteresis()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testTrackerLifecycleAndStressCycles()]",
+      "name": "testTrackerLifecycleAndStressCycles()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testLayeredVisibilityComposition()]",
+      "name": "testLayeredVisibilityComposition()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.R543TestSuite]/[method:testStrictScopedCleanupIsolation()]",
+      "name": "testStrictScopedCleanupIsolation()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.EquipmentCompositionTest]/[method:removingHiddenHelmetRestoresAllHairOnlyAfterDebugHideEnds()]",
+      "name": "removingHiddenHelmetRestoresAllHairOnlyAfterDebugHideEnds()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.EquipmentCompositionTest]/[method:invalidOrInactivePieceLeavesEquippedHelmetAlone()]",
+      "name": "invalidOrInactivePieceLeavesEquippedHelmetAlone()",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.EquipmentCompositionTest]/[test-template:swapAndRecompose(java.lang.String, java.lang.String, java.lang.String, boolean)]/[test-template-invocation:#1]",
+      "name": "helmet_t1 then helmet_t7 yields helmet_t7, entity hidehead false",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.EquipmentCompositionTest]/[test-template:swapAndRecompose(java.lang.String, java.lang.String, java.lang.String, boolean)]/[test-template-invocation:#2]",
+      "name": "helmet_t7 then helmet_t1 yields helmet_t1, entity hidehead false",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.EquipmentCompositionTest]/[test-template:swapAndRecompose(java.lang.String, java.lang.String, java.lang.String, boolean)]/[test-template-invocation:#3]",
+      "name": "helmet_t7 then all yields helmet_t1, entity hidehead false",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.EquipmentCompositionTest]/[test-template:swapAndRecompose(java.lang.String, java.lang.String, java.lang.String, boolean)]/[test-template-invocation:#4]",
+      "name": "helmet_t7 then all yields helmet_t1, entity hidehead true",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.EquipmentCompositionTest]/[test-template:swapAndRecompose(java.lang.String, java.lang.String, java.lang.String, boolean)]/[test-template-invocation:#5]",
+      "name": "helmet_t1 then helmet_t1 yields helmet_t1, entity hidehead false",
+      "status": "SUCCESSFUL"
+    },
+    {
+      "id": "[engine:junit-jupiter]/[class:com.ashenrealms.r5harness.test.EquipmentCompositionTest]/[test-template:swapAndRecompose(java.lang.String, java.lang.String, java.lang.String, boolean)]/[test-template-invocation:#6]",
+      "name": "helmet_t7 then helmet_t7 yields helmet_t7, entity hidehead true",
+      "status": "SUCCESSFUL"
+    }
+  ]
+}

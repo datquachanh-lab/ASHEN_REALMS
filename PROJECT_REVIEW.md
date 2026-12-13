@@ -1,0 +1,49 @@
+# ASHEN REALMS · Rà soát tiến độ ngày 13/12/2026
+
+**Trạng thái hiện tại** · Đã có nền gameplay trên Paper, 14 mẫu nhân vật được duyệt và bằng chứng R4 HD chạy với hai client localhost. Bản xử lý trùng ô vẫn ở giai đoạn thử nghiệm. Chưa triển khai production.
+
+Nhánh `codex/r4-hd-progress-review` xuất phát từ `3381a9e`. Ưu tiên các kết quả có ghi phạm vi dưới đây khi tài liệu lịch sử khác với hiện trạng. Không dùng số ca kiểm thử để suy ra phần trăm hoàn thành MMORPG.
+
+## 1. Những gì đã có
+
+| Phạm vi | Bằng chứng | Giới hạn |
+|---|---|---|
+| AshenRPG Core | [Mã Java](src/main/java/com/ashenrealms/rpg) và [kiểm thử](src/test/java/com/ashenrealms/rpg) cho hồ sơ, SQLite, tộc, lớp, chỉ số, tài nguyên, chiến đấu, kỹ năng, vật phẩm, chế tạo và GUI | Mã và kiểm thử tự động chưa chứng minh toàn bộ vòng chơi thực tế |
+| M3 Vanilla-first | [Kiến trúc](design_workspace/M3_VANILLA_FIRST_RESET/04_VANILLA_FIRST_ARCHITECTURE.md) và [lộ trình](design_workspace/M3_VANILLA_FIRST_RESET/05_REVISED_PROJECT_ROADMAP.md) | Paper 1.21.4, Java 21. Gameplay do server quyết định. Pack tùy chọn, cần nhận pack để thấy R4 HD |
+| VF-01 | [Server smoke](design_workspace/M3_VANILLA_FIRST_RESET/M3_VF_01/08_VANILLA_SERVER_SMOKE_REPORT.md) đạt. [TLauncher một client](design_workspace/M3_VANILLA_FIRST_RESET/M3_VF_01/10_TLAUNCHER_COMPATIBILITY_REPORT.md) đạt một phần. [Owner đóng với ngoại lệ](design_workspace/M3_VANILLA_FIRST_RESET/M3_VF_02/05_OWNER_REVIEW_SUMMARY.md) | Vanilla thuần hoãn. Chưa phân biệt kiếm hướng dẫn được giữ hay cấp lại. Còn thiếu đối soát trang bị, persistence và multiplayer tích hợp |
+| Mỹ thuật | [Bộ V5](asset_workspace/characters_14_v5/README.md) và [manifest](asset_workspace/characters_14_v5/Manifest.json) ghi 14/14 mẫu được duyệt. Đã đối chiếu SHA-256 của 14 BBMODEL và 14 atlas. Nhãn 13/14 trên ảnh tổng hợp là mốc cũ | BBMODEL là nguồn mỹ thuật. Trong game dùng [28 PNG](src/main/resources/r4) cho 7 tộc × 2 giới tính × 2 dáng tay. [T1.05](asset_workspace/m3_vf_02b_3/T1.05/QA.md) và [Premium 07](asset_workspace/m3_vf_02b_6/Premium_07/QA.md) là hai thử nghiệm riêng, đều PARTIAL |
+| Kiến trúc cũ | [R5.4.3.1](asset_workspace/m3_ux/r5_4_3_1/reports/R5_4_3_1_REAL_CLIENT_QA_REPORT.md) ghi 22/22 ca di chuyển. [RUN02](asset_workspace/m3_ux/r5_cam_02_p2/reports/R5_CAM_02P2_EQUIP01_R1_RUN02_EVIDENCE.md) ghi nhận hai tay bị xóa trên client trong một sự kiện | P0-01 PARTIAL, S5 HOLD. Kết quả cũ không xác nhận R4. BetterModel Player Disguise và Fabric companion nằm ngoài hướng nhân vật hiện tại |
+
+## 2. Đọc đúng hai bản R4
+
+| | Maven mặc định | Split01 trong sandbox |
+|---|---|---|
+| Vị trí | [appearance](src/main/java/com/ashenrealms/rpg/appearance), [cấu hình](src/main/resources/config.yml) | [Bốn lớp khác biệt](review/r4-hd/split01/src) và [hai phép kiểm riêng](review/r4-hd/split01/test). Dùng chung [R4Roster](src/main/java/com/ashenrealms/rpg/appearance/R4Roster.java) |
+| Cách hoạt động | `r4-local.enabled` mặc định tắt. Khi bật trên localhost offline, chọn tộc rồi giới tính qua [GUI](src/main/java/com/ashenrealms/rpg/gui/GuiManager.java) hoặc `/ashen gender`. Pack chung bỏ ô có xung đột | Pack riêng cho từng người xem. Giữ ô của bản thân, cấp ô khác cho người trùng qua định danh hiển thị tạm. UUID hồ sơ trên server giữ nguyên |
+| Bằng chứng | [7 cặp khác ô](review/r4-hd/baseline/pairs.csv), nữ Slim và nam Classic. [Cảnh báo trùng](review/r4-hd/baseline/slot14.txt) | [Báo cáo F2](review/r4-hd/split01/QA.md), [14 lượt nạp](review/r4-hd/split01/packs.json) và [4 lượt sau khi vào lại](review/r4-hd/split01/reconnect.json). Dwarf nam đứng cạnh 7 tộc nữ, cả hai Classic. B chụp lại Umbrakin và Dwarf sau khi kết nối lại |
+
+**Cùng hai UUID đều vào ô 14.** Ảnh trái ghi kết quả cũ. Ảnh phải ghi kết quả ở client B sau khi vào lại.
+
+| Pack chung | Split01 |
+|---|---|
+| ![Hai nhân vật cùng hiện skin mặc định](review/r4-hd/split01/before.png) | ![Dwarf nữ và Dwarf nam](review/r4-hd/split01/B-dwarf.png) |
+
+Maven không biên dịch thư mục `review/`. Split01 phụ thuộc lớp nội bộ Paper 1.21.4-232 và Netty. Không ghép hai bản vào cùng classpath. Không đưa JAR lên GitHub. SHA-256 hai JAR đã dùng trong các phiên lịch sử lần lượt là `5367DFBAEF0460C4C6CC9062947CB0AB9CBD1FD172A6E2CF38A856FCF0C75965` và `AFF70E90374FCBC6061D28410273BF050A4506BF0F937EE19D403C3C937655F9`. Cả hai chứa đủ 28 texture khớp từng byte với nguồn.
+
+## 3. Kiểm tra trong đợt bàn giao
+
+- Chạy `mvn -o -B test` với bản sao riêng của `pom.xml` và `src/`, dùng dependency đã lưu cục bộ. [70 bộ kiểm thử](review/r4-hd/maven-tests.csv), **710 đạt, 0 lỗi, 0 bỏ qua**. Năm ca R4RosterTest kiểm logic pack chung. Split01 nằm ngoài 710 ca này.
+- Các ảnh F2 và kết quả Paper là bằng chứng đã thu trước đợt dọn kho. Client B từng thoát ở `glfw.dll+0x101ab` khi chuyển cửa sổ. Đã vào lại thành công, nguyên nhân chưa xác định. TLauncher Release 1.21.4 hiển thị Modded, không cài thêm mod cho phép thử.
+- Giữ nguyên tài sản gốc, đường dẫn gallery và mốc nghiệm thu. Hai tệp trạng thái R5.4.3.1 giống nội dung vẫn được tham chiếu theo hai tên trong manifest. Đã loại 40 tệp sinh tự động khỏi Git. V1–V4 có 188 tệp khớp bốn ZIP cục bộ, đã tách khỏi thư mục tài sản đang dùng.
+- Kho công khai chỉ bổ sung bằng chứng chọn lọc. Một số đường dẫn trong hồ sơ lịch sử trỏ đến dữ liệu cục bộ. Không đưa thêm bản sao thế giới, dữ liệu tài khoản, SQLite, log thô, cache, JAR hoặc ZIP vào nhánh này.
+
+## 4. Điểm cần phản biện trước khi tích hợp
+
+1. **Giới hạn đồng thời.** [ViewerSlots](review/r4-hd/split01/src/ViewerSlots.java) dùng một ô cho mỗi người, kể cả người xem. Thử logic 500 danh sách, tối đa 18 chỗ. Chỉ có hai client thật. Cần quyết định cách hỗ trợ đông người trước mốc tải 25/50/100.
+2. **Tính nhất quán định danh.** [DisplayChannel](review/r4-hd/split01/src/DisplayChannel.java) đổi UUID hiển thị của người khác. Cần kiểm chứng TAB, chat, chặn người dùng, spectator, thoát/vào lại và các plugin tra cứu theo UUID. Chưa chứng minh an toàn cho tài khoản online.
+3. **Chi phí và fallback.** [refresh](review/r4-hd/split01/src/R4Appearance.java) gọi [publish](review/r4-hd/split01/src/R4Pack.java) cho từng người xem khi danh sách thay đổi. Cần đo thời gian trên luồng Paper, RAM, băng thông và số lần tải lại. Thử từ chối, lỗi tải, đổi nhanh và vào lại trước khi mở rộng.
+4. **Nghiệm thu gameplay.** Dùng [ma trận VF-01](design_workspace/M3_VANILLA_FIRST_RESET/M3_VF_01/05_VANILLA_BASELINE_ACCEPTANCE_MATRIX.md) và [kế hoạch fallback](design_workspace/M3_VANILLA_FIRST_RESET/M3_VF_02/04_ACCEPTANCE_AND_FALLBACK_PLAN.md) để chốt lại các ca còn thiếu. Tách kiểm thử giao diện tạo mới khỏi đổi tộc bằng lệnh quản trị.
+
+## Gợi ý gửi ChatGPT
+
+> Rà soát độc lập nhánh này từ PROJECT_REVIEW.md. Đối chiếu mã, test và ảnh, phân biệt Core Maven với Split01. Lập bảng đã xác minh, còn thiếu và rủi ro có dẫn chứng tệp hoặc phương thức. Xếp ưu tiên ba việc tiếp theo cho MMORPG Vanilla-first và nêu điều kiện nghiệm thu. Không coi kết quả trên hai client là chứng nhận production.

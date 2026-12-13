@@ -39,3 +39,35 @@ Desktop.ini
 
 # Large prototype/review archives
 ASHEN_REALMS_M3_UX_S0_*.zip
+
+# Generated outputs and crash reports
+__pycache__/
+*.py[cod]
+*.class
+target_classes/
+.gradle/
+.tooling/
+*.log.gz
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+/logs/
+
+# Local archives, historical work copies and isolated game environments
+/asset_workspace/*.zip
+/asset_workspace/characters_14_v[1-4]/
+/asset_workspace/art_pilot_*_validation/
+/asset_workspace/m3_vf_02b_*/
+/asset_workspace/m3_ux/r5_cam_*/env_*/
+/asset_workspace/m3_ux/r5_cam_*/**/run/
+/asset_workspace/m3_ux/r5_cam_*/**/paper_sandbox/
+/asset_workspace/m3_ux/r5_cam_*/**/game/
+/asset_workspace/m3_ux/r5_4_3_1/reports/build-*/
+**/launcher_accounts.json
+**/launcher_profiles.json
+**/usercache.json
+**/playerdata/
+**/server.properties
+**/eula.txt
+**/servers.dat*
+**/.env

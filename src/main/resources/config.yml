@@ -4,6 +4,11 @@ database:
   # SQLite file stored inside plugins/AshenRPG/
   file: "ashen_realms.db"
 
+# Offline multiplayer trial, both clients and Paper on the same PC.
+r4-local:
+  enabled: false
+  port: 25644
+
 progression:
   # Theo MASTER_BLUEPRINT.md: Người chơi chọn Class sau khi hoàn thành hướng dẫn tại Tầng 1.
   require-tutorial-for-class: true
