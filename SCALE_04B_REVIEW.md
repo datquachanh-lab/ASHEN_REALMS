@@ -4,7 +4,20 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
-## BV · Vòng đời UUID của quái trong chiến đấu
+## BW · Vòng đời quái trên Paper
+
+**PASS trong mẫu server, RELEASE HOLD.** Đóng gói offline từ b049f6d, không chạy lại test. Cả 439 lớp Core khớp hồi quy 1.056 ca. So với BP, chỉ NonPlayerCombatRegistry, PaperSkillScene và PaperSkillScene$1 đổi bytecode, kể cả khi đối chiếu hai JAR remap.
+
+- SHA-256 JAR `5398E7AE936C4CF48CD5552A0F3C7B814E8A662162418F718A8DCA1AA2EF8743`.
+- SHA-256 remap `209736C71EAE8C8375C5F483F8D6F3359D92F7C53A8A0F0853412BAA1376AEDC`.
+
+Paper 1.21.4 build 232 chạy một lần trên localhost, không client. MobQA tạo một Iron Golem đối chứng và 64 đợt bốn Iron Golem tắt AI. Công cụ gọi đường tra cứu mục tiêu thật, xóa thực thể bằng API Paper, đếm EntityRemoveEvent và kiểm registry ở cuối tick. Không gọi hàm xóa của Core thay listener.
+
+[194 mẫu liên tiếp](review/scale-04b/mob_registry.csv) từ tick 21 đến 214. Sau mỗi đợt, quái đối chứng giữ nguyên định danh và snapshot. Các mục tiêu đã xóa không còn tra được. Tick 214 có 257 sự kiện xóa, generation cao nhất 257, số khóa tại mobs, observedHp, pools và lastGeneration đều bằng 0.
+
+Paper thoát mã 0. Bốn tệp playerdata khớp hash, sáu stack RPG giữ nguyên. SQLite V4 qua integrity_check, tám bảng đối chiếu không đổi. Log có lỗi lấy khóa Yggdrasil trong môi trường cô lập. Chưa đo RAM, tải multiplayer, chiến đấu AI hoặc thao tác người chơi. Ma trận 31/38 PASS trong mẫu và 7 PARTIAL giữ nguyên.
+
+## Lịch sử BV · Vòng đời UUID của quái trong chiến đấu
 
 **OFFLINE PASS · Paper NOT_RUN · RELEASE HOLD.** Kiểm tập trung 46/46 và hồi quy 1.056/1.056, gồm toàn bộ 1.051 ca trước. Không đóng gói lại. Các kết quả Paper trước thuộc những JAR cũ.
 
