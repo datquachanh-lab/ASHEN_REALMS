@@ -37,6 +37,26 @@ Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình
 
 EJ đo DEF 57,81 và giáp đích 0. Mỗi đích mất 25,675125 HP theo HitReport, 35 Poise và nhận hạn choáng 1,2 giây. Tick 270 Resolve bằng 0, tick 280 sự kiện chuyển từ chưa hủy sang đã hủy, tick 281 Resolve bằng 1. STA 120 → 102. Cả hai lượt bảo toàn sáu stack thật, trang bị, đời nhân vật và lịch sử giao dịch. Không kiểm phím người chơi hay mọi phép khác. [Mốc quan sát và mã băm EI–EJ](review/scale-04b/dx/ei-ej.json).
 
+## DMG-05 · Đánh thường Vanguard trên DX
+
+Paper 232, Minecraft 1.21.4, một client thật, ba golem trước mặt và một phía sau. Mỗi lượt dùng bản sao riêng.
+
+| Lượt | Đầu vào | Kết quả |
+|---|---|---|
+| EM | Chuột, trong khi phím đánh là J | Không có đòn đánh. Bốn mục tiêu giữ 250 HP. |
+| EN | Nhấn J một lần | Tick 464, một cast, ba đích khác nhau, ENTITY_ATTACK bị hủy. Phép đo cuối tick bắt đầu ở 465 nên không phát sự kiện quét thử. |
+| EO | Nhấn J một lần, phát thêm ba sự kiện ENTITY_SWEEP_ATTACK qua Bukkit ở MONITOR của đòn chính | Tick 438, một cast, ba đích. Cả ba sự kiện thử bị hủy, gồm hai lần trên cùng đích phụ và một lần trên đích phụ còn lại. |
+
+EN và EO đều ghi nhận 220,00 / 233,33 / 233,33 / 250,00 HP sau đòn chính, ổn định đến tick +70. Mỗi phiên dừng sạch. Sáu stack thật, trang bị và lịch sử giao dịch không đổi. SQLite V4 toàn vẹn.
+
+**PARTIAL** · Sự kiện quét do công cụ gửi chỉ kiểm phản ứng listener và số lần Core gây sát thương. Chưa quan sát quét tự nhiên hoặc giữ phím liên tục. Không cộng thêm ca PASS.
+
+SHA-256 của hashes.json cục bộ, theo thứ tự EM, EN, EO
+
+    65FD10113755B8A4CBB03CA0BACED3AC46E04380E825B3B47FEED3ED96F576FD
+    4A9DA852ADDCB35BC2D46EDA1A995484B01FE8251AF25E4C088B9A506F402CC0
+    5CDFFF0484B58243D641191FC00BA67B93077E41C999DB4E3A6C9BD965D0C17A
+
 ## CC-03 · Hai người dùng Shield Bash trên DX
 
 Hai client thật kết nối Paper 232. Công cụ thử gọi PaperSkills.input cho hai Vanguard, không đo thao tác phím. Đấu trường Normal tắt spawn tự nhiên. SQLite V4 và sáu stack thật được đối chiếu sau khi dừng sạch.
@@ -77,7 +97,7 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 | 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
 | 2 | CC-03 | Đòn trúng đúng hạn miễn trên Paper. EK và EL đã tách di chuyển, AI và phát phép |
 | 3 | ADM-01, ADM-03, ADM-04 | Nhấp thật khi chưa sẵn sàng, thoát giữa lúc vận chiêu, callback cũ và quyền điều khiển khi đổi đời nhân vật |
-| 4 | DMG-05 | Giữ nút đánh, đo đòn chính và sự kiện quét trên cùng mục tiêu đối chứng |
+| 4 | DMG-05 | Giữ phím đánh liên tục và phân biệt quét tự nhiên với sự kiện thử |
 
 Trước tích hợp, cần rà tương thích của bên gọi ngoài dự án do đổi tên hai phương thức công khai trong CombatLife. Giữ kết quả SCALE-04A ở mức sandbox có ngoại lệ. Chưa có bằng chứng xác thực online, tải 100 người, an toàn với mọi điểm crash hay giao vật phẩm đúng một lần. Không triển khai production hoặc chuyển đổi DB thật.
 

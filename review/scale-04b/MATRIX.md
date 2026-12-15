@@ -8,7 +8,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |DMG-02|PASS|—|52–54. Đổi hướng, rời tầm, tiêu ba tầng khi hụt, choáng và mark.|
 |DMG-03|PASS|W|54. Mob DEF 10/30. AC đo PvP hai chiều DEF 57,81/16,8 trong và sau hạn giảm DEF.|
 |DMG-04|PASS|—|30,52. Hai đích phụ cùng cast có tỷ lệ chí mạng/thường 1,5. Không suy phân phối RNG.|
-|DMG-05|PARTIAL|—|52. Click nhanh. BU xác minh tĩnh nhánh bỏ qua sweep khi hủy đòn chính lên golem. Thiếu giữ chuột và kiểm sự kiện quét trên Paper.|
+|DMG-05|PARTIAL|—|52. Click nhanh. BU xác minh tĩnh nhánh bỏ qua sweep khi hủy đòn chính lên golem. [DX EN và EO](../../SCALE_04B_PROGRESS.md) một cast, ba đích. Ba sự kiện quét thử bị hủy. Thiếu giữ phím và quét tự nhiên.|
 |DMG-06|PASS|51|51–52. Thứ tự, giới hạn đích, biên nón. Hoán vị đầy đủ chỉ offline.|
 |CC-01|PASS|AB|EI–EJ, DX. Hai Evoker, một đang niệm SUMMON_VEX, một đứng yên. Ngắt tại sự kiện phát phép và cộng đúng một tầng Resolve. [Giới hạn](../../SCALE_04B_PROGRESS.md).|
 |CC-02|PASS|AB, AM|55 và BD. Boss, break và đích miễn STUN riêng. Poise vẫn có thể vỡ.|
