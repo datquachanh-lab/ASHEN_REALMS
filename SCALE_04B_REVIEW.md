@@ -1,8 +1,23 @@
-# ASHEN REALMS · M3-R4-SCALE-04B · Bản rà soát CC-04
+# ASHEN REALMS · M3-R4-SCALE-04B · Kiểm chứng kỹ năng Vanguard
 
 **RELEASE HOLD** · Paper 1.21.4 build 232 · Java 21 · SQLite V4 · 15/12/2026
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
+
+## BS · ADM-02 đạt trong mẫu Paper
+
+JAR BP `E8B4A0D21771466504F14C412B1EC67054F621C2233CA17229C2419A930083E2`, Paper 232, một client Java 1.21.4 localhost. Công cụ QA phát 28 PlayerInteractEvent qua PluginManager trên người chơi Vanguard đang kết nối sau READY, bảy ô mỗi nhóm. Đối chứng đúng tay trong vùng chiến đấu đã có ở BR. Trước khi chạy, sửa riêng tên accessor đọc hồi chiêu trong công cụ QA sau lỗi biên dịch.
+
+| Tình huống | Phản hồi trên 7 ô |
+|---|---|
+| Tay phụ trống, nút đúng | DEFAULT, không tiêu tài nguyên, không vào hồi chiêu hoặc windup |
+| Tay chính, đảo trái/phải | DENY với icon, không kích hoạt |
+| Tay chính ngoài vùng quản lý tại The End | DENY với icon, không kích hoạt |
+| Tay chính trong vùng quản lý có thẻ ashen.safe trên người dùng | DENY với icon, kỹ năng vẫn vào hồi chiêu. Golem giữ 500/500 HP cả bảy lần, không ghi nhận impact |
+
+DENY ở đây chặn sử dụng vật phẩm Vanilla. Việc Core nhận kỹ năng được kiểm riêng qua chi phí, hồi chiêu và hiệu ứng. Trong vùng an toàn, STA 120 → 6, MP 90 → 68, quan sát Iron Wall, Counter, Human Resolve và khiên 136,961 của Unbreakable. Sáu stack RPG và vị trí giữ nguyên sau khi thoát. SQLite V4 qua integrity_check, generation, trang bị và ledger không đổi. Paper và client thử thoát mã 0.
+
+Giới hạn gồm sự kiện do QA phát, không có bằng chứng click chuột hay phản hồi Vanilla qua mạng, chưa thử tay phụ cầm đồ, chưa thử world_nexus. Không suy rộng sang các lớp khác. RELEASE HOLD.
 
 ## BR · ADM-06 đạt trong mẫu Paper cùng phiên
 
@@ -54,7 +69,7 @@ Khi túi đầy, việc nhấc vật phẩm lên con trỏ tạo một ô trốn
 
 - 04A đã được Owner nghiệm thu sandbox có ngoại lệ. Nhánh nâng cấp thất bại có commit chỉ đạt offline. Kiểm thử Paper tự nhiên đã nâng cấp thành công.
 - 04B đã có bằng chứng khôi phục nâng cấp, HP, quyền sở hữu, xử lý chết và phục hồi trang bị trong các mẫu riêng. Không suy ra an toàn mọi điểm crash hoặc giao đúng một lần. Không có xác nhận tải 100 người hay xác thực online.
-- Trong ma trận kỹ năng có **30 PASS trong mẫu và 8 PARTIAL** tổng hợp qua nhiều phiên. Không phải 38 ca đều chạy trên JAR mới. Giữ nguyên các ngoại lệ của 04A và các giới hạn của từng hàng.
+- Trong ma trận kỹ năng có **31 PASS trong mẫu và 7 PARTIAL** tổng hợp qua nhiều phiên. Không phải 38 ca đều chạy trên JAR mới. Giữ nguyên các ngoại lệ của 04A và các giới hạn của từng hàng.
 - Vanilla-first, Resource Pack tùy chọn. Không tích hợp Split01 hay BetterModel Player Disguise.
 
 ## Lịch sử BH–BI
