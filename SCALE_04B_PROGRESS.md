@@ -31,6 +31,21 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## FA và FB · Chuột trái trên client thật
+
+Hai bản sao dùng chuột trái để đánh. FA kéo ngang 18 pixel, FB kéo xuống 278 pixel. Thời gian gọi công cụ tương ứng 78 và 91 ms, chưa xác định được thời gian Minecraft nhận nút đang giữ.
+
+| Lượt | Kết quả Paper |
+|---|---|
+| FA · tick 413 | Hủy đòn chính Vanilla. Ba tác động cùng cast, ba mục tiêu. Đến tick 493 HP còn 220,00 / 233,33 / 233,33 / 250,00. Lần đọc receipt ở tick 414 đã muộn. |
+| FB · tick 419 | Ngắm xuống 34°, một tác động khớp một receipt ngay trong tick. Đòn Vanilla bị hủy. Đến tick 499 HP còn 220,00 / 250,00 / 250,00 / 250,00. |
+
+Công cụ chuyển golem đi sau khi đánh để quan sát thao tác trên khối phía sau. Cả hai lượt không ghi nhận sự kiện bắt đầu hoặc dừng đào. Chưa chứng minh giữ đánh qua nhiều tick trên cùng đích. **DMG-05 PARTIAL.**
+
+FB ghi nhầm nhãn cuối `FA_COMPLETE` nên bộ điều khiển chờ hết thời hạn rồi gửi stop. Đã đối chiếu riêng sự kiện FB, mã thoát 0 của cả client và Paper, SQLite V4 toàn vẹn. Sáu stack thật, sáu instance, năm hàng trang bị và 25 giao dịch không đổi trong cả hai lượt.
+
+SHA-256 tệp kê FA `1CCCB474FCA30BC6680BB3FCF00F285EDBC499A88E5667AD0220862885A5949F` và FB `0147B491EC7E5FF73826A77E468ECCA700FE278F49B6349B0F6CAA2AB0BE495D`.
+
 ## Paper DX · Kết quả bổ sung cho ba ca còn mở
 
 | Ca | Bằng chứng đã đối chiếu | Giới hạn |
