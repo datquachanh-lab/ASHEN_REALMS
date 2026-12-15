@@ -1,3 +1,5 @@
+> [FO · Tích hợp hồi tài nguyên](SCALE_04B_PROGRESS.md) · 1.233/1.233 offline · Mặc định tắt · RELEASE HOLD
+
 > [FN · Hồi tài nguyên](SCALE_04B_PROGRESS.md) · 1.224/1.224 offline · Chỉ kiểm bộ tính, chưa bật trên Paper · RELEASE HOLD
 
 > [FL · Bài tập Valthera thử nghiệm](SCALE_04B_PROGRESS.md) · 1.209/1.209 offline · Mặc định tắt · [FM · Đã mở lại menu lớp sau restart trên Paper](review/scale-04b/fm-rejoin.png) · RELEASE HOLD

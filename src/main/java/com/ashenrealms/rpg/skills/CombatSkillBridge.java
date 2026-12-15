@@ -47,6 +47,16 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     private final List<Runnable> detach=new ArrayList<>();
     private final Map<UUID,Flight> flights=new HashMap<>();
     private final Map<UUID,Hold> holds=new HashMap<>();
+    private java.util.function.BiConsumer<Life, PassiveRecovery.Event> recovery;
+
+    public void observeRecovery(java.util.function.BiConsumer<Life, PassiveRecovery.Event> listener) {
+        recovery = listener;
+    }
+
+    public boolean reserved(Life owner, ResourceType type) {
+        for (Hold h : holds.values()) if (h.owner.equals(owner) && h.type == type) return true;
+        return false;
+    }
     private boolean closed;
     public CombatSkillBridge(SkillCatalog catalog,CombatLife life,CombatHits hits,ResourceManager resources,
                              NonPlayerCombatRegistry registry,Scene scene) {
@@ -127,7 +137,11 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     }
     public OptionalLong lastSuccessfulDodge(Life owner) { return life.lastDodgeNanos(owner.session()); }
     public Blink blinkDestination(Life owner,double range) { return scene.blink(owner,range); }
-    public void committed(Cast c) { if (current(c.life())) flights.putIfAbsent(c.id(),new Flight(c,life.clock)); }
+    public void committed(Cast c) {
+        if (current(c.life()) && flights.putIfAbsent(c.id(),new Flight(c,life.clock)) == null
+                && recovery != null && c.skill().slot() != 1)
+            recovery.accept(c.life(), PassiveRecovery.Event.COMBAT_CAST);
+    }
     private boolean alive(CombatTarget target) {
         if (target==null || !target.equals(scene.target(target.id()))) return false;
         if (target instanceof NonPlayerTarget mob) return registry.alive(mob);
@@ -190,6 +204,11 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
         Hold h=Objects.requireNonNull(holds.remove(token),"Unknown hold");
         if (charge<h.amount && resources.getResources(h.owner.id()).orElse(null)==h.entry)
             resources.restore(h.owner.id(),h.type,h.amount-charge);
+        if (recovery != null && charge > 0 && current(h.owner)
+                && resources.getResources(h.owner.id()).orElse(null) == h.entry) {
+            if (h.type == ResourceType.MP) recovery.accept(h.owner, PassiveRecovery.Event.SPENT_MP);
+            if (h.type == ResourceType.STA) recovery.accept(h.owner, PassiveRecovery.Event.SPENT_STA);
+        }
     }
     public void restore(UUID target,SkillDefinition.Resource type,double amount) {
         if (scene.target(target) instanceof PlayerTarget player && alive(player)) resources.restore(target,ResourceType.valueOf(type.name()),amount);

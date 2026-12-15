@@ -10,6 +10,14 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FO · Tích hợp hồi tài nguyên, mặc định tắt
+
+[RecoveryPulses](src/main/java/com/ashenrealms/rpg/listeners/RecoveryPulses.java) dùng nhịp hiện có của PaperSkills khi bật riêng `progression.passive-recovery` trong sandbox. Chỉ áp dụng cho người chơi đã vào phiên, đã chọn tộc, sống trong world do Core quản lý, ở Survival hoặc Adventure. ResourceManager kiểm lại đối tượng tài nguyên, đời, phiên, trần và giá trị hiện tại trước khi ghi. Không thay SQLite V4.
+
+- Đòn trúng làm giảm HP hoặc Poise và kỹ năng đã thực thi ngoài ô 1 mở cửa sổ giao tranh. Thời gian chờ tính từ nhịp nhận sự kiện. Đang giữ chi phí thì bỏ qua hồi pool đó. Hoàn toàn bộ chi phí không mở thời gian chờ tiêu hao. Tách riêng né thành công với chi phí STA kỹ năng.
+- [Kiểm tra SQLite](src/test/java/com/ashenrealms/rpg/listeners/RecoveryPulsesTest.java) và [cầu nối kỹ năng](src/test/java/com/ashenrealms/rpg/skills/RecoveryBridgeTest.java) bổ sung 9 ca. [48/48 tập trung, 1.233/1.233 hồi quy](review/scale-04b/fo.json). Khớp 390 đầu vào và giữ đủ 1.224 ca FN. Không bỏ qua ca nào.
+- Chưa xác minh trên Paper ở mốc FO. Cần đo nhịp thật sau né, khi đổi trần, lúc tick chậm, cảnh thoát vào lại và hiệu năng. Chưa duyệt hệ số cho production. RELEASE HOLD.
+
 ## FN · Hồi tài nguyên thụ động, mới kiểm phần tính
 
 FM ghi nhận STA vẫn ở 85/110 sau restart. Mã FL chưa có vòng hồi tài nguyên thụ động. [Đặc tả M2.2 §3.1](design_workspace/M2_2_GAME_DESIGN_COUNCIL/06_final_specification/08_PROGRESSION_AND_RESOURCE_MODEL.md) nêu các tốc độ dự kiến. Chưa xác nhận phê duyệt bật các hệ số này trong gameplay.

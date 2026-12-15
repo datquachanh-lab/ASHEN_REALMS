@@ -4,6 +4,7 @@ import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.character.CharacterManager;
 import com.ashenrealms.rpg.combat.*;
 import com.ashenrealms.rpg.resources.ResourceType;
+import com.ashenrealms.rpg.resources.PassiveRecovery;
 import com.ashenrealms.rpg.skills.*;
 import com.ashenrealms.rpg.stats.*;
 import org.bukkit.*;
@@ -27,6 +28,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final ClassModifierRegistry classes;
     private final SkillCatalog catalog;
     private final ValtheraTraining training;
+    private final RecoveryPulses recovery;
     private final SkillLives sessions=new SkillLives();
     private final PaperSkillScene scene;
     private final CombatSkillBridge bridge;
@@ -55,6 +57,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
         scene=new PaperSkillScene(combat,sessions.current);items=new PaperHotbar(combat.plugin);
         inventory=new SkillInventoryListener(items::marked,items::generated);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
         bridge=new CombatSkillBridge(catalog,combat.life,combat.hits(),combat.plugin.getResourceManager(),scene.registry,scene);
+        recovery = combat.plugin.getConfig().getBoolean("progression.passive-recovery", false)
+                ? new RecoveryPulses(combat.plugin.getResourceManager()) : null;
+        if (recovery != null) bridge.observeRecovery(recovery::note);
         observer=(id,previous,snapshot)-> {
             Life captured=sessions.current.get(id);
             sessions.post(combat.mailbox,captured,()->{
@@ -79,9 +84,12 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 }
             });
             s.detach.add(combat.hits().observe(s::afterHit));
-            if (s.training != null) s.detach.add(combat.life.observeDodge(key -> {
+            if (s.training != null || s.recovery != null) s.detach.add(combat.life.observeDodge(key -> {
                 Life life = s.sessions.current.get(key.uuid());
-                if (life != null && life.session().equals(key)) s.train(life, ValtheraTraining.Step.DODGE);
+                if (life != null && life.session().equals(key)) {
+                    if (s.recovery != null) s.recovery.note(life, PassiveRecovery.Event.DODGED);
+                    s.train(life, ValtheraTraining.Step.DODGE);
+                }
             }));
             s.detach.add(combat.life.observeRetirement((key,death)->{
                 if(death) s.quit(key);
@@ -125,6 +133,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         awaitingWorldLoad.remove(live.id());
         if(admitted.add(live.id())) {
             refresh(p);
+            if (recovery != null) recover(live, p);
             if(showHud && isAdmitted(live)) combat.notifyHudReady(live);
         }
         return isAdmitted(live);
@@ -252,6 +261,26 @@ public final class PaperSkills implements Listener,AutoCloseable {
     @EventHandler(ignoreCancelled=true) public void target(EntityTargetLivingEntityEvent e) {
         if(e.getTarget() instanceof Player p && scene.concealed(p.getUniqueId(),e.getEntity()))e.setCancelled(true);
     }
+    private boolean canRecover(Life life, Player p, long generation) {
+        if (!isAdmitted(life) || sessions.loading(life) || !resourcesReady(life) || online(life) != p
+                || !combat.managed(p.getWorld())
+                || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE) return false;
+        var data = combat.data(p);
+        return data != null && data.hasRace() && data.generation() == generation;
+    }
+
+    private void recover(Life life, Player p) {
+        var data = p == null ? null : combat.data(p);
+        if (data == null || !canRecover(life, p, data.generation())) {
+            recovery.retire(life);
+            return;
+        }
+        long generation = data.generation();
+        recovery.pulse(life, generation, combat.life.clock.monotonicNanos(),
+                combat.life.staggered(life.session()), combat.life.tagged(life.session()),
+                () -> canRecover(life, p, generation), type -> bridge.reserved(life, type));
+    }
+
     private void tick() {
         if(!open)return;
         bridge.advance();scene.prune();int tick=Bukkit.getCurrentTick();
@@ -264,6 +293,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 publish(l,true);
             }
             if(p!=null)refresh(p);
+            if (recovery != null) recover(l, p);
         }
         for(UUID id:scene.trackedMobs()) {
             Entity e=PaperSkillScene.entity(id);
@@ -275,6 +305,11 @@ public final class PaperSkills implements Listener,AutoCloseable {
     }
     private void afterHit(HitReport r) {
         if(!open)return;
+        if (recovery != null && r.landed() && !r.parried() && (r.appliedHp() > 0 || r.appliedPoise() > 0)) {
+            if (r.sourceId() != null) recovery.note(sessions.current.get(r.sourceId()), PassiveRecovery.Event.DEALT_DAMAGE);
+            if (r.targetKind() == TargetKind.PLAYER)
+                recovery.note(sessions.current.get(r.targetId()), PassiveRecovery.Event.TOOK_HIT);
+        }
         Cast c=recent.get(r.castId());
         if(c==null && r.isBasic()) earlyBasic.computeIfAbsent(r.castId(),k->new ArrayList<>()).add(r.impactId());
         if(c!=null && r.isBasic()) bridge.ownership(c).ifPresent(ticket->receipts.put(new Contact(c.life().id(),r.targetId()),
@@ -461,6 +496,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         bridge.clearSession(l);sessions.retire(l,worldChange);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
         recent.values().removeIf(c->c.life().equals(l));receipts.keySet().removeIf(k->k.caster.equals(l.id()) || k.target.equals(l.id()));
         if (training != null) training.retire(l);
+        if (recovery != null) recovery.retire(l);
         tutorialCd.remove(l.id());
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
     }

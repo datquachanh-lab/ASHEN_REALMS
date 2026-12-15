@@ -535,6 +535,19 @@ public final class ResourceManager {
     }
 
     public ResourceOperationResult restore(UUID uuid, ResourceType type, double amount) {
+        return restore(uuid, type, amount, null, 0, null);
+    }
+
+    /** A passive credit is valid only for the exact live pool used in the calculation. */
+    public boolean restorePassive(CharacterResources expected, long generation, ResourceSnapshot basis,
+                                  ResourceType type, double amount) {
+        if (expected == null || basis == null || generation <= 0 || !Double.isFinite(amount) || amount <= 0
+                || !expected.getOwnerUuid().equals(basis.getOwnerUuid())) return false;
+        return restore(basis.getOwnerUuid(), type, amount, expected, generation, basis).isSuccess();
+    }
+
+    private ResourceOperationResult restore(UUID uuid, ResourceType type, double amount,
+                                            CharacterResources expected, long generation, ResourceSnapshot basis) {
         Objects.requireNonNull(uuid, "uuid must not be null");
         Objects.requireNonNull(type, "type must not be null");
         ManagedEntry entry = activeEntries.get(uuid);
@@ -544,6 +557,16 @@ public final class ResourceManager {
         ResourceOperationResult result;
         double newCurrent = 0.0;
         synchronized (entry) {
+            if (expected != null && (entry.resources != expected || activeEntries.get(uuid) != entry
+                    || entry.generation != generation || !entry.persistedCharacter
+                    || !isSessionEpochCurrent(uuid, entry.sessionEpoch) || isCustodyPending(uuid)
+                    || databaseManager == null || databaseManager.generation(uuid) != generation
+                    || expected.getCurrent(ResourceType.HP) <= 0
+                    || expected.getMax(type) != basis.getMax(type)
+                    || expected.getCurrent(type) != basis.getCurrent(type)
+                    || amount > basis.getMax(type) - basis.getCurrent(type))) {
+                return ResourceOperationResult.RESOURCE_NOT_FOUND;
+            }
             result = entry.resources.restore(type, amount);
             if (result.isSuccess()) {
                 runBeforeVersionIncrementHook();
