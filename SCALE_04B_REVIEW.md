@@ -4,6 +4,23 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
+## CB · Shield Bash và phép gọi Vex
+
+**CC-01 và CC-03 vẫn PARTIAL.** 31/38 ca đạt, 7 ca còn thiếu bằng chứng. Đã kiểm riêng hai phần của đường xử lý. Chưa đo trực tiếp người chơi nhận Resolve sau khi đánh Evoker.
+
+- Offline đạt 17/17 ca tập trung và 1.070/1.070 ca hồi quy, giữ đủ 1.061 ca cũ. Kiểm đòn Bash đã ghi nhận qua CombatSkillBridge, xác nhận trễ chỉ thêm một tầng Resolve (+0,04 giảm Poise), không phát lại sát thương. Bỏ xác nhận trùng hoặc khi mất phiên. Kiểm riêng điều kiện hủy, hết hạn, đời quái và nguồn thứ hai.
+- Paper 1.21.4 build 232, Java 21, SQLite V4. Một phiên localhost, không client. Công cụ QA gọi trực tiếp watchBash trên quái thật và đếm callback, không cấp Resolve cho người chơi. Hai tín hiệu cùng tick đại diện cho hai đòn. Không suy ra hai người đã đánh thật.
+
+| Evoker | Bắt đầu | Phát phép | Còn choáng | Hủy | Vex | Callback |
+|---|---:|---:|---|---|---:|---:|
+| Đối chứng | 24 | 41 | Không | Không | 3 | 0 |
+| Choáng 300 ms | 58 | 76 | Không | Không | 3 | 0 |
+| Choáng 300 ms và hai tín hiệu | 93 | 110 | Không | Có | 0 | 1, nguồn đầu |
+
+Chỉ xét SUMMON_VEX khi một mục tiêu AI tương ứng đang vận phép trên đúng quái, thế giới và generation. Kiểm lại cuối mỗi tick, giới hạn 20 tick. Khi phát phép, kiểm hủy lần cuối trong tick trước khi trao Resolve. Không áp dụng kết quả cho phép khác, TPS thấp kéo dài hoặc plugin bên thứ ba. Thử nghiệm tiếp theo cần một Shield Bash từ người chơi thật trong cửa sổ niệm và đo Resolve trước/sau.
+
+JAR `DCFD4292260F67AFB48393169CDAD2A8F01D678520DCDC75D9624755C8C32C87`. Đã đối chiếu 443 class với hồi quy. Paper thoát mã 0. Tám bảng, bốn tệp playerdata và sáu stack RPG giữ nguyên. Lỗi lấy khóa Yggdrasil trong môi trường cô lập, không kiểm xác thực online. RELEASE HOLD.
+
 ## CA · Evoker trước và sau khi phát phép
 
 **CC-01 và CC-03 vẫn PARTIAL.** Paper 1.21.4 build 232, JAR BZ không đổi. Một phiên localhost, ba Evoker AI thật lần lượt nhắm Iron Golem, không có client. [74 mẫu cuối tick](review/scale-04b/warmup.csv). Sự kiện phát phép được đo riêng tại MONITOR, ghép theo quái và tick. Không có chỉnh sửa gameplay trong CA.

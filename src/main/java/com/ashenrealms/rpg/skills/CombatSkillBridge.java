@@ -11,6 +11,7 @@ import static com.ashenrealms.rpg.skills.SkillPorts.*;
 public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoCloseable {
     public interface Scene {
         Life lifeOf(UUID id);
+        default void watchBash(NonPlayerTarget target, Runnable onInterrupt) {}
         CombatTarget target(UUID id);
         Target playerView(PlayerTarget player);
         List<CombatCandidate> candidates(Cast c,SkillPhase.Kind phase,int n,double range,double radius,double angle);
@@ -237,6 +238,22 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
             r=new HitReport(i.id(),context.skill(),context.basic(),context.source(),mob.kind(),i.element(),false,false,
                     false,!dot && i.crit(),loss.hp(),loss.poise(),loss.stagger(),loss.interrupted());
             writer.mob(r);
+            if (mob.kind()==TargetKind.MOB && i.interruptCast() && !r.castInterrupted()
+                    && r.landed() && r.appliedHp()>0 && registry.alive(mob)
+                    && i.cast().skill().behavior()==SkillBehaviorId.SHIELD_BASH) {
+                Life owner=i.cast().life();
+                var entry=resources.getResources(owner.id()).orElse(null);
+                if (entry!=null) scene.watchBash(mob, new Runnable() {
+                    private boolean consumed;
+                    public void run() {
+                        if (consumed) return;
+                        consumed=true;
+                        if (current(owner) && resources.hasActiveEntry(owner.id()) && !resources.isCustodyPending(owner.id())
+                                && resources.getResources(owner.id()).orElse(null)==entry)
+                            casts.executor().nativeInterrupt(r);
+                    }
+                });
+            }
         }
         return new Resolution(true,r.landed(),r);
     }

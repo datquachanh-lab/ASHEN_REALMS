@@ -17,6 +17,7 @@ public final class PassiveEngine implements SkillEventObserver {
     private static final class Context {
         final Cast cast;
         final CombatClock.Deadline lifetime;
+        HitReport nativeBash;
         final Set<HitReport.ImpactId> seen = new HashSet<>();
         Context(Cast cast, CombatClock.Deadline lifetime) { this.cast = cast; this.lifetime = lifetime; }
     }
@@ -58,6 +59,15 @@ public final class PassiveEngine implements SkillEventObserver {
     }
     double thermal(Cast c,UUID target) { return effects.strongest(target,"chill") > 0 ? c.param("chill-bonus") : 0; }
 
+    // Consume only the exact accepted report. Never replay an impact to award Resolve.
+    void nativeInterrupt(HitReport report) {
+        Context context=casts.get(report.castId());
+        if (context==null || context.nativeBash!=report) return;
+        context.nativeBash=null;
+        if (world.current(context.cast.life()) && context.lifetime.isActiveAt(clock.monotonicNanos()))
+            stack(context.cast,"resolve");
+    }
+
     @Override public void onHit(HitReport report) {
         Context context = casts.get(report.castId());
         if (context == null || !world.current(context.cast.life()) || !context.lifetime.isActiveAt(clock.monotonicNanos())
@@ -68,7 +78,10 @@ public final class PassiveEngine implements SkillEventObserver {
         if (report.phaseKind() != SkillPhase.Kind.DOT) {
             switch (c.skill().behavior()) {
                 case BASIC_VANGUARD -> stack(c,"resolve");
-                case SHIELD_BASH -> { if (report.castInterrupted()) stack(c,"resolve"); }
+                case SHIELD_BASH -> {
+                    if (report.castInterrupted()) stack(c,"resolve");
+                    else if (report.appliedHp()>0) context.nativeBash=report;
+                }
                 case BASIC_WARDEN -> {
                     if (cooldowns.proc(report.sourceId(),"radiant",1.5)) ledger.restore(report.sourceId(),SkillDefinition.Resource.MP,3);
                 }

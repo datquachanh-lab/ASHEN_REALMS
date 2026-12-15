@@ -235,6 +235,7 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
             onHit(r);
         } finally { pending.remove(impact.id()); }
     }
+    void nativeInterrupt(HitReport report) { if (!closed) passives.nativeInterrupt(report); }
     @Override public void onHit(HitReport r) { if (!closed) passives.onHit(r); }
     @Override public void onShield(ShieldGrantEvent e) { if (!closed) passives.onShield(e); }
     @Override public void incoming(HitReport r) {

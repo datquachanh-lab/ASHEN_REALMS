@@ -40,6 +40,21 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
             }
         }
     }
+    final SummonWindow summons=new SummonWindow();
+    @Override public void watchBash(NonPlayerTarget target, Runnable onInterrupt) {
+        if (summoning(target, true)) summons.arm(target, Bukkit.getCurrentTick(), onInterrupt);
+    }
+
+    boolean summoning(NonPlayerTarget target, boolean warming) {
+        if (target==null || !target.equals(trackedMob(target.id())) || !registry.alive(target)
+                || !(entity(target.id()) instanceof Evoker evoker) || !evoker.isValid() || evoker.isDead()
+                || !target.worldId().equals(evoker.getWorld().getUID().toString()) || !combat.managed(evoker.getWorld())
+                || ((Spellcaster)evoker).getSpell()!=Spellcaster.Spell.SUMMON_VEX) return false;
+        var goals=Bukkit.getMobGoals().getRunningGoals(evoker).stream()
+                .filter(g -> com.destroystokyo.paper.entity.ai.VanillaGoal.EVOKER_SUMMON_SPELL.equals(g.getKey())).toList();
+        return goals.size()==1 && goals.getFirst().shouldStayActive()==warming;
+    }
+
     NonPlayerTarget trackedMob(UUID id) { return mobs.get(id); }
     private record LostTarget(UUID player,UUID world,CombatClock.Deadline until) {}
     private final Map<UUID,LostTarget> distractedBosses=new HashMap<>();
@@ -95,7 +110,7 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
     private static double attribute(LivingEntity e,Attribute type) {
         var a=e.getAttribute(type);return a==null?0:a.getValue();
     }
-    void retireMob(UUID id) { distractedBosses.remove(id);observedHp.remove(id);var mob=mobs.remove(id);if(mob!=null) registry.despawn(mob); }
+    void retireMob(UUID id) { summons.retire(mobs.get(id)); distractedBosses.remove(id);observedHp.remove(id);var mob=mobs.remove(id);if(mob!=null) registry.despawn(mob); }
     public Target playerView(PlayerTarget t) {
         Player p=Bukkit.getPlayer(t.id());var data=combat.data(p);var resources=combat.plugin.getResourceManager();
         double max=resources.getMax(t.id(),ResourceType.HP);

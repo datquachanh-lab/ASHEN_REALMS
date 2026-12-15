@@ -10,9 +10,9 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |DMG-04|PASS|—|30,52. Hai đích phụ cùng cast có tỷ lệ chí mạng/thường 1,5. Không suy phân phối RNG.|
 |DMG-05|PARTIAL|—|52. Click nhanh. BU xác minh tĩnh nhánh bỏ qua sweep khi hủy đòn chính lên golem. Thiếu giữ chuột và kiểm sự kiện quét trên Paper.|
 |DMG-06|PASS|51|51–52. Thứ tự, giới hạn đích, biên nón. Hoán vị đầy đủ chỉ offline.|
-|CC-01|PARTIAL|AB|30,55–56. BZ chặn phát phép Evoker khi choáng. Thiếu Bash ngắt niệm và Resolve.|
+|CC-01|PARTIAL|AB|30,55–56. BZ chặn phát phép Evoker khi choáng. CB xác minh hủy qua tín hiệu thử. Chưa có Bash thực và Resolve trên Paper.|
 |CC-02|PASS|AB, AM|55 và BD. Boss, break và đích miễn STUN riêng. Poise vẫn có thể vỡ.|
-|CC-03|PARTIAL|56,U,AB|56–57. Một nguồn 1,2 → 0,6 → 1,2 s. Y2 và BN đạt đa nguồn và chặn di chuyển. BZ chặn phát phép khi còn choáng. CA. Choáng ngắn hết trước phát phép, 3 Vex. Thiếu đòn đúng hạn miễn và ngắt niệm sớm.|
+|CC-03|PARTIAL|56,U,AB|56–57. Một nguồn 1,2 → 0,6 → 1,2 s. Y2 và BN đạt đa nguồn và chặn di chuyển. BZ chặn phát phép khi còn choáng. CA. Choáng ngắn hết trước phát phép, 3 Vex. CB hủy khi hết choáng bằng tín hiệu thử. Thiếu đòn đúng hạn miễn và Bash thật.|
 |CC-04|PARTIAL|U,V,BT|57. Caster thoát hai lần. BE–BF. Đích rời dọn cả hai trong tick. BF lệch khi nguồn rời, BI sửa khi nguồn rời, BM đồng bộ và giải trừ trong mẫu. Chưa kiểm đăng nhập lại trong hạn trên Paper.|
 |CC-05|PASS|56,U|56. Mob mới cùng vị trí trước hạn cũ. Trùng UUID khác đời chỉ offline.|
 |DEF-01|PASS|W, AJ|B, AH và AI. DR 35%, không shield, target 5,9/6,1 và miễn đẩy solo cấp vận tốc server.|

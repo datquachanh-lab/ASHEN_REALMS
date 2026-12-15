@@ -167,17 +167,25 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(old!=null)a.removeModifier(speedKey);
         if(ratio!=1)a.addTransientModifier(new AttributeModifier(speedKey,ratio-1,AttributeModifier.Operation.MULTIPLY_SCALAR_1));
     }
-    // Paper calls this immediately before a native spell takes effect. Only an active
-    // stun vetoes release here. Movement locks and the spell animation are not proof.
-    @EventHandler(priority=EventPriority.HIGH, ignoreCancelled=true)
+    @EventHandler(priority=EventPriority.HIGHEST)
     public void spellRelease(EntitySpellCastEvent event) {
         if (!open) return;
-        Spellcaster caster = event.getEntity();
-        World world = caster.getWorld();
+        Spellcaster caster=event.getEntity();
+        World world=caster.getWorld();
         if (!combat.managed(world)) return;
-        if (stunnedAtRelease(scene.registry, scene.trackedMob(caster.getUniqueId()), world.getUID())) {
+        var target=scene.trackedMob(caster.getUniqueId());
+        if (event.getSpell()==Spellcaster.Spell.SUMMON_VEX && scene.summons.waiting(target)
+                && scene.summoning(target,false)
+                && scene.summons.release(target,Bukkit.getCurrentTick(),event::isCancelled)) {
+            event.setCancelled(true);
+        } else if (!event.isCancelled() && stunnedAtRelease(scene.registry,target,world.getUID())) {
             event.setCancelled(true);
         }
+    }
+
+    @EventHandler
+    public void finishSummons(com.destroystokyo.paper.event.server.ServerTickEndEvent end) {
+        if (open) scene.summons.finish(Bukkit.getCurrentTick(), target -> scene.summoning(target,true));
     }
 
     static boolean stunnedAtRelease(NonPlayerCombatRegistry registry, CombatTarget.NonPlayerTarget target, UUID world) {
@@ -389,7 +397,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
     }
     @Override public void close() {
-        open=false;combat.skills=null;
+        open=false;combat.skills=null;scene.summons.clear();
         release(bridge::close);
         if(timer!=null)release(timer::cancel);
         if(extension!=null)release(extension);
