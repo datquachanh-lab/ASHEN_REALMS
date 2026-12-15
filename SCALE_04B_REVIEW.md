@@ -4,7 +4,15 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
-## BO · ADM-06 · Chừa chỗ trả đồ trên con trỏ
+## BP–BQ · ADM-06 · Trả đồ khi đóng túi và phục hồi một ô
+
+**PARTIAL.** BP đóng gói từ 6f52811. 439 lớp Core khớp bản hồi quy 1.046 ca. JAR SHA-256 `E8B4A0D21771466504F14C412B1EC67054F621C2233CA17229C2419A930083E2`. Paper 1.21.4 build 232, một client localhost, Vanguard A đời 1. Công cụ QA dùng API Paper tạo 34 cuốc gỗ có độ hao mòn khác nhau trên bản sao. Hai kiếm và bốn món giáp hiện hữu được đối chiếu theo ItemStack gốc.
+
+- 293 mẫu cuối tick liên tục, gồm 12 mẫu chờ, 221 mẫu sau khi sẵn sàng với túi đầy, 25 mẫu giữ vật từ ô chỉ số 35 trên con trỏ, 10 mẫu sau khi đóng túi và 25 mẫu chỉ giải phóng một ô. Đã đo 36 ô, giáp, tay phụ, con trỏ, kho Ender và vật rơi. Trong khi cầm đồ không xuất hiện icon. Đóng túi bằng API trả đúng món về ô cũ. Khi chuyển món đó vào kho, đúng một icon xuất hiện, vật thật ở ô 0 chuyển vào ô 35.
+- Khi giải phóng thêm sáu ô, công cụ kiểm định dừng với lỗi icon, trước khi kích hoạt kỹ năng. Danh sách kỳ vọng đã dùng purifying_wave ở ô thứ tư thay vì iron_wall của Vanguard. Log cũ không ghi tên icon thực tại điểm dừng nên chưa kết luận nguyên nhân duy nhất. Chưa nghiệm thu phục hồi bảy ô hoặc hiệu ứng trên bản này.
+- Sau thoát có đúng 34 cuốc theo từng mức hao, 7 trong kho Ender, 27 trong túi. Sáu stack RPG khớp bản vào, không vật rơi, SQLite V4 không đổi giao dịch hoặc quyền sở hữu. Server và client mới thoát 0. Hai cửa sổ cũ giữ nguyên. Không dùng kết quả API thay bằng chứng click thật. RELEASE HOLD.
+
+## Lịch sử BO · ADM-06 · Chừa chỗ trả đồ trên con trỏ
 
 Khi túi đầy, việc nhấc vật phẩm lên con trỏ tạo một ô trống tạm thời. Trước sửa, thanh kỹ năng có thể dùng ô này hoặc đặt icon vào chính ô vừa nhấc. Nếu người chơi đóng túi mà vật phẩm không còn chỗ ghép hoặc trả lại, Paper có đường thả đồ xuống đất.
 
