@@ -10,7 +10,23 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
-## Kết quả mới
+## FI · Bảo toàn nhiệm vụ khi mở khóa Class
+
+**Ứng viên FI đạt kiểm thử offline.** Các kết quả Paper dưới đây vẫn thuộc bản DX hoặc phiên bản lịch sử được ghi ở từng mục.
+
+Trên mã DX, [CharacterRepository.updateTutorialCompleted](src/main/java/com/ashenrealms/rpg/database/CharacterRepository.java) có thể ghi cờ hoàn thành dù hàng tiến độ tầng không tồn tại. Bộ tách chuỗi bằng biểu thức chính quy làm mất nhiệm vụ phụ có dấu ngoặc kép và loại cả các mục trùng không liên quan. Hàm cũng có thể commit giao dịch của bên gọi. Lỗi tái hiện trên dữ liệu tổng hợp, chưa có bằng chứng mất dữ liệu người chơi thật.
+
+FI kiểm JSON nghiêm ngặt bằng Gson có sẵn, giữ thứ tự và số lần xuất hiện của nhiệm vụ khác. Chỉ cập nhật khóa `floor_01_tutorial`. Thiếu hàng, dữ liệu sai cấu trúc hoặc ghi 0 hàng đều dẫn tới rollback. Hàm từ chối chạy trong giao dịch đã mở. Không đổi điều kiện chọn Class, SQLite V4 hoặc cơ chế kiểm generation. Không tự sửa dữ liệu lịch sử.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Tái hiện trên DX | 5 ca cũ đạt. 12 ca mới phát hiện 11 failure và 1 error do assertion trong tác vụ bất đồng bộ |
+| FI tập trung | 17/17, sau đó 19/19 khi thêm ca ghi bị bỏ qua và mã hướng dẫn trùng |
+| FI hồi quy Maven offline | 1.191/1.191, đủ 1.177 ca DX theo tên lớp, tên ca và số lần chạy. Không lỗi hoặc bỏ qua |
+
+[Xem 14 ca mới](src/test/java/com/ashenrealms/rpg/database/TutorialProgressTest.java) và [bảng kiểm FI](review/scale-04b/fi.json). Cần kiểm trên Paper trước khi sử dụng bản mới. Trong mã đã rà, chỉ lệnh quản trị gọi hàm hoàn thành hướng dẫn. Còn thiếu luồng chơi Tầng 1 tự mở khóa Class. Cần chốt điều kiện hoàn thành trước khi nối gameplay.
+
+## Kết quả DX
 
 | Phép kiểm | Kết quả | Phạm vi |
 |---|---:|---|

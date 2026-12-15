@@ -1,3 +1,5 @@
+> [FI · Bảo toàn tiến độ hướng dẫn](SCALE_04B_PROGRESS.md) · 1.191/1.191 offline · FI chưa kiểm Paper · RELEASE HOLD
+
 > **[Tổng quan dự án và ba câu hỏi rà soát](PROJECT_REVIEW.md)** · [Ma trận Vanguard](review/scale-04b/MATRIX.md) · 35 PASS, 3 PARTIAL qua nhiều bản sandbox.
 
 > **[Tiến độ hiện tại · 16/12/2026 · SCALE-04B DX và DZ](SCALE_04B_PROGRESS.md)** · RELEASE HOLD. Phần dưới lưu kết quả lịch sử.

@@ -1,3 +1,5 @@
+> [FI · Bảo toàn tiến độ hướng dẫn](SCALE_04B_PROGRESS.md) · 1.191/1.191 offline · FI chưa kiểm Paper · RELEASE HOLD
+
 # ASHEN REALMS · Điểm bắt đầu rà soát ngày 16/12/2026
 
 **RELEASE HOLD** · [Báo cáo mới nhất](SCALE_04B_PROGRESS.md) · [38 ca Vanguard](review/scale-04b/MATRIX.md) · [Lộ trình Vanilla-first](design_workspace/M3_VANILLA_FIRST_RESET/05_REVISED_PROJECT_ROADMAP.md)

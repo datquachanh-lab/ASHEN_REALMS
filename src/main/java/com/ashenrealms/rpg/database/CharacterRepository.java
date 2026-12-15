@@ -4,6 +4,13 @@ import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.classes.PlayerClass;
 import com.ashenrealms.rpg.race.Race;
 
+import com.google.gson.JsonArray;
+import com.google.gson.Strictness;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+
+import java.io.IOException;
+import java.io.StringReader;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -18,8 +25,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * JDBC repository for {@link CharacterData} using {@link PreparedStatement} and UUID primary keys.
@@ -424,8 +429,9 @@ public final class CharacterRepository {
             UUID uuid,
             boolean completed
     ) throws SQLException {
-        boolean previousAutoCommit = connection.getAutoCommit();
+        if (!connection.getAutoCommit()) throw new SQLException("Tutorial update requires its own transaction");
         connection.setAutoCommit(false);
+        boolean resolved = false;
         try {
             int updated;
             try (PreparedStatement stmt = connection.prepareStatement(
@@ -437,14 +443,13 @@ public final class CharacterRepository {
             }
 
             if (updated > 0) {
-                String existingQuests = "[]";
+                String existingQuests;
                 try (PreparedStatement selectFloor = connection.prepareStatement(
                         "SELECT completed_quests FROM player_floors WHERE uuid = ?")) {
                     selectFloor.setString(1, uuid.toString());
                     try (ResultSet rs = selectFloor.executeQuery()) {
-                        if (rs.next()) {
-                            existingQuests = rs.getString("completed_quests");
-                        }
+                        if (!rs.next()) throw new SQLException("Missing floor progress for tutorial");
+                        existingQuests = rs.getString("completed_quests");
                     }
                 }
 
@@ -453,21 +458,26 @@ public final class CharacterRepository {
                         "UPDATE player_floors SET completed_quests = ? WHERE uuid = ?")) {
                     floorStmt.setString(1, updatedQuests);
                     floorStmt.setString(2, uuid.toString());
-                    floorStmt.executeUpdate();
+                    if (floorStmt.executeUpdate() != 1) throw new SQLException("Floor progress update rejected");
                 }
             }
 
             connection.commit();
+            resolved = true;
             return updated > 0;
-        } catch (SQLException ex) {
+        } catch (SQLException | RuntimeException | Error ex) {
             try {
                 connection.rollback();
+                resolved = true;
             } catch (SQLException rollbackEx) {
+                // Restoring auto-commit after a failed rollback could commit a partial update.
                 ex.addSuppressed(rollbackEx);
+                try { connection.close(); } catch (SQLException closeEx) { ex.addSuppressed(closeEx); }
+                throw ex;
             }
             throw ex;
         } finally {
-            connection.setAutoCommit(previousAutoCommit);
+            if (resolved) connection.setAutoCommit(true);
         }
     }
 
@@ -542,36 +552,30 @@ public final class CharacterRepository {
         return msg != null && msg.contains("SQLITE_CONSTRAINT_PRIMARYKEY");
     }
 
-    private static final Pattern JSON_STRING_PATTERN = Pattern.compile("\"([^\"]*)\"");
-
-    static String updateQuestArrayJson(String rawJson, String questId, boolean present) {
-        List<String> quests = new ArrayList<>();
-        if (rawJson != null && !rawJson.isBlank()) {
-            Matcher matcher = JSON_STRING_PATTERN.matcher(rawJson);
-            while (matcher.find()) {
-                String entry = matcher.group(1);
-                if (!entry.isEmpty() && !quests.contains(entry)) {
+    static String updateQuestArrayJson(String rawJson, String questId, boolean present) throws SQLException {
+        if (rawJson == null) throw new SQLException("Missing completed quests");
+        JsonArray quests = new JsonArray();
+        boolean found = false;
+        try (JsonReader reader = new JsonReader(new StringReader(rawJson))) {
+            reader.setStrictness(Strictness.STRICT);
+            reader.beginArray();
+            while (reader.hasNext()) {
+                if (reader.peek() != JsonToken.STRING) throw new SQLException("Invalid completed quest ID");
+                String entry = reader.nextString();
+                if (!entry.equals(questId)) {
                     quests.add(entry);
+                } else {
+                    if (present && !found) quests.add(entry);
+                    found = true;
                 }
             }
+            reader.endArray();
+            if (reader.peek() != JsonToken.END_DOCUMENT) throw new SQLException("Trailing quest data");
+        } catch (IOException | IllegalStateException malformed) {
+            throw new SQLException("Invalid completed quest array", malformed);
         }
-        if (present) {
-            if (!quests.contains(questId)) {
-                quests.add(questId);
-            }
-        } else {
-            quests.remove(questId);
-        }
-
-        StringBuilder sb = new StringBuilder("[");
-        for (int i = 0; i < quests.size(); i++) {
-            if (i > 0) {
-                sb.append(',');
-            }
-            sb.append('"').append(quests.get(i)).append('"');
-        }
-        sb.append(']');
-        return sb.toString();
+        if (present && !found) quests.add(questId);
+        return quests.toString();
     }
 
     /**
