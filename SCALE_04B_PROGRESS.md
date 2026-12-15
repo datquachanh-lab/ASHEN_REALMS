@@ -37,6 +37,21 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## FF · ADM-03 khi Paper nhận lại token cũ
+
+**Đạt trong phép thử phát lại do QA đặt lịch. ADM-03 tổng thể vẫn PARTIAL.** Hai client từ cache lần lượt vào cùng một hồ sơ trong sandbox DX. Công cụ QA gọi đường nhập Heavy Strike của server, không đo phím vật lý.
+
+| Mốc | Kết quả |
+|---|---|
+| Tick 350 | Phiên 1 bắt đầu với 120 STA, giữ 26. Khi thoát, token chuyển INVALIDATED lúc còn 535,26 ms. |
+| Tick 357 và 361 | Phiên 2 vào trước hạn cũ 171,51 ms. Lần đầu quan sát READY đã quá hạn 48,57 ms. STA 120, mục tiêu 100 HP, không còn lượt vận cũ. Bắt đầu Heavy Strike mới, STA 94. |
+| Tick 364 | Sau hạn cũ 143,41 ms, Bukkit scheduler gọi commit, dodge thành công và stagger gây gián đoạn với token cũ. Token mới vẫn đúng đối tượng trong WINDUP. STA 94 trước và sau, HP 100, hồi chiêu 0. |
+| Tick 374–385 | Một ImpactId thuộc lượt mới. HP xuống 58,26 một lần, hồi chiêu giảm liên tục, STA vẫn 94. |
+
+Trong DX, `PaperSkills.tick` gọi `CombatSkillBridge.advance`. `CastArbiter.advance` duyệt các lượt còn hoạt động. Khi thoát, bộ quan sát của `CombatLife.retire` gọi `clearSession` và `finish` kiểm đúng token theo phiên trước khi quyết toán. Nhánh gián đoạn ở `CombatHits` gọi `Defense.committed` rồi `SkillExecutor.incoming` ngay trong đường xử lý đòn. Chưa tìm thấy lịch hẹn riêng cho từng token trong các đường này. Chỉ callback FF do QA đặt lịch mang token cũ sang phiên mới.
+
+Paper và hai client thoát mã 0. SQLite V4 toàn vẹn, 6 instance, 5 hàng trang bị và 25 giao dịch giữ nguyên. Sáu stack thật trong playerdata khớp trước và sau, không còn icon tạm. Không dùng mẫu này để kết luận về crash hoặc callback tự nhiên. [22 mốc đo trên Paper](review/scale-04b/dx/ff.json).
+
 ## FD và FE · Kiếm hướng dẫn qua đăng nhập lại và restart sạch
 
 **Đã xác minh trên DX với client thật.** Ở cả ba lần đăng nhập, Core cấp một kiếm hướng dẫn tạm cho phiên hiện hành. Khi thoát, Core dọn kiếm trước khi Paper lưu túi. Lần đăng nhập tiếp theo có mã cấp khác. Kết quả này chỉ áp dụng cho mẫu Drakari đời 2 chưa chọn lớp, chưa hoàn thành hướng dẫn. Không suy ngược kết quả của VF-01.

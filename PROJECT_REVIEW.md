@@ -13,7 +13,7 @@
 
 1. **DMG-05** · Bằng chứng nào phân biệt giữ chuột nhiều tick với nhiều lần nhấp? Đã có đối chứng đòn quét Vanilla.
 2. **CC-04** · Có thể ghi nhận đầu vào thật sau khi phiên đích mới sẵn sàng nhưng trước khi choáng PvP cũ hết hạn không? FC đã đo được cửa sổ này qua API.
-3. **ADM-03** · Khi thoát đã loại cast khỏi danh sách tick, có đường gọi thực tế nào còn mang token cũ sang phiên mới? Phân biệt kiểm tra phát lại offline với callback thật trên Paper.
+3. **ADM-03** · Khi thoát đã loại cast khỏi danh sách tick, có đường gọi thực tế nào còn mang token cũ sang phiên mới? FF đã thử phát lại qua bộ lập lịch Paper, chưa thấy Core tự gọi lại token cũ.
 
 Phần từ ngày 13/12 bên dưới là ảnh chụp tiến độ lịch sử. Ưu tiên báo cáo mới cho trạng thái hiện hành.
 

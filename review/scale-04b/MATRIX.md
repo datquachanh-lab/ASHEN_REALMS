@@ -38,7 +38,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |RES-05|PASS|44|48. Hai chiều đổi ô và tick kết thúc.|
 |ADM-01|PASS|X tĩnh|BA. Đủ 7 ô cũ trong LOADING và TICKET, gọi hàm input trên Paper. [DX EP](../../SCALE_04B_PROGRESS.md) chặn 14 lượt qua Bukkit và đo HP đích thật, melee và projectile. ET chặn 19 sự kiện từ bảy lần bấm thật khi LOADING. AI bật, 250 HP, SQLite không đổi tài nguyên. TICKET đo qua API.|
 |ADM-02|PASS|X|BR và BS. 7 ô sau READY, tay phụ trống, đảo nút, ngoài managed và ashen.safe qua sự kiện Paper.|
-|ADM-03|PARTIAL|44, BT|EW thêm 3 ca offline gửi lại token cũ khi vận cùng kỹ năng. 46. Quit trong windup, hoàn STA. EV vào lại trước hạn 140 ms, thấy READY sau hạn 99 ms. Chưa thấy callback cũ qua epoch trên Paper.|
+|ADM-03|PARTIAL|44, BT|EW thêm 3 ca offline gửi lại token cũ khi vận cùng kỹ năng. 46. Quit trong windup, hoàn STA. EV vào lại trước hạn 140 ms, thấy READY sau hạn 99 ms. [FF](dx/ff.json) phát lại token cũ trên Paper sau hạn 143 ms, chỉ lượt mới gây sát thương. Chưa thấy callback tự nhiên qua epoch.|
 |ADM-04|PASS|AO (CD), EA|AZ, EB từ chối bảy biểu tượng cũ và EB từ chối kiếm sai đời trên Player mô phỏng. [ER](../../SCALE_04B_PROGRESS.md) chặn kiếm và 7 biểu tượng cũ trên người chơi thật. Đòn mới đúng một hit, WP 10. ES xác minh 10 bằng chứng hợp lệ ở đời 1, bị chặn ở cả hai lớp bảo vệ đời 2 trong phép thử API trên Paper. AO đo CD riêng ngoại tuyến.|
 |ADM-05|PASS|—|30. Timeout tự nhiên 201 tick và vào lại, chưa đo liên tục HP.|
 |ADM-06|PASS|AF, BO|BR. Paper cùng phiên, 588 mẫu, trả đồ trên con trỏ và phục hồi một rồi bảy ô. Bảy kỹ năng qua API.|
