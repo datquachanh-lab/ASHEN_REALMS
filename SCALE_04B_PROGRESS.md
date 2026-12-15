@@ -31,6 +31,14 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## EX · CC-04 khi hai lần choáng có thời hạn chồng nhau
+
+[StunEpochOverlapTest](review/scale-04b/dx/StunEpochOverlapTest.java) dùng đồng hồ mô phỏng. Mục tiêu thoát sau 1 ns, 500 ms hoặc 900 ms kể từ lúc bị Shield Bash, rồi vào lại cùng UUID và đổi phiên. Dấu choáng và bộ đếm của phiên mới đều bằng 0 trước khi người thứ hai đánh trúng.
+
+Cả ba lần, lượt choáng mới kéo dài 1,2 giây. Tại hạn cũ, gọi lại thao tác dọn phiên cũ không xóa choáng mới. Né vẫn bị chặn đến trước hạn mới 1 ns, thành công đúng hạn và trừ 25 STA. **18/18 offline** gồm 15 ca DX đã có và ba ca bổ sung ngoài cây Maven chính. Đã đối chiếu XML và 446 lớp ứng dụng. Phép thử không đo phím thật hoặc thời gian kết nối Paper.
+
+SHA-256 bộ kê bằng chứng cục bộ EX `8D89D3AD603688FFB8C7EF78D57F902051DE4F54587F1868A1D8379F65FB04A6`.
+
 ## EW · ADM-03 với hai lượt dùng cùng kỹ năng
 
 [WindupEpochReplayTest](review/scale-04b/dx/WindupEpochReplayTest.java) kiểm tra Heavy Strike trên cùng UUID qua hai phiên. Phiên cũ thoát sau 1 ns, 275 ms hoặc 549.999.999 ns. Phiên mới vận chiêu ngay. Đúng lúc đòn cũ đến hạn, bài thử gửi lại stagger, dodge và commit của token cũ, rồi lặp lại sau khi đòn mới kết thúc.
