@@ -37,6 +37,19 @@ Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình
 
 EJ đo DEF 57,81 và giáp đích 0. Mỗi đích mất 25,675125 HP theo HitReport, 35 Poise và nhận hạn choáng 1,2 giây. Tick 270 Resolve bằng 0, tick 280 sự kiện chuyển từ chưa hủy sang đã hủy, tick 281 Resolve bằng 1. STA 120 → 102. Cả hai lượt bảo toàn sáu stack thật, trang bị, đời nhân vật và lịch sử giao dịch. Không kiểm phím người chơi hay mọi phép khác. [Mốc quan sát và mã băm EI–EJ](review/scale-04b/dx/ei-ej.json).
 
+## CC-03 · Hai người dùng Shield Bash trên DX
+
+Hai client thật kết nối Paper 232. Công cụ thử gọi PaperSkills.input cho hai Vanguard, không đo thao tác phím. Đấu trường Normal tắt spawn tự nhiên. SQLite V4 và sáu stack thật được đối chiếu sau khi dừng sạch.
+
+- EK · Đối chứng tạo ba Vex. Khi A ngắt phép, choáng 0,6 giây đã hết lúc nhận sự kiện SUMMON_VEX nhưng phép vẫn bị hủy. Không sinh Vex, chỉ A nhận một Resolve. Trên mục tiêu đứng yên, bốn lượt B/A/B/A giảm Poise từ 250 xuống 110.
+- EL · Trên cùng golem có AI và đường đi, A/B/A/B/A gây choáng 1,2 → 0,6 → 0,3 → 0 → 1,2 giây. 60/60 sự kiện di chuyển trong hạn bị hủy, 258/258 ngoài hạn được đi. Mỗi lần tốn 18 STA. Có đường đi ngay cả lúc danh sách goal rỗng nên dùng trạng thái đường đi và sự kiện di chuyển để đối chiếu.
+- **PARTIAL** · Mốc gần nhất trước và sau khi hết miễn là −49,6615 ms và +0,6124 ms. Chỉ bộ kiểm ngoại tuyến TwoSourceBoundaryABTest (7/7, nằm trong 1.177) đo đúng hạn và ±1 ns. Không kết luận toàn bộ AI ngừng hoạt động.
+
+SHA-256 của hai bảng kiểm chứng cục bộ hashes.json, EK rồi EL
+
+    E0208F3C78508AAA2D7BEE63F0631508346271FFD1118BA9423A70315BAF106E
+    0E287D0757F28CAC2C3CA362EB76920136B2FC98F22F58568A99795A5DE290E6
+
 ## Hai client thật trên Paper · CC-04 vẫn PARTIAL
 
 [Trích xuất các mốc và mã băm bằng chứng EA–EH](review/scale-04b/dx/ea-eh.json). Cả ba lượt hoàn tất dùng cùng DX, Paper 1.21.4 build 232, client chạy từ cache, xác thực offline trên localhost. Công cụ QA gọi Shield Bash qua PaperSkills.input và chủ động ngắt kết nối. Không đo thời gian người chơi tự bấm phím.
@@ -62,7 +75,7 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 | Ưu tiên | Ca | Bằng chứng cần thêm |
 |---|---|---|
 | 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
-| 2 | CC-03 | Đo cửa sổ miễn nhiễm nhiều nguồn, tách di chuyển, AI và phát phép trên phiên thật |
+| 2 | CC-03 | Đòn trúng đúng hạn miễn trên Paper. EK và EL đã tách di chuyển, AI và phát phép |
 | 3 | ADM-01, ADM-03, ADM-04 | Nhấp thật khi chưa sẵn sàng, thoát giữa lúc vận chiêu, callback cũ và quyền điều khiển khi đổi đời nhân vật |
 | 4 | DMG-05 | Giữ nút đánh, đo đòn chính và sự kiện quét trên cùng mục tiêu đối chứng |
 
