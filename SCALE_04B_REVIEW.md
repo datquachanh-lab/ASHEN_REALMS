@@ -4,6 +4,17 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
+## BU · DMG-05 và đòn quét Vanilla
+
+**PARTIAL.** Với Paper 1.21.4 build 232 và đích Iron Golem, một đòn chính bị hủy đến lúc `LivingEntity.actuallyHurt` kiểm tra sự kiện sẽ không tạo đòn quét tự nhiên từ cùng lần gọi `Player.attack`. Kết luận này chỉ áp dụng cho luồng đã kiểm.
+
+- `actuallyHurt` đọc cờ hủy tại 11 và trả false tại 17–18. Hai nhánh `LivingEntity.hurtServer` tại 210 và 282 đều chuyển kết quả false ra ngoài. Iron Golem trả lại kết quả đó tại 38–40. `Entity.hurtOrSimulate` gọi hurtServer trên ServerLevel tại 24.
+- `Player.attack` nhận kết quả tại 575–580. Nhánh false tại 582 chuyển tới 1580, bỏ qua 910–918, nơi Paper gắn ENTITY_SWEEP_ATTACK rồi xử lý đích phụ. Ba đích do Basic Vanguard chọn vẫn có thể nhận sát thương Core.
+- Mẫu O lịch sử có bốn ENTITY_ATTACK bị hủy tại MONITOR, không có ENTITY_SWEEP_ATTACK. Mẫu dùng JAR G. Đây là quan sát cũ, không phải kết quả chạy lại trên BP.
+- Giữ riêng ba phép đo gồm đòn chính do người chơi thực hiện, giữ chuột thật và phát sự kiện quét có kiểm soát để kiểm hủy trùng. Không ép Core bỏ chặn sát thương Vanilla để tạo sweep.
+
+Chạy `python -B review/scale-04b/verify_sweep.py <đường-dẫn-JAR-runtime-Paper>` với javap JDK 21 để đối chiếu hash và các offset. Script chỉ kiểm các mốc bytecode, không thực thi Paper hoặc thay thế kiểm thử gameplay.
+
 ## BT · ADM-03 và CC-04 khi thay phiên
 
 **OFFLINE PASS trong năm biến thể mới. Cả hai hàng vẫn PARTIAL trên Paper.** Kiểm tập trung 22/22, hồi quy 1.051/1.051. Giữ đủ 1.046 ca cũ theo lớp, tên và số lần xuất hiện trong Surefire, không bỏ qua ca nào. Chỉ thêm test. Bytecode 439 lớp Core giữ nguyên.

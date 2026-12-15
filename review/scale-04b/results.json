@@ -465,5 +465,53 @@
       "clientExit": 0
     },
     "BT": "NOT_RUN"
+  },
+  "staticSweep": {
+    "runtimeJar": "9CD431F4B77D66A3BD565C01720DAE617843684A363C4D9AD2EAB590F8450819",
+    "offsets": {
+      "Player.attack": [
+        529,
+        575,
+        578,
+        580,
+        582,
+        757,
+        910,
+        913,
+        918
+      ],
+      "Entity.hurtOrSimulate": [
+        8,
+        11,
+        24,
+        27,
+        35
+      ],
+      "IronGolem.hurtServer": [
+        10,
+        13,
+        15,
+        17,
+        38,
+        40
+      ],
+      "LivingEntity.hurtServer": [
+        210,
+        213,
+        216,
+        217,
+        282,
+        285,
+        288,
+        289
+      ],
+      "LivingEntity.actuallyHurt": [
+        11,
+        14,
+        17,
+        18
+      ]
+    },
+    "scope": "Static branch landmarks for cancelled primary on iron golem only"
   }
 }
