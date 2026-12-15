@@ -1,3 +1,5 @@
+> **[SCALE-04B progress and QA / Tien do kiem thu](SCALE_04B_REVIEW.md)** (15-12-2026) - RELEASE HOLD
+
 # ASHEN REALMS: THE ETERNAL TOWER
 
 **[Đọc tiến độ và bằng chứng kiểm thử ngày 13/12/2026](PROJECT_REVIEW.md)** · Nhánh rà soát R4 HD. Bản Maven tắt R4 theo mặc định. Bản thử xử lý trùng ô Split01 nằm riêng trong [hồ sơ thử nghiệm](review/r4-hd/split01/QA.md).

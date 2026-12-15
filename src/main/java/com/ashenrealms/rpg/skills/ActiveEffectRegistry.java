@@ -19,6 +19,7 @@ public final class ActiveEffectRegistry {
         long next, period, ends;
         int ordinal, count;
         boolean cleanseable;
+        boolean recipientOwned;
         IntConsumer action;
     }
     public ActiveEffectRegistry(CombatClock clock, WorldPort world) { this.clock = clock; this.world = world; }
@@ -30,6 +31,12 @@ public final class ActiveEffectRegistry {
         Entry entry = new Entry();
         entry.recipientLife = world.lifeOf(key.target());
         entry.nonPlayerGeneration = world.nonPlayerGeneration(key.target());
+        // A landed player stun follows the target's accepted DR duration. Keep the
+        // source in the key to distinguish concurrent marks, never to run a callback.
+        if (key.kind() == Kind.MARK && "control-STUN".equals(key.name()) && entry.recipientLife != null) {
+            if (!world.current(key.source()) || !targetCurrent(key, entry)) return;
+            entry.recipientOwned = true;
+        }
         entry.value = amount;
         entry.ends = clock.monotonicNanos() + nanos(seconds);
         entry.cleanseable = cleanseable;
@@ -40,7 +47,7 @@ public final class ActiveEffectRegistry {
     public double value(Key key) {
         Entry entry = entries.get(key);
         if (entry == null) return 0;
-        if (clock.monotonicNanos() - entry.ends >= 0 || !world.current(key.source()) || !targetCurrent(key,entry)) {
+        if (clock.monotonicNanos() - entry.ends >= 0 || !valid(key, entry)) {
             entries.remove(key);
             return 0;
         }
@@ -66,8 +73,7 @@ public final class ActiveEffectRegistry {
         while (iterator.hasNext() && removed.size() < limit) {
             var item = iterator.next();
             if (item.getValue().cleanseable && target.equals(item.getKey().target())) {
-                if (now - item.getValue().ends < 0 && world.current(item.getKey().source())
-                        && targetCurrent(item.getKey(),item.getValue())) removed.add(item.getKey().name());
+                if (now - item.getValue().ends < 0 && valid(item.getKey(), item.getValue())) removed.add(item.getKey().name());
                 iterator.remove();
             }
         }
@@ -97,7 +103,7 @@ public final class ActiveEffectRegistry {
             Key key = item.getKey();
             Entry e = item.getValue();
             if (entries.get(key) != e) continue;
-            if (!world.current(key.source()) || !targetCurrent(key,e)) {
+            if (!valid(key, e)) {
                 entries.remove(key);
                 continue;
             }
@@ -122,13 +128,18 @@ public final class ActiveEffectRegistry {
         }
     }
 
+    private boolean valid(Key key, Entry entry) {
+        return (entry.recipientOwned || world.current(key.source())) && targetCurrent(key, entry);
+    }
+
     private boolean targetCurrent(Key key,Entry entry) {
         return world.liveTarget(key.target(),key.source().world()) && (entry.recipientLife==null ? entry.nonPlayerGeneration==world.nonPlayerGeneration(key.target()) : world.current(entry.recipientLife));
     }
     public void clear() { entries.clear(); }
 
     public void clearSession(Life life) {
-        entries.entrySet().removeIf(e -> e.getKey().source().equals(life) || life.equals(e.getValue().recipientLife));
+        entries.entrySet().removeIf(e -> life.equals(e.getValue().recipientLife)
+                || (!e.getValue().recipientOwned && e.getKey().source().equals(life)));
     }
 
     public record Sample(double value, long remainingNanos) {}
