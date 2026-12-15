@@ -1,6 +1,7 @@
 package com.ashenrealms.rpg.listeners;
 
 import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.character.CharacterManager;
 import com.ashenrealms.rpg.combat.*;
 import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.skills.*;
@@ -25,6 +26,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final StatConfig stats;
     private final ClassModifierRegistry classes;
     private final SkillCatalog catalog;
+    private final ValtheraTraining training;
     private final SkillLives sessions=new SkillLives();
     private final PaperSkillScene scene;
     private final CombatSkillBridge bridge;
@@ -48,6 +50,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private boolean open;
     private PaperSkills(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
         this.combat=combat;this.catalog=catalog;this.stats=stats;this.classes=classes;layout=new SkillHotbar(catalog);
+        training = combat.plugin.getConfig().getBoolean("progression.valthera-training", false)
+                ? new ValtheraTraining() : null;
         scene=new PaperSkillScene(combat,sessions.current);items=new PaperHotbar(combat.plugin);
         inventory=new SkillInventoryListener(items::marked,items::generated);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
         bridge=new CombatSkillBridge(catalog,combat.life,combat.hits(),combat.plugin.getResourceManager(),scene.registry,scene);
@@ -75,6 +79,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 }
             });
             s.detach.add(combat.hits().observe(s::afterHit));
+            if (s.training != null) s.detach.add(combat.life.observeDodge(key -> {
+                Life life = s.sessions.current.get(key.uuid());
+                if (life != null && life.session().equals(key)) s.train(life, ValtheraTraining.Step.DODGE);
+            }));
             s.detach.add(combat.life.observeRetirement((key,death)->{
                 if(death) s.quit(key);
             }));
@@ -156,7 +164,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
         for(int i=0;i<7;i++)plan.add(binding(p,profile,i));
         if(!profile.equals(synced.get(id)) && syncing.add(id)) {
             try {
-                if(items.sync(p,plan)) synced.put(id,profile);
+                if (items.sync(p, plan)) {
+                    synced.put(id, profile);
+                    train(sessions.current.get(id), ValtheraTraining.Step.INTRO);
+                }
             } finally { syncing.remove(id); }
         }
         syncSlotCooldowns(p,plan);
@@ -337,6 +348,40 @@ public final class PaperSkills implements Listener,AutoCloseable {
             for(var key:impacts)receipts.put(new Contact(c.life().id(),key.targetId()),new Receipt(ticket,key,Bukkit.getCurrentTick()));
         });
     }
+    private void train(Life life, ValtheraTraining.Step step) {
+        if (training == null || !isAdmitted(life) || !resourcesReady(life)) return;
+        Player p = online(life);
+        if (p == null || !"floor_01_valthera".equals(p.getWorld().getName())
+                || !combat.managed(p.getWorld()) || combat.safe(p)
+                || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE) return;
+        CharacterData row = combat.data(p);
+        if (row == null || !CharacterManager.trainingEligible(row, row.generation())) return;
+        long generation = row.generation();
+        switch (training.advance(life, generation, step)) {
+            case STARTED -> p.sendMessage("Valthera • Dùng kiếm ô 1 đánh trúng quái và nhấn F để né. Hoàn thành cả hai trước khi chết, đổi thế giới hoặc thoát.");
+            case NEED_BLADE -> p.sendMessage("Đã né thành công. Dùng kiếm ô 1 đánh trúng quái.");
+            case NEED_DODGE -> p.sendMessage("Đã đánh trúng quái. Chọn ô 1 và nhấn F để né.");
+            case SUBMIT -> combat.plugin.getCharacterManager()
+                    .completeValtheraTraining(life.id(), generation, life.session().sessionEpoch())
+                    .whenComplete((ok, failure) -> {
+                        if (failure != null) combat.plugin.getLogger().log(java.util.logging.Level.SEVERE,
+                                "Could not confirm Valthera training", failure);
+                        sessions.post(combat.mailbox, life, () -> {
+                            Player current = online(life);
+                            if (current == null || !isAdmitted(life)) return;
+                            CharacterData latest = combat.data(current);
+                            if (latest == null || latest.generation() != generation) return;
+                            if (Boolean.TRUE.equals(ok) && latest.isTutorialCompleted()) {
+                                current.sendMessage("Đã hoàn thành hướng dẫn Valthera. Gõ /ashen class để xem các lớp nhân vật.");
+                            } else {
+                                current.sendMessage("Chưa xác nhận được hướng dẫn. Kiểm tra /ashen profile trước khi thử lại ở phiên sau.");
+                            }
+                        });
+                    });
+            case NONE -> { }
+        }
+    }
+
     private void tutorial(Actor actor) {
         Life l=actor.life();long now=combat.life.clock.monotonicNanos();var cd=tutorialCd.get(l.id());
         if(combat.life.castLocked(l.session()) || combat.life.staggered(l.session()) || (cd!=null && cd.isActiveAt(now)))return;
@@ -355,8 +400,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 List.of(),List.of(),false,false,false);
         double roll=scene.roll();var calc=new DamageCalculator();var damage=calc.calculate(formula,roll);
         var key=new HitReport.ImpactId(c.id(),SkillPhase.Kind.MELEE,0,t.id());
-        bridge.resolve(new Impact(key,c,t,"PHYSICAL",damage.finalDamage(),damage.finalDamage(),damage.critical(),
+        var outcome = bridge.resolve(new Impact(key,c,t,"PHYSICAL",damage.finalDamage(),damage.finalDamage(),damage.critical(),
                 blade.poisePerHit(actor.level()),true,true,false,formula,roll));
+        if (training != null && outcome.committed() && ValtheraTraining.counts(l, outcome.report()))
+            train(l, ValtheraTraining.Step.BLADE);
     }
     @EventHandler(priority=EventPriority.HIGH) public void interact(PlayerInteractEvent e) {
         clickEvent(e,(left,main)->main?input(e.getPlayer(),left,true):marked(e.getItem()));
@@ -413,6 +460,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(combat.hud!=null) combat.hud.onLifeRetired(l);
         bridge.clearSession(l);sessions.retire(l,worldChange);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
         recent.values().removeIf(c->c.life().equals(l));receipts.keySet().removeIf(k->k.caster.equals(l.id()) || k.target.equals(l.id()));
+        if (training != null) training.retire(l);
         tutorialCd.remove(l.id());
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
     }

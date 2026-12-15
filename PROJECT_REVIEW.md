@@ -1,3 +1,5 @@
+> [FL · Bài tập Valthera thử nghiệm](SCALE_04B_PROGRESS.md) · 1.209/1.209 offline · Mặc định tắt · Chưa kiểm Paper trên FL
+
 > [FI · Bảo toàn tiến độ hướng dẫn](SCALE_04B_PROGRESS.md) · 1.191/1.191 offline · FJ/FK đạt phạm vi lệnh và GUI trên Paper · RELEASE HOLD
 
 # ASHEN REALMS · Điểm bắt đầu rà soát ngày 16/12/2026

@@ -10,6 +10,14 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FL · Bài tập Valthera thử nghiệm, mặc định tắt
+
+Blueprint quy định phải hoàn thành hướng dẫn Tầng 1 trước khi chọn Class. Hai thao tác dưới đây là đề xuất thử nghiệm. Chỉ bật `progression.valthera-training` trong bản sao thử. Giữ nguyên quy tắc chọn Class, chi phí né, sát thương, phần thưởng và SQLite V4.
+
+- Trong `floor_01_valthera`, nhân vật có tộc, chưa có lớp và chưa hoàn thành hướng dẫn dùng kiếm ô 1 đánh trúng quái thường và né thành công, thứ tự tùy ý. Chỉ tính đòn có báo cáo Core gây mất HP và lần né đã được Core chấp nhận. Không tính PvP, boss hay chỉ bấm phím.
+- Tiến độ dở dang gắn với phiên, thế giới và lần sống. Khi đủ cả hai bước, kiểm lại đời nhân vật và phiên rồi dùng giao dịch FI. Chỉ thông báo thành công sau khi lưu. Không tự chọn Class. Nếu ghi lỗi, không tự thử lại trong cùng lần sống.
+- [Bài tập](src/main/java/com/ashenrealms/rpg/listeners/ValtheraTraining.java) và [kiểm thử SQLite](src/test/java/com/ashenrealms/rpg/database/ValtheraProgressTest.java). Lần biên dịch test đầu gọi nhầm hằng nội bộ. Đã sửa fixture. [38/38 tập trung, 1.209/1.209 hồi quy](review/scale-04b/fl.json), khớp đủ 1.191 ca FI và thêm 18 ca. Chưa kiểm Paper tại mốc FL. Cần dùng đầu vào thật, kiểm khóa trước khi đủ bước, mở Class sau đó và kiểm qua restart.
+
 ## FJ và FK · Kiểm tra tiến độ hướng dẫn trên Paper
 
 **Đạt trong phạm vi lệnh quản trị và cửa sổ chọn Class.** [Mã FI](https://github.com/datquachanh-lab/ASHEN_REALMS/commit/5f7e363610b71f84a89e96b56eeb222ac068e3d3) khớp 382 đầu vào sau khi chuẩn hóa xuống dòng văn bản. Đóng gói offline một lần, không chạy lại test. 446 lớp khớp bản hồi quy FI. Chỉ CharacterRepository khác DX. [Mã băm và các lần chạy](review/scale-04b/fj-fk.json).
@@ -34,7 +42,7 @@ FI kiểm JSON nghiêm ngặt bằng Gson có sẵn, giữ thứ tự và số l
 | FI tập trung | 17/17, sau đó 19/19 khi thêm ca ghi bị bỏ qua và mã hướng dẫn trùng |
 | FI hồi quy Maven offline | 1.191/1.191, đủ 1.177 ca DX theo tên lớp, tên ca và số lần chạy. Không lỗi hoặc bỏ qua |
 
-[Xem 14 ca mới](src/test/java/com/ashenrealms/rpg/database/TutorialProgressTest.java) và [bảng kiểm FI](review/scale-04b/fi.json). FJ và FK bổ sung bằng chứng Paper sau mốc FI. Trong mã đã rà, chỉ lệnh quản trị gọi hàm hoàn thành hướng dẫn. Còn thiếu luồng chơi Tầng 1 tự mở khóa Class. Cần chốt điều kiện hoàn thành trước khi nối gameplay.
+[Xem 14 ca mới](src/test/java/com/ashenrealms/rpg/database/TutorialProgressTest.java) và [bảng kiểm FI](review/scale-04b/fi.json). FJ và FK bổ sung bằng chứng Paper sau mốc FI. Tại mốc FI, chỉ lệnh quản trị gọi hàm hoàn thành hướng dẫn. Còn thiếu luồng chơi Tầng 1 tự mở khóa Class. Cần chốt điều kiện hoàn thành trước khi nối gameplay.
 
 ## Kết quả DX
 

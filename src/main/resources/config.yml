@@ -12,6 +12,8 @@ r4-local:
 progression:
   # Theo MASTER_BLUEPRINT.md: Người chơi chọn Class sau khi hoàn thành hướng dẫn tại Tầng 1.
   require-tutorial-for-class: true
+  # Optional Valthera practice on floor_01_valthera. Disabled until gameplay approval.
+  valthera-training: false
   min-level-for-class: 1
   starting-floor: 1
 

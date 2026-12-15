@@ -298,6 +298,34 @@ public final class CharacterManager {
         });
     }
 
+    /** Only the server-side training observer submits a completed pair of actions. */
+    public CompletableFuture<Boolean> completeValtheraTraining(UUID id, long generation, long epoch) {
+        if (generation <= 0 || !sessions.isCurrent(id, epoch) || !trainingEligible(cache.get(id), generation))
+            return CompletableFuture.completedFuture(false);
+        return databaseManager.forGeneration(id, generation, conn -> {
+            CharacterData row = repository.findByUuid(conn, id).orElse(null);
+            if (!trainingEligible(row, generation) || !sessions.isCurrent(id, epoch)) return false;
+            if (!repository.updateTutorialCompleted(conn, id, true)) return false;
+            synchronized (sessions) {
+                if (sessions.isCurrent(id, epoch)) {
+                    cache.computeIfPresent(id, (key, current) -> {
+                        if (current.generation() != generation) return current;
+                        CharacterData next = current.copy();
+                        next.setTutorialCompleted(true);
+                        next.setUpdatedAt(Instant.now().toEpochMilli());
+                        return next;
+                    });
+                }
+            }
+            return true;
+        });
+    }
+
+    public static boolean trainingEligible(CharacterData row, long generation) {
+        return row != null && generation > 0 && row.generation() == generation && row.hasRace()
+                && row.getCurrentFloor() == 1 && !row.hasPlayerClass() && !row.isTutorialCompleted();
+    }
+
     public CompletableFuture<Boolean> setTutorialCompleted(UUID uuid, boolean completed) {
         Objects.requireNonNull(uuid, "uuid must not be null");
         return databaseManager.forCharacter(uuid, conn -> {
