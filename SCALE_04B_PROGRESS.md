@@ -31,6 +31,23 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## FC · CC-04 khi phiên mới sẵn sàng trước hạn cũ
+
+**Đã xác minh đường xử lý của Core trên Paper DX.** Hai client Vanilla từ cache vào lần lượt cùng nhân vật thử. Khi client sau bắt đầu đăng nhập, công cụ QA kích hoạt Shield Bash qua PaperSkills trên phiên trước. Sau cú đánh trúng golem, công cụ dùng `CombatSkillBridge.trackedControl` với thời lượng của chính đòn này để áp choáng lên người đang thử. Nguồn và đích của hiệu ứng thử trùng nhau. Đây là tình huống cô lập vòng đời mục tiêu, không chứng minh luồng chọn đối thủ PvP.
+
+| Tick | Thời gian còn lại theo hạn cũ | Quan sát |
+|---|---:|---|
+| 355 | 1.199,41 ms | Phiên 1. Dấu choáng, bộ đếm và dữ liệu HUD khớp đến nano giây. Né bị chặn, STA giữ 102. |
+| 355 | 1.148,32 ms | Sau khi thoát, phiên cũ không còn hiện hành và dấu choáng đã bị xóa. |
+| 362 | 850,79 ms | PlayerJoinEvent với đối tượng người chơi mới. |
+| 366 | 656,15 ms | Phiên 2 lần đầu thấy READY. Dấu choáng, bộ đếm và dữ liệu HUD đều 0. Không khóa di chuyển. |
+| 366 | 655,78 ms | CombatLife.dodge thành công, STA 102 → 77. |
+| 368–373 | 556,88 → 335,12 ms | Cả năm PlayerMoveEvent do đặt vận tốc đều không bị hủy. |
+
+31 mẫu cuối tick 366–396 qua hạn cũ không tái khóa hay trừ thêm STA. Paper và hai client thoát mã 0. SQLite V4 toàn vẹn, sáu stack thật khớp NBT. Sáu instance, năm hàng trang bị, 25 giao dịch và generation giữ nguyên.
+
+**CC-04 PARTIAL.** Cần đo thao tác thật trong phần thời gian còn lại của một lần choáng PvP. Phép thử hai người trước đây chỉ xác nhận né bằng phím sau hạn. SHA-256 tệp kê FC `FD942525A4628C89B4E5E5B1FCE590795E142146E77E4B0EC6C7D69060848BBD`.
+
 ## FA và FB · Chuột trái trên client thật
 
 Hai bản sao dùng chuột trái để đánh. FA kéo ngang 18 pixel, FB kéo xuống 278 pixel. Thời gian gọi công cụ tương ứng 78 và 91 ms, chưa xác định được thời gian Minecraft nhận nút đang giữ.
@@ -50,7 +67,7 @@ SHA-256 tệp kê FA `1CCCB474FCA30BC6680BB3FCF00F285EDBC499A88E5667AD0220862885
 
 | Ca | Bằng chứng đã đối chiếu | Giới hạn |
 |---|---|---|
-| CC-04 · thử hai client | Paper ghi B thoát và vào lại trong cùng giây. Ảnh sau khi vào lại cho thấy 297/321 HP, 48/83 Poise. Sau né, STA từ 110 xuống 85. SQLite integrity_check đạt. | Antigravity báo bấm Join tại +622 ms. Ảnh lưu sau khoảng 10 và 43 giây. Chưa đo READY, dấu choáng, timer và phím né trước hạn 1,2 giây. |
+| CC-04 · thử hai client | Paper ghi B thoát và vào lại trong cùng giây. Ảnh sau khi vào lại cho thấy 297/321 HP, 48/83 Poise. Sau né, STA từ 110 xuống 85. SQLite integrity_check đạt. | Antigravity báo bấm Join tại +622 ms. Ảnh lưu sau khoảng 10 và 43 giây. Lượt PvP này chưa đo READY, dấu choáng, timer và phím né trước hạn 1,2 giây. |
 | ADM-03 · EV | Hai client cache dùng lần lượt cùng danh tính thử. Khi client sau bắt đầu đăng nhập, công cụ QA gọi PaperSkills.input trên phiên trước rồi ngắt phiên đó. Tick 400 Heavy Strike giữ 26 STA, token bị vô hiệu khi còn 522,95 ms. Tick 408 PlayerJoinEvent còn 139,62 ms. Tick 412 lần đầu quan sát READY sau hạn 99,19 ms. | 25 mẫu cuối tick 412–436 cho thấy phiên 2 giữ 120 STA, golem 100 HP, không đòn chờ hay hiệu ứng. Không thấy callback gameplay cũ chạy trên phiên mới. Biến oldPlayer trong log chỉ so với con trỏ hiện hành, dùng epoch để nhận diện phiên. |
 | DMG-05 · EZ | Hai lượt Paper Player.attack trên người chơi thật, đứng yên, hồi đòn 100%, cùng khoảng cách 2,15 và đội hình bốn golem mới mỗi lượt. Kiếm sắt Vanilla tạm ở ô trống gây một đòn chính và hai đòn quét tự nhiên, HP còn 244/249/249/250, hao 1. Ô Vanguard hủy đòn chính Vanilla, 0 quét phụ, một cast với ba receipt khớp ba đích. HP còn 220,00/233,33/233,33/250,00 đến tick +50. | Không phát sự kiện quét giả trong EZ. Đòn được khởi phát qua API. Còn thiếu giữ phím thật liên tục. |
 
@@ -228,7 +245,7 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 
 | Ưu tiên | Ca | Bằng chứng cần thêm |
 |---|---|---|
-| 1 | CC-04 | Đo READY, dấu choáng và phím né trước hạn. Kiểm di chuyển, thanh tẩy và callback cũ trên DX |
+| 1 | CC-04 | Đo đồng thời READY, dấu choáng và phím né trước hạn trong PvP. Kiểm di chuyển, thanh tẩy và callback cũ trên DX |
 | 2 | ADM-03 | Callback cũ khi đổi phiên giữa lúc vận chiêu |
 | 3 | DMG-05 | Giữ phím đánh liên tục trên client. Đối chứng quét tự nhiên đã có ở EZ |
 

@@ -13,7 +13,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |CC-01|PASS|AB|EI–EJ, DX. Hai Evoker, một đang niệm SUMMON_VEX, một đứng yên. Ngắt tại sự kiện phát phép và cộng đúng một tầng Resolve. [Giới hạn](../../SCALE_04B_PROGRESS.md).|
 |CC-02|PASS|AB, AM|55 và BD. Boss, break và đích miễn STUN riêng. Poise vẫn có thể vỡ.|
 |CC-03|PASS|56,U,AB|56–57. Một nguồn 1,2 → 0,6 → 1,2 s. Y2 và BN đạt đa nguồn và chặn di chuyển. BZ chặn phát phép khi còn choáng. CA. Choáng ngắn hết trước phát phép, 3 Vex. CB hủy khi hết choáng bằng tín hiệu thử. [DX EK và EL](../../SCALE_04B_PROGRESS.md) đo Bash hai nguồn qua API, ngắt phép sau choáng và 318 cặp di chuyển. [EU](dx/eu.json) đo năm bộ đếm trước, đúng và sau hạn trên Paper. Chưa chứng minh đòn trúng đúng nano giây hết miễn.|
-|CC-04|PARTIAL|U,V,BT|EC nguồn rời vẫn khóa di chuyển và né đến hạn. EE phiên mục tiêu mới sau hạn không kế thừa choáng. EH xác nhận HUD thật. EX kiểm tra offline hai thời hạn chồng nhau khi đổi phiên. Thoát và vào lại cùng giây, né sau hạn. Thiếu READY và phím trong hạn.|
+|CC-04|PARTIAL|U,V,BT|EC nguồn rời vẫn khóa di chuyển và né đến hạn. EE phiên mục tiêu mới sau hạn không kế thừa choáng. EH xác nhận HUD thật. EX kiểm tra offline hai thời hạn chồng nhau khi đổi phiên. Thoát và vào lại cùng giây, né sau hạn. FC qua API thấy READY trước hạn 656 ms, né và di chuyển được. Thiếu phím thật trong hạn PvP.|
 |CC-05|PASS|56,U|56. Mob mới cùng vị trí trước hạn cũ. Trùng UUID khác đời chỉ offline.|
 |DEF-01|PASS|W, AJ|B, AH và AI. DR 35%, không shield, target 5,9/6,1 và miễn đẩy solo cấp vận tốc server.|
 |DEF-02|PASS|—|30. Projectile thật, hệ số 0,65.|
