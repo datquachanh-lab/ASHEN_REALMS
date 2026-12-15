@@ -4,7 +4,26 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
-## BP–BQ · ADM-06 · Trả đồ khi đóng túi và phục hồi một ô
+## BR · ADM-06 đạt trong mẫu Paper cùng phiên
+
+Giữ JAR BP. Công cụ QA sửa tên ô thứ tư từ Purifying Wave sang Iron Wall và kiểm danh sách với bảy icon Vanguard đã lưu. Sửa tên accessor cooldown trong công cụ trước khi chạy. Một client 1.21.4, một lần vào Paper localhost, cùng nhân vật và phiên tới cuối. Đo bằng API Paper và PaperSkills.input trên người chơi đang kết nối. Không đo thao tác chuột hay hình ảnh client.
+
+- 588 mẫu cuối tick liên tục từ 181 đến 768. Mỗi mẫu kiểm 36 ô, bốn giáp, tay phụ, con trỏ, 27 ô Ender, số vật phẩm và vật rơi. Sau khi sẵn sàng túi đầy 221 tick. Con trỏ giữ đúng vật phẩm 25 tick. Đóng túi trả đúng vị trí, quan sát 10 tick. Giải phóng một ô thì chỉ một icon xuất hiện trong 25 tick. Chuyển thêm sáu vật phẩm vào kho thì đủ bảy icon, giữ nguyên qua toàn bộ lượt dùng kỹ năng.
+- Từng kỹ năng có cooldown dương sau kích hoạt. Bốn đòn trúng cùng golem có bốn mã cast khác nhau. Số HP giảm làm tròn ba chữ số. Golem tắt AI, không đo phản đòn hay hành vi AI trong ca này.
+
+| Kỹ năng | Chi phí | Quan sát sau khi dùng |
+|---|---|---|
+| Basic Vanguard | 0 | Đích mất 30,002 HP |
+| Shield Bash | 18 STA | Mất 25,675 HP, choáng |
+| Heavy Strike | 26 STA | Mất 43,409 HP, giảm DEF 15% |
+| Iron Wall | 22 MP | Có wall và wall-kb |
+| Counter Stance | 18 STA | Có counter |
+| Human Resolve | 12 STA | Có human |
+| Unbreakable | 40 STA | Mất 60,610 HP, khiên 136,961 và miễn CC, Poise |
+
+SQLite sau thoát khớp STA 120 → 6, MP 90 → 68. Sáu stack RPG nguyên trạng gồm hai kiếm và bốn giáp, không đổi instance, revision, trang bị hoặc ledger. Đủ 34 cuốc gỗ thử theo mức hao riêng, 27 trong túi và 7 trong kho. Không có vật rơi trong các mẫu và dữ liệu world sau dừng. Client thử mới và Paper thoát 0. RELEASE HOLD.
+
+## Lịch sử BP–BQ · ADM-06 · Trả đồ khi đóng túi và phục hồi một ô
 
 **PARTIAL.** BP đóng gói từ 6f52811. 439 lớp Core khớp bản hồi quy 1.046 ca. JAR SHA-256 `E8B4A0D21771466504F14C412B1EC67054F621C2233CA17229C2419A930083E2`. Paper 1.21.4 build 232, một client localhost, Vanguard A đời 1. Công cụ QA dùng API Paper tạo 34 cuốc gỗ có độ hao mòn khác nhau trên bản sao. Hai kiếm và bốn món giáp hiện hữu được đối chiếu theo ItemStack gốc.
 
@@ -35,7 +54,7 @@ Khi túi đầy, việc nhấc vật phẩm lên con trỏ tạo một ô trốn
 
 - 04A đã được Owner nghiệm thu sandbox có ngoại lệ. Nhánh nâng cấp thất bại có commit chỉ đạt offline. Kiểm thử Paper tự nhiên đã nâng cấp thành công.
 - 04B đã có bằng chứng khôi phục nâng cấp, HP, quyền sở hữu, xử lý chết và phục hồi trang bị trong các mẫu riêng. Không suy ra an toàn mọi điểm crash hoặc giao đúng một lần. Không có xác nhận tải 100 người hay xác thực online.
-- Trong ma trận kỹ năng có **29 PASS trong mẫu và 9 PARTIAL** tổng hợp qua nhiều phiên. Không phải 38 ca đều chạy trên JAR mới. Giữ nguyên các ngoại lệ của 04A và các giới hạn của từng hàng.
+- Trong ma trận kỹ năng có **30 PASS trong mẫu và 8 PARTIAL** tổng hợp qua nhiều phiên. Không phải 38 ca đều chạy trên JAR mới. Giữ nguyên các ngoại lệ của 04A và các giới hạn của từng hàng.
 - Vanilla-first, Resource Pack tùy chọn. Không tích hợp Split01 hay BetterModel Player Disguise.
 
 ## Lịch sử BH–BI
