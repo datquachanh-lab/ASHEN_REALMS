@@ -1,10 +1,10 @@
 {
   "offline": {
-    "tests": 1051,
+    "tests": 1056,
     "failures": 0,
     "skipped": 0,
     "errors": 0,
-    "logSha256": "0A8C27D69436E4232CA939544B946F2CC9EA40A46A62C343F6DAB161B08CC6A0",
+    "logSha256": "116529B88D5A58127438545727B11A1978DAAFD3CC3700793166E2F270832720",
     "suites": {
       "com.ashenrealms.rpg.appearance.R4RosterTest": 5,
       "com.ashenrealms.rpg.AshenCommandTest": 7,
@@ -18,6 +18,7 @@
       "com.ashenrealms.rpg.character.Wp04XpProgressionTest": 8,
       "com.ashenrealms.rpg.CharacterManagerProgressionTest": 6,
       "com.ashenrealms.rpg.combat.BashPoolBoundarySTest": 4,
+      "com.ashenrealms.rpg.combat.MobGenerationRetentionTest": 5,
       "com.ashenrealms.rpg.combat.Wp04CcDrTest": 5,
       "com.ashenrealms.rpg.combat.Wp04CombatBridgeTest": 8,
       "com.ashenrealms.rpg.combat.Wp04CombatClockTest": 2,
@@ -115,6 +116,12 @@
       "com.ashenrealms.rpg.stats.Wp04StatConfigReaderTest": 4,
       "com.ashenrealms.rpg.stats.Wp04StatGrowthTest": 2,
       "com.ashenrealms.rpg.Wp01S4WiringTest": 16
+    },
+    "mobRegistry": {
+      "spawns": 50000,
+      "retiredKeysBefore": 50000,
+      "retiredKeysAfter": 0,
+      "manifestSha256": "9CE071B1F41E792E4A54971839512CC5956C2C98A48888F36359190EB71CBF0E"
     }
   },
   "Paper": {
@@ -464,7 +471,8 @@
       "serverExit": 0,
       "clientExit": 0
     },
-    "BT": "NOT_RUN"
+    "BT": "NOT_RUN",
+    "BV": "NOT_RUN"
   },
   "staticSweep": {
     "runtimeJar": "9CD431F4B77D66A3BD565C01720DAE617843684A363C4D9AD2EAB590F8450819",

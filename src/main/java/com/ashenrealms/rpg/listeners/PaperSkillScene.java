@@ -54,7 +54,7 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
     private long generation;
     void publishing(UUID id,double hp) { observedHp.put(id,hp); }
     PaperSkillScene(PaperCombat combat,Map<UUID,Life> lives) {
-        this.combat=combat;this.lives=lives;registry=new NonPlayerCombatRegistry(combat.life.clock);
+        this.combat=combat;this.lives=lives;registry=NonPlayerCombatRegistry.forGlobalSpawnSequence(combat.life.clock);
         poise=new NamespacedKey(combat.plugin,"max_poise");res=new NamespacedKey(combat.plugin,"resistance");
     }
     static void main() { if (!Bukkit.isPrimaryThread()) throw new IllegalStateException("Paper skill access off main thread"); }
@@ -80,7 +80,8 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
         }
         if(old!=null) retireMob(id);
         var kind=living instanceof Boss || living.getScoreboardTags().contains("ashen.boss")?TargetKind.BOSS:TargetKind.MOB;
-        var mob=new NonPlayerTarget(id,world,++generation,kind);
+        generation = Math.incrementExact(generation);
+        var mob=new NonPlayerTarget(id,world,generation,kind);
         var data=e.getPersistentDataContainer();
         double hp=living.getHealth();
         if(hp<=0)return null;

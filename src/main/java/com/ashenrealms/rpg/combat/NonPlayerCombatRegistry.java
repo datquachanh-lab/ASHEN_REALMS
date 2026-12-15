@@ -23,13 +23,31 @@ public final class NonPlayerCombatRegistry {
     private final Map<UUID,Pool> pools=new HashMap<>();
     private final Map<UUID,Long> lastGeneration=new HashMap<>();
     private final CombatClock clock;
-    public NonPlayerCombatRegistry(CombatClock clock) { this.clock=clock; }
+    private final boolean globalSequence;
+    private long highestSpawn = -1;
+
+    public NonPlayerCombatRegistry(CombatClock clock) {
+        this(clock, false);
+    }
+
+    private NonPlayerCombatRegistry(CombatClock clock, boolean globalSequence) {
+        this.clock = clock;
+        this.globalSequence = globalSequence;
+    }
+
+    /** For scenes that issue one strictly increasing generation across all entities. */
+    public static NonPlayerCombatRegistry forGlobalSpawnSequence(CombatClock clock) {
+        return new NonPlayerCombatRegistry(clock, true);
+    }
+
     public void spawn(NonPlayerTarget target,double hp,double poise,double armor,double resistance) {
         if (!Double.isFinite(hp) || hp<=0 || !Double.isFinite(poise) || poise<=0
                 || !Double.isFinite(armor) || armor<0 || !Double.isFinite(resistance) || resistance<0)
             throw new IllegalArgumentException("Invalid spawn stats");
-        if (lastGeneration.getOrDefault(target.id(),-1L)>=target.generation()) throw new IllegalArgumentException("Stale spawn");
-        lastGeneration.put(target.id(),target.generation());
+        long previous = globalSequence ? highestSpawn : lastGeneration.getOrDefault(target.id(), -1L);
+        if (target.generation() <= previous) throw new IllegalArgumentException("Stale spawn");
+        if (globalSequence) highestSpawn = target.generation();
+        else lastGeneration.put(target.id(), target.generation());
         pools.put(target.id(),new Pool(target,hp,poise,armor,resistance));
     }
     public void despawn(NonPlayerTarget target) {

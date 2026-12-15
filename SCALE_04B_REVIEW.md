@@ -4,6 +4,18 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
+## BV · Vòng đời UUID của quái trong chiến đấu
+
+**OFFLINE PASS · Paper NOT_RUN · RELEASE HOLD.** Kiểm tập trung 46/46 và hồi quy 1.056/1.056, gồm toàn bộ 1.051 ca trước. Không đóng gói lại. Các kết quả Paper trước thuộc những JAR cũ.
+
+Mỗi khi quái biến mất, NonPlayerCombatRegistry.despawn xóa trạng thái chiến đấu nhưng để lại UUID ở lastGeneration. Qua 50.000 lượt tạo rồi xóa quái, mỗi lúc chỉ có một quái, số khóa còn lại giảm từ 50.000 xuống 0 trong chế độ dành cho Paper. Đây là số khóa đo trên registry offline, không phải số byte heap hay bằng chứng tải 100 người.
+
+PaperSkillScene dùng chung dãy số tăng cho tất cả quái trong vòng đời scene. Chế độ forGlobalSpawnSequence chỉ nhớ số cao nhất để từ chối đăng ký lùi hoặc trùng. Quái còn sống được đối chiếu với chính phiên bản của nó. Sự kiện cũ không thể trừ HP, ngắt kỹ năng hoặc xóa quái mới cùng UUID. Khi vượt giới hạn long, phép tăng dừng bằng lỗi thay vì quay vòng. Constructor mặc định vẫn giữ lịch sử theo UUID cho nguồn cấp số độc lập.
+
+CC-01 và CC-03 vẫn PARTIAL. Có kiểm thử gắn cờ casting trong fixture nhưng chưa tìm thấy đường đặt cờ vận sức cho quái từ Paper. Không dùng dữ liệu mô phỏng để kết luận đã ngắt AI thật.
+
+[Kiểm thử vòng đời quái](src/test/java/com/ashenrealms/rpg/combat/MobGenerationRetentionTest.java)
+
 ## BU · DMG-05 và đòn quét Vanilla
 
 **PARTIAL.** Với Paper 1.21.4 build 232 và đích Iron Golem, một đòn chính bị hủy đến lúc `LivingEntity.actuallyHurt` kiểm tra sự kiện sẽ không tạo đòn quét tự nhiên từ cùng lần gọi `Player.attack`. Kết luận này chỉ áp dụng cho luồng đã kiểm.
