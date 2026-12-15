@@ -37,6 +37,21 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## FG và FH · Kiếm gỗ Vanilla bên cạnh kiếm hướng dẫn cũ
+
+**Đạt trong hai mẫu DX trên Paper. Vị trí kiếm Vanilla thay đổi ở FH.** Hai sandbox độc lập dùng bản sao SQLite V4 đã dừng sạch và tệp playerdata lưu khi đang online. Đối chiếu SHA-256 trước khi mở. Hồ sơ Drakari đời 2 chưa chọn lớp. Mỗi mẫu có một client thật từ cache. Không can thiệp PDC.
+
+| Ca | JOIN → READY | Khi thoát và sau shutdown |
+|---|---|---|
+| FG | Dùng bản lưu FD có kiếm hướng dẫn và Dragon Roar. Tick 161 thấy mã kiếm cũ. Tick 191 thấy mã mới. Cấp một kiếm gỗ Vanilla bằng lệnh game sau READY. | Tick 221 giảm từ 3 stack xuống 1. Kiếm Vanilla vẫn ở chỉ số 1. |
+| FH | Dùng bản lưu FG có cả hai kiếm và Dragon Roar. Tick 163 có mã FG. Tick 193 có mã mới. Không cấp thêm. | Tick 203 giảm từ 3 stack xuống 1. Kiếm Vanilla ở chỉ số 9. |
+
+Ở mỗi mẫu, bản lưu online sau READY có đúng hai kỹ năng cùng mã cấp mới và một kiếm Vanilla. Bản lưu sau thoát và sau shutdown chỉ còn kiếm Vanilla, số lượng 1. Không gắn mã instance hay revision cho kiếm hướng dẫn. Số lượng và dữ liệu của sáu instance RPG, năm hàng trang bị và 25 giao dịch không đổi.
+
+Kiểm tra đầu tiên ở FH yêu cầu giữ nguyên vị trí đã thất bại. Đối chiếu lại cùng dữ liệu cho thấy chỉ trường `Slot` đổi từ 1 sang 9. [SkillHotbar.sync](src/main/java/com/ashenrealms/rpg/listeners/SkillHotbar.java) dành bảy ô đầu cho kỹ năng và chuyển đồ thật vào túi theo thứ tự 9–35 rồi 7–8. Ca `evacuatesWholeStacksInPriorityOrderAndRetriesWithoutLoss` cũng kiểm thứ tự này. Không sửa Core hay chạy lại để đổi kết quả.
+
+Cả hai lần Paper và client thoát mã 0. Phạm vi là phục hồi từ ảnh chụp dữ liệu, chưa chứng minh chịu crash hoặc mọi trạng thái trung gian. Không thay đổi kết luận lịch sử VF-01.
+
 ## FF · ADM-03 khi Paper nhận lại token cũ
 
 **Đạt trong phép thử phát lại do QA đặt lịch. ADM-03 tổng thể vẫn PARTIAL.** Hai client từ cache lần lượt vào cùng một hồ sơ trong sandbox DX. Công cụ QA gọi đường nhập Heavy Strike của server, không đo phím vật lý.
