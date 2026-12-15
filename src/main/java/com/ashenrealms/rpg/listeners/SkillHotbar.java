@@ -22,6 +22,8 @@ public final class SkillHotbar {
         return id==null?null:new Binding(owner,index,id,issuance);
     }
     public interface Bag<T> {
+        // A cursor stack can need its original slot back when Paper closes the menu.
+        default boolean carrying() { return false; }
         T item(int index);
         void set(int index,T item);
         boolean marked(T item);
@@ -32,6 +34,7 @@ public final class SkillHotbar {
     }
     /** Empty stacks are represented by null. Failed drops leave the original stack and metadata in place. */
     public static <T> boolean sync(Bag<T> bag,List<Binding> bindings) {
+        if (bag.carrying()) return false;
         List<T> originals=new ArrayList<>(7);
         ArrayDeque<Integer> destinations=new ArrayDeque<>();
         for (int i=0;i<7;i++) originals.add(bag.item(i));

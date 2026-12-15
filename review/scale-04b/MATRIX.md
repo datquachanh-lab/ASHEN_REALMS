@@ -41,7 +41,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |ADM-03|PARTIAL|44|46. Quit trong windup, hoàn STA. Không thấy callback muộn qua epoch trên Paper.|
 |ADM-04|PARTIAL|AO (CD)|AZ. Bảy ô bị từ chối chéo đời trên Paper. Chưa đo quyền cast, custody và Weapon Power với người chơi thật.|
 |ADM-05|PASS|—|30. Timeout tự nhiên 201 tick và vào lại, chưa đo liên tục HP.|
-|ADM-06|PARTIAL|AF|30. Giải phóng ô ở phiên mới, thiếu cursor liên tục và cùng phiên.|
+|ADM-06|PARTIAL|AF, BO|Đã sửa và kiểm con trỏ offline. Thiếu Paper cùng phiên với vật phẩm thật.|
 
 ## BN · Hai Vanguard và di chuyển của golem
 

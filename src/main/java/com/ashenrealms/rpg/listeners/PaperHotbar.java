@@ -188,6 +188,10 @@ final class PaperHotbar {
         }
         clean(player,7);var inv=player.getInventory();
         return SkillHotbar.sync(new SkillHotbar.Bag<ItemStack>() {
+            @Override public boolean carrying() {
+                ItemStack cursor = player.getItemOnCursor();
+                return cursor != null && !cursor.getType().isAir();
+            }
             public ItemStack item(int i) { var s=inv.getItem(i);return s==null || s.getType().isAir()?null:s; }
             public void set(int i,ItemStack s) { inv.setItem(i,s); }
             public boolean marked(ItemStack s) { return generated(s); }

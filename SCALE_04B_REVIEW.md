@@ -4,7 +4,18 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
-## Cập nhật BK–BM · Đồng bộ hạn STUN và Purifying Wave
+## BO · ADM-06 · Chừa chỗ trả đồ trên con trỏ
+
+Khi túi đầy, việc nhấc vật phẩm lên con trỏ tạo một ô trống tạm thời. Trước sửa, thanh kỹ năng có thể dùng ô này hoặc đặt icon vào chính ô vừa nhấc. Nếu người chơi đóng túi mà vật phẩm không còn chỗ ghép hoặc trả lại, Paper có đường thả đồ xuống đất.
+
+- Paper 1.21.4 build 232, kiểm tra bytecode. AbstractContainerMenu.removed gọi dropOrPlaceInInventory tại 28. Với người chơi còn kết nối, nhánh 80 gọi Inventory.placeItemBackInInventory. Trong overload hai tham số, sau khi tìm chỗ ghép và ô trống không thành công, offset 34 gọi Player.drop.
+- PaperHotbar đọc con trỏ sau khi dọn icon do Core sinh. SkillHotbar.sync trả false khi còn cầm đồ để PaperSkills.refresh chưa ghi nhận hoàn thành. Không thay đổi thao tác Vanilla khi đóng túi hoặc ngắt kết nối.
+- Trước sửa 3/3 ca mới thất bại. Sau sửa 42/42 tập trung, 1.046/1.046 hồi quy ngoại tuyến, không bỏ qua ca nào. Kiểm cả 36 vị trí trong 220 lượt gọi mỗi vị trí, một ô thực sự trống rồi đủ chỗ trong cùng mô hình túi. Giữ nguyên 36 vật phẩm theo định danh đối tượng qua túi và kho thử.
+- ADM-06 PARTIAL. Mô hình túi dùng vật phẩm không ghép chồng. Chưa chạy JAR mới trên Paper. Cần đo con trỏ thật, 36 ô, giáp, tay phụ, vật rơi và cả bảy kỹ năng trong cùng phiên. Không suy từ kiểm thử mô hình sang kết quả Paper. RELEASE HOLD.
+
+[Ba ca con trỏ](src/test/java/com/ashenrealms/rpg/listeners/CursorCapacityTest.java)
+
+## Lịch sử BK–BM · Đồng bộ hạn STUN và Purifying Wave
 
 - [8 ca mới](src/test/java/com/ashenrealms/rpg/skills/StunBoundaryTest.java). Trước sửa 3/4 ca đầu thất bại. Sau sửa 18/18 tập trung, 1.043/1.043 hồi quy trên mã chia sẻ, 0 lỗi và 0 bỏ qua. Tiếp tục loại fixture DB riêng.
 - CombatSkillBridge ghi dấu theo hạn được chấp nhận trước callback. Khi giải trừ FIFO, CombatLife và CcDrTracker tính lại khóa, giữ nguyên lịch sử giảm thời lượng, root và khống chế độc lập. Kiểm thêm việc tràn đồng hồ nanosecond.

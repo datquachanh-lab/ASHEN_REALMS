@@ -1,10 +1,10 @@
 {
   "offline": {
-    "tests": 1043,
+    "tests": 1046,
     "failures": 0,
     "skipped": 0,
     "errors": 0,
-    "logSha256": "C89B7CA4A4AFCD5A8725FB3BEC82CD84825F769B0F59A8D757283C483056C3E3",
+    "logSha256": "7539F4A41874EB073A0D9A8E04B57707A9DF78C52E19B939FBA59092F7844C18",
     "suites": {
       "com.ashenrealms.rpg.appearance.R4RosterTest": 5,
       "com.ashenrealms.rpg.AshenCommandTest": 7,
@@ -52,6 +52,7 @@
       "com.ashenrealms.rpg.items.M3AdversarialAndBalanceTest": 9,
       "com.ashenrealms.rpg.items.M3BalanceRevalidationTest": 2,
       "com.ashenrealms.rpg.listeners.CapacityAFTest": 1,
+      "com.ashenrealms.rpg.listeners.CursorCapacityTest": 3,
       "com.ashenrealms.rpg.listeners.DeadJoinTest": 5,
       "com.ashenrealms.rpg.listeners.DeathDeliveryTest": 4,
       "com.ashenrealms.rpg.listeners.DeathWindowTest": 5,
@@ -407,6 +408,7 @@
         "afterExpiryNs": 2144000.0
       },
       "clientClosure": "NOT_VERIFIED"
-    }
+    },
+    "BO": "NOT_RUN"
   }
 }
