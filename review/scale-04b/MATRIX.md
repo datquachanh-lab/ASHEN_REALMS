@@ -39,7 +39,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |ADM-01|PARTIAL|X tĩnh|BA. Đủ 7 ô cũ trong LOADING và TICKET, gọi hàm input trên Paper. [DX EP](../../SCALE_04B_PROGRESS.md) chặn 14 lượt qua Bukkit và đo HP đích thật, melee và projectile. Thiếu nhấp từ client khi chờ và AI đang chạy.|
 |ADM-02|PASS|X|BR và BS. 7 ô sau READY, tay phụ trống, đảo nút, ngoài managed và ashen.safe qua sự kiện Paper.|
 |ADM-03|PARTIAL|44, BT|46. Quit trong windup, hoàn STA. Không thấy callback muộn qua epoch trên Paper.|
-|ADM-04|PARTIAL|AO (CD), EA|AZ, EB từ chối bảy biểu tượng cũ và EB từ chối kiếm sai đời trên Player mô phỏng. Thiếu bằng chứng cast và quyền trang bị qua client thật.|
+|ADM-04|PARTIAL|AO (CD), EA|AZ, EB từ chối bảy biểu tượng cũ và EB từ chối kiếm sai đời trên Player mô phỏng. [ER](../../SCALE_04B_PROGRESS.md) chặn kiếm và 7 biểu tượng cũ trên người chơi thật. Đòn mới đúng một hit, WP 10. Thiếu biên nhận cũ cùng UUID trên Paper.|
 |ADM-05|PASS|—|30. Timeout tự nhiên 201 tick và vào lại, chưa đo liên tục HP.|
 |ADM-06|PASS|AF, BO|BR. Paper cùng phiên, 588 mẫu, trả đồ trên con trỏ và phục hồi một rồi bảy ô. Bảy kỹ năng qua API.|
 

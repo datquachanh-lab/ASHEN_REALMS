@@ -37,6 +37,21 @@ Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình
 
 EJ đo DEF 57,81 và giáp đích 0. Mỗi đích mất 25,675125 HP theo HitReport, 35 Poise và nhận hạn choáng 1,2 giây. Tick 270 Resolve bằng 0, tick 280 sự kiện chuyển từ chưa hủy sang đã hủy, tick 281 Resolve bằng 1. STA 120 → 102. Cả hai lượt bảo toàn sáu stack thật, trang bị, đời nhân vật và lịch sử giao dịch. Không kiểm phím người chơi hay mọi phép khác. [Mốc quan sát và mã băm EI–EJ](review/scale-04b/dx/ei-ej.json).
 
+## ADM-04 · Cùng UUID, khác đời nhân vật trên DX
+
+**PARTIAL** · ER xác minh quyền trang bị và đòn đánh trên client thật. Chưa kiểm biên nhận cũ cùng UUID sau reset trên Paper. DB EB đời 2 không có lịch sử vật phẩm. Ca ngoại tuyến int07ForeignGenerationScopeCannotReadOrAdmit dùng UUID khác nên không thay được phép kiểm này.
+
+- Ghép bản sao SQLite V4 của EB, nơi Core đã reset hợp lệ lúc chưa có tài sản và tạo đời 2, với nguyên playerdata CI đời 1 của cùng UUID. Đây là tình huống chéo đời có chủ đích. Không chứng minh reset bình thường sẽ mang đồ cũ sang đời mới.
+- EQ dừng trước khi thử trang bị vì điều kiện đo cũ yêu cầu PENDING. ER đo riêng từng trạng thái. Tick 172, trong lúc tạo mục tiêu, từ lúc đọc LOADING đến lần kiểm lại đã chuyển sang có tài nguyên. Tick 173 đã READY, bảy biểu tượng đời 1 được thay thế.
+- Tick 185, công cụ chuyển tạm kiếm cũ vào ô trống, gọi PaperWeapons.command trên người chơi thật rồi trả đúng ô. Server từ chối do sai đời và client báo “Vật phẩm không thuộc nhân vật hoặc đời hiện tại.” Công cụ thử lại từng biểu tượng lưu lúc join qua PlayerInteractEvent rồi trả từng ô mới. Cả bảy bị chặn, không cast, không hồi chiêu, STA 120 và MP 90 không đổi. Biểu tượng khác cả đời lẫn mã phát hành. EB đã tách hai yếu tố trên người chơi mô phỏng.
+- Tick 541, nhấn J trên Minecraft 1.21.4 với ô mới. Một basic_vanguard gây 9,8208 sát thương, HP golem từ 250 xuống 240,1792. Đòn Vanilla bị hủy. Tick 557 vẫn chỉ một hit. Bốn mẫu đều không có trang bị RPG hiệu lực, Weapon Power 10. Client hiện hồi chiêu và một Resolve.
+- Sau khi thoát, sáu stack thật khớp nguyên dữ liệu, không lưu biểu tượng tạm. DB không phát sinh instance, giao dịch, trang bị hay hao mòn. Paper và client thoát mã 0. Không thay đổi JAR, PDC nguồn hoặc schema.
+
+SHA-256 của hashes.json cục bộ, EQ rồi ER
+
+    721B7CC6428BFBC0B69DA1F18F89165861AF809CFC051B7B039346DEE49A3E94
+    31989AB6FD9D7EA31865577ABAE1E38419E2C382350CC5920F1D83E4C76B1543
+
 ## ADM-01 · Bảy ô kỹ năng trước khi xác minh trang bị
 
 Một client Minecraft 1.21.4 thật đăng nhập Paper 232 với DX. Bản sao dùng nguyên tệp người chơi lưu trước đó, gồm bảy biểu tượng của phiên cũ và sáu vật phẩm thật khớp bản hiện hành. Không sửa PDC. Công cụ EP chuyển ô, phát PlayerInteractEvent qua Bukkit, gọi Player.attack và Player.launchProjectile với bóng tuyết. Không thay đổi thời gian chờ.
@@ -98,7 +113,7 @@ Trong từng lượt EC, EE, EH, hai client và Paper thoát mã 0. SQLite V4 to
 
 ### ADM-04 · kiểm tra đổi đời
 
-EA đạt 11/11 ngoại tuyến với SQLite tổng hợp, trong đó một ca mới kiểm chuyển đời. EB dùng ItemStack đọc từ dữ liệu đã lưu, Player và túi mô phỏng trên Paper. Khi tạo đời 2, kiếm đời 1 bị từ chối, WP cơ bản 10. Cả bảy biểu tượng cũ bị chặn và bảy biểu tượng mới khớp. Reset diễn ra trước khi đưa bản sao kiếm vào túi thử. Chưa có bằng chứng cast thật qua client ở đời mới.
+EA đạt 11/11 ngoại tuyến với SQLite tổng hợp, trong đó một ca mới kiểm chuyển đời. EB dùng ItemStack đọc từ dữ liệu đã lưu, Player và túi mô phỏng trên Paper. Khi tạo đời 2, kiếm đời 1 bị từ chối, WP cơ bản 10. Cả bảy biểu tượng cũ bị chặn và bảy biểu tượng mới khớp. Reset diễn ra trước khi đưa bản sao kiếm vào túi thử. ER sau đó bổ sung đòn đánh từ client thật ở đời mới.
 
 ## Các thay đổi khác từ bản chia sẻ trước
 
@@ -110,7 +125,7 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 |---|---|---|
 | 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
 | 2 | CC-03 | Đòn trúng đúng hạn miễn trên Paper. EK và EL đã tách di chuyển, AI và phát phép |
-| 3 | ADM-01, ADM-03, ADM-04 | Nhấp thật khi chưa sẵn sàng, thoát giữa lúc vận chiêu, callback cũ và quyền điều khiển khi đổi đời nhân vật |
+| 3 | ADM-01, ADM-03, ADM-04 | Nhấp thật khi chưa sẵn sàng, thoát giữa lúc vận chiêu, callback cũ và biên nhận của đời trước cùng UUID |
 | 4 | DMG-05 | Giữ phím đánh liên tục và phân biệt quét tự nhiên với sự kiện thử |
 
 Trước tích hợp, cần rà tương thích của bên gọi ngoài dự án do đổi tên hai phương thức công khai trong CombatLife. Giữ kết quả SCALE-04A ở mức sandbox có ngoại lệ. Chưa có bằng chứng xác thực online, tải 100 người, an toàn với mọi điểm crash hay giao vật phẩm đúng một lần. Không triển khai production hoặc chuyển đổi DB thật.
