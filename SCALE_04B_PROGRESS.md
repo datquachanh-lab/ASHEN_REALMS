@@ -4,6 +4,12 @@
 
 Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **35 PASS và 3 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
 
+## Cách kiểm tra bản DX
+
+Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B review/scale-04b/dx/verify_review.py` với Python 3. Công cụ [chỉ đọc](review/scale-04b/dx/verify_review.py) đối chiếu SHA-256 của 381 đầu vào Git với manifest, cộng số ca theo từng bộ và kiểm cấu trúc danh sách 446 lớp. Phép kiểm dùng nội dung commit cố định, bỏ qua thay đổi chưa commit.
+
+Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
+
 ## Kết quả mới
 
 | Phép kiểm | Kết quả | Phạm vi |

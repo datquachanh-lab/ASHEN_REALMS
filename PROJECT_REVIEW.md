@@ -1,3 +1,24 @@
+# ASHEN REALMS · Điểm bắt đầu rà soát ngày 16/12/2026
+
+**RELEASE HOLD** · [Báo cáo mới nhất](SCALE_04B_PROGRESS.md) · [38 ca Vanguard](review/scale-04b/MATRIX.md) · [Lộ trình Vanilla-first](design_workspace/M3_VANILLA_FIRST_RESET/05_REVISED_PROJECT_ROADMAP.md)
+
+| Phạm vi | Đã xác nhận | Còn mở |
+|---|---|---|
+| Gameplay và nhận diện | Paper 1.21.4, Java 21, SQLite V4. Core giữ UUID và đời nhân vật. Định hướng Vanilla-first, pack tùy chọn | R4 HD nâng cao và Split01 chưa được duyệt tích hợp. Chưa kiểm tải 100 người hoặc xác thực online |
+| SCALE-04A | Owner chấp nhận sandbox kèm ngoại lệ. RT-10 và RT-12 đạt trong mẫu, lần nâng cấp tự nhiên lên T3 thành công | RT-11 thất bại có commit chỉ đạt offline. INT-02 một phần. INT-05, 08, 09, 10 chưa chạy Paper tại mốc này |
+| SCALE-04B | DX đạt 1.177 ca hồi quy. Đã kiểm lại JAR và XML lưu riêng. Ma trận nhiều phiên bản ghi 35 PASS, 3 PARTIAL | Chưa chứng minh an toàn mọi trường hợp crash hoặc giao vật phẩm đúng một lần trên cả SQLite và Paper |
+| Kiếm hướng dẫn | FD/FE trên DX ghi nhận ba lần cấp theo phiên, dọn khi thoát và cấp mới sau restart | Không giải thích hồi tố hình ảnh ở VF-01. Tách kiếm hướng dẫn khỏi vật phẩm RPG bền vững |
+
+## Ba câu hỏi dành cho người rà soát
+
+1. **DMG-05** · Bằng chứng nào phân biệt giữ chuột nhiều tick với nhiều lần nhấp? Đã có đối chứng đòn quét Vanilla.
+2. **CC-04** · Có thể ghi nhận đầu vào thật sau khi phiên đích mới sẵn sàng nhưng trước khi choáng PvP cũ hết hạn không? FC đã đo được cửa sổ này qua API.
+3. **ADM-03** · Khi thoát đã loại cast khỏi danh sách tick, có đường gọi thực tế nào còn mang token cũ sang phiên mới? Phân biệt kiểm tra phát lại offline với callback thật trên Paper.
+
+Phần từ ngày 13/12 bên dưới là ảnh chụp tiến độ lịch sử. Ưu tiên báo cáo mới cho trạng thái hiện hành.
+
+---
+
 # ASHEN REALMS · Rà soát tiến độ ngày 13/12/2026
 
 **Trạng thái hiện tại** · Đã có nền gameplay trên Paper, 14 mẫu nhân vật được duyệt và bằng chứng R4 HD chạy với hai client localhost. Bản xử lý trùng ô vẫn ở giai đoạn thử nghiệm. Chưa triển khai production.

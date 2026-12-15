@@ -1,3 +1,5 @@
+> **[Tổng quan dự án và ba câu hỏi rà soát](PROJECT_REVIEW.md)** · [Ma trận Vanguard](review/scale-04b/MATRIX.md) · 35 PASS, 3 PARTIAL qua nhiều bản sandbox.
+
 > **[Tiến độ hiện tại · 16/12/2026 · SCALE-04B DX và DZ](SCALE_04B_PROGRESS.md)** · RELEASE HOLD. Phần dưới lưu kết quả lịch sử.
 
 > **[SCALE-04B progress and QA / Tien do kiem thu](SCALE_04B_REVIEW.md)** (15-12-2026) - RELEASE HOLD
