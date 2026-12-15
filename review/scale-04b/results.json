@@ -358,6 +358,55 @@
           "immune": "false"
         }
       ]
+    },
+    "BN": {
+      "hashManifest": "C2790C692CD4F45432AB7C2076A739CCEEE648AA5380FB68746B168AA06FBFD0",
+      "motion": {
+        "samples": [
+          {
+            "cast": 1,
+            "stunNs": 1200000000,
+            "blocked": 23,
+            "hp": 228.60406494140625,
+            "poise": 215
+          },
+          {
+            "cast": 2,
+            "stunNs": 600000000,
+            "blocked": 10,
+            "hp": 216.17906188964844,
+            "poise": 180
+          },
+          {
+            "cast": 3,
+            "stunNs": 300000000,
+            "blocked": 5,
+            "hp": 194.7831268310547,
+            "poise": 145
+          },
+          {
+            "cast": 4,
+            "stunNs": 0,
+            "blocked": 0,
+            "hp": 182.35812377929688,
+            "poise": 110
+          },
+          {
+            "cast": 5,
+            "stunNs": 1200000000,
+            "blocked": 22,
+            "hp": 160.96218872070312,
+            "poise": 75
+          }
+        ],
+        "events": {
+          "stun": 60,
+          "free": 259
+        },
+        "beforeExpiryNs": 49040500.0,
+        "afterExpiryNs": 2144000.0
+      },
+      "clientClosure": "NOT_VERIFIED"
     }
   }
 }

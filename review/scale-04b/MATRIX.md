@@ -12,7 +12,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |DMG-06|PASS|51|51–52. Thứ tự, giới hạn đích, biên nón. Hoán vị đầy đủ chỉ offline.|
 |CC-01|PARTIAL|AB|30,55–56. Thiếu ngắt cast thật của mob.|
 |CC-02|PASS|AB, AM|55 và BD. Boss, break và đích miễn STUN riêng. Poise vẫn có thể vỡ.|
-|CC-03|PARTIAL|56,U,AB|56–57. Một nguồn 1,2 → 0,6 → 1,2 s. Y2 đạt chuỗi đa nguồn, còn thiếu đúng hạn miễn và hành vi đích.|
+|CC-03|PARTIAL|56,U,AB|56–57. Một nguồn 1,2 → 0,6 → 1,2 s. Y2 và BN đạt đa nguồn và chặn di chuyển. Thiếu đòn đúng hạn miễn và cast AI trên Paper.|
 |CC-04|PARTIAL|U,V|57. Caster thoát hai lần. BE–BF. Đích rời dọn cả hai trong tick. BF lệch khi nguồn rời, BI sửa khi nguồn rời, BM đồng bộ và giải trừ trong mẫu. Chưa kiểm đăng nhập lại trong hạn.|
 |CC-05|PASS|56,U|56. Mob mới cùng vị trí trước hạn cũ. Trùng UUID khác đời chỉ offline.|
 |DEF-01|PASS|W, AJ|B, AH và AI. DR 35%, không shield, target 5,9/6,1 và miễn đẩy solo cấp vận tốc server.|
@@ -42,3 +42,19 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |ADM-04|PARTIAL|AO (CD)|AZ. Bảy ô bị từ chối chéo đời trên Paper. Chưa đo quyền cast, custody và Weapon Power với người chơi thật.|
 |ADM-05|PASS|—|30. Timeout tự nhiên 201 tick và vào lại, chưa đo liên tục HP.|
 |ADM-06|PARTIAL|AF|30. Giải phóng ô ở phiên mới, thiếu cursor liên tục và cùng phiên.|
+
+## BN · Hai Vanguard và di chuyển của golem
+
+CC-03 PARTIAL. JAR BL, Paper 1.21.4 build 232, hai client localhost. Bản sao riêng đặt B thành Vanguard bằng lệnh quản trị. Hai người luân phiên dùng Shield Bash qua API kỹ năng. Golem thử có AI bật, tốc độ 0,25 và 250 HP, 250 Poise ban đầu. Từng lượt đặt lại vị trí trước khi đánh và yêu cầu tìm đường tới x = 6 sau khi đánh.
+
+| Lượt | Nguồn | Choáng (giây) | Số lần chặn di chuyển | HP sau đòn | Poise |
+|---|---|---:|---:|---:|---:|
+| 1 | A | 1,2 | 23 | 228,604 | 215 |
+| 2 | B | 0,6 | 10 | 216,179 | 180 |
+| 3 | A | 0,3 | 5 | 194,783 | 145 |
+| 4 | B | 0 | 0 | 182,358 | 110 |
+| 5 | A | 1,2 | 22 | 160,962 | 75 |
+
+- Năm cast ID khác nhau, cùng đích. Mỗi lượt trừ đúng 18 STA của nguồn. Cả năm yêu cầu tìm đường thành công. Trong 319 cặp EntityMoveEvent từ LOWEST tới MONITOR, 60 lần trong hạn bị hủy và 259 lần ngoài hạn không bị hủy. Mọi mẫu cuối tick khi còn choáng có x = 0. Sau hạn golem đi được theo trục x. Điều này không chứng minh toàn bộ AI bị tạm dừng.
+- Đòn bốn khởi tạo miễn 3 giây. Mẫu cuối còn miễn cách hạn 49,0405 ms, mẫu đầu hết miễn sau hạn 2,144 ms. Không có đòn trúng đúng hạn trên Paper. Chưa xác minh ngắt cast AI thật. Giữ bằng chứng đúng nanosecond ở mức offline.
+- Paper thoát 0, cả hai client ngắt kết nối. Không điều khiển lại sau khi người dùng dừng Computer Use. Chưa chứng nhận đóng client. Sáu stack RPG nguyên vẹn, không vật rơi, SQLite V4 giữ nguyên. RELEASE HOLD.
