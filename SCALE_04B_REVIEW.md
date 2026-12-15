@@ -4,6 +4,22 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
+## CA · Evoker trước và sau khi phát phép
+
+**CC-01 và CC-03 vẫn PARTIAL.** Paper 1.21.4 build 232, JAR BZ không đổi. Một phiên localhost, ba Evoker AI thật lần lượt nhắm Iron Golem, không có client. [74 mẫu cuối tick](review/scale-04b/warmup.csv). Sự kiện phát phép được đo riêng tại MONITOR, ghép theo quái và tick. Không có chỉnh sửa gameplay trong CA.
+
+| Mẫu | Bắt đầu | Phát phép | Bị hủy | Số Vex |
+|---|---:|---:|---|---:|
+| Đối chứng | 22 | 39 | Không | 3 |
+| Choáng 1,2 giây | 56 | 74 | Có | 0 |
+| Choáng 0,3 giây | 91 | 109 | Không | 3 |
+
+Hai mẫu dùng MobCombatSink với yêu cầu ngắt, sát thương và Poise bằng 0, sau đó áp HARD_CC trực tiếp. Cả hai đều trả interrupted=false. Với mẫu ngắn, quái hết choáng từ tick 98, vẫn đang vận phép qua tick 108. BZ chỉ chặn phát phép khi còn choáng. Chưa có bằng chứng một Shield Bash thật hủy lần niệm trước khi hết choáng.
+
+Trong ba mẫu, getSpell() còn SUMMON_VEX đến ít nhất sáu tick sau sự kiện. Tại sự kiện, EVOKER_SUMMON_SPELL vẫn nằm trong danh sách đang chạy nhưng shouldStayActive() đã false. PaperVanillaGoal.shouldStayActive gọi canContinueToUse của mục tiêu AI. Với phép này, hàm kiểm tra đích còn sống và attackWarmupDelay dương. Chỉ hỏi hàm này cho đúng EVOKER_SUMMON_SPELL. Cột shouldStayActive ghi false cả khi không có mục tiêu AI tương ứng, xem thêm runningSummonGoals.
+
+Điều kiện đề xuất cho Resolve cần ghép một đòn Bash hợp lệ với một lần niệm còn chờ của đúng quái, chỉ công nhận một nguồn khi có bằng chứng phép bị ngắt. Không cấp tầng dựa vào hoạt ảnh, không ghi đè cờ casting bằng suy đoán. Chưa kiểm các phép khác. Bốn tệp playerdata, sáu stack RPG và tám bảng SQLite giữ nguyên. Paper thoát mã 0. RELEASE HOLD.
+
 ## BX–BZ · Chặn phép Evoker khi đang choáng
 
 **PASS trong mẫu phát phép. CC-01 và CC-03 vẫn PARTIAL.** Trên Paper 1.21.4 build 232, Evoker đang chịu choáng của Core vẫn triệu hồi ba Vex. PaperSkills trước đây chỉ khóa di chuyển của quái. Bản sửa lắng nghe EntitySpellCastEvent trong thế giới quản lý và hủy phát phép khi đúng quái còn sống, cùng thế giới và đang choáng. Không dùng hoạt ảnh để suy ra ngắt niệm hoặc cấp Resolve.
