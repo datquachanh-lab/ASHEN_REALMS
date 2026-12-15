@@ -233,3 +233,20 @@ Yêu cầu triển khai chặng `WP06-S1` (sửa/bổ sung mã Java trong `src/m
 4. **Rule 11 (`Strict Directory Boundary`):** Cấm tạo file ngoài `design_workspace/M2_2_GAME_DESIGN_COUNCIL/` và `.agents/`.
 
 Theo **Conflict Protocol** của `.agents/rules/game-design-council.md`, phiên làm việc đã **DỪNG NGAY** trước khi sửa mã Java, chạy Maven hay tạo thư mục `.backups/`, ghi nhận xung đột này và chuyển lên **Project Owner** để gỡ/thu hẹp phạm vi rule `.agents/rules/game-design-council.md` (ví dụ bỏ `trigger: always_on` cho giai đoạn engineering) trước khi tiếp tục.
+
+---
+
+## [CONFLICT-SCALE04B-01] RULE CONFLICT – `game-design-council.md` (`always_on`) vs `SCALE-04B` Overnight Hardening (`codex/scale-04b-review`)
+- **Timestamp:** 2026-12-15T16:22:00+07:00
+- **Status:** `PENDING_OWNER` *(Tạm dừng chỉnh sửa Java & Maven, chuyển sang kiểm toán tĩnh + đặc tả bản vá trong `design_workspace/M2_2_GAME_DESIGN_COUNCIL/16_scale_04b_overnight_audit/`)*
+
+Yêu cầu tự động hoàn thiện và kiểm thử `SCALE-04B` trên nhánh `codex/scale-04b-review` (từ `370eca10`) xung đột với workspace rule `.agents/rules/game-design-council.md` đang bật `trigger: always_on` trong `<user_rules>`:
+1. **Rule 1 (`Design-Only Mission`):** Chỉ cho phép thiết kế/kiểm toán, không cho phép implementation hay deployment.
+2. **Rule 2 & 10 (`Never Modify Java Source Files` / `Read-Only Access`):** Cấm sửa `src/` và mọi file `.java`.
+3. **Rule 5 (`Never Modify Server Files`):** Cấm ghi/thay đổi `target/` (bị tác động khi chạy `mvn test` / `mvn package`).
+4. **Rule 9 & 11 (`Designated Output Workspace` / `Strict Directory Boundary`):** Không tạo file ngoài `design_workspace/M2_2_GAME_DESIGN_COUNCIL/` và `.agents/`.
+
+**Hành động tuân thủ:**
+- Trước khi áp dụng lệnh tạm dừng, `verifier` đã đo baseline sạch của `370eca10`: `mvn -o -B test` đạt `1070/1070 PASS` (`0` failures, `0` errors, `0` skipped; swarm `#7`).
+- Dừng toàn bộ chỉnh sửa `.java`, `target/` và file ngoài `design_workspace/M2_2_GAME_DESIGN_COUNCIL/`.
+- Chuyển swarm (`combat-fixer`, `paper-listener-fixer`, `verifier`) sang **kiểm toán tĩnh chỉ đọc & lập đặc tả bản vá + test spec** tại `design_workspace/M2_2_GAME_DESIGN_COUNCIL/16_scale_04b_overnight_audit/`, và leo thang lên **Project Owner** (`RULE-SCALE04B-01`) để gỡ hoặc thu hẹp `trigger: always_on` trên `.agents/rules/game-design-council.md` (ví dụ chuyển sang `Manual` hoặc glob `design_workspace/M2_2_GAME_DESIGN_COUNCIL/**`) trước khi áp dụng các bản vá Java.
