@@ -31,6 +31,22 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## Paper DX · Kết quả bổ sung cho ba ca còn mở
+
+| Ca | Bằng chứng đã đối chiếu | Giới hạn |
+|---|---|---|
+| CC-04 · thử hai client | Paper ghi B thoát và vào lại trong cùng giây. Ảnh sau khi vào lại cho thấy 297/321 HP, 48/83 Poise. Sau né, STA từ 110 xuống 85. SQLite integrity_check đạt. | Antigravity báo bấm Join tại +622 ms. Ảnh lưu sau khoảng 10 và 43 giây. Chưa đo READY, dấu choáng, timer và phím né trước hạn 1,2 giây. |
+| ADM-03 · EV | Hai client cache dùng lần lượt cùng danh tính thử. Khi client sau bắt đầu đăng nhập, công cụ QA gọi PaperSkills.input trên phiên trước rồi ngắt phiên đó. Tick 400 Heavy Strike giữ 26 STA, token bị vô hiệu khi còn 522,95 ms. Tick 408 PlayerJoinEvent còn 139,62 ms. Tick 412 lần đầu quan sát READY sau hạn 99,19 ms. | 25 mẫu cuối tick 412–436 cho thấy phiên 2 giữ 120 STA, golem 100 HP, không đòn chờ hay hiệu ứng. Không thấy callback gameplay cũ chạy trên phiên mới. Biến oldPlayer trong log chỉ so với con trỏ hiện hành, dùng epoch để nhận diện phiên. |
+| DMG-05 · EZ | Hai lượt Paper Player.attack trên người chơi thật, đứng yên, hồi đòn 100%, cùng khoảng cách 2,15 và đội hình bốn golem mới mỗi lượt. Kiếm sắt Vanilla tạm ở ô trống gây một đòn chính và hai đòn quét tự nhiên, HP còn 244/249/249/250, hao 1. Ô Vanguard hủy đòn chính Vanilla, 0 quét phụ, một cast với ba receipt khớp ba đích. HP còn 220,00/233,33/233,33/250,00 đến tick +50. | Không phát sự kiện quét giả trong EZ. Đòn được khởi phát qua API. Còn thiếu giữ phím thật liên tục. |
+
+EV và EZ thoát sạch. Đối chiếu NBT và SQLite cho thấy sáu stack thật, sáu instance, năm hàng trang bị, 25 giao dịch và các đời nhân vật đều giữ nguyên. Không còn kiếm đối chứng trong túi. Không suy ra toàn bộ DB bất biến vì dữ liệu phiên có cập nhật.
+
+SHA-256 các tệp kê bằng chứng cục bộ
+
+- CC-04 · `1FF02D2C2E9C3A77FAFCFF78E41A0D32621B1DF361ACD162991E865043898817`
+- EV · `4287D0F421B813EC9C7B708B1FEDE5A387444AA0C9A22E5D56304ABFD321EE40`
+- EZ · `FDDAA804F8BE5853C1FAAFEFD0621A9B8E9234EC53F0FB7AD6778A0E5BAF18D6`
+
 ## EX · CC-04 khi hai lần choáng có thời hạn chồng nhau
 
 [StunEpochOverlapTest](review/scale-04b/dx/StunEpochOverlapTest.java) dùng đồng hồ mô phỏng. Mục tiêu thoát sau 1 ns, 500 ms hoặc 900 ms kể từ lúc bị Shield Bash, rồi vào lại cùng UUID và đổi phiên. Dấu choáng và bộ đếm của phiên mới đều bằng 0 trước khi người thứ hai đánh trúng.
@@ -197,9 +213,9 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 
 | Ưu tiên | Ca | Bằng chứng cần thêm |
 |---|---|---|
-| 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
+| 1 | CC-04 | Đo READY, dấu choáng và phím né trước hạn. Kiểm di chuyển, thanh tẩy và callback cũ trên DX |
 | 2 | ADM-03 | Callback cũ khi đổi phiên giữa lúc vận chiêu |
-| 3 | DMG-05 | Giữ phím đánh liên tục và phân biệt quét tự nhiên với sự kiện thử |
+| 3 | DMG-05 | Giữ phím đánh liên tục trên client. Đối chứng quét tự nhiên đã có ở EZ |
 
 Trước tích hợp, cần rà tương thích của bên gọi ngoài dự án do đổi tên hai phương thức công khai trong CombatLife. Giữ kết quả SCALE-04A ở mức sandbox có ngoại lệ. Chưa có bằng chứng xác thực online, tải 100 người, an toàn với mọi điểm crash hay giao vật phẩm đúng một lần. Không triển khai production hoặc chuyển đổi DB thật.
 
