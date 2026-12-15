@@ -31,6 +31,14 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## EW · ADM-03 với hai lượt dùng cùng kỹ năng
+
+[WindupEpochReplayTest](review/scale-04b/dx/WindupEpochReplayTest.java) kiểm tra Heavy Strike trên cùng UUID qua hai phiên. Phiên cũ thoát sau 1 ns, 275 ms hoặc 549.999.999 ns. Phiên mới vận chiêu ngay. Đúng lúc đòn cũ đến hạn, bài thử gửi lại stagger, dodge và commit của token cũ, rồi lặp lại sau khi đòn mới kết thúc.
+
+Cả ba ca giữ đúng token mới, chỉ trừ 26 STA, ghi một lần trúng và giữ đúng hồi chiêu. **17/17 offline**, gồm 14 ca đã có trong 1.177 ca DX và ba ca mới. Đã đối chiếu XML và 446 lớp ứng dụng. Tệp bổ sung nằm ngoài cây Maven chính. Callback do bài thử chủ động gọi. **ADM-03 vẫn PARTIAL trên Paper.**
+
+SHA-256 bộ kê bằng chứng cục bộ EW `8EBF3056C5E040CA5618EE8978521F2E9919C039DE96C04F8E30C02C19EB547B`.
+
 ## CC-01 · Shield Bash và Evoker
 
 **PASS trong mẫu DX.** Hai phiên Paper riêng, mỗi phiên một client 1.21.4 đăng nhập localhost. Công cụ gọi PaperSkills.input trên nhân vật đang online. Mỗi phiên đối chứng không đánh ghi 3 Vex. Khi Evoker đang niệm, một Bash trúng cả Evoker đó và một Evoker đứng yên. SUMMON_VEX bị hủy tại thời điểm phát phép, không có Vex và chỉ thêm một tầng Resolve. Không suy ra AI ngừng ngay lúc trúng.
