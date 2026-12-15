@@ -1,0 +1,39 @@
+{
+  "stage": "FP",
+  "source": "4c15d0241bf11383685e99bc2388dd46b5864bff",
+  "jar": "7E854AC39C17A4BDDE56129A7597C37548243E387FFF1714F39060B5C28896F8",
+  "remap": "9C08B1FE6713263F76FAD39D0C961299A49078155FB33A2912A27D5BB19D7C59",
+  "classes": 458,
+  "inputs": 390,
+  "scope": "Paper 232 localhost offline; Minecraft 1.21.4; passive-recovery enabled in sandbox only",
+  "result": "PASS_DODGE_STA_OUT_OF_COMBAT_ONLY",
+  "dodge_inputs": 3,
+  "images": {
+    "fp-start.png": "243ECE2554C6502F41CDFB7BF991FE965712C006B0C4CC738461BFBBECEBF7FF",
+    "fp-dodge.png": "1563FE4E1AF1166126C98FB1560185F8C35AC07F4F376A4C507E026D53DAE739",
+    "fp-partial.png": "341E4CA0EC04A479F129FC46E3CD7B75B2EA75F94AFCC6B86B131BD5F7ADE5D4",
+    "fp-full.png": "A68218F9595788B7D03028A9F2AF67818FDC6C943A90AD3F7473C1BE1EDADE03"
+  },
+  "hud_dodge_1": [
+    110,
+    85
+  ],
+  "hud_dodge_3": [
+    87,
+    110
+  ],
+  "persisted_sta": 110,
+  "playerdata_inventories_equal": true,
+  "sqlite_v4_delta": "only updated_at on test player and resource row",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "not_verified": [
+    "exact timing",
+    "combat recovery",
+    "other pools",
+    "load"
+  ],
+  "release": "HOLD"
+}

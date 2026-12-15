@@ -10,6 +10,19 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FP · Hồi STA sau né ngoài giao tranh trên Paper
+
+**PASS trong mẫu một người chơi.** [Bằng chứng và SHA-256](review/scale-04b/fp.json) cho mã `4c15d02`. Đối chiếu 390 đầu vào với Git, 458 lớp plugin với bản hồi quy FO. Paper 232 trên localhost, client Minecraft 1.21.4 từ cache, không dùng pack riêng. Chỉ bật hồi trong sandbox. Nhân vật Drakari đời 2 chưa có lớp, dùng phím F ba lần riêng biệt.
+
+| Lần né | Ảnh F2 | Kết quả đọc từ HUD |
+|---|---|---|
+| 1 | [Trước né](review/scale-04b/fp-start.png) · [Sau né](review/scale-04b/fp-dodge.png) | 110 → 85/110 STA, còn 0,1 giây i-frame ở ảnh sau |
+| 3 | [Đang hồi](review/scale-04b/fp-partial.png) · [Đã đầy](review/scale-04b/fp-full.png) | 87 → 110/110 STA |
+
+Hai cặp ảnh thuộc hai lần né khác nhau. Không suy tốc độ hay mốc 1,2 giây từ thời gian ảnh. HP, MP và Poise đầy trong ảnh nên chưa kiểm được khả năng hồi ba tài nguyên này. Chưa đo hồi khi giao tranh, reconnect giữa nhịp hay tải 100 người.
+
+Sau khi client và Paper thoát mã 0, SQLite V4 lưu 110 STA. So toàn bộ hàng chỉ khác `updated_at` của hồ sơ và tài nguyên người thử. Túi đồ NBT hai nhân vật khớp ban đầu, sáu instance RPG và 25 giao dịch không đổi. Xác thực online ngoài phạm vi. **RELEASE HOLD.**
+
 ## FO · Tích hợp hồi tài nguyên, mặc định tắt
 
 [RecoveryPulses](src/main/java/com/ashenrealms/rpg/listeners/RecoveryPulses.java) dùng nhịp hiện có của PaperSkills khi bật riêng `progression.passive-recovery` trong sandbox. Chỉ áp dụng cho người chơi đã vào phiên, đã chọn tộc, sống trong world do Core quản lý, ở Survival hoặc Adventure. ResourceManager kiểm lại đối tượng tài nguyên, đời, phiên, trần và giá trị hiện tại trước khi ghi. Không thay SQLite V4.
