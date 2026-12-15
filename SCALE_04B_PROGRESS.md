@@ -31,6 +31,23 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## FD và FE · Kiếm hướng dẫn qua đăng nhập lại và restart sạch
+
+**Đã xác minh trên DX với client thật.** Ở cả ba lần đăng nhập, Core cấp một kiếm hướng dẫn tạm cho phiên hiện hành. Khi thoát, Core dọn kiếm trước khi Paper lưu túi. Lần đăng nhập tiếp theo có mã cấp khác. Kết quả này chỉ áp dụng cho mẫu Drakari đời 2 chưa chọn lớp, chưa hoàn thành hướng dẫn. Không suy ngược kết quả của VF-01.
+
+| Phiên | Tick vào / sẵn sàng được lấy mẫu / thoát | Số kiếm khi vào → sẵn sàng → đầu sự kiện thoát → cuối sự kiện thoát | Playerdata khi online → đã thoát |
+|---|---|---|---|
+| FD lần 1 | 159 / 189 / 195 | 0 → 1 → 1 → 0 | 1 → 0 |
+| FD lần 2 | 392 / 422 / 427 | 0 → 1 → 1 → 0 | 1 → 0 |
+| FE sau restart | 159 / 189 / 199 | 0 → 1 → 1 → 0 | 1 → 0 |
+
+- Hai lần vào FD dùng cùng UUID thử qua hai client lần lượt. FE khởi động lại từ bản sao sau khi FD dừng sạch. Hash DB và hai tệp playerdata đầu FE khớp cuối FD. Epoch trở về 1 khi khởi động lại, generation vẫn là 2.
+- Công cụ quan sát đọc PDC khi online và hai mức ưu tiên LOWEST, MONITOR của PlayerQuitEvent. Mỗi phiên được lưu bằng `save-all flush` khi online, sau đó ngắt qua lệnh kick trong sandbox. Đã đọc NBT của cả sáu bản lưu. Chưa kiểm rớt mạng đột ngột hoặc crash.
+- Mỗi bản lưu online chứa một `tutorial_blade` bằng gỗ ở ô 1 và biểu tượng Dragon Roar ở ô 6. Cùng chủ, cùng đời, cùng mã cấp trong một phiên. Ba mã cấp khác nhau. Không có instance hay revision RPG trên hai biểu tượng. Bản lưu sau thoát có túi trống như ban đầu.
+- SQLite V4 toàn vẹn. Không đổi sáu instance, năm hàng trang bị, 25 giao dịch và sáu stack thật của nhân vật đối chứng. Paper và cả ba tiến trình client thoát mã 0. Không thay đổi kết quả của ma trận Vanguard.
+
+SHA-256 tệp kê cục bộ FD `E88E43EFE0E5A85B98059EF6FAB63113D3EECD67BB8A51E4994B1A84D60771AC` và FE `655A5E24E63C158719B53559B6A67A711B8C43E6A7F537A4C3D7BDA62EB1ED9F`.
+
 ## FC · CC-04 khi phiên mới sẵn sàng trước hạn cũ
 
 **Đã xác minh đường xử lý của Core trên Paper DX.** Hai client Vanilla từ cache vào lần lượt cùng nhân vật thử. Khi client sau bắt đầu đăng nhập, công cụ QA kích hoạt Shield Bash qua PaperSkills trên phiên trước. Sau cú đánh trúng golem, công cụ dùng `CombatSkillBridge.trackedControl` với thời lượng của chính đòn này để áp choáng lên người đang thử. Nguồn và đích của hiệu ứng thử trùng nhau. Đây là tình huống cô lập vòng đời mục tiêu, không chứng minh luồng chọn đối thủ PvP.
@@ -180,7 +197,7 @@ Paper 232, Minecraft 1.21.4, một client thật, ba golem trước mặt và m�
 
 EN và EO đều ghi nhận 220,00 / 233,33 / 233,33 / 250,00 HP sau đòn chính, ổn định đến tick +70. Mỗi phiên dừng sạch. Sáu stack thật, trang bị và lịch sử giao dịch không đổi. SQLite V4 toàn vẹn.
 
-**PARTIAL** · Sự kiện quét do công cụ gửi chỉ kiểm phản ứng listener và số lần Core gây sát thương. Chưa quan sát quét tự nhiên hoặc giữ phím liên tục. Không cộng thêm ca PASS.
+**Lịch sử EM–EO trước EZ, FA và FB** · Sự kiện quét do công cụ gửi chỉ kiểm phản ứng listener và số lần Core gây sát thương. Chưa quan sát quét tự nhiên hoặc giữ phím liên tục. Không cộng thêm ca PASS.
 
 SHA-256 của hashes.json cục bộ, theo thứ tự EM, EN, EO
 
