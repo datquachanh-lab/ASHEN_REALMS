@@ -2,7 +2,7 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
-Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **32 PASS và 6 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
+Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **33 PASS và 5 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
 
 ## Kết quả mới
 
@@ -37,9 +37,29 @@ Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình
 
 EJ đo DEF 57,81 và giáp đích 0. Mỗi đích mất 25,675125 HP theo HitReport, 35 Poise và nhận hạn choáng 1,2 giây. Tick 270 Resolve bằng 0, tick 280 sự kiện chuyển từ chưa hủy sang đã hủy, tick 281 Resolve bằng 1. STA 120 → 102. Cả hai lượt bảo toàn sáu stack thật, trang bị, đời nhân vật và lịch sử giao dịch. Không kiểm phím người chơi hay mọi phép khác. [Mốc quan sát và mã băm EI–EJ](review/scale-04b/dx/ei-ej.json).
 
-## ADM-04 · Cùng UUID, khác đời nhân vật trên DX
+## ES · ADM-04 đạt trong phạm vi ma trận 28
 
-**PARTIAL** · ER xác minh quyền trang bị và đòn đánh trên client thật. Chưa kiểm biên nhận cũ cùng UUID sau reset trên Paper. DB EB đời 2 không có lịch sử vật phẩm. Ca ngoại tuyến int07ForeignGenerationScopeCannotReadOrAdmit dùng UUID khác nên không thay được phép kiểm này.
+**PASS theo mẫu ghép ER, ES và phép đo hồi chiêu AO.** Trên một bản sao Paper DX, nhân vật đời 2 đăng nhập bằng client thật. Cùng UUID với đời 1. Công cụ đọc kiếm thật ở ô lưu số 9, revision 5 qua PaperAssetResolver.readUnique. Một bản sao SQLite V4 riêng giữ lịch sử đời 1. Không chép giao dịch vào hồ sơ đời 2, không sửa PDC hoặc tạo biên nhận.
+
+| Tick | Phép kiểm | Kết quả |
+|---|---|---|
+| 179 | Đời 2 sau khi sẵn sàng | Trang bị RPG trống, Weapon Power 10 |
+| 182 | Đối chứng đời 1 qua DeathDurability.plan và recheck | Cùng kế hoạch, không cần tăng revision. 10 bằng chứng riêng gồm 1 chế tạo, 2 nâng cấp, 7 dòng hao mòn. Số dòng không phải số lần chết |
+| 182 | Gửi yêu cầu đời 1 tới DatabaseManager.forGeneration của đời 2 | Bị từ chối trước khi hàm xử lý được gọi |
+| 183 | Gọi recheck với kế hoạch cũ bên trong phạm vi hợp lệ của đời 2 | Inactive owner. Cùng vật phẩm, không kích hoạt trang bị |
+| 198 | Đọc lại sau 15 tick | Weapon Power vẫn 10, không hit hoặc cấp khiên. Sáu stack thật giữ nguyên sau khi rời phiên |
+
+Đối chiếu từng ID giao dịch, chủ, đời, hành động, khóa yêu cầu, trạng thái DELIVERED, không có lần giao đang giữ và SHA-256 payload. Bản sao đời 1 giữ nguyên tất cả các hàng. Đời 2 không thêm instance, trang bị, giao dịch hoặc hao mòn. Hai DB toàn vẹn, Paper và client thoát mã 0.
+
+ER đã kiểm đòn thật và biểu tượng cũ. AO đo riêng Human Resolve bằng đồng hồ kiểm soát, XML 1/1. Đời mới còn 23 giây ở giây thứ nhất và 1 ns ngay trước hạn. Đúng hạn 24 giây, chỉ đời mới dùng được. Không cộng AO vào hồi quy DX.
+
+Phạm vi gồm kiểm tra trực tiếp hai lớp bảo vệ bằng API trên Paper. Không tái hiện callback muộn tự nhiên, reset khi còn tài sản hoặc hồi chiêu qua restart. ADM-03 và RELEASE HOLD giữ nguyên.
+
+SHA-256 bảng kiểm chứng ES `CBF8A51B7635EA9B489EAD42832672EF3CC0DA1C04A8C7CF1A4391AA4534A788`.
+
+## ER · Cùng UUID, khác đời nhân vật trên DX
+
+**Trước ES** · ER xác minh quyền trang bị và đòn đánh trên client thật. ES bổ sung phần biên nhận cũ ở trên. DB EB đời 2 không có lịch sử vật phẩm. Ca ngoại tuyến int07ForeignGenerationScopeCannotReadOrAdmit dùng UUID khác nên không thay được phép kiểm này.
 
 - Ghép bản sao SQLite V4 của EB, nơi Core đã reset hợp lệ lúc chưa có tài sản và tạo đời 2, với nguyên playerdata CI đời 1 của cùng UUID. Đây là tình huống chéo đời có chủ đích. Không chứng minh reset bình thường sẽ mang đồ cũ sang đời mới.
 - EQ dừng trước khi thử trang bị vì điều kiện đo cũ yêu cầu PENDING. ER đo riêng từng trạng thái. Tick 172, trong lúc tạo mục tiêu, từ lúc đọc LOADING đến lần kiểm lại đã chuyển sang có tài nguyên. Tick 173 đã READY, bảy biểu tượng đời 1 được thay thế.
@@ -125,7 +145,7 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 |---|---|---|
 | 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
 | 2 | CC-03 | Đòn trúng đúng hạn miễn trên Paper. EK và EL đã tách di chuyển, AI và phát phép |
-| 3 | ADM-01, ADM-03, ADM-04 | Nhấp thật khi chưa sẵn sàng, thoát giữa lúc vận chiêu, callback cũ và biên nhận của đời trước cùng UUID |
+| 3 | ADM-01, ADM-03 | Nhấp thật khi chưa sẵn sàng, callback cũ khi đổi phiên giữa lúc vận chiêu |
 | 4 | DMG-05 | Giữ phím đánh liên tục và phân biệt quét tự nhiên với sự kiện thử |
 
 Trước tích hợp, cần rà tương thích của bên gọi ngoài dự án do đổi tên hai phương thức công khai trong CombatLife. Giữ kết quả SCALE-04A ở mức sandbox có ngoại lệ. Chưa có bằng chứng xác thực online, tải 100 người, an toàn với mọi điểm crash hay giao vật phẩm đúng một lần. Không triển khai production hoặc chuyển đổi DB thật.
