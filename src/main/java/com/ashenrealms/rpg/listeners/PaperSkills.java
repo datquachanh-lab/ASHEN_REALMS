@@ -167,6 +167,25 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(old!=null)a.removeModifier(speedKey);
         if(ratio!=1)a.addTransientModifier(new AttributeModifier(speedKey,ratio-1,AttributeModifier.Operation.MULTIPLY_SCALAR_1));
     }
+    // Paper calls this immediately before a native spell takes effect. Only an active
+    // stun vetoes release here. Movement locks and the spell animation are not proof.
+    @EventHandler(priority=EventPriority.HIGH, ignoreCancelled=true)
+    public void spellRelease(EntitySpellCastEvent event) {
+        if (!open) return;
+        Spellcaster caster = event.getEntity();
+        World world = caster.getWorld();
+        if (!combat.managed(world)) return;
+        if (stunnedAtRelease(scene.registry, scene.trackedMob(caster.getUniqueId()), world.getUID())) {
+            event.setCancelled(true);
+        }
+    }
+
+    static boolean stunnedAtRelease(NonPlayerCombatRegistry registry, CombatTarget.NonPlayerTarget target, UUID world) {
+        return target != null && target.worldId().equals(world.toString())
+                && registry.snapshot(target).filter(NonPlayerCombatRegistry.Snapshot::alive)
+                        .map(NonPlayerCombatRegistry.Snapshot::stunned).orElse(false);
+    }
+
     private boolean immobilized(UUID id) {
         var effects=bridge.casts().executor().effects();
         if(effects.strongest(id,"control-ROOT")>0 || effects.strongest(id,"control-STUN")>0 || effects.strongest(id,"control-STAGGER")>0)return true;

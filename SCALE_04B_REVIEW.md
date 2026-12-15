@@ -4,6 +4,18 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
+## BX–BZ · Chặn phép Evoker khi đang choáng
+
+**PASS trong mẫu phát phép. CC-01 và CC-03 vẫn PARTIAL.** Trên Paper 1.21.4 build 232, Evoker đang chịu choáng của Core vẫn triệu hồi ba Vex. PaperSkills trước đây chỉ khóa di chuyển của quái. Bản sửa lắng nghe EntitySpellCastEvent trong thế giới quản lý và hủy phát phép khi đúng quái còn sống, cùng thế giới và đang choáng. Không dùng hoạt ảnh để suy ra ngắt niệm hoặc cấp Resolve.
+
+[Đối chiếu bốn lượt niệm](review/scale-04b/spell.csv). Mỗi JAR chạy một lần, cùng SpellQA, mỗi phiên có một đối chứng và một lượt áp choáng. AI Evoker thật nhắm Iron Golem. Đối chứng bắt đầu ở tick 23 và triệu hồi ba Vex ở tick 40 cả trước và sau sửa. Ca thử bắt đầu tick 53. QA gọi MobCombatSink.apply với sát thương và Poise bằng 0, yêu cầu ngắt, rồi control HARD_CC 1,2 giây. Tick 71 vẫn còn choáng. BX không hủy, ba Vex. BZ hủy và không có Vex trong cửa sổ tới tick 73.
+
+Cả hai lần interrupted=false. Không có client, không thi triển Shield Bash từ người chơi, chưa kiểm ngắt sớm khi choáng hết trước lúc phát phép hoặc cộng tầng Resolve. Không suy rộng sang toàn bộ AI.
+
+54/54 tập trung, 1.061/1.061 hồi quy, giữ đủ 1.056 ca cũ. Chỉ PaperSkills.class đổi trong 439 lớp Core. Hai phiên thoát 0, sáu stack RPG, bốn tệp playerdata và tám bảng đối chiếu giữ nguyên. SQLite V4. RELEASE HOLD.
+
+JAR BZ `1D8EB7C27AB8170C157DE13F4FA1D27883823CBE1DFD99454B1B1110399378CA`. Remap `0C45266D93547F4E060CBD99A0578AFBB4BDADF0982CC3AF4513744DE5519392`.
+
 ## BW · Vòng đời quái trên Paper
 
 **PASS trong mẫu server, RELEASE HOLD.** Đóng gói offline từ b049f6d, không chạy lại test. Cả 439 lớp Core khớp hồi quy 1.056 ca. So với BP, chỉ NonPlayerCombatRegistry, PaperSkillScene và PaperSkillScene$1 đổi bytecode, kể cả khi đối chiếu hai JAR remap.
