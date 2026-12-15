@@ -14,7 +14,7 @@ public final class CcDrTracker {
         CombatClock.Deadline immunity;
         // Player-only observation of durations accepted by DR. Movement uses CombatLife's own lock.
         CombatClock.Deadline stun, skillStun;
-        CombatClock.Deadline root;
+        CombatClock.Deadline root, skillRoot;
         int accepted;
         final List<Slow> slows = new ArrayList<>();
 
@@ -29,18 +29,21 @@ public final class CcDrTracker {
     }
 
     // The DR window belongs to the session. A cleanse only replaces the skill timer.
-    CcResult applySkillStun(SessionKey key, CcInput input, long now) {
+    CcResult applySkillControl(SessionKey key, CcInput input, long now) {
         State state = sessions.acquire(key, State::new);
         return state == null ? new CcResult(0, false, 0) : apply(state, input, now);
     }
 
-    CombatClock.Deadline replaceSkillStun(SessionKey key, CombatClock.Deadline remaining, long now) {
+    CombatClock.Deadline replaceSkillControl(SessionKey key, CombatClock.Deadline hard,
+                                               CombatClock.Deadline root, long now) {
         State state = sessions.peek(key);
         if (state == null) return null;
-        state.skillStun = remaining;
+        state.skillStun = hard;
+        state.skillRoot = root;
         CombatClock.Deadline longest = state.stun;
         if (RemainingTime.nanos(state.root, now) > RemainingTime.nanos(longest, now)) longest = state.root;
-        return RemainingTime.nanos(remaining, now) > RemainingTime.nanos(longest, now) ? remaining : longest;
+        if (RemainingTime.nanos(hard, now) > RemainingTime.nanos(longest, now)) longest = hard;
+        return RemainingTime.nanos(root, now) > RemainingTime.nanos(longest, now) ? root : longest;
     }
 
     public CcResult apply(SessionKey key, CcInput input, long now) {
@@ -110,6 +113,6 @@ public final class CcDrTracker {
         }
         return new Status(ratio, remaining, RemainingTime.nanos(state.immunity, now),
                 Math.max(RemainingTime.nanos(state.stun, now), RemainingTime.nanos(state.skillStun, now)),
-                RemainingTime.nanos(state.root, now));
+                Math.max(RemainingTime.nanos(state.root, now), RemainingTime.nanos(state.skillRoot, now)));
     }
 }

@@ -267,20 +267,21 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     }
     @Override public void trackedControl(Cast c, Target target, Effect effect, double amount, double seconds,
                                          ActiveEffectRegistry effects) {
-        if (effect != Effect.STUN || target.kind() != TargetKind.PLAYER) {
+        if (target.kind() != TargetKind.PLAYER ||
+                (effect != Effect.STUN && effect != Effect.ROOT && effect != Effect.STAGGER)) {
             Sink.super.trackedControl(c, target, effect, amount, seconds, effects);
             return;
         }
         if (!(recipient(c, target.id()) instanceof PlayerTarget player)) return;
         Life receiver = lifeOf(target.id());
         if (receiver == null || !receiver.session().equals(player.session())) return;
-        var input = new CcInput(CcInput.Kind.HARD_CC, Math.max(1, ActiveEffectRegistry.nanos(seconds)),
+        var input = new CcInput(cc(effect), Math.max(1, ActiveEffectRegistry.nanos(seconds)),
                 false, 0, c.skill().poisePerHit(c.actor().level()));
-        var deadline = life.acceptSkillStun(player.session(), input);
+        var deadline = life.acceptSkillControl(player.session(), input);
         if (deadline == null) return;
-        var key = ActiveEffectRegistry.key(c, target.id(), ActiveEffectRegistry.Kind.MARK, "control-STUN");
+        var key = ActiveEffectRegistry.key(c, target.id(), ActiveEffectRegistry.Kind.MARK, "control-" + effect.name());
         effects.putBuff(key, amount, deadline.startedAt() + deadline.durationNanos(), true);
-        life.syncSkillStun(player.session(), effects.remainingStun(receiver));
+        syncControl(receiver, effects);
         scene.effect(c, target.id(), effect, amount, deadline.durationNanos()/1e9);
     }
 
@@ -313,13 +314,25 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
                     correlation,c.life().id(),c.skill().id());
         }
     }
+    @Override public boolean tryCleanse(Cast c,UUID target,ActiveEffectRegistry effects,int limit) {
+        // Resolve once before mutating the FIFO. No second scene lookup between removal and stun sync.
+        CombatTarget recipient = recipient(c,target);
+        if (!(recipient instanceof PlayerTarget) || effects != casts.executor().effects()) return false;
+        finishCleanse(c,target,recipient,effects.cleanse(target,limit));
+        return true;
+    }
     public void cleanse(Cast c,UUID target,List<String> removed) {
-        CombatTarget recipient = recipient(c, target);
-        if (recipient == null) return;
-        if (recipient instanceof PlayerTarget player && removed.contains("control-STUN")) {
+        CombatTarget recipient = recipient(c,target);
+        if (recipient != null) finishCleanse(c,target,recipient,removed);
+    }
+    private void syncControl(Life receiver, ActiveEffectRegistry effects) {
+        life.syncSkillControl(receiver.session(), effects.remainingStun(receiver), effects.remainingRoot(receiver));
+    }
+    private void finishCleanse(Cast c,UUID target,CombatTarget recipient,List<String> removed) {
+        if (recipient instanceof PlayerTarget player && removed.stream().anyMatch(ActiveEffectRegistry::playerControl)) {
             Life receiver = lifeOf(target);
             if (receiver != null && receiver.session().equals(player.session()))
-                life.syncSkillStun(player.session(), casts.executor().effects().remainingStun(receiver));
+                syncControl(receiver, casts.executor().effects());
         }
         scene.cleanse(c,target,List.copyOf(removed));
     }

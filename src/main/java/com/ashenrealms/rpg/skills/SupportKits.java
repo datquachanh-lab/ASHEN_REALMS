@@ -62,7 +62,7 @@ final class SupportKits {
     }
     void wave(Cast c) {
         for (Target target:recipients(c)) {
-            sink.cleanse(c,target.id(),effects.cleanse(target.id(),(int)c.param("cleanse-count")));
+            if (!sink.tryCleanse(c,target.id(),effects,(int)c.param("cleanse-count"))) continue;
             buff(c,target.id(),"cleanse-immunity",Effect.CLEANSE_IMMUNE,1,c.param("immunity-sec"));
             heal(c,target,secondary(c,"heal-base","heal-multiplier"));
         }

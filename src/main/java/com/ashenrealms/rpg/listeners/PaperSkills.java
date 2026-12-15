@@ -49,7 +49,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private PaperSkills(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
         this.combat=combat;this.catalog=catalog;this.stats=stats;this.classes=classes;layout=new SkillHotbar(catalog);
         scene=new PaperSkillScene(combat,sessions.current);items=new PaperHotbar(combat.plugin);
-        inventory=new SkillInventoryListener(items::marked);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
+        inventory=new SkillInventoryListener(items::marked,items::generated);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
         bridge=new CombatSkillBridge(catalog,combat.life,combat.hits(),combat.plugin.getResourceManager(),scene.registry,scene);
         observer=(id,previous,snapshot)-> {
             Life captured=sessions.current.get(id);
@@ -89,14 +89,37 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(!open || !combat.life.current(key))return null;
         Life prior=sessions.current.get(key.uuid());
         if(prior!=null && prior.session().equals(key) && prior.world().equals(player.getWorld().getUID()))return prior;
-        if(prior!=null)retire(prior);
+        if(prior!=null)retire(prior,prior.session().equals(key));
         Life l=sessions.begin(key,player.getWorld().getUID());issuances.put(key.uuid(),UUID.randomUUID());return l;
     }
-    void loaded(SessionKey key,Life captured) {
-        if(captured==null || !captured.session().equals(key))return;
-        Player p=online(captured);
-        if(p!=null) { admitted.add(key.uuid());refresh(p); }
-        else if(open && sessions.valid(captured))awaitingWorldLoad.add(key.uuid());
+    Life startLoad(Player p,SessionKey key) {
+        return sessions.startLoad(join(p,key));
+    }
+    boolean loading(Life ticket) {
+        return open && sessions.loadTarget(ticket)!=null;
+    }
+    boolean finishLoad(Player player,SessionKey key,Life ticket,boolean showHud) {
+        Life live=sessions.loadTarget(ticket);
+        if(live==null || !live.session().equals(key) || player!=online(live) || !resourcesReady(live)
+                || !sessions.finishLoad(ticket,live)) return false;
+        return publish(live,showHud);
+    }
+    private boolean resourcesReady(Life live) {
+        var resources=combat.plugin.getResourceManager();
+        return !resources.isCustodyPending(live.id()) && resources.hasActiveEntry(live.id());
+    }
+    private boolean publish(Life live,boolean showHud) {
+        if(live==null || !sessions.valid(live))return false;
+        Player p=online(live);
+        var resources=combat.plugin.getResourceManager();
+        if(!SkillLives.canPublish(sessions.loading(live),resources.isCustodyPending(live.id()),
+                resources.hasActiveEntry(live.id()),p!=null))return false;
+        awaitingWorldLoad.remove(live.id());
+        if(admitted.add(live.id())) {
+            refresh(p);
+            if(showHud && isAdmitted(live)) combat.notifyHudReady(live);
+        }
+        return isAdmitted(live);
     }
     private Player online(Life l) {
         if(!open || !sessions.valid(l) || !combat.plugin.isEnabled() || !combat.life.alive(l.session()))return null;
@@ -226,8 +249,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
         recent.values().removeIf(c->bridge.ownership(c).isEmpty() && bridge.casts().windup(c.life().session())==null);
         for(Life l:List.copyOf(sessions.current.values())) {
             Player p=online(l);
-            if(p!=null && awaitingWorldLoad.contains(l.id()) && combat.plugin.getResourceManager().hasActiveEntry(l.id())) {
-                awaitingWorldLoad.remove(l.id());loaded(l.session(),l);
+            if(p!=null && awaitingWorldLoad.contains(l.id()) && !sessions.loading(l)) {
+                publish(l,true);
             }
             if(p!=null)refresh(p);
         }
@@ -369,10 +392,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         Player p=e.getPlayer();SessionKey key=combat.key(p);boolean ready=admitted.contains(key.uuid());
         if(combat.hud!=null) combat.hud.onWorldTransition(p,sessions.current.get(key.uuid()));
         Life l=join(p,key);
-        if(ready) {
-            loaded(key,l);
-            if(combat.hud!=null && combat.life.alive(key)) combat.hud.onLifeReady(l);
-        } else awaitingWorldLoad.add(key.uuid());
+        if(l!=null && (!ready || !publish(l,true))) awaitingWorldLoad.add(key.uuid());
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void died(PlayerDeathEvent e) {
         // The WP04 claim retires managed deaths. Vanilla deaths outside combat still end this inventory life.
@@ -381,17 +401,17 @@ public final class PaperSkills implements Listener,AutoCloseable {
     void respawn(com.destroystokyo.paper.event.player.PlayerPostRespawnEvent e) {
         Player p=e.getPlayer();SessionKey key=combat.key(p);
         var l=join(p,key);sessions.post(combat.mailbox,l,()-> {
-            loaded(key,l);
-            if(combat.hud!=null && combat.life.alive(key)) combat.hud.onLifeReady(l);
+            if(!publish(l,true))awaitingWorldLoad.add(key.uuid());
         });
     }
     @EventHandler public void mobRemoved(org.bukkit.event.entity.EntityRemoveEvent e) { scene.retireMob(e.getEntity().getUniqueId()); }
     void quit(SessionKey key) {
         Life l=sessions.current.get(key.uuid());if(l!=null && l.session().equals(key))retire(l);
     }
-    private void retire(Life l) {
+    private void retire(Life l) { retire(l,false); }
+    private void retire(Life l,boolean worldChange) {
         if(combat.hud!=null) combat.hud.onLifeRetired(l);
-        bridge.clearSession(l);sessions.retire(l);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
+        bridge.clearSession(l);sessions.retire(l,worldChange);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
         recent.values().removeIf(c->c.life().equals(l));receipts.keySet().removeIf(k->k.caster.equals(l.id()) || k.target.equals(l.id()));
         tutorialCd.remove(l.id());
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}

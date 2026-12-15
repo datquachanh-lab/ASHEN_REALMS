@@ -32,6 +32,18 @@ public record EquipmentLabel(Component name, List<Component> lore) {
                                            WeaponCustody live, long epoch) {
         if (!template.slot().isWeapon() || !live.matches(item,epoch,1)
                 || !template.templateId().equals(item.templateId())) return Optional.empty();
+        return replaceKnown(template,item);
+    }
+
+    public Optional<EquipmentLabel> updateArmor(ItemTemplate template, ItemInstance item, WeaponCustody live,long epoch) {
+        if (!template.slot().isArmor() || !live.matchesEquipment(item,epoch,1)
+                || !template.templateId().equals(item.templateId())
+                || (live.slot()>=36 && live.slot()!=com.ashenrealms.rpg.database.DeathDurability.Armor.index(template.slot())))
+            return Optional.empty();
+        return replaceKnown(template,item);
+    }
+
+    private Optional<EquipmentLabel> replaceKnown(ItemTemplate template,ItemInstance item) {
         var target = of(template,item.tier(),item.rarity());
         boolean rename = name != null && !name.equals(target.name) &&
                 Arrays.stream(Tier.values()).anyMatch(t -> name(template,t).equals(name));

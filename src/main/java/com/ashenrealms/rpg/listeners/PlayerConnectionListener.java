@@ -115,14 +115,16 @@ public final class PlayerConnectionListener implements Listener {
         PaperCombat combat = plugin.getCombat();
         combat.joined(key);
         var skillLife=combat.skillJoin(player,key);
+        // Capture on the main thread before loading. Never infer an old death from a later callback.
+        boolean managedDeadJoin = deadAtJoin && combat.managed(player.getWorld());
 
-        completeJoinAsync(characterManager.loadPlayer(uuid, username, joinEpoch), uuid, joinEpoch,
+        completeJoinAsync(characterManager.loadPlayer(uuid, username, joinEpoch), uuid, joinEpoch, managedDeadJoin,
                 () -> isCurrentSession(uuid, joinEpoch) && characterManager.isOnlineSession(uuid))
                 .whenComplete((result, unexpected) -> {
                     combat.dispatch(() -> {
-                        if (!plugin.isEnabled() || !isCurrentSession(uuid, joinEpoch) || !combat.skillLifeCurrent(skillLife)) return;
+                        if (!plugin.isEnabled() || !isCurrentSession(uuid, joinEpoch) || !combat.joinCurrent(key,skillLife)) return;
                         Player online=plugin.getServer().getPlayer(uuid);
-                        if (online==null || !online.isOnline()) {
+                        if (online!=player || !online.isOnline()) {
                             return;
                         }
                         if (unexpected != null || result == null || result.outcome() == JoinOutcome.LOAD_FAILED) {
@@ -140,20 +142,31 @@ public final class PlayerConnectionListener implements Listener {
 
                         CharacterData data = result.characterData();
                         boolean deferred = result.outcome() == JoinOutcome.CUSTODY_PENDING;
+                        BooleanSupplier currentConnection = () -> plugin.isEnabled() && isCurrentSession(uuid,joinEpoch)
+                                && plugin.getServer().getPlayer(uuid)==player && player.isOnline();
                         Runnable admit = () -> {
-                            combat.skillLoaded(key,skillLife);
-                            if (data != null && data.hasRace() && combat.completeAliveJoin(online, key)) {
-                                if (deferred) plugin.getWeapons().observeAliveJoin(online, data, joinEpoch);
-                                combat.notifyHudReady(skillLife);
+                            if (!currentConnection.getAsBoolean() || !combat.joinCurrent(key,skillLife)) return;
+                            boolean established = data != null && data.hasRace();
+                            // Restoration may teleport synchronously. Resolve the destination life only afterwards.
+                            if (resourceManager.isCustodyPending(uuid) || !resourceManager.hasActiveEntry(uuid)
+                                    || (data!=null && data.generation()!=characterManager.generation(uuid))
+                                    || (established && !combat.completeAliveJoin(online,key))
+                                    || !currentConnection.getAsBoolean()
+                                    || !combat.finishSkillJoin(online,key,skillLife,established)) {
+                                if (currentConnection.getAsBoolean())
+                                    online.kick(net.kyori.adventure.text.Component.text(
+                                            "Chưa thể xác nhận trạng thái nhân vật. Vui lòng đăng nhập lại."));
+                                return;
                             }
+                            if (deferred && established) plugin.getWeapons().observeAliveJoin(online, data, joinEpoch);
                             if (result.outcome() == JoinOutcome.NEW_PLAYER_PRE_RACE || data == null || !data.hasRace()) {
                                 online.sendMessage(MessageUtils.info(
                                         "Chào mừng đến với ASHEN REALMS: THE ETERNAL TOWER! Hãy chọn Chủng tộc của bạn."));
                                 plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                                    if (plugin.isEnabled() && isCurrentSession(uuid, joinEpoch) && combat.skillLifeCurrent(skillLife)) {
-                                        Player current=plugin.getServer().getPlayer(uuid);
-                                        if(current!=null && current.isOnline())guiManager.openRaceSelection(current);
-                                    }
+                                    if (currentConnection.getAsBoolean() && combat.life().alive(key) && !player.isDead()
+                                            && !resourceManager.isCustodyPending(uuid) && resourceManager.hasActiveEntry(uuid)
+                                            && characterManager.getCached(uuid).filter(CharacterData::hasRace).isEmpty())
+                                        guiManager.openRaceSelection(player);
                                 }, 10L);
                                 return;
                             }
@@ -176,9 +189,8 @@ public final class PlayerConnectionListener implements Listener {
                             }
                         };
                         if (!deferred) { admit.run(); return; }
-                        if (online != player) return;
                         Runnable deny = () -> {
-                            if (isCurrentSession(uuid,joinEpoch) && online.isOnline())
+                            if (currentConnection.getAsBoolean())
                                 online.kick(net.kyori.adventure.text.Component.text(
                                         "Chưa xác minh được trang bị. Vui lòng liên hệ quản trị viên để đối soát."));
                         };
@@ -186,9 +198,8 @@ public final class PlayerConnectionListener implements Listener {
                             var gate = resourceManager.beginCustody(uuid,data.generation(),joinEpoch);
                             if (!resourceManager.finishOpening(uuid,joinEpoch)) { deny.run(); return; }
                             var expired = new java.util.concurrent.atomic.AtomicBoolean();
-                            BooleanSupplier currentGate = () -> !expired.get() && plugin.isEnabled()
-                                    && isCurrentSession(uuid,joinEpoch) && combat.skillLifeCurrent(skillLife)
-                                    && plugin.getServer().getPlayer(uuid)==player && player.isOnline()
+                            BooleanSupplier currentGate = () -> !expired.get() && currentConnection.getAsBoolean()
+                                    && combat.joinCurrent(key,skillLife)
                                     && resourceManager.currentCustody(gate);
                             BooleanSupplier valid = () -> currentGate.getAsBoolean() && !player.isDead();
                             plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
@@ -197,12 +208,14 @@ public final class PlayerConnectionListener implements Listener {
                             }, 200L);
                             // Vanilla may have saved a dead body before the committed revision reached its stack.
                             // Keep custody closed across synchronous Paper respawn and recheck its session.
-                            if (!prepareBody(deadAtJoin, combat.managed(player.getWorld()), currentGate,
+                            if (!prepareBody(managedDeadJoin, combat.managed(player.getWorld()), currentGate,
                                     player::isDead, () -> player.spigot().respawn())) {
                                 deny.run();
                                 return;
                             }
-                            plugin.getBlacksmithGui().reconcilePendingDeliveriesForPlayer(online)
+                            var blacksmith=plugin.getBlacksmithGui();
+                            if (blacksmith==null) { deny.run(); return; }
+                            blacksmith.reconcilePendingDeliveriesForPlayer(online)
                                     .whenComplete((ids,error) -> combat.dispatch(() -> {
                                         if (error != null || !valid.getAsBoolean()) { deny.run(); return; }
                                         plugin.getWeapons().verifyJoin(gate,valid,admit,deny);
@@ -248,11 +261,17 @@ public final class PlayerConnectionListener implements Listener {
         Objects.requireNonNull(username, "username must not be null");
         Objects.requireNonNull(stillOnlineCheck, "stillOnlineCheck must not be null");
 
-        return completeJoinAsync(characterManager.loadPlayer(uuid, username), uuid, joinEpoch, stillOnlineCheck);
+        return completeJoinAsync(characterManager.loadPlayer(uuid, username), uuid, joinEpoch, false, stillOnlineCheck);
+    }
+
+    static boolean needsAdmission(boolean managedDeadJoin, boolean established,
+                                  com.ashenrealms.rpg.items.EquipmentLoadout loadout) {
+        // A saved dead body needs a guarded respawn even without an item to reconcile.
+        return (managedDeadJoin && established) || PaperWeapons.needsCustody(loadout);
     }
 
     private CompletableFuture<JoinLoadResult> completeJoinAsync(
-            CompletableFuture<java.util.Optional<CharacterData>> load, UUID uuid, long joinEpoch,
+            CompletableFuture<java.util.Optional<CharacterData>> load, UUID uuid, long joinEpoch, boolean managedDeadJoin,
             BooleanSupplier stillOnlineCheck) {
         return load.thenCompose(dataOpt -> {
                     if (!stillOnlineCheck.getAsBoolean() || !characterManager.isOnlineSession(uuid)) {
@@ -297,7 +316,7 @@ public final class PlayerConnectionListener implements Listener {
                         }
 
                         if (plugin != null && persistedCharacter && equipmentManager != null &&
-                                equipmentManager.getLoadout(uuid).weapon().isPresent())
+                                needsAdmission(managedDeadJoin, data.hasRace(), equipmentManager.getLoadout(uuid)))
                             return CompletableFuture.completedFuture(new JoinLoadResult(JoinOutcome.CUSTODY_PENDING,data,null));
 
                         if (plugin != null && joinEpoch != UNBOUND_SESSION_EPOCH &&

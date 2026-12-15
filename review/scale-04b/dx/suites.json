@@ -1,0 +1,589 @@
+{
+  "DX-focused": {
+    "suites": {
+      "com.ashenrealms.rpg.skills.CleanseDrPipelineTest": {
+        "tests": 3,
+        "sha256": "3FFF377A5BD565E9FACCB2255176F3D743AEF51443CFD52868E60EEBBB16412F"
+      },
+      "com.ashenrealms.rpg.skills.DefenseWTest": {
+        "tests": 8,
+        "sha256": "590002CF7013834B497339C078A4DD3DAADA90858DA80966301379A268E3D6A6"
+      },
+      "com.ashenrealms.rpg.skills.PlayerControlDeadlineTest": {
+        "tests": 15,
+        "sha256": "4E9114941C26345116B123053275FB1824D7CF38B02DB5C88FA67F6F4D6C985B"
+      },
+      "com.ashenrealms.rpg.skills.StunBoundaryTest": {
+        "tests": 8,
+        "sha256": "E27228E1CF9959AA0B75DA507211E260AD3E035EBFC6360AA04CED545ED148F8"
+      },
+      "com.ashenrealms.rpg.skills.WaveAdmissionTest": {
+        "tests": 4,
+        "sha256": "0413DC324075F4AA35DDA29FBD1608A805F5BD057C80ED190DAAA4D902B06F64"
+      }
+    },
+    "count": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "0A737D92AE83CC80A2B3AD282F3409BF2BF1B9EC09DC4311DA0078AA16C71B36"
+  },
+  "DX-regression": {
+    "suites": {
+      "com.ashenrealms.rpg.appearance.R4RosterTest": {
+        "tests": 5,
+        "sha256": "04EB60300E7C1D2C745392030689CB7BF05150C143E1F5CA28C3136ED81E3E77"
+      },
+      "com.ashenrealms.rpg.AshenCommandTest": {
+        "tests": 7,
+        "sha256": "BA477FD8E15CA4DDFF82E26512D86F898D9B1C8AC89B22E0F4E4F821DFCC1AB3"
+      },
+      "com.ashenrealms.rpg.AshenRPGTest": {
+        "tests": 3,
+        "sha256": "A25E797DB7EF873776C3B89332FC28233B68DF58F681F9FAC7F86858A54E0F84"
+      },
+      "com.ashenrealms.rpg.character.CharacterManagerBatchShutdownTest": {
+        "tests": 5,
+        "sha256": "9216B648FBF015B5BD26521E4E80D6C02A7EED4D6286BE3BE1D28E2EF5327FF7"
+      },
+      "com.ashenrealms.rpg.character.recovery.ArcsMatrixTest": {
+        "tests": 22,
+        "sha256": "0ADBE45889B538781446504136B6E40C4CB87B69BA2597773683A61D9853C971"
+      },
+      "com.ashenrealms.rpg.character.recovery.ArlsMatrixTest": {
+        "tests": 18,
+        "sha256": "D7FC2ACEFA7E7318202DCCAF834192D6D336B17851F208C750081E3095F76ECA"
+      },
+      "com.ashenrealms.rpg.character.recovery.RecoveryReplayTest": {
+        "tests": 23,
+        "sha256": "E2FB490B0D860F210249AE0D13C32D2AECA9A4AE96FD45CFF691C0385BBEFE90"
+      },
+      "com.ashenrealms.rpg.character.Wp04CombatLifecycleTest": {
+        "tests": 6,
+        "sha256": "6907BF0A227C3246034D611BB6DE3C4B64E144102BAA60830580E1D1D6E9CEDC"
+      },
+      "com.ashenrealms.rpg.character.Wp04XpConcurrencyTest": {
+        "tests": 8,
+        "sha256": "4CE4DA5282106EA890756B3E40222237DE1EC3EAAB47CE14795C5F1912A9B582"
+      },
+      "com.ashenrealms.rpg.character.Wp04XpProgressionTest": {
+        "tests": 8,
+        "sha256": "17A791ECD9EA504067DAF30E4CDDBC0E93FA55DE93F426EA51120720825AC08B"
+      },
+      "com.ashenrealms.rpg.CharacterManagerProgressionTest": {
+        "tests": 6,
+        "sha256": "578ACB79EBB28D160070707C07C711FD069107B31DC935CA68B24CFC646AB9AA"
+      },
+      "com.ashenrealms.rpg.combat.BashPoolBoundarySTest": {
+        "tests": 4,
+        "sha256": "25E91880AE489DBB4228FCB572B758423941726B6FA8BBB5ACA3D29C0510E331"
+      },
+      "com.ashenrealms.rpg.combat.MobGenerationRetentionTest": {
+        "tests": 5,
+        "sha256": "D874110778F3FC4C9301BD383DF6E7F44A004C3B7B7A4D9EB7E60315288B83DA"
+      },
+      "com.ashenrealms.rpg.combat.Wp04CcDrTest": {
+        "tests": 5,
+        "sha256": "5303389F2E385C6CA038A91621E94929D0D5A0B7F12E563F4AD71BAAED411B9D"
+      },
+      "com.ashenrealms.rpg.combat.Wp04CombatBridgeTest": {
+        "tests": 8,
+        "sha256": "E2E6AAAE6797FFE73715816900B480CEC50E608A529AA87F7632D4148217A791"
+      },
+      "com.ashenrealms.rpg.combat.Wp04CombatClockTest": {
+        "tests": 2,
+        "sha256": "6D1F875C36DB16617FDD98ED7C6659CCEF47003F9F64C31B8629A9CFCD5C6B06"
+      },
+      "com.ashenrealms.rpg.combat.Wp04DefensePipelineTest": {
+        "tests": 1,
+        "sha256": "735F26C23C565A1F772FBB8B0B86210BAF944CA5854C5169B8F557D8897112F4"
+      },
+      "com.ashenrealms.rpg.combat.Wp04PoiseTest": {
+        "tests": 4,
+        "sha256": "9E9DC2D81885C587B1095711FD22B6AE96AFBA023F04561B31238E4D6B205D6F"
+      },
+      "com.ashenrealms.rpg.combat.Wp04ShieldTest": {
+        "tests": 5,
+        "sha256": "179AE729A3F534F24A73AA8F50A5CF81DC19DC738E5D9FAA07978A271333D321"
+      },
+      "com.ashenrealms.rpg.crafting.CraftingAndBlacksmithTest": {
+        "tests": 5,
+        "sha256": "425748836CA05E84F03CD7024C11B2877A144606DBA203E0F702D58CC22971D9"
+      },
+      "com.ashenrealms.rpg.crafting.M3CrashBoundaryAndRecoveryTest": {
+        "tests": 7,
+        "sha256": "D34E7A423C39BD8CB50CB2CFB16AA82DD10C0AD5E3E9228F577F2226498F90AA"
+      },
+      "com.ashenrealms.rpg.database.ArmorDeathOrderTest": {
+        "tests": 8,
+        "sha256": "550C74696DC3D2039ADAA7DF5AA8C191830A9B615AF05519F2A3AD50A8ED3EE3"
+      },
+      "com.ashenrealms.rpg.database.ArmorMutationProofTest": {
+        "tests": 4,
+        "sha256": "1EBFA9DB6F5F67AC70D9C998AB58C4BE592D7C6389A48C6E0CD3798672400D10"
+      },
+      "com.ashenrealms.rpg.database.ArmorResumeTest": {
+        "tests": 4,
+        "sha256": "07850AFDC29F0E64367DA5A3F1D615854C9B037E8DD1D7507AD91405EBDA0B93"
+      },
+      "com.ashenrealms.rpg.database.CharacterBatchBenchmarkAndLifecycleTest": {
+        "tests": 2,
+        "sha256": "053690E97D76A3E957AF5B51649EDA0DA7F4FB7F0285216CB2980E342F3DAD2B"
+      },
+      "com.ashenrealms.rpg.database.CharacterRepositoryUpdateBatchTest": {
+        "tests": 8,
+        "sha256": "ABA1C61766022CA40C137BD1867BB624A31BF1996508521BCC33B37CBDEF4439"
+      },
+      "com.ashenrealms.rpg.database.CorrectionBoundaryTest": {
+        "tests": 8,
+        "sha256": "6B76B43D1F25A8CDD6A798B39B1A8AB1EA00BB16A227BCCC041114E879ADF404"
+      },
+      "com.ashenrealms.rpg.database.DatabaseManagerVisibilityTest": {
+        "tests": 1,
+        "sha256": "4371837A26CE8B063C5279A6986D72FB1936668519B3BD5324DA3CD3F4359004"
+      },
+      "com.ashenrealms.rpg.database.DeathChainIntegrationTest": {
+        "tests": 24,
+        "sha256": "BC3814716464032FDE68C8B8421FE7FF205D33DE41D4E054F586557C73EA4055"
+      },
+      "com.ashenrealms.rpg.database.DeathDurabilityTest": {
+        "tests": 20,
+        "sha256": "A0C4D534A658D7E1A76B6A9653663693304C1D44108613A34F1778E8AF28B991"
+      },
+      "com.ashenrealms.rpg.database.DuplicateDeathTest": {
+        "tests": 20,
+        "sha256": "5FAD70229DB1CF6147D146F6B493674DE72E86F2FEB501B13E99C19162209901"
+      },
+      "com.ashenrealms.rpg.database.GenerationHardeningTest": {
+        "tests": 15,
+        "sha256": "4E16E26FCAB968987687E188315233C4569676135DE488647B0ADDF9BB4FC19A"
+      },
+      "com.ashenrealms.rpg.database.GenerationIdentityTest": {
+        "tests": 28,
+        "sha256": "D64BE0CBD78808481090B06E5A2A6B1D429D082E587C365B168D4617D14D7A56"
+      },
+      "com.ashenrealms.rpg.database.V3MigrationAndItemPersistenceTest": {
+        "tests": 3,
+        "sha256": "498160B4208EB1BF22A9D291A67A015BC3CC25035E4C067FF1330DC2AFBE9A8E"
+      },
+      "com.ashenrealms.rpg.database.WeaponTransactionsTest": {
+        "tests": 5,
+        "sha256": "870FBEDE8C317AD8D55D5B9E60235464006D129570B56CFE7E4619827DF5EA0D"
+      },
+      "com.ashenrealms.rpg.database.Wp01S1JdbcQueryTimeoutInvestigationTest": {
+        "tests": 4,
+        "sha256": "0596E5A31CD0069E8EE9A750788650B9EDFE9E946B577C326F55BD6C17DADFFB"
+      },
+      "com.ashenrealms.rpg.database.Wp01S2DatabaseManagerShutdownTest": {
+        "tests": 14,
+        "sha256": "C1AA2FDF7B842CCEB1E13FBB720B3F75F04F792A9443F8B53905D0275C1B873B"
+      },
+      "com.ashenrealms.rpg.DatabaseAndRepositoryTest": {
+        "tests": 5,
+        "sha256": "96F8E2ED41E888E9ED76AECA580D1D4F23CCFA75885337D6D1F947F3C2F88F59"
+      },
+      "com.ashenrealms.rpg.gui.BlacksmithGuiIntegrationTest": {
+        "tests": 2,
+        "sha256": "23889842906ACD01A248AD28C32FBBCB01994C8C62705BCDDCED6D646C22C40F"
+      },
+      "com.ashenrealms.rpg.gui.BlacksmithGuiSecurityTest": {
+        "tests": 3,
+        "sha256": "E18C3C4070537A77AD379B01B50CF6B8BFF077CD1041EC6995EB4540B46DCAF1"
+      },
+      "com.ashenrealms.rpg.gui.EquipmentLabelTest": {
+        "tests": 6,
+        "sha256": "ABACDD52C56D91780CB4AF07D7D7D7D787FE9A5AD6AEA19B43BA04BD13E25842"
+      },
+      "com.ashenrealms.rpg.GuiSecurityTest": {
+        "tests": 3,
+        "sha256": "672DC3F068E2EE3227003701ED63FA5067C4DAFD4136C05467A0BA09E6700328"
+      },
+      "com.ashenrealms.rpg.hud.HudDomainViewTest": {
+        "tests": 6,
+        "sha256": "925C94961179DDB2357C8B795E74FEE3A926878E7E440B3BB48D64C733E15476"
+      },
+      "com.ashenrealms.rpg.hud.HudPresentationTest": {
+        "tests": 10,
+        "sha256": "1757610C53DF8D36E6B1701925926717DC2B852A26FDF70FF66F37A8F87C1E3F"
+      },
+      "com.ashenrealms.rpg.hud.VanillaHealthMathTest": {
+        "tests": 23,
+        "sha256": "6A5B50E769BBC5F5DB72D901709282315E35AEBCE6B7F2B9B4BA5A49AFB36AEE"
+      },
+      "com.ashenrealms.rpg.items.EquipmentCombatIntegrationTest": {
+        "tests": 6,
+        "sha256": "32E820D05470ADD7B01633336F5691C4E45158CCAC4EEB290DD53B290651FD1B"
+      },
+      "com.ashenrealms.rpg.items.ItemFoundationTest": {
+        "tests": 7,
+        "sha256": "61B53D4458377C2A4FA2986310DF0D493D4FA0E746FC64D7A62F11DD91670B8A"
+      },
+      "com.ashenrealms.rpg.items.M3AdversarialAndBalanceTest": {
+        "tests": 9,
+        "sha256": "2C7AAE287C194625861066184B2BA8026F0552C41E5F9A84FB2F8D30F421B2B8"
+      },
+      "com.ashenrealms.rpg.items.M3BalanceRevalidationTest": {
+        "tests": 2,
+        "sha256": "1AA4902609E69CEDAECC95AC067C821085AB79320455CECD8B2800DE4C4550CD"
+      },
+      "com.ashenrealms.rpg.listeners.ArmorJoinGateTest": {
+        "tests": 4,
+        "sha256": "A7AE96A49D030085CD1EC607D1CBC140B46C406E3747C6E69C9636B0B6F01D1C"
+      },
+      "com.ashenrealms.rpg.listeners.ArmorPaperBoundaryTest": {
+        "tests": 6,
+        "sha256": "9DADAA96D4E650F27F3FA1F260FD1104800DA0CB5EAEF85D4B7D31A8E9588CC0"
+      },
+      "com.ashenrealms.rpg.listeners.BashReleaseIntegrationTest": {
+        "tests": 4,
+        "sha256": "4935A069CAFBF383B8DA9BAFB46DB9345AC359A5DB01A861DA26030C0631BBEF"
+      },
+      "com.ashenrealms.rpg.listeners.CapacityAFTest": {
+        "tests": 1,
+        "sha256": "074D7321947DE2ED0472FC251845815760F3029BC9BD7F078C0D9D46C0210403"
+      },
+      "com.ashenrealms.rpg.listeners.CursorCapacityTest": {
+        "tests": 3,
+        "sha256": "E42BC300AF6D2C4E486C44DA1BD781A01CC0A769D6105DBB002D206C1C90FD8D"
+      },
+      "com.ashenrealms.rpg.listeners.DeadJoinTest": {
+        "tests": 5,
+        "sha256": "E82147C9EA02A92E431B22E8C7D8276478BBD8D36C06B4D25CD959495AE3D96F"
+      },
+      "com.ashenrealms.rpg.listeners.DeathDeliveryTest": {
+        "tests": 4,
+        "sha256": "4EE20EE7EA5A25889B4FF13236CF6F7E679CFF4BD5D29ED38E01346F7AF57574"
+      },
+      "com.ashenrealms.rpg.listeners.DeathWindowTest": {
+        "tests": 5,
+        "sha256": "74EF32289F70391DA6A841C124C0A9DBF14B68FC1B63F6D16B1A4FFD2BEDE197"
+      },
+      "com.ashenrealms.rpg.listeners.EquipmentHealthRecoveryTest": {
+        "tests": 6,
+        "sha256": "70FBF3EB8352480C12B42F4F9AC00EC27D8C080488FBD43122090B45B8B701B3"
+      },
+      "com.ashenrealms.rpg.listeners.ForeignHealthProjectionTest": {
+        "tests": 7,
+        "sha256": "F3089ECBD6DE7238CC8F2ECDEC701EC543DE6EEF6BE745C562606B1AC9764F79"
+      },
+      "com.ashenrealms.rpg.listeners.HotbarCapacityTest": {
+        "tests": 3,
+        "sha256": "FB923512AD323509D611B7F35820CF9248E2BD03A62585158DB7B76B0F28A566"
+      },
+      "com.ashenrealms.rpg.listeners.HotbarCleanupTest": {
+        "tests": 18,
+        "sha256": "3614D282AB8DDA36E5B4E9D074756BAF8FCFEE4B309AF411E3506A2367F202F9"
+      },
+      "com.ashenrealms.rpg.listeners.LockedDropTest": {
+        "tests": 15,
+        "sha256": "BC21FAA9355C5D8B42037E99302EC5184BC4BFAC984694909BF1769BA7E274EF"
+      },
+      "com.ashenrealms.rpg.listeners.M3RuntimeIntegrationHardeningTest": {
+        "tests": 3,
+        "sha256": "EB826FBFCB79175A09808E780FC48A461F00142720AB102B56821D563C114D82"
+      },
+      "com.ashenrealms.rpg.listeners.MobSpellReleaseTest": {
+        "tests": 5,
+        "sha256": "18139BAF17F0691936FEF82E69E88F51682BF5351B853E62EE599D04A13015F6"
+      },
+      "com.ashenrealms.rpg.listeners.OperationIsolationTest": {
+        "tests": 1,
+        "sha256": "9FAD522A2AB2DDDD27D3B74C4BE932451FB44002C594A6C6CBB28C6DD598A5F4"
+      },
+      "com.ashenrealms.rpg.listeners.PaperEquipmentAdapterTest": {
+        "tests": 4,
+        "sha256": "986CB6CB5015AE63EF605CCD91F0D1FE8ADC0BFE021F7052AB3AFC4A46275640"
+      },
+      "com.ashenrealms.rpg.listeners.PaperHudBridgeTest": {
+        "tests": 5,
+        "sha256": "CD916F3F6BEC565A434325B100A58F02DA1254474B663AE82281569A694C3524"
+      },
+      "com.ashenrealms.rpg.listeners.PaperSkillLifecycleTest": {
+        "tests": 8,
+        "sha256": "D4ACE06197373E5340D9D879C586AF3B0D1A9C56F77991D8E1B2ECE7A075E23C"
+      },
+      "com.ashenrealms.rpg.listeners.PaperSkillPipelineTest": {
+        "tests": 19,
+        "sha256": "AFA6AD12BB9AC350E0503D937231BE1EDDEC74364BBCEB122C6C109A8493FD90"
+      },
+      "com.ashenrealms.rpg.listeners.PendingOutgoingTest": {
+        "tests": 6,
+        "sha256": "895950BC34589055C92CDBE22471B6FD36CBC73942F5681927C2C668F6AC31AC"
+      },
+      "com.ashenrealms.rpg.listeners.PickupAdmissionTest": {
+        "tests": 3,
+        "sha256": "1439C24288FA33AF2C68298AD790B28BF5C0BC4262128FF9AE5A563CAD624CFB"
+      },
+      "com.ashenrealms.rpg.listeners.PlayerConnectionListenerHardeningTest": {
+        "tests": 2,
+        "sha256": "180C84F9FECA2319F63C4B1A83D377912237E416625CDA6FF3EE68C008C3CFCD"
+      },
+      "com.ashenrealms.rpg.listeners.SandboxIsolationAndTelemetryTest": {
+        "tests": 3,
+        "sha256": "AF99AC819C451BC32C3A53B95000CD793FCFA0D9ECB815747F021DF43AC6C7D6"
+      },
+      "com.ashenrealms.rpg.listeners.SimultaneousInputTest": {
+        "tests": 26,
+        "sha256": "259527C91B74A5FFC94B9119664D34A04898A8F0C12EAA3C0F7B7319B3E17CC6"
+      },
+      "com.ashenrealms.rpg.listeners.SkillExtensionCompositionTest": {
+        "tests": 1,
+        "sha256": "508209C69D584D1AC08FE99D1B96700C3C45CAC12B8E6B0704F3314CE135332D"
+      },
+      "com.ashenrealms.rpg.listeners.SkillHotbarAdapterTest": {
+        "tests": 28,
+        "sha256": "FC7FAD2AF562728E18BC4D5E816D2FAB3DC878D9F177DA499AAE2FA67D73FF97"
+      },
+      "com.ashenrealms.rpg.listeners.SummonWindowTest": {
+        "tests": 5,
+        "sha256": "33CF4FEC8B5A637C3345DC838E1B8BD8634D90036347B125AA7C730E5827DB72"
+      },
+      "com.ashenrealms.rpg.listeners.UnarmedDeadJoinTest": {
+        "tests": 5,
+        "sha256": "A4851D1EE950E3172D7F3DF02C8B2EAD1C02CF7267C82662A40171A8343C65EF"
+      },
+      "com.ashenrealms.rpg.listeners.VanguardConeBoundaryTest": {
+        "tests": 9,
+        "sha256": "9B12BCA94A6B2D25B399136E362DBE1EF71B378E20EBC4CE8FEBE65FCFCB1446"
+      },
+      "com.ashenrealms.rpg.listeners.VanillaIsolationAndCooldownTest": {
+        "tests": 3,
+        "sha256": "B53A8FB03FDD0C0E1A17C8F32A995EC1636789FA8D076C6EFC57912A3204F60F"
+      },
+      "com.ashenrealms.rpg.listeners.WeaponMetadataTest": {
+        "tests": 8,
+        "sha256": "D344355AFB064541301DAB108D9D1E9F6A9347CA68F35AAE9257320DFF9C9E17"
+      },
+      "com.ashenrealms.rpg.listeners.WorldJoinAdmissionTest": {
+        "tests": 7,
+        "sha256": "B0C7C9782D6F0A73A98B4CEAA2246D7215B02E5AAF396200617525A35CD6DB21"
+      },
+      "com.ashenrealms.rpg.listeners.Wp04PaperAdapterTest": {
+        "tests": 3,
+        "sha256": "C04C59B23A790FD71DF8097F4FDFB618D3808A4F4D198B5E1CA85760F3F67635"
+      },
+      "com.ashenrealms.rpg.Milestone21IntegrationTest": {
+        "tests": 1,
+        "sha256": "B8CEBCABD6AD9C466D37C27B075706610FCB36DE8542F44445A6C7FF3DE3A94D"
+      },
+      "com.ashenrealms.rpg.RaceAndClassModifierTest": {
+        "tests": 3,
+        "sha256": "B3B380164265BE723FD3CCB84678DA9717E2425229D8EF4116D46578C8940CFC"
+      },
+      "com.ashenrealms.rpg.RaceAndClassTest": {
+        "tests": 4,
+        "sha256": "35B54F59A7FD9F9A455E5674254F7A8E251FC78E8C15C44D6B36425B048D6751"
+      },
+      "com.ashenrealms.rpg.ResourceFoundationTest": {
+        "tests": 4,
+        "sha256": "7D868EFA5CE33D33C8A173C6EA697BB5F8005CEB3912A4B87C4E056D680B2C4E"
+      },
+      "com.ashenrealms.rpg.ResourcePersistenceStabilityTest": {
+        "tests": 26,
+        "sha256": "D03979D68DA2846239A53A952452EE86CBD8985479E050F4F0CA896607BFC1AD"
+      },
+      "com.ashenrealms.rpg.ResourcePersistenceTest": {
+        "tests": 12,
+        "sha256": "C79BC3560E3978C22F1FD06FD4F21AE3CB959BBF14B016F5052F5C186C648906"
+      },
+      "com.ashenrealms.rpg.ResourcePostPatchSafetyTest": {
+        "tests": 33,
+        "sha256": "55EA1AD7E984B47510BA99647C7273E2DF2A6B44F14E11EAC7C05B71CEC67484"
+      },
+      "com.ashenrealms.rpg.resources.GenerationResourceTest": {
+        "tests": 1,
+        "sha256": "A90FF079C34423388836CB00E7BBE019BD7935B1B93F032410028A8F4D8E2624"
+      },
+      "com.ashenrealms.rpg.ShutdownTimestampTest": {
+        "tests": 3,
+        "sha256": "5B39B3ABA69CCDBD8C635EF93CF2B8E84A16CD0317AAB69692394CBD6BD59B34"
+      },
+      "com.ashenrealms.rpg.skills.BashAreaReceiptTest": {
+        "tests": 3,
+        "sha256": "47ED65F57CD478C5F2092A119C4CDA0CC03F1A10F05A77FFC3AD0FCDDA8EFE59"
+      },
+      "com.ashenrealms.rpg.skills.BuffLifeVTest": {
+        "tests": 4,
+        "sha256": "F1C66156CFDA295E344EBB5D86728FB2E32A44C4C6A15C6D500D4D937996CAC8"
+      },
+      "com.ashenrealms.rpg.skills.CastSettlementTest": {
+        "tests": 11,
+        "sha256": "814BF12894A724B5AC4EC373A2AD392014767EC6C1E02F4C2FD8FDF4F3BA9576"
+      },
+      "com.ashenrealms.rpg.skills.ClassKitsTest": {
+        "tests": 152,
+        "sha256": "8B8103C98C7D11F2EC95A323696EAB8FCD4A932BCDA02AF3FE8B658A6F1A1A17"
+      },
+      "com.ashenrealms.rpg.skills.ClassPassivesTest": {
+        "tests": 11,
+        "sha256": "B4FC4517BD11CDF5CC02041F583D436E760A621E3450DE62C0CA35E51A10E56A"
+      },
+      "com.ashenrealms.rpg.skills.CleanseDrPipelineTest": {
+        "tests": 3,
+        "sha256": "639AA55BD2DCE87AE127155B0A613CA7DF08CD2A5D47909B239F9B75B772F21B"
+      },
+      "com.ashenrealms.rpg.skills.CleanseWindowAMTest": {
+        "tests": 4,
+        "sha256": "238444D795B9F00FC7849146745CE0A4D3804B135D80B8FE2C57963CD45A44B5"
+      },
+      "com.ashenrealms.rpg.skills.CombatSeamIntegrationTest": {
+        "tests": 13,
+        "sha256": "686C745016A6695752F90BE3DF181EE12935BAD158152B5051C0F3765D74553F"
+      },
+      "com.ashenrealms.rpg.skills.DefenseWTest": {
+        "tests": 8,
+        "sha256": "33F875125298797AD4B66EE341C5A5A1466584616F92DB60625E52F113827726"
+      },
+      "com.ashenrealms.rpg.skills.DodgeAdmissionTest": {
+        "tests": 7,
+        "sha256": "BD1EC7F2F4E8807AB2AC2916430F94BBC7AA793947C220ECA27F40AAF9F03EC1"
+      },
+      "com.ashenrealms.rpg.skills.DualCounterALTest": {
+        "tests": 2,
+        "sha256": "C245996CFD4FFC383A3FBD80AF04DE5491AB4586595820A17DDED90634FA3D3B"
+      },
+      "com.ashenrealms.rpg.skills.InputXTest": {
+        "tests": 14,
+        "sha256": "2F5D8061F55AA5ED71261B2104BB275B2ECF6BAFC1ADF55DE8174B2C6126399D"
+      },
+      "com.ashenrealms.rpg.skills.NativeBashTest": {
+        "tests": 4,
+        "sha256": "A1445BD17B50343C8B6E4BC68BBEFAA28C6BB9CC039723A12A661B65D44202ED"
+      },
+      "com.ashenrealms.rpg.skills.OldCastReconnectTest": {
+        "tests": 3,
+        "sha256": "7B21F3B62B80620843054E25C4D59592F5440597CAE8FB62B3EC4BC4C9E5A7B4"
+      },
+      "com.ashenrealms.rpg.skills.PlayerControlDeadlineTest": {
+        "tests": 15,
+        "sha256": "69B0EC9387BD47A7C65A3ED19BCA6E07512FC009E39A2A76D2980639ED80342B"
+      },
+      "com.ashenrealms.rpg.skills.PvePhaseBridgeTest": {
+        "tests": 21,
+        "sha256": "FD52BCDBB592B07DEB588E39C3438F39FB214FBB63F0A4AD6D114B03B2EFE3D2"
+      },
+      "com.ashenrealms.rpg.skills.RacialKitsTest": {
+        "tests": 15,
+        "sha256": "E8B2EEB063771C23BF2AB1FCAF9D5A05EDCBCAD87F6E8B225D7D001F8C73BB21"
+      },
+      "com.ashenrealms.rpg.skills.ReplacedResourceLifeTest": {
+        "tests": 5,
+        "sha256": "F3A752468DB9809979DF9860F2F704BB82713C1FF5E294EED5DE79A5E9CE29D4"
+      },
+      "com.ashenrealms.rpg.skills.ResourceEdgeMTest": {
+        "tests": 9,
+        "sha256": "F313CADB18BFE46705DC22212C872B082875BE167EC42B462B13070988B6E798"
+      },
+      "com.ashenrealms.rpg.skills.SharedBashUTest": {
+        "tests": 3,
+        "sha256": "8EBD2B8B0296E158B85308FC9E16A78D7CBEDF43A6E44B824960C949038F27D2"
+      },
+      "com.ashenrealms.rpg.skills.SharedRegistryAOTest": {
+        "tests": 1,
+        "sha256": "E52D35355FB89E320897DD3CA2B2B2E54A3ACF13B9B4CB0CBD7F90B0F6C8DA48"
+      },
+      "com.ashenrealms.rpg.skills.SkillConfigReaderTest": {
+        "tests": 8,
+        "sha256": "5E5CF07AFAC9C619F0FB353E61A98AD6BD18D12533A2EF96662500B08ABE7982"
+      },
+      "com.ashenrealms.rpg.skills.SkillCoreTest": {
+        "tests": 7,
+        "sha256": "EE9C633EE03F189F697702A16E9898F5D5998C413FC501774AEDE27610EDED98"
+      },
+      "com.ashenrealms.rpg.skills.SoloKitsTest": {
+        "tests": 10,
+        "sha256": "40CE43505FD33D4D373A414D4EC9611F4020D2CCAD1FCE2617A9CB800D9F51A5"
+      },
+      "com.ashenrealms.rpg.skills.SourceLessAJTest": {
+        "tests": 4,
+        "sha256": "12AE9AE5D6FE5E429FE7673744DD74E1E881F469DBD344B72B7FF5A64DDB43B7"
+      },
+      "com.ashenrealms.rpg.skills.StunBoundaryTest": {
+        "tests": 8,
+        "sha256": "ADD9CE4ACA230A6205653E660D62EA46281E6C7DA94C5EB079FBBA484527ACD7"
+      },
+      "com.ashenrealms.rpg.skills.StunOwnerTest": {
+        "tests": 6,
+        "sha256": "37EF49CDDC0CA70AF6FDE0EB8AA45DFF0285E353956EAB10727142434A7ACE97"
+      },
+      "com.ashenrealms.rpg.skills.TwoSourceBoundaryABTest": {
+        "tests": 7,
+        "sha256": "2E3595091C44BB3A281F388B51683A00C154FFEE9B7F0E06B9FED1561F254568"
+      },
+      "com.ashenrealms.rpg.skills.VanguardImpactOrderTest": {
+        "tests": 48,
+        "sha256": "0CE832924A45A9AC1FFB5C335BFD5ABD48774A7C2F75B3B17646121B635B021B"
+      },
+      "com.ashenrealms.rpg.skills.WaveAdmissionTest": {
+        "tests": 4,
+        "sha256": "A62E5478AA1FB12702A3EEA62C10D27D4A81B35D79CE51FE5484C4EEA40B1CFC"
+      },
+      "com.ashenrealms.rpg.StatFoundationTest": {
+        "tests": 6,
+        "sha256": "1461203BCAC4DA94ACA033466EEEAAFA8BC9C4222C6F6C75B8444D11A0F1CF2A"
+      },
+      "com.ashenrealms.rpg.stats.StatManagerHardeningTest": {
+        "tests": 5,
+        "sha256": "E5A5F63CC34FEDEE1460993EF38620EA7B61F1664201A6C72D468969749EA0B5"
+      },
+      "com.ashenrealms.rpg.stats.Wp04DamageCalculatorTest": {
+        "tests": 5,
+        "sha256": "9D5B93BBE38C1A2BD2711E6B00DF76C065E282D02D01F5FF754041DCCD8B8E0B"
+      },
+      "com.ashenrealms.rpg.stats.Wp04StatConfigReaderTest": {
+        "tests": 4,
+        "sha256": "01E34688E7BA5896146BD06FD1A8065FA98A8FDE85B2CDB457D90A27975A94E4"
+      },
+      "com.ashenrealms.rpg.stats.Wp04StatGrowthTest": {
+        "tests": 2,
+        "sha256": "17C77C8A03DECE4F371D8D80093831669A16E23707D840ED00F79E063D52C431"
+      },
+      "com.ashenrealms.rpg.Wp01S4WiringTest": {
+        "tests": 16,
+        "sha256": "F7EDBAC122F5702ECB4881DF704AA34FA74F564D9B107B632F1434ACA29D0B99"
+      }
+    },
+    "count": 1177,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "755821485C4153E620099DBA8A541AF16149C631819D6612363C4766D49F41EB"
+  },
+  "DY-focused": {
+    "suites": {
+      "com.ashenrealms.rpg.skills.ClassKitsTest": {
+        "tests": 152,
+        "sha256": "9B56FF4AA46CA136676084F188EA052DD5E9A9F4FDD9DCEFD69CDD14BDA7B533"
+      },
+      "com.ashenrealms.rpg.skills.CleanseDrPipelineTest": {
+        "tests": 3,
+        "sha256": "FF2ABDB2BD45684A0C267025D4D765A71135A4FAEF5E1B7123AAE39FE2DE2FCA"
+      },
+      "com.ashenrealms.rpg.skills.DefenseWTest": {
+        "tests": 8,
+        "sha256": "DCD1AC23EF3A522A582BFDC438A5DF7E4E39090B8FA484A90E084C2FB158FF98"
+      },
+      "com.ashenrealms.rpg.skills.HunterTrapDeadlineTest": {
+        "tests": 4,
+        "sha256": "21EEF2D475D7CEDF112303664299D966D25A713A298C9257ADCF833039E59B63"
+      },
+      "com.ashenrealms.rpg.skills.PlayerControlDeadlineTest": {
+        "tests": 15,
+        "sha256": "D3BE86E4347BA4BA3CE16383E028E163E30FF39BC772C32FA95CD7AB5630D7AF"
+      },
+      "com.ashenrealms.rpg.skills.StunBoundaryTest": {
+        "tests": 8,
+        "sha256": "07FC22BA9A0726274FA18F38EB219DA584D95837725A01FF046582CDFF4C170D"
+      },
+      "com.ashenrealms.rpg.skills.WaveAdmissionTest": {
+        "tests": 4,
+        "sha256": "83ADE112C9D63236DC21C70984A2FA4E2F6AF9FB26D1FDADBF1EC428F24B8AF9"
+      }
+    },
+    "count": 194,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "EBBF1796FBC7A86E1B6E45A0F78BE8C8A2D9F91289D12BCBC22E5CDE164E39F4"
+  }
+}

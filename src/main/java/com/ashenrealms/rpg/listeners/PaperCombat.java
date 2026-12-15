@@ -165,13 +165,17 @@ public final class PaperCombat implements AutoCloseable {
     public void dispatch(Runnable action) { mailbox.post(action); }
     public void joined(SessionKey key) { life.enter(key); }
     public com.ashenrealms.rpg.skills.SkillPorts.Life skillJoin(Player p,SessionKey key) {
-        return skills==null?null:skills.join(p,key);
+        return skills==null?null:skills.startLoad(p,key);
     }
     public boolean skillLifeCurrent(com.ashenrealms.rpg.skills.SkillPorts.Life captured) {
         return skills==null?captured==null:skills.current(captured);
     }
-    public void skillLoaded(SessionKey key,com.ashenrealms.rpg.skills.SkillPorts.Life captured) {
-        if(skills!=null) skills.loaded(key,captured);
+    boolean joinCurrent(SessionKey key,com.ashenrealms.rpg.skills.SkillPorts.Life ticket) {
+        return life.current(key) && (skills==null ? ticket==null
+                : ticket!=null && key.equals(ticket.session()) && skills.loading(ticket));
+    }
+    boolean finishSkillJoin(Player player,SessionKey key,com.ashenrealms.rpg.skills.SkillPorts.Life ticket,boolean showHud) {
+        return joinCurrent(key,ticket) && (skills==null || skills.finishLoad(player,key,ticket,showHud));
     }
     public void quit(SessionKey key) {
         if(hud!=null) hud.onLifePendingDeath(key);

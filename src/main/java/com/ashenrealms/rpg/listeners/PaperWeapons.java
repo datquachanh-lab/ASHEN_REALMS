@@ -34,7 +34,9 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     private final PaperSkills skills;
     private final WeaponPowerBridge bridge;
     private final Map<UUID,WeaponCustody> active = new ConcurrentHashMap<>();
-    record Pending(Operation op, WeaponCustody.Change change) {
+    private record Worn(EquipmentSlot slot,ItemInstance original,DeathDurability.ArmorTicket ticket) {}
+    record Pending(Operation op, WeaponCustody.Change change, Worn armor) {
+        Pending(Operation op, WeaponCustody.Change change) { this(op,change,null); }
         Pending {
             var proof = change.before();
             if (!op.owner().equals(proof.owner()) || op.generation()!=proof.life() ||
@@ -186,14 +188,15 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             if (!expected.owner().equals(id) || session != expected.epoch() || pending.containsKey(id)
                     || writing.containsKey(id) || uncertain.contains(id)) return;
             current(p,expected.life(),session);
-            var live = PaperAssetResolver.readUnique(p,expected.slot(),session,core.getItemRegistry());
+            var live = PaperAssetResolver.readEquipment(p,expected.slot(),session,core.getItemRegistry());
             if (!expected.equals(live)) return;
             var stack = p.getInventory().getItem(live.slot());
             var lore = stack.getData(DataComponentTypes.LORE);
             var label = new EquipmentLabel(stack.getData(DataComponentTypes.CUSTOM_NAME),
                     lore == null ? List.of() : lore.lines());
             var template = core.getItemRegistry().requireTemplate(live.template());
-            label.update(template,item,live,session).ifPresent(next -> {
+            (template.slot().isArmor() ? label.updateArmor(template,item,live,session)
+                    : label.update(template,item,live,session)).ifPresent(next -> {
                 if (!Objects.equals(next.name(),label.name()))
                     stack.setData(DataComponentTypes.CUSTOM_NAME,next.name());
                 if (!next.lore().equals(label.lore()))
@@ -342,6 +345,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         long life=op.generation(), session=op.epoch();
         if (!Bukkit.isPrimaryThread()) throw new IllegalStateException("Expected Paper thread");
         Player p = Bukkit.getPlayer(id);
+        if (p!=null && beginArmor(p,op,action,request)) return;
         WeaponCustody proof = active.get(id);
         if (core.getResourceManager().isCustodyPending(id) || p == null || proof == null || proof.life() != life || proof.epoch() != session ||
                 pending.containsKey(id) || checking.containsKey(id) || writing.containsKey(id) ||
@@ -356,6 +360,88 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         } catch (RuntimeException failure) {
             if (pending.get(id)==entry) pending.remove(id,entry);
             throw failure;
+        }
+    }
+
+    private boolean beginArmor(Player p, Operation op,String action,String request) {
+        UUID id=op.owner();
+        if (request==null) return false;
+        for (var e:equipment.getLoadout(id).slots().entrySet()) {
+            var slot=e.getKey();
+            var item=e.getValue();
+            if (!slot.isArmor() || !request.startsWith(item.instanceId()+"/")) continue;
+            if (pending.containsKey(id) || checking.containsKey(id) || writing.containsKey(id)
+                    || held.contains(id) || uncertain.contains(id) || core.getResourceManager().isCustodyPending(id))
+                throw new IllegalStateException("Trang bị đang chờ đối soát.");
+            var character=current(p,op.generation(),op.epoch());
+            var live=PaperAssetResolver.readEquipment(p,DeathDurability.Armor.index(slot),op.epoch(),core.getItemRegistry());
+            if (live==null || !live.matchesEquipment(item,op.epoch(),1) || !id.equals(live.owner())
+                    || live.life()!=op.generation()) throw new IllegalStateException("Cần xác minh lại giáp.");
+            var change=new WeaponCustody.Change(op.tx(),action,request,live);
+            DeathDurability.ArmorTicket ticket;
+            try {
+                ticket=locked(p,op.generation(),op.epoch(),c -> {
+                    var proof=deathStore.captureArmor(c,slot,change,live,op.epoch(),1);
+                    if (!item.equals(core.getTransactionCoordinator().itemRepository().findById(c,live.id()).orElseThrow()))
+                        throw new SQLException("Stale armor");
+                    return proof;
+                });
+            } catch (SQLException failure) {
+                throw new IllegalStateException("Không xác minh được lịch sử giáp.",failure);
+            }
+            armorIds(id);
+            var entry=new Pending(op,change,new Worn(slot,item,ticket));
+            pending.put(id,entry);
+            try {
+                // Cache only. Keep the saved slot and original claim evidence, defer HP synchronization.
+                equipment.unequip(id,slot);
+                recalc(p,character,op.epoch(),"armor pending");
+            } catch (RuntimeException error) {
+                pending.remove(id,entry);
+                afterInventory(p);
+                throw error;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private void finishArmor(Player p,Pending entry,TransactionCoordinator.TxOutcome outcome,Throwable error) {
+        var op=entry.op();
+        var id=op.owner();
+        var worn=entry.armor();
+        var before=entry.change().before();
+        if (ambiguous(op.tx(),outcome,error)) {
+            uncertain.add(id);
+            core.getLogger().warning("[Armor] uncertain " + op.tx());
+            return;
+        }
+        try {
+            var character=current(p,op.generation(),op.epoch());
+            var verified=locked(p,op.generation(),op.epoch(),c -> {
+                var live=PaperAssetResolver.readEquipment(p,before.slot(),op.epoch(),core.getItemRegistry());
+                if (!before.equals(live)) throw new SQLException("Armor custody changed");
+                if (!outcome.isCommitted()) {
+                    if (outcome.updatedItem()!=null || core.getTransactionCoordinator().ledger().findByTxId(c,op.tx()).isPresent())
+                        throw new SQLException("Unconfirmed rollback");
+                    var original=deathStore.armorPlan(c,worn.slot(),live);
+                    if (original.advance() || !worn.original().equals(original.target())) throw new SQLException("Armor changed");
+                    return original;
+                }
+                var plan=deathStore.verifyArmorMutation(c,worn.ticket(),outcome,live,epoch(id),1);
+                advanceArmor(p,plan);
+                var after=PaperAssetResolver.readEquipment(p,before.slot(),op.epoch(),core.getItemRegistry());
+                deathStore.recheckArmorMutation(c,worn.ticket(),outcome,plan,after,epoch(id),1);
+                return plan;
+            });
+            current(p,op.generation(),op.epoch());
+            refreshLabel(p,verified.after(),verified.target());
+            equipment.equip(character,worn.slot(),verified.target());
+            recalc(p,character,op.epoch(),"armor verified");
+        } catch (RuntimeException | SQLException failure) {
+            equipment.unequip(id,worn.slot());
+            core.getLogger().warning("[Armor] held "+op.tx()+" "+failure.getMessage());
+            afterInventory(p);
         }
     }
 
@@ -382,8 +468,13 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         UUID tx=op.tx(), id=op.owner();
         Player p = Bukkit.getPlayer(id);
         if (!core.isEnabled() || p == null || !p.isOnline()) return;
+        var entry=pending.get(id);
         var change = takePending(pending,op,core.getCharacterManager().generation(id),epoch(id));
         if (change == null) return;
+        if (entry.armor()!=null) {
+            finishArmor(p,entry,outcome,error);
+            return;
+        }
         var before = change.before();
         if (!retained(p,before)) return;
         if (ambiguous(tx, outcome, error)) {
@@ -425,11 +516,25 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         }
     }
 
+    private boolean changingArmor(Player p) {
+        var id=p.getUniqueId();
+        var entry=pending.get(id);
+        return entry!=null && entry.armor()!=null && Bukkit.getPlayer(id)==p && epoch(id)==entry.op().epoch()
+                && core.getCharacterManager().generation(id)==entry.op().generation();
+    }
+
+    @EventHandler(priority=EventPriority.HIGHEST)
+    public void armorSwap(PlayerInteractEvent e) {
+        if (e.getAction().isRightClick() && e.hasItem() && changingArmor(e.getPlayer())
+                && e.getItem().getType().getEquipmentSlot().isArmor())
+            e.setUseItemInHand(Event.Result.DENY);
+    }
+
     private WeaponCustody bound(Player p) {
         UUID id=p.getUniqueId();
         if (Bukkit.getPlayer(id)!=p) return null;
         var entry = pending.get(id);
-        var proof = entry==null ? active.get(id) : entry.change().before();
+        var proof = entry==null || entry.armor()!=null ? active.get(id) : entry.change().before();
         return proof!=null && proof.epoch()==epoch(id) && proof.life()==core.getCharacterManager().generation(id)
                 ? proof : null;
     }
@@ -438,7 +543,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         UUID id=p.getUniqueId();
         if (Bukkit.getPlayer(id)!=p) return;
         var entry = pending.get(id);
-        if (entry!=null && takePending(pending,entry.op(),core.getCharacterManager().generation(id),epoch(id))==null)
+        if (entry!=null && entry.armor()==null && takePending(pending,entry.op(),core.getCharacterManager().generation(id),epoch(id))==null)
             return;
         suspend(p, why);
     }
@@ -466,6 +571,11 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
     public void click(InventoryClickEvent e) {
         if (!(e.getWhoClicked() instanceof Player p)) return;
+        if (changingArmor(p) && (e.getSlotType()==InventoryType.SlotType.ARMOR
+                || e.isShiftClick() || e.getClick()==ClickType.CREATIVE)) {
+            e.setCancelled(true);
+            return;
+        }
         var b = bound(p);
         if (b == null) return;
         if (PaperAssetResolver.isId(e.getCurrentItem(), b.id()) || PaperAssetResolver.isId(e.getCursor(), b.id())
@@ -476,6 +586,11 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
     public void drag(InventoryDragEvent e) {
         if (!(e.getWhoClicked() instanceof Player p)) return;
+        if (changingArmor(p) && e.getRawSlots().stream().anyMatch(i ->
+                e.getView().getSlotType(i)==InventoryType.SlotType.ARMOR)) {
+            e.setCancelled(true);
+            return;
+        }
         var b = bound(p);
         if (b != null && (PaperAssetResolver.isId(e.getOldCursor(), b.id()) ||
                 e.getRawSlots().stream().anyMatch(i -> PaperAssetResolver.isId(e.getView().getItem(i), b.id()))))
@@ -520,7 +635,13 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     private List<DeathDurability.Armor> wornAtClaim(Player p,long life,long session) {
         var result = new ArrayList<DeathDurability.Armor>();
         var owner = p.getUniqueId();
-        for (var e : equipment.getLoadout(owner).slots().entrySet()) {
+        var saved=new EnumMap<EquipmentSlot,ItemInstance>(EquipmentSlot.class);
+        saved.putAll(equipment.getLoadout(owner).slots());
+        var operation=pending.get(owner);
+        if (operation!=null && operation.armor()!=null && operation.op().generation()==life
+                && operation.op().epoch()==session)
+            saved.putIfAbsent(operation.armor().slot(),operation.armor().original());
+        for (var e : saved.entrySet()) {
             if (!e.getKey().isArmor()) continue;
             try {
                 var live = PaperAssetResolver.readEquipment(p,DeathDurability.Armor.index(e.getKey()),
@@ -538,10 +659,41 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         return result;
     }
 
-    private void reconcileArmor(Player p,long life,long session,boolean joining) {
+    // The caller supplies a plan validated by DeathDurability. Never skip an intermediate PDC revision.
+    static void applyArmorSteps(DeathDurability.Plan plan, java.util.function.Supplier<WeaponCustody> read,
+                                java.util.function.Consumer<WeaponCustody> advance) throws SQLException {
+        var live=plan.before();
+        long count=(long)plan.after().revision()-live.revision();
+        var expected=new WeaponCustody(live.owner(),live.life(),live.epoch(),live.slot(),live.id(),live.template(),
+                plan.after().revision());
+        if (!plan.after().equals(expected) || !expected.matchesEquipment(plan.target(),live.epoch(),1)
+                || count<1 || count>2 || (count==2 && plan.claim()==null)
+                || !live.equals(read.get())) throw new SQLException("Invalid armor transition");
+        for (int i=0;i<count;i++) {
+            advance.accept(live);
+            live=new WeaponCustody(live.owner(),live.life(),live.epoch(),live.slot(),live.id(),live.template(),
+                    Math.incrementExact(live.revision()));
+            if (!live.equals(read.get())) throw new SQLException("Armor moved during CAS");
+        }
+        if (!live.equals(plan.after())) throw new SQLException("Unexpected armor target");
+    }
+
+    private void advanceArmor(Player p, DeathDurability.Plan plan) throws SQLException {
+        var before=plan.before();
+        applyArmorSteps(plan,()->{
+            current(p,before.life(),before.epoch());
+            return PaperAssetResolver.readEquipment(p,before.slot(),before.epoch(),core.getItemRegistry());
+        }, live->PaperAssetResolver.advanceRevision(p.getInventory().getItem(live.slot()),live,live.revision()+1));
+    }
+
+    static boolean needsCustody(EquipmentLoadout loadout) {
+        return loadout.weapon().isPresent() || loadout.slots().keySet().stream().anyMatch(EquipmentSlot::isArmor);
+    }
+
+    private boolean reconcileArmor(Player p,long life,long session,boolean joining) {
         UUID id = p.getUniqueId();
         var slots = armorIds(id);
-        if (slots.isEmpty()) return;
+        if (slots.isEmpty()) return true;
         var before = equipment.getLoadout(id);
         try {
             locked(p,life,session,c -> {
@@ -553,19 +705,28 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                             ? worn : PaperAssetResolver.locate(p,e.getValue());
                     var live = PaperAssetResolver.readEquipment(p,index,session,core.getItemRegistry());
                     if (live==null || !id.equals(live.owner()) || life!=live.life() || !e.getValue().equals(live.id())) {
+                        if (joining && PaperAssetResolver.isId(p.getInventory().getItem(worn),e.getValue()))
+                            throw new SQLException("Ambiguous worn armor");
                         if (before.get(slot).isPresent()) equipment.unequip(id,slot);
                         continue;
                     }
-                    var plan = deathStore.armorPlan(c,slot,live);
+                    boolean admission=joining && index==worn;
+                    var plan=admission ? deathStore.wornJoinPlan(c,slot,live,session,1)
+                            : deathStore.armorPlan(c,slot,live);
                     equipment.validateEquip(character,slot,plan.target());
                     current(p,life,session);
                     if (plan.advance()) {
-                        PaperAssetResolver.advanceRevision(p.getInventory().getItem(index),live,plan.after().revision());
+                        advanceArmor(p,plan);
                         core.getLogger().info("[Armor] CAS " + slot + " " + live.id() + " " +
                                 live.revision() + " -> " + plan.after().revision() + " claim=" + plan.claim());
                     }
-                    if (!plan.after().equals(PaperAssetResolver.readEquipment(p,index,session,core.getItemRegistry())))
-                        throw new SQLException("Armor moved");
+                    var after=PaperAssetResolver.readEquipment(p,index,session,core.getItemRegistry());
+                    if (!plan.after().equals(after)) throw new SQLException("Armor moved");
+                    if (admission && plan.advance()) {
+                        current(p,life,session);
+                        deathStore.recheckWornJoin(c,slot,after,epoch(id),1,plan);
+                    }
+                    refreshLabel(p,plan.after(),plan.target());
                     if (index!=worn) {
                         if (before.get(slot).isPresent()) equipment.unequip(id,slot);
                     } else if (!plan.target().equals(before.get(slot).orElse(null))) {
@@ -577,9 +738,11 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         } catch (RuntimeException | SQLException problem) {
             for (var slot : slots.keySet()) equipment.unequip(id,slot);
             core.getLogger().warning("[Armor] reconciliation held " + id + " " + problem);
+            if (joining) return false;
         }
         if (!joining && !before.equals(equipment.getLoadout(id)))
             recalc(p,current(p,life,session),session,"armor reconciliation");
+        return true;
     }
 
     private final DeathWindow window = new DeathWindow();
@@ -600,7 +763,8 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         ItemInstance saved = equipment.getLoadout(id).weapon().orElse(null);
         WeaponCustody proof = null;
         var state = DeathDurability.State.UNPROVEN;
-        if (pending.containsKey(id) || writing.containsKey(id)) {
+        var mutation=pending.get(id);
+        if ((mutation!=null && mutation.armor()==null) || writing.containsKey(id)) {
             state = DeathDurability.State.MUTATION_PENDING;
         } else if (saved == null) {
             state = DeathDurability.State.NO_WEAPON;
@@ -619,7 +783,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         }
         var cause = p.getLastDamageCause();
         var entry = pending.get(id);
-        var interrupted = entry!=null && entry.op().epoch()==session && entry.op().generation()==life
+        var interrupted = entry!=null && entry.armor()==null && entry.op().epoch()==session && entry.op().generation()==life
                 ? entry.change() : null;
         window.captureAtDeathClaim(new DeathDurability.Snapshot(id, life, session, op.token,
                 p.getWorld().getUID(), cause == null ? "UNKNOWN" : cause.getCause().name(), op.routed,
@@ -643,9 +807,17 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             return;
         }
         checking.remove(id);
+        var operation=pending.get(id);
+        DeathDurability.ArmorTicket ticket=null;
+        if (operation!=null && operation.armor()!=null && operation.op().epoch()==snapshot.epoch()
+                && operation.op().generation()==snapshot.generation() && pending.remove(id,operation)) {
+            if (snapshot.pieces().stream().anyMatch(a->a.proof().equals(operation.change().before())))
+                ticket=operation.armor().ticket();
+            else core.getLogger().warning("[Armor] missing physical claim "+operation.op().tx());
+        }
         revoke(p,"death");
         writing.put(id,snapshot.token());
-        deathStore.submitConfirmed(snapshot,op.exempt,core.getCharacterManager()).whenComplete((receipt,error) -> onMain(() -> {
+        deathStore.submitConfirmed(snapshot,op.exempt,core.getCharacterManager(),ticket).whenComplete((receipt,error) -> onMain(() -> {
             if (epoch(id) != snapshot.epoch() || core.getCharacterManager().generation(id) != snapshot.generation()
                     || !writing.remove(id,snapshot.token())) return;
             boolean confirmed = error == null && receipt != null && snapshot.equals(receipt.snapshot());
@@ -745,10 +917,13 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 return;
             }
         }
-        reconcileArmor(p,life,session,join!=null);
+        if (join==null) reconcileArmor(p,life,session,false);
         if (active.containsKey(id)) return;
         var saved = equipment.getLoadout(id).weapon().orElse(null);
-        if (saved == null) return;
+        if (saved == null) {
+            if (join!=null) verifyArmorOnly(p,id,life,session,join);
+            return;
+        }
         UUID ticket = UUID.randomUUID();
         checking.put(id,ticket);
         try {
@@ -761,6 +936,39 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             checking.remove(id,ticket);
             held.add(id);
         }
+    }
+
+    // Armor-only sessions have no weapon callback. Read persisted resources first, then
+    // verify current physical armor immediately before publishing the final stat snapshot.
+    private void verifyArmorOnly(Player p,UUID id,long life,long session,Join join) {
+        var ticket=UUID.randomUUID();
+        checking.put(id,ticket);
+        var resources=core.getResourceManager();
+        core.getDatabaseManager().forGeneration(id,life,c -> resources.readCustody(c,join.token()))
+                .whenComplete((raw,error)->onMain(()->{
+            if (checking.get(id)!=ticket || waiting.get(id)!=join || session!=epoch(id)
+                    || core.getCharacterManager().generation(id)!=life) return;
+            try {
+                if (error!=null || !join.valid().getAsBoolean() || pending.containsKey(id)
+                        || writing.containsKey(id) || uncertain.contains(id) || !reconcileArmor(p,life,session,true))
+                    throw new IllegalStateException("Unverified armor admission",error);
+                var data=current(p,life,session);
+                var loadout=equipment.getLoadout(id);
+                if (loadout.weapon().isPresent()) throw new IllegalStateException("Weapon changed");
+                var stats=equipment.previewWithLoadout(data,loadout,core.getStatManager());
+                if (!join.valid().getAsBoolean() || !resources.completeCustody(raw,session,stats))
+                    throw new IllegalStateException("Retired armor admission");
+                held.remove(id);
+                refreshOnJoin(p,life,session);
+                join.admit().run();
+            } catch (RuntimeException invalid) {
+                core.getLogger().warning("[Armor] admission held "+id+" "+invalid);
+                if (waiting.get(id)==join) join.deny().run();
+            } finally {
+                checking.remove(id,ticket);
+                waiting.remove(id,join);
+            }
+        }));
     }
 
     /** Phase one admits only an exact transition. Phase two re-reads SQLite after the main-thread CAS. */
@@ -798,6 +1006,8 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 if (!item.equals(equipment.getLoadout(id).weapon().orElse(null)))
                     throw new IllegalStateException("Saved weapon changed");
                 if (join != null) {
+                    if (!reconcileArmor(p,live.life(),live.epoch(),true))
+                        throw new IllegalStateException("Unverified armor admission");
                     var loadout = equipment.getLoadout(id);
                     var stats = equipment.previewWithLoadout(data, item.isBroken()
                             ? loadout.withUnequipped(EquipmentSlot.WEAPON) : loadout,core.getStatManager());

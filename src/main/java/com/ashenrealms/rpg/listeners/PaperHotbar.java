@@ -27,7 +27,7 @@ final class PaperHotbar {
     private final NamespacedKey protectedKey,slot,skill,owner,icon,issuance;
     private final NamespacedKey itemInstanceId,itemTemplateId,itemRevision;
     private java.util.function.ToLongFunction<UUID> generation;
-    private final NamespacedKey lifeKey;
+    private final NamespacedKey lifeKey, physicalOwner;
     PaperHotbar(Plugin plugin) {
         this(plugin.getName().toLowerCase(Locale.ROOT));
         if (plugin instanceof com.ashenrealms.rpg.AshenRPG core)
@@ -36,6 +36,7 @@ final class PaperHotbar {
     PaperHotbar(String namespace) {
         this.namespace=namespace;
         lifeKey=new NamespacedKey(namespace,"character_generation");
+        physicalOwner=new NamespacedKey(namespace,"item_owner");
         protectedKey=new NamespacedKey(namespace,"protected");slot=new NamespacedKey(namespace,"hotbar_slot");
         skill=new NamespacedKey(namespace,"skill_id");owner=new NamespacedKey(namespace,"owner_uuid");
         icon=new NamespacedKey(namespace,"skill_icon");issuance=new NamespacedKey(namespace,"issuance");
@@ -58,13 +59,25 @@ final class PaperHotbar {
         return stack!=null && !stack.getType().isAir() && stack.hasItemMeta()
                 && Objects.equals(typed(stack.getItemMeta().getPersistentDataContainer(),protectedKey,PersistentDataType.BYTE),(byte)1);
     }
-    private boolean generated(ItemStack stack) {
-        if(!marked(stack))return false;
-        var data=stack.getItemMeta().getPersistentDataContainer();
-        String issued=typed(data,issuance,PersistentDataType.STRING);
+    // A protection bit restricts use. Only a complete disposable icon may be destroyed.
+    boolean generated(ItemStack stack) {
+        return marked(stack) && stack.getAmount()==1 && disposable(stack.getItemMeta().getPersistentDataContainer());
+    }
+    boolean disposable(PersistentDataContainer data) {
+        if (data.has(physicalOwner) || data.has(itemInstanceId) || data.has(itemTemplateId) || data.has(itemRevision)
+                || !Objects.equals(typed(data,protectedKey,PersistentDataType.BYTE),(byte)1)) return false;
         Integer index=typed(data,slot,PersistentDataType.INTEGER);
-        return issued!=null && index!=null && index>=0 && index<7 && data.has(owner,PersistentDataType.STRING)
-                && data.has(skill,PersistentDataType.STRING);
+        String name=typed(data,skill,PersistentDataType.STRING);
+        if (index==null || index<0 || index>=7 || name==null || name.isBlank()) return false;
+        // Retired issuances still need cleanup. This is not authorization to cast.
+        return canonical(typed(data,owner,PersistentDataType.STRING))
+                && canonical(typed(data,issuance,PersistentDataType.STRING))
+                && (index==0 ? !data.has(icon) : Objects.equals(typed(data,icon,PersistentDataType.BYTE),(byte)1));
+    }
+    private static boolean canonical(String id) {
+        if (id==null) return false;
+        try { return UUID.fromString(id).toString().equals(id); }
+        catch (IllegalArgumentException invalid) { return false; }
     }
     private Material material(SkillHotbar.Binding b) {
         if (!b.weapon()) return Material.AMETHYST_SHARD;
@@ -92,7 +105,7 @@ final class PaperHotbar {
         return authentic(data, b, null);
     }
     boolean authentic(PersistentDataContainer data,SkillHotbar.Binding b, WeaponProjection expectedWeapon) {
-        boolean baseValid = b!=null && Objects.equals(typed(data,protectedKey,PersistentDataType.BYTE),(byte)1)
+        boolean baseValid = b!=null && !data.has(physicalOwner) && Objects.equals(typed(data,protectedKey,PersistentDataType.BYTE),(byte)1)
                 && Objects.equals(typed(data,slot,PersistentDataType.INTEGER),b.index())
                 && Objects.equals(typed(data,owner,PersistentDataType.STRING),b.owner().toString())
                 && Objects.equals(typed(data,issuance,PersistentDataType.STRING),b.issuance().toString())
