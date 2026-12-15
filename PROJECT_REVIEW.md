@@ -1,3 +1,5 @@
+> [FQ · Hồi bốn tài nguyên trên Paper](SCALE_04B_PROGRESS.md) · 1.098 tick · Cờ giao tranh khi dùng kỹ năng còn lệch · RELEASE HOLD
+
 > [FO/FP · Hồi STA sau né đã kiểm trên Paper](SCALE_04B_PROGRESS.md) · 1.233/1.233 offline · Mặc định tắt · RELEASE HOLD
 
 > [FN · Hồi tài nguyên](SCALE_04B_PROGRESS.md) · 1.224/1.224 offline · Chỉ kiểm bộ tính, chưa bật trên Paper · RELEASE HOLD

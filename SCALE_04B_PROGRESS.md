@@ -10,6 +10,24 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FQ · Bốn tài nguyên của Vanguard trên Paper
+
+**Đạt trong mẫu hồi tài nguyên, còn lệch cờ giao tranh.** Cùng JAR FO và bản remap FP. Một client Minecraft 1.21.4 thật trên localhost, Paper 232, SQLite V4 mới sao chép. Plugin QA chỉ đọc, ghi 1.098 tick liên tiếp (177–1274). Dùng lệnh damage với nguồn mob_attack từ golem đứng yên, sau đó người chơi né, dùng Iron Wall rồi Heavy Strike. Không đo AI hay sát thương gây ra bởi Heavy Strike.
+
+| Sự kiện | Mức trừ | Giây đến lần cộng đầu | Tốc độ quan sát mỗi giây |
+|---|---:|---:|---:|
+| Nhận đòn · HP | 17,324 | 6,018 | 16,436 sau giao tranh |
+| Nhận đòn · Poise | 24 | 4,015 | 21,850 trong giao tranh |
+| Né · STA | 25 | 1,266 | 11,150 trong giao tranh |
+| [Iron Wall](review/scale-04b/fq-wall.png) · MP | 22 | 2,513 | [1,950 ban đầu](review/scale-04b/fq-mana.png), sau đó 5,400 |
+| [Heavy Strike](review/scale-04b/fq-strike.png) · STA | 26 | 1,127 | 11,150 |
+
+Độ trễ tính từ lúc trừ, gồm cả 0,55 giây thi triển Heavy Strike theo cấu hình. Chưa đo riêng thời điểm quyết toán. Tốc độ lấy chênh lệch giữa các lần cộng, bỏ lần chạm trần. HP giữ nguyên trong cả 120 mẫu có cờ giao tranh (524–643). Khi chỉ thi triển hai kỹ năng, bộ hồi áp dụng nhịp giao tranh nhưng CombatLife.tagged vẫn false. Ảnh HUD có thể ưu tiên cooldown nên dùng trực tiếp cờ Core để kết luận.
+
+[Chỉ số và hash](review/scale-04b/fq.json) · [Dòng thời gian](review/scale-04b/fq.tsv) · [Ảnh đầy bốn thanh](review/scale-04b/fq-full.png). TSV gồm tick, nano giây tương đối, loại sự kiện. Với sample, cột sau là đời nhân vật, phiên, sống, chờ xác minh, giao tranh và từng cặp hiện tại/tối đa HP, MP, STA, Poise. Với consume/restore là loại, lượng, số dư. Với hit là HP trừ, Poise trừ, trúng đích.
+
+Sau thoát sạch, SQLite lưu HP 547,844, MP 90, STA 126, Poise 182,058. Ngoài các giá trị hồi, chỉ đổi thời điểm cập nhật hồ sơ và tài nguyên. Hai túi NBT khớp trước và sau. Phiên này không kiểm reconnect giữa nhịp, Poise vỡ hoặc tải đông người.
+
 ## FP · Hồi STA sau né ngoài giao tranh trên Paper
 
 **PASS trong mẫu một người chơi.** [Bằng chứng và SHA-256](review/scale-04b/fp.json) cho mã `4c15d02`. Đối chiếu 390 đầu vào với Git, 458 lớp plugin với bản hồi quy FO. Paper 232 trên localhost, client Minecraft 1.21.4 từ cache, không dùng pack riêng. Chỉ bật hồi trong sandbox. Nhân vật Drakari đời 2 chưa có lớp, dùng phím F ba lần riêng biệt.

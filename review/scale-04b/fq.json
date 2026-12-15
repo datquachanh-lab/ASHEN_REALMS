@@ -1,0 +1,91 @@
+{
+  "stage": "FQ",
+  "source": "4c15d0241bf11383685e99bc2388dd46b5864bff",
+  "jar": "7E854AC39C17A4BDDE56129A7597C37548243E387FFF1714F39060B5C28896F8",
+  "remap": "9C08B1FE6713263F76FAD39D0C961299A49078155FB33A2912A27D5BB19D7C59",
+  "observer": {
+    "jar": "0B888F50D777C8D8C770F4794F9F3AD6AC6B6A29193C4F258EAA033821775343",
+    "source": "3185C2417A39AF6D9D0712205BDCBAC3BB6CB09521B2E7AA33E2D0F40D0D44A3"
+  },
+  "samples": 1098,
+  "server_log_sha256": "BDA684B8E9D37CC404487F0ACBC61FA4FB2E84B3EAA81EE3332227CA3770374D",
+  "ticks": [
+    177,
+    1274
+  ],
+  "combat_tag_ticks": [
+    524,
+    643
+  ],
+  "generation": 1,
+  "epoch": 1,
+  "metrics": [
+    {
+      "pool": "HP",
+      "cost": 17.323516673884797,
+      "tick": 523,
+      "first_tick": 644,
+      "delay_s": 6.01752,
+      "last_tick": 666,
+      "final": 547.844,
+      "rate": 16.4359
+    },
+    {
+      "pool": "POISE",
+      "cost": 24.0,
+      "tick": 523,
+      "first_tick": 604,
+      "delay_s": 4.01537,
+      "last_tick": 626,
+      "final": 182.058,
+      "rate": 21.8495
+    },
+    {
+      "pool": "STA",
+      "cost": 25.0,
+      "tick": 541,
+      "first_tick": 567,
+      "delay_s": 1.26562,
+      "last_tick": 611,
+      "final": 126.0,
+      "rate": 11.1503
+    },
+    {
+      "pool": "MP",
+      "cost": 22.0,
+      "tick": 732,
+      "first_tick": 783,
+      "delay_s": 2.51259,
+      "last_tick": 910,
+      "final": 90.0,
+      "early": 1.9500869240022651,
+      "late": 5.400019699848593
+    },
+    {
+      "pool": "STA",
+      "cost": 26.0,
+      "tick": 1147,
+      "first_tick": 1170,
+      "delay_s": 1.12677,
+      "last_tick": 1216,
+      "final": 126.0,
+      "rate": 11.1502
+    }
+  ],
+  "images": {
+    "fq-wall.png": "FF6ADC7B824AF8E2311A21724058A8F7F4587E8BD602944C784E485A0084ACC9",
+    "fq-mana.png": "04A419BC87E5090CD1E1D936B74ACFA1F1577AADAD81A063CF397EB88704F9E4",
+    "fq-strike.png": "5896B78A4EDACEDA2DC1FC04CD2510DBA8A6E6A4A751F3DD87688B79C7CAE63D",
+    "fq-full.png": "3B34A1000A069F9ED01E58DE59E9B28B795B43B354AF667C8359EC405E06AB22"
+  },
+  "scope": "Paper 232, local offline client, Vanguard, controlled mob_attack via damage command, F, Iron Wall and Heavy Strike",
+  "result": "PASS_RESOURCE_SAMPLE_ONLY",
+  "open": "CombatLife tag stayed false on skill-only casts while recovery used combat rates",
+  "sqlite_v4": "full pools, other changes only player and resource timestamps",
+  "inventory": "both inventories match baseline after shutdown",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "release": "HOLD"
+}
