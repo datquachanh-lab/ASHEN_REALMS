@@ -318,8 +318,7 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
         if (t.kind()==TargetKind.BOSS) sink.bossControl(c,t,effect,poise(c));
         else {
             // The target owns its WP04 DR history. Track the duration actually accepted for FIFO cleanse.
-            double accepted=sink.control(c,t,effect,magnitude,seconds);
-            if (accepted>0) effects.buff(key(c,t.id(),Kind.MARK,"control-"+effect.name()),magnitude,accepted,true);
+            sink.trackedControl(c,t,effect,magnitude,seconds,effects);
         }
     }
     private void debuff(Cast c,Target t,String name,Effect effect,double magnitude,double seconds) {

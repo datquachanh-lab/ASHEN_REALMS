@@ -69,6 +69,12 @@ public final class SkillPorts {
         HitReport hit(Impact impact);
         /** Return accepted duration after the target's WP04 CC tiers and immunity. */
         double control(Cast cast, Target target, Effect control, double amount, double requestedSeconds);
+        default void trackedControl(Cast c, Target t, Effect effect, double amount, double seconds,
+                                    ActiveEffectRegistry effects) {
+            double accepted = control(c, t, effect, amount, seconds);
+            if (accepted > 0) effects.buff(ActiveEffectRegistry.key(c, t.id(), ActiveEffectRegistry.Kind.MARK,
+                    "control-" + effect.name()), amount, accepted, true);
+        }
         /** Translate this CC intent through the target's WP04 Boss Poise policy. */
         void bossControl(Cast cast, Target target, Effect control, double skillPoise);
         void cleanse(Cast cast, UUID target, List<String> oldestFirst);

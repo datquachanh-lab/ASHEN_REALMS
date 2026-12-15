@@ -248,6 +248,25 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
         return switch(effect) { case KNOCKBACK -> CcInput.Kind.KNOCKBACK; case ROOT -> CcInput.Kind.ROOT;
             case SLOW -> CcInput.Kind.SLOW; default -> CcInput.Kind.HARD_CC; };
     }
+    @Override public void trackedControl(Cast c, Target target, Effect effect, double amount, double seconds,
+                                         ActiveEffectRegistry effects) {
+        if (effect != Effect.STUN || target.kind() != TargetKind.PLAYER) {
+            Sink.super.trackedControl(c, target, effect, amount, seconds, effects);
+            return;
+        }
+        if (!(recipient(c, target.id()) instanceof PlayerTarget player)) return;
+        Life receiver = lifeOf(target.id());
+        if (receiver == null || !receiver.session().equals(player.session())) return;
+        var input = new CcInput(CcInput.Kind.HARD_CC, Math.max(1, ActiveEffectRegistry.nanos(seconds)),
+                false, 0, c.skill().poisePerHit(c.actor().level()));
+        var deadline = life.acceptSkillStun(player.session(), input);
+        if (deadline == null) return;
+        var key = ActiveEffectRegistry.key(c, target.id(), ActiveEffectRegistry.Kind.MARK, "control-STUN");
+        effects.putBuff(key, amount, deadline.startedAt() + deadline.durationNanos(), true);
+        life.syncSkillStun(player.session(), effects.remainingStun(receiver));
+        scene.effect(c, target.id(), effect, amount, deadline.durationNanos()/1e9);
+    }
+
     public double control(Cast c,Target target,Effect effect,double amount,double seconds) {
         CombatTarget t=recipient(c,target.id()); if (t==null) return 0;
         var input=new CcInput(cc(effect),Math.max(1,ActiveEffectRegistry.nanos(seconds)),t.kind()==TargetKind.BOSS,
@@ -278,7 +297,14 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
         }
     }
     public void cleanse(Cast c,UUID target,List<String> removed) {
-        if (recipient(c,target)!=null) scene.cleanse(c,target,List.copyOf(removed));
+        CombatTarget recipient = recipient(c, target);
+        if (recipient == null) return;
+        if (recipient instanceof PlayerTarget player && removed.contains("control-STUN")) {
+            Life receiver = lifeOf(target);
+            if (receiver != null && receiver.session().equals(player.session()))
+                life.syncSkillStun(player.session(), casts.executor().effects().remainingStun(receiver));
+        }
+        scene.cleanse(c,target,List.copyOf(removed));
     }
     public void advance() {
         life.shields().sweepExpired(life.clock.monotonicNanos()); casts.advance();

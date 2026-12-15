@@ -4,6 +4,14 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
+## Cập nhật BK–BM · Đồng bộ hạn STUN và Purifying Wave
+
+- [8 ca mới](src/test/java/com/ashenrealms/rpg/skills/StunBoundaryTest.java). Trước sửa 3/4 ca đầu thất bại. Sau sửa 18/18 tập trung, 1.043/1.043 hồi quy trên mã chia sẻ, 0 lỗi và 0 bỏ qua. Tiếp tục loại fixture DB riêng.
+- CombatSkillBridge ghi dấu theo hạn được chấp nhận trước callback. Khi giải trừ FIFO, CombatLife và CcDrTracker tính lại khóa, giữ nguyên lịch sử giảm thời lượng, root và khống chế độc lập. Kiểm thêm việc tràn đồng hồ nanosecond.
+- Paper BM hai client. Tick 359 sau A thoát còn 953,5977 ms, tick 362 còn 835,264 ms. Tick 370 B đã dùng 22 MP và được miễn khống chế. Dấu, bộ đếm và số liệu HUD cùng về 0 trước hạn, khóa né được gỡ. Khớp ở cả 8 mẫu. Deadline tính từ thời gian còn lại. Hai client và Paper thoát mã 0, sáu stack RPG giữ nguyên.
+- JAR BL thử cục bộ, 439 lớp trùng hồi quy. SHA-256 `061E72F4F792C70F81CF9240DF4EEE6C2AAD920564108BAF745B83A7F4428BA4`.
+- CC-04 vẫn PARTIAL. Chưa đo đăng nhập lại trong hạn, nguồn chết, Heavy Strike, thao tác di chuyển thực hoặc HUD trực tiếp. Không suy từ tám mẫu thành bằng chứng mọi thời điểm.
+
 ## Tiến độ và phạm vi
 
 - 04A đã được Owner nghiệm thu sandbox có ngoại lệ. Nhánh nâng cấp thất bại có commit chỉ đạt offline. Kiểm thử Paper tự nhiên đã nâng cấp thành công.
@@ -11,16 +19,16 @@ Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và
 - Trong ma trận kỹ năng có **29 PASS trong mẫu và 9 PARTIAL** tổng hợp qua nhiều phiên. Không phải 38 ca đều chạy trên JAR mới. Giữ nguyên các ngoại lệ của 04A và các giới hạn của từng hàng.
 - Vanilla-first, Resource Pack tùy chọn. Không tích hợp Split01 hay BetterModel Player Disguise.
 
-## Thay đổi cần review
+## Lịch sử BH–BI
 
-Xem [ActiveEffectRegistry](src/main/java/com/ashenrealms/rpg/skills/ActiveEffectRegistry.java) và [StunOwnerTest](src/test/java/com/ashenrealms/rpg/skills/StunOwnerTest.java). Commit cuối tách riêng bản sửa và báo cáo để tiện so sánh.
+Xem [ActiveEffectRegistry](src/main/java/com/ashenrealms/rpg/skills/ActiveEffectRegistry.java) và [StunOwnerTest](src/test/java/com/ashenrealms/rpg/skills/StunOwnerTest.java). Mốc 4545fd7.
 
 Khi Vanguard A thoát sau Shield Bash, B vẫn online. Trước sửa, dấu STUN mất ngay nhưng bộ đếm của B còn 962 ms. Bản sửa giữ dấu STUN đã trúng theo phiên đích người chơi và giữ nguyên hạn. Khóa nguồn phân biệt các dấu đồng thời. Không giữ DOT, callback hay buff khác. Mục tiêu rời phiên vẫn dọn dấu. Không đổi công thức, schema hoặc dữ liệu lịch sử.
 
 | Bằng chứng | Kết quả |
 |---|---|
 | Offline trước và sau sửa | 2/6 → 6/6. Hồi quy riêng 1.036/1.036 |
-| Mã trên nhánh này | 1.035/1.035, 0 lỗi, 0 bỏ qua. Loại FixtureYTest cùng DB và inventory riêng. 439 lớp Core khớp |
+| Mã tại 4545fd7 | 1.035/1.035, 0 lỗi, 0 bỏ qua. Loại FixtureYTest cùng DB và inventory riêng. 439 lớp Core khớp |
 | Paper BI hai client loopback | Sau A thoát, tick 384 và 394 cả stunned và immobilized còn true. Tick 419 cả hai false. Sáu stack RPG nguyên vẹn. Hai client và server thoát 0 |
 | JAR BH thử cục bộ | SHA-256 `75429FBF065DB82DE4B257E966562380774FD9E90CB877DC90882C37A63A6C28` |
 

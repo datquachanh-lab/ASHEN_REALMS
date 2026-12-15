@@ -168,6 +168,18 @@ public final class CombatLife {
     }
 
     public boolean castLocked(SessionKey key) { return current(key) && active(states.get(key.uuid()).cast); }
+    public CombatClock.Deadline acceptSkillStun(SessionKey key, CcInput input) {
+        if (input.kind() != CcInput.Kind.HARD_CC) throw new IllegalArgumentException("Expected hard CC");
+        if (!alive(key)) return null;
+        long now = clock.monotonicNanos();
+        long duration = cc.applySkillStun(key, input, now).effectiveDuration();
+        return duration > 0 ? new CombatClock.Deadline(now, duration) : null;
+    }
+
+    public void syncSkillStun(SessionKey key, CombatClock.Deadline remaining) {
+        if (alive(key)) states.get(key.uuid()).immobilized = cc.replaceSkillStun(key, remaining, clock.monotonicNanos());
+    }
+
     public CcResult applyControl(SessionKey key, CcInput input) {
         if (!alive(key)) return new CcResult(0, false, 0);
         long now = clock.monotonicNanos();

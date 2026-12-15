@@ -27,6 +27,10 @@ public final class ActiveEffectRegistry {
     public static Key key(Cast c, UUID target, Kind kind, String name) { return new Key(c.life(), target, kind, name); }
 
     public void buff(Key key, double amount, double seconds, boolean cleanseable) {
+        putBuff(key, amount, clock.monotonicNanos() + nanos(seconds), cleanseable);
+    }
+
+    void putBuff(Key key, double amount, long ends, boolean cleanseable) {
         if (cleanseable && strongest(key.target(), "cleanse-immunity") > 0) return;
         Entry entry = new Entry();
         entry.recipientLife = world.lifeOf(key.target());
@@ -38,10 +42,19 @@ public final class ActiveEffectRegistry {
             entry.recipientOwned = true;
         }
         entry.value = amount;
-        entry.ends = clock.monotonicNanos() + nanos(seconds);
+        entry.ends = ends;
         entry.cleanseable = cleanseable;
         entries.remove(key);
         entries.put(key, entry);
+    }
+
+    CombatClock.Deadline remainingStun(Life target) {
+        long now = clock.monotonicNanos();
+        long left = 0;
+        for (Entry e : entries.values()) {
+            if (e.recipientOwned && target.equals(e.recipientLife)) left = Math.max(left, e.ends - now);
+        }
+        return left > 0 ? new CombatClock.Deadline(now, left) : null;
     }
 
     public double value(Key key) {
