@@ -10,6 +10,15 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FM · Hoàn thành Valthera và mở lại menu chọn lớp
+
+**Đạt trên một client Minecraft 1.21.4 thật, Paper 232 localhost offline.** Bật bài tập riêng trong sandbox. [Bản ghi và SHA-256](review/scale-04b/fm.json) cho bản FL `bed7d79` đã đối chiếu 385 đầu vào và 451 lớp với lượt hồi quy. Giữ mặc định tắt.
+
+- Nhân vật Drakari đời 2 chưa chọn lớp. Kiểm bằng lệnh quản trị mở menu, bị từ chối cả trước và sau khi đánh trúng golem thử (100 → 87,5 HP). Né bằng F đưa STA từ 110 xuống 85. [Thông báo hoàn thành](review/scale-04b/fm-complete.png) xuất hiện sau lần né. Không đặt cờ bằng lệnh quản trị.
+- Người chơi gọi `/ashen class` [trước](review/scale-04b/fm-class.png) và [sau restart](review/scale-04b/fm-rejoin.png). Cả hai ảnh có bốn lựa chọn. Chưa chọn lớp. SQLite V4 giữ một mục `floor_01_tutorial`, cờ hoàn thành và 85 STA. Sáu instance RPG, năm dòng trang bị, 25 giao dịch và sáu stack RPG trong playerdata đều khớp ban đầu.
+- **Chênh lệch Vanilla** sau khi vào lại có thêm bốn thỏi sắt ở ô 9 theo NBT. Log ghi dọn golem trước shutdown rồi nhận Acquire Hardware khi vào lại. Chưa truy được nguồn từng thỏi. Không kết luận toàn bộ túi bất biến. Ảnh 960×600 có chữ chat cũ chồng thanh tài nguyên.
+- Ba lượt Paper đều thoát mã 0. Lượt giữa dừng trước đăng nhập do công cụ đọc nhầm log cũ, DB và playerdata giữ nguyên từng byte. Lượt cuối chờ log riêng. Hai lượt client thoát mã 0. Không kiểm xác thực online, tải nhiều người hoặc production.
+
 ## FL · Bài tập Valthera thử nghiệm, mặc định tắt
 
 Blueprint quy định phải hoàn thành hướng dẫn Tầng 1 trước khi chọn Class. Hai thao tác dưới đây là đề xuất thử nghiệm. Chỉ bật `progression.valthera-training` trong bản sao thử. Giữ nguyên quy tắc chọn Class, chi phí né, sát thương, phần thưởng và SQLite V4.
