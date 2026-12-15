@@ -2,7 +2,7 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
-Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **33 PASS và 5 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
+Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **34 PASS và 4 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
 
 ## Kết quả mới
 
@@ -72,7 +72,25 @@ SHA-256 của hashes.json cục bộ, EQ rồi ER
     721B7CC6428BFBC0B69DA1F18F89165861AF809CFC051B7B039346DEE49A3E94
     31989AB6FD9D7EA31865577ABAE1E38419E2C382350CC5920F1D83E4C76B1543
 
-## ADM-01 · Bảy ô kỹ năng trước khi xác minh trang bị
+## ET · ADM-01 đạt trong phạm vi PENDING
+
+**PASS theo mẫu ET và EP.** Một client Minecraft 1.21.4 thật trên Paper 232, DX. Công cụ QA đặt tác vụ chờ tối đa 95 giây trong hàng đợi DB của sandbox trước khi nạp hồ sơ. Không giữ khóa kết nối, không sửa deadline hoặc kết quả xác minh. Bảy ô dùng biểu tượng từ bản lưu cũ nguyên trạng. Golem bật AI, tốc độ đi đặt bằng 0 để giữ đích trong tầm.
+
+| Ô | Kỹ năng | Tick nhận phím | Tick kiểm lại |
+|---|---|---:|---:|
+| 1 | Basic Vanguard | 479 | 484 |
+| 2 | Shield Bash | 573 | 578 |
+| 3 | Heavy Strike | 649 | 654 |
+| 4 | Iron Wall | 727 | 732 |
+| 5 | Counter Stance | 854 | 859 |
+| 6 | Human Resolve | 978 | 983 |
+| 7 | Unbreakable | 1054 | 1059 |
+
+- Công cụ chọn ô. Computer Use nhấn J một lần và K sáu lần. Paper chặn một đòn cận chiến và ba sự kiện cho mỗi lần nhấn K (AT, ENTITY, RIGHT_CLICK_AIR). Tổng cộng 19 sự kiện từ bảy thao tác. Cả lúc nhận và sau năm tick, chưa có tài nguyên được kích hoạt, giữ chỗ, vận chiêu, hồi chiêu, hiệu ứng, khiên hay hit. Không thấy đổi mục tiêu. Golem giữ 250 HP.
+- Tick 1059, Paper chặn phóng bóng tuyết qua API, rồi công cụ giải phóng hàng đợi. Tick 1060 có phiếu xác minh, tick 1063 sẵn sàng. Các lần nhấn thật thuộc LOADING. EP kiểm thêm TICKET qua API. Không suy ra đã giữ phiếu quá 200 tick.
+- Paper và client thoát mã 0. Sáu stack thật nguyên vẹn. SQLite V4 toàn vẹn, chỉ players.updated_at thay đổi. SHA-256 bảng kiểm chứng ET `AD1C4982DF49AD0A63BA64B102A0AE309482EAE2C49EE7AA6F4AEAF5CF10B584`.
+
+## EP · Bảy ô kỹ năng trước khi xác minh trang bị
 
 Một client Minecraft 1.21.4 thật đăng nhập Paper 232 với DX. Bản sao dùng nguyên tệp người chơi lưu trước đó, gồm bảy biểu tượng của phiên cũ và sáu vật phẩm thật khớp bản hiện hành. Không sửa PDC. Công cụ EP chuyển ô, phát PlayerInteractEvent qua Bukkit, gọi Player.attack và Player.launchProjectile với bóng tuyết. Không thay đổi thời gian chờ.
 
@@ -84,7 +102,7 @@ Một client Minecraft 1.21.4 thật đăng nhập Paper 232 với DX. Bản sao
 
 Ở mỗi mốc chờ, kiểm trước và sau từng thao tác. Không có tài nguyên được kích hoạt, giữ chỗ, vận chiêu, hồi chiêu, hiệu ứng bản thân, khiên hoặc hit. Cả hai quả bóng đều không hợp lệ ngay sau khi Paper hủy. Golem tắt AI, không nhận mục tiêu. Chưa đo độc lập hiệu ứng khiêu khích trên AI đang chạy. Không suy ra chi phí bằng cách so số dư trước và sau khi đăng nhập.
 
-**PARTIAL** · Chưa có nhấp từ client trong cửa sổ chờ. Paper và client thoát mã 0. SQLite V4 toàn vẹn, mọi bảng ngoài hồ sơ và tài nguyên không đổi, đủ sáu stack thật, không lưu biểu tượng tạm sau thoát. SHA-256 bảng kiểm chứng EP `9E7566CB0BE2884D4CB07972999102AE125F1A14486C47B84322CBF18FAA8754`.
+**Trước ET** · EP chỉ thử qua API. Paper và client thoát mã 0. SQLite V4 toàn vẹn, mọi bảng ngoài hồ sơ và tài nguyên không đổi, đủ sáu stack thật, không lưu biểu tượng tạm sau thoát. SHA-256 bảng kiểm chứng EP `9E7566CB0BE2884D4CB07972999102AE125F1A14486C47B84322CBF18FAA8754`.
 
 ## DMG-05 · Đánh thường Vanguard trên DX
 
@@ -145,7 +163,7 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 |---|---|---|
 | 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
 | 2 | CC-03 | Đòn trúng đúng hạn miễn trên Paper. EK và EL đã tách di chuyển, AI và phát phép |
-| 3 | ADM-01, ADM-03 | Nhấp thật khi chưa sẵn sàng, callback cũ khi đổi phiên giữa lúc vận chiêu |
+| 3 | ADM-03 | Callback cũ khi đổi phiên giữa lúc vận chiêu |
 | 4 | DMG-05 | Giữ phím đánh liên tục và phân biệt quét tự nhiên với sự kiện thử |
 
 Trước tích hợp, cần rà tương thích của bên gọi ngoài dự án do đổi tên hai phương thức công khai trong CombatLife. Giữ kết quả SCALE-04A ở mức sandbox có ngoại lệ. Chưa có bằng chứng xác thực online, tải 100 người, an toàn với mọi điểm crash hay giao vật phẩm đúng một lần. Không triển khai production hoặc chuyển đổi DB thật.
