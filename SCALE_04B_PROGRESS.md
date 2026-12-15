@@ -2,7 +2,7 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
-Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **34 PASS và 4 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
+Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **35 PASS và 3 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
 
 ## Kết quả mới
 
@@ -124,13 +124,33 @@ SHA-256 của hashes.json cục bộ, theo thứ tự EM, EN, EO
     4A9DA852ADDCB35BC2D46EDA1A995484B01FE8251AF25E4C088B9A506F402CC0
     5CDFFF0484B58243D641191FC00BA67B93077E41C999DB4E3A6C9BD965D0C17A
 
-## CC-03 · Hai người dùng Shield Bash trên DX
+## EU · CC-03 đạt trong phạm vi quan sát thời hạn
+
+**PASS theo ma trận 28, kết hợp EK, EL và EU.** Yêu cầu gốc là quan sát trước, đúng và sau hạn, nhiều nguồn trong 12 giây, tách di chuyển, AI và phát phép. Báo cáo trước còn đặt thêm mục tiêu đánh trúng đúng nano giây hết miễn. Mục tiêu bổ sung này vẫn chưa được xác minh trên Paper.
+
+EU dùng hai client thật trên Paper 232 với DX. Công cụ gọi PaperSkills.input để hai Vanguard luân phiên Shield Bash cùng golem. Bốn lần đầu cách nhau tổng cộng 10,223 giây. Không đặt lại hồi chiêu hoặc thay đồng hồ. Mỗi lần tiêu 18 STA. Năm lần dùng có năm mã riêng.
+
+| Lượt | Hiệu lực | Mẫu trước (ns) | Đúng hạn (ns) | Mẫu sau (ns) | Số lần chặn / cho đi |
+|---|---|---:|---:|---:|---:|
+| A | Choáng 1,2 giây | −100 | 0 | +200 | 24 / 3 |
+| B | Choáng 0,6 giây | −100 | 0 | +100 | 10 / 108 |
+| A | Choáng 0,3 giây | −100 | 0 | +31.700 | 4 / 25 |
+| B | Không choáng, miễn 3 giây | −100 | 0 | +400 | 0 / 109 |
+| A | Choáng 1,2 giây | −100 | 0 | +100 | 22 / 13 |
+
+- Luồng chính lấy đối tượng CombatClock.Deadline bất biến từ trạng thái golem. Luồng đo riêng dùng System.nanoTime thực tế làm đối số cho isActiveAt. Cả năm bộ ba đều là còn hiệu lực → hết → hết. Mốc 0 nghĩa là đồng hồ trả về đúng thời điểm bắt đầu cộng thời lượng. Không gán thời gian tính sẵn cho phép đo.
+- Mẫu cuối tick thông thường quanh hạn miễn cách −50,1079 ms và +0,6932 ms. Không suy ra Paper xử lý chuyển động ở độ chính xác nano giây. Cả 318 cặp sự kiện di chuyển khớp trạng thái, AI bật. EK kiểm riêng ngắt phép. Bốn tick trước va chạm đầu chưa có trạng thái mục tiêu, được giữ riêng khi kiểm log.
+- Paper và hai client dừng mã 0. Không đổi sáu stack thật, trang bị hay lịch sử giao dịch. SQLite V4 toàn vẹn. SHA-256 bảng kiểm chứng EU `868BBA8E3CB66C4337E649B347EECDA646E340682C06A4AD1AB623860C3CDD0C`.
+
+[Chi tiết năm lần đo và số sự kiện](review/scale-04b/dx/eu.json)
+
+## EK và EL · Hai người dùng Shield Bash trên DX
 
 Hai client thật kết nối Paper 232. Công cụ thử gọi PaperSkills.input cho hai Vanguard, không đo thao tác phím. Đấu trường Normal tắt spawn tự nhiên. SQLite V4 và sáu stack thật được đối chiếu sau khi dừng sạch.
 
 - EK · Đối chứng tạo ba Vex. Khi A ngắt phép, choáng 0,6 giây đã hết lúc nhận sự kiện SUMMON_VEX nhưng phép vẫn bị hủy. Không sinh Vex, chỉ A nhận một Resolve. Trên mục tiêu đứng yên, bốn lượt B/A/B/A giảm Poise từ 250 xuống 110.
 - EL · Trên cùng golem có AI và đường đi, A/B/A/B/A gây choáng 1,2 → 0,6 → 0,3 → 0 → 1,2 giây. 60/60 sự kiện di chuyển trong hạn bị hủy, 258/258 ngoài hạn được đi. Mỗi lần tốn 18 STA. Có đường đi ngay cả lúc danh sách goal rỗng nên dùng trạng thái đường đi và sự kiện di chuyển để đối chiếu.
-- **PARTIAL** · Mốc gần nhất trước và sau khi hết miễn là −49,6615 ms và +0,6124 ms. Chỉ bộ kiểm ngoại tuyến TwoSourceBoundaryABTest (7/7, nằm trong 1.177) đo đúng hạn và ±1 ns. Không kết luận toàn bộ AI ngừng hoạt động.
+- **Trước EU** · Mốc gần nhất trước và sau khi hết miễn là −49,6615 ms và +0,6124 ms. Chỉ bộ kiểm ngoại tuyến TwoSourceBoundaryABTest (7/7, nằm trong 1.177) đo đúng hạn và ±1 ns. Không kết luận toàn bộ AI ngừng hoạt động.
 
 SHA-256 của hai bảng kiểm chứng cục bộ hashes.json, EK rồi EL
 
@@ -162,9 +182,8 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 | Ưu tiên | Ca | Bằng chứng cần thêm |
 |---|---|---|
 | 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
-| 2 | CC-03 | Đòn trúng đúng hạn miễn trên Paper. EK và EL đã tách di chuyển, AI và phát phép |
-| 3 | ADM-03 | Callback cũ khi đổi phiên giữa lúc vận chiêu |
-| 4 | DMG-05 | Giữ phím đánh liên tục và phân biệt quét tự nhiên với sự kiện thử |
+| 2 | ADM-03 | Callback cũ khi đổi phiên giữa lúc vận chiêu |
+| 3 | DMG-05 | Giữ phím đánh liên tục và phân biệt quét tự nhiên với sự kiện thử |
 
 Trước tích hợp, cần rà tương thích của bên gọi ngoài dự án do đổi tên hai phương thức công khai trong CombatLife. Giữ kết quả SCALE-04A ở mức sandbox có ngoại lệ. Chưa có bằng chứng xác thực online, tải 100 người, an toàn với mọi điểm crash hay giao vật phẩm đúng một lần. Không triển khai production hoặc chuyển đổi DB thật.
 
