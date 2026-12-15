@@ -37,6 +37,20 @@ Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình
 
 EJ đo DEF 57,81 và giáp đích 0. Mỗi đích mất 25,675125 HP theo HitReport, 35 Poise và nhận hạn choáng 1,2 giây. Tick 270 Resolve bằng 0, tick 280 sự kiện chuyển từ chưa hủy sang đã hủy, tick 281 Resolve bằng 1. STA 120 → 102. Cả hai lượt bảo toàn sáu stack thật, trang bị, đời nhân vật và lịch sử giao dịch. Không kiểm phím người chơi hay mọi phép khác. [Mốc quan sát và mã băm EI–EJ](review/scale-04b/dx/ei-ej.json).
 
+## ADM-01 · Bảy ô kỹ năng trước khi xác minh trang bị
+
+Một client Minecraft 1.21.4 thật đăng nhập Paper 232 với DX. Bản sao dùng nguyên tệp người chơi lưu trước đó, gồm bảy biểu tượng của phiên cũ và sáu vật phẩm thật khớp bản hiện hành. Không sửa PDC. Công cụ EP chuyển ô, phát PlayerInteractEvent qua Bukkit, gọi Player.attack và Player.launchProjectile với bóng tuyết. Không thay đổi thời gian chờ.
+
+| Tick | Trạng thái | Kết quả |
+|---|---|---|
+| 167 | LOADING, chưa có phiếu xác minh | Từ chối cả 7 ô, hủy đòn cận chiến và lần phóng đạn |
+| 168 | TICKET, đã có phiếu, tiếp tục chờ | Từ chối cả 7 ô, hủy đòn cận chiến và lần phóng đạn |
+| 183 | READY | Không còn biểu tượng phiên cũ. HP 345,95, MP 90, STA 120. Golem giữ 250 HP |
+
+Ở mỗi mốc chờ, kiểm trước và sau từng thao tác. Không có tài nguyên được kích hoạt, giữ chỗ, vận chiêu, hồi chiêu, hiệu ứng bản thân, khiên hoặc hit. Cả hai quả bóng đều không hợp lệ ngay sau khi Paper hủy. Golem tắt AI, không nhận mục tiêu. Chưa đo độc lập hiệu ứng khiêu khích trên AI đang chạy. Không suy ra chi phí bằng cách so số dư trước và sau khi đăng nhập.
+
+**PARTIAL** · Chưa có nhấp từ client trong cửa sổ chờ. Paper và client thoát mã 0. SQLite V4 toàn vẹn, mọi bảng ngoài hồ sơ và tài nguyên không đổi, đủ sáu stack thật, không lưu biểu tượng tạm sau thoát. SHA-256 bảng kiểm chứng EP `9E7566CB0BE2884D4CB07972999102AE125F1A14486C47B84322CBF18FAA8754`.
+
 ## DMG-05 · Đánh thường Vanguard trên DX
 
 Paper 232, Minecraft 1.21.4, một client thật, ba golem trước mặt và một phía sau. Mỗi lượt dùng bản sao riêng.

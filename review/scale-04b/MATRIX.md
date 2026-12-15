@@ -36,7 +36,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |RES-03|PASS|44|47. Hai mẫu input, chỉ một lượt thu.|
 |RES-04|PASS|49|50. Mốc hồi quan sát được. Biên 1 ns chỉ offline.|
 |RES-05|PASS|44|48. Hai chiều đổi ô và tick kết thúc.|
-|ADM-01|PARTIAL|X tĩnh|BA. Đủ 7 ô cũ trong LOADING và TICKET, gọi hàm input trên Paper. Thiếu click thật, đích và đo sát thương trực tiếp trong cùng mẫu.|
+|ADM-01|PARTIAL|X tĩnh|BA. Đủ 7 ô cũ trong LOADING và TICKET, gọi hàm input trên Paper. [DX EP](../../SCALE_04B_PROGRESS.md) chặn 14 lượt qua Bukkit và đo HP đích thật, melee và projectile. Thiếu nhấp từ client khi chờ và AI đang chạy.|
 |ADM-02|PASS|X|BR và BS. 7 ô sau READY, tay phụ trống, đảo nút, ngoài managed và ashen.safe qua sự kiện Paper.|
 |ADM-03|PARTIAL|44, BT|46. Quit trong windup, hoàn STA. Không thấy callback muộn qua epoch trên Paper.|
 |ADM-04|PARTIAL|AO (CD), EA|AZ, EB từ chối bảy biểu tượng cũ và EB từ chối kiếm sai đời trên Player mô phỏng. Thiếu bằng chứng cast và quyền trang bị qua client thật.|
