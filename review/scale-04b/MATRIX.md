@@ -1,6 +1,6 @@
 # 38 ca kỹ năng · Tổng hợp nhiều phiên sandbox
 
-Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết gốc lưu riêng. CC-04 giữ PARTIAL, xem [kết quả BI và BM](../../SCALE_04B_REVIEW.md).
+Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết gốc lưu riêng. CC-04 giữ PARTIAL, xem [các lượt DX với hai client](../../SCALE_04B_PROGRESS.md) và [kết quả BI và BM](../../SCALE_04B_REVIEW.md).
 
 | Ca | Kết quả | Offline | Phạm vi và giới hạn |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |CC-01|PARTIAL|AB|30,55–56. BZ chặn phát phép Evoker khi choáng. CB xác minh hủy qua tín hiệu thử. Chưa có Bash thực và Resolve trên Paper.|
 |CC-02|PASS|AB, AM|55 và BD. Boss, break và đích miễn STUN riêng. Poise vẫn có thể vỡ.|
 |CC-03|PARTIAL|56,U,AB|56–57. Một nguồn 1,2 → 0,6 → 1,2 s. Y2 và BN đạt đa nguồn và chặn di chuyển. BZ chặn phát phép khi còn choáng. CA. Choáng ngắn hết trước phát phép, 3 Vex. CB hủy khi hết choáng bằng tín hiệu thử. Thiếu đòn đúng hạn miễn và Bash thật.|
-|CC-04|PARTIAL|U,V,BT|57. Caster thoát hai lần. BE–BF. Đích rời dọn cả hai trong tick. BF lệch khi nguồn rời, BI sửa khi nguồn rời, BM đồng bộ và giải trừ trong mẫu. Chưa kiểm đăng nhập lại trong hạn trên Paper.|
+|CC-04|PARTIAL|U,V,BT|EC nguồn rời vẫn khóa di chuyển và né đến hạn. EE phiên mục tiêu mới sau hạn không kế thừa choáng. EH xác nhận HUD thật. Thiếu đăng nhập lại trước hạn và phím thật.|
 |CC-05|PASS|56,U|56. Mob mới cùng vị trí trước hạn cũ. Trùng UUID khác đời chỉ offline.|
 |DEF-01|PASS|W, AJ|B, AH và AI. DR 35%, không shield, target 5,9/6,1 và miễn đẩy solo cấp vận tốc server.|
 |DEF-02|PASS|—|30. Projectile thật, hệ số 0,65.|
@@ -39,7 +39,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |ADM-01|PARTIAL|X tĩnh|BA. Đủ 7 ô cũ trong LOADING và TICKET, gọi hàm input trên Paper. Thiếu click thật, đích và đo sát thương trực tiếp trong cùng mẫu.|
 |ADM-02|PASS|X|BR và BS. 7 ô sau READY, tay phụ trống, đảo nút, ngoài managed và ashen.safe qua sự kiện Paper.|
 |ADM-03|PARTIAL|44, BT|46. Quit trong windup, hoàn STA. Không thấy callback muộn qua epoch trên Paper.|
-|ADM-04|PARTIAL|AO (CD)|AZ. Bảy ô bị từ chối chéo đời trên Paper. Chưa đo quyền cast, custody và Weapon Power với người chơi thật.|
+|ADM-04|PARTIAL|AO (CD), EA|AZ, EB từ chối bảy biểu tượng cũ và EB từ chối kiếm sai đời trên Player mô phỏng. Thiếu bằng chứng cast và quyền trang bị qua client thật.|
 |ADM-05|PASS|—|30. Timeout tự nhiên 201 tick và vào lại, chưa đo liên tục HP.|
 |ADM-06|PASS|AF, BO|BR. Paper cùng phiên, 588 mẫu, trả đồ trên con trỏ và phục hồi một rồi bảy ô. Bảy kỹ năng qua API.|
 

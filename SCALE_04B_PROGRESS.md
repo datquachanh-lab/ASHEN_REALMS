@@ -1,8 +1,8 @@
 # ASHEN REALMS · Báo cáo tiến độ SCALE-04B
 
-**16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mốc gốc `532814d`**
+**16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
-Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Còn thiếu xác nhận với người chơi Minecraft thật. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **31 PASS và 7 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
+Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **31 PASS và 7 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
 
 ## Kết quả mới
 
@@ -29,7 +29,23 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 - Hai tick sau khi trúng, kết thúc phiên nguồn. Dấu vẫn còn, né bị chặn, không tốn STA. Hết hạn thì dấu mất và né tốn 25 STA.
 - Ở mẫu khác, dùng Purifying Wave sau hai tick. Phép tiêu 22 MP, có miễn nhiễm, hết dấu và né tốn 25 STA.
 
-Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. Chưa xác nhận bản DX hủy bước đi qua listener thực tế. Không dùng kết quả này để nâng CC-04. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
+Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
+
+## Hai client thật trên Paper · CC-04 vẫn PARTIAL
+
+[Trích xuất các mốc và mã băm bằng chứng EA–EH](review/scale-04b/dx/ea-eh.json). Cả ba lượt hoàn tất dùng cùng DX, Paper 1.21.4 build 232, client chạy từ cache, xác thực offline trên localhost. Công cụ QA gọi Shield Bash qua PaperSkills.input và chủ động ngắt kết nối. Không đo thời gian người chơi tự bấm phím.
+
+| Lượt | Kết quả quan sát | Giới hạn |
+|---|---|---|
+| EC · nguồn rời | Tick 367 còn 837 ms choáng. Né bị từ chối, STA giữ 110. Tick 368 hủy di chuyển. Tick 394 hết choáng, né thành công và STA còn 85. Tick 395 cho di chuyển. | Hai lần đặt vận tốc 0,21 và ghi PlayerMoveEvent. Né qua CombatLife.dodge. Chưa kiểm phím thật. |
+| EE · mục tiêu rời | Phiên cũ hết hiệu lực trong tick 444. Tick 445 còn gần 972 ms theo hạn cũ nhưng dấu và trạng thái phiên đã được dọn. Vào lại cùng đời nhân vật 2, epoch 2 → 3, không còn khóa. Né và di chuyển thành công. | Đăng nhập lại sau hạn 13,83 giây. Chưa chứng minh tình huống vào trước hạn. |
+| EH · HUD mục tiêu | Bốn ảnh F2 cho thấy trước đòn, STUN 0.7s khi nguồn đã rời, COMBAT 2.0s, rồi không còn hai trạng thái này. Poise 65 → 30, HP hiển thị 250 → 214. | Khung hình và tick lấy mẫu riêng. Không suy sát thương chính xác từ số làm tròn trên HUD. |
+
+Trong từng lượt EC, EE, EH, hai client và Paper thoát mã 0. SQLite V4 toàn vẹn. Sáu vật phẩm thật trong playerdata, sáu instance, năm hàng trang bị, 25 giao dịch và lịch sử hao mòn không đổi. ED gặp lỗi GLFW sau khi mục tiêu thoát và công cụ đo nhận nhầm trạng thái online theo UUID. EE sửa riêng công cụ đo. EF sai nhãn trước đăng nhập, EG hết thời gian chờ trước khi đánh. Ba lượt này không tính đạt.
+
+### ADM-04 · kiểm tra đổi đời
+
+EA đạt 11/11 ngoại tuyến với SQLite tổng hợp, trong đó một ca mới kiểm chuyển đời. EB dùng ItemStack đọc từ dữ liệu đã lưu, Player và túi mô phỏng trên Paper. Khi tạo đời 2, kiếm đời 1 bị từ chối, WP cơ bản 10. Cả bảy biểu tượng cũ bị chặn và bảy biểu tượng mới khớp. Reset diễn ra trước khi đưa bản sao kiếm vào túi thử. Chưa có bằng chứng cast thật qua client ở đời mới.
 
 ## Các thay đổi khác từ bản chia sẻ trước
 
@@ -39,7 +55,7 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 
 | Ưu tiên | Ca | Bằng chứng cần thêm |
 |---|---|---|
-| 1 | CC-04 | Hai người chơi, một người rời rồi vào lại trước hạn. Đo di chuyển, né và HUD cho cả nguồn lẫn đích, kiểm cả thanh tẩy |
+| 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
 | 2 | CC-01, CC-03 | Bash từ người chơi ngắt niệm Evoker, Resolve đúng nguồn, thời điểm hết miễn nhiễm và nhiều nguồn |
 | 3 | ADM-01, ADM-03, ADM-04 | Nhấp thật khi chưa sẵn sàng, thoát giữa lúc vận chiêu, callback cũ và quyền điều khiển khi đổi đời nhân vật |
 | 4 | DMG-05 | Giữ nút đánh, đo đòn chính và sự kiện quét trên cùng mục tiêu đối chứng |
