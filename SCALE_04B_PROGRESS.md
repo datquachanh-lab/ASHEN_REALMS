@@ -10,6 +10,16 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FN · Hồi tài nguyên thụ động, mới kiểm phần tính
+
+FM ghi nhận STA vẫn ở 85/110 sau restart. Mã FL chưa có vòng hồi tài nguyên thụ động. [Đặc tả M2.2 §3.1](design_workspace/M2_2_GAME_DESIGN_COUNCIL/06_final_specification/08_PROGRESSION_AND_RESOURCE_MODEL.md) nêu các tốc độ dự kiến. Chưa xác nhận phê duyệt bật các hệ số này trong gameplay.
+
+[Bộ tính](src/main/java/com/ashenrealms/rpg/resources/PassiveRecovery.java) tách khoảng thời gian trong và ngoài giao tranh tại mốc 6 giây. Mỗi lần tính gắn với phiên, thế giới, lần sống và đời nhân vật. Không hồi khi vừa vào, HP bằng 0 hoặc dữ liệu không đầy đủ. Không cộng vượt trần. Khi choáng, PoiseManager tiếp tục chịu trách nhiệm nạp lại Poise. Chưa gắn bộ tính vào server hoặc ghi DB.
+
+[15 ca mới](src/test/java/com/ashenrealms/rpg/resources/PassiveRecoveryTest.java) gồm tình huống mô phỏng đánh ở giây 0, né ở giây 3 với 85/110 STA. Đến giây 4,2 chưa hồi, từ đó đến giây 6 được 19,35, giây kế tiếp chỉ cộng 5,65 còn thiếu. Đây là kết quả tính ngoại tuyến. [34/34 tập trung và 1.224/1.224 hồi quy](review/scale-04b/fn.json), giữ đủ tên và số lượt của 1.209 ca cũ, 132 XML, 387 đầu vào khớp hai bản sao kiểm thử.
+
+Trước khi thử trên Paper cần nối sự kiện sát thương và né đã được chấp nhận, phân biệt giữ trước chi phí với chi phí kỹ năng thực, hủy đồng hồ khi mất quyền chơi, kiểm lại quyền trước khi hồi từng tài nguyên. Cần đo riêng ngưỡng trễ, tick chậm, thay đổi trần, Poise vỡ, thoát vào lại và số lần đánh dấu lưu khi tài nguyên đầy. Đề xuất giữ tính năng mặc định tắt.
+
 ## FM · Hoàn thành Valthera và mở lại menu chọn lớp
 
 **Đạt trên một client Minecraft 1.21.4 thật, Paper 232 localhost offline.** Bật bài tập riêng trong sandbox. [Bản ghi và SHA-256](review/scale-04b/fm.json) cho bản FL `bed7d79` đã đối chiếu 385 đầu vào và 451 lớp với lượt hồi quy. Giữ mặc định tắt.

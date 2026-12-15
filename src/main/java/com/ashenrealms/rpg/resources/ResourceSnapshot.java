@@ -25,6 +25,13 @@ public final class ResourceSnapshot {
         this.maxValues = Collections.unmodifiableMap(new EnumMap<>(maxValues));
     }
 
+    boolean isComplete() {
+        for (ResourceType type : ResourceType.values()) {
+            if (currentValues.get(type) == null || maxValues.get(type) == null) return false;
+        }
+        return true;
+    }
+
     public UUID getOwnerUuid() {
         return ownerUuid;
     }
