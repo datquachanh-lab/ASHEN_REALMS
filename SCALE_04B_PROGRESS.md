@@ -203,6 +203,19 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 
 Trước tích hợp, cần rà tương thích của bên gọi ngoài dự án do đổi tên hai phương thức công khai trong CombatLife. Giữ kết quả SCALE-04A ở mức sandbox có ngoại lệ. Chưa có bằng chứng xác thực online, tải 100 người, an toàn với mọi điểm crash hay giao vật phẩm đúng một lần. Không triển khai production hoặc chuyển đổi DB thật.
 
+## EY · Tương thích CombatLife khi nâng từ DG lên DX
+
+**Đã kiểm tra trong dự án.** Trong 446 lớp AshenRPG, 8 lớp khác byte. Đối chiếu `javap -public -s` trên 8 lớp đó cho thấy hai phương thức công khai bị thay thế. [Bằng chứng chữ ký và điểm gọi](review/scale-04b/dx/combat-api.json) gồm SHA-256 của cả hai JAR và bản DX do Paper remap.
+
+| Bên gọi cũ | Bên gọi DX | Cách chuyển |
+|---|---|---|
+| `acceptSkillStun(key, input)` | `acceptSkillControl(key, input)` | Chỉ dùng HARD_CC hoặc ROOT. Giữ kết quả null khi hiệu ứng không được nhận. |
+| `syncSkillStun(key, remaining)` | `syncSkillControl(key, hard, root)` | Đọc riêng hai hạn còn hiệu lực của cùng phiên mục tiêu như `CombatSkillBridge.syncControl`. Không mặc định truyền null cho ROOT khi còn trói. |
+
+Ở DG có ba lệnh gọi hai phương thức cũ. DX gom đồng bộ vào một hàm dùng chung. Trong cả DX và bản remap, `trackedControl` gọi phương thức nhận tại offset 157, `syncControl` gọi đồng bộ tại 18. Không tìm thấy hai tên cũ trong bytecode DX. Chỉ hai tệp Java trong nhánh rà soát chứa các tên trực tiếp, gồm lớp khai báo và bridge.
+
+**Plugin bên ngoài vẫn UNKNOWN.** Nhánh này không chứa JAR bên thứ ba để đối chiếu. Binary liên kết chữ ký cũ có thể phát sinh `NoSuchMethodError`. Trước khi tích hợp, kiểm tra cả tham chiếu bytecode và cách tra phương thức qua reflection trong từng plugin sử dụng CombatLife. Biên dịch lại bên gọi bị ảnh hưởng và thử đồng thời choáng, trói, thanh tẩy và đổi phiên trên bản sao. Chưa xác nhận tương thích ngoài dự án.
+
 ## Hồ sơ để rà soát
 
 - [Mã thay đổi và kết quả DX](review/scale-04b/dx/dx.json) · [Hunter Trap](review/scale-04b/dx/HunterTrapDeadlineTest.java) · [Kết quả DY](review/scale-04b/dx/dy.json)
