@@ -10,6 +10,16 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FJ và FK · Kiểm tra tiến độ hướng dẫn trên Paper
+
+**Đạt trong phạm vi lệnh quản trị và cửa sổ chọn Class.** [Mã FI](https://github.com/datquachanh-lab/ASHEN_REALMS/commit/5f7e363610b71f84a89e96b56eeb222ac068e3d3) khớp 382 đầu vào sau khi chuẩn hóa xuống dòng văn bản. Đóng gói offline một lần, không chạy lại test. 446 lớp khớp bản hồi quy FI. Chỉ CharacterRepository khác DX. [Mã băm và các lần chạy](review/scale-04b/fj-fk.json).
+
+- **FJ, nhân vật offline.** Lượt đầu dừng trước khi ghi vì stdout mất dấu tiếng Việt. SQLite và playerdata khớp từng byte. Dùng log UTF-8 của Paper để kiểm hai lượt sau. Lệnh quản trị bật hướng dẫn đổi cờ 0 → 1 và thêm đúng một `floor_01_tutorial`. Sau restart, hồ sơ vẫn báo hoàn thành. Tắt cờ đưa danh sách về rỗng. Đối chiếu DB sau mỗi lần dừng sạch.
+- **FK, nhân vật online.** Một client 1.21.4 từ cache, Drakari đời 2 cấp 1, chưa chọn lớp. `admin openclass` bị từ chối, mở được sau `admin tutorial true`, rồi bị từ chối khi tắt cờ sau khi đóng GUI. Client nhận hai thông báo yêu cầu hoàn thành hướng dẫn. Sau thoát, chỉ `players.updated_at` khác trong các hàng SQLite. Stack thật giữ nguyên, không còn biểu tượng tạm.
+- Cả bốn lượt Paper kết thúc mã 0, SQLite V4 toàn vẹn. Môi trường chỉ localhost, không lấy được khóa xác thực online. Không kiểm xác thực công cộng, thao tác chọn lớp, tự hoàn thành nhiệm vụ bằng gameplay hay dữ liệu hỏng trên Paper. Ca dữ liệu hỏng chỉ có bằng chứng offline.
+
+![Bốn lựa chọn Class trên client thử](review/scale-04b/fk-class.png)
+
 ## FI · Bảo toàn nhiệm vụ khi mở khóa Class
 
 **Ứng viên FI đạt kiểm thử offline.** Các kết quả Paper dưới đây vẫn thuộc bản DX hoặc phiên bản lịch sử được ghi ở từng mục.
@@ -24,7 +34,7 @@ FI kiểm JSON nghiêm ngặt bằng Gson có sẵn, giữ thứ tự và số l
 | FI tập trung | 17/17, sau đó 19/19 khi thêm ca ghi bị bỏ qua và mã hướng dẫn trùng |
 | FI hồi quy Maven offline | 1.191/1.191, đủ 1.177 ca DX theo tên lớp, tên ca và số lần chạy. Không lỗi hoặc bỏ qua |
 
-[Xem 14 ca mới](src/test/java/com/ashenrealms/rpg/database/TutorialProgressTest.java) và [bảng kiểm FI](review/scale-04b/fi.json). Cần kiểm trên Paper trước khi sử dụng bản mới. Trong mã đã rà, chỉ lệnh quản trị gọi hàm hoàn thành hướng dẫn. Còn thiếu luồng chơi Tầng 1 tự mở khóa Class. Cần chốt điều kiện hoàn thành trước khi nối gameplay.
+[Xem 14 ca mới](src/test/java/com/ashenrealms/rpg/database/TutorialProgressTest.java) và [bảng kiểm FI](review/scale-04b/fi.json). FJ và FK bổ sung bằng chứng Paper sau mốc FI. Trong mã đã rà, chỉ lệnh quản trị gọi hàm hoàn thành hướng dẫn. Còn thiếu luồng chơi Tầng 1 tự mở khóa Class. Cần chốt điều kiện hoàn thành trước khi nối gameplay.
 
 ## Kết quả DX
 

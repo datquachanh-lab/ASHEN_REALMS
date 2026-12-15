@@ -1,0 +1,75 @@
+{
+  "fj": {
+    "head": "5f7e363610b71f84a89e96b56eeb222ac068e3d3",
+    "jar": "A907AF7191E67B31DC8807C41FE081498F1F5C0294D5A5EC9E72020DB0BAC9C9",
+    "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    "inputs": 382,
+    "classes": 446,
+    "changed_from_DX": [
+      "CharacterRepository.class"
+    ],
+    "scope": "cached offline profile, admin command, no client",
+    "runs": [
+      {
+        "number": 1,
+        "exit": 0,
+        "remap": "8522A634D0F9BE6FA72D6E2FC6BDED2F27F75833FFFFEB93F82C6D8F5C36A3C6",
+        "profile": [
+          false
+        ],
+        "flag_after": false,
+        "quests_after": [],
+        "playerdata_unchanged": true,
+        "log": "963DB97DF0FBDC702C481ECF57679C193E19700484F5BA0905C877727D7AB9C9"
+      },
+      {
+        "number": 2,
+        "exit": 0,
+        "remap": "8522A634D0F9BE6FA72D6E2FC6BDED2F27F75833FFFFEB93F82C6D8F5C36A3C6",
+        "profile": [
+          false,
+          true
+        ],
+        "flag_after": true,
+        "quests_after": [
+          "floor_01_tutorial"
+        ],
+        "playerdata_unchanged": true,
+        "log": "5A91985931A2B1D2D7A1D7AAAFBCCE50FD30DF18DDE30F073871F82F856E8AF9"
+      },
+      {
+        "number": 3,
+        "exit": 0,
+        "remap": "8522A634D0F9BE6FA72D6E2FC6BDED2F27F75833FFFFEB93F82C6D8F5C36A3C6",
+        "profile": [
+          true,
+          false
+        ],
+        "flag_after": false,
+        "quests_after": [],
+        "playerdata_unchanged": true,
+        "log": "2EF735A4DE640219DC973A73DC25EC87A53A1FC8A5369A051CC8DB902485C19E"
+      }
+    ]
+  },
+  "fk": {
+    "jar": "A907AF7191E67B31DC8807C41FE081498F1F5C0294D5A5EC9E72020DB0BAC9C9",
+    "client": "1.21.4",
+    "login": 1,
+    "command": "admin openclass",
+    "gates": [
+      "denied",
+      "opened",
+      "denied"
+    ],
+    "screen": "78E1F5B29D371C0771A51BC83EC45A78C40A404ECF49FE0BE7B501C490B8333E",
+    "database_delta": [
+      "players.updated_at"
+    ],
+    "inventory_delta": [],
+    "class_selected": false,
+    "paper_exit": 0,
+    "client_exit": 0,
+    "client_denial_messages": 2
+  }
+}

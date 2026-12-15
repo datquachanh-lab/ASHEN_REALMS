@@ -1,4 +1,4 @@
-> [FI · Bảo toàn tiến độ hướng dẫn](SCALE_04B_PROGRESS.md) · 1.191/1.191 offline · FI chưa kiểm Paper · RELEASE HOLD
+> [FI · Bảo toàn tiến độ hướng dẫn](SCALE_04B_PROGRESS.md) · 1.191/1.191 offline · FJ/FK đạt phạm vi lệnh và GUI trên Paper · RELEASE HOLD
 
 > **[Tổng quan dự án và ba câu hỏi rà soát](PROJECT_REVIEW.md)** · [Ma trận Vanguard](review/scale-04b/MATRIX.md) · 35 PASS, 3 PARTIAL qua nhiều bản sandbox.
 
