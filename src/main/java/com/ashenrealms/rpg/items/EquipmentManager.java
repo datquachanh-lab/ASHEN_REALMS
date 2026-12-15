@@ -33,6 +33,25 @@ public final class EquipmentManager {
 
     private final ItemRegistry registry;
     private final TierEligibilityPolicy tierEligibility;
+    private java.util.function.ToLongFunction<UUID> currentGeneration;
+    public void bindGeneration(java.util.function.ToLongFunction<UUID> source) {
+        if (currentGeneration!=null) throw new IllegalStateException("Generation source already bound");
+        currentGeneration=Objects.requireNonNull(source);
+    }
+    private boolean current(UUID owner,long life) {
+        return currentGeneration==null || (life>0 && currentGeneration.applyAsLong(owner)==life);
+    }
+
+    @FunctionalInterface
+    public interface WeaponGate {
+        boolean valid(ItemInstance item, long actorEpoch);
+    }
+    private volatile WeaponGate weaponGate;
+
+    public void bindWeaponGate(WeaponGate gate) {
+        weaponGate = Objects.requireNonNull(gate);
+    }
+
     private final Map<UUID, EquipmentLoadout> loadouts = new ConcurrentHashMap<>();
     private final ThreadLocal<Map<UUID, EquipmentLoadout>> previewOverrides = new ThreadLocal<>();
 
@@ -55,7 +74,10 @@ public final class EquipmentManager {
      */
     public EquipmentLoadout getLoadout(UUID ownerUuid) {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
-        return loadouts.getOrDefault(ownerUuid, EquipmentLoadout.empty(ownerUuid));
+        var loadout=loadouts.get(ownerUuid);
+        if (loadout==null || loadout.equippedItems().stream().anyMatch(i->!current(ownerUuid,i.generation())))
+            return EquipmentLoadout.empty(ownerUuid);
+        return loadout;
     }
 
     /**
@@ -71,7 +93,21 @@ public final class EquipmentManager {
                 return preview;
             }
         }
-        return getLoadout(ownerUuid);
+        return usableLoadout(ownerUuid, 0L);
+    }
+
+    /** Never use hypothetical preview state for attacks on a live Paper session. */
+    public EquipmentLoadout forAttack(UUID owner, long actorEpoch) {
+        return weaponGate == null ? getEffectiveLoadout(owner) : usableLoadout(owner, actorEpoch);
+    }
+
+    private EquipmentLoadout usableLoadout(UUID owner, long epoch) {
+        var saved = getLoadout(owner);
+        var check = weaponGate;
+        var weapon = saved.weapon().orElse(null);
+        if (weapon != null && check != null && !check.valid(weapon, epoch))
+            return saved.withUnequipped(EquipmentSlot.WEAPON);
+        return saved;
     }
 
     /**
@@ -82,7 +118,7 @@ public final class EquipmentManager {
         Objects.requireNonNull(slot, "slot must not be null");
         Objects.requireNonNull(item, "item must not be null");
 
-        if (!item.isOwnedBy(character.getUuid())) {
+        if (!current(character.getUuid(),character.generation()) || !item.isOwnedBy(character.getUuid()) || item.generation()!=character.generation()) {
             throw new IllegalArgumentException(
                     "Ownership mismatch: item " + item.instanceId() + " belongs to " + item.ownerUuid()
                             + ", not " + character.getUuid());
@@ -288,6 +324,8 @@ public final class EquipmentManager {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         Objects.requireNonNull(instanceId, "instanceId must not be null");
 
+        if (weaponGate != null)
+            throw new IllegalStateException("Live repairs require the reconciled blacksmith transaction");
         ItemInstance existing = itemRepository.findById(connection, instanceId)
                 .orElseThrow(() -> new IllegalArgumentException("Item instance not found: " + instanceId));
         if (!existing.isOwnedBy(ownerUuid)) {
@@ -311,9 +349,12 @@ public final class EquipmentManager {
     public void syncUpdatedItemInLoadout(UUID ownerUuid, ItemInstance updated) {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         Objects.requireNonNull(updated, "updated must not be null");
+        if (!current(ownerUuid, updated.generation())) return;
         loadouts.computeIfPresent(ownerUuid, (uuid, current) -> {
             for (Map.Entry<EquipmentSlot, ItemInstance> entry : current.slots().entrySet()) {
-                if (entry.getValue().instanceId().equals(updated.instanceId())) {
+                if (entry.getValue().instanceId().equals(updated.instanceId()) && updated.isOwnedBy(uuid)
+                        && entry.getValue().generation()==updated.generation()
+                        && (updated.generation()==0 || updated.revision()>entry.getValue().revision())) {
                     return current.withEquipped(entry.getKey(), updated);
                 }
             }

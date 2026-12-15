@@ -34,12 +34,22 @@ public final class ItemTransactionLedger {
             String payloadHash,
             TxState state,
             long createdAt,
-            long updatedAt
+            long updatedAt,
+            long generation, String requestKey, String attempt
     ) {
+        public TxRecord(UUID tx,UUID owner,String action,String json,String hash,TxState state,long created,long updated) {
+            this(tx,owner,action,json,hash,state,created,updated,0,null,null);
+        }
+        public boolean intact() { return sha256Hex(payloadJson).equals(payloadHash); }
     }
 
     private static final String SELECT_BY_TX_ID_SQL = """
             SELECT tx_id, owner_uuid, action, payload_json, payload_hash, state, created_at, updated_at
+            FROM item_tx_ledger
+            WHERE tx_id = ?
+            """;
+    private static final String V4_SELECT_BY_TX_ID_SQL = """
+            SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action, payload_json, payload_hash, state, created_at, updated_at
             FROM item_tx_ledger
             WHERE tx_id = ?
             """;
@@ -50,11 +60,23 @@ public final class ItemTransactionLedger {
             WHERE owner_uuid = ? AND state = 'COMMITTED_PENDING_DELIVERY'
             ORDER BY created_at ASC
             """;
+    private static final String V4_SELECT_PENDING_BY_OWNER_SQL = """
+            SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action, payload_json, payload_hash, state, created_at, updated_at
+            FROM item_tx_ledger
+            WHERE owner_uuid = ? AND owner_generation_id=ashen_expected(owner_uuid) AND delivery_attempt IS NULL AND state = 'COMMITTED_PENDING_DELIVERY'
+            ORDER BY created_at ASC
+            """;
 
     private static final String SELECT_DELIVERED_BY_OWNER_SQL = """
             SELECT tx_id, owner_uuid, action, payload_json, payload_hash, state, created_at, updated_at
             FROM item_tx_ledger
             WHERE owner_uuid = ? AND state = 'DELIVERED'
+            ORDER BY created_at ASC
+            """;
+    private static final String V4_SELECT_DELIVERED_BY_OWNER_SQL = """
+            SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action, payload_json, payload_hash, state, created_at, updated_at
+            FROM item_tx_ledger
+            WHERE owner_uuid = ? AND owner_generation_id=ashen_expected(owner_uuid) AND delivery_attempt IS NULL AND state = 'DELIVERED'
             ORDER BY created_at ASC
             """;
 
@@ -63,11 +85,21 @@ public final class ItemTransactionLedger {
                 tx_id, owner_uuid, action, payload_json, payload_hash, state, created_at, updated_at
             ) VALUES (?, ?, ?, ?, ?, 'COMMITTED_PENDING_DELIVERY', ?, ?)
             """;
+    private static final String V4_INSERT_SQL = """
+            INSERT INTO item_tx_ledger (
+                owner_generation_id, request_key, tx_id, owner_uuid, action, payload_json, payload_hash, state, created_at, updated_at
+            ) VALUES (ashen_generation(), ?, ?, ?, ?, ?, ?, 'COMMITTED_PENDING_DELIVERY', ?, ?)
+            """;
 
     private static final String UPDATE_STATE_SQL = """
             UPDATE item_tx_ledger
             SET state = ?, updated_at = ?
             WHERE tx_id = ? AND state = 'COMMITTED_PENDING_DELIVERY'
+            """;
+    private static final String V4_UPDATE_STATE_SQL = """
+            UPDATE item_tx_ledger
+            SET state = ?, updated_at = ?
+            WHERE tx_id = ? AND owner_generation_id=ashen_expected(owner_uuid) AND delivery_attempt IS NULL AND state = 'COMMITTED_PENDING_DELIVERY'
             """;
 
     private final Clock clock;
@@ -93,6 +125,11 @@ public final class ItemTransactionLedger {
             String action,
             String payloadJson
     ) throws SQLException {
+        return recordPendingDelivery(connection,txId,ownerUuid,action,payloadJson,action);
+    }
+
+    public boolean recordPendingDelivery(Connection connection, UUID txId, UUID ownerUuid, String action,
+                                         String payloadJson, String requestKey) throws SQLException {
         Objects.requireNonNull(connection, "connection must not be null");
         Objects.requireNonNull(txId, "txId must not be null");
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
@@ -105,7 +142,8 @@ public final class ItemTransactionLedger {
         Optional<TxRecord> existing = findByTxId(connection, txId);
         if (existing.isPresent()) {
             TxRecord prev = existing.get();
-            if (!prev.ownerUuid().equals(ownerUuid)
+            if ((GenerationFence.enabled(connection) && (prev.generation()!=GenerationFence.expected(ownerUuid) || !Objects.equals(prev.requestKey(),requestKey)))
+                    || !prev.ownerUuid().equals(ownerUuid)
                     || !prev.action().equals(action)
                     || !prev.payloadHash().equals(payloadHash)) {
                 throw new IllegalStateException(
@@ -115,20 +153,51 @@ public final class ItemTransactionLedger {
         }
 
         long now = clock.millis();
-        try (PreparedStatement stmt = connection.prepareStatement(INSERT_SQL)) {
-            stmt.setString(1, txId.toString());
-            stmt.setString(2, ownerUuid.toString());
-            stmt.setString(3, action);
-            stmt.setString(4, payloadJson);
-            stmt.setString(5, payloadHash);
-            stmt.setLong(6, now);
-            stmt.setLong(7, now);
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_INSERT_SQL : INSERT_SQL)) {
+            int offset = GenerationFence.enabled(connection) ? 1 : 0;
+            if (offset==1) stmt.setString(1, requestKey);
+            stmt.setString(offset+1, txId.toString());
+            stmt.setString(offset+2, ownerUuid.toString());
+            stmt.setString(offset+3, action);
+            stmt.setString(offset+4, payloadJson);
+            stmt.setString(offset+5, payloadHash);
+            stmt.setLong(offset+6, now);
+            stmt.setLong(offset+7, now);
             stmt.executeUpdate();
             return true;
         }
     }
 
+    /** Compare and set the durable delivery claim. An unknown outcome leaves it in place. */
+    public boolean attempt(Connection c, TxRecord tx, String expected, String next, boolean delivered) throws SQLException {
+        if (!c.getAutoCommit() || tx.generation()<=0 || tx.generation()!=GenerationFence.expected(tx.ownerUuid()))
+            throw new SQLException("Delivery requires a committed, scoped transaction");
+        try (var q=c.prepareStatement("""
+            UPDATE item_tx_ledger SET delivery_attempt=?, state=?, updated_at=?
+            WHERE tx_id=? AND owner_uuid=? AND owner_generation_id=?
+            AND state='COMMITTED_PENDING_DELIVERY' AND delivery_attempt IS ?
+            AND action=? AND payload_hash=? AND payload_json=? AND request_key IS ?
+            """)) {
+            q.setString(1,next);
+            q.setString(2,delivered ? "DELIVERED" : "COMMITTED_PENDING_DELIVERY");
+            q.setLong(3,clock.millis());
+            q.setString(4,tx.txId().toString());
+            q.setString(5,tx.ownerUuid().toString());
+            q.setLong(6,tx.generation());
+            q.setString(7,expected);
+            q.setString(8,tx.action());
+            q.setString(9,tx.payloadHash());
+            q.setString(10,tx.payloadJson());
+            q.setString(11,tx.requestKey());
+            return q.executeUpdate()==1;
+        }
+    }
+
     public boolean markDelivered(Connection connection, UUID txId) throws SQLException {
+        if (GenerationFence.enabled(connection)) {
+            var record=findByTxId(connection,txId).orElse(null);
+            if (record==null || "CRAFT_T1".equals(record.action())) return false;
+        }
         return transitionFromPending(connection, txId, TxState.DELIVERED);
     }
 
@@ -140,7 +209,7 @@ public final class ItemTransactionLedger {
         Objects.requireNonNull(connection, "connection must not be null");
         Objects.requireNonNull(txId, "txId must not be null");
 
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_BY_TX_ID_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_SELECT_BY_TX_ID_SQL : SELECT_BY_TX_ID_SQL)) {
             stmt.setString(1, txId.toString());
             try (ResultSet rs = stmt.executeQuery()) {
                 return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
@@ -148,12 +217,31 @@ public final class ItemTransactionLedger {
         }
     }
 
+    // Provenance must also see claimed and pending rows. Do not filter on delivery status.
+    List<TxRecord> instanceHistory(Connection c, UUID owner, UUID item) throws SQLException {
+        try (var stmt=c.prepareStatement("""
+                SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action,
+                       payload_json, payload_hash, state, created_at, updated_at FROM item_tx_ledger
+                WHERE owner_uuid=? AND owner_generation_id=ashen_expected(owner_uuid)
+                  AND (instr(request_key,?)=1 OR instr(payload_json,?)>0) ORDER BY tx_id
+                """)) {
+            stmt.setString(1,owner.toString());
+            stmt.setString(2,item + "/");
+            stmt.setString(3,item.toString());
+            var rows = new ArrayList<TxRecord>();
+            try (var rs=stmt.executeQuery()) {
+                while (rs.next()) rows.add(mapRow(rs));
+            }
+            return List.copyOf(rows);
+        }
+    }
+
     public List<TxRecord> findPendingByOwner(Connection connection, UUID ownerUuid) throws SQLException {
-        return findByOwnerAndSql(connection, ownerUuid, SELECT_PENDING_BY_OWNER_SQL);
+        return findByOwnerAndSql(connection, ownerUuid, GenerationFence.enabled(connection) ? V4_SELECT_PENDING_BY_OWNER_SQL : SELECT_PENDING_BY_OWNER_SQL);
     }
 
     public List<TxRecord> findDeliveredByOwner(Connection connection, UUID ownerUuid) throws SQLException {
-        return findByOwnerAndSql(connection, ownerUuid, SELECT_DELIVERED_BY_OWNER_SQL);
+        return findByOwnerAndSql(connection, ownerUuid, GenerationFence.enabled(connection) ? V4_SELECT_DELIVERED_BY_OWNER_SQL : SELECT_DELIVERED_BY_OWNER_SQL);
     }
 
     private List<TxRecord> findByOwnerAndSql(Connection connection, UUID ownerUuid, String sql) throws SQLException {
@@ -180,7 +268,7 @@ public final class ItemTransactionLedger {
         Objects.requireNonNull(connection, "connection must not be null");
         Objects.requireNonNull(txId, "txId must not be null");
 
-        try (PreparedStatement stmt = connection.prepareStatement(UPDATE_STATE_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_UPDATE_STATE_SQL : UPDATE_STATE_SQL)) {
             stmt.setString(1, targetState.name());
             stmt.setLong(2, clock.millis());
             stmt.setString(3, txId.toString());
@@ -197,7 +285,10 @@ public final class ItemTransactionLedger {
                 rs.getString("payload_hash"),
                 TxState.valueOf(rs.getString("state")),
                 rs.getLong("created_at"),
-                rs.getLong("updated_at")
+                rs.getLong("updated_at"),
+                rs.getMetaData().getColumnCount()>8 ? rs.getLong("owner_generation_id") : 0,
+                rs.getMetaData().getColumnCount()>8 ? rs.getString("request_key") : null,
+                rs.getMetaData().getColumnCount()>8 ? rs.getString("delivery_attempt") : null
         );
     }
 

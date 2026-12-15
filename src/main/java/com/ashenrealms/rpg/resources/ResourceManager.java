@@ -53,6 +53,7 @@ public final class ResourceManager {
     }
 
     private static final class ManagedEntry {
+        long generation;
         final CharacterResources resources;
         final long sessionEpoch;
         volatile boolean persistedCharacter;
@@ -64,8 +65,9 @@ public final class ResourceManager {
                 long sessionEpoch,
                 boolean persistedCharacter,
                 long initialMutationVersion,
-                long initialPersistedVersion
+                long initialPersistedVersion, long generation
         ) {
+            this.generation = generation;
             this.resources = resources;
             this.sessionEpoch = sessionEpoch;
             this.persistedCharacter = persistedCharacter;
@@ -90,7 +92,7 @@ public final class ResourceManager {
             return new VersionedSave(
                     resources.getOwnerUuid(),
                     mutationVersion,
-                    StoredResources.fromSnapshot(resources.snapshot(), nowMillis)
+                    StoredResources.fromSnapshot(resources.snapshot(), nowMillis).forGeneration(generation)
             );
         }
 
@@ -112,8 +114,9 @@ public final class ResourceManager {
     private final Map<UUID, ManagedEntry> activeEntries = new ConcurrentHashMap<>();
     private final Map<UUID, Long> activeSessionEpochs = new ConcurrentHashMap<>();
     private final Map<UUID, PendingRetryRecord> pendingRetrySaves = new ConcurrentHashMap<>();
-    private final Map<UUID, Long> lastCommittedVersionByUuid = new ConcurrentHashMap<>();
-    private final Map<UUID, Long> lastDeadLetteredVersionByUuid = new ConcurrentHashMap<>();
+    private record SaveOwner(UUID id,long generation) {}
+    private final Map<SaveOwner, Long> lastCommittedVersionByUuid = new ConcurrentHashMap<>();
+    private final Map<SaveOwner, Long> lastDeadLetteredVersionByUuid = new ConcurrentHashMap<>();
     private final List<ResourceChangeListener> listeners = new CopyOnWriteArrayList<>();
 
     private final AtomicLong globalVersionClock = new AtomicLong(0L);
@@ -159,6 +162,70 @@ public final class ResourceManager {
     /**
      * Initializes resources if absent, or syncs new maximums without refilling current values if present.
      */
+    // While custody is unresolved there is no mutable entry, even for autosave.
+    public record Custody(UUID owner, long generation, long session, long epoch) {}
+    public record Deferred(Custody token, StoredResources stored, long retryVersion) {}
+    private final Map<UUID,Custody> waiting = new ConcurrentHashMap<>();
+
+    private final Map<UUID,Long> loading = new ConcurrentHashMap<>();
+
+    public void openingSession(UUID id,long session) { loading.put(id,session); }
+    public boolean finishOpening(UUID id,long session) { return loading.remove(id,session); }
+
+    public boolean isCustodyPending(UUID id) {
+        return loading.containsKey(id) || waiting.containsKey(id);
+    }
+
+    public Custody beginCustody(UUID id, long life, long session) {
+        var token = new Custody(id, life, session, epochGenerator.incrementAndGet());
+        activeSessionEpochs.compute(id, (key, old) -> {
+            if (life <= 0 || session <= 0 || databaseManager.generation(id) != life ||
+                    old != null || activeEntries.containsKey(id) || waiting.putIfAbsent(id, token) != null)
+                throw new IllegalStateException("Unsafe resource admission");
+            return token.epoch();
+        });
+        return token;
+    }
+
+    public boolean currentCustody(Custody token) {
+        return waiting.get(token.owner()) == token && isSessionEpochCurrent(token.owner(),token.epoch())
+                && databaseManager.generation(token.owner()) == token.generation()
+                && !databaseManager.requiresReconciliation();
+    }
+
+    public Deferred readCustody(Connection c, Custody token) throws SQLException {
+        if (!currentCustody(token)) throw new SQLException("Retired join");
+        var retry = pendingRetrySaves.get(token.owner());
+        if (retry != null && retry.stored().generation() == token.generation())
+            return new Deferred(token, retry.stored(), retry.version());
+        return new Deferred(token, repository.findByUuid(c,token.owner()).orElse(null), 0);
+    }
+
+    public boolean completeCustody(Deferred raw, long session, CharacterStats stats) {
+        var token = raw.token();
+        var id = token.owner();
+        var stored = raw.stored();
+        if (token.session() != session || !id.equals(stats.getOwnerUuid()) ||
+                stored != null && (!id.equals(stored.uuid()) || stored.generation() != token.generation())) return false;
+        var installed = new AtomicBoolean();
+        activeSessionEpochs.computeIfPresent(id, (key, epoch) -> {
+            var retry = pendingRetrySaves.get(id);
+            if (!currentCustody(token) || activeEntries.containsKey(id) ||
+                    retry != null && retry.stored().generation() == token.generation() &&
+                    retry.version() != raw.retryVersion()) return epoch;
+            var max = stats.getMaxResources();
+            var restored = stored == null ? null : CharacterResources.fromStored(id,max,stored,logger);
+            var value = restored == null ? new CharacterResources(id,max) : restored.resources();
+            long version = globalVersionClock.updateAndGet(v -> Math.max(v,raw.retryVersion()) + 1);
+            boolean clean = restored != null && !restored.repaired() && raw.retryVersion() == 0;
+            activeEntries.put(id,new ManagedEntry(value,epoch,true,version,clean ? version : 0,token.generation()));
+            waiting.remove(id,token);
+            installed.set(true);
+            return epoch;
+        });
+        return installed.get();
+    }
+
     public CharacterResources initializeOrSync(UUID uuid, CharacterStats stats) {
         Objects.requireNonNull(uuid, "uuid must not be null");
         Objects.requireNonNull(stats, "stats must not be null");
@@ -169,13 +236,14 @@ public final class ResourceManager {
             CharacterResources created = new CharacterResources(uuid, stats.getMaxResources());
             AtomicReference<ManagedEntry> winner = new AtomicReference<>();
             activeSessionEpochs.compute(uuid, (k, existingEpoch) -> {
+                if (isCustodyPending(uuid)) throw new IllegalStateException("Equipment pending");
                 ManagedEntry currentEntry = activeEntries.get(uuid);
                 if (currentEntry != null) {
                     winner.set(currentEntry);
                     return existingEpoch != null ? existingEpoch : currentEntry.sessionEpoch;
                 }
                 long epoch = existingEpoch != null ? existingEpoch : epochGenerator.incrementAndGet();
-                ManagedEntry candidate = new ManagedEntry(created, epoch, false, ver, ver);
+                ManagedEntry candidate = new ManagedEntry(created, epoch, false, ver, ver, 0);
                 activeEntries.put(uuid, candidate);
                 winner.set(candidate);
                 return epoch;
@@ -200,15 +268,27 @@ public final class ResourceManager {
             CharacterStats stats,
             boolean persistedCharacter
     ) {
+        return loadOrInitializeAsync(uuid,stats,persistedCharacter,0);
+    }
+
+    public CompletableFuture<CharacterResources> loadOrInitializeAsync(
+            UUID uuid,CharacterStats stats,boolean persistedCharacter,long life) {
+        if (databaseManager!=null && databaseManager.usesIdentity() &&
+                (persistedCharacter ? life<=0 || life!=databaseManager.generation(uuid) : databaseManager.generation(uuid)>0))
+            return CompletableFuture.failedFuture(new IllegalStateException("Stale resource load"));
         Objects.requireNonNull(uuid, "uuid must not be null");
         Objects.requireNonNull(stats, "stats must not be null");
 
         long epoch = epochGenerator.incrementAndGet();
-        activeSessionEpochs.put(uuid, epoch);
+        activeSessionEpochs.compute(uuid,(key,old) -> isCustodyPending(uuid) ? old : Long.valueOf(epoch));
+        if (!isSessionEpochCurrent(uuid,epoch)) return CompletableFuture.completedFuture(null);
 
+
+        if (persistedCharacter && databaseManager!=null && databaseManager.usesIdentity() && life<=0)
+            return CompletableFuture.failedFuture(new IllegalStateException("No confirmed life"));
         if (!persistedCharacter || databaseManager == null || repository == null) {
             CharacterResources resources = new CharacterResources(uuid, stats.getMaxResources());
-            if (!installEntryIfEpochCurrent(uuid, epoch, resources, persistedCharacter, 0L, 0L)) {
+            if (!installEntryIfEpochCurrent(uuid, epoch, life, resources, persistedCharacter, 0L, 0L)) {
                 return CompletableFuture.completedFuture(null);
             }
             return CompletableFuture.completedFuture(resources);
@@ -216,19 +296,19 @@ public final class ResourceManager {
 
         Map<ResourceType, Double> maxMap = stats.getMaxResources();
 
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forGeneration(uuid,life,conn -> {
             if (!isSessionEpochCurrent(uuid, epoch)) {
                 return null;
             }
 
             PendingRetryRecord pendingRetry = pendingRetrySaves.get(uuid);
-            if (pendingRetry != null) {
+            if (pendingRetry != null && pendingRetry.stored().generation()==life) {
                 CharacterResources.RestoreResult restored = CharacterResources.fromStored(
                         uuid, maxMap, pendingRetry.stored(), logger);
                 long ver = restored.repaired()
                         ? Math.max(pendingRetry.version() + 1L, globalVersionClock.incrementAndGet())
                         : pendingRetry.version();
-                if (installEntryIfEpochCurrent(uuid, epoch, restored.resources(), true, ver, 0L)) {
+                if (installEntryIfEpochCurrent(uuid, epoch, life, restored.resources(), true, ver, 0L)) {
                     return restored.resources();
                 }
                 return null;
@@ -240,7 +320,7 @@ public final class ResourceManager {
                         uuid, maxMap, storedOpt.get(), logger);
                 long ver = globalVersionClock.incrementAndGet();
                 long persistedVer = restored.repaired() ? 0L : ver;
-                if (installEntryIfEpochCurrent(uuid, epoch, restored.resources(), true, ver, persistedVer)) {
+                if (installEntryIfEpochCurrent(uuid, epoch, life, restored.resources(), true, ver, persistedVer)) {
                     return restored.resources();
                 }
                 return null;
@@ -255,18 +335,18 @@ public final class ResourceManager {
 
             try {
                 if (repository.characterExists(conn, uuid)) {
-                    StoredResources initial = StoredResources.fromSnapshot(created.snapshot(), clock.millis());
+                    StoredResources initial = StoredResources.fromSnapshot(created.snapshot(), clock.millis()).forGeneration(life);
                     repository.upsert(conn, initial);
-                    lastCommittedVersionByUuid.merge(uuid, ver, Math::max);
+                    lastCommittedVersionByUuid.merge(new SaveOwner(uuid,life), ver, Math::max);
                     persistedVer = ver;
                 }
             } catch (SQLException ex) {
                 logError("Failed initial resource save for " + uuid + "; keeping dirty state for retry", ex);
-                StoredResources initial = StoredResources.fromSnapshot(created.snapshot(), clock.millis());
+                StoredResources initial = StoredResources.fromSnapshot(created.snapshot(), clock.millis()).forGeneration(life);
                 recordFailureForSave(new VersionedSave(uuid, ver, initial), "INITIAL_SAVE", ex.getMessage());
             }
 
-            if (installEntryIfEpochCurrent(uuid, epoch, created, true, ver, persistedVer)) {
+            if (installEntryIfEpochCurrent(uuid, epoch, life, created, true, ver, persistedVer)) {
                 return created;
             }
             return null;
@@ -278,21 +358,30 @@ public final class ResourceManager {
      * syncs recalculated maximums, and persists their initial {@code character_resources} row.
      */
     public CompletableFuture<Boolean> markPersistedAndSaveAsync(UUID uuid, CharacterStats stats) {
+        return markPersistedAndSaveAsync(uuid,stats,0);
+    }
+
+    public CompletableFuture<Boolean> markPersistedAndSaveAsync(UUID uuid,CharacterStats stats,long life) {
+        if (isCustodyPending(uuid)) return CompletableFuture.completedFuture(false);
         Objects.requireNonNull(uuid, "uuid must not be null");
         Objects.requireNonNull(stats, "stats must not be null");
 
+        if (databaseManager!=null && databaseManager.usesIdentity() && (life<=0 || databaseManager.generation(uuid)!=life)) return CompletableFuture.completedFuture(false);
         ManagedEntry entry = activeEntries.get(uuid);
         if (entry == null) {
             CharacterResources created = new CharacterResources(uuid, stats.getMaxResources());
             long ver = globalVersionClock.incrementAndGet();
             activeSessionEpochs.compute(uuid, (k, existingEpoch) -> {
+                if (isCustodyPending(uuid)) return existingEpoch;
                 long epoch = existingEpoch != null ? existingEpoch : epochGenerator.incrementAndGet();
-                activeEntries.put(uuid, new ManagedEntry(created, epoch, true, ver, 0L));
+                activeEntries.put(uuid, new ManagedEntry(created, epoch, true, ver, 0L, life));
                 return epoch;
             });
         } else {
             List<ResourceMaxEvent> maxEvents = new ArrayList<>();
             synchronized (entry) {
+                if (entry.generation!=0 && entry.generation!=life) return CompletableFuture.completedFuture(false);
+                entry.generation = life;
                 entry.persistedCharacter = true;
                 applyMaxSyncLocked(entry, uuid, stats, maxEvents);
                 entry.markMutatedLocked(globalVersionClock.incrementAndGet());
@@ -309,20 +398,40 @@ public final class ResourceManager {
     public void syncMaxResources(UUID uuid, CharacterStats stats) {
         Objects.requireNonNull(uuid, "uuid must not be null");
         Objects.requireNonNull(stats, "stats must not be null");
+        syncEntry(uuid, stats, 0L, "stats");
+    }
 
+    /** Use the installed resource entry's own epoch, independent of the Paper session counter. */
+    public boolean syncEquipmentMax(UUID uuid, long generation, CharacterStats stats, String reason) {
+        if (generation <= 0 || !uuid.equals(stats.getOwnerUuid())) return false;
+        return syncEntry(uuid, stats, generation, reason);
+    }
+
+    private boolean syncEntry(UUID uuid, CharacterStats stats, long generation, String reason) {
         ManagedEntry entry = activeEntries.get(uuid);
-        if (entry == null) {
-            return;
-        }
+        if (entry == null) return false;
+        double beforeHp, afterHp, oldMax, newMax;
         List<ResourceMaxEvent> maxEvents = new ArrayList<>(ResourceType.values().length);
         synchronized (entry) {
+            if (activeEntries.get(uuid) != entry || !isSessionEpochCurrent(uuid, entry.sessionEpoch)
+                    || (generation > 0 && entry.generation != generation)) return false;
+            beforeHp = entry.resources.getCurrent(ResourceType.HP);
+            oldMax = entry.resources.getMax(ResourceType.HP);
             boolean anyCurrentChanged = applyMaxSyncLocked(entry, uuid, stats, maxEvents);
+            afterHp = entry.resources.getCurrent(ResourceType.HP);
+            newMax = entry.resources.getMax(ResourceType.HP);
             if (anyCurrentChanged) {
                 runBeforeVersionIncrementHook();
                 entry.markMutatedLocked(globalVersionClock.incrementAndGet());
             }
         }
+        if (logger != null && Double.compare(beforeHp, afterHp) != 0) {
+            logger.info("[HP] " + reason + " owner=" + uuid + " generation=" + entry.generation
+                    + " policy=" + maxChangePolicy + " current=" + beforeHp + "->" + afterHp
+                    + " max=" + oldMax + "->" + newMax);
+        }
         notifyMaxListeners(uuid, maxEvents);
+        return activeEntries.get(uuid) == entry && isSessionEpochCurrent(uuid, entry.sessionEpoch);
     }
 
     public Optional<ResourceSnapshot> getSnapshot(UUID uuid) {
@@ -345,7 +454,7 @@ public final class ResourceManager {
             return CompletableFuture.completedFuture(Optional.of(entry.resources.snapshot()));
         }
         PendingRetryRecord pending = pendingRetrySaves.get(uuid);
-        if (pending != null) {
+        if (pending != null && currentOwner(pending.stored())) {
             CharacterResources.RestoreResult restored = CharacterResources.fromStored(
                     uuid, stats.getMaxResources(), pending.stored(), logger);
             return CompletableFuture.completedFuture(Optional.of(restored.resources().snapshot()));
@@ -353,7 +462,7 @@ public final class ResourceManager {
         if (databaseManager == null || repository == null || databaseManager.isShuttingDown()) {
             return CompletableFuture.completedFuture(Optional.empty());
         }
-        return databaseManager.supplyAsync(conn -> repository.findByUuid(conn, uuid)
+        return databaseManager.forCharacter(uuid,conn -> repository.findByUuid(conn, uuid)
                 .map(stored -> CharacterResources.fromStored(uuid, stats.getMaxResources(), stored, logger)
                         .resources()
                         .snapshot()));
@@ -493,7 +602,7 @@ public final class ResourceManager {
         long now = clock.millis();
         VersionedSave candidate = entry != null ? entry.snapshotIfDirty(now) : null;
         PendingRetryRecord retry = pendingRetrySaves.get(uuid);
-        VersionedSave retrySave = retry != null ? new VersionedSave(retry.uuid(), retry.version(), retry.stored()) : null;
+        VersionedSave retrySave = retry != null && currentOwner(retry.stored()) ? new VersionedSave(retry.uuid(), retry.version(), retry.stored()) : null;
         VersionedSave selected = pickNewer(candidate, retrySave);
         if (selected == null) {
             return CompletableFuture.completedFuture(false);
@@ -545,17 +654,18 @@ public final class ResourceManager {
         long now = clock.millis();
         VersionedSave removedSave = removed != null ? removed.snapshotIfDirty(now) : null;
         PendingRetryRecord retry = pendingRetrySaves.get(uuid);
-        VersionedSave retrySave = retry != null ? new VersionedSave(retry.uuid(), retry.version(), retry.stored()) : null;
+        VersionedSave retrySave = retry != null && currentOwner(retry.stored()) ? new VersionedSave(retry.uuid(), retry.version(), retry.stored()) : null;
         VersionedSave toPersist = pickNewer(removedSave, retrySave);
 
-        if (toPersist == null
-                || toPersist.version() <= lastDeadLetteredVersionByUuid.getOrDefault(uuid, 0L)) {
+        if (toPersist == null || !sameGeneration(toPersist)
+                || toPersist.version() <= lastDeadLetteredVersionByUuid.getOrDefault(new SaveOwner(uuid,toPersist.stored().generation()), 0L)) {
             return CompletableFuture.completedFuture(null);
         }
 
         // Preserve immediately in pendingRetrySaves with attemptCount=1 until DB commit succeeds,
         // or keep existing higher-attempt/newer record; prevents data loss if quit fails.
         pendingRetrySaves.compute(uuid, (k, existing) -> {
+            if (!sameGeneration(toPersist) || existing!=null && existing.stored().generation()!=toPersist.stored().generation()) return existing;
             if (existing != null && existing.version() >= toPersist.version()) {
                 return existing;
             }
@@ -583,10 +693,11 @@ public final class ResourceManager {
                     AtomicReference<PendingRetryRecord> deadLetterCandidate = new AtomicReference<>();
 
                     pendingRetrySaves.compute(uuid, (k, existing) -> {
+            if (!sameGeneration(toPersist) || existing!=null && existing.stored().generation()!=toPersist.stored().generation()) return existing;
                         if (existing != null && existing.version() > toPersist.version()) {
                             return existing;
                         }
-                        if (toPersist.version() <= lastDeadLetteredVersionByUuid.getOrDefault(uuid, 0L)) {
+                        if (toPersist.version() <= lastDeadLetteredVersionByUuid.getOrDefault(new SaveOwner(uuid,toPersist.stored().generation()), 0L)) {
                             return null;
                         }
                         int attempts = (existing != null
@@ -722,7 +833,7 @@ public final class ResourceManager {
     }
 
     public long getLastDeadLetteredVersion(UUID uuid) {
-        return uuid != null ? lastDeadLetteredVersionByUuid.getOrDefault(uuid, 0L) : 0L;
+        return uuid != null ? lastDeadLetteredVersionByUuid.getOrDefault(new SaveOwner(uuid,databaseManager==null?0:databaseManager.generation(uuid)), 0L) : 0L;
     }
 
     public Optional<PendingRetryRecord> getPendingRetry(UUID uuid) {
@@ -738,6 +849,25 @@ public final class ResourceManager {
         listeners.add(listener);
     }
 
+    public void retireAfterReset(UUID uuid,long generation) {
+        if (databaseManager==null || !databaseManager.usesIdentity()) {
+            remove(uuid);
+            return;
+        }
+        if (generation<=0 || databaseManager.generation(uuid)!=-generation) return;
+        activeSessionEpochs.computeIfPresent(uuid,(key,epoch)->{
+            var token=waiting.get(key);
+            if (token!=null && token.generation()==generation && waiting.remove(key,token)) return null;
+            ManagedEntry entry=activeEntries.get(key);
+            if (entry!=null && entry.generation==generation && entry.sessionEpoch==epoch &&
+                    activeEntries.remove(key,entry)) return null;
+            return epoch;
+        });
+        // Pending writes are evidence. A stale callback cannot clear a new generation's retry.
+        lastCommittedVersionByUuid.remove(new SaveOwner(uuid,generation));
+        lastDeadLetteredVersionByUuid.remove(new SaveOwner(uuid,generation));
+    }
+
     public void remove(UUID uuid) {
         if (uuid != null) {
             removeSessionAtomic(uuid);
@@ -746,6 +876,8 @@ public final class ResourceManager {
     }
 
     public void clearAll() {
+        loading.clear();
+        waiting.clear();
         activeSessionEpochs.clear();
         activeEntries.clear();
         pendingRetrySaves.clear();
@@ -782,6 +914,7 @@ public final class ResourceManager {
     private boolean installEntryIfEpochCurrent(
             UUID uuid,
             long expectedEpoch,
+            long life,
             CharacterResources resources,
             boolean persistedCharacter,
             long mutationVersion,
@@ -795,7 +928,7 @@ public final class ResourceManager {
         activeSessionEpochs.computeIfPresent(uuid, (k, currentEpoch) -> {
             if (currentEpoch == expectedEpoch) {
                 activeEntries.put(uuid, new ManagedEntry(
-                        resources, expectedEpoch, persistedCharacter, mutationVersion, persistedVersion));
+                        resources, expectedEpoch, persistedCharacter, mutationVersion, persistedVersion, life));
                 installed.set(true);
             }
             return currentEpoch;
@@ -806,6 +939,7 @@ public final class ResourceManager {
     private ManagedEntry removeSessionAtomic(UUID uuid) {
         ManagedEntry[] holder = new ManagedEntry[1];
         activeSessionEpochs.compute(uuid, (k, existingEpoch) -> {
+            waiting.remove(uuid);
             holder[0] = activeEntries.remove(uuid);
             return null;
         });
@@ -822,6 +956,8 @@ public final class ResourceManager {
         for (ResourceType type : ResourceType.values()) {
             double beforeCurrent = entry.resources.getCurrent(type);
             double newMax = stats.getMaxResource(type);
+            // A later mailbox notification for the same snapshot must not reapply the policy.
+            if (Double.compare(entry.resources.getMax(type), newMax) == 0) continue;
             ResourceOperationResult result = entry.resources.updateMax(type, newMax, maxChangePolicy);
             if (result.isSuccess()) {
                 double newCurrent = entry.resources.getCurrent(type);
@@ -855,15 +991,15 @@ public final class ResourceManager {
 
         for (ManagedEntry entry : activeEntries.values()) {
             VersionedSave activeSave = entry.snapshotIfDirty(now);
-            if (activeSave != null) {
+            if (activeSave != null && sameGeneration(activeSave)) {
                 if (!ignoreBackoff
-                        && activeSave.version() <= lastDeadLetteredVersionByUuid.getOrDefault(activeSave.uuid(), 0L)) {
+                        && activeSave.version() <= lastDeadLetteredVersionByUuid.getOrDefault(new SaveOwner(activeSave.uuid(),activeSave.stored().generation()), 0L)) {
                     // Already durably dead-lettered; avoid infinite reset/retry loops unless mutated again.
                     continue;
                 }
                 PendingRetryRecord retry = pendingRetrySaves.get(activeSave.uuid());
                 if (!ignoreBackoff
-                        && retry != null
+                        && retry != null && currentOwner(retry.stored())
                         && retry.version() >= activeSave.version()
                         && now < retry.nextRetryAt()) {
                     continue;
@@ -873,10 +1009,11 @@ public final class ResourceManager {
         }
 
         for (PendingRetryRecord retry : pendingRetrySaves.values()) {
+            if (!currentOwner(retry.stored())) continue;
             if (!ignoreBackoff
-                    && retry.version() <= lastDeadLetteredVersionByUuid.getOrDefault(retry.uuid(), 0L)) {
+                    && retry.version() <= lastDeadLetteredVersionByUuid.getOrDefault(new SaveOwner(retry.uuid(),retry.stored().generation()), 0L)) {
                 pendingRetrySaves.computeIfPresent(
-                        retry.uuid(), (k, cur) -> cur.version() <= retry.version() ? null : cur);
+                        retry.uuid(), (k, cur) -> cur==retry ? null : cur);
                 continue;
             }
             VersionedSave existingActive = byUuid.get(retry.uuid());
@@ -897,7 +1034,8 @@ public final class ResourceManager {
     private List<VersionedSave> filterFreshSaves(List<VersionedSave> batch) {
         List<VersionedSave> freshSaves = new ArrayList<>(batch.size());
         for (VersionedSave save : batch) {
-            long committed = lastCommittedVersionByUuid.getOrDefault(save.uuid(), 0L);
+            if (!sameGeneration(save)) continue;
+            long committed = lastCommittedVersionByUuid.getOrDefault(new SaveOwner(save.uuid(),save.stored().generation()), 0L);
             if (save.version() <= committed) {
                 clearRetryIfSuperseded(save);
                 continue;
@@ -943,7 +1081,8 @@ public final class ResourceManager {
     }
 
     private boolean commitSingleIfLatest(Connection conn, VersionedSave save) throws SQLException {
-        long committed = lastCommittedVersionByUuid.getOrDefault(save.uuid(), 0L);
+        if (!sameGeneration(save)) return false;
+        long committed = lastCommittedVersionByUuid.getOrDefault(new SaveOwner(save.uuid(),save.stored().generation()), 0L);
         if (save.version() <= committed) {
             clearRetryIfSuperseded(save);
             return false;
@@ -957,10 +1096,18 @@ public final class ResourceManager {
         return true;
     }
 
+    private boolean currentOwner(StoredResources row) {
+        return databaseManager==null || !databaseManager.usesIdentity() ||
+                row.generation()>0 && databaseManager.generation(row.uuid())==row.generation();
+    }
+
+    private boolean sameGeneration(VersionedSave save) { return currentOwner(save.stored()); }
+
     private void markCommitSuccess(VersionedSave save) {
-        lastCommittedVersionByUuid.merge(save.uuid(), save.version(), Math::max);
+        if (!sameGeneration(save)) return;
+        lastCommittedVersionByUuid.merge(new SaveOwner(save.uuid(),save.stored().generation()), save.version(), Math::max);
         ManagedEntry active = activeEntries.get(save.uuid());
-        if (active != null) {
+        if (active != null && active.generation==save.stored().generation()) {
             active.markPersistedUpTo(save.version());
         }
         clearRetryIfSuperseded(save);
@@ -969,20 +1116,22 @@ public final class ResourceManager {
     private void clearRetryIfSuperseded(VersionedSave save) {
         pendingRetrySaves.computeIfPresent(
                 save.uuid(),
-                (k, existing) -> existing.version() <= save.version() ? null : existing
+                (k, existing) -> existing.stored().generation()==save.stored().generation() && existing.version() <= save.version() ? null : existing
         );
     }
 
     private void recordFailureForSave(VersionedSave save, String source, String reason) {
+        if (!sameGeneration(save)) return;
         long now = clock.millis();
         String safeReason = sanitizeErrorMessage(reason);
         AtomicReference<PendingRetryRecord> deadLetterCandidate = new AtomicReference<>();
 
         pendingRetrySaves.compute(save.uuid(), (uuid, existing) -> {
+            if (!sameGeneration(save) || existing!=null && !currentOwner(existing.stored())) return existing;
             if (existing != null && existing.version() > save.version()) {
                 return existing;
             }
-            if (save.version() <= lastDeadLetteredVersionByUuid.getOrDefault(uuid, 0L)) {
+            if (save.version() <= lastDeadLetteredVersionByUuid.getOrDefault(new SaveOwner(uuid,save.stored().generation()), 0L)) {
                 return null;
             }
             int nextAttempt = existing != null
@@ -1017,10 +1166,11 @@ public final class ResourceManager {
 
     private void attemptDeadLetterExportAndEvict(PendingRetryRecord exhausted, String source) {
         synchronized (deadLetterExportLock) {
-            long alreadyDeadLettered = lastDeadLetteredVersionByUuid.getOrDefault(exhausted.uuid(), 0L);
+            if (!currentOwner(exhausted.stored())) return;
+            long alreadyDeadLettered = lastDeadLetteredVersionByUuid.getOrDefault(new SaveOwner(exhausted.uuid(),exhausted.stored().generation()), 0L);
             if (exhausted.version() <= alreadyDeadLettered) {
                 pendingRetrySaves.computeIfPresent(
-                        exhausted.uuid(), (k, cur) -> cur.version() == exhausted.version() ? null : cur);
+                        exhausted.uuid(), (k, cur) -> cur==exhausted ? null : cur);
                 return;
             }
 
@@ -1041,9 +1191,9 @@ public final class ResourceManager {
             );
 
             if (durable) {
-                lastDeadLetteredVersionByUuid.merge(exhausted.uuid(), exhausted.version(), Math::max);
+                lastDeadLetteredVersionByUuid.merge(new SaveOwner(exhausted.uuid(),exhausted.stored().generation()), exhausted.version(), Math::max);
                 pendingRetrySaves.computeIfPresent(
-                        exhausted.uuid(), (k, cur) -> cur.version() == exhausted.version() ? null : cur);
+                        exhausted.uuid(), (k, cur) -> cur==exhausted ? null : cur);
             } else {
                 logError("Durable dead-letter export failed for " + exhausted.uuid()
                         + " (version=" + exhausted.version()

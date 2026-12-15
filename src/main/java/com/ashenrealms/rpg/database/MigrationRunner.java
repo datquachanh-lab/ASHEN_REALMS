@@ -34,6 +34,8 @@ public final class MigrationRunner {
      * @throws SQLException if migration tracking or execution fails
      */
     public void runPendingMigrations(Connection connection) throws SQLException {
+        if (!connection.getAutoCommit() && migrations.stream().anyMatch(V4CharacterIdentityMigration.class::isInstance))
+            throw new SQLException("V4 migration requires an independent boundary");
         ensureSchemaMigrationsTable(connection);
         Set<Integer> appliedVersions = loadAppliedVersions(connection);
 
@@ -52,15 +54,17 @@ public final class MigrationRunner {
                     logger.info("Applied database migration v" + migration.getVersion()
                             + ": " + migration.getDescription());
                 }
-            } catch (SQLException ex) {
+            } catch (SQLException | RuntimeException | Error ex) {
                 try {
                     connection.rollback();
                 } catch (SQLException rollbackEx) {
                     ex.addSuppressed(rollbackEx);
+                    // Do not restore autocommit on an indeterminate transaction.
+                    try { connection.close(); } catch (SQLException close) { ex.addSuppressed(close); }
                 }
                 throw ex;
             } finally {
-                connection.setAutoCommit(previousAutoCommit);
+                if (!connection.isClosed()) connection.setAutoCommit(previousAutoCommit);
             }
         }
     }
@@ -110,7 +114,7 @@ public final class MigrationRunner {
             stmt.setInt(1, migration.getVersion());
             stmt.setString(2, migration.getDescription());
             stmt.setLong(3, Instant.now().toEpochMilli());
-            stmt.executeUpdate();
+            if (stmt.executeUpdate()!=1) throw new SQLException("Migration marker not written");
         }
     }
 }

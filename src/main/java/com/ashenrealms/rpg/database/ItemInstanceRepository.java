@@ -28,6 +28,13 @@ public final class ItemInstanceRepository {
                 tier, durability, max_durability, revision
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
+    private static final String V4_INSERT_SQL = """
+            INSERT INTO item_instances (
+                owner_generation_id, instance_id, owner_uuid, template_id, rarity,
+                enhancement_level, unlocked_sockets, broken_sockets, socketed_runes,
+                tier, durability, max_durability, revision
+            ) VALUES (ashen_generation(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """;
 
     private static final String SELECT_BY_ID_SQL = """
             SELECT instance_id, owner_uuid, template_id, rarity,
@@ -36,6 +43,13 @@ public final class ItemInstanceRepository {
             FROM item_instances
             WHERE instance_id = ?
             """;
+    private static final String V4_SELECT_BY_ID_SQL = """
+            SELECT owner_generation_id, instance_id, owner_uuid, template_id, rarity,
+                   enhancement_level, unlocked_sockets, broken_sockets, socketed_runes,
+                   tier, durability, max_durability, revision
+            FROM item_instances
+            WHERE owner_generation_id=ashen_expected(owner_uuid) AND instance_id = ?
+            """;
 
     private static final String SELECT_BY_OWNER_SQL = """
             SELECT instance_id, owner_uuid, template_id, rarity,
@@ -43,6 +57,13 @@ public final class ItemInstanceRepository {
                    tier, durability, max_durability, revision
             FROM item_instances
             WHERE owner_uuid = ?
+            """;
+    private static final String V4_SELECT_BY_OWNER_SQL = """
+            SELECT owner_generation_id, instance_id, owner_uuid, template_id, rarity,
+                   enhancement_level, unlocked_sockets, broken_sockets, socketed_runes,
+                   tier, durability, max_durability, revision
+            FROM item_instances
+            WHERE owner_generation_id=ashen_expected(owner_uuid) AND owner_uuid = ?
             """;
 
     private static final String UPDATE_OPTIMISTIC_SQL = """
@@ -60,14 +81,32 @@ public final class ItemInstanceRepository {
                 revision = ?
             WHERE instance_id = ? AND revision = ?
             """;
+    private static final String V4_UPDATE_OPTIMISTIC_SQL = """
+            UPDATE item_instances
+            SET owner_uuid = ?,
+                template_id = ?,
+                rarity = ?,
+                enhancement_level = ?,
+                unlocked_sockets = ?,
+                broken_sockets = ?,
+                socketed_runes = ?,
+                tier = ?,
+                durability = ?,
+                max_durability = ?,
+                revision = ?
+            WHERE owner_generation_id=ashen_expected(owner_uuid) AND instance_id = ? AND revision = ?
+            """;
 
     private static final String DELETE_BY_ID_SQL = "DELETE FROM item_instances WHERE instance_id = ?";
+    private static final String V4_DELETE_BY_ID_SQL = "DELETE FROM item_instances WHERE owner_generation_id=ashen_expected(owner_uuid) AND instance_id = ?";
 
     public void insert(Connection connection, ItemInstance item) throws SQLException {
         Objects.requireNonNull(connection, "connection must not be null");
         Objects.requireNonNull(item, "item must not be null");
+        if (GenerationFence.enabled(connection) && item.generation()!=GenerationFence.expected(item.ownerUuid()))
+            throw new SQLException("Wrong item generation");
 
-        try (PreparedStatement stmt = connection.prepareStatement(INSERT_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_INSERT_SQL : INSERT_SQL)) {
             stmt.setString(1, item.instanceId().toString());
             stmt.setString(2, item.ownerUuid().toString());
             stmt.setString(3, item.templateId());
@@ -88,7 +127,7 @@ public final class ItemInstanceRepository {
         Objects.requireNonNull(connection, "connection must not be null");
         Objects.requireNonNull(instanceId, "instanceId must not be null");
 
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_BY_ID_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_SELECT_BY_ID_SQL : SELECT_BY_ID_SQL)) {
             stmt.setString(1, instanceId.toString());
             try (ResultSet rs = stmt.executeQuery()) {
                 return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
@@ -101,7 +140,7 @@ public final class ItemInstanceRepository {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
 
         List<ItemInstance> results = new ArrayList<>();
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_BY_OWNER_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_SELECT_BY_OWNER_SQL : SELECT_BY_OWNER_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -122,8 +161,10 @@ public final class ItemInstanceRepository {
     ) throws SQLException {
         Objects.requireNonNull(connection, "connection must not be null");
         Objects.requireNonNull(updated, "updated must not be null");
+        if (GenerationFence.enabled(connection) && (updated.generation()<=0 ||
+                updated.generation()!=GenerationFence.expected(updated.ownerUuid()))) return false;
 
-        try (PreparedStatement stmt = connection.prepareStatement(UPDATE_OPTIMISTIC_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_UPDATE_OPTIMISTIC_SQL : UPDATE_OPTIMISTIC_SQL)) {
             stmt.setString(1, updated.ownerUuid().toString());
             stmt.setString(2, updated.templateId());
             stmt.setString(3, updated.rarity().name());
@@ -145,7 +186,7 @@ public final class ItemInstanceRepository {
         Objects.requireNonNull(connection, "connection must not be null");
         Objects.requireNonNull(instanceId, "instanceId must not be null");
 
-        try (PreparedStatement stmt = connection.prepareStatement(DELETE_BY_ID_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_DELETE_BY_ID_SQL : DELETE_BY_ID_SQL)) {
             stmt.setString(1, instanceId.toString());
             return stmt.executeUpdate() == 1;
         }
@@ -176,7 +217,8 @@ public final class ItemInstanceRepository {
                 new DurabilityState(durability, maxDurability),
                 revision,
                 enhancementLevel,
-                new SocketState(unlockedSockets, brokenSockets, runes)
+                new SocketState(unlockedSockets, brokenSockets, runes),
+                rs.getMetaData().getColumnCount()>12 ? rs.getLong("owner_generation_id") : 0
         );
     }
 

@@ -18,7 +18,7 @@ import java.util.*;
 import static com.ashenrealms.rpg.skills.SkillPorts.*;
 
 public final class PaperSkills implements Listener,AutoCloseable {
-    private record Profile(String race,String profession) {}
+    private record Profile(String race,String profession,long generation) {}
     private record Contact(UUID caster,UUID target) {}
     private record Receipt(CombatSkillBridge.Ownership owner,HitReport.ImpactId key,int tick) {}
     private final PaperCombat combat;
@@ -106,6 +106,12 @@ public final class PaperSkills implements Listener,AutoCloseable {
     public void attachWeaponPowerBridge(WeaponPowerBridge weaponPowerBridge) {
         bridge.casts().setWeaponPowerBridge(weaponPowerBridge);
     }
+    String measureWeapon(Player p, CharacterData data, WeaponPowerBridge bridge) {
+        Life life = sessions.current.get(p.getUniqueId());
+        if (life == null || !ready(p) || !data.hasRace()) return "NOT_READY";
+        var result = bridge.resolve(actor(p, data), null);
+        return result.state() + "/" + result.weaponPower();
+    }
     PaperHotbar hotbar() { return items; }
     Collection<Life> activeLives() { return List.copyOf(sessions.current.values()); }
     boolean isAdmitted(Life life) { return life!=null && open && admitted.contains(life.id()) && sessions.valid(life); }
@@ -113,10 +119,12 @@ public final class PaperSkills implements Listener,AutoCloseable {
     boolean ready(Player p) { return admitted.contains(p.getUniqueId()) && online(sessions.current.get(p.getUniqueId()))!=null; }
     boolean marked(ItemStack stack) { return items.marked(stack); }
     private Profile profile(CharacterData d) {
-        return new Profile(d!=null && d.hasRace()?d.getRace().getId():null,d!=null && d.hasPlayerClass()?d.getPlayerClass().getId():null);
+        return new Profile(d!=null && d.hasRace()?d.getRace().getId():null,d!=null && d.hasPlayerClass()?d.getPlayerClass().getId():null,d==null?0:d.generation());
     }
     private SkillHotbar.Binding binding(Player p,Profile profile,int slot) {
-        UUID id=p.getUniqueId();return layout.binding(id,issuances.get(id),profile.race,profile.profession,slot);
+        UUID id=p.getUniqueId();
+        var binding=layout.binding(id,issuances.get(id),profile.race,profile.profession,slot);
+        return binding==null?null:new SkillHotbar.Binding(id,slot,binding.skill(),binding.issuance(),profile.generation);
     }
     private void refresh(Player p) {
         if(!ready(p))return;
@@ -341,9 +349,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void died(PlayerDeathEvent e) {
         // The WP04 claim retires managed deaths. Vanilla deaths outside combat still end this inventory life.
-        quit(combat.key(e.getEntity()));
+        if (!combat.managed(e.getEntity().getWorld())) quit(combat.key(e.getEntity()));
     }
-    @EventHandler(priority=EventPriority.MONITOR) public void respawn(com.destroystokyo.paper.event.player.PlayerPostRespawnEvent e) {
+    void respawn(com.destroystokyo.paper.event.player.PlayerPostRespawnEvent e) {
         Player p=e.getPlayer();SessionKey key=combat.key(p);
         var l=join(p,key);sessions.post(combat.mailbox,l,()-> {
             loaded(key,l);

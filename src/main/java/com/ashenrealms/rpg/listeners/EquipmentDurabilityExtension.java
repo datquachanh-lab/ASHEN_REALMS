@@ -33,7 +33,12 @@ public final class EquipmentDurabilityExtension implements PaperCombat.Extension
     public static final int DEFAULT_DURABILITY_LOSS_PER_DEATH = 10;
     public static final long DEFAULT_DB_TIMEOUT_MS = 2_000L;
 
-    private record DeathSnapshot(long deathId, List<UUID> itemIds) {}
+    private record DeathSnapshot(long deathId, List<UUID> itemIds, long generation) {}
+
+    private java.util.function.Consumer<SessionKey> beforeWrite = ignored -> {};
+    public void beforeWrite(java.util.function.Consumer<SessionKey> guard) {
+        beforeWrite = Objects.requireNonNull(guard);
+    }
 
     private final DatabaseManager databaseManager;
     private final EquipmentManager equipmentManager;
@@ -77,6 +82,7 @@ public final class EquipmentDurabilityExtension implements PaperCombat.Extension
      * Captures the player's currently equipped item IDs at death claim time, before respawn/recovery.
      */
     public void captureAtDeathClaim(SessionKey key) {
+        if (databaseManager.usesIdentity()) return; // legacy adapter only
         Objects.requireNonNull(key, "key must not be null");
         long deathId = deathIdLookup.applyAsLong(key);
         if (deathId <= 0L) {
@@ -86,11 +92,13 @@ public final class EquipmentDurabilityExtension implements PaperCombat.Extension
         List<UUID> ids = loadout.equippedItems().stream()
                 .map(ItemInstance::instanceId)
                 .toList();
-        capturedAtClaim.put(key, new DeathSnapshot(deathId, ids));
+        capturedAtClaim.put(key, new DeathSnapshot(deathId, ids,databaseManager.generation(key.uuid())));
     }
 
     @Override
     public void durability(SessionKey player) {
+        // V4 uses the confirmed death event and the DB worker, never the restore hook.
+        if (databaseManager.usesIdentity()) return;
         if (player == null) {
             return;
         }
@@ -104,9 +112,17 @@ public final class EquipmentDurabilityExtension implements PaperCombat.Extension
                 ? snapshot.itemIds()
                 : null;
 
+
         try {
+            // A death receipt has no instance/revision tuple. Revoke first, never infer a PDC transition.
+            beforeWrite.accept(player);
             List<ItemInstance> updatedItems = databaseManager.executeSyncWithTimeout(
-                    conn -> applyDurabilityInTransaction(conn, player.uuid(), deathId, capturedIds),
+                    conn -> {
+                        try (var scope=com.ashenrealms.rpg.database.GenerationFence.bind(conn,player.uuid(),
+                                snapshot==null ? 0 : snapshot.generation())) {
+                            return applyDurabilityInTransaction(conn,player.uuid(),deathId,capturedIds);
+                        }
+                    },
                     DEFAULT_DB_TIMEOUT_MS
             );
             for (ItemInstance updated : updatedItems) {

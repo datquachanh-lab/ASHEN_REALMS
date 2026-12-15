@@ -176,6 +176,7 @@ public final class PaperCombat implements AutoCloseable {
     public void quit(SessionKey key) {
         if(hud!=null) hud.onLifePendingDeath(key);
         if(skills!=null) skills.quit(key);
+        death.quit(key);
         life.quit(key); extensions.quit(key);
     }
 

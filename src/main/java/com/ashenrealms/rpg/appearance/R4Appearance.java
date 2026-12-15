@@ -3,27 +3,23 @@ package com.ashenrealms.rpg.appearance;
 import com.ashenrealms.rpg.AshenRPG;
 import com.ashenrealms.rpg.appearance.R4Roster.Gender;
 import com.ashenrealms.rpg.appearance.R4Roster.Look;
-import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.character.AppearanceSink;
 import com.ashenrealms.rpg.utils.MessageUtils;
-import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.player.*;
-import org.bukkit.persistence.PersistentDataType;
 import java.io.IOException;
 import java.util.*;
 import java.util.logging.Level;
 
 /** All player state is confined to the Paper thread. The HTTP handler sees only a published ZIP. */
-public final class R4Appearance implements Listener, AutoCloseable {
+public final class R4Appearance implements Listener, AutoCloseable, AppearanceSink {
     private final AshenRPG plugin;
     private final R4Pack pack;
-    private final NamespacedKey key;
     private final Map<UUID, Optional<Look>> online = new HashMap<>();
     private final Map<UUID, UUID> sent = new HashMap<>();
     private final Set<UUID> declined = new HashSet<>();
     private final Set<UUID> warned = new HashSet<>();
-    private final Map<UUID, Long> changed = new HashMap<>();
     private Map<Integer,Look> published = Map.of();
     private R4Pack.Revision active;
     private boolean scheduled;
@@ -47,7 +43,6 @@ public final class R4Appearance implements Listener, AutoCloseable {
 
     private R4Appearance(AshenRPG plugin) throws IOException {
         this.plugin = plugin;
-        key = new NamespacedKey(plugin, "r4_gender");
         pack = new R4Pack(plugin.getConfig().getInt("r4-local.port", 25644));
     }
 
@@ -61,71 +56,29 @@ public final class R4Appearance implements Listener, AutoCloseable {
     public void quit(PlayerQuitEvent e) {
         UUID id = e.getPlayer().getUniqueId();
         online.remove(id);
+        snapshots.remove(id);
         sent.remove(id);
         declined.remove(id);
         warned.remove(id);
-        changed.remove(id);
         refresh();
     }
 
-    private CharacterData character(Player p) {
-        var manager = plugin.getCharacterManager();
-        UUID id = p.getUniqueId();
-        if (!p.isOnline() || !online.containsKey(id) || manager.isLoading(id)
-                || plugin.getServer().getPlayer(id) != p) return null;
-        return manager.getCached(id).filter(CharacterData::hasRace).orElse(null);
-    }
+    private final Map<UUID, View> snapshots = new HashMap<>();
 
-    public Optional<Gender> gender(Player p) {
-        var data = character(p);
-        if (data == null) return Optional.empty();
-        return Gender.stored(p.getPersistentDataContainer().get(key, PersistentDataType.STRING), data.getCreatedAt());
-    }
-
-    public void loaded(Player p, boolean created) {
-        var data = character(p);
-        if (data == null) return;
-        if (created) p.getPersistentDataContainer().remove(key);
-        var chosen = gender(p);
-        online.put(p.getUniqueId(), chosen.map(g -> new Look(data.getRace(), g)));
+    @Override public void accept(View view) {
+        if (!online.containsKey(view.id())) return;
+        View old = snapshots.get(view.id());
+        if (old!=null && old.revision()>=view.revision()) return;
+        snapshots.put(view.id(),view);
+        online.put(view.id(),Optional.ofNullable(view.gender()).map(g -> new Look(view.race(),Gender.valueOf(g.name()))));
         refresh();
-        if (chosen.isEmpty()) {
-            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                var latest = character(p);
-                if (latest == null || latest.getCreatedAt() != data.getCreatedAt()
-                        || latest.getRace() != data.getRace() || gender(p).isPresent()) return;
-                if (p.getOpenInventory().getType() == org.bukkit.event.inventory.InventoryType.CRAFTING) {
-                    plugin.getGuiManager().openGenderSelection(p);
-                } else p.sendMessage(MessageUtils.info("Gõ /ashen gender để chọn giới tính."));
-            }, 10L);
+    }
+
+    @Override public void withdraw(View view) {
+        if (snapshots.remove(view.id(),view) && online.containsKey(view.id())) {
+            online.put(view.id(),Optional.empty());
+            refresh();
         }
-    }
-
-    public void reset(Player p) {
-        p.getPersistentDataContainer().remove(key);
-        if (online.containsKey(p.getUniqueId())) online.put(p.getUniqueId(), Optional.empty());
-        changed.remove(p.getUniqueId());
-        refresh();
-    }
-
-    public void select(Player p, Gender gender) {
-        CharacterData data = character(p);
-        if (data == null) return;
-        UUID id = p.getUniqueId();
-        var look = new Look(data.getRace(), gender);
-        long now = System.nanoTime();
-        if (!online.get(id).equals(Optional.of(look)) && changed.containsKey(id)
-                && now - changed.get(id) < 30_000_000_000L) {
-            p.sendMessage(MessageUtils.warn("Chờ 30 giây giữa hai lần đổi ngoại hình."));
-            return;
-        }
-        if (!online.get(id).equals(Optional.of(look))) changed.put(id, now);
-        p.getPersistentDataContainer().set(key, PersistentDataType.STRING, gender.encode(data.getCreatedAt()));
-        online.put(id, Optional.of(look));
-        declined.remove(id);
-        warned.remove(id);
-        p.sendMessage(MessageUtils.success("Đã chọn " + data.getRace().getDisplayName() + " • " + gender.label));
-        refresh();
     }
 
     private void refresh() {
@@ -173,7 +126,7 @@ public final class R4Appearance implements Listener, AutoCloseable {
     public void status(PlayerResourcePackStatusEvent e) {
         Player p = e.getPlayer();
         UUID id = p.getUniqueId();
-        if (!e.getID().equals(sent.get(id))) return;
+        if (plugin.getServer().getPlayer(id)!=p || !e.getID().equals(sent.get(id))) return;
         switch (e.getStatus()) {
             case ACCEPTED, DOWNLOADED -> { return; }
             case SUCCESSFULLY_LOADED -> p.sendMessage(MessageUtils.info("Đã nạp gói ngoại hình R4 HD."));
@@ -181,7 +134,7 @@ public final class R4Appearance implements Listener, AutoCloseable {
                 sent.remove(id);
                 declined.add(id);
                 p.removeResourcePack(e.getID());
-                p.sendMessage(MessageUtils.warn("Chưa nạp gói R4. Bạn vẫn có thể chơi. Dùng /ashen gender để thử lại."));
+                p.sendMessage(MessageUtils.warn("Chưa nạp gói R4. Bạn vẫn có thể chơi."));
             }
         }
         plugin.getLogger().info("R4 viewer slot " + R4Roster.slot(id) + " " + e.getStatus() + " " + published);

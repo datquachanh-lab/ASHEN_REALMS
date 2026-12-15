@@ -50,7 +50,7 @@ public final class ResourceRepository {
                 double sta = readSafeDouble(rs, "current_sta");
                 double poise = readSafeDouble(rs, "current_poise");
                 long updatedAt = rs.getLong("updated_at");
-                return Optional.of(new StoredResources(uuid, hp, mp, sta, poise, updatedAt));
+                return Optional.of(new StoredResources(uuid, hp, mp, sta, poise, updatedAt,Math.max(0,GenerationFence.state(connection,uuid))));
             }
         }
     }
@@ -74,7 +74,8 @@ public final class ResourceRepository {
 
         boolean previousAutoCommit = connection.getAutoCommit();
         connection.setAutoCommit(false);
-        try (PreparedStatement stmt = connection.prepareStatement(UPSERT_SQL)) {
+        try (var scope=GenerationFence.bind(connection,record.uuid(),record.generation());
+             PreparedStatement stmt = connection.prepareStatement(UPSERT_SQL)) {
             bindUpsertParameters(stmt, record);
             stmt.executeUpdate();
             connection.commit();
@@ -114,7 +115,16 @@ public final class ResourceRepository {
         boolean previousAutoCommit = connection.getAutoCommit();
         connection.setAutoCommit(false);
         int queued = 0;
-        try (PreparedStatement stmt = connection.prepareStatement(UPSERT_SQL)) {
+        var owners = new java.util.HashMap<UUID,Long>();
+        for (var r:records) {
+            var old = owners.put(r.uuid(),r.generation());
+            if (old!=null && old!=r.generation()) {
+                connection.setAutoCommit(previousAutoCommit);
+                throw new SQLException("Mixed resource generations");
+            }
+        }
+        try (var scope = GenerationFence.batch(connection,owners);
+             PreparedStatement stmt = connection.prepareStatement(UPSERT_SQL)) {
             for (StoredResources record : records) {
                 if (requireExistingPlayer && !characterExists(connection, record.uuid())) {
                     continue;
@@ -143,7 +153,10 @@ public final class ResourceRepository {
     /** Atomic freshness check also excludes snapshots from a deleted character's previous lifetime. */
     public void restoreIfNewer(Connection connection, StoredResources snapshot) throws SQLException {
         validateWritable(snapshot);
-        try (PreparedStatement stmt = connection.prepareStatement("""
+        if (GenerationFence.enabled(connection) && (snapshot.generation()<=0 ||
+                GenerationFence.state(connection,snapshot.uuid())!=snapshot.generation())) return;
+        try (var scope=GenerationFence.bind(connection,snapshot.uuid(),snapshot.generation());
+             PreparedStatement stmt = connection.prepareStatement("""
                 INSERT INTO character_resources(uuid, current_hp, current_mp, current_sta, current_poise, updated_at)
                 SELECT ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM players WHERE uuid = ? AND created_at <= ?)
                 ON CONFLICT(uuid) DO UPDATE SET current_hp=excluded.current_hp, current_mp=excluded.current_mp,

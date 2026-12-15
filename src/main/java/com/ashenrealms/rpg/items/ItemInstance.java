@@ -19,8 +19,18 @@ public record ItemInstance(
         DurabilityState durability,
         int revision,
         int enhancementLevel,
-        SocketState sockets
+        SocketState sockets,
+        long generation
 ) {
+    public ItemInstance(UUID id,UUID owner,String template,Rarity rarity,Tier tier,DurabilityState durability,
+                        int revision,int enhancement,SocketState sockets) {
+        this(id,owner,template,rarity,tier,durability,revision,enhancement,sockets,0);
+    }
+
+    public ItemInstance issuedFor(long life) {
+        if (life<0 || generation!=0 && generation!=life) throw new IllegalArgumentException("Invalid item generation");
+        return new ItemInstance(instanceId,ownerUuid,templateId,rarity,tier,durability,revision,enhancementLevel,sockets,life);
+    }
     public ItemInstance {
         Objects.requireNonNull(instanceId, "instanceId must not be null");
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
@@ -74,27 +84,27 @@ public record ItemInstance(
 
     public ItemInstance withTier(Tier nextTier) {
         return new ItemInstance(
-                instanceId, ownerUuid, templateId, rarity, nextTier, durability, revision, enhancementLevel, sockets);
+                instanceId, ownerUuid, templateId, rarity, nextTier, durability, revision, enhancementLevel, sockets,generation);
     }
 
     public ItemInstance withDurability(DurabilityState nextDurability) {
         return new ItemInstance(
-                instanceId, ownerUuid, templateId, rarity, tier, nextDurability, revision, enhancementLevel, sockets);
+                instanceId, ownerUuid, templateId, rarity, tier, nextDurability, revision, enhancementLevel, sockets,generation);
     }
 
     public ItemInstance withSockets(SocketState nextSockets) {
         return new ItemInstance(
-                instanceId, ownerUuid, templateId, rarity, tier, durability, revision, enhancementLevel, nextSockets);
+                instanceId, ownerUuid, templateId, rarity, tier, durability, revision, enhancementLevel, nextSockets,generation);
     }
 
     public ItemInstance withOwner(UUID nextOwnerUuid) {
         return new ItemInstance(
-                instanceId, nextOwnerUuid, templateId, rarity, tier, durability, revision, enhancementLevel, sockets);
+                instanceId, nextOwnerUuid, templateId, rarity, tier, durability, revision, enhancementLevel, sockets,generation);
     }
 
     public ItemInstance withRevision(int nextRevision) {
         return new ItemInstance(
-                instanceId, ownerUuid, templateId, rarity, tier, durability, nextRevision, enhancementLevel, sockets);
+                instanceId, ownerUuid, templateId, rarity, tier, durability, nextRevision, enhancementLevel, sockets,generation);
     }
 
     public ItemInstance withNextRevision() {

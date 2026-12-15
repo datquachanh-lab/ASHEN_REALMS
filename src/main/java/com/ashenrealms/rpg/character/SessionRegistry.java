@@ -13,7 +13,16 @@ public final class SessionRegistry {
     private static final AtomicLong sequence = new AtomicLong();
     private final Map<UUID, Long> active = new HashMap<>();
 
+    private final java.util.Set<UUID> resetting = new java.util.HashSet<>();
+
+    synchronized boolean reserveReset(UUID id) {
+        return !active.containsKey(id) && resetting.add(id);
+    }
+
+    synchronized void releaseReset(UUID id) { resetting.remove(id); }
+
     public synchronized SessionKey beginSession(UUID uuid) {
+        if (resetting.contains(uuid)) throw new IllegalStateException("Character reset in progress");
         Objects.requireNonNull(uuid);
         long epoch = sequence.updateAndGet(Math::incrementExact);
         active.put(uuid, epoch);

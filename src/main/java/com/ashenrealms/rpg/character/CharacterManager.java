@@ -131,8 +131,9 @@ public final class CharacterManager {
         Objects.requireNonNull(username);
         synchronized (sessions) {
             if (!sessions.isCurrent(uuid, epoch)) return CompletableFuture.completedFuture(Optional.empty());
+            reviews.remove(uuid);
             loadingPlayers.put(uuid, epoch);
-            return databaseManager.supplyAsync(conn -> {
+            return databaseManager.forCharacter(uuid, conn -> {
                 Optional<CharacterData> loaded = repository.findByUuid(conn, uuid);
                 if (loaded.isPresent() && !username.equals(loaded.get().getUsername())) {
                     repository.updateUsername(conn, uuid, username);
@@ -179,7 +180,7 @@ public final class CharacterManager {
         if (cached != null) {
             return CompletableFuture.completedFuture(Optional.of(cached.copy()));
         }
-        return databaseManager.supplyAsync(conn -> repository.findByUuid(conn, uuid));
+        return databaseManager.forCharacter(uuid, conn -> repository.findByUuid(conn, uuid));
     }
 
     /**
@@ -193,7 +194,7 @@ public final class CharacterManager {
             return CompletableFuture.completedFuture(SelectionResult.INVALID_SELECTION);
         }
 
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forCharacter(uuid, conn -> {
             Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
             long now = Instant.now().toEpochMilli();
 
@@ -267,7 +268,7 @@ public final class CharacterManager {
             return CompletableFuture.completedFuture(SelectionResult.INVALID_SELECTION);
         }
 
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forCharacter(uuid, conn -> {
             Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
             if (existingOpt.isEmpty()) {
                 return SelectionResult.RACE_REQUIRED;
@@ -299,7 +300,7 @@ public final class CharacterManager {
 
     public CompletableFuture<Boolean> setTutorialCompleted(UUID uuid, boolean completed) {
         Objects.requireNonNull(uuid, "uuid must not be null");
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forCharacter(uuid, conn -> {
             boolean updated = repository.updateTutorialCompleted(conn, uuid, completed);
             if (updated) {
                 CharacterData cached = cache.get(uuid);
@@ -339,7 +340,8 @@ public final class CharacterManager {
 
             // The successful writer acquires this monitor to publish. Its continuation is
             // registered before releasing the monitor and thus runs on the worker, after JDBC unlock.
-            var operation = databaseManager.supplyAsync(conn -> persistXp(conn, uuid, amount, epoch, deathId))
+            long life = generation(uuid);
+            var operation = databaseManager.forGeneration(uuid,life, conn -> persistXp(conn, uuid, amount, epoch, deathId))
                     .handle((publication, failure) -> {
                         if (failure != null) {
                             if (death != null) acceptedDeaths.remove(death);
@@ -354,7 +356,7 @@ public final class CharacterManager {
                         if (result.publishedToCache() && result.levelUps() > 0) {
                             notifyLevelChange(publication.data(), epoch);
                         } else if (result.status() == Status.STALE_SESSION_COMMITTED) {
-                            refreshReconnectedPlayer(uuid);
+                            refreshReconnectedPlayer(uuid,life);
                         }
                         return result;
                     });
@@ -366,6 +368,38 @@ public final class CharacterManager {
     private static XpResult unchanged(Status status, CharacterData data, long epoch, Long deathId) {
         return XpResult.unchanged(status, data == null ? 0 : data.getLevel(), data == null ? 0 : data.getXp(),
                 epoch, deathId);
+    }
+
+    public long deathXpBalance(Connection conn, UUID owner, long generation) throws SQLException {
+        var row = repository.findByUuid(conn,owner).orElseThrow(() -> new SQLException("Missing player"));
+        if (row.generation() != generation) throw new SQLException("Death generation mismatch");
+        return row.getXp();
+    }
+
+    /** Invoked only inside the generation-fenced death transaction. Never publish before commit. */
+    public CharacterData stageDeathXp(Connection conn, UUID owner, long generation, boolean exempt)
+            throws SQLException {
+        if (conn.getAutoCommit() || !databaseManager.usesIdentity()) throw new SQLException("Missing death transaction");
+        CharacterData row = repository.findByUuid(conn, owner).orElseThrow(() -> new SQLException("Missing player"));
+        if (row.generation() != generation) throw new SQLException("Death generation mismatch");
+        if (!exempt) {
+            var change = XpProgression.penalty(row.getLevel(),row.getXp());
+            if (change.status() == Status.COMMITTED) {
+                var next = row.copy();
+                next.setXp(change.xp());
+                next.setUpdatedAt(Instant.now().toEpochMilli());
+                if (!repository.update(conn,next)) throw new SQLException("Death XP update failed");
+            }
+        }
+        return row;
+    }
+
+    public void publishDeathXp(Connection conn, UUID owner, long generation, long epoch) throws SQLException {
+        if (!conn.getAutoCommit()) throw new SQLException("Unconfirmed death");
+        var row = repository.findByUuid(conn,owner).orElseThrow(() -> new SQLException("Missing player"));
+        synchronized (sessions) {
+            if (row.generation() == generation && sessions.isCurrent(owner,epoch)) cache.put(owner,row);
+        }
     }
 
     private Publication persistXp(Connection conn, UUID uuid, long amount, long epoch, Long deathId)
@@ -420,10 +454,10 @@ public final class CharacterManager {
     }
 
     /** Re-read on the same queue for the replacement token. A later quit invalidates this refresh too. */
-    private void refreshReconnectedPlayer(UUID uuid) {
+    private void refreshReconnectedPlayer(UUID uuid,long life) {
         long replacement = sessions.currentEpoch(uuid);
         if (replacement == 0) return;
-        databaseManager.supplyAsync(conn -> {
+        databaseManager.forGeneration(uuid,life, conn -> {
             CharacterData row = repository.findByUuid(conn, uuid).orElse(null);
             synchronized (sessions) {
                 if (row == null || !sessions.isCurrent(uuid, replacement)) return null;
@@ -443,7 +477,7 @@ public final class CharacterManager {
         Objects.requireNonNull(username, "username must not be null");
         Objects.requireNonNull(race, "race must not be null");
 
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forCharacter(uuid, conn -> {
             long now = Instant.now().toEpochMilli();
             Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
             if (existingOpt.isEmpty()) {
@@ -476,7 +510,7 @@ public final class CharacterManager {
         Objects.requireNonNull(uuid, "uuid must not be null");
         Objects.requireNonNull(playerClass, "playerClass must not be null");
 
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forCharacter(uuid, conn -> {
             Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
             if (existingOpt.isEmpty() || !existingOpt.get().hasRace()) {
                 return false;
@@ -498,7 +532,7 @@ public final class CharacterManager {
         Objects.requireNonNull(uuid, "uuid must not be null");
         int clampedLevel = Math.max(1, Math.min(1000, level));
 
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forCharacter(uuid, conn -> {
             Optional<CharacterData> existingOpt = repository.findByUuid(conn, uuid);
             if (existingOpt.isEmpty()) {
                 return false;
@@ -514,12 +548,168 @@ public final class CharacterManager {
         });
     }
 
+    public long generation(UUID uuid) { return databaseManager.generation(uuid); }
+
     public CompletableFuture<Boolean> adminResetCharacter(UUID uuid) {
-        Objects.requireNonNull(uuid, "uuid must not be null");
-        return databaseManager.supplyAsync(conn -> {
-            boolean deleted = repository.deleteByUuid(conn, uuid);
-            cache.remove(uuid);
-            return deleted;
+        // No UUID-only reset in a generation-enabled store.
+        if (databaseManager.usesIdentity()) return CompletableFuture.completedFuture(false);
+        return resetConfirmed(uuid, 0);
+    }
+
+    private record AuthorizedDelete(Connection connection,UUID id) {}
+    private static final ThreadLocal<AuthorizedDelete> deleting = new ThreadLocal<>();
+    public static boolean resetAuthorized(Connection c, UUID id) {
+        var permit=deleting.get();
+        return permit!=null && permit.connection()==c && permit.id().equals(id);
+    }
+    private record IssuedReview(ResetReview review,long issuedAt) {}
+    private final Map<UUID,IssuedReview> reviews = new ConcurrentHashMap<>();
+
+    public record ResetReview(UUID id, long generation, long gold, int instances, int unresolved,
+                              int offers, int legacy, String balances, String pity) {
+        public boolean blocked() { return instances!=0 || unresolved!=0 || offers!=0 || legacy!=0; }
+    }
+
+    public CompletableFuture<ResetReview> reviewReset(UUID id) {
+        return reviewReset(id,generation(id));
+    }
+
+    public CompletableFuture<ResetReview> reviewReset(UUID id,long life) {
+        if (!databaseManager.usesIdentity() || life<=0 || isOnlineSession(id))
+            return CompletableFuture.completedFuture(null);
+        return databaseManager.forGeneration(id,life,c->{
+            reviews.remove(id);
+            ResetReview review=reviewReset(c,id,life);
+            if (review!=null && !review.blocked() && !isOnlineSession(id))
+                reviews.put(id,new IssuedReview(review,System.nanoTime()));
+            return review;
+        });
+    }
+
+    private ResetReview reviewReset(Connection c,UUID id,long life) throws SQLException {
+        try (var q=c.prepareStatement("""
+                SELECT p.gold,
+                  (SELECT count(*) FROM item_instances WHERE owner_uuid=p.uuid),
+                  (SELECT count(*) FROM item_tx_ledger WHERE owner_uuid=p.uuid AND
+                    (owner_generation_id IS NULL OR delivery_attempt IS NOT NULL OR
+                     state='COMMITTED_PENDING_DELIVERY' OR action='CRAFT_T1')),
+                  (SELECT count(*) FROM auction_listings WHERE seller_uuid=p.uuid),
+                  (SELECT count(*) FROM legacy_material_balances WHERE owner_uuid=p.uuid) +
+                  (SELECT count(*) FROM legacy_pity_state WHERE owner_uuid=p.uuid) +
+                  (SELECT count(*) FROM legacy_durability_death_ledger WHERE owner_uuid=p.uuid),
+                  (SELECT group_concat(hex(material_id)||'='||quantity,',') FROM material_balances
+                     WHERE owner_uuid=p.uuid AND owner_generation_id=g.generation_id),
+                  (SELECT group_concat(target_tier||'='||fail_count,',') FROM pity_state
+                     WHERE owner_uuid=p.uuid AND owner_generation_id=g.generation_id)
+                FROM players p JOIN character_generations g ON p.uuid=g.uuid WHERE p.uuid=? AND g.generation_id=?
+                """)) {
+            q.setString(1,id.toString());
+            q.setLong(2,life);
+            try (var r=q.executeQuery()) {
+                return r.next()?new ResetReview(id,life,r.getLong(1),r.getInt(2),r.getInt(3),r.getInt(4),
+                        r.getInt(5),r.getString(6),r.getString(7)):null;
+            }
+        }
+    }
+
+    public CompletableFuture<Boolean> resetConfirmed(UUID uuid, long expected) {
+        if (databaseManager.usesIdentity()) return CompletableFuture.completedFuture(false);
+        return resetConfirmed(uuid,expected,null);
+    }
+
+    public CompletableFuture<Boolean> resetConfirmed(UUID uuid,long expected,ResetReview review) {
+        if (!databaseManager.usesIdentity()) {
+            return databaseManager.forCharacter(uuid,c->{
+                boolean deleted=repository.deleteByUuid(c,uuid);
+                if (deleted) cache.remove(uuid);
+                return deleted;
+            });
+        }
+        if (review!=null && review.blocked())
+            return CompletableFuture.failedFuture(new SQLException("Unresolved RPG ownership"));
+        IssuedReview issued=reviews.get(uuid);
+        if (expected<=0 || review==null || issued==null || issued.review()!=review ||
+                review.blocked() || !uuid.equals(review.id()) || expected!=review.generation() ||
+                !reviews.remove(uuid,issued) || isOnlineSession(uuid))
+            return CompletableFuture.completedFuture(false);
+        // The worker owns the reservation. Cancelling the caller's future must not release it.
+        var reserved = new java.util.concurrent.atomic.AtomicBoolean();
+        var result = databaseManager.forGeneration(uuid,expected,c->{
+            if (System.nanoTime()-issued.issuedAt()>=TimeUnit.SECONDS.toNanos(30) ||
+                    !sessions.reserveReset(uuid)) return false;
+            reserved.set(true);
+            return resetInTransaction(c,review);
+        });
+        // Release only after the generation cache reflects the transaction outcome.
+        return result.whenComplete((deleted,failure)->{
+            if (reserved.get() && !databaseManager.requiresReconciliation()) sessions.releaseReset(uuid);
+        }).copy();
+    }
+
+    private boolean resetInTransaction(Connection c,ResetReview review) throws SQLException {
+        UUID id=review.id();
+        if (!c.getAutoCommit()) throw new SQLException("Reset needs a dedicated transaction");
+        // Committed separately. Any interruption before cleanup leaves a durable startup stop.
+        try (var insert=c.prepareStatement("INSERT INTO reset_holds VALUES (?,?)")) {
+            insert.setString(1,id.toString());
+            insert.setLong(2,review.generation());
+            if (insert.executeUpdate()!=1) throw new SQLException("Reset already reserved");
+        } catch (SQLException | RuntimeException | Error ex) {
+            databaseManager.freezeForReconciliation();
+            throw ex;
+        }
+        boolean committing=false;
+        boolean resolved=false;
+        try {
+            c.setAutoCommit(false);
+            if (!review.equals(reviewReset(c,id,review.generation()))) {
+                c.rollback();
+                resolved=true;
+                return false;
+            }
+            deleting.set(new AuthorizedDelete(c,id));
+            try {
+                if (!repository.deleteByUuid(c,id)) throw new SQLException("Reset target missing");
+            } finally {
+                deleting.remove();
+            }
+            committing=true;
+            c.commit();
+            cache.computeIfPresent(id,(key,data)->data.generation()==review.generation()?null:data);
+            resolved=true;
+            return true;
+        } catch (SQLException | RuntimeException | Error ex) {
+            try {
+                c.rollback();
+                resolved=!committing;
+            } catch (SQLException rollback) { ex.addSuppressed(rollback); }
+            throw ex;
+        } finally {
+            if (!resolved) databaseManager.freezeForReconciliation();
+            else {
+                try {
+                    c.setAutoCommit(true);
+                    try (var clear=c.prepareStatement("DELETE FROM reset_holds WHERE uuid=? AND generation_id=?")) {
+                        clear.setString(1,id.toString());
+                        clear.setLong(2,review.generation());
+                        if (clear.executeUpdate()!=1) throw new SQLException("Unresolved reset");
+                    }
+                } catch (SQLException | RuntimeException | Error failure) {
+                    databaseManager.freezeForReconciliation();
+                    throw failure;
+                }
+            }
+        }
+    }
+
+    public CompletableFuture<Boolean> selectGender(UUID id, long generation, long epoch, CharacterGender gender) {
+        if (!sessions.isCurrent(id,epoch) || generation<=0) return CompletableFuture.completedFuture(false);
+        return databaseManager.forGeneration(id,generation,conn -> {
+            if (!sessions.isCurrent(id,epoch) || gender==null || getCached(id).filter(row -> row.hasRace() && row.generation()==generation).isEmpty()) return false;
+            if (!repository.updateGender(conn,id,generation,gender)) return false;
+            cache.computeIfPresent(id,(k,row) -> row.generation()==generation
+                    ? row.copy().withIdentity(generation,gender) : row);
+            return true;
         });
     }
 
@@ -541,13 +731,16 @@ public final class CharacterManager {
         synchronized (sessions) {
             if (!sessions.endSession(uuid, epoch)) return CompletableFuture.completedFuture(null);
             loadingPlayers.remove(uuid, epoch);
-            return databaseManager.runAsync(conn -> {
+            CharacterData saved=cache.get(uuid);
+            long retiring=saved==null?generation(uuid):saved.generation();
+            return databaseManager.<Void>forGeneration(uuid, retiring, conn -> {
                 CharacterData removed;
                 synchronized (sessions) {
-                    if (isOnlineSession(uuid)) return;
-                    removed = cache.remove(uuid);
+                    if (isOnlineSession(uuid)) return null;
+                    removed = cache.get(uuid);
+                    if (removed==null || removed.generation()!=retiring || !cache.remove(uuid,removed)) return null;
                 }
-                if (removed == null) return;
+                if (removed == null) return null;
                 // Accepted XP writes may have committed while this session was offline.
                 // Every character mutation is write-through. Flush the latest row on this queue.
                 var latest = repository.findByUuid(conn, uuid);
@@ -556,6 +749,7 @@ public final class CharacterManager {
                     snapshot.setUpdatedAt(Instant.now().toEpochMilli());
                     repository.update(conn, snapshot);
                 }
+                return null;
             }).exceptionally(ex -> {
                 logError("Failed to unload character cleanly for " + uuid, ex);
                 return null;
@@ -592,7 +786,7 @@ public final class CharacterManager {
                 long budgetMillis = Math.max(1L, databaseManager.getShutdownLockTimeoutMillis());
                 long deadlineNanos = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(budgetMillis);
                 BatchUpdateResult result = databaseManager.executeSyncWithTimeout(conn ->
-                        repository.updateBatch(
+                        repository.updateShutdownBatch(
                                 conn,
                                 snapshots,
                                 CharacterRepository.DEFAULT_BATCH_CHUNK_SIZE,
@@ -664,6 +858,8 @@ public final class CharacterManager {
             return;
         }
         cache.computeIfPresent(uuid, (ignored, current) -> {
+            if (databaseManager.usesIdentity() && current.generation()!=
+                    com.ashenrealms.rpg.database.GenerationFence.expected(uuid)) return current;
             CharacterData copy = current.copy();
             copy.setGold(newGold);
             copy.setUpdatedAt(updatedAtMillis);
@@ -680,7 +876,7 @@ public final class CharacterManager {
         if (amount < 0L) {
             return CompletableFuture.completedFuture(new GoldMutationResult(GoldMutationStatus.INVALID_AMOUNT, 0L));
         }
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forCharacter(uuid, conn -> {
             long now = repository.clock().millis();
             Optional<Long> existing = repository.findGold(conn, uuid);
             if (existing.isEmpty()) {
@@ -710,7 +906,7 @@ public final class CharacterManager {
         if (amount < 0L) {
             return CompletableFuture.completedFuture(new GoldMutationResult(GoldMutationStatus.INVALID_AMOUNT, 0L));
         }
-        return databaseManager.supplyAsync(conn -> {
+        return databaseManager.forCharacter(uuid, conn -> {
             long now = repository.clock().millis();
             Optional<Long> updated = repository.creditGold(conn, uuid, amount, now);
             if (updated.isEmpty()) {

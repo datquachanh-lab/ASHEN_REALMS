@@ -66,6 +66,9 @@ public final class TransactionCoordinator {
         void onCheckpoint(TxCheckpoint checkpoint, UUID txId);
     }
 
+    public enum DeliveryResult { NOT_GIVEN, VERIFIED, UNKNOWN }
+
+    /** false guarantees no mutation and no outstanding callback. Ambiguity must throw. */
     @FunctionalInterface
     public interface DeliveryCallback {
         boolean tryDeliver(UUID ownerUuid, ItemTransactionLedger.TxRecord record);
@@ -181,6 +184,18 @@ public final class TransactionCoordinator {
         return clock;
     }
 
+    /** One object per admission. The very same object travels with its completion. */
+    public record Operation(UUID owner, long generation, long epoch, UUID tx) {}
+
+    public interface WeaponMutation {
+        void begin(Operation op, String action, String request);
+        void finish(Operation op, TxOutcome result, Throwable error);
+    }
+    private volatile WeaponMutation mutation;
+    public void bindWeaponMutation(WeaponMutation listener) {
+        mutation = Objects.requireNonNull(listener);
+    }
+
     public boolean isPlayerBusy(UUID ownerUuid) {
         return ownerUuid != null && inFlightPlayers.contains(ownerUuid);
     }
@@ -195,6 +210,11 @@ public final class TransactionCoordinator {
             TransactionalWork work,
             DeliveryCallback deliveryCallback
     ) {
+        return executeAsync(txId,ownerUuid,action,action,work,deliveryCallback);
+    }
+
+    public CompletableFuture<TxOutcome> executeAsync(UUID txId, UUID ownerUuid, String action, String requestKey,
+            TransactionalWork work, DeliveryCallback deliveryCallback) {
         Objects.requireNonNull(txId, "txId must not be null");
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         if (action == null || action.isBlank()) {
@@ -202,6 +222,8 @@ public final class TransactionCoordinator {
         }
         Objects.requireNonNull(work, "work must not be null");
 
+        if (com.ashenrealms.rpg.database.DeathDurability.ACTION.equals(action))
+            throw new IllegalArgumentException("Death receipts never use delivery");
         if (!inFlightPlayers.add(ownerUuid)) {
             return CompletableFuture.completedFuture(new TxOutcome(
                     txId,
@@ -213,8 +235,30 @@ public final class TransactionCoordinator {
             ));
         }
 
-        return databaseManager.supplyAsync(conn -> executeOnConnection(conn, txId, ownerUuid, action, work, deliveryCallback))
-                .whenComplete((res, err) -> inFlightPlayers.remove(ownerUuid));
+        long life=databaseManager.generation(ownerUuid);
+        long epoch=characterManager==null ? 0 : characterManager.sessions().currentEpoch(ownerUuid);
+        WeaponMutation guard = com.ashenrealms.rpg.items.WeaponCustody.MUTATIONS.contains(action)
+                ? mutation : null;
+        Operation op = guard == null ? null : new Operation(ownerUuid,life,epoch,txId);
+        if (guard != null) {
+            try {
+                guard.begin(op, action, requestKey);
+            } catch (RuntimeException invalid) {
+                inFlightPlayers.remove(ownerUuid);
+                return CompletableFuture.completedFuture(new TxOutcome(txId, TxStatus.REJECTED_VALIDATION,
+                        null, null, null, invalid.getMessage()));
+            }
+        }
+        return databaseManager.forGeneration(ownerUuid,life, conn -> {
+            if (databaseManager.usesIdentity() && (life<=0 || (characterManager!=null &&
+                    characterManager.sessions().currentEpoch(ownerUuid)!=epoch)))
+                throw new SQLException("Retired transaction owner");
+            return executeOnConnection(conn, txId, ownerUuid, action, requestKey, work, deliveryCallback,epoch);
+        })
+                .whenComplete((res, err) -> {
+                    inFlightPlayers.remove(ownerUuid);
+                    if (guard != null) guard.finish(op, res, err);
+                });
     }
 
     private TxOutcome executeOnConnection(
@@ -222,14 +266,18 @@ public final class TransactionCoordinator {
             UUID txId,
             UUID ownerUuid,
             String action,
+            String requestKey,
             TransactionalWork work,
-            DeliveryCallback deliveryCallback
+            DeliveryCallback deliveryCallback,long acceptedEpoch
     ) {
         try {
             Optional<ItemTransactionLedger.TxRecord> existingOpt = ledger.findByTxId(conn, txId);
             if (existingOpt.isPresent()) {
                 ItemTransactionLedger.TxRecord existing = existingOpt.get();
-                if (!existing.ownerUuid().equals(ownerUuid) || !existing.action().equals(action)) {
+                if (!existing.ownerUuid().equals(ownerUuid) || !existing.action().equals(action)
+                        || (databaseManager.usesIdentity() && (!existing.intact()
+                        || existing.generation()!=databaseManager.generation(ownerUuid)
+                        || !Objects.equals(requestKey,existing.requestKey())))) {
                     return new TxOutcome(txId, TxStatus.REJECTED_VALIDATION, null, null, null,
                             "Transaction ID mismatch for tx_id=" + txId);
                 }
@@ -241,8 +289,10 @@ public final class TransactionCoordinator {
                     return new TxOutcome(txId, TxStatus.ROLLED_BACK, existing.payloadJson(), null, null,
                             "Transaction was rolled back");
                 }
-                boolean delivered = deliveryCallback == null || deliveryCallback.tryDeliver(ownerUuid, existing);
-                if (delivered) {
+                boolean delivered = databaseManager.usesIdentity()
+                        ? deliverScoped(conn,existing,deliveryCallback)
+                        : deliveryCallback == null || deliveryCallback.tryDeliver(ownerUuid, existing);
+                if (delivered && !databaseManager.usesIdentity()) {
                     ledger.markDelivered(conn, txId);
                 }
                 return new TxOutcome(txId, TxStatus.IDEMPOTENT_REPLAY, existing.payloadJson(), null, null,
@@ -251,11 +301,13 @@ public final class TransactionCoordinator {
 
             WorkResult result;
             boolean previousAutoCommit = conn.getAutoCommit();
+            boolean committing = false;
             conn.setAutoCommit(false);
             try {
                 result = work.execute(conn);
-                ledger.recordPendingDelivery(conn, txId, ownerUuid, action, result.payloadJson());
+                ledger.recordPendingDelivery(conn, txId, ownerUuid, action, result.payloadJson(),requestKey);
                 checkpointListener.onCheckpoint(TxCheckpoint.BEFORE_COMMIT, txId);
+                committing = true;
                 conn.commit();
             } catch (ValidationException ex) {
                 rollbackQuietly(conn, ex);
@@ -268,22 +320,30 @@ public final class TransactionCoordinator {
                 return new TxOutcome(txId, TxStatus.REJECTED_REVISION_CONFLICT, null, null, null, ex.getMessage());
             } catch (SQLException | RuntimeException ex) {
                 rollbackQuietly(conn, ex);
+                if (mutation != null && (committing || ex.getSuppressed().length > 0)) {
+                    databaseManager.freezeForReconciliation();
+                    return new TxOutcome(txId, TxStatus.DATABASE_ERROR, null, null, null, "Uncertain commit or rollback");
+                }
                 return new TxOutcome(txId, TxStatus.ROLLED_BACK, null, null, null, ex.getMessage());
             } finally {
-                conn.setAutoCommit(previousAutoCommit);
+                if (mutation == null || !databaseManager.requiresReconciliation())
+                    conn.setAutoCommit(previousAutoCommit);
             }
 
             // Post-commit in-memory sync on ashen-db-worker so batch shutdown never overwrites Gold/Equipment
-            if (result.updatedGold() != null && characterManager != null) {
+            boolean sameSession = !databaseManager.usesIdentity() || characterManager==null ||
+                    characterManager.sessions().currentEpoch(ownerUuid)==acceptedEpoch;
+            if (sameSession && result.updatedGold() != null && characterManager != null) {
                 characterManager.syncCachedGold(ownerUuid, result.updatedGold(), clock.millis());
             }
-            if (result.updatedItem() != null && equipmentManager != null) {
+            if (sameSession && result.updatedItem() != null && equipmentManager != null
+                    && (mutation == null || !com.ashenrealms.rpg.items.WeaponCustody.MUTATIONS.contains(action))) {
                 equipmentManager.syncUpdatedItemInLoadout(ownerUuid, result.updatedItem());
                 if (statManager != null && characterManager != null) {
                     Optional<CharacterData> cached = characterManager.getCached(ownerUuid);
                     if (cached.isPresent()) {
                         long epoch = characterManager.sessions().currentEpoch(ownerUuid);
-                        if (epoch > 0) {
+                        if (epoch > 0 && (!databaseManager.usesIdentity() || epoch==acceptedEpoch)) {
                             statManager.recalculate(cached.get().copy(), epoch);
                         }
                     }
@@ -293,11 +353,14 @@ public final class TransactionCoordinator {
             checkpointListener.onCheckpoint(TxCheckpoint.AFTER_COMMIT_BEFORE_DELIVERY, txId);
 
             ItemTransactionLedger.TxRecord committedRecord = ledger.findByTxId(conn, txId).orElse(null);
-            boolean delivered = deliveryCallback == null
-                    || (committedRecord != null && deliveryCallback.tryDeliver(ownerUuid, committedRecord));
+            boolean delivered = databaseManager.usesIdentity()
+                    ? sameSession && deliverScoped(conn,committedRecord,deliveryCallback)
+                    : deliveryCallback == null || (committedRecord != null && deliveryCallback.tryDeliver(ownerUuid, committedRecord));
             if (delivered) {
-                checkpointListener.onCheckpoint(TxCheckpoint.AFTER_DELIVERY_BEFORE_ACK, txId);
-                ledger.markDelivered(conn, txId);
+                if (!databaseManager.usesIdentity()) {
+                    checkpointListener.onCheckpoint(TxCheckpoint.AFTER_DELIVERY_BEFORE_ACK, txId);
+                    ledger.markDelivered(conn, txId);
+                }
                 checkpointListener.onCheckpoint(TxCheckpoint.AFTER_ACK_BEFORE_SAVE, txId);
                 return new TxOutcome(txId, TxStatus.COMMITTED_DELIVERED, result.payloadJson(),
                         result.updatedGold(), result.updatedItem(), "Committed and delivered");
@@ -331,16 +394,21 @@ public final class TransactionCoordinator {
     ) {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         Objects.requireNonNull(callback, "callback must not be null");
-        return databaseManager.supplyAsync(conn -> {
+        long life=databaseManager.generation(ownerUuid);
+        long epoch=characterManager==null ? 0 : characterManager.sessions().currentEpoch(ownerUuid);
+        return databaseManager.forGeneration(ownerUuid,life,conn -> {
             List<ItemTransactionLedger.TxRecord> pending = ledger.findPendingByOwner(conn, ownerUuid);
             List<UUID> deliveredTxIds = new ArrayList<>();
             for (ItemTransactionLedger.TxRecord record : pending) {
-                if (callback.tryDeliver(ownerUuid, record)) {
+                if (databaseManager.usesIdentity()) {
+                    if (characterManager!=null && epoch!=characterManager.sessions().currentEpoch(ownerUuid)) break;
+                    if (deliverScoped(conn,record,callback)) deliveredTxIds.add(record.txId());
+                } else if (callback.tryDeliver(ownerUuid, record)) {
                     ledger.markDelivered(conn, record.txId());
                     deliveredTxIds.add(record.txId());
                 }
             }
-            if (inventoryHasInstance != null) {
+            if (!databaseManager.usesIdentity() && inventoryHasInstance != null) {
                 for (ItemTransactionLedger.TxRecord record : ledger.findDeliveredByOwner(conn, ownerUuid)) {
                     if (deliveredTxIds.contains(record.txId())) {
                         continue;
@@ -365,6 +433,50 @@ public final class TransactionCoordinator {
         });
     }
 
+    private boolean deliverScoped(Connection c, ItemTransactionLedger.TxRecord record,
+                                  DeliveryCallback callback) throws SQLException {
+        if (record==null || record.generation()<=0 || record.attempt()!=null || !record.intact()
+                || record.generation()!=databaseManager.generation(record.ownerUuid())) return false;
+        if (record.state()!=ItemTransactionLedger.TxState.COMMITTED_PENDING_DELIVERY) return false;
+        if (!DualMaterialCraftingEngine.ACTION_CRAFT_T1.equals(record.action()))
+            return switch (record.action()) {
+                case "TIER_UPGRADE","STONE_FUSION","UNLOCK_SOCKET","INFUSE_RUNE",
+                     "REPAIR_BROKEN_SOCKET","EQUIP_REPAIR" -> ledger.markDelivered(c,record.txId());
+                default -> false;
+            };
+        UUID id = extractInstanceId(record.payloadJson());
+        if (id==null || callback==null || !eligible(c,record,id)) return false;
+        String claim = UUID.randomUUID().toString();
+        if (!ledger.attempt(c,record,null,claim,false)) return false;
+        // Claim persists even if the callback throws or resumes after the wait timed out.
+        var claimed=ledger.findByTxId(c,record.txId()).orElseThrow();
+        if (!claim.equals(claimed.attempt())) throw new SQLException("Claim lost");
+        boolean delivered = callback.tryDeliver(record.ownerUuid(),claimed);
+        if (delivered) checkpointListener.onCheckpoint(TxCheckpoint.AFTER_DELIVERY_BEFORE_ACK,record.txId());
+        if (!eligible(c,record,id)) throw new SQLException("Instance changed during delivery");
+        if (!ledger.attempt(c,record,claim,null,delivered)) throw new SQLException("Lost delivery claim");
+        return delivered;
+    }
+
+    private boolean eligible(Connection c,ItemTransactionLedger.TxRecord tx,UUID id) throws SQLException {
+        var item=itemRepository.findById(c,id).orElse(null);
+        if (item==null || !item.isOwnedBy(tx.ownerUuid()) || item.generation()!=tx.generation()
+                || item.revision()!=0 || !"T1".equals(item.tier().name())
+                || com.ashenrealms.rpg.database.GenerationFence.state(c,tx.ownerUuid())!=tx.generation()) return false;
+        String payload=tx.payloadJson();
+        if (!payload.contains("\"templateId\":\""+item.templateId()+"\"")
+                || payload.indexOf("\"templateId\"")!=payload.lastIndexOf("\"templateId\"")
+                || payload.indexOf("\"instanceId\"")!=payload.lastIndexOf("\"instanceId\"")) return false;
+        try (var q=c.prepareStatement("""
+                SELECT NOT EXISTS(SELECT 1 FROM player_equipment WHERE instance_id=?)
+                   AND NOT EXISTS(SELECT 1 FROM auction_listings WHERE item_instance_id=?)
+                """)) {
+            q.setString(1,id.toString());
+            q.setString(2,id.toString());
+            try (var r=q.executeQuery()) { return r.next() && r.getBoolean(1); }
+        }
+    }
+
     private static UUID extractInstanceId(String payloadJson) {
         if (payloadJson == null || payloadJson.isBlank()) {
             return null;
@@ -380,10 +492,11 @@ public final class TransactionCoordinator {
         }
     }
 
-    private static void rollbackQuietly(Connection conn, Throwable cause) {
+    private void rollbackQuietly(Connection conn, Throwable cause) {
         try {
             conn.rollback();
         } catch (SQLException rollbackEx) {
+            if (mutation != null) databaseManager.freezeForReconciliation();
             cause.addSuppressed(rollbackEx);
         }
     }

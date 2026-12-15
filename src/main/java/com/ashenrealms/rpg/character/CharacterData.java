@@ -12,6 +12,19 @@ import java.util.UUID;
 public final class CharacterData {
 
     private final UUID uuid;
+    private long generation;
+    private CharacterGender gender;
+
+    public long generation() { return generation; }
+    public CharacterGender gender() { return gender; }
+
+    public CharacterData withIdentity(long value, CharacterGender choice) {
+        if (value < 0 || (generation != 0 && generation != value))
+            throw new IllegalArgumentException("Character generation cannot change");
+        generation = value;
+        gender = choice;
+        return this;
+    }
     private String username;
     private Race race;
     private PlayerClass playerClass;
@@ -200,6 +213,6 @@ public final class CharacterData {
                 tutorialCompleted,
                 createdAt,
                 updatedAt
-        );
+        ).withIdentity(generation, gender);
     }
 }

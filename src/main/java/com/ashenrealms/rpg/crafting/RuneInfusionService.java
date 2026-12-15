@@ -48,7 +48,7 @@ public final class RuneInfusionService {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         Objects.requireNonNull(instanceId, "instanceId must not be null");
 
-        return coordinator.executeAsync(txId, ownerUuid, ACTION_UNLOCK_SOCKET, conn -> {
+        return coordinator.executeAsync(txId, ownerUuid, ACTION_UNLOCK_SOCKET, instanceId + "/" + expectedRevision, conn -> {
             ItemInstance item = requireOwnedItem(conn, ownerUuid, instanceId, expectedRevision);
             ItemTemplate template = itemRegistry.requireTemplate(item.templateId());
             SocketState sockets = item.sockets();
@@ -99,7 +99,7 @@ public final class RuneInfusionService {
             ));
         }
 
-        return coordinator.executeAsync(txId, ownerUuid, ACTION_INFUSE_RUNE, conn -> {
+        return coordinator.executeAsync(txId, ownerUuid, ACTION_INFUSE_RUNE, instanceId + "/" + expectedRevision + "/" + runeId, conn -> {
             ItemInstance item = requireOwnedItem(conn, ownerUuid, instanceId, expectedRevision);
             SocketState sockets = item.sockets();
             if (sockets.freeSockets() <= 0) {
@@ -154,7 +154,7 @@ public final class RuneInfusionService {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         Objects.requireNonNull(instanceId, "instanceId must not be null");
 
-        return coordinator.executeAsync(txId, ownerUuid, ACTION_REPAIR_BROKEN_SOCKET, conn -> {
+        return coordinator.executeAsync(txId, ownerUuid, ACTION_REPAIR_BROKEN_SOCKET, instanceId + "/" + expectedRevision, conn -> {
             ItemInstance item = requireOwnedItem(conn, ownerUuid, instanceId, expectedRevision);
             SocketState sockets = item.sockets();
             if (sockets.brokenSockets() <= 0) {

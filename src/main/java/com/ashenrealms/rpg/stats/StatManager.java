@@ -54,7 +54,8 @@ public final class StatManager {
     }
 
     /** Recomputes and caches stats tagged to the online session that requested the work. */
-    public CharacterStats recalculate(CharacterData data, long sessionEpoch) {
+    // Serialize provider evaluation with cache publication, including same-epoch gear changes.
+    public synchronized CharacterStats recalculate(CharacterData data, long sessionEpoch) {
         Objects.requireNonNull(data, "data must not be null");
         return recalculateAndCache(data.getUuid(), calculate(data), sessionEpoch);
     }

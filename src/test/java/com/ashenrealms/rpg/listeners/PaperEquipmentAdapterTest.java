@@ -89,6 +89,42 @@ class PaperEquipmentAdapterTest {
     }
 
     @Test
+    void legacyModelFallbackRequiresMatchingCharacterTemplateAndMaterial() {
+        UUID owner = UUID.randomUUID();
+        String model = "ashen:weapon/vanguard_greatsword";
+        var values = new HashMap<String, Object>();
+        values.put("item_owner", owner.toString());
+        values.put("character_generation", 1L);
+        values.put("item_template_id", "wpn_vanguard_greatsword");
+        values.put("item_instance_id", UUID.randomUUID().toString());
+        values.put("item_revision", 0);
+        var tags = (PersistentDataContainer) Proxy.newProxyInstance(
+                getClass().getClassLoader(), new Class[]{PersistentDataContainer.class},
+                (proxy, method, args) -> {
+                    var key = (NamespacedKey) args[0];
+                    assertEquals("ashenrpg", key.getNamespace());
+                    return switch (method.getName()) {
+                        case "has" -> values.containsKey(key.getKey());
+                        case "get" -> values.get(key.getKey());
+                        default -> throw new AssertionError(method);
+                    };
+                });
+        assertTrue(PaperAssetResolver.matchesLegacyModel(tags, owner, 1, registry, Material.IRON_SWORD, model));
+        assertFalse(PaperAssetResolver.matchesLegacyModel(tags, UUID.randomUUID(), 1, registry, Material.IRON_SWORD, model));
+        assertFalse(PaperAssetResolver.matchesLegacyModel(tags, owner, 2, registry, Material.IRON_SWORD, model));
+        assertFalse(PaperAssetResolver.matchesLegacyModel(tags, owner, 1, registry, Material.BOW, model));
+        assertFalse(PaperAssetResolver.matchesLegacyModel(tags, owner, 1, registry, Material.IRON_SWORD, "minecraft:iron_sword"));
+        assertFalse(PaperAssetResolver.matchesLegacyModel(tags, owner, 1, registry, Material.IRON_SWORD, "ashen:weapon/other"));
+        values.put("protected", (byte) 1);
+        assertFalse(PaperAssetResolver.matchesLegacyModel(tags, owner, 1, registry, Material.IRON_SWORD, model));
+        values.remove("protected");
+        values.put("item_instance_id", "malformed");
+        assertFalse(PaperAssetResolver.matchesLegacyModel(tags, owner, 1, registry, Material.IRON_SWORD, model));
+        values.remove("item_owner");
+        assertFalse(PaperAssetResolver.matchesLegacyModel(tags, owner, 1, registry, Material.IRON_SWORD, model));
+    }
+
+    @Test
     void paperHotbarPdcExtendsWeaponProjectionAndRejectsDuplicatesOrStaleRevisions() {
         var tags = new HashMap<Object, Object>();
         var data = (PersistentDataContainer) Proxy.newProxyInstance(

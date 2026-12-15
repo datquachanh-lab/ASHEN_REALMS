@@ -123,6 +123,8 @@ public final class ResourceRecoveryLog {
                 firstFailedAtMillis,
                 safeReason
         );
+        if (stored.generation()>0)
+            payload = payload.replaceFirst(" attempts=", " identity_v1="+stored.generation()+" attempts=");
         String line = payload + " crc32=" + computeCrc32Hex(payload) + "\n";
         byte[] encoded = line.getBytes(StandardCharsets.UTF_8);
 
@@ -321,7 +323,7 @@ public final class ResourceRecoveryLog {
 
     private static final Pattern SHUTDOWN_RECORD = Pattern.compile(
             "recordedAt=-?\\d+ source=SHUTDOWN_FAILURE uuid=(\\S+) hp=(\\S+) mp=(\\S+) sta=(\\S+) poise=(\\S+) "
-                    + "version=\\d+ updatedAt=(-?\\d+) attempts=\\d+ firstFailedAt=-?\\d+ reason=.* crc32=[0-9a-fA-F]{8}");
+                    + "version=\\d+ updatedAt=(-?\\d+)(?: identity_v1=(\\d+))? attempts=\\d+ firstFailedAt=-?\\d+ reason=.* crc32=[0-9a-fA-F]{8}");
 
     /** Snapshot the bounded append-only log under the same JVM and OS locks as the writer. */
     List<StoredResources> shutdownSnapshots() throws IOException {
@@ -349,7 +351,8 @@ public final class ResourceRecoveryLog {
                     if (!m.matches()) throw new IOException("Malformed resource shutdown record");
                     StoredResources snapshot = new StoredResources(UUID.fromString(m.group(1)),
                             Double.parseDouble(m.group(2)), Double.parseDouble(m.group(3)),
-                            Double.parseDouble(m.group(4)), Double.parseDouble(m.group(5)), Long.parseLong(m.group(6)));
+                            Double.parseDouble(m.group(4)), Double.parseDouble(m.group(5)), Long.parseLong(m.group(6)),
+                            m.group(7)==null ? 0 : Long.parseLong(m.group(7)));
                     for (ResourceType type : ResourceType.values()) {
                         if (!Double.isFinite(snapshot.get(type)) || snapshot.get(type) < 0)
                             throw new IOException("Invalid recovery resource amount");

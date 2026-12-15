@@ -93,7 +93,7 @@ public final class DualMaterialCraftingEngine {
         }
 
         UUID newInstanceId = UUID.nameUUIDFromBytes(("craft:" + txId).getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        return coordinator.executeAsync(txId, ownerUuid, ACTION_CRAFT_T1, conn -> {
+        return coordinator.executeAsync(txId, ownerUuid, ACTION_CRAFT_T1, recipeId, conn -> {
             if (!coordinator.walletRepository().debit(conn, ownerUuid, recipe.materialAId(), recipe.materialAAmount())) {
                 throw new TransactionCoordinator.InsufficientResourcesException(
                         "Insufficient material A: " + recipe.materialAId());
@@ -110,14 +110,20 @@ public final class DualMaterialCraftingEngine {
                         "Insufficient Gold (need " + recipe.goldCost() + ")");
             }
 
-            ItemInstance crafted = ItemInstance.createNew(newInstanceId, ownerUuid, template, recipe.rarity());
+            ItemInstance crafted = ItemInstance.createNew(newInstanceId, ownerUuid, template, recipe.rarity())
+                    .issuedFor(com.ashenrealms.rpg.database.GenerationFence.expected(ownerUuid));
             coordinator.itemRepository().insert(conn, crafted);
 
-            String payload = "{\"recipeId\":\"" + recipe.id()
-                    + "\",\"templateId\":\"" + template.templateId()
-                    + "\",\"instanceId\":\"" + crafted.instanceId()
-                    + "\",\"tier\":\"T1\",\"rarity\":\"" + recipe.rarity().name() + "\"}";
+            String payload = craftPayload(recipe.id(), crafted);
             return new TransactionCoordinator.WorkResult(payload, newGold.get(), crafted);
         }, deliveryCallback);
+    }
+
+    /** Canonical V4 issuance bytes, shared by the writer and the proof reader. */
+    public static String craftPayload(String recipeId, ItemInstance crafted) {
+        return "{\"recipeId\":\"" + recipeId
+                    + "\",\"templateId\":\"" + crafted.templateId()
+                    + "\",\"instanceId\":\"" + crafted.instanceId()
+                    + "\",\"tier\":\"T1\",\"rarity\":\"" + crafted.rarity().name() + "\"}";
     }
 }

@@ -15,8 +15,17 @@ public record StoredResources(
         double currentMp,
         double currentSta,
         double currentPoise,
-        long updatedAt
+        long updatedAt,
+        long generation
 ) {
+    public StoredResources(UUID id,double hp,double mp,double sta,double poise,long time) {
+        this(id,hp,mp,sta,poise,time,0);
+    }
+
+    public StoredResources forGeneration(long n) {
+        if (n<0 || (generation!=0 && n!=generation)) throw new IllegalArgumentException("Resource generation mismatch");
+        return new StoredResources(uuid,currentHp,currentMp,currentSta,currentPoise,updatedAt,n);
+    }
 
     public StoredResources {
         Objects.requireNonNull(uuid, "uuid must not be null");

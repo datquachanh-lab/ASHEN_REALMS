@@ -61,7 +61,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     public record TargetPlayer(UUID uuid, String name) {
     }
 
-    private record PendingReset(UUID targetUuid, String targetName, long expiresAtMillis) {
+    private record PendingReset(UUID targetUuid, String targetName, long generation, long expiresAtMillis, CharacterManager.ResetReview review) {
     }
 
     private final AshenRPG plugin;
@@ -130,12 +130,21 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
 
         String sub = args[0].toLowerCase(Locale.ROOT);
         return switch (sub) {
+            case "equip", "unequip" -> {
+                boolean remove = sub.equals("unequip");
+                if (!(sender instanceof Player p) || !sender.hasPermission(PERM_PROFILE)) {
+                    sender.sendMessage(MessageUtils.warn("Cần quyền truy cập hồ sơ nhân vật."));
+                } else if (remove ? args.length != 2 || !args[1].equalsIgnoreCase("weapon") : args.length != 1) {
+                    sender.sendMessage(MessageUtils.info("/ashen equip | /ashen unequip weapon"));
+                } else {
+                    plugin.getWeapons().command(p, remove);
+                }
+                yield true;
+            }
             case "profile" -> handleProfile(sender);
             case "race" -> handleRace(sender);
             case "gender" -> {
-                if (plugin == null || plugin.getAppearance() == null) {
-                    sender.sendMessage(MessageUtils.warn("Ngoại hình R4 chưa bật trên máy chủ này."));
-                } else if (sender instanceof Player player && player.hasPermission(PERM_RACE)) {
+                if (sender instanceof Player player && player.hasPermission(PERM_RACE)) {
                     guiManager.openGenderSelection(player);
                 } else sender.sendMessage(MessageUtils.warn("Chỉ người chơi có quyền chọn tộc mới dùng được lệnh này."));
                 yield true;
@@ -194,10 +203,8 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
 
         CharacterData data = cached.get();
         sendFormattedProfile(player, data);
-        if (plugin != null && plugin.getAppearance() != null) {
-            player.sendMessage(MessageUtils.info("Giới tính: " + plugin.getAppearance().gender(player)
-                    .map(g -> g.label).orElse("Chưa chọn") + " • /ashen gender"));
-        }
+        player.sendMessage(MessageUtils.info("Giới tính: " +
+                (data.gender()==null ? "Chưa chọn" : data.gender().label) + " • /ashen gender"));
         return true;
     }
 
@@ -390,9 +397,9 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                     }
                     if (Boolean.TRUE.equals(ok)) {
                         syncAndPersistAfterRace(target.uuid());
-                        if (plugin != null && plugin.getAppearance() != null) {
+                        if (plugin != null && plugin.getIdentity()!=null) {
                             Player online = plugin.getServer().getPlayer(target.uuid());
-                            if (online != null) plugin.getAppearance().loaded(online, false);
+                            if (online != null) plugin.getIdentity().loaded(online);
                         }
                         sender.sendMessage(MessageUtils.success(
                                 "Đã cập nhật Race của " + target.name() + " thành " + race.getDisplayName()));
@@ -429,6 +436,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                     }
                     if (Boolean.TRUE.equals(ok)) {
                         syncStatsIfLoaded(target.uuid());
+                        if (plugin!=null && plugin.getIdentity()!=null) {
+                            Player online=plugin.getServer().getPlayer(target.uuid());
+                            if (online!=null) plugin.getIdentity().loaded(online);
+                        }
                         sender.sendMessage(MessageUtils.success(
                                 "Đã cập nhật Class của " + target.name() + " thành " + playerClass.getDisplayName()));
                     } else {
@@ -529,7 +540,27 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         boolean confirmed = args.length >= 3 && "confirm".equalsIgnoreCase(args[2]);
 
         if (!confirmed) {
-            pendingResets.put(senderId, new PendingReset(target.uuid(), target.name(), now + RESET_CONFIRM_WINDOW_MS));
+            long life=characterManager.generation(target.uuid());
+            var request=new PendingReset(target.uuid(),target.name(),life,now+RESET_CONFIRM_WINDOW_MS,null);
+            pendingResets.put(senderId,request);
+            if (life!=0) {
+                characterManager.reviewReset(target.uuid()).whenComplete((review,error)->runSync(()->{
+                    if (pendingResets.get(senderId)!=request) return;
+                    if (error!=null || review==null || review.generation()!=life || review.blocked()) {
+                        pendingResets.remove(senderId,request);
+                        sender.sendMessage(MessageUtils.warn("Chặn reset. Cần nhân vật offline, không còn đồ RPG hoặc giao dịch chưa đối soát."
+                                +(review==null?"":" Số món "+review.instances()+", giao dịch "+review.unresolved()+".")));
+                        return;
+                    }
+                    pendingResets.put(senderId,new PendingReset(target.uuid(),target.name(),life,
+                            System.currentTimeMillis()+RESET_CONFIRM_WINDOW_MS,review));
+                    sender.sendMessage(MessageUtils.warn("Reset "+target.name()+" đời "+life+" sẽ mất "+review.gold()
+                            +" vàng. Nguyên liệu (ID hex và số lượng) "+java.util.Objects.toString(review.balances(),"—")
+                            +", pity "+java.util.Objects.toString(review.pity(),"—")+". Không có món RPG hay giao dịch chờ."
+                            +" Gõ /ashen admin reset "+target.name()+" confirm trong vòng 30 giây."));
+                }));
+                return;
+            }
             sender.sendMessage(MessageUtils.warn(
                     "Xác nhận xóa toàn bộ dữ liệu nhân vật của " + target.name()
                             + "? Gõ /ashen admin reset " + target.name() + " confirm trong vòng 30 giây."));
@@ -537,7 +568,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         }
 
         PendingReset pending = pendingResets.get(senderId);
-        if (pending == null || pending.expiresAtMillis() < now || !pending.targetUuid().equals(target.uuid())) {
+        if (pending == null || (pending.generation()!=0 && pending.review()==null) || pending.expiresAtMillis() < now || !pending.targetUuid().equals(target.uuid())) {
             pendingResets.remove(senderId);
             sender.sendMessage(MessageUtils.warn(
                     "Yêu cầu reset chưa được khởi tạo hoặc đã hết hạn. Hãy chạy /ashen admin reset " + target.name() + " trước."));
@@ -545,30 +576,31 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         }
         pendingResets.remove(senderId);
 
-        characterManager.adminResetCharacter(target.uuid()).whenComplete((deleted, err) ->
+        if (characterManager.isOnlineSession(target.uuid()) && pending.generation()!=0
+                || resourceManager!=null && resourceManager.hasPendingRetry(target.uuid())) {
+            sender.sendMessage(MessageUtils.warn("Tạm chặn reset khi còn phiên hoặc dữ liệu đang chờ lưu."));
+            return;
+        }
+        characterManager.resetConfirmed(target.uuid(),pending.generation(),pending.review()).whenComplete((deleted, err) ->
                 runSync(() -> {
                     if (err != null) {
                         logAsyncError("admin reset", err);
-                        sender.sendMessage(MessageUtils.error("Lỗi SQLite khi xóa dữ liệu nhân vật."));
+                        sender.sendMessage(MessageUtils.error("Reset bị chặn. Kiểm tra quyền sở hữu, đời nhân vật và trạng thái SQLite."));
                         return;
                     }
                     if (Boolean.TRUE.equals(deleted)) {
+                        if (characterManager.isOnlineSession(target.uuid())
+                                || characterManager.generation(target.uuid())!=-pending.generation()) return;
                         if (statManager != null) {
                             statManager.invalidate(target.uuid());
                         }
                         if (resourceManager != null) {
-                            resourceManager.remove(target.uuid());
+                            resourceManager.retireAfterReset(target.uuid(),pending.generation());
                         }
-                        if (plugin != null) {
-                            Player onlineTarget = Bukkit.getPlayer(target.uuid());
-                            if (onlineTarget != null && onlineTarget.isOnline()) {
-                                if (plugin.getAppearance() != null) plugin.getAppearance().reset(onlineTarget);
-                                onlineTarget.closeInventory();
-                            }
-                        }
+
                         sender.sendMessage(MessageUtils.success("Đã xóa dữ liệu nhân vật của " + target.name()));
                     } else {
-                        sender.sendMessage(MessageUtils.warn("Không tìm thấy dữ liệu nhân vật của " + target.name()));
+                        sender.sendMessage(MessageUtils.warn("Dữ liệu đã thay đổi hoặc hồ sơ không tồn tại. Kiểm tra lại " + target.name()));
                     }
                 })
         );
@@ -582,13 +614,16 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             @NotNull String[] args
     ) {
         if (args.length == 1) {
-            List<String> options = new ArrayList<>(List.of("profile", "race", "class", "blacksmith"));
-            if (plugin != null && plugin.getAppearance() != null) options.add("gender");
+            List<String> options = new ArrayList<>(List.of("profile", "race", "class", "blacksmith", "equip", "unequip"));
+            if (sender.hasPermission(PERM_RACE)) options.add("gender");
             if (sender.hasPermission(PERM_ADMIN)) {
                 options.add("admin");
             }
             return filterPrefix(options, args[0]);
         }
+
+        if (args.length == 2 && args[0].equalsIgnoreCase("unequip"))
+            return filterPrefix(List.of("weapon"), args[1]);
 
         if (args.length >= 2 && args[0].equalsIgnoreCase("admin") && sender.hasPermission(PERM_ADMIN)) {
             if (args.length == 2) {
@@ -686,7 +721,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         }
         CharacterStats stats = statManager.recalculate(cached.get());
         if (resourceManager != null) {
-            resourceManager.markPersistedAndSaveAsync(uuid, stats);
+            resourceManager.markPersistedAndSaveAsync(uuid, stats,cached.get().generation());
         }
     }
 
@@ -722,8 +757,8 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     }
 
     private void sendUsage(CommandSender sender) {
-        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile|race|class|blacksmith"
-                + (plugin != null && plugin.getAppearance() != null ? "|gender" : "")
+        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile|race|class|blacksmith|equip|unequip weapon"
+                + (sender.hasPermission(PERM_RACE) ? "|gender" : "")
                 + (sender.hasPermission(PERM_ADMIN) ? "|admin" : "") + ">"));
     }
 

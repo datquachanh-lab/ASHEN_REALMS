@@ -1,0 +1,119 @@
+package com.ashenrealms.rpg.items;
+
+import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.database.*;
+import java.sql.*;
+import java.util.*;
+import java.util.function.Supplier;
+
+/** Called under DatabaseManager's connection lock from the owning Paper thread. */
+public final class WeaponTransactions {
+    private final EquipmentManager equipment;
+    private final EquipmentRepository slots;
+    private final ItemInstanceRepository items;
+    private final ItemTransactionLedger ledger;
+    private final CharacterRepository characters;
+    private final DatabaseManager db;
+
+    public WeaponTransactions(EquipmentManager equipment, EquipmentRepository slots,
+            ItemInstanceRepository items, ItemTransactionLedger ledger, CharacterRepository characters,
+            DatabaseManager db) {
+        this.equipment = equipment;
+        this.slots = slots;
+        this.items = items;
+        this.ledger = ledger;
+        this.characters = characters;
+        this.db = db;
+    }
+
+    public ItemRegistry registry() { return equipment.getRegistry(); }
+
+    public UUID saved(Connection c, UUID owner) throws SQLException {
+        return slots.findEquippedSlot(c, owner, EquipmentSlot.WEAPON).orElse(null);
+    }
+
+    public ItemInstance owned(Connection c, WeaponCustody held) throws SQLException {
+        if (held.slot() < 7 || held.slot() >= 36) throw new SQLException("Invalid weapon slot");
+        return ownedEquipment(c,held);
+    }
+
+    public ItemInstance ownedEquipment(Connection c, WeaponCustody held) throws SQLException {
+        UUID owner = held.owner();
+        if (!GenerationFence.enabled(c) || GenerationFence.expected(owner) != held.life() ||
+                GenerationFence.state(c, owner) != held.life() || held.life() <= 0)
+            throw new SQLException("Wrong generation");
+        var item = items.findById(c, held.id()).orElseThrow(() -> new SQLException("Missing instance"));
+        if (!held.matchesEquipment(item, held.epoch(), 1) || !held.issued(ledger.findDeliveredByOwner(c, owner)))
+            throw new SQLException("Ownership, delivery or revision mismatch");
+        try (var q = c.prepareStatement("SELECT 1 FROM auction_listings WHERE item_instance_id=?")) {
+            q.setString(1, held.id().toString());
+            try (var r = q.executeQuery()) {
+                if (r.next()) throw new SQLException("Listed item");
+            }
+        }
+        return item;
+    }
+
+    public ItemInstance eligible(Connection c, WeaponCustody held, CharacterData cached) throws SQLException {
+        ItemInstance item = owned(c, held);
+        new DeathDurability(db,this,items,ledger).requireHistory(c,held,item);
+        CharacterData row = characters.findByUuid(c, held.owner()).orElseThrow(() -> new SQLException("Missing character"));
+        equipment.validateEquip(row, EquipmentSlot.WEAPON, item);
+        equipment.validateEquip(cached, EquipmentSlot.WEAPON, item);
+        if (row.getPlayerClass() != cached.getPlayerClass() || item.isBroken())
+            throw new SQLException("Invalid class or durability");
+        return item;
+    }
+
+    private ItemInstance check(Connection c, CharacterData data, WeaponCustody held,
+                               Supplier<WeaponCustody> live, boolean remove) throws SQLException {
+        if (held == null || !held.equals(live.get())) throw new SQLException("Lost weapon custody");
+        if (remove && !held.id().equals(saved(c, held.owner()))) throw new SQLException("Weapon changed");
+        if (remove) {
+            var item = owned(c, held);
+            if (item.isBroken()) return item; // Only detach the verified saved instance.
+        }
+        return eligible(c, held, data);
+    }
+
+    /** No publication inside the transaction. Caller rechecks session after successful return. */
+    public ItemInstance change(Connection c, CharacterData data, WeaponCustody held,
+                               Supplier<WeaponCustody> live, boolean remove) throws SQLException {
+        if (!c.getAutoCommit()) throw new SQLException("Nested equipment transaction");
+        ItemInstance original = check(c, data, held, live, remove);
+        boolean committing = false;
+        boolean ended = false;
+        c.setAutoCommit(false);
+        try {
+            ItemInstance fresh = check(c, data, held, live, remove);
+            if (!original.equals(fresh)) throw new SQLException("Instance changed");
+            var owner = held.owner();
+            if (remove) {
+                if (!slots.unequip(c, owner, EquipmentSlot.WEAPON)) throw new SQLException("Missing slot");
+            } else if (!held.id().equals(saved(c, owner))) {
+                slots.equip(c, owner, EquipmentSlot.WEAPON, held.id());
+            }
+            if (!Objects.equals(saved(c, owner), remove ? null : held.id()) || !held.equals(live.get()))
+                throw new SQLException("Equipment changed before commit");
+            committing = true;
+            c.commit();
+            ended = true;
+            return fresh;
+        } catch (SQLException | RuntimeException | Error ex) {
+            if (committing) db.freezeForReconciliation();
+            try {
+                c.rollback();
+                ended = true;
+            } catch (SQLException failed) {
+                db.freezeForReconciliation();
+                ex.addSuppressed(failed);
+            }
+            throw ex;
+        } finally {
+            if (ended) {
+                try { c.setAutoCommit(true); }
+                catch (SQLException failed) { db.freezeForReconciliation(); throw failed; }
+            }
+        }
+    }
+}

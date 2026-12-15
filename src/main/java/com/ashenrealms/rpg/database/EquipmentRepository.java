@@ -20,6 +20,7 @@ import java.util.UUID;
 public final class EquipmentRepository {
 
     private static final String CHECK_OWNER_SQL = "SELECT owner_uuid FROM item_instances WHERE instance_id = ?";
+    private static final String V4_CHECK_OWNER_SQL = "SELECT owner_uuid FROM item_instances WHERE instance_id = ? AND owner_generation_id=ashen_expected(owner_uuid)";
 
     private static final String UPSERT_EQUIP_SQL = """
             INSERT INTO player_equipment (owner_uuid, slot, instance_id, equipped_at)
@@ -34,9 +35,11 @@ public final class EquipmentRepository {
 
     private static final String SELECT_BY_OWNER_SQL =
             "SELECT slot, instance_id FROM player_equipment WHERE owner_uuid = ?";
+    private static final String V4_SELECT_BY_OWNER_SQL = "SELECT slot, instance_id FROM player_equipment WHERE owner_uuid = ? AND EXISTS(SELECT 1 FROM item_instances i WHERE i.instance_id=player_equipment.instance_id AND i.owner_uuid=player_equipment.owner_uuid AND i.owner_generation_id=ashen_expected(i.owner_uuid))";
 
     private static final String SELECT_SLOT_SQL =
             "SELECT instance_id FROM player_equipment WHERE owner_uuid = ? AND slot = ?";
+    private static final String V4_SELECT_SLOT_SQL = "SELECT instance_id FROM player_equipment WHERE owner_uuid = ? AND EXISTS(SELECT 1 FROM item_instances i WHERE i.instance_id=player_equipment.instance_id AND i.owner_uuid=player_equipment.owner_uuid AND i.owner_generation_id=ashen_expected(i.owner_uuid)) AND slot = ?";
 
     private final Clock clock;
 
@@ -95,7 +98,7 @@ public final class EquipmentRepository {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
 
         EnumMap<EquipmentSlot, UUID> equipped = new EnumMap<>(EquipmentSlot.class);
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_BY_OWNER_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_SELECT_BY_OWNER_SQL : SELECT_BY_OWNER_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -117,7 +120,7 @@ public final class EquipmentRepository {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         Objects.requireNonNull(slot, "slot must not be null");
 
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_SLOT_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_SELECT_SLOT_SQL : SELECT_SLOT_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             stmt.setString(2, slot.name());
             try (ResultSet rs = stmt.executeQuery()) {
@@ -127,7 +130,7 @@ public final class EquipmentRepository {
     }
 
     private static Optional<String> findItemOwner(Connection connection, UUID instanceId) throws SQLException {
-        try (PreparedStatement stmt = connection.prepareStatement(CHECK_OWNER_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_CHECK_OWNER_SQL : CHECK_OWNER_SQL)) {
             stmt.setString(1, instanceId.toString());
             try (ResultSet rs = stmt.executeQuery()) {
                 return rs.next() ? Optional.of(rs.getString("owner_uuid")) : Optional.empty();

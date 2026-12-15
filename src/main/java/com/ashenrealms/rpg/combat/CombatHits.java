@@ -39,6 +39,11 @@ public final class CombatHits {
         this.hooks = hooks;
     }
 
+    /** Read the current admission gate at impact, including shots fired before a reconnect. */
+    public boolean outgoingPending(UUID source) {
+        return resources.isCustodyPending(source);
+    }
+
     public record HitContext(HitReport.ImpactId id,String skill,boolean basic,UUID source,String element,
                              boolean canParry,boolean interrupt,boolean riposte) {}
     public interface Defense {
@@ -91,6 +96,7 @@ public final class CombatHits {
     public Outcome hit(SessionKey target, SessionKey attacker, Cause cause, Policy policy,
                        boolean alreadyCancelled, Attack hit, double fallDistance) {
         if (alreadyCancelled || !policy.managed()) return Outcome.UNTOUCHED;
+        if (attacker != null && outgoingPending(attacker.uuid())) return Outcome.BLOCKED;
         boolean direct=cause==Cause.DIRECT || cause==Cause.PROJECTILE;
         SkillPhase.Kind phase=switch(cause) {
             case PROJECTILE -> SkillPhase.Kind.PROJECTILE; case DOT -> SkillPhase.Kind.DOT;
@@ -156,7 +162,7 @@ public final class CombatHits {
     private HitReport applySkill(SessionKey victim,Impact i,Policy policy) {
         HitContext c=context(i);
         boolean evaded=i.canDodge() && life.immuneFrame(victim);
-        if (!policy.managed() || policy.denied() || !life.alive(i.cast().life().session()) || !life.alive(victim)
+        if (!policy.managed() || policy.denied() || outgoingPending(i.cast().life().id()) || !life.alive(i.cast().life().session()) || !life.alive(victim)
                 || !resources.hasActiveEntry(victim.uuid()) || life.grace(victim) || evaded) {
             var r=rejected(c,TargetKind.PLAYER,evaded); publish(r); return r;
         }

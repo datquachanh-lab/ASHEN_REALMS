@@ -26,9 +26,16 @@ final class PaperHotbar {
     private final String namespace;
     private final NamespacedKey protectedKey,slot,skill,owner,icon,issuance;
     private final NamespacedKey itemInstanceId,itemTemplateId,itemRevision;
-    PaperHotbar(Plugin plugin) { this(plugin.getName().toLowerCase(Locale.ROOT)); }
+    private java.util.function.ToLongFunction<UUID> generation;
+    private final NamespacedKey lifeKey;
+    PaperHotbar(Plugin plugin) {
+        this(plugin.getName().toLowerCase(Locale.ROOT));
+        if (plugin instanceof com.ashenrealms.rpg.AshenRPG core)
+            generation = id -> core.getCharacterManager().generation(id);
+    }
     PaperHotbar(String namespace) {
         this.namespace=namespace;
+        lifeKey=new NamespacedKey(namespace,"character_generation");
         protectedKey=new NamespacedKey(namespace,"protected");slot=new NamespacedKey(namespace,"hotbar_slot");
         skill=new NamespacedKey(namespace,"skill_id");owner=new NamespacedKey(namespace,"owner_uuid");
         icon=new NamespacedKey(namespace,"skill_icon");issuance=new NamespacedKey(namespace,"issuance");
@@ -91,6 +98,10 @@ final class PaperHotbar {
                 && Objects.equals(typed(data,issuance,PersistentDataType.STRING),b.issuance().toString())
                 && Objects.equals(typed(data,skill,PersistentDataType.STRING),b.skill())
                 && (b.weapon()?!data.has(icon):Objects.equals(typed(data,icon,PersistentDataType.BYTE),(byte)1));
+        if (baseValid && generation!=null) {
+            long life=generation.applyAsLong(b.owner());
+            if (life<=0 || b.generation()!=life || !Objects.equals(typed(data,lifeKey,PersistentDataType.LONG),life)) return false;
+        }
         if (!baseValid) {
             return false;
         }
@@ -113,9 +124,7 @@ final class PaperHotbar {
         useCd.setCooldownGroup(cooldownGroup(b.skill()));
         useCd.setCooldownSeconds(1.0f);
         meta.setUseCooldown(useCd);
-        if (effective != null) {
-            PaperAssetResolver.resolveModelKey(effective.asset()).ifPresent(meta::setItemModel);
-        }
+        // The projection keeps its identity tags and vanilla material, even without a pack.
         meta.displayName(Component.text(b.skill().replace('_',' ')));meta.setUnbreakable(true);stack.setItemMeta(meta);
         return stack;
     }
@@ -147,6 +156,11 @@ final class PaperHotbar {
         stamp(data, b, null);
     }
     void stamp(PersistentDataContainer data,SkillHotbar.Binding b, WeaponProjection weapon) {
+        if (generation!=null) {
+            if (b.generation()<=0 || generation.applyAsLong(b.owner())!=b.generation())
+                throw new IllegalStateException("Stale hotbar binding");
+            data.set(lifeKey,PersistentDataType.LONG,b.generation());
+        }
         data.set(protectedKey,PersistentDataType.BYTE,(byte)1);
         if (!b.weapon()) data.set(icon,PersistentDataType.BYTE,(byte)1);
         data.set(slot,PersistentDataType.INTEGER,b.index());data.set(owner,PersistentDataType.STRING,b.owner().toString());
@@ -166,6 +180,12 @@ final class PaperHotbar {
         return sync(player, bindings, null);
     }
     boolean sync(Player player,List<SkillHotbar.Binding> bindings, WeaponProjection weapon) {
+        if (generation!=null) {
+            UUID id=player.getUniqueId();
+            long current=generation.applyAsLong(id);
+            if (current<=0 || bindings.stream().anyMatch(b->b!=null &&
+                    (!id.equals(b.owner()) || b.generation()!=current))) return false;
+        }
         clean(player,7);var inv=player.getInventory();
         return SkillHotbar.sync(new SkillHotbar.Bag<ItemStack>() {
             public ItemStack item(int i) { var s=inv.getItem(i);return s==null || s.getType().isAir()?null:s; }
@@ -173,10 +193,6 @@ final class PaperHotbar {
             public boolean marked(ItemStack s) { return generated(s); }
             public boolean matches(ItemStack s,SkillHotbar.Binding b) { return PaperHotbar.this.matches(s,b,weapon); }
             public ItemStack icon(SkillHotbar.Binding b) { return create(b,weapon); }
-            public boolean drop(ItemStack s) {
-                Item dropped=player.getWorld().dropItem(player.getLocation(),s.clone(),e->e.setOwner(player.getUniqueId()));
-                return dropped.isValid();
-            }
         },bindings);
     }
 }

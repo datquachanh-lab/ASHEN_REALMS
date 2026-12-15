@@ -70,13 +70,23 @@ public final class CharacterRepository {
             """;
 
     public Optional<CharacterData> findByUuid(Connection connection, UUID uuid) throws SQLException {
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_BY_UUID)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection)
+                ? "SELECT p.*,g.generation_id FROM players p LEFT JOIN character_generations g ON p.uuid=g.uuid WHERE p.uuid=?"
+                : SELECT_BY_UUID)) {
             stmt.setString(1, uuid.toString());
             try (ResultSet rs = stmt.executeQuery()) {
                 if (!rs.next()) {
                     return Optional.empty();
                 }
-                return Optional.of(mapRow(rs));
+                CharacterData row = mapRow(rs);
+                if (GenerationFence.enabled(connection)) {
+                    long generation = rs.getLong("generation_id");
+                    if (generation <= 0) throw new SQLException("Character generation missing");
+                    String choice = rs.getString("gender");
+                    row.withIdentity(generation, choice == null ? null :
+                            com.ashenrealms.rpg.character.CharacterGender.valueOf(choice));
+                }
+                return Optional.of(row);
             }
         }
     }
@@ -103,6 +113,10 @@ public final class CharacterRepository {
         boolean previousAutoCommit = connection.getAutoCommit();
         connection.setAutoCommit(false);
         try {
+            if (GenerationFence.enabled(connection)) {
+                if (data.generation()!=0 || data.gender()!=null) throw new SQLException("Cannot recreate from snapshot");
+                GenerationFence.allocate(connection,data.getUuid());
+            }
             try (PreparedStatement stmt = connection.prepareStatement(INSERT_PLAYER)) {
                 stmt.setString(1, data.getUuid().toString());
                 stmt.setString(2, data.getUsername());
@@ -126,14 +140,15 @@ public final class CharacterRepository {
             }
 
             connection.commit();
+            if (GenerationFence.enabled(connection)) data.withIdentity(GenerationFence.expected(data.getUuid()), null);
             return true;
-        } catch (SQLException ex) {
+        } catch (SQLException | RuntimeException ex) {
             try {
                 connection.rollback();
             } catch (SQLException rollbackEx) {
                 ex.addSuppressed(rollbackEx);
             }
-            if (isPrimaryKeyViolation(ex)) {
+            if (ex instanceof SQLException sql && isPrimaryKeyViolation(sql)) {
                 return false;
             }
             throw ex;
@@ -188,6 +203,26 @@ public final class CharacterRepository {
             int chunkSize,
             BooleanSupplier shouldStop
     ) throws SQLException {
+        return updateBatch(connection, snapshots, chunkSize, shouldStop, false);
+    }
+
+    /** Persist the timestamp already embedded in every recovery snapshot, including per-row fallback. */
+    public BatchUpdateResult updateShutdownBatch(
+            Connection connection,
+            List<CharacterData> snapshots,
+            int chunkSize,
+            BooleanSupplier shouldStop
+    ) throws SQLException {
+        return updateBatch(connection, snapshots, chunkSize, shouldStop, true);
+    }
+
+    private BatchUpdateResult updateBatch(
+            Connection connection,
+            List<CharacterData> snapshots,
+            int chunkSize,
+            BooleanSupplier shouldStop,
+            boolean shutdown
+    ) throws SQLException {
         Objects.requireNonNull(connection, "connection must not be null");
         Objects.requireNonNull(snapshots, "snapshots must not be null");
         if (chunkSize < 1) {
@@ -197,7 +232,10 @@ public final class CharacterRepository {
             return new BatchUpdateResult(0, List.of(), List.of());
         }
 
-        long nowMillis = clock.millis();
+        long nowMillis = shutdown ? snapshots.get(0).getUpdatedAt() : clock.millis();
+        if (shutdown && snapshots.stream().anyMatch(row -> row.getUpdatedAt() != nowMillis)) {
+            throw new IllegalArgumentException("Inconsistent shutdown snapshot timestamps");
+        }
         List<CharacterData> committedSnapshots = new ArrayList<>(snapshots.size());
         List<BatchFailure> failures = new ArrayList<>();
 
@@ -225,34 +263,50 @@ public final class CharacterRepository {
             List<BatchFailure> failures
     ) throws SQLException {
         boolean prevAutoCommit = connection.getAutoCommit();
+        if (!prevAutoCommit && GenerationFence.enabled(connection)) throw new SQLException("Batch requires its own transaction");
+        boolean committing = false;
+        boolean restore = true;
         connection.setAutoCommit(false);
         try {
-            try (PreparedStatement stmt = connection.prepareStatement(UPDATE_PLAYER)) {
+            var owners = new java.util.HashMap<UUID,Long>();
+            for (var row:chunk)
+                if (owners.put(row.getUuid(),row.generation())!=null) throw new SQLException("Duplicate batch identity");
+            try (var scope=GenerationFence.batch(connection,owners);
+                 PreparedStatement stmt = connection.prepareStatement(UPDATE_PLAYER)) {
                 for (CharacterData row : chunk) {
                     bindUpdateParameters(stmt, row, nowMillis);
                     stmt.addBatch();
                 }
                 int[] counts = stmt.executeBatch();
-                verifyBatchCounts(counts, chunk.size());
+                verifyBatchCounts(counts, chunk.size(), GenerationFence.enabled(connection));
             }
+            committing = true;
             connection.commit();
             committedSnapshots.addAll(chunk);
-        } catch (SQLException ex) {
-            rollbackSafely(connection, ex);
+        } catch (SQLException | RuntimeException | Error ex) {
+            try {
+                connection.rollback();
+            } catch (SQLException | RuntimeException rollback) {
+                restore = false;
+                ex.addSuppressed(rollback);
+                try { connection.close(); } catch (SQLException close) { ex.addSuppressed(close); }
+                throw ex;
+            }
+            if (committing || !(ex instanceof SQLException)) throw ex;
             fallbackPerRow(connection, chunk, nowMillis, committedSnapshots, failures);
         } finally {
-            connection.setAutoCommit(prevAutoCommit);
+            if (restore) connection.setAutoCommit(prevAutoCommit);
         }
     }
 
-    private static void verifyBatchCounts(int[] counts, int expectedSize) throws SQLException {
+    static void verifyBatchCounts(int[] counts, int expectedSize, boolean fenced) throws SQLException {
         if (counts == null || counts.length != expectedSize) {
             throw new SQLException("Unexpected executeBatch count length: "
                     + (counts == null ? "null" : counts.length) + " (expected " + expectedSize + ")");
         }
         for (int i = 0; i < counts.length; i++) {
             int count = counts[i];
-            if (count > 0 || count == Statement.SUCCESS_NO_INFO) {
+            if (count == 1 || (!fenced && count == Statement.SUCCESS_NO_INFO)) {
                 continue;
             }
             if (count == 0) {
@@ -262,14 +316,6 @@ public final class CharacterRepository {
                 throw new SQLException("Statement.EXECUTE_FAILED during batch update at chunk index " + i);
             }
             throw new SQLException("Unexpected batch update count " + count + " at chunk index " + i);
-        }
-    }
-
-    private static void rollbackSafely(Connection connection, SQLException primaryEx) {
-        try {
-            connection.rollback();
-        } catch (SQLException rollbackEx) {
-            primaryEx.addSuppressed(rollbackEx);
         }
     }
 
@@ -309,9 +355,10 @@ public final class CharacterRepository {
             CharacterData data,
             long updatedAtMillis
     ) throws SQLException {
-        try (PreparedStatement stmt = connection.prepareStatement(UPDATE_PLAYER)) {
+        try (var scope=GenerationFence.bind(connection,data.getUuid(),data.generation());
+             PreparedStatement stmt = connection.prepareStatement(UPDATE_PLAYER)) {
             bindUpdateParameters(stmt, data, updatedAtMillis);
-            return stmt.executeUpdate() > 0;
+            return stmt.executeUpdate() == 1;
         }
     }
 
@@ -424,10 +471,31 @@ public final class CharacterRepository {
         }
     }
 
+    public boolean updateGender(Connection connection, UUID id, long generation,
+                                com.ashenrealms.rpg.character.CharacterGender choice) throws SQLException {
+        if (generation<=0 || GenerationFence.expected(id)!=generation) throw new SQLException("Unbound choice");
+        try (var q=connection.prepareStatement("""
+            UPDATE players SET gender=? WHERE uuid=? AND race IS NOT NULL
+              AND EXISTS(SELECT 1 FROM character_generations g WHERE g.uuid=players.uuid AND g.generation_id=?)
+            """)) {
+            q.setString(1,choice.name());
+            q.setString(2,id.toString());
+            q.setLong(3,generation);
+            return q.executeUpdate()==1;
+        }
+    }
+
     public boolean deleteByUuid(Connection connection, UUID uuid) throws SQLException {
-        try (PreparedStatement stmt = connection.prepareStatement("DELETE FROM players WHERE uuid = ?")) {
+        boolean fenced = GenerationFence.enabled(connection);
+        if (fenced && (connection.getAutoCommit() ||
+                !com.ashenrealms.rpg.character.CharacterManager.resetAuthorized(connection, uuid)))
+            throw new SQLException("Missing reset confirmation");
+        String sql = "DELETE FROM players WHERE uuid = ?" + (fenced
+                ? " AND EXISTS (SELECT 1 FROM character_generations g WHERE g.uuid=players.uuid AND generation_id=?)" : "");
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, uuid.toString());
-            return stmt.executeUpdate() > 0;
+            if (fenced) stmt.setLong(2,GenerationFence.expected(uuid));
+            return stmt.executeUpdate() == 1;
         }
     }
 

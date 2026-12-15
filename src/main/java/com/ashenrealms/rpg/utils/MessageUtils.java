@@ -18,6 +18,11 @@ import java.util.List;
  */
 public final class MessageUtils {
 
+    private static String pool(ResourceSnapshot snapshot, ResourceType type) {
+        if (snapshot == null) return "?/?";
+        return snapshot.getCurrentRounded(type) + "/" + snapshot.getMaxRounded(type);
+    }
+
     private MessageUtils() {
     }
 
@@ -84,15 +89,9 @@ public final class MessageUtils {
                 : "Chưa chọn";
         String tutorialDisplay = data.isTutorialCompleted() ? "Đã hoàn thành" : "Chưa hoàn thành";
 
-        int maxHp = stats.getMaxResourceRounded(ResourceType.HP);
-        int maxMp = stats.getMaxResourceRounded(ResourceType.MP);
-        int maxSta = stats.getMaxResourceRounded(ResourceType.STA);
-        int maxPoise = stats.getMaxResourceRounded(ResourceType.POISE);
-
-        int curHp = resources != null ? resources.getCurrentRounded(ResourceType.HP) : maxHp;
-        int curMp = resources != null ? resources.getCurrentRounded(ResourceType.MP) : maxMp;
-        int curSta = resources != null ? resources.getCurrentRounded(ResourceType.STA) : maxSta;
-        int curPoise = resources != null ? resources.getCurrentRounded(ResourceType.POISE) : maxPoise;
+        if (resources != null && !data.getUuid().equals(resources.getOwnerUuid())) resources = null;
+        boolean pending = resources != null && Double.compare(resources.getMax(ResourceType.HP),
+                stats.getMaxResource(ResourceType.HP)) != 0;
 
         List<String> lines = new ArrayList<>();
         lines.add("=== HỒ SƠ NHÂN VẬT: " + data.getUsername() + " ===");
@@ -102,10 +101,11 @@ public final class MessageUtils {
         lines.add("Cấp độ (Level): " + data.getLevel() + " | XP: " + data.getXp());
         lines.add("Tầng hiện tại: Tầng " + data.getCurrentFloor() + " | Gold: " + data.getGold());
         lines.add("Hướng dẫn Tầng 1: " + tutorialDisplay);
-        lines.add("Tài nguyên: HP " + curHp + "/" + maxHp
-                + " | MP " + curMp + "/" + maxMp
-                + " | STA " + curSta + "/" + maxSta
-                + " | Poise " + curPoise + "/" + maxPoise);
+        lines.add("Tài nguyên: HP " + pool(resources, ResourceType.HP)
+                + " | MP " + pool(resources, ResourceType.MP)
+                + " | STA " + pool(resources, ResourceType.STA)
+                + " | Poise " + pool(resources, ResourceType.POISE)
+                + (pending ? " (HP đang đồng bộ)" : ""));
         lines.add("Chỉ số cơ bản: STR " + stats.getFinalRounded(StatType.STR)
                 + " | INT " + stats.getFinalRounded(StatType.INT)
                 + " | VIT " + stats.getFinalRounded(StatType.VIT)

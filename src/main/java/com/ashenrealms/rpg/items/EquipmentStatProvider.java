@@ -46,7 +46,7 @@ public final class EquipmentStatProvider implements StatModifierProvider {
         for (Map.Entry<EquipmentSlot, ItemInstance> entry : loadout.slots().entrySet()) {
             EquipmentSlot slot = entry.getKey();
             ItemInstance item = entry.getValue();
-            if (item.isBroken()) {
+            if (item.isBroken() || item.generation() != data.generation()) {
                 continue;
             }
 

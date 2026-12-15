@@ -1,0 +1,850 @@
+package com.ashenrealms.rpg.listeners;
+
+import com.ashenrealms.rpg.AshenRPG;
+import com.ashenrealms.rpg.resources.ResourceManager;
+import com.ashenrealms.rpg.resources.ResourceType;
+import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.crafting.TransactionCoordinator;
+import com.ashenrealms.rpg.database.*;
+import com.ashenrealms.rpg.crafting.TransactionCoordinator.Operation;
+import com.ashenrealms.rpg.items.*;
+import com.ashenrealms.rpg.gui.EquipmentLabel;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.ItemLore;
+import com.ashenrealms.rpg.skills.WeaponPowerBridge;
+import com.ashenrealms.rpg.stats.StatType;
+import io.papermc.paper.event.player.PlayerInventorySlotChangeEvent;
+import org.bukkit.*;
+import org.bukkit.entity.*;
+import org.bukkit.event.*;
+import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.*;
+import org.bukkit.event.player.*;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
+import java.sql.*;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+/** One physical weapon in personal storage. Selecting another hotbar slot never changes ownership. */
+public final class PaperWeapons implements Listener, TransactionCoordinator.WeaponMutation {
+    private final AshenRPG core;
+    private final EquipmentManager equipment;
+    private final WeaponTransactions store;
+    private final PaperSkills skills;
+    private final WeaponPowerBridge bridge;
+    private final Map<UUID,WeaponCustody> active = new ConcurrentHashMap<>();
+    record Pending(Operation op, WeaponCustody.Change change) {
+        Pending {
+            var proof = change.before();
+            if (!op.owner().equals(proof.owner()) || op.generation()!=proof.life() ||
+                    op.epoch()!=proof.epoch() || !op.tx().equals(change.tx()) || !change.validRequest())
+                throw new IllegalArgumentException("Inconsistent operation");
+        }
+    }
+    private final Map<UUID,Pending> pending = new HashMap<>();
+    private final Set<UUID> uncertain = new HashSet<>();
+
+    // Cancel vanilla wear before breakage. No repair, inventory rewrite or Core mutation here.
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void preventVanillaWear(PlayerItemDamageEvent event) {
+        ItemStack stack = event.getItem();
+        if (stack.getAmount() == 1 && stack.hasItemMeta()
+                && PaperAssetResolver.coreDurability(stack.getItemMeta().getPersistentDataContainer(),
+                        core.getItemRegistry(), stack.getType())) {
+            event.setCancelled(true);
+        }
+    }
+
+    public PaperWeapons(AshenRPG core, EquipmentRepository slots, PaperSkills skills, WeaponPowerBridge bridge) {
+        this.core = core;
+        this.skills = skills;
+        this.bridge = bridge;
+        equipment = core.getEquipmentManager();
+        var tx = core.getTransactionCoordinator();
+        store = new WeaponTransactions(equipment, slots, tx.itemRepository(), tx.ledger(),
+                tx.characterRepository(), core.getDatabaseManager());
+        deathStore = new DeathDurability(core.getDatabaseManager(),store,tx.itemRepository(),tx.ledger());
+        equipment.bindWeaponGate(this::usable);
+        tx.bindWeaponMutation(this);
+    }
+
+    private long epoch(UUID id) { return core.getCharacterManager().sessions().currentEpoch(id); }
+
+    private CharacterData current(Player p, long life, long session) {
+        UUID id = p.getUniqueId();
+        if (!Bukkit.isPrimaryThread() || session <= 0 || !core.isEnabled() || p.isDead() ||
+                !p.isOnline() || Bukkit.getPlayer(id) != p || epoch(id) != session ||
+                core.getCharacterManager().generation(id) != life || life <= 0 ||
+                core.getDatabaseManager().requiresReconciliation())
+            throw new IllegalStateException("Phiên nhân vật không còn hợp lệ.");
+        return core.getCharacterManager().getCached(id).filter(row -> row.generation() == life)
+                .orElseThrow(() -> new IllegalStateException("Hồ sơ chưa sẵn sàng."));
+    }
+
+    private boolean usable(ItemInstance item, long actorEpoch) {
+        UUID id = item.ownerUuid();
+        WeaponCustody proof = active.get(id);
+        if (proof == null || !proof.matches(item, epoch(id), 1) ||
+                (actorEpoch != 0 && actorEpoch != proof.epoch()) ||
+                core.getDatabaseManager().requiresReconciliation()) return false;
+        // Workers consume only the last published immutable admission, never a Bukkit handle.
+        if (!Bukkit.isPrimaryThread()) return true;
+        Player p = Bukkit.getPlayer(id);
+        return p != null && retained(p, proof);
+    }
+
+    private boolean retained(Player p, WeaponCustody proof) {
+        try {
+            var row = current(p, proof.life(), proof.epoch());
+            var unique = PaperAssetResolver.readUnique(p, proof.slot(), proof.epoch(), core.getItemRegistry());
+            if (!DeathWindow.sameCustody(proof,unique,p.getUniqueId(),row.generation(),epoch(p.getUniqueId()),
+                    unique == null ? 0 : 1)) return false;
+            var template = core.getItemRegistry().requireTemplate(proof.template());
+            return template.category() == EquipmentCategory.UNIVERSAL ||
+                    (row.hasPlayerClass() && template.isAllowedForClass(row.getPlayerClass().getId()));
+        } catch (RuntimeException e) { return false; }
+    }
+
+    private <T> T locked(Player p, long life, long session, DatabaseManager.SqlFunction<Connection,T> work)
+            throws SQLException {
+        current(p, life, session);
+        return core.getDatabaseManager().executeSyncWithTimeout(c -> {
+            current(p, life, session);
+            try (var fence = GenerationFence.bind(c, p.getUniqueId(), life)) {
+                if (!c.getAutoCommit() || GenerationFence.state(c,p.getUniqueId()) != life)
+                    throw new SQLException("Retired owner or busy connection");
+                return work.apply(c);
+            }
+        }, 35);
+    }
+
+    // Sandbox observation only. A diagnostic failure must not retire an admitted session.
+    void observeAliveJoin(Player player, CharacterData data, long session) {
+        try {
+            UUID id = player.getUniqueId();
+            WeaponCustody proof = active.get(id);
+            if (proof == null || !id.equals(data.getUuid()) || !data.hasPlayerClass()
+                    || proof.life() != data.generation() || proof.epoch() != session
+                    || !retained(player, proof)) return;
+            var stats = core.getStatManager().getStats(id).orElse(null);
+            if (stats == null || !core.getStatManager().isSnapshotForSession(id, session, stats)) return;
+            var resources = core.getResourceManager();
+            var modifiers = stats.getModifiers().stream()
+                    .filter(m -> m.id().startsWith("equip:slot:WEAPON:"))
+                    .map(m -> m.id() + "=" + m.value()).toList();
+            core.getLogger().info("[Weapon] post-admission bridge=" + skills.measureWeapon(player, data, bridge)
+                    + " active=" + proof + " STR=" + stats.getFinal(StatType.STR)
+                    + " VIT=" + stats.getFinal(StatType.VIT) + " modifiers=" + modifiers
+                    + " HP=" + resources.getCurrent(id, ResourceType.HP) + "/" + resources.getMax(id, ResourceType.HP));
+        } catch (RuntimeException unavailable) {
+            core.getLogger().warning("[Weapon] post-admission unavailable: " + unavailable.getClass().getSimpleName());
+        }
+    }
+
+    private void recalc(Player p, CharacterData data, long session, String reason) {
+        var stats = core.getStatManager().recalculate(data, session);
+        // A death retires SkillLives before revoke. Confirmed changes cannot depend on its mailbox.
+        UUID owner = data.getUuid();
+        if (!pending.containsKey(owner) && epoch(owner) == session && Bukkit.getPlayer(owner) == p
+                && core.getCharacterManager().generation(owner) == data.generation()
+                && core.getStatManager().isSnapshotForSession(owner, session, stats)) {
+            core.getResourceManager().syncEquipmentMax(owner, data.generation(), stats, reason);
+        }
+        String power = "NOT_READY";
+        if (data.hasPlayerClass() && !p.isDead()) power = skills.measureWeapon(p, data, bridge);
+        core.getLogger().info("[Weapon] " + reason + " owner=" + data.getUuid() +
+                " generation=" + data.generation() + " epoch=" + session +
+                " STR=" + stats.getFinal(StatType.STR) + " VIT=" + stats.getFinal(StatType.VIT) +
+                " bridge=" + power + " active=" + active.get(data.getUuid()));
+    }
+
+    private void suspend(Player p, String reason) {
+        UUID id = p.getUniqueId();
+        WeaponCustody proof = active.remove(id);
+        if (proof == null || epoch(id) != proof.epoch()) return;
+        core.getCharacterManager().getCached(id).filter(row -> row.generation() == proof.life())
+                .ifPresent(row -> recalc(p, row, proof.epoch(), reason));
+    }
+
+    private void activate(Player p, WeaponCustody proof, ItemInstance item, String reason) {
+        var row = current(p, proof.life(), proof.epoch());
+        if (!proof.matches(item, proof.epoch(), 1) || !retained(p, proof))
+            throw new IllegalStateException("Không còn giữ đúng trang bị.");
+        equipment.equip(row, EquipmentSlot.WEAPON, item);
+        active.put(row.getUuid(), proof);
+        recalc(p, row, proof.epoch(), reason);
+        refreshLabel(p,proof,item);
+    }
+
+    // The caller has already verified ownership and the database revision. Never apply stale ItemMeta
+    // across a PDC CAS. Only the two text components may change, on the main thread.
+    private void refreshLabel(Player p, WeaponCustody expected, ItemInstance item) {
+        try {
+            UUID id = p.getUniqueId();
+            long session = epoch(id);
+            if (!expected.owner().equals(id) || session != expected.epoch() || pending.containsKey(id)
+                    || writing.containsKey(id) || uncertain.contains(id)) return;
+            current(p,expected.life(),session);
+            var live = PaperAssetResolver.readUnique(p,expected.slot(),session,core.getItemRegistry());
+            if (!expected.equals(live)) return;
+            var stack = p.getInventory().getItem(live.slot());
+            var lore = stack.getData(DataComponentTypes.LORE);
+            var label = new EquipmentLabel(stack.getData(DataComponentTypes.CUSTOM_NAME),
+                    lore == null ? List.of() : lore.lines());
+            var template = core.getItemRegistry().requireTemplate(live.template());
+            label.update(template,item,live,session).ifPresent(next -> {
+                if (!Objects.equals(next.name(),label.name()))
+                    stack.setData(DataComponentTypes.CUSTOM_NAME,next.name());
+                if (!next.lore().equals(label.lore()))
+                    stack.setData(DataComponentTypes.LORE,ItemLore.lore(next.lore()));
+                core.getLogger().info("[Weapon] refreshed label " + live.id() +
+                        " revision=" + item.revision() + " tier=" + item.tier());
+            });
+        } catch (RuntimeException failure) {
+            core.getLogger().warning("[Weapon] label deferred " + expected.id() + " " + failure);
+        }
+    }
+
+    // Unequipped weapons from earlier releases may already have a current PDC but an old label.
+    // Do not block login or use this path to repair revisions or activate equipment.
+    private void refreshStoredLabels(Player p, long life, long session) {
+        UUID id = p.getUniqueId();
+        var equipped = equipment.getLoadout(id).weapon().map(ItemInstance::instanceId).orElse(null);
+        var candidates = new ArrayList<WeaponCustody>();
+        for (int slot=7; slot<36; slot++) {
+            try {
+                var w = PaperAssetResolver.readUnique(p,slot,session,core.getItemRegistry());
+                if (w != null && id.equals(w.owner()) && w.life()==life && w.revision()>0
+                        && !w.id().equals(equipped) && core.getItemRegistry().requireTemplate(w.template()).slot().isWeapon())
+                    candidates.add(w);
+            } catch (RuntimeException malformed) {
+                core.getLogger().warning("[Weapon] invalid label candidate in slot " + slot);
+            }
+        }
+        if (candidates.isEmpty()) return;
+        core.getDatabaseManager().forGeneration(id,life,c -> {
+            var verified = new LinkedHashMap<WeaponCustody,ItemInstance>();
+            for (var w : candidates) {
+                try { verified.put(w,store.owned(c,w)); }
+                catch (SQLException rejected) {
+                    core.getLogger().warning("[Weapon] label withheld " + w.id() + " " + rejected.getMessage());
+                }
+            }
+            return verified;
+        }).whenComplete((verified,error) -> {
+            if (error != null) {
+                core.getLogger().warning("[Weapon] label lookup deferred " + error);
+                return;
+            }
+            onMain(() -> {
+                if (epoch(id)==session && Bukkit.getPlayer(id)==p)
+                    verified.forEach((proof,item) -> refreshLabel(p,proof,item));
+            });
+        });
+    }
+
+    public void command(Player p, boolean remove) {
+        if (core.getResourceManager().isCustodyPending(p.getUniqueId())) return;
+        UUID id = p.getUniqueId();
+        long session = epoch(id), life = core.getCharacterManager().generation(id);
+        if (held.contains(id)) {
+            requestCheck(id,life,session);
+            p.sendMessage("Đang kiểm tra lại quyền giữ vũ khí.");
+            return;
+        }
+        if (writing.containsKey(id) || checking.containsKey(id) || pending.containsKey(id) ||
+                uncertain.contains(id) || core.getTransactionCoordinator().isPlayerBusy(id)) {
+            p.sendMessage("Trang bị đang chờ đối soát.");
+            return;
+        }
+        boolean[] committed = {false};
+        try {
+            if (!remove && PaperAssetResolver.foreign(p, life)) {
+                p.sendMessage("Vật phẩm không thuộc nhân vật hoặc đời hiện tại.");
+                core.getLogger().info("[Weapon] rejected ownership/generation owner=" + id + " generation=" + life);
+                return;
+            }
+            current(p, life, session);
+            locked(p, life, session, c -> {
+                var data = current(p, life, session);
+                int index = remove ? PaperAssetResolver.locate(p, store.saved(c, id)) : p.getInventory().getHeldItemSlot();
+                var proof = PaperAssetResolver.readUnique(p, index, session, core.getItemRegistry());
+                if (proof == null || !id.equals(proof.owner()) || proof.life() != life)
+                    throw new IllegalArgumentException("Cần đúng một vũ khí RPG, không phải biểu tượng kỹ năng.");
+                var item = store.change(c, data, proof, () -> {
+                    current(p, life, session);
+                    if (!remove && p.getInventory().getHeldItemSlot() != index) return null;
+                    return PaperAssetResolver.readUnique(p, index, session, core.getItemRegistry());
+                }, remove);
+                committed[0] = true;
+                current(p, life, session);
+                active.remove(id);
+                if (remove) {
+                    equipment.unequip(id, EquipmentSlot.WEAPON);
+                    recalc(p, data, session, "unequip");
+                } else activate(p, proof, item, "equip");
+                return null;
+            });
+            p.sendMessage(remove ? "Đã tháo vũ khí RPG." : "Đã trang bị vũ khí RPG.");
+        } catch (SQLException | RuntimeException ex) {
+            if (committed[0] || core.getDatabaseManager().requiresReconciliation()) {
+                uncertain.add(id);
+                suspend(p, "uncertain");
+                core.getCharacterManager().getCached(id).filter(row -> row.generation() == life && epoch(id) == session)
+                        .ifPresent(row -> core.getStatManager().recalculate(row, session));
+            }
+            core.getLogger().warning("[Weapon] rejected " + id + " " + ex.getMessage());
+            p.sendMessage("Không thể xác nhận trang bị. Kiểm tra chủ sở hữu, lớp, ô và phiên bản vật phẩm.");
+        }
+    }
+
+    public void joined(Player p, long life, long session) {
+        UUID id = p.getUniqueId();
+        if (epoch(id) != session || Bukkit.getPlayer(id) != p) return;
+        active.remove(id);
+        requestCheck(id,life,session);
+        refreshOnJoin(p,life,session);
+    }
+
+    private void refreshOnJoin(Player p,long life,long session) {
+        UUID id = p.getUniqueId();
+        refreshStoredLabels(p,life,session);
+        try {
+            if (equipment.getLoadout(id).weapon().isEmpty()) recalc(p,current(p,life,session),session,"unarmed");
+            boolean hasLegacy = false;
+            for (int i = 7; i < 36; i++) {
+                if (PaperAssetResolver.legacy(p.getInventory().getItem(i))) { hasLegacy = true; break; }
+            }
+            if (!hasLegacy) return;
+            locked(p, life, session, c -> {
+                var data = current(p, life, session);
+                for (int i = 7; i < 36; i++) {
+                    ItemStack stack = p.getInventory().getItem(i);
+                    if (!PaperAssetResolver.legacy(stack)) continue;
+                    var proof = PaperAssetResolver.readUnique(p, i, session, core.getItemRegistry());
+                    if (proof == null || !id.equals(proof.owner()) || proof.life() != life) continue;
+                    var item = store.owned(c, proof);
+                    current(p, life, session);
+                    if (PaperAssetResolver.restoreOne(stack, proof, item, core.getItemRegistry()))
+                        core.getLogger().info("[Weapon] vanilla model " + proof.id());
+                }
+                return null;
+            });
+        } catch (SQLException | RuntimeException ex) {
+            suspend(p, "join rejected");
+            core.getLogger().warning("[Weapon] join held " + id + " " + ex.getMessage());
+        }
+    }
+
+    @Override public void begin(Operation op, String action, String request) {
+        UUID id=op.owner(), tx=op.tx();
+        long life=op.generation(), session=op.epoch();
+        if (!Bukkit.isPrimaryThread()) throw new IllegalStateException("Expected Paper thread");
+        Player p = Bukkit.getPlayer(id);
+        WeaponCustody proof = active.get(id);
+        if (core.getResourceManager().isCustodyPending(id) || p == null || proof == null || proof.life() != life || proof.epoch() != session ||
+                pending.containsKey(id) || checking.containsKey(id) || writing.containsKey(id) ||
+                held.contains(id) || !retained(p, proof))
+            throw new IllegalStateException("Cần xác minh lại vũ khí đã trang bị.");
+        var change = new WeaponCustody.Change(tx, action, request, proof);
+        if (!change.validRequest()) throw new IllegalArgumentException("Vật phẩm đã thay đổi.");
+        var entry = new Pending(op,change);
+        pending.put(id,entry);
+        try {
+            suspend(p, "mutation");
+        } catch (RuntimeException failure) {
+            if (pending.get(id)==entry) pending.remove(id,entry);
+            throw failure;
+        }
+    }
+
+    @Override public void finish(Operation op, TransactionCoordinator.TxOutcome outcome, Throwable error) {
+        if (core.isEnabled()) Bukkit.getScheduler().runTask(core, () -> reconcile(op, outcome, error));
+    }
+
+    static boolean ambiguous(UUID tx, TransactionCoordinator.TxOutcome outcome, Throwable error) {
+        return error != null || outcome == null || !tx.equals(outcome.txId()) ||
+                outcome.status() == TransactionCoordinator.TxStatus.DATABASE_ERROR;
+    }
+
+    // Main thread only. A late notification must not consume another mutation or restore custody.
+    // Main-thread only. Even identical operation fields do not grant ownership of a newer begin.
+    static WeaponCustody.Change takePending(Map<UUID,Pending> pending, Operation op,
+                                            long generation, long session) {
+        var entry = pending.get(op.owner());
+        if (entry == null || entry.op() != op || op.generation() != generation || op.epoch() != session)
+            return null;
+        return pending.remove(op.owner(),entry) ? entry.change() : null;
+    }
+
+    private void reconcile(Operation op, TransactionCoordinator.TxOutcome outcome, Throwable error) {
+        UUID tx=op.tx(), id=op.owner();
+        Player p = Bukkit.getPlayer(id);
+        if (!core.isEnabled() || p == null || !p.isOnline()) return;
+        var change = takePending(pending,op,core.getCharacterManager().generation(id),epoch(id));
+        if (change == null) return;
+        var before = change.before();
+        if (!retained(p,before)) return;
+        if (ambiguous(tx, outcome, error)) {
+            uncertain.add(id);
+            core.getLogger().warning("[Weapon] uncertain " + tx);
+            return;
+        }
+        try {
+            locked(p, before.life(), before.epoch(), c -> {
+                var data = current(p, before.life(), before.epoch());
+                if (!before.id().equals(store.saved(c, id))) throw new SQLException("Retired slot");
+                var coordinator = core.getTransactionCoordinator();
+                var receipt = coordinator.ledger().findByTxId(c, tx).orElse(null);
+                if (!outcome.isCommitted()) {
+                    if (receipt == null && outcome.updatedItem() == null)
+                        activate(p, before, store.eligible(c, before, data), "unchanged");
+                    return null;
+                }
+                var live = PaperAssetResolver.readUnique(p, before.slot(), before.epoch(), core.getItemRegistry());
+                var target = coordinator.itemRepository().findById(c, before.id()).orElseThrow();
+                if (outcome.status() != TransactionCoordinator.TxStatus.COMMITTED_DELIVERED ||
+                        !change.permits(receipt, live, target, epoch(id), 1) ||
+                        !target.equals(outcome.updatedItem()) || !receipt.payloadJson().equals(outcome.payloadJson()))
+                    throw new SQLException("Unproven revision transition");
+                var after = new WeaponCustody(id, before.life(), before.epoch(), before.slot(),
+                        before.id(), before.template(), target.revision());
+                if (!target.equals(store.eligible(c, after, data)) || !retained(p, before))
+                    throw new SQLException("Lost physical custody");
+                ItemStack stack = p.getInventory().getItem(before.slot());
+                PaperAssetResolver.advanceRevision(stack, before, target.revision());
+                if (!retained(p, after) || !target.equals(store.eligible(c, after, data)))
+                    throw new SQLException("Revision not reconciled");
+                activate(p, after, target, "revision");
+                return null;
+            });
+        } catch (SQLException | RuntimeException ex) {
+            suspend(p, "unreconciled");
+            core.getLogger().warning("[Weapon] held " + tx + " " + ex.getMessage());
+        }
+    }
+
+    private WeaponCustody bound(Player p) {
+        UUID id=p.getUniqueId();
+        if (Bukkit.getPlayer(id)!=p) return null;
+        var entry = pending.get(id);
+        var proof = entry==null ? active.get(id) : entry.change().before();
+        return proof!=null && proof.epoch()==epoch(id) && proof.life()==core.getCharacterManager().generation(id)
+                ? proof : null;
+    }
+
+    private void revoke(Player p, String why) {
+        UUID id=p.getUniqueId();
+        if (Bukkit.getPlayer(id)!=p) return;
+        var entry = pending.get(id);
+        if (entry!=null && takePending(pending,entry.op(),core.getCharacterManager().generation(id),epoch(id))==null)
+            return;
+        suspend(p, why);
+    }
+
+    public void beforeDurability(com.ashenrealms.rpg.combat.SessionKey key) {
+        if (!Bukkit.isPrimaryThread() || epoch(key.uuid()) != key.sessionEpoch())
+            throw new IllegalStateException("Stale durability writer");
+        Player p = Bukkit.getPlayer(key.uuid());
+        if (p != null) revoke(p, "durability");
+    }
+
+    public void quit(UUID id, long session) {
+        waiting.computeIfPresent(id,(u,j) -> j.token().session()==session ? null : j);
+        window.retire(new com.ashenrealms.rpg.combat.SessionKey(id,session));
+        if (epoch(id) == session) {
+            writing.remove(id);
+            armorSlots.remove(id);
+            checking.remove(id);
+            held.remove(id);
+        }
+        active.computeIfPresent(id, (u,v) -> v.epoch() == session ? null : v);
+        pending.computeIfPresent(id, (u,v) -> v.op().epoch() == session ? null : v);
+    }
+
+    @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
+    public void click(InventoryClickEvent e) {
+        if (!(e.getWhoClicked() instanceof Player p)) return;
+        var b = bound(p);
+        if (b == null) return;
+        if (PaperAssetResolver.isId(e.getCurrentItem(), b.id()) || PaperAssetResolver.isId(e.getCursor(), b.id())
+                || e.getHotbarButton() == b.slot() || e.getAction() == InventoryAction.COLLECT_TO_CURSOR
+                || e.getClick() == ClickType.CREATIVE) e.setCancelled(true);
+    }
+
+    @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
+    public void drag(InventoryDragEvent e) {
+        if (!(e.getWhoClicked() instanceof Player p)) return;
+        var b = bound(p);
+        if (b != null && (PaperAssetResolver.isId(e.getOldCursor(), b.id()) ||
+                e.getRawSlots().stream().anyMatch(i -> PaperAssetResolver.isId(e.getView().getItem(i), b.id()))))
+            e.setCancelled(true);
+    }
+
+    @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
+    public void drop(PlayerDropItemEvent e) {
+        var b = bound(e.getPlayer());
+        if (b != null && PaperAssetResolver.isId(e.getItemDrop().getItemStack(), b.id())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
+    public void swap(PlayerSwapHandItemsEvent e) {
+        var b = bound(e.getPlayer());
+        if (b != null && (PaperAssetResolver.isId(e.getMainHandItem(), b.id()) ||
+                PaperAssetResolver.isId(e.getOffHandItem(), b.id()))) e.setCancelled(true);
+    }
+
+    @EventHandler(ignoreCancelled=true) public void frame(PlayerInteractEntityEvent e) {
+        Player p = e.getPlayer();
+        var b = bound(p);
+        if (b != null && PaperAssetResolver.isId(p.getInventory().getItem(e.getHand()), b.id()) &&
+                (e.getRightClicked() instanceof ItemFrame || e.getRightClicked() instanceof ArmorStand))
+            e.setCancelled(true);
+    }
+    @EventHandler(ignoreCancelled=true) public void stand(PlayerArmorStandManipulateEvent e) { frame(e); }
+    @EventHandler(ignoreCancelled=true) public void display(PlayerInteractAtEntityEvent e) { frame(e); }
+
+    // Remember only identities while drops are out of custody. Never retain a stack or
+    // reconstruct it from SQLite. All access to this map is on the Paper thread.
+    private final Map<UUID,EnumMap<EquipmentSlot,UUID>> armorSlots = new HashMap<>();
+
+    private Map<EquipmentSlot,UUID> armorIds(UUID owner) {
+        var slots = armorSlots.computeIfAbsent(owner,k -> new EnumMap<>(EquipmentSlot.class));
+        equipment.getLoadout(owner).slots().forEach((slot,item) -> {
+            if (slot.isArmor()) slots.put(slot,item.instanceId());
+        });
+        return slots;
+    }
+
+    private List<DeathDurability.Armor> wornAtClaim(Player p,long life,long session) {
+        var result = new ArrayList<DeathDurability.Armor>();
+        var owner = p.getUniqueId();
+        for (var e : equipment.getLoadout(owner).slots().entrySet()) {
+            if (!e.getKey().isArmor()) continue;
+            try {
+                var live = PaperAssetResolver.readEquipment(p,DeathDurability.Armor.index(e.getKey()),
+                        session,core.getItemRegistry());
+                var item = e.getValue();
+                if (live!=null && owner.equals(live.owner()) && life==live.life()
+                        && live.matchesEquipment(item,session,1)
+                        && core.getItemRegistry().requireTemplate(live.template()).slot()==e.getKey())
+                    result.add(new DeathDurability.Armor(e.getKey(),live,item.durability().current()));
+                else core.getLogger().warning("[Death] unconfirmed armor " + e.getKey());
+            } catch (RuntimeException invalid) {
+                core.getLogger().warning("[Death] invalid armor " + e.getKey());
+            }
+        }
+        return result;
+    }
+
+    private void reconcileArmor(Player p,long life,long session,boolean joining) {
+        UUID id = p.getUniqueId();
+        var slots = armorIds(id);
+        if (slots.isEmpty()) return;
+        var before = equipment.getLoadout(id);
+        try {
+            locked(p,life,session,c -> {
+                var character = current(p,life,session);
+                for (var e : slots.entrySet()) {
+                    var slot = e.getKey();
+                    int worn = DeathDurability.Armor.index(slot);
+                    int index = PaperAssetResolver.isId(p.getInventory().getItem(worn),e.getValue())
+                            ? worn : PaperAssetResolver.locate(p,e.getValue());
+                    var live = PaperAssetResolver.readEquipment(p,index,session,core.getItemRegistry());
+                    if (live==null || !id.equals(live.owner()) || life!=live.life() || !e.getValue().equals(live.id())) {
+                        if (before.get(slot).isPresent()) equipment.unequip(id,slot);
+                        continue;
+                    }
+                    var plan = deathStore.armorPlan(c,slot,live);
+                    equipment.validateEquip(character,slot,plan.target());
+                    current(p,life,session);
+                    if (plan.advance()) {
+                        PaperAssetResolver.advanceRevision(p.getInventory().getItem(index),live,plan.after().revision());
+                        core.getLogger().info("[Armor] CAS " + slot + " " + live.id() + " " +
+                                live.revision() + " -> " + plan.after().revision() + " claim=" + plan.claim());
+                    }
+                    if (!plan.after().equals(PaperAssetResolver.readEquipment(p,index,session,core.getItemRegistry())))
+                        throw new SQLException("Armor moved");
+                    if (index!=worn) {
+                        if (before.get(slot).isPresent()) equipment.unequip(id,slot);
+                    } else if (!plan.target().equals(before.get(slot).orElse(null))) {
+                        equipment.equip(character,slot,plan.target());
+                    }
+                }
+                return null;
+            });
+        } catch (RuntimeException | SQLException problem) {
+            for (var slot : slots.keySet()) equipment.unequip(id,slot);
+            core.getLogger().warning("[Armor] reconciliation held " + id + " " + problem);
+        }
+        if (!joining && !before.equals(equipment.getLoadout(id)))
+            recalc(p,current(p,life,session),session,"armor reconciliation");
+    }
+
+    private final DeathWindow window = new DeathWindow();
+    private final Map<UUID,UUID> checking = new HashMap<>();
+    private final Map<UUID,UUID> writing = new HashMap<>();
+    private final Set<UUID> held = new HashSet<>();
+    private final DeathDurability deathStore;
+
+    void discardCapture(com.ashenrealms.rpg.combat.SessionKey key) { window.discard(key); }
+
+    void captureAtDeathClaim(Player p, DeathOperation op) {
+        UUID id = p.getUniqueId();
+        long life = core.getCharacterManager().generation(id), session = epoch(id);
+        if (session <= 0 || life <= 0 || Bukkit.getPlayer(id) != p) {
+            core.getLogger().warning("[Death] unbound character, no generation assigned");
+            return;
+        }
+        ItemInstance saved = equipment.getLoadout(id).weapon().orElse(null);
+        WeaponCustody proof = null;
+        var state = DeathDurability.State.UNPROVEN;
+        if (pending.containsKey(id) || writing.containsKey(id)) {
+            state = DeathDurability.State.MUTATION_PENDING;
+        } else if (saved == null) {
+            state = DeathDurability.State.NO_WEAPON;
+        } else if (!uncertain.contains(id) && !core.getDatabaseManager().requiresReconciliation()) {
+            try {
+                int slot = PaperAssetResolver.locate(p,saved.instanceId());
+                var live = PaperAssetResolver.readUnique(p,slot,session,core.getItemRegistry());
+                if (live != null && live.matches(saved,session,1) && id.equals(live.owner()) &&
+                        life == live.life() && (saved.isBroken() || live.equals(active.get(id)))) {
+                    proof = live;
+                    state = saved.isBroken() ? DeathDurability.State.BROKEN : DeathDurability.State.EFFECTIVE;
+                }
+            } catch (RuntimeException invalid) {
+                core.getLogger().warning("[Death] malformed custody evidence");
+            }
+        }
+        var cause = p.getLastDamageCause();
+        var entry = pending.get(id);
+        var interrupted = entry!=null && entry.op().epoch()==session && entry.op().generation()==life
+                ? entry.change() : null;
+        window.captureAtDeathClaim(new DeathDurability.Snapshot(id, life, session, op.token,
+                p.getWorld().getUID(), cause == null ? "UNKNOWN" : cause.getCause().name(), op.routed,
+                false, state, proof, proof == null ? -1 : saved.durability().current())
+                .captureUpgrade(interrupted,saved).withArmor(wornAtClaim(p,life,session)));
+    }
+
+    void death(PlayerDeathEvent e, DeathOperation op) {
+        Player p = e.getEntity();
+        UUID id = p.getUniqueId();
+        if (Bukkit.getPlayer(id) != p) return;
+        var key = core.getCombat().key(p);
+        boolean managed = core.getCombat().managed(p.getWorld());
+        var snapshot = window.confirm(key,p.getWorld().getUID(),managed,e.isCancelled(),e.getKeepInventory());
+        if (e.isCancelled()) return;
+        if (snapshot == null || !op.token.equals(snapshot.token()) ||
+                !op.matches(key,snapshot.generation(),snapshot.world())) {
+            held.add(id);
+            revoke(p,"unconfirmed death");
+            core.getLogger().warning("[Death] missing matching snapshot " + op.token);
+            return;
+        }
+        checking.remove(id);
+        revoke(p,"death");
+        writing.put(id,snapshot.token());
+        deathStore.submitConfirmed(snapshot,op.exempt,core.getCharacterManager()).whenComplete((receipt,error) -> onMain(() -> {
+            if (epoch(id) != snapshot.epoch() || core.getCharacterManager().generation(id) != snapshot.generation()
+                    || !writing.remove(id,snapshot.token())) return;
+            boolean confirmed = error == null && receipt != null && snapshot.equals(receipt.snapshot());
+            if (confirmed) core.getCombat().life().settle(key,op.claim,true);
+            if (!confirmed) {
+                held.add(id);
+                core.getLogger().warning("[Death] reconciliation required " + snapshot.token() + " " + error);
+                return;
+            }
+            core.getLogger().info("[Death] " + snapshot.token() + " sequence=" + receipt.deathId()
+                    + " state=" + snapshot.state());
+            requestCheck(id,snapshot.generation(),snapshot.epoch());
+        }));
+    }
+
+    private void onMain(Runnable work) {
+        if (core.isEnabled()) Bukkit.getScheduler().runTask(core, work);
+    }
+
+    void respawn(com.destroystokyo.paper.event.player.PlayerPostRespawnEvent e) {
+        var p = e.getPlayer();
+        if (Bukkit.getPlayer(p.getUniqueId()) != p) return;
+        window.retire(core.getCombat().key(p));
+        afterInventory(p);
+    }
+
+    @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
+    public void pickup(EntityPickupItemEvent e) {
+        if (!(e.getEntity() instanceof Player p)) return;
+        var saved = equipment.getLoadout(p.getUniqueId()).weapon().orElse(null);
+        if ((saved != null && PaperAssetResolver.isId(e.getItem().getItemStack(),saved.instanceId()))
+                || armorIds(p.getUniqueId()).values().stream().anyMatch(i -> PaperAssetResolver.isId(e.getItem().getItemStack(),i)))
+            afterPickup(p);
+    }
+
+    // Main thread only. Keep the original admission, including its original deadline.
+    private final Map<UUID,Join> waiting = new HashMap<>();
+
+    private void afterPickup(Player p) {
+        UUID id=p.getUniqueId();
+        long session=epoch(id), life=core.getCharacterManager().generation(id);
+        Join captured=waiting.get(id);
+        onMain(() -> {
+            if (Bukkit.getPlayer(id)!=p || epoch(id)!=session
+                    || core.getCharacterManager().generation(id)!=life) return;
+            if (captured==null) {
+                requestCheck(id,life,session);
+            } else if (captured.canResume(waiting.get(id),id,life,session,checking.containsKey(id))) {
+                requestCheck(id,life,session,captured);
+            }
+        });
+    }
+
+    private void afterInventory(Player p) {
+        UUID id = p.getUniqueId();
+        long session = epoch(id), life = core.getCharacterManager().generation(id);
+        onMain(() -> requestCheck(id,life,session));
+    }
+
+    record Join(ResourceManager.Custody token, java.util.function.BooleanSupplier valid,
+                Runnable admit, Runnable deny) {
+        boolean canResume(Join current,UUID owner,long life,long session,boolean checking) {
+            return this==current && !checking && token.owner().equals(owner)
+                    && token.generation()==life && token.session()==session && valid.getAsBoolean();
+        }
+    }
+    private record Verified(DeathDurability.Plan plan, ResourceManager.Deferred resources) {}
+
+    public void verifyJoin(ResourceManager.Custody token, java.util.function.BooleanSupplier valid,
+                           Runnable admit, Runnable deny) {
+        if (!valid.getAsBoolean()) return;
+        active.remove(token.owner());
+        Join join=new Join(token,valid,admit,deny);
+        waiting.put(token.owner(),join);
+        requestCheck(token.owner(),token.generation(),token.session(),join);
+    }
+
+    private void requestCheck(UUID id, long life, long session) {
+        if (!core.getResourceManager().isCustodyPending(id)) requestCheck(id,life,session,null);
+    }
+
+    private void requestCheck(UUID id, long life, long session, Join join) {
+        if (session <= 0 || life <= 0 || epoch(id) != session || writing.containsKey(id)
+                || uncertain.contains(id) || pending.containsKey(id)
+                || core.getCharacterManager().generation(id) != life) return;
+        Player p = Bukkit.getPlayer(id);
+        if (p == null || p.isDead()) return;
+        if (join!=null) {
+            if (!join.canResume(waiting.get(id),id,life,session,checking.containsKey(id))) return;
+            var expected=new HashSet<>(armorIds(id).values());
+            equipment.getLoadout(id).weapon().ifPresent(w -> expected.add(w.instanceId()));
+            try {
+                PaperAssetResolver.stagePickup(p,id,life,session,core.getItemRegistry(),expected);
+            } catch (RuntimeException invalid) {
+                waiting.remove(id,join);
+                join.deny().run();
+                return;
+            }
+        }
+        reconcileArmor(p,life,session,join!=null);
+        if (active.containsKey(id)) return;
+        var saved = equipment.getLoadout(id).weapon().orElse(null);
+        if (saved == null) return;
+        UUID ticket = UUID.randomUUID();
+        checking.put(id,ticket);
+        try {
+            var live = PaperAssetResolver.readUnique(p,PaperAssetResolver.locate(p,saved.instanceId()),
+                    session,core.getItemRegistry());
+            if (live == null || !live.owner().equals(id) || live.life() != life || !live.id().equals(saved.instanceId()))
+                throw new IllegalStateException("Missing or ambiguous weapon");
+            verifyAsync(ticket,live,null,join);
+        } catch (RuntimeException invalid) {
+            checking.remove(id,ticket);
+            held.add(id);
+        }
+    }
+
+    /** Phase one admits only an exact transition. Phase two re-reads SQLite after the main-thread CAS. */
+    private void verifyAsync(UUID ticket, WeaponCustody live, DeathDurability.Plan prior, Join join) {
+        UUID id = live.owner();
+        core.getDatabaseManager().forGeneration(id,live.life(), c -> {
+            var plan = prior == null ? deathStore.plan(c,live) : deathStore.recheck(c,live,prior);
+            if (!plan.target().isBroken()) {
+                var row = core.getTransactionCoordinator().characterRepository().findByUuid(c,id).orElseThrow();
+                equipment.validateEquip(row,EquipmentSlot.WEAPON,plan.target());
+            }
+            return new Verified(plan, join != null && prior != null
+                    ? core.getResourceManager().readCustody(c,join.token()) : null);
+        }).whenComplete((verified,error) -> onMain(() -> {
+            if (ticket != checking.get(id) || epoch(id) != live.epoch()
+                    || core.getCharacterManager().generation(id) != live.life()
+                    || join != null && !join.valid().getAsBoolean()) return;
+            Player p = Bukkit.getPlayer(id);
+            try {
+                if (error != null || p == null || writing.containsKey(id) || pending.containsKey(id) ||
+                        uncertain.contains(id) || !retained(p,live)) throw new IllegalStateException("Custody held",error);
+                var plan = verified.plan();
+                if (prior == null) {
+                    if (plan.advance()) {
+                        PaperAssetResolver.advanceRevision(p.getInventory().getItem(live.slot()),live,
+                                plan.after().revision());
+                    }
+                    if (!retained(p,plan.after())) throw new IllegalStateException("PDC changed");
+                    verifyAsync(ticket,plan.after(),plan,join);
+                    return;
+                }
+                var data = current(p,live.life(),live.epoch());
+                var item = plan.target();
+                equipment.syncUpdatedItemInLoadout(id,item);
+                if (!item.equals(equipment.getLoadout(id).weapon().orElse(null)))
+                    throw new IllegalStateException("Saved weapon changed");
+                if (join != null) {
+                    var loadout = equipment.getLoadout(id);
+                    var stats = equipment.previewWithLoadout(data, item.isBroken()
+                            ? loadout.withUnequipped(EquipmentSlot.WEAPON) : loadout,core.getStatManager());
+                    if (!join.valid().getAsBoolean() || !retained(p,live) ||
+                            !core.getResourceManager().completeCustody(verified.resources(),epoch(id),stats))
+                        throw new IllegalStateException("Retired resource admission");
+                }
+                if (item.isBroken()) {
+                    recalc(p,data,live.epoch(),"broken");
+                    refreshLabel(p,live,item);
+                } else activate(p,live,item,"verified saved weapon");
+                held.remove(id);
+                if (join != null) {
+                    waiting.remove(id,join);
+                    refreshOnJoin(p,live.life(),live.epoch());
+                    join.admit().run();
+                    // An armor pickup may have landed between the two asynchronous reads.
+                    if (!item.isBroken() && !armorIds(id).isEmpty()) afterInventory(p);
+                }
+                checking.remove(id,ticket);
+            } catch (RuntimeException invalid) {
+                if (checking.remove(id,ticket)) {
+                    held.add(id);
+                    if (join != null) {
+                        waiting.remove(id,join);
+                        join.deny().run();
+                    }
+                    if (p != null && epoch(id) == live.epoch()) suspend(p,"death held");
+                    core.getLogger().warning("[Death] " + id + " " + invalid);
+                }
+            }
+        }));
+    }
+
+
+    @EventHandler public void broken(PlayerItemBreakEvent e) {
+        var b = bound(e.getPlayer());
+        if (b != null && PaperAssetResolver.isId(e.getBrokenItem(), b.id())) revoke(e.getPlayer(), "broken");
+    }
+
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void changed(PlayerInventorySlotChangeEvent e) {
+        var p = e.getPlayer();
+        if (e.getSlot()>=36 && e.getSlot()<40 && !p.isDead()
+                && !core.getResourceManager().isCustodyPending(p.getUniqueId())
+                && !armorIds(p.getUniqueId()).isEmpty()) afterInventory(p);
+        var b = bound(p);
+        if (b != null && !retained(p,b)) revoke(p, "inventory");
+    }
+}

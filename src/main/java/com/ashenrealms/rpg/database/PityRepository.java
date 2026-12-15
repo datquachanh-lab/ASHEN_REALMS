@@ -17,6 +17,7 @@ public final class PityRepository {
 
     private static final String SELECT_FAIL_COUNT_SQL =
             "SELECT fail_count FROM pity_state WHERE owner_uuid = ? AND target_tier = ?";
+    private static final String V4_SELECT_FAIL_COUNT_SQL = "SELECT fail_count FROM pity_state WHERE owner_generation_id=ashen_expected(owner_uuid) AND owner_uuid = ? AND target_tier = ?";
 
     private static final String INCREMENT_SQL = """
             INSERT INTO pity_state (owner_uuid, target_tier, fail_count, updated_at)
@@ -25,11 +26,25 @@ public final class PityRepository {
                 fail_count = fail_count + 1,
                 updated_at = excluded.updated_at
             """;
+    private static final String V4_INCREMENT_SQL = """
+            INSERT INTO pity_state (owner_generation_id, owner_uuid, target_tier, fail_count, updated_at)
+            VALUES (ashen_generation(), ?, ?, 1, ?)
+            ON CONFLICT(owner_uuid, owner_generation_id, target_tier) DO UPDATE SET
+                fail_count = fail_count + 1,
+                updated_at = excluded.updated_at
+            """;
 
     private static final String RESET_SQL = """
             INSERT INTO pity_state (owner_uuid, target_tier, fail_count, updated_at)
             VALUES (?, ?, 0, ?)
             ON CONFLICT(owner_uuid, target_tier) DO UPDATE SET
+                fail_count = 0,
+                updated_at = excluded.updated_at
+            """;
+    private static final String V4_RESET_SQL = """
+            INSERT INTO pity_state (owner_generation_id, owner_uuid, target_tier, fail_count, updated_at)
+            VALUES (ashen_generation(), ?, ?, 0, ?)
+            ON CONFLICT(owner_uuid, owner_generation_id, target_tier) DO UPDATE SET
                 fail_count = 0,
                 updated_at = excluded.updated_at
             """;
@@ -49,7 +64,7 @@ public final class PityRepository {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         validateTargetTier(targetTier);
 
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_FAIL_COUNT_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_SELECT_FAIL_COUNT_SQL : SELECT_FAIL_COUNT_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             stmt.setInt(2, targetTier.getValue());
             try (ResultSet rs = stmt.executeQuery()) {
@@ -63,7 +78,7 @@ public final class PityRepository {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         validateTargetTier(targetTier);
 
-        try (PreparedStatement stmt = connection.prepareStatement(INCREMENT_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_INCREMENT_SQL : INCREMENT_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             stmt.setInt(2, targetTier.getValue());
             stmt.setLong(3, clock.millis());
@@ -77,7 +92,7 @@ public final class PityRepository {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         validateTargetTier(targetTier);
 
-        try (PreparedStatement stmt = connection.prepareStatement(RESET_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_RESET_SQL : RESET_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             stmt.setInt(2, targetTier.getValue());
             stmt.setLong(3, clock.millis());

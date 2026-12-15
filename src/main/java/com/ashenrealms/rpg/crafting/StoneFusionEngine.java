@@ -67,7 +67,7 @@ public final class StoneFusionEngine {
             ));
         }
 
-        return coordinator.executeAsync(txId, ownerUuid, ACTION_STONE_FUSION, conn -> {
+        return coordinator.executeAsync(txId, ownerUuid, ACTION_STONE_FUSION, sourceTier.name(), conn -> {
             if (!coordinator.walletRepository().debit(conn, ownerUuid, sourceStone.id(), rule.ratio())) {
                 throw new TransactionCoordinator.InsufficientResourcesException(
                         "Insufficient " + sourceStone.id() + " (need " + rule.ratio() + ")");

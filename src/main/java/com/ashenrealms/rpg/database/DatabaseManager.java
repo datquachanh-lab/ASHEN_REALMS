@@ -114,6 +114,48 @@ public final class DatabaseManager {
     private volatile long lastSyncTimeoutMillisForTest;
     private volatile Runnable afterDeferredCloseHookForTest;
 
+    private final boolean identities;
+    private volatile boolean resetUncertain;
+    public void freezeForReconciliation() { resetUncertain = true; }
+    public boolean requiresReconciliation() { return resetUncertain; }
+    private final ConcurrentHashMap<UUID,Long> generations = new ConcurrentHashMap<>();
+
+    public static List<DatabaseMigration> identityMigrations() {
+        return List.of(new V1InitialSchemaMigration(), new V2CharacterResourcesMigration(),
+                new V3ItemsAndEquipmentMigration(), new V4CharacterIdentityMigration());
+    }
+
+    public boolean usesIdentity() { return identities; }
+
+    /** Admission only. Queued work and persisted snapshots must retain this original token. */
+    public long generation(UUID id) { return generations.getOrDefault(id, 0L); }
+
+    public <T> CompletableFuture<T> forCharacter(UUID id, SqlFunction<Connection,T> work) {
+        return forGeneration(id, generation(id), work);
+    }
+
+    public <T> CompletableFuture<T> forGeneration(UUID id, long expected, SqlFunction<Connection,T> work) {
+        if (!identities) return supplyAsync(work);
+        return supplyAsync(c -> {
+            if (GenerationFence.state(c,id) != expected || expected == -Long.MAX_VALUE)
+                throw new SQLException("Stale or exhausted character generation");
+            long target = expected > 0 ? expected : 1 - expected;
+            try (var guard = GenerationFence.bind(c,id,target)) {
+                return work.apply(c);
+            } finally {
+                if (!resetUncertain) {
+                    try {
+                        long actual = GenerationFence.state(c,id);
+                        if (actual != expected) generations.put(id, actual);
+                    } catch (SQLException ex) {
+                        freezeForReconciliation();
+                        throw ex;
+                    }
+                }
+            }
+        });
+    }
+
     public static List<DatabaseMigration> defaultMigrations() {
         return List.of(
                 new V1InitialSchemaMigration(),
@@ -171,6 +213,7 @@ public final class DatabaseManager {
         this.fileBacked = fileBacked;
         this.ownershipKey = resolveOwnershipKey(databaseFile, fileBacked);
         this.logger = logger;
+        this.identities = migrations.stream().anyMatch(V4CharacterIdentityMigration.class::isInstance);
         this.migrationRunner = new MigrationRunner(
                 Objects.requireNonNull(migrations, "migrations must not be null"),
                 logger
@@ -220,7 +263,51 @@ public final class DatabaseManager {
             try {
                 opened = openSqliteConnection();
                 configurePragmas(opened);
+                try (var check=opened.createStatement(); var r=check.executeQuery("""
+                        SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE name='schema_migrations'),
+                               EXISTS(SELECT 1 FROM sqlite_master WHERE name IN ('character_generations','active_characters','reset_holds'))
+                        """)) {
+                    if (r.next()) {
+                        boolean v4 = r.getBoolean(2);
+                        boolean marked = false;
+                        if (r.getBoolean(1)) {
+                            try (var q=opened.createStatement(); var m=q.executeQuery(
+                                    "SELECT description FROM schema_migrations WHERE version=4")) {
+                                marked = m.next();
+                                if (marked && !new V4CharacterIdentityMigration().getDescription().equals(m.getString(1)))
+                                    throw new SQLException("V4 marker mismatch");
+                            }
+                        }
+                        if (v4!=marked || (v4 && !identities))
+                            throw new SQLException("Cannot open generation schema with missing marker or legacy writer");
+                    }
+                }
+                if (identities) {
+                    try (var stmt = opened.createStatement();
+                         var rs = stmt.executeQuery("SELECT name FROM sqlite_master WHERE name='schema_migrations'")) {
+                        if (rs.next()) {
+                            try (var check = opened.createStatement();
+                                 var versions = check.executeQuery("SELECT version FROM schema_migrations ORDER BY version")) {
+                                int next = 1;
+                                while (versions.next()) {
+                                    if (versions.getInt(1) != next++ || next > 5)
+                                        throw new SQLException("Unsupported migration history");
+                                }
+                            }
+                        }
+                    }
+                }
                 migrationRunner.runPendingMigrations(opened);
+                if (identities) {
+                    V4CharacterIdentityMigration.verify(opened);
+                    GenerationFence.install(opened);
+                    generations.clear();
+                    try (var stmt=opened.createStatement(); var r=stmt.executeQuery(
+                            "SELECT g.uuid,CASE WHEN p.uuid IS NULL THEN -generation_id ELSE generation_id END " +
+                            "FROM character_generations g LEFT JOIN players p ON p.uuid=g.uuid")) {
+                        while (r.next()) generations.put(UUID.fromString(r.getString(1)), r.getLong(2));
+                    }
+                }
                 connection = opened;
                 initialized = true;
                 closeRequested = false;
@@ -385,6 +472,7 @@ public final class DatabaseManager {
             if (!initialized || closeRequested || connection == null || connection.isClosed()) {
                 throw new SQLException("DatabaseManager is not initialized or connection is closed");
             }
+            if (resetUncertain) throw new SQLException("Unresolved reset. Writes frozen for reconciliation");
             return work.apply(connection);
         } finally {
             connectionLock.unlock();
@@ -652,6 +740,7 @@ public final class DatabaseManager {
             if (!initialized || closeRequested || connection == null || connection.isClosed()) {
                 throw new SQLException("DatabaseManager is not initialized or connection is closed");
             }
+            if (resetUncertain) throw new SQLException("Unresolved reset. Writes frozen for reconciliation");
             return work.apply(connection);
         } finally {
             try {

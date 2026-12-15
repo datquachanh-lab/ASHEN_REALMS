@@ -35,7 +35,7 @@ public final class EquipmentRepairService {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         Objects.requireNonNull(instanceId, "instanceId must not be null");
 
-        return coordinator.executeAsync(txId, ownerUuid, ACTION_REPAIR, conn -> {
+        return coordinator.executeAsync(txId, ownerUuid, ACTION_REPAIR, instanceId + "/" + expectedRevision, conn -> {
             ItemInstance item = coordinator.itemRepository().findById(conn, instanceId)
                     .orElseThrow(() -> new TransactionCoordinator.ValidationException(
                             "Item instance not found: " + instanceId));

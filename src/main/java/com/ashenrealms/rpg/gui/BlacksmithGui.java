@@ -12,6 +12,7 @@ import com.ashenrealms.rpg.crafting.RuneInfusionService;
 import com.ashenrealms.rpg.crafting.StoneFusionEngine;
 import com.ashenrealms.rpg.crafting.TierUpgradeEngine;
 import com.ashenrealms.rpg.crafting.TransactionCoordinator;
+import com.ashenrealms.rpg.crafting.TransactionCoordinator.DeliveryResult;
 import com.ashenrealms.rpg.database.ItemTransactionLedger;
 import com.ashenrealms.rpg.items.EquipmentManager;
 import com.ashenrealms.rpg.items.EquipmentSlot;
@@ -21,6 +22,7 @@ import com.ashenrealms.rpg.items.ItemTemplate;
 import com.ashenrealms.rpg.items.MaterialDefinition;
 import com.ashenrealms.rpg.items.RuneDefinition;
 import com.ashenrealms.rpg.items.Tier;
+import com.ashenrealms.rpg.items.Rarity;
 import com.ashenrealms.rpg.listeners.PaperAssetResolver;
 import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.stats.CharacterStats;
@@ -65,7 +67,7 @@ public final class BlacksmithGui {
     public static final int INVENTORY_SIZE = 54;
     public static final int ACTION_SLOT = 40;
     public static final TextColor HEADER_HEX = TextColor.color(0x49352D);
-    public static final TextColor GOLD_ACCENT = TextColor.color(0xD4AF37);
+    public static final TextColor GOLD_ACCENT = EquipmentLabel.GOLD;
 
     public enum Tab {
         CRAFT_T1(0, "Craft T1", Material.ANVIL),
@@ -99,6 +101,8 @@ public final class BlacksmithGui {
     }
 
     public static final class SessionState {
+        private long generation;
+        private long epoch;
         private Tab activeTab = Tab.CRAFT_T1;
         private String selectedRecipeId;
         private UUID selectedItemId;
@@ -208,6 +212,8 @@ public final class BlacksmithGui {
             return false;
         }
         SessionState state = sessions.computeIfAbsent(uuid, k -> new SessionState());
+        state.generation=characterManager.generation(uuid);
+        state.epoch=characterManager.sessions().currentEpoch(uuid);
         reconcilePendingDeliveriesForPlayer(player);
         Inventory inv = buildInventory(player, state);
         openSuppressed(player, inv);
@@ -240,6 +246,8 @@ public final class BlacksmithGui {
             log(Level.WARNING, "[BlacksmithTx] Recovered missing SessionState on click player="
                     + player.getName() + " rawSlot=" + rawSlot);
         }
+        if (state.generation!=characterManager.generation(uuid) ||
+                state.epoch!=characterManager.sessions().currentEpoch(uuid)) return;
         if (coordinator.isPlayerBusy(uuid)) {
             player.sendMessage(MessageUtils.warn("Giao dịch trước đó đang được xử lý, vui lòng chờ..."));
             return;
@@ -301,6 +309,7 @@ public final class BlacksmithGui {
     }
 
     private void executeAction(Player player, SessionState state, int rawSlot) {
+        if (plugin.getResourceManager().isCustodyPending(player.getUniqueId())) return;
         UUID uuid = player.getUniqueId();
         UUID txId = UUID.randomUUID();
         switch (state.activeTab()) {
@@ -314,7 +323,7 @@ public final class BlacksmithGui {
                 }
                 log(Level.INFO, "[BlacksmithTx] dispatch action=CRAFT_T1 slot=" + rawSlot
                         + " recipe=" + recipeId + " txId=" + txId + " player=" + player.getName());
-                craftingEngine.craft(txId, uuid, recipeId, Tier.T1, (owner, record) -> deliverCraftedItem(player, record))
+                craftingEngine.craft(txId, uuid, recipeId, Tier.T1, (owner, record) -> deliverCraftedItem(player, record, state.epoch))
                         .whenComplete((outcome, err) -> onTxComplete(player, state, "CRAFT_T1", recipeId, outcome, err));
             }
             case TIER_UPGRADE -> {
@@ -414,7 +423,9 @@ public final class BlacksmithGui {
             return;
         }
         plugin.getServer().getScheduler().runTask(plugin, () -> {
-            if (!plugin.isEnabled() || !player.isOnline()) {
+            if (!plugin.isEnabled() || !player.isOnline() || sessions.get(player.getUniqueId())!=state ||
+                    characterManager.generation(player.getUniqueId())!=state.generation ||
+                    !characterManager.sessions().isCurrent(player.getUniqueId(),state.epoch)) {
                 return;
             }
             if (err != null || outcome == null) {
@@ -422,7 +433,7 @@ public final class BlacksmithGui {
                 player.sendMessage(MessageUtils.error(state.feedback()));
             } else if (outcome.isCommitted()) {
                 if (outcome.status() == TransactionCoordinator.TxStatus.COMMITTED_PENDING_DELIVERY) {
-                    state.setFeedback("Đã trừ nguyên liệu, túi đồ đầy! Dọn túi và mở lại Thợ Rèn để nhận.");
+                    state.setFeedback("Đã ghi giao dịch. Vật phẩm đang chờ giao hoặc đối soát.");
                     player.sendMessage(MessageUtils.warn(state.feedback()));
                 } else {
                     state.setFeedback("Thành công: " + outcome.message());
@@ -438,80 +449,106 @@ public final class BlacksmithGui {
         });
     }
 
-    public void reconcilePendingDeliveriesForPlayer(Player player) {
+    public java.util.concurrent.CompletableFuture<java.util.List<UUID>> reconcilePendingDeliveriesForPlayer(Player player) {
         if (player == null || !player.isOnline()) {
-            return;
+            return java.util.concurrent.CompletableFuture.completedFuture(java.util.List.of());
         }
-        coordinator.reconcilePendingDeliveries(
+        long epoch=characterManager.sessions().currentEpoch(player.getUniqueId());
+        return coordinator.reconcilePendingDeliveries(
                 player.getUniqueId(),
                 instanceId -> hasInstanceInInventory(player, instanceId.toString()),
-                (owner, record) -> deliverCraftedItem(player, record)
+                (owner, record) -> deliverCraftedItem(player, record, epoch)
         );
     }
 
-    private boolean deliverCraftedItem(Player player, ItemTransactionLedger.TxRecord record) {
+    private boolean deliverCraftedItem(Player player, ItemTransactionLedger.TxRecord record,long epoch) {
         if (player == null || !player.isOnline()) {
             return false;
         }
         if (Bukkit.isPrimaryThread()) {
-            return deliverCraftedItemOnMainThread(player, record);
+            return confirmed(deliverCraftedItemOnMainThread(player, record,epoch));
         }
         if (!plugin.isEnabled()) {
             return false;
         }
-        CompletableFuture<Boolean> future = new CompletableFuture<>();
+        CompletableFuture<DeliveryResult> future = new CompletableFuture<>();
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             try {
-                future.complete(deliverCraftedItemOnMainThread(player, record));
+                future.complete(deliverCraftedItemOnMainThread(player, record,epoch));
             } catch (RuntimeException ex) {
                 future.completeExceptionally(ex);
             }
         });
         try {
-            return Boolean.TRUE.equals(future.get(2, TimeUnit.SECONDS));
+            return confirmed(future.get(2, TimeUnit.SECONDS));
         } catch (Exception ex) {
             log(Level.WARNING, "[BlacksmithTx] Main-thread delivery wait failed txId=" + record.txId(), ex);
-            return false;
+            throw new IllegalStateException("Delivery outcome unknown",ex);
         }
     }
 
-    private boolean deliverCraftedItemOnMainThread(Player player, ItemTransactionLedger.TxRecord record) {
-        if (player == null || !player.isOnline()) {
-            return false;
+    private static boolean confirmed(DeliveryResult result) {
+        return switch (result) {
+            case VERIFIED -> true;
+            case NOT_GIVEN -> false;
+            case UNKNOWN -> throw new IllegalStateException("Uncertain stack outcome. Hold reservation");
+        };
+    }
+
+    private int verifiedCopies(Player player, ItemTransactionLedger.TxRecord record, String instance,
+                               String template,Material material) {
+        int copies=0;
+        for (var stack : player.getInventory().getContents()) {
+            if (stack==null || !stack.hasItemMeta()) continue;
+            var data=stack.getItemMeta().getPersistentDataContainer();
+            if (!instance.equals(data.get(itemInstanceKey,PersistentDataType.STRING))) continue;
+            if (stack.getAmount()!=1 || stack.getType()!=material ||
+                    !template.equals(data.get(itemTemplateKey,PersistentDataType.STRING)) ||
+                    !Integer.valueOf(0).equals(data.get(itemRevisionKey,PersistentDataType.INTEGER)) ||
+                    !record.ownerUuid().toString().equals(data.get(new NamespacedKey(plugin,"item_owner"),PersistentDataType.STRING)) ||
+                    !Long.valueOf(record.generation()).equals(data.get(new NamespacedKey(plugin,"character_generation"),PersistentDataType.LONG)))
+                return -1;
+            copies++;
         }
+        return copies;
+    }
+
+    private DeliveryResult deliverCraftedItemOnMainThread(Player player, ItemTransactionLedger.TxRecord record,long epoch) {
+        if (!plugin.isEnabled() || player == null || !player.isOnline()) return DeliveryResult.NOT_GIVEN;
+        boolean scoped = record.generation()>0;
+        if (scoped && (record.attempt()==null || Bukkit.getPlayer(record.ownerUuid())!=player ||
+                !characterManager.sessions().isCurrent(record.ownerUuid(),epoch) ||
+                characterManager.generation(record.ownerUuid())!=record.generation() ||
+                characterManager.getCached(record.ownerUuid()).filter(row->row.generation()==record.generation()).isEmpty()))
+            return DeliveryResult.NOT_GIVEN;
         String json = record.payloadJson();
         String templateId = extractJsonField(json, "templateId");
         String instanceId = extractJsonField(json, "instanceId");
-        if (templateId == null || instanceId == null) {
-            return true;
-        }
-        if (hasInstanceInInventory(player, instanceId)) {
-            log(Level.INFO, "[BlacksmithTx] delivery=IDEMPOTENT_PRESENT txId=" + record.txId() + " instanceId=" + instanceId);
-            return true;
-        }
-        if (player.getInventory().firstEmpty() == -1) {
-            log(Level.INFO, "[BlacksmithTx] delivery=PENDING_FULL_BAG txId=" + record.txId() + " instanceId=" + instanceId);
-            return false;
-        }
+        if (templateId==null || instanceId==null) return DeliveryResult.UNKNOWN;
         ItemTemplate template = itemRegistry.findTemplate(templateId).orElse(null);
+        if (scoped && template==null) return DeliveryResult.UNKNOWN;
         Material mat = template != null
                 ? PaperAssetResolver.resolveMaterial(template.asset(), Material.IRON_SWORD)
                 : Material.IRON_SWORD;
+        if (scoped) {
+            int copies=verifiedCopies(player,record,instanceId,templateId,mat);
+            if (copies!=0) return copies==1 ? DeliveryResult.VERIFIED : DeliveryResult.UNKNOWN;
+        } else if (hasInstanceInInventory(player,instanceId)) return DeliveryResult.VERIFIED;
+        if (player.getInventory().firstEmpty()==-1) return DeliveryResult.NOT_GIVEN;
+
         ItemStack stack = new ItemStack(mat);
         ItemMeta meta = stack.getItemMeta();
         if (template != null) {
-            meta.displayName(Component.text(template.displayName() + " [T1]", GOLD_ACCENT, TextDecoration.BOLD)
-                    .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
-            meta.lore(List.of(
-                    Component.text("Tier: T1 | Rarity: COMMON", NamedTextColor.GRAY)
-                            .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE),
-                    Component.text("Slot: " + template.slot().name(), NamedTextColor.AQUA)
-                            .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE)
-            ));
-            PaperAssetResolver.resolveModelKey(template.asset()).ifPresent(meta::setItemModel);
+            var label = EquipmentLabel.of(template,Tier.T1,Rarity.COMMON);
+            meta.displayName(label.name());
+            meta.lore(label.lore());
+            // Keep the material's default item model for viewers without the optional pack.
         }
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         var pdc = meta.getPersistentDataContainer();
+        if (record.generation()>0) pdc.set(new NamespacedKey(plugin,"character_generation"),
+                PersistentDataType.LONG,record.generation());
+        if (scoped) pdc.set(new NamespacedKey(plugin,"item_owner"), PersistentDataType.STRING,record.ownerUuid().toString());
         pdc.set(itemInstanceKey, PersistentDataType.STRING, instanceId);
         pdc.set(itemTemplateKey, PersistentDataType.STRING, templateId);
         pdc.set(itemRevisionKey, PersistentDataType.INTEGER, 0);
@@ -520,7 +557,9 @@ public final class BlacksmithGui {
         boolean ok = leftover.isEmpty();
         log(Level.INFO, "[BlacksmithTx] delivery=" + (ok ? "DELIVERED" : "LEFTOVER")
                 + " txId=" + record.txId() + " instanceId=" + instanceId + " template=" + templateId);
-        return ok;
+        if (!ok || (scoped && (verifiedCopies(player,record,instanceId,templateId,mat)!=1 ||
+                !characterManager.sessions().isCurrent(record.ownerUuid(),epoch)))) return DeliveryResult.UNKNOWN;
+        return DeliveryResult.VERIFIED;
     }
 
     private boolean hasInstanceInInventory(Player player, String instanceId) {

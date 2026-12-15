@@ -5,7 +5,10 @@ import java.util.*;
 
 /** Server-side slot bindings and item movement on the inventory owner thread. */
 public final class SkillHotbar {
-    public record Binding(UUID owner,int index,String skill,UUID issuance) {
+    public record Binding(UUID owner,int index,String skill,UUID issuance,long generation) {
+        public Binding(UUID owner,int index,String skill,UUID issuance) {
+            this(owner,index,skill,issuance,0);
+        }
         public boolean weapon() { return index==0; }
     }
     private final Map<String,String> slots=new HashMap<>();
@@ -24,7 +27,8 @@ public final class SkillHotbar {
         boolean marked(T item);
         boolean matches(T item,Binding expected);
         T icon(Binding expected);
-        boolean drop(T item);
+        // A full player inventory defers the binding. Keep the physical stack in place.
+        default boolean drop(T item) { return false; }
     }
     /** Empty stacks are represented by null. Failed drops leave the original stack and metadata in place. */
     public static <T> boolean sync(Bag<T> bag,List<Binding> bindings) {

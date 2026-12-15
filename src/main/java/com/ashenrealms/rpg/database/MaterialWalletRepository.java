@@ -18,14 +18,23 @@ public final class MaterialWalletRepository {
 
     private static final String SELECT_BALANCE_SQL =
             "SELECT quantity FROM material_balances WHERE owner_uuid = ? AND material_id = ?";
+    private static final String V4_SELECT_BALANCE_SQL = "SELECT quantity FROM material_balances WHERE owner_generation_id=ashen_expected(owner_uuid) AND owner_uuid = ? AND material_id = ?";
 
     private static final String SELECT_ALL_SQL =
             "SELECT material_id, quantity FROM material_balances WHERE owner_uuid = ? ORDER BY material_id";
+    private static final String V4_SELECT_ALL_SQL = "SELECT material_id, quantity FROM material_balances WHERE owner_generation_id=ashen_expected(owner_uuid) AND owner_uuid = ? ORDER BY material_id";
 
     private static final String CREDIT_SQL = """
             INSERT INTO material_balances (owner_uuid, material_id, quantity, updated_at)
             VALUES (?, ?, ?, ?)
             ON CONFLICT(owner_uuid, material_id) DO UPDATE SET
+                quantity = quantity + excluded.quantity,
+                updated_at = excluded.updated_at
+            """;
+    private static final String V4_CREDIT_SQL = """
+            INSERT INTO material_balances (owner_generation_id, owner_uuid, material_id, quantity, updated_at)
+            VALUES (ashen_generation(), ?, ?, ?, ?)
+            ON CONFLICT(owner_uuid, owner_generation_id, material_id) DO UPDATE SET
                 quantity = quantity + excluded.quantity,
                 updated_at = excluded.updated_at
             """;
@@ -35,6 +44,12 @@ public final class MaterialWalletRepository {
             SET quantity = quantity - ?,
                 updated_at = ?
             WHERE owner_uuid = ? AND material_id = ? AND quantity >= ?
+            """;
+    private static final String V4_DEBIT_SQL = """
+            UPDATE material_balances
+            SET quantity = quantity - ?,
+                updated_at = ?
+            WHERE owner_generation_id=ashen_expected(owner_uuid) AND owner_uuid = ? AND material_id = ? AND quantity >= ?
             """;
 
     private final Clock clock;
@@ -52,7 +67,7 @@ public final class MaterialWalletRepository {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
         requireNonBlank(materialId, "materialId");
 
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_BALANCE_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_SELECT_BALANCE_SQL : SELECT_BALANCE_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             stmt.setString(2, materialId);
             try (ResultSet rs = stmt.executeQuery()) {
@@ -66,7 +81,7 @@ public final class MaterialWalletRepository {
         Objects.requireNonNull(ownerUuid, "ownerUuid must not be null");
 
         Map<String, Long> balances = new LinkedHashMap<>();
-        try (PreparedStatement stmt = connection.prepareStatement(SELECT_ALL_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_SELECT_ALL_SQL : SELECT_ALL_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -85,7 +100,7 @@ public final class MaterialWalletRepository {
             throw new IllegalArgumentException("credit amount must be > 0, got: " + amount);
         }
 
-        try (PreparedStatement stmt = connection.prepareStatement(CREDIT_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_CREDIT_SQL : CREDIT_SQL)) {
             stmt.setString(1, ownerUuid.toString());
             stmt.setString(2, materialId);
             stmt.setLong(3, amount);
@@ -105,7 +120,7 @@ public final class MaterialWalletRepository {
             throw new IllegalArgumentException("debit amount must be > 0, got: " + amount);
         }
 
-        try (PreparedStatement stmt = connection.prepareStatement(DEBIT_SQL)) {
+        try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection) ? V4_DEBIT_SQL : DEBIT_SQL)) {
             stmt.setLong(1, amount);
             stmt.setLong(2, clock.millis());
             stmt.setString(3, ownerUuid.toString());

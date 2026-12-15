@@ -81,17 +81,26 @@ public final class CharacterRecoveryLog {
             store.ensureWritable();
             Map<UUID,Frame> identities = new HashMap<>(applied);
             long lastWritten = Long.MIN_VALUE;
-            Map<UUID,Long> lastUpdated = new HashMap<>();
+            record Owner(UUID uuid,long generation) {}
+            Map<Owner,Long> lastUpdated = new HashMap<>();
             for (Frame f : records) {
                 Frame known = identities.putIfAbsent(f.id(),f);
                 if (known != null && !known.matches(f)) reject(f,"conflicting recovery_id");
-                long previous = lastUpdated.getOrDefault(f.character(), Long.MIN_VALUE);
+                Owner owner = new Owner(f.character(), f.data().generation());
+                long previous = lastUpdated.getOrDefault(owner, Long.MIN_VALUE);
                 if (anomaly(f,lastWritten,previous)) reject(f,"clock anomaly");
                 lastWritten = f.written();
-                lastUpdated.put(f.character(),f.updated());
+                lastUpdated.put(owner,f.updated());
             }
+            var held = new java.util.ArrayList<Frame>();
             for (Frame f : records) {
                 if (applied.containsKey(f.id())) continue;
+                if (com.ashenrealms.rpg.database.GenerationFence.enabled(connection) &&
+                        (f.data().generation() <= 0 || f.data().generation() !=
+                                com.ashenrealms.rpg.database.GenerationFence.state(connection,f.character()))) {
+                    held.add(f);
+                    continue;
+                }
                 ledger.store.ensureWritable();
                 apply(connection,f);
                 store.io.checkpoint("after-sqlite-commit");
@@ -101,7 +110,9 @@ public final class CharacterRecoveryLog {
             }
             // On middle-frame salvage the original remains forensic evidence until cleanup
             // can prove the source and backup. Ledger hits make a repeated scan idempotent.
-            if (!read.salvaged()) store.compact(read.image(),List.of());
+            // An unbound frame must remain byte-for-byte intact. Rewriting the same held
+            // frames would also leave a retained backup across same-JVM reopens on Windows.
+            if (!read.salvaged() && held.isEmpty()) store.compact(read.image(),List.of());
         }
     }
 
@@ -120,12 +131,16 @@ public final class CharacterRecoveryLog {
     private void apply(Connection c, Frame f) throws IOException, SQLException {
         var current = repository.findByUuid(c,f.character());
         if (current.isEmpty()) {
+            if (com.ashenrealms.rpg.database.GenerationFence.enabled(c)) reject(f,"No active character");
             if (!repository.insert(c,f.data())) throw new SQLException("Concurrent SQLite insert for " + f.character());
             return;
         }
         c.setAutoCommit(false);
         try {
             CharacterData row = repository.findByUuid(c,f.character()).orElseThrow(() -> new SQLException("SQLite row disappeared"));
+            if (com.ashenrealms.rpg.database.GenerationFence.enabled(c) &&
+                    (row.generation()!=f.data().generation() || row.generation()<=0))
+                reject(f,"Stale recovery generation");
             if (crc(payload(row)) != f.payloadCrc()) {
                 if (row.getUpdatedAt() >= f.updated() || row.getCreatedAt() != f.data().getCreatedAt())
                     reject(f,"unprovable SQLite ordering or creation time");

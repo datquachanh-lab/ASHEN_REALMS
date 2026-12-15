@@ -213,6 +213,7 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
         var blocked=CombatHits.rejected(context,i.target().kind(),false);
         Flight f=flights.get(i.cast().id());
         if (f==null || !f.cast.equals(i.cast())) return new Resolution(false,false,blocked);
+        if (resources.isCustodyPending(i.cast().life().id())) return new Resolution(true,false,blocked);
         if (!usable(f) || !i.id().castId().equals(i.cast().id()) || !i.id().targetId().equals(i.target().id())) return new Resolution(true,false,blocked);
         Boolean previous=f.ownership.putIfAbsent(i.id(),true);
         if (previous!=null) return new Resolution(previous,false,blocked);

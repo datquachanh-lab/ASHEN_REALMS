@@ -36,14 +36,30 @@ public final class CombatDamageListener implements Listener {
 
     static Entity source(EntityDamageEvent e) {
         if (!(e instanceof EntityDamageByEntityEvent by)) return null;
-        Entity from = by.getDamager();
+        return sourceEntity(by.getDamager());
+    }
+
+    private static Entity sourceEntity(Entity from) {
         if (from instanceof Projectile shot && shot.getShooter() instanceof Entity shooter) return shooter;
         return from;
     }
 
+    static boolean blocksOutgoing(CombatHits hits, Entity damager) {
+        return sourceEntity(damager) instanceof Player player && hits.outgoingPending(player.getUniqueId());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void launch(ProjectileLaunchEvent event) {
+        Projectile shot = event.getEntity();
+        if (combat.managed(shot.getWorld()) && blocksOutgoing(hits, shot)) event.setCancelled(true);
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void damage(EntityDamageEvent e) {
-        route(e,()->managed.test(e),()->owned.test(e),()->legacy.accept(e));
+        route(e, () -> managed.test(e),
+                () -> (e instanceof EntityDamageByEntityEvent by && blocksOutgoing(hits, by.getDamager()))
+                        || owned.test(e),
+                () -> legacy.accept(e));
     }
     public static void route(EntityDamageEvent event,java.util.function.BooleanSupplier managed,
                              java.util.function.BooleanSupplier skillOwns,Runnable legacy) {
@@ -63,7 +79,8 @@ public final class CombatDamageListener implements Listener {
             }
             return;
         }
-        intercept(e.isCancelled(), true, () -> e.setCancelled(true), () -> handle(e, target, from));
+        intercept(e.isCancelled(), true, () -> e.setCancelled(true),
+                () -> combat.death.delivery.inDamage(() -> handle(e, target, from)));
     }
 
     static void intercept(boolean cancelled, boolean managed, Runnable cancelVanilla, Runnable domainHit) {

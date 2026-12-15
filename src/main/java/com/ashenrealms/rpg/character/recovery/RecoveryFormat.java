@@ -177,6 +177,7 @@ final class RecoveryFormat {
                 escape(d.getGuildId()), d.isTutorialCompleted() ? "1" : "0", Long.toString(d.getCreatedAt()), Long.toString(d.getUpdatedAt())};
         var text = new StringBuilder();
         for (int i = 0; i < KEYS.length; i++) text.append(KEYS[i]).append('=').append(values[i]).append('\n');
+        if (d.generation()>0) text.append("identity_v1=").append(d.generation()).append('\n');
         String canonical = text.toString();
         require(StandardCharsets.UTF_8.newEncoder().canEncode(canonical), "invalid Unicode");
         return canonical.getBytes(StandardCharsets.UTF_8);
@@ -201,7 +202,8 @@ final class RecoveryFormat {
 
     private static CharacterData decode(byte[] bytes) throws Invalid {
         String[] v = new String(bytes, StandardCharsets.UTF_8).split("\n", -1);
-        require(v.length == 13 && v[12].isEmpty(), "canonical field count");
+        boolean scoped = v.length == 14 && v[12].startsWith("identity_v1=") && v[13].isEmpty();
+        require(scoped || (v.length == 13 && v[12].isEmpty()), "canonical field count");
         for (int i = 0; i < KEYS.length; i++) {
             String prefix = KEYS[i] + "=";
             require(v[i].startsWith(prefix), "canonical field " + KEYS[i]);
@@ -212,6 +214,7 @@ final class RecoveryFormat {
                     v[3].equals("\\0") ? null : PlayerClass.valueOf(v[3]), Integer.parseInt(v[4]), Long.parseLong(v[5]),
                     Integer.parseInt(v[6]), Long.parseLong(v[7]), v[8].equals("\\0") ? null : unescape(v[8]), v[9].equals("1"),
                     Long.parseLong(v[10]), Long.parseLong(v[11]));
+            if (scoped) d.withIdentity(Long.parseLong(v[12].substring("identity_v1=".length())),null);
             require(Arrays.equals(bytes, payload(d)), "noncanonical payload");
             return d;
         } catch (IllegalArgumentException ex) { throw new Invalid("invalid canonical field: " + ex.getMessage()); }

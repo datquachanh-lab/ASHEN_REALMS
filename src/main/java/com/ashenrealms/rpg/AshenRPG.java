@@ -67,10 +67,14 @@ public final class AshenRPG extends JavaPlugin {
     private ResourceManager resourceManager;
     private GuiManager guiManager;
     private R4Appearance appearance;
+    private com.ashenrealms.rpg.character.CharacterIdentityService identity;
+    public com.ashenrealms.rpg.character.CharacterIdentityService getIdentity() { return identity; }
 
     public R4Appearance getAppearance() { return appearance; }
     private ItemRegistry itemRegistry;
     private EquipmentManager equipmentManager;
+    private com.ashenrealms.rpg.listeners.PaperWeapons weapons;
+    public com.ashenrealms.rpg.listeners.PaperWeapons getWeapons() { return weapons; }
     private ItemInstanceRepository itemRepository;
     private EquipmentRepository equipmentRepository;
     private TransactionCoordinator transactionCoordinator;
@@ -115,7 +119,7 @@ public final class AshenRPG extends JavaPlugin {
 
         String dbFileName = getConfig().getString("database.file", "ashen_realms.db");
         File dbFile = new File(getDataFolder(), dbFileName);
-        this.databaseManager = new DatabaseManager(dbFile, DatabaseManager.m3Migrations(), getLogger());
+        this.databaseManager = new DatabaseManager(dbFile, DatabaseManager.identityMigrations(), getLogger());
 
         try {
             this.databaseManager.initialize();
@@ -153,6 +157,7 @@ public final class AshenRPG extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        this.identity = new com.ashenrealms.rpg.character.CharacterIdentityService(this,characterManager);
         this.guiManager = new GuiManager(this, characterManager, statManager, resourceManager);
         try {
             File itemsFile = ensureResourceFile("config/items.yml");
@@ -165,6 +170,7 @@ public final class AshenRPG extends JavaPlugin {
             EnhancementConfig enhancementConfig = CraftingConfigLoader.loadEnhancement(enhancementFile.toPath());
 
             this.equipmentManager = new EquipmentManager(itemRegistry);
+            this.equipmentManager.bindGeneration(characterManager::generation);
             this.statManager.registerProvider(new EquipmentStatProvider(equipmentManager));
 
             this.itemRepository = new ItemInstanceRepository();
@@ -207,7 +213,9 @@ public final class AshenRPG extends JavaPlugin {
             var catalog=com.ashenrealms.rpg.config.SkillConfigLoader.load(loadYamlConfig("config/skills.yml"));
             combat = new PaperCombat(this);
             skills=com.ashenrealms.rpg.listeners.PaperSkills.open(combat,catalog,statConfig,classModifiers);
-            skills.attachWeaponPowerBridge(new WeaponPowerBridge(equipmentManager, itemRegistry));
+            var weaponBridge = new WeaponPowerBridge(equipmentManager, itemRegistry);
+            skills.attachWeaponPowerBridge(weaponBridge);
+            weapons = new com.ashenrealms.rpg.listeners.PaperWeapons(this, equipmentRepository, skills, weaponBridge);
             EquipmentDurabilityExtension durabilityExtension = new EquipmentDurabilityExtension(
                     databaseManager,
                     equipmentManager,
@@ -218,6 +226,7 @@ public final class AshenRPG extends JavaPlugin {
                     EquipmentDurabilityExtension.DEFAULT_DURABILITY_LOSS_PER_DEATH,
                     getLogger()
             );
+            durabilityExtension.beforeWrite(weapons::beforeDurability);
             this.durabilityExtensionHandle = combat.registerExtension(durabilityExtension);
             long maxDeathId = databaseManager.supplyAsync(deathLedger::maxLastDeathId).join();
             com.ashenrealms.rpg.combat.CombatLife.ensureDeathSequenceAtLeast(maxDeathId);
@@ -243,6 +252,7 @@ public final class AshenRPG extends JavaPlugin {
         registerListeners();
         registerCommands();
         appearance = R4Appearance.start(this);
+        if (appearance!=null) identity.attach(appearance);
 
         long dirtySaveTicks = statConfig.getDirtySaveIntervalSeconds() * 20L;
         getServer().getScheduler().runTaskTimer(
@@ -269,6 +279,7 @@ public final class AshenRPG extends JavaPlugin {
 
         getLogger().info("Disabling " + pluginName + " v" + pluginVersion + "...");
         try {
+            if (identity!=null) identity.close();
             if (appearance != null) appearance.close();
         } catch (RuntimeException error) {
             getLogger().log(Level.WARNING, "R4 shutdown failed", error);
@@ -369,6 +380,7 @@ public final class AshenRPG extends JavaPlugin {
                 ),
                 this
         );
+        pluginManager.registerEvents(weapons, this);
         pluginManager.registerEvents(new GuiListener(characterManager, guiManager), this);
         if (blacksmithGui != null) {
             pluginManager.registerEvents(new BlacksmithMenuListener(blacksmithGui), this);

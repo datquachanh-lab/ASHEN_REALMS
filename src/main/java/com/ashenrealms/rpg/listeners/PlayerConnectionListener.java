@@ -35,7 +35,7 @@ public final class PlayerConnectionListener implements Listener {
     private static final long UNBOUND_SESSION_EPOCH = Long.MIN_VALUE;
 
     public enum JoinOutcome {
-        LOADED,
+        LOADED, CUSTODY_PENDING,
         NEW_PLAYER_PRE_RACE,
         SESSION_INVALIDATED,
         LOAD_FAILED
@@ -44,6 +44,8 @@ public final class PlayerConnectionListener implements Listener {
     public record JoinLoadResult(JoinOutcome outcome, CharacterData characterData, Throwable error) {
     }
 
+    // Both join and quit are main-thread events. A retired Player must not close its replacement.
+    private final java.util.Map<Player,Long> connectionEpochs = new java.util.IdentityHashMap<>();
     private final AshenRPG plugin;
     private final CharacterManager characterManager;
     private final GuiManager guiManager;
@@ -97,9 +99,18 @@ public final class PlayerConnectionListener implements Listener {
     @EventHandler(priority = EventPriority.NORMAL)
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
+        boolean deadAtJoin = player.isDead();
         UUID uuid = player.getUniqueId();
         String username = player.getName();
-        long joinEpoch = advanceSessionEpoch(uuid);
+        long joinEpoch;
+        try {
+            joinEpoch = advanceSessionEpoch(uuid);
+        } catch (IllegalStateException busy) {
+            player.kick(net.kyori.adventure.text.Component.text("Hồ sơ đang được đối soát. Vui lòng thử lại sau."));
+            return;
+        }
+        connectionEpochs.put(player,joinEpoch);
+        resourceManager.openingSession(uuid,joinEpoch);
         SessionKey key = new SessionKey(uuid, joinEpoch);
         PaperCombat combat = plugin.getCombat();
         combat.joined(key);
@@ -118,7 +129,7 @@ public final class PlayerConnectionListener implements Listener {
                             Throwable err = unexpected != null ? unexpected : (result != null ? result.error() : null);
                             plugin.getLogger().log(Level.SEVERE,
                                     "Failed to load character/resources for " + username + " (" + uuid + ")", err);
-                            online.sendMessage(MessageUtils.error(
+                            online.kick(net.kyori.adventure.text.Component.text(
                                     "Không thể tải dữ liệu nhân vật hoặc tài nguyên từ cơ sở dữ liệu. "
                                             + "Tài nguyên đã tạm khóa để bảo vệ dữ liệu; vui lòng đăng nhập lại hoặc báo Quản trị viên."));
                             return;
@@ -127,37 +138,87 @@ public final class PlayerConnectionListener implements Listener {
                             return;
                         }
 
-                        combat.skillLoaded(key,skillLife);
                         CharacterData data = result.characterData();
-                        if (data != null && data.hasRace() && combat.completeAliveJoin(online, key)) {
-                            combat.notifyHudReady(skillLife);
-                        }
-                        if (result.outcome() == JoinOutcome.NEW_PLAYER_PRE_RACE || data == null || !data.hasRace()) {
-                            online.sendMessage(MessageUtils.info(
-                                    "Chào mừng đến với ASHEN REALMS: THE ETERNAL TOWER! Hãy chọn Chủng tộc của bạn."));
-                            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                                if (plugin.isEnabled() && isCurrentSession(uuid, joinEpoch) && combat.skillLifeCurrent(skillLife)) {
-                                    Player current=plugin.getServer().getPlayer(uuid);
-                                    if(current!=null && current.isOnline())guiManager.openRaceSelection(current);
-                                }
-                            }, 10L);
-                            return;
-                        }
+                        boolean deferred = result.outcome() == JoinOutcome.CUSTODY_PENDING;
+                        Runnable admit = () -> {
+                            combat.skillLoaded(key,skillLife);
+                            if (data != null && data.hasRace() && combat.completeAliveJoin(online, key)) {
+                                if (deferred) plugin.getWeapons().observeAliveJoin(online, data, joinEpoch);
+                                combat.notifyHudReady(skillLife);
+                            }
+                            if (result.outcome() == JoinOutcome.NEW_PLAYER_PRE_RACE || data == null || !data.hasRace()) {
+                                online.sendMessage(MessageUtils.info(
+                                        "Chào mừng đến với ASHEN REALMS: THE ETERNAL TOWER! Hãy chọn Chủng tộc của bạn."));
+                                plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                                    if (plugin.isEnabled() && isCurrentSession(uuid, joinEpoch) && combat.skillLifeCurrent(skillLife)) {
+                                        Player current=plugin.getServer().getPlayer(uuid);
+                                        if(current!=null && current.isOnline())guiManager.openRaceSelection(current);
+                                    }
+                                }, 10L);
+                                return;
+                            }
 
-                        String raceName = data.getRace().getDisplayName();
-                        if (plugin.getAppearance() != null) plugin.getAppearance().loaded(online, false);
-                        String className = data.hasPlayerClass()
-                                ? data.getPlayerClass().getDisplayName()
-                                : "Chưa chọn";
-                        online.sendMessage(MessageUtils.success(
-                                "Chào mừng trở lại, " + online.getName() + "! [Race: " + raceName
-                                        + " | Class: " + className
-                                        + " | Level " + data.getLevel() + "]"));
-                        if (plugin.getBlacksmithGui() != null) {
-                            plugin.getBlacksmithGui().reconcilePendingDeliveriesForPlayer(online);
-                        }
+                            if (!deferred && online == player && data.generation() > 0
+                                    && data.generation() == characterManager.generation(uuid)) {
+                                plugin.getWeapons().joined(online, data.generation(), joinEpoch);
+                            }
+                            String raceName = data.getRace().getDisplayName();
+                            plugin.getIdentity().loaded(online);
+                            String className = data.hasPlayerClass()
+                                    ? data.getPlayerClass().getDisplayName()
+                                    : "Chưa chọn";
+                            online.sendMessage(MessageUtils.success(
+                                    "Chào mừng trở lại, " + online.getName() + "! [Race: " + raceName
+                                            + " | Class: " + className
+                                            + " | Level " + data.getLevel() + "]"));
+                            if (!deferred && plugin.getBlacksmithGui() != null) {
+                                plugin.getBlacksmithGui().reconcilePendingDeliveriesForPlayer(online);
+                            }
+                        };
+                        if (!deferred) { admit.run(); return; }
+                        if (online != player) return;
+                        Runnable deny = () -> {
+                            if (isCurrentSession(uuid,joinEpoch) && online.isOnline())
+                                online.kick(net.kyori.adventure.text.Component.text(
+                                        "Chưa xác minh được trang bị. Vui lòng liên hệ quản trị viên để đối soát."));
+                        };
+                        try {
+                            var gate = resourceManager.beginCustody(uuid,data.generation(),joinEpoch);
+                            if (!resourceManager.finishOpening(uuid,joinEpoch)) { deny.run(); return; }
+                            var expired = new java.util.concurrent.atomic.AtomicBoolean();
+                            BooleanSupplier currentGate = () -> !expired.get() && plugin.isEnabled()
+                                    && isCurrentSession(uuid,joinEpoch) && combat.skillLifeCurrent(skillLife)
+                                    && plugin.getServer().getPlayer(uuid)==player && player.isOnline()
+                                    && resourceManager.currentCustody(gate);
+                            BooleanSupplier valid = () -> currentGate.getAsBoolean() && !player.isDead();
+                            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                                expired.set(true);
+                                if (resourceManager.currentCustody(gate)) deny.run();
+                            }, 200L);
+                            // Vanilla may have saved a dead body before the committed revision reached its stack.
+                            // Keep custody closed across synchronous Paper respawn and recheck its session.
+                            if (!prepareBody(deadAtJoin, combat.managed(player.getWorld()), currentGate,
+                                    player::isDead, () -> player.spigot().respawn())) {
+                                deny.run();
+                                return;
+                            }
+                            plugin.getBlacksmithGui().reconcilePendingDeliveriesForPlayer(online)
+                                    .whenComplete((ids,error) -> combat.dispatch(() -> {
+                                        if (error != null || !valid.getAsBoolean()) { deny.run(); return; }
+                                        plugin.getWeapons().verifyJoin(gate,valid,admit,deny);
+                                    }));
+                        } catch (RuntimeException unsafe) { deny.run(); }
                     });
                 });
+    }
+
+    static boolean prepareBody(boolean deadAtJoin, boolean managed, BooleanSupplier current,
+                               BooleanSupplier dead, Runnable respawn) {
+        if (!current.getAsBoolean()) return false;
+        if (!dead.getAsBoolean()) return true;
+        if (!deadAtJoin || !managed) return false;
+        respawn.run();
+        return current.getAsBoolean() && !dead.getAsBoolean();
     }
 
     /**
@@ -210,15 +271,22 @@ public final class PlayerConnectionListener implements Listener {
                             && equipmentManager != null
                             && equipmentRepository != null
                             && itemRepository != null)
-                            ? databaseManager.supplyAsync(conn -> {
-                                equipmentManager.loadFromDatabase(conn, equipmentRepository, itemRepository, uuid);
+                            ? databaseManager.forGeneration(uuid,data.generation(),conn -> {
+                                if (stillOnlineCheck.getAsBoolean() && characterManager.isOnlineSession(uuid))
+                                {
+                                    var loaded = equipmentManager.loadFromDatabase(conn,equipmentRepository,itemRepository,uuid);
+                                    if (plugin != null && loaded.weapon().isEmpty() &&
+                                            equipmentRepository.findEquippedByOwner(conn,uuid).containsKey(com.ashenrealms.rpg.items.EquipmentSlot.WEAPON))
+                                        throw new java.sql.SQLException("Unresolved weapon");
+                                }
                                 return null;
                             })
                             : CompletableFuture.completedFuture(null);
 
                     return equipmentLoadFuture.thenCompose(ignored -> {
                         if (!stillOnlineCheck.getAsBoolean() || !characterManager.isOnlineSession(uuid)) {
-                            if (equipmentManager != null) {
+                            if (equipmentManager != null && (joinEpoch==UNBOUND_SESSION_EPOCH ||
+                                        !characterManager.isOnlineSession(uuid) || isCurrentSession(uuid,joinEpoch))) {
                                 equipmentManager.invalidate(uuid);
                             }
                             if (statManager != null) {
@@ -228,12 +296,20 @@ public final class PlayerConnectionListener implements Listener {
                                     new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null));
                         }
 
+                        if (plugin != null && persistedCharacter && equipmentManager != null &&
+                                equipmentManager.getLoadout(uuid).weapon().isPresent())
+                            return CompletableFuture.completedFuture(new JoinLoadResult(JoinOutcome.CUSTODY_PENDING,data,null));
+
+                        if (plugin != null && joinEpoch != UNBOUND_SESSION_EPOCH &&
+                                !resourceManager.finishOpening(uuid,joinEpoch))
+                            return CompletableFuture.completedFuture(new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED,null,null));
                         if (statManager != null) {
                             CharacterStats stats = persistedCharacter
                                     ? statManager.recalculate(data, joinEpoch)
                                     : statManager.recalculateUnassigned(uuid, joinEpoch);
                             if (!stillOnlineCheck.getAsBoolean() || !characterManager.isOnlineSession(uuid)) {
-                                if (equipmentManager != null) {
+                                if (equipmentManager != null && (joinEpoch==UNBOUND_SESSION_EPOCH ||
+                                        !characterManager.isOnlineSession(uuid) || isCurrentSession(uuid,joinEpoch))) {
                                     equipmentManager.invalidate(uuid);
                                 }
                                 statManager.invalidateIfEpoch(uuid, joinEpoch);
@@ -241,7 +317,7 @@ public final class PlayerConnectionListener implements Listener {
                                         new JoinLoadResult(JoinOutcome.SESSION_INVALIDATED, null, null));
                             }
                             if (resourceManager != null) {
-                                return resourceManager.loadOrInitializeAsync(uuid, stats, persistedCharacter)
+                                return resourceManager.loadOrInitializeAsync(uuid, stats, persistedCharacter, data==null ? 0 : data.generation())
                                         .thenApply(resources -> {
                                             if (resources == null || !stillOnlineCheck.getAsBoolean()
                                                     || !characterManager.isOnlineSession(uuid)) {
@@ -251,7 +327,8 @@ public final class PlayerConnectionListener implements Listener {
                                                         || untrackedSessionInvalidated)) {
                                                     resourceManager.unloadAndSaveAsync(uuid);
                                                 }
-                                                if (equipmentManager != null) {
+                                                if (equipmentManager != null && (joinEpoch==UNBOUND_SESSION_EPOCH ||
+                                        !characterManager.isOnlineSession(uuid) || isCurrentSession(uuid,joinEpoch))) {
                                                     equipmentManager.invalidate(uuid);
                                                 }
                                                 if (statManager != null) {
@@ -287,8 +364,12 @@ public final class PlayerConnectionListener implements Listener {
     @EventHandler(priority = EventPriority.NORMAL)
     public void onPlayerQuit(PlayerQuitEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
-        long epoch = characterManager.sessions().currentEpoch(uuid);
+        Long epoch = connectionEpochs.remove(event.getPlayer());
+        if (epoch==null || !isCurrentSession(uuid,epoch)) return;
+        resourceManager.finishOpening(uuid,epoch);
+        plugin.getWeapons().quit(uuid, epoch);
         plugin.getCombat().quit(new SessionKey(uuid, epoch));
+        if (plugin.getIdentity()!=null) plugin.getIdentity().quit(uuid,epoch);
         characterManager.unloadPlayer(uuid, epoch);
         guiManager.clearPending(uuid);
         if (resourceManager != null) {

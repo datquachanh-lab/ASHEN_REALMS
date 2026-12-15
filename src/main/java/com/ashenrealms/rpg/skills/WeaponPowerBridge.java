@@ -68,7 +68,7 @@ public final class WeaponPowerBridge {
             return new Resolution(WeaponState.LEGACY, unequippedPower, true, null);
         }
 
-        EquipmentLoadout loadout = equipmentManager.getEffectiveLoadout(actor.life().id());
+        EquipmentLoadout loadout = equipmentManager.forAttack(actor.life().id(), actor.life().session().sessionEpoch());
         Optional<ItemInstance> maybeWeapon = loadout.weapon();
         if (maybeWeapon.isEmpty()) {
             return new Resolution(WeaponState.UNEQUIPPED, unequippedPower, true, null);
