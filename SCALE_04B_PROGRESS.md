@@ -2,7 +2,7 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
-Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **31 PASS và 7 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
+Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **32 PASS và 6 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
 
 ## Kết quả mới
 
@@ -31,6 +31,12 @@ Lượt DW đạt 36/37 do ca mới kỳ vọng né được khi Bash hết cho�
 
 Không có đăng nhập, gói di chuyển, PlayerQuitEvent thật hay đo hình ảnh HUD trong DZ. EC bổ sung bằng chứng di chuyển thực tế cho Shield Bash. Ba kỹ năng còn lại chỉ có kết quả DZ trong nhóm phép đo này. Xem [20 mốc đo](review/scale-04b/dx/dz.json).
 
+## CC-01 · Shield Bash và Evoker
+
+**PASS trong mẫu DX.** Hai phiên Paper riêng, mỗi phiên một client 1.21.4 đăng nhập localhost. Công cụ gọi PaperSkills.input trên nhân vật đang online. Mỗi phiên đối chứng không đánh ghi 3 Vex. Khi Evoker đang niệm, một Bash trúng cả Evoker đó và một Evoker đứng yên. SUMMON_VEX bị hủy tại thời điểm phát phép, không có Vex và chỉ thêm một tầng Resolve. Không suy ra AI ngừng ngay lúc trúng.
+
+EJ đo DEF 57,81 và giáp đích 0. Mỗi đích mất 25,675125 HP theo HitReport, 35 Poise và nhận hạn choáng 1,2 giây. Tick 270 Resolve bằng 0, tick 280 sự kiện chuyển từ chưa hủy sang đã hủy, tick 281 Resolve bằng 1. STA 120 → 102. Cả hai lượt bảo toàn sáu stack thật, trang bị, đời nhân vật và lịch sử giao dịch. Không kiểm phím người chơi hay mọi phép khác. [Mốc quan sát và mã băm EI–EJ](review/scale-04b/dx/ei-ej.json).
+
 ## Hai client thật trên Paper · CC-04 vẫn PARTIAL
 
 [Trích xuất các mốc và mã băm bằng chứng EA–EH](review/scale-04b/dx/ea-eh.json). Cả ba lượt hoàn tất dùng cùng DX, Paper 1.21.4 build 232, client chạy từ cache, xác thực offline trên localhost. Công cụ QA gọi Shield Bash qua PaperSkills.input và chủ động ngắt kết nối. Không đo thời gian người chơi tự bấm phím.
@@ -56,7 +62,7 @@ Bản nguồn gồm các sửa đổi về biên nhận giáp sau chết, thứ 
 | Ưu tiên | Ca | Bằng chứng cần thêm |
 |---|---|---|
 | 1 | CC-04 | Vào lại trước hạn. Kiểm phím di chuyển, né và thanh tẩy trên DX, đối chiếu callback cũ với phiên mới |
-| 2 | CC-01, CC-03 | Bash từ người chơi ngắt niệm Evoker, Resolve đúng nguồn, thời điểm hết miễn nhiễm và nhiều nguồn |
+| 2 | CC-03 | Đo cửa sổ miễn nhiễm nhiều nguồn, tách di chuyển, AI và phát phép trên phiên thật |
 | 3 | ADM-01, ADM-03, ADM-04 | Nhấp thật khi chưa sẵn sàng, thoát giữa lúc vận chiêu, callback cũ và quyền điều khiển khi đổi đời nhân vật |
 | 4 | DMG-05 | Giữ nút đánh, đo đòn chính và sự kiện quét trên cùng mục tiêu đối chứng |
 

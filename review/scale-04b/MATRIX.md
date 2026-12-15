@@ -10,7 +10,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |DMG-04|PASS|—|30,52. Hai đích phụ cùng cast có tỷ lệ chí mạng/thường 1,5. Không suy phân phối RNG.|
 |DMG-05|PARTIAL|—|52. Click nhanh. BU xác minh tĩnh nhánh bỏ qua sweep khi hủy đòn chính lên golem. Thiếu giữ chuột và kiểm sự kiện quét trên Paper.|
 |DMG-06|PASS|51|51–52. Thứ tự, giới hạn đích, biên nón. Hoán vị đầy đủ chỉ offline.|
-|CC-01|PARTIAL|AB|30,55–56. BZ chặn phát phép Evoker khi choáng. CB xác minh hủy qua tín hiệu thử. Chưa có Bash thực và Resolve trên Paper.|
+|CC-01|PASS|AB|EI–EJ, DX. Hai Evoker, một đang niệm SUMMON_VEX, một đứng yên. Ngắt tại sự kiện phát phép và cộng đúng một tầng Resolve. [Giới hạn](../../SCALE_04B_PROGRESS.md).|
 |CC-02|PASS|AB, AM|55 và BD. Boss, break và đích miễn STUN riêng. Poise vẫn có thể vỡ.|
 |CC-03|PARTIAL|56,U,AB|56–57. Một nguồn 1,2 → 0,6 → 1,2 s. Y2 và BN đạt đa nguồn và chặn di chuyển. BZ chặn phát phép khi còn choáng. CA. Choáng ngắn hết trước phát phép, 3 Vex. CB hủy khi hết choáng bằng tín hiệu thử. Thiếu đòn đúng hạn miễn và Bash thật.|
 |CC-04|PARTIAL|U,V,BT|EC nguồn rời vẫn khóa di chuyển và né đến hạn. EE phiên mục tiêu mới sau hạn không kế thừa choáng. EH xác nhận HUD thật. Thiếu đăng nhập lại trước hạn và phím thật.|
