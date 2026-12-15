@@ -4,6 +4,16 @@
 
 Nhánh `codex/scale-04b-review` kế thừa `04ac647`. Đây là mã nguồn và kết quả QA sandbox phục vụ review. Chưa triển khai production. [Ma trận 38 ca](review/scale-04b/MATRIX.md) · [Kết quả máy đọc](review/scale-04b/results.json) · [SHA-256 của đầu vào](review/scale-04b/inputs.json).
 
+## BT · ADM-03 và CC-04 khi thay phiên
+
+**OFFLINE PASS trong năm biến thể mới. Cả hai hàng vẫn PARTIAL trên Paper.** Kiểm tập trung 22/22, hồi quy 1.051/1.051. Giữ đủ 1.046 ca cũ theo lớp, tên và số lần xuất hiện trong Surefire, không bỏ qua ca nào. Chỉ thêm test. Bytecode 439 lớp Core giữ nguyên.
+
+- ADM-03. Thoát ở 549 ms của Heavy Strike. Thay hẳn đối tượng tài nguyên trước hoặc sau khi hủy phiên và tiêu 37 STA để lộ lỗi hoàn nhầm. Phiên mới dùng Shield Bash. Qua hạn cũ, gọi commit, stagger, dodge và dọn phiên cũ. Không phát sinh hit, buff hoặc khiên trước khi đòn mới hoàn tất. Chỉ có một hit sau đó và thêm đúng 18 STA chi phí. Thứ tự thay trước là tình huống đối kháng tổng hợp.
+- CC-04. Nguồn gây choáng rời rồi trở lại sau 1 ns, 600 ms hoặc 1 ns trước hạn 1,2 s. Mục tiêu giữ đúng thời gian còn lại, phiên mới của nguồn không bị choáng và hiệu ứng hết đúng hạn.
+- Dùng đồng hồ điều khiển được, ResourceManager trong RAM và vòng đời Core. Không có đăng nhập mạng hay ghi SQLite trong năm ca này. PaperSkills.tick gọi bridge.advance để duyệt các token đang hoạt động. Khi thoát, clearSession hủy token. Chưa quan sát được callback cũ chạy sau đăng nhập trên Paper. Giữ nguyên tiêu chí của ma trận.
+
+[Kiểm thử thay phiên](src/test/java/com/ashenrealms/rpg/skills/ReplacedResourceLifeTest.java)
+
 ## BS · ADM-02 đạt trong mẫu Paper
 
 JAR BP `E8B4A0D21771466504F14C412B1EC67054F621C2233CA17229C2419A930083E2`, Paper 232, một client Java 1.21.4 localhost. Công cụ QA phát 28 PlayerInteractEvent qua PluginManager trên người chơi Vanguard đang kết nối sau READY, bảy ô mỗi nhóm. Đối chứng đúng tay trong vùng chiến đấu đã có ở BR. Trước khi chạy, sửa riêng tên accessor đọc hồi chiêu trong công cụ QA sau lỗi biên dịch.
