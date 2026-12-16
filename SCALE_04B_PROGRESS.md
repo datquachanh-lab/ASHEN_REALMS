@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JM · M3 · RC-07 sửa giày hỏng và đăng nhập lại
+
+[Biên nhận và đối soát](review/scale-04b/jm/result.json) · PASS trong mẫu Paper 232, giao thức 769 không có đồ họa. [Công cụ QA](review/scale-04b/jm/RepairQA.java) trên bản sao m22_cc04 tạo chín lần chết bằng API Paper với keepInventory, tự hồi sinh và kiểm từng bước xuống 0/110. 45 biên nhận hao mòn từng món khớp 9 lần chết. Chỉ cấp 230 vàng một lần qua CharacterManager.creditGoldAsync cho A đời 1. Cấu hình hiện hành dùng 10 + 110 × 2, chưa phê duyệt cân bằng kinh tế.
+
+Thao tác menu 2 → 14 → 40, giao dịch sửa duy nhất đưa giày 0/110 → 110/110, revision 11 → 12, vàng 230 → 0. AGI 12 → 16, DEF 52,89 → 57,81. Tất cả chỉ số trở về trước khi giày hỏng. SQLite và PDC khớp sáu instance. Khởi động lại trên bản sao không có plugin QA, hồ sơ hiển thị 16 AGI và 58 DEF làm tròn, ledger giữ 89 hàng, giày vẫn 110/110. Cả hai Paper thoát 0. Chưa nghiệm thu giao diện client. Tooltip menu vẫn hướng dẫn trang bị lại món đã mặc.
+
 ## JL · M3 · Từ chối sửa trang bị còn nguyên độ bền
 
 [Đối chiếu RC-08](review/scale-04b/jl.json) · PASS hành vi Paper, chưa kiểm trực quan. QARanger đăng nhập bản sao IL bằng giao thức 769, từ chối pack, mở Lò Rèn. Chọn Sửa chữa ở ô 2, mũ Sentinel T1 ở ô 10, xác nhận một lần ở ô 40 sau khi kiểm đúng 120/120. Server trả “Độ bền đã đầy.” Không chuyển yêu cầu đến dịch vụ sửa chữa.
