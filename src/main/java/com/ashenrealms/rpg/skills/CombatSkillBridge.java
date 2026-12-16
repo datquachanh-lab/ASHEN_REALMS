@@ -139,8 +139,11 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     public Blink blinkDestination(Life owner,double range) { return scene.blink(owner,range); }
     public void committed(Cast c) {
         if (current(c.life()) && flights.putIfAbsent(c.id(),new Flight(c,life.clock)) == null
-                && recovery != null && c.skill().slot() != 1)
+                && recovery != null && c.skill().slot() != 1) {
+            // Only confirmed non-basic casts start the opt-in combat recovery window.
+            life.tag(c.life().session());
             recovery.accept(c.life(), PassiveRecovery.Event.COMBAT_CAST);
+        }
     }
     private boolean alive(CombatTarget target) {
         if (target==null || !target.equals(scene.target(target.id()))) return false;

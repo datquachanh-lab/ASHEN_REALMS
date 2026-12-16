@@ -10,6 +10,27 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FS · Kiểm lại cờ giao tranh trên Paper 1.21.4
+
+**Đạt trong hai lần thi triển trên một client localhost.** Dùng JAR FR khớp 458 lớp hồi quy, cùng công cụ đo FQ, bật hồi thụ động riêng trong sandbox. Đọc 2.584 mẫu liên tiếp từ tick 190 đến 2.773. Không có đòn trúng đích trong chuỗi đo.
+
+| Kỹ năng | Tiêu hao | Tick đầu bật → đầu tắt | Thời lượng | Hồi quan sát |
+|---|---|---|---|---|
+| [Iron Wall](review/scale-04b/fs-wall.png) | 22 MP tại 488 | 489 → 609 | 5,997 giây | 1,95 MP/s trong giao tranh, 5,40 sau đó |
+| [Heavy Strike](review/scale-04b/fs-strike.png) | 26 STA tại 2.481 | 2.493 → 2.613 | 6,000 giây | 11,15 STA/s |
+
+Heavy Strike bật cờ sau tiêu hao 0,562 giây. Hai ảnh F2 hiện COMBAT riêng với cooldown. [Dữ liệu theo tick](review/scale-04b/fs.tsv) dùng cùng cột với FQ. [Tóm tắt và SHA-256](review/scale-04b/fs.json) dùng LF cho TSV trong Git. Tốc độ tính theo chênh lệch số dư và thời gian giữa các lần hồi, bỏ lần chạm trần. Bốn tài nguyên đầy trước khi thoát. Paper và client trả mã 0. SQLite V4 kiểm tra toàn vẹn đạt, 6 instance và 25 giao dịch không đổi. Inventory giải mã từ cả hai playerdata khớp trước và sau.
+
+**Phần còn thiếu** · Antigravity đối chiếu lại DX 7e80db4. CC-04 chưa có cùng trục thời gian cho READY phiên mới, phím F thật và né trước hạn choáng cũ 1,2 giây. Lượt né thật diễn ra sau hạn. DMG-05 còn thiếu giữ chuột nhiều tick, ADM-03 thiếu callback tự nhiên qua phiên. FS không thay đổi ba kết luận này. Chưa kiểm tải hay triển khai production.
+
+## FR · Đồng bộ cờ giao tranh khi thi triển kỹ năng
+
+**Đạt ngoại tuyến. Kết quả Paper tiếp theo nằm ở FS.** Ở FQ, bộ hồi nhận sự kiện thi triển nhưng CombatLife chỉ nhận cờ qua đường sát thương. [CombatSkillBridge.committed](src/main/java/com/ashenrealms/rpg/skills/CombatSkillBridge.java) nay đặt cờ cho người thi triển khi xác nhận lần đầu kỹ năng ngoài ô 1 và bộ hồi đang bật. Không đổi công thức hay mặc định của server.
+
+[53/53 tập trung, 1.238/1.238 hồi quy](review/scale-04b/fr.json). Đã đối chiếu 390 đầu vào và 134 XML hồi quy, đủ 1.233 ca FO. Năm ca thêm trong [RecoveryBridgeTest](src/test/java/com/ashenrealms/rpg/skills/RecoveryBridgeTest.java) kiểm thời điểm đặt cờ, phạm vi người dùng, callback lặp trước hết hạn, hủy lúc đang thi triển, đánh thường hụt và cấu hình tắt.
+
+FS đã đối chiếu cả hai kỹ năng. Bảng FQ dưới đây giữ kết quả trước sửa.
+
 ## FQ · Bốn tài nguyên của Vanguard trên Paper
 
 **Đạt trong mẫu hồi tài nguyên, còn lệch cờ giao tranh.** Cùng JAR FO và bản remap FP. Một client Minecraft 1.21.4 thật trên localhost, Paper 232, SQLite V4 mới sao chép. Plugin QA chỉ đọc, ghi 1.098 tick liên tiếp (177–1274). Dùng lệnh damage với nguồn mob_attack từ golem đứng yên, sau đó người chơi né, dùng Iron Wall rồi Heavy Strike. Không đo AI hay sát thương gây ra bởi Heavy Strike.

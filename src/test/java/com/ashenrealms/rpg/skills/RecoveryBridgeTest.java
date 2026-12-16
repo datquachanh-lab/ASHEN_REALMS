@@ -46,4 +46,50 @@ class RecoveryBridgeTest {
         assertEquals(1,events.stream().filter(e->e==Event.COMBAT_CAST).count());
         assertEquals(1,events.stream().filter(e->e==Event.SPENT_MP).count());
     }
+
+    @Test void confirmedCastTagsOnlyCasterAndDuplicateCannotExtend() {
+        var f=new BridgeFixture();
+        f.bridge.observeRecovery((life,event)->{});
+        var cast=f.cast(f.owner,"iron_wall");
+        assertTrue(f.life.tagged(f.owner.session()));
+        assertFalse(f.life.tagged(f.victim.session()));
+        f.step(5.999);
+        assertTrue(f.life.tagged(f.owner.session()));
+        f.bridge.committed(cast);
+        f.step(.001);
+        assertFalse(f.life.tagged(f.owner.session()));
+    }
+
+    @Test void windupStartsTagOnlyAtCommit() {
+        var f=new BridgeFixture();
+        f.bridge.observeRecovery((life,event)->{});
+        var token=f.start(f.owner,"heavy_strike");
+        assertFalse(f.life.tagged(f.owner.session()));
+        f.step(token.cast().skill().castTimeSec());
+        assertEquals(CastArbiter.State.COMMITTED,token.state());
+        assertTrue(f.life.tagged(f.owner.session()));
+    }
+
+    @Test void retiringDuringWindupDoesNotTag() {
+        var f=new BridgeFixture();
+        f.bridge.observeRecovery((life,event)->{});
+        var token=f.start(f.owner,"heavy_strike");
+        f.bridge.clearSession(f.owner);
+        f.step(1);
+        assertNotEquals(CastArbiter.State.COMMITTED,token.state());
+        assertFalse(f.life.tagged(f.owner.session()));
+    }
+
+    @Test void missedBasicDoesNotStartCastTag() {
+        var f=new BridgeFixture();
+        f.bridge.observeRecovery((life,event)->{});
+        f.cast(f.owner,"basic_vanguard");
+        assertFalse(f.life.tagged(f.owner.session()));
+    }
+
+    @Test void disabledRecoveryPreservesOriginalCastBehavior() {
+        var f=new BridgeFixture();
+        f.cast(f.owner,"iron_wall");
+        assertFalse(f.life.tagged(f.owner.session()));
+    }
 }
