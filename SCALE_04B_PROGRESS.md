@@ -10,6 +10,14 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GY · ADM-03 khi đổi phiên ngay trong một tick
+
+**Đạt ngoại tuyến, ADM-03 vẫn PARTIAL.** [Hai biến thể](src/test/java/com/ashenrealms/rpg/skills/ReplacedResourceLifeTest.java) đặt hai Heavy Strike cùng đến hạn ở 550 ms. Khi Core phát kết quả đòn đầu, bộ kiểm thử thay phiên của người còn lại và cho người đó vận Heavy Strike mới ngay trong hàm nhận sự kiện. Thử cả hai thứ tự thay bộ tài nguyên trước và sau khi thoát. Không phụ thuộc thứ tự duyệt người chơi.
+
+- Trước hạn một nano giây chưa có đòn. Đến hạn, đòn đầu trúng, đòn thứ hai của phiên cũ bị vô hiệu. Phiên thay thế chưa chịu hồi chiêu cũ, chỉ giữ chi phí của lần vận mới. Đến hạn mới, thêm đúng một đòn với mã cast mới. Gọi thêm một tick tại cùng thời điểm không gây thêm tác động hay phí.
+- [PaperSkills](src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java) đăng ký tick chung và dọn kỹ năng khi thoát. [CastArbiter.advance](src/main/java/com/ashenrealms/rpg/skills/CastArbiter.java) duyệt bản sao danh sách, kiểm lại phiên và token. Không thấy lịch riêng gọi commit cho từng Heavy Strike. GY sử dụng chính vòng duyệt này. Thao tác thay phiên trong hàm nhận sự kiện là giả lập có chủ đích.
+- [Kết quả](review/scale-04b/gy.json) 18/18 tập trung, 1.285/1.285 hồi quy. Hai lỗi thiếu bảng trong XML thuộc hai ca của [ResourcePersistenceStabilityTest](src/test/java/com/ashenrealms/rpg/ResourcePersistenceStabilityTest.java) chủ động xóa hoặc đổi tên bảng trên DB tạm. Không lỗi hoặc bỏ qua trong 136 XML. Chỉ thêm kiểm thử. Giữ JAR GW. Chưa thấy sự kiện muộn tự nhiên xuyên phiên trên Paper. Không đổi 35/38 hoặc RELEASE HOLD.
+
 ## GW–GX · Kết quả Thợ Rèn và đóng menu sớm
 
 Trước đây mọi giao dịch đã ghi nhận và giao xong đều có thể hiện “Thành công”, kể cả khi nâng cấp trượt hoặc khảm thất bại. Giờ [SmithFeedback](src/main/java/com/ashenrealms/rpg/gui/SmithFeedback.java) đối chiếu mã yêu cầu, trạng thái giao dịch và biến đổi của món đã chọn với kết quả Core trả về. Giao dịch chưa rõ yêu cầu đối soát. Không tự thử lại. Cảnh báo trước về mất phí, mất đá, hỏng ô theo cấu hình và ngưỡng Pity. Không đổi RNG, phí, SQLite V4 hay vòng đời vật phẩm.

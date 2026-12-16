@@ -69,6 +69,70 @@ class ReplacedResourceLifeTest extends BridgeFixture {
         assertEquals(before - 18, pool(next, STA), 1e-9);
     }
 
+    // advance() has copied both tokens. Retire the second caster synchronously inside
+    // the first hit, before the loop reaches the old token. Never invoke commit ourselves.
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void secondCastInSameTickCannotCrossReconnectDuringFirstHit(boolean poolFirst) {
+        Life peer = player();
+        aim(target(victim.id()));
+        var a = start(owner, "heavy_strike");
+        var b = start(peer, "heavy_strike");
+        long windup = Math.round(a.cast().skill().castTimeSec() * 1e9);
+        assertTrue(windup > 1);
+        now = windup - 1;
+        bridge.advance();
+        assertTrue(reports.isEmpty());
+
+        class SwitchOnFirstHit {
+            CastArbiter.Token first, retired, fresh;
+            Life next;
+            double balance;
+            void hit(HitReport report) {
+                if (fresh != null) return;
+                assertTrue(report.landed());
+                first = report.castId().equals(a.cast().id()) ? a : b;
+                retired = first == a ? b : a;
+                assertEquals(first.cast().id(), report.castId());
+                assertEquals(CastArbiter.State.WINDUP, retired.state());
+                next = reconnect(retired.cast().life(), poolFirst);
+                assertEquals(CastArbiter.State.INVALIDATED, retired.state());
+                balance = pool(next, STA);
+                fresh = start(next, "heavy_strike");
+            }
+        }
+        var swap = new SwitchOnFirstHit();
+        Runnable detach = hits.observe(swap::hit);
+        try {
+            now++;
+            bridge.advance();
+        } finally {
+            detach.run();
+        }
+        assertNotNull(swap.fresh);
+        assertEquals(CastArbiter.State.COMMITTED, swap.first.state());
+        assertEquals(1, reports.size());
+        assertTrue(bridge.casts().remaining(swap.first.cast().life().id(), "heavy_strike") > 0);
+        assertEquals(0, bridge.casts().remaining(swap.next.id(), "heavy_strike"));
+        assertNull(bridge.casts().windup(swap.retired.cast().life().session()));
+        assertSame(swap.fresh, bridge.casts().windup(swap.next.session()));
+        assertEquals(swap.balance - swap.fresh.quote(), pool(swap.next, STA), 1e-9);
+        now += windup - 1;
+        bridge.advance();
+        assertEquals(1, reports.size());
+        assertEquals(CastArbiter.State.WINDUP, swap.fresh.state());
+        now++;
+        bridge.advance();
+        bridge.advance();
+        assertEquals(CastArbiter.State.COMMITTED, swap.fresh.state());
+        assertEquals(CastArbiter.State.INVALIDATED, swap.retired.state());
+        assertEquals(2, reports.size());
+        assertEquals(swap.fresh.cast().id(), reports.get(1).castId());
+        assertTrue(reports.get(1).landed());
+        assertTrue(bridge.casts().remaining(swap.next.id(), "heavy_strike") > 0);
+        assertEquals(swap.balance - swap.fresh.quote(), pool(swap.next, STA), 1e-9);
+    }
+
     @ParameterizedTest
     @ValueSource(longs = {1, 600_000_000L, 1_199_999_999L})
     void casterReturnsBeforeRecipientDeadline(long elapsed) {
