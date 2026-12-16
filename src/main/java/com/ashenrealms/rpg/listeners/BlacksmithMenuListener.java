@@ -26,11 +26,11 @@ public final class BlacksmithMenuListener implements Listener {
         this.blacksmithGui = Objects.requireNonNull(blacksmithGui, "blacksmithGui must not be null");
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInventoryClick(InventoryClickEvent event) {
         Inventory topInventory = event.getView().getTopInventory();
         if (!(topInventory.getHolder() instanceof AshenGuiHolder holder)
-                || holder.getGuiType() != AshenGuiHolder.GuiType.BLACKSMITH) {
+                || GuiListener.handlesClick(holder.getGuiType())) {
             return;
         }
 

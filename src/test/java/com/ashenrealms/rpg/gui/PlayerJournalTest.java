@@ -18,6 +18,8 @@ class PlayerJournalTest {
         var all = SkillConfigLoader.load(yaml).definitions();
         assertEquals(31, all.size());
         for (var s : all) {
+            assertEquals(s.slot() == 1, PlayerJournal.timing(s).contains("AGI"), s.id());
+            assertFalse(PlayerJournal.purpose(s.behavior()).isBlank(), s.id());
             assertNotNull(SkillArt.of(s.id()), s.id());
             assertNotEquals("amethyst_shard", SkillArt.model(s.id()).getKey());
             assertFalse(PlayerJournal.belongs(s, null, null));

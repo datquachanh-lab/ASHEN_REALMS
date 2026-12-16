@@ -229,6 +229,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         showTrainingHint(player);
         player.sendMessage(MessageUtils.info("Giới tính: " +
                 (data.gender()==null ? "Chưa chọn" : data.gender().label) + " • /ashen gender"));
+        player.sendMessage(MessageUtils.info("Chỉ số: /ashen profile gui  •  Kỹ năng: /ashen skills"));
         return true;
     }
 

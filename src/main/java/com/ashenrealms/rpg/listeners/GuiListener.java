@@ -40,13 +40,19 @@ public final class GuiListener implements Listener {
         return clickType == ClickType.LEFT || clickType == ClickType.RIGHT;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
+    static boolean handlesClick(AshenGuiHolder.GuiType type) {
+        return type != AshenGuiHolder.GuiType.BLACKSMITH;
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInventoryClick(InventoryClickEvent event) {
         Inventory topInventory = event.getView().getTopInventory();
         if (!(topInventory.getHolder() instanceof AshenGuiHolder holder)) {
             return;
         }
 
+        // BlacksmithMenuListener owns both cancellation and dispatch for its inventory.
+        if (!handlesClick(holder.getGuiType())) return;
         event.setCancelled(true);
 
         if (!(event.getWhoClicked() instanceof Player player)) {

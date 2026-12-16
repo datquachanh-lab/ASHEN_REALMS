@@ -2,6 +2,13 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HL · Mô tả kỹ năng và xử lý nhấp chuột
+
+- Sổ hiển thị tác dụng của cả 31 kỹ năng. Ô 1 ghi nhịp đánh gốc và lưu ý AGI theo BasicAttackRules.cadence. Cơ chế tính không đổi. Sau khi xem hồ sơ trong chat, người chơi thấy cả hai lệnh mở giao diện.
+- GuiListener nhường riêng Lò Rèn cho BlacksmithMenuListener. Trước đây cả hai đều nhận nhấp đã hủy, kể cả khi lớp khác yêu cầu hủy. Nay cả hai bỏ qua sự kiện đã hủy. Không có bằng chứng giao dịch bất thường trong lượt HJ.
+- [144 ca tập trung và 1.334 ca hồi quy](review/scale-04b/hl.json) đạt, giữ 1.332 ca cũ. Hai ca mới kiểm phân luồng, cờ listener và ánh xạ ô/loại nhấp. Các kiểm tra ngoại tuyến chưa chứng minh thứ tự callback trên Paper. JAR SHA-256 `B9C4BD5CA5893E577D4C3590D097FD54A978499C7F4B3FC10A3582482FF9954A` khớp 473 lớp trong lượt hồi quy.
+- Sổ HTML hiện lấy thêm dòng mô tả từ PlayerJournal.purpose trong JAR HL. Các giá trị cũ, màu, biểu tượng và tọa độ giữ nguyên ở độ chính xác của HK. Đã kiểm lại 196 lựa chọn. Paper HL chưa chạy. Kiểm gộp tiếp theo cần thêm nhấp đổi thẻ Lò Rèn, nhấp đã hủy và xác minh không tạo giao dịch khi chỉ xem.
+
 ## HK · Sổ kỹ năng xem ngoại tuyến
 
 [Tải tệp HTML](review/scale-04b/skills.html) và mở bằng trình duyệt. Chọn tộc, lớp và ô 1–7, kéo thanh xoay để xem vị trí tín hiệu. Tệp tự chứa, không kết nối server. Thông số trích từ config/skills.yml trong JAR HI. Công cụ cục bộ gọi SkillArt.of, SkillArt.model và CastCue.point trên bản đã đóng gói để lấy tên, biểu tượng, màu và tọa độ (làm tròn 4 chữ số thập phân).

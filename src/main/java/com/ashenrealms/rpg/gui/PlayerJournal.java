@@ -95,6 +95,47 @@ final class PlayerJournal {
         return skill.ownerId().equals(skill.ownerType() == SkillDefinition.OwnerType.RACE ? race : role);
     }
 
+    static String purpose(SkillBehaviorId id) {
+        return switch (id) {
+            case BASIC_VANGUARD -> "Vung kiếm vào nhóm địch trước mặt.";
+            case BASIC_ARCANIST -> "Đánh thường bằng phép thuật.";
+            case BASIC_RANGER -> "Bắn thường vào mục tiêu.";
+            case BASIC_WARDEN -> "Tấn công bằng ánh sáng.";
+            case SHIELD_BASH -> "Đánh khiên, gây choáng khi trúng.";
+            case HEAVY_STRIKE -> "Giảm DEF, mạnh hơn khi địch choáng.";
+            case IRON_WALL -> "Giảm sát thương nhận, khiêu khích quái.";
+            case COUNTER_STANCE -> "Vào thế đỡ để phản công.";
+            case UNBREAKABLE -> "Tạo khiên và miễn khống chế.";
+            case ARCANE_BOLT -> "Phóng đạn bí thuật theo hướng ngắm.";
+            case FLAME_BURST -> "Gây sát thương lửa và thiêu đốt.";
+            case FROST_NOVA -> "Trói chân và làm chậm mục tiêu.";
+            case ARCANE_SHIELD -> "Tạo khiên cho bản thân.";
+            case METEOR_FALL -> "Thiên thạch gây choáng gần tâm.";
+            case PRECISE_SHOT -> "Bắn mạnh hơn khi địch mắc bẫy.";
+            case RAPID_VOLLEY -> "Bắn liên tiếp nhiều mũi tên.";
+            case HUNTER_TRAP -> "Đặt bẫy trói chân và đánh dấu địch.";
+            case SHADOW_STEP -> "Dịch chuyển ngắn và tăng tốc.";
+            case RAIN_OF_ARROWS -> "Mưa tên nhiều đợt làm chậm địch.";
+            case HEALING_LIGHT -> "Hồi HP cho mục tiêu hỗ trợ.";
+            case SACRED_SHIELD -> "Tạo khiên cho mục tiêu hỗ trợ.";
+            case PURIFYING_WAVE -> "Thanh tẩy và đẩy lùi kẻ địch.";
+            case GUARDIAN_BOND -> "Liên kết đồng đội. Đi lẻ tăng DEF, RES.";
+            case DIVINE_SANCTUARY -> "Hồi HP và giảm sát thương trong vùng.";
+            case HUMAN_RESOLVE -> "Tăng sát thương gây ra.";
+            case ELVEN_FOCUS -> "Giảm hồi chiêu kỹ năng lớp kế tiếp.";
+            case MOUNTAIN_STANCE -> "Giảm sát thương nhận vào.";
+            case DRAGON_ROAR -> "Gầm vang, làm chậm kẻ địch.";
+            case PREDATOR_INSTINCT -> "Tăng tỉ lệ chí mạng.";
+            case VEIL_OF_SHADOW -> "Ẩn mình và để lại dấu vết.";
+            case CELESTIAL_BLESSING -> "Tạo khiên cho mình và đồng đội gần.";
+        };
+    }
+
+    static String timing(SkillDefinition s) {
+        if (s.slot() == 1) return "Nhịp gốc  " + number(s.cooldownSec()) + " giây • tùy AGI";
+        return "Hồi cơ bản  " + number(s.cooldownSec()) + " giây";
+    }
+
     static void skills(Player player, CharacterData d, SkillCatalog catalog) {
         Inventory inv = page(AshenGuiHolder.GuiType.SKILLS, "Sổ kỹ năng");
         String race = d.hasRace() ? d.getRace().getId() : null;
@@ -111,8 +152,9 @@ final class PlayerJournal {
             List<String> lines = new ArrayList<>();
             lines.add(s.slot() == 1 ? "Chuột trái • Đánh thường" : "Chuột phải • " +
                     (s.ultimate() ? "Tuyệt kỹ" : s.slot() == 6 ? "Chủng tộc" : "Kỹ năng lớp"));
+            lines.add(purpose(s.behavior()));
             if (s.resource() != SkillDefinition.Resource.NONE) lines.add("Chi phí gốc  " + number(s.baseCost()) + " " + s.resource());
-            if (s.cooldownSec() > 0) lines.add("Hồi cơ bản  " + number(s.cooldownSec()) + " giây");
+            if (s.cooldownSec() > 0) lines.add(timing(s));
             if (s.castTimeSec() > 0) lines.add("Chuẩn bị  " + number(s.castTimeSec()) + " giây");
             if (s.durationSec() > 0) lines.add("Duy trì  " + number(s.durationSec()) + " giây");
             if (s.range() > 0) lines.add("Tầm  " + number(s.range()) + " khối");

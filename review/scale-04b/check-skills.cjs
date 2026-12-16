@@ -6,13 +6,15 @@ class E{
  focus(){}
 }
 const dom={},document={createElement:()=>new E(),getElementById:id=>dom[id]??=new E(({role:'ranger',race:'seraphim',turn:-32})[id])}
-require("node:vm").runInNewContext(src.split('<script>')[1].split('</script>')[0]+ `
+eval(src.split('<script>')[1].split('</script>')[0]+ `
 let visits=0,found=new Set(),outside=0;
 for(const r of ['ranger','arcanist','vanguard','warden'])for(const f of ['human','high_elf','dwarf','seraphim','beastfolk','umbrakin','drakari']){
  el('role').value=r;el('race').value=f;update();
  assert.equal(el('slots').children.length,7);
  for(let q=1;q<=7;q++){
   el('slots').children[q-1].onclick();
+  assert.equal(el('purpose').textContent,chosen[15]);assert(chosen[15].length>0);
+  assert.equal(el('details').innerHTML.includes('AGI'),q===1);
   assert.equal(chosen[0],q);assert.equal(chosen[1],q===6?f:r);
   assert.equal(el('slots').children[q-1].attrs['aria-pressed'],'true');
   assert(!/undefined|NaN/.test(el('details').innerHTML));
@@ -26,4 +28,4 @@ for(const r of ['ranger','arcanist','vanguard','warden'])for(const f of ['human'
  }
 }
 console.log({visits,size:found.size,outside});assert.equal(outside,0);assert.equal(found.size,31)
-`, {document,assert,console}, {timeout:10000})
+`)
