@@ -117,4 +117,61 @@ class RecoveryPulsesTest {
         tick(130000);
         assertEquals(0,calls.get());
     }
+
+    @Test void raisingMaxDoesNotRetroactivelyHealDuringSlowTick() {
+        double original = max(HP);
+        assertTrue(resources.setMax(fixture.id, HP, original + 100).isSuccess());
+        tick(8000);
+        assertEquals(40, value(HP), 1e-8);
+        assertTrue(value(MP) > 20);
+        tick(9000);
+        assertEquals(40 + .03 * max(HP), value(HP), 1e-8);
+    }
+
+    @Test void lowerMaxDoesNotEraseCombatOrManaDelay() {
+        pulses.note(life, COMBAT_CAST);
+        pulses.note(life, SPENT_MP);
+        tick(5100);
+        assertTrue(resources.setMax(fixture.id, MP, max(MP) - 1).isSuccess());
+        tick(6500);
+        tick(7600);
+        assertEquals(20, value(MP));
+        tick(8600);
+        assertEquals(20 + 1.5 + .005 * max(MP), value(MP), 1e-8);
+        assertEquals(40, value(HP));
+    }
+
+    @Test void staleEpochCannotAttachToReconnectedPoolsEvenWithPositiveGate() {
+        pulses.retire(life);
+        resources.unloadAndSaveAsync(fixture.id).join();
+        var gate = resources.beginCustody(fixture.id, 1, 15);
+        assertTrue(resources.completeCustody(fixture.read(gate),15,fixture.stats));
+        tick(6100);
+        tick(7100);
+        assertEquals(40, value(HP));
+        life = new Life(new SessionKey(fixture.id,15), 2, life.world());
+        tick(7200);
+        assertEquals(40, value(HP));
+        tick(8200);
+        assertEquals(40 + .03 * max(HP), value(HP), 1e-8);
+    }
+
+    @Test void reconnectDoesNotCreditTimeAwayOrReplayPreviousLifeEvents() {
+        var old = life;
+        pulses.note(old, TOOK_HIT);
+        pulses.retire(old);
+        resources.unloadAndSaveAsync(fixture.id).join();
+        var gate = resources.beginCustody(fixture.id, 1, 15);
+        life = new Life(new SessionKey(fixture.id,15), 2, old.world());
+        tick(6000);
+        assertTrue(resources.completeCustody(fixture.read(gate),15,fixture.stats));
+        tick(96000);
+        assertEquals(40, value(HP));
+        assertEquals(20, value(STA));
+        pulses.note(old, DODGED);
+        pulses.retire(old);
+        tick(96500);
+        assertEquals(40 + .015 * max(HP), value(HP), 1e-8);
+        assertEquals(20 + .5 * (25 + .10 * max(STA)), value(STA), 1e-8);
+    }
 }

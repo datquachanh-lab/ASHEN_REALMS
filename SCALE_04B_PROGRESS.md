@@ -10,6 +10,21 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FT · Hồi tài nguyên khi đổi trần và đăng nhập lại
+
+**Đạt ngoại tuyến, chưa chạy Paper cho FT.** [Kết quả và SHA-256](review/scale-04b/ft.json) · [Bốn ca bổ sung](src/test/java/com/ashenrealms/rpg/listeners/RecoveryPulsesTest.java). Cùng bộ 10 ca của lớp này trên mã FR có hai lỗi. Sau sửa đạt 57/57 tập trung và 1.242/1.242 hồi quy, đủ 1.238 ca FR, không bỏ qua. Đã so 390 đầu vào và 134 tệp XML hồi quy.
+
+| Ca | Bằng chứng |
+|---|---|
+| Tăng trần HP từ 100 lên 200, cách hai nhịp 3 giây | Trước sửa 40 → 58. Sau sửa giữ 40 tại nhịp phát hiện, sau một giây đạt 46. MP vẫn hồi. |
+| Giảm trần MP trong giao tranh | Giữ trễ 2,5 giây và tốc độ trong giao tranh. HP không tăng. |
+| Ép điều kiện đầu vào luôn đúng với phiên 14 sau khi phiên 15 đã nhận tài nguyên | Trước sửa 40 → 43. Sau sửa giữ 40 đến khi phiên 15 thực sự hồi. PaperSkills còn kiểm phiên phía ngoài nên chưa có bằng chứng người chơi khai thác được. |
+| Đăng nhập lại qua SQLite fixture | Không cộng thời gian vắng mặt. Thông báo né và kết thúc phiên cũ không can thiệp phiên mới. |
+
+[RecoveryPulses](src/main/java/com/ashenrealms/rpg/listeners/RecoveryPulses.java) bỏ phần hồi của riêng thanh có trần khác giữa hai lần quan sát. Có thể bỏ lỡ một khoảng hồi hợp lệ nếu trần thay đổi ngay đầu khoảng. Không phát hiện đổi rồi trả về đúng trần cũ giữa hai lần đo. [ResourceManager](src/main/java/com/ashenrealms/rpg/resources/ResourceManager.java) đối chiếu phiên kết nối của bản ghi đã xác minh quyền sở hữu, tách khỏi bộ đếm nội bộ. Đường khởi tạo khác vẫn dựa vào kiểm tra phiên của bên gọi.
+
+Chưa thay đổi chính sách xóa cờ khi thoát. Cần kiểm trên Paper khi thay trang bị và vào lại lúc còn thời gian giao tranh. Không chuyển kết quả FS sang FT. Hồi thụ động mặc định tắt. RELEASE HOLD.
+
 ## FS · Kiểm lại cờ giao tranh trên Paper 1.21.4
 
 **Đạt trong hai lần thi triển trên một client localhost.** Dùng JAR FR khớp 458 lớp hồi quy, cùng công cụ đo FQ, bật hồi thụ động riêng trong sandbox. Đọc 2.584 mẫu liên tiếp từ tick 190 đến 2.773. Không có đòn trúng đích trong chuỗi đo.

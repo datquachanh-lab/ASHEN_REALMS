@@ -5,6 +5,7 @@ import com.ashenrealms.rpg.resources.PassiveRecovery;
 import com.ashenrealms.rpg.resources.PassiveRecovery.Admission;
 import com.ashenrealms.rpg.resources.PassiveRecovery.Event;
 import com.ashenrealms.rpg.resources.ResourceManager;
+import com.ashenrealms.rpg.resources.ResourceSnapshot;
 import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.skills.SkillPorts.Life;
 import java.util.EnumSet;
@@ -19,6 +20,7 @@ final class RecoveryPulses {
         final Admission owner;
         final CharacterResources entry;
         final PassiveRecovery clock;
+        ResourceSnapshot previous;
         final EnumSet<Event> events = EnumSet.noneOf(Event.class);
         Window(Admission owner, CharacterResources entry, long now) {
             this.owner = owner;
@@ -44,7 +46,7 @@ final class RecoveryPulses {
 
     void pulse(Life life, long generation, long now, boolean staggered, boolean tagged,
                BooleanSupplier admitted, Predicate<ResourceType> reserved) {
-        var entry = resources.getResources(life.id()).orElse(null);
+        var entry = resources.recoveryPools(life.id(), generation, life.session().sessionEpoch()).orElse(null);
         if (generation <= 0 || entry == null || !admitted.getAsBoolean()
                 || resources.isCustodyPending(life.id())) {
             retire(life);
@@ -58,6 +60,8 @@ final class RecoveryPulses {
             if (tagged) w.events.add(Event.TOOK_HIT);
         }
         var snapshot = entry.snapshot();
+        var previous = w.previous;
+        w.previous = snapshot;
         var gains = w.clock.settle(w.owner, now, snapshot, staggered, w.events);
         // A loss observed since the previous pulse must not benefit from time before it.
         boolean combat = tagged || w.events.contains(Event.TOOK_HIT)
@@ -68,7 +72,10 @@ final class RecoveryPulses {
         w.events.clear();
         for (var type : ResourceType.values()) {
             Double gain = gains.get(type);
-            if (gain == null || reserved.test(type)) continue;
+            // The change instant is unknown. Discard only this pool's crossing interval,
+            // while keeping combat and spend deadlines on the original clock.
+            if (gain == null || previous == null || previous.getMax(type) != snapshot.getMax(type)
+                    || reserved.test(type)) continue;
             if (switch (type) {
                 case HP -> combat;
                 case POISE -> hit;

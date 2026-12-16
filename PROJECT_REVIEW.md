@@ -1,3 +1,4 @@
+> [FT · Đổi trần và đăng nhập lại](SCALE_04B_PROGRESS.md) · 1.242/1.242 ngoại tuyến · Chưa kiểm FT trên Paper
 > [FS · Iron Wall và Heavy Strike trên Paper](SCALE_04B_PROGRESS.md) · Cờ giao tranh đúng 120 tick mỗi lần · 35/38 ca Vanguard đạt, 3 ca còn thiếu bằng chứng · RELEASE HOLD
 
 > [FO/FP · Hồi STA sau né đã kiểm trên Paper](SCALE_04B_PROGRESS.md) · 1.233/1.233 offline · Mặc định tắt · RELEASE HOLD
