@@ -4,7 +4,7 @@
 
 ## M2.1 và M2.2 · Đối chiếu cuối trên SQLite V4
 
-[Báo cáo và dữ liệu](review/m2-close/README.md) · 8/8 giá trị tài nguyên khớp sau restart. Ma trận 37/38 PASS trong phạm vi mẫu. ADM-03 còn PARTIAL. RELEASE HOLD.
+[Báo cáo và dữ liệu](review/m2-close/README.md) · 8/8 giá trị tài nguyên khớp sau restart. Ma trận 37/38 PASS trong phạm vi mẫu. Owner đã duyệt đóng M2.1 và M2.2 với ADM-03 PARTIAL. Chuyển sang M3. RELEASE HOLD.
 
 ## JK · Ranger chọn Longbow và xác nhận khi thiếu tài nguyên
 

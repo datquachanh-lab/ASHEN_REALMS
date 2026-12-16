@@ -2,6 +2,8 @@
 
 **16/12/2026 · Sandbox localhost · RELEASE HOLD**
 
+**Owner Đạt đã duyệt đóng M2.1 và M2.2 với ngoại lệ ADM-03 ngày 16/12/2026.** Chuyển trọng tâm sang M3. ADM-03 vẫn PARTIAL, chưa nghiệm thu phát hành.
+
 ## Cơ sở kiểm chứng
 
 - Mốc Git `e8e711d`. Đối chiếu lại pom.xml và toàn bộ src với bản chạy JI. Tổng hợp SHA-256 đầu vào `9eed1d2ad0594ca6402b62a1e05391a5c28506d20095aa8c95215a4d37f898a0`. So từng byte 485 lớp Ashen với JAR `60B5CFE77400FD1873517B58B1D9238E36115B97252E0C096B6FD35853B79B3C`.
@@ -38,8 +40,12 @@ Tick 122 A vận Heavy Strike, STA 84 → 58. Tick 123 thoát, token cũ INVALID
 
 Đạt xác nhận giữ và thả chuột trên client 1.21.4. Tick 3672 có đúng một ENTITY_ATTACK bị hủy, một cast và ba ImpactId khác đích khớp riêng ba receipt ngay trong tick. Golem dịch chuyển sau 14 tick. Đến tick 3752, HP còn 219,99808 / 233,33226 / 233,33226 / 250. Sai lệch giữa HP giảm và sát thương Core từng đích dưới 0,00002. Không có lần trừ Vanilla thêm. Đạt trong mẫu thao tác Owner xác nhận. Không có sự kiện đào để đo độc lập thời lượng giữ nút. Đối chứng sweep lấy từ EZ, không suy có sweep trong lần này.
 
-### Đề nghị đóng
+### Kiểm tra bổ sung trước khi đóng
 
-37 PASS trong phạm vi từng mẫu, 1 PARTIAL. CC-04 đạt tiêu chí vòng đời phía server của ma trận 28, thao tác phím vật lý trước hạn chưa đo. ADM-03 chưa quan sát callback cũ tự nhiên. Đề nghị Owner chấp nhận ngoại lệ này khi đóng M2.2 và giữ kiểm thử GY/FF cho mọi thay đổi bộ lập lịch. Rủi ro còn lại là thay đổi thứ tự xử lý ở phiên bản sau có thể cho đòn cũ tác động nhầm phiên.
+[OverlapQA](OverlapQA.java) đọc trực tiếp hai hạn windup trong [bản sao m22_overlap](overlap.json) từ cùng trạng thái sau CC-04. Đòn mới bắt đầu trước hạn cũ 216,5634 ms. Tick 138 qua hạn cũ, token cũ INVALIDATED, đúng token mới còn WINDUP, cooldown 0, STA 58 và B chưa mất máu. Tick 144 chỉ đòn mới chạm mục tiêu. Không phát lại callback. Hai kết nối giao thức 769, không dùng client đồ họa.
 
-Cả ba Paper thoát mã 0, client thử đã đóng. SQLite quick_check đạt, toàn bộ sáu dòng item_instances giữ nguyên từng lượt. Không thay Core, công thức, schema, dữ liệu gốc hoặc production. Chưa gỡ RELEASE HOLD.
+### Quyết định đóng
+
+37 PASS trong phạm vi từng mẫu, 1 PARTIAL. CC-04 đạt tiêu chí vòng đời phía server của ma trận 28, thao tác phím vật lý trước hạn chưa đo. ADM-03 chưa quan sát callback cũ tự nhiên. Owner chấp nhận ngoại lệ khi đóng M2.2. Giữ kiểm thử GY/FF cho mọi thay đổi bộ lập lịch. Rủi ro còn lại là thay đổi thứ tự xử lý ở phiên bản sau có thể cho đòn cũ tác động nhầm phiên.
+
+Cả bốn lượt Paper thoát mã 0, client thử đã đóng. SQLite quick_check đạt, toàn bộ sáu dòng item_instances giữ nguyên từng lượt. Không thay Core, công thức, schema, dữ liệu gốc hoặc production. Chưa gỡ RELEASE HOLD.

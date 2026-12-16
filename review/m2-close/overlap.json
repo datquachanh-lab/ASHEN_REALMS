@@ -1,0 +1,124 @@
+{
+  "inputs": "9eed1d2ad0594ca6402b62a1e05391a5c28506d20095aa8c95215a4d37f898a0",
+  "sha256": "60B5CFE77400FD1873517B58B1D9238E36115B97252E0C096B6FD35853B79B3C",
+  "classes": 485,
+  "xmlCount": 156,
+  "testcases": 1463,
+  "testDistribution": {
+    "appearance": 5,
+    "AshenCommandTest": 7,
+    "AshenRPGTest": 3,
+    "character": 90,
+    "CharacterManagerProgressionTest": 6,
+    "combat": 35,
+    "commands": 3,
+    "crafting": 12,
+    "database": 230,
+    "DatabaseAndRepositoryTest": 5,
+    "gui": 112,
+    "GuiSecurityTest": 3,
+    "hud": 39,
+    "items": 24,
+    "listeners": 290,
+    "Milestone21IntegrationTest": 1,
+    "RaceAndClassModifierTest": 3,
+    "RaceAndClassTest": 4,
+    "ResourceFoundationTest": 4,
+    "ResourcePersistenceStabilityTest": 26,
+    "ResourcePersistenceTest": 12,
+    "ResourcePostPatchSafetyTest": 33,
+    "resources": 18,
+    "ShutdownTimestampTest": 3,
+    "skills": 457,
+    "StatFoundationTest": 6,
+    "stats": 16,
+    "Wp01S4WiringTest": 16
+  },
+  "scenarios": {
+    "overlap": {
+      "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+      "log": "7A67B5268A35AEEBEC37627FA17B269E98B3A7B7DFBEE86034AAAF2D1FE04FA9",
+      "probe": "AB79868B6A10B1564B81E1ECF49E8DD489656C943C11989B161E2E66870247C9",
+      "observerJar": "1B9AF7A17E1339FB4CA69FED29609AE54A4EF397CBBA012200948FDF7C812605",
+      "events": [
+        "ADM03 tick=0 ns=332897555231200 ARMED",
+        "ADM03 tick=30 ns=332899649291900 POOL Scale04B life=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=1], generation=1, world=56652f31-5c31-43c8-b545-7327ec7922a8] character=2 hp=201.859140625 mp=90.0 sta=60.0 poise=0.0",
+        "ADM03 tick=46 ns=332900125791100 POOL Scale04A life=Life[session=SessionKey[uuid=597b8668-c570-3381-8404-90fc22d4c220, sessionEpoch=2], generation=2, world=56652f31-5c31-43c8-b545-7327ec7922a8] character=1 hp=345.95000000000005 mp=90.0 sta=84.0 poise=108.996",
+        "ADM03 tick=126 ns=332903959846900 BEFORE sta=84.0 hp=345.95000000000005 counter=false iframe=false distance=1.9 bHP=201.859140625 bPoise=0.0 bMP=90.0 bStun=false bEffects={}",
+        "ADM03 tick=126 ns=332903960798500 INPUT Scale04A heavy_strike human=0",
+        "ADM03 tick=126 ns=332903975030400 OLD_CLOCK Deadline[startedAt=332903964357900, durationNanos=550000000]",
+        "ADM03 tick=126 ns=332903975936800 OLD id=d6a0a0f5-77fe-4a66-b7ba-aefa6df579ed state=WINDUP sta=58.0",
+        "ADM03 tick=127 ns=332904054257900 QUIT state=INVALIDATED",
+        "ADM03 tick=132 ns=332904294669000 POOL Scale04A life=Life[session=SessionKey[uuid=597b8668-c570-3381-8404-90fc22d4c220, sessionEpoch=3], generation=3, world=56652f31-5c31-43c8-b545-7327ec7922a8] character=1 hp=345.95000000000005 mp=90.0 sta=84.0 poise=108.996",
+        "ADM03 tick=132 ns=332904296850900 RETURN left=219566600 old=INVALIDATED cooldown=0",
+        "ADM03 tick=132 ns=332904297413300 FRESH sta=84.0 hp=345.95000000000005 counter=false iframe=false distance=1.9 bHP=201.859140625 bPoise=0.0 bMP=90.0 bStun=false bEffects={}",
+        "ADM03 tick=132 ns=332904297558000 INPUT Scale04A heavy_strike human=0",
+        "ADM03 tick=132 ns=332904298105300 NEW id=b002417e-fe0e-47ef-a83b-978fba0b8d15 state=WINDUP",
+        "ADM03 tick=132 ns=332904298243700 NEW_CLOCK Deadline[startedAt=332904297794500, durationNanos=550000000] overlap=216563400",
+        "ADM03 tick=138 ns=332904555629200 ACROSS_DEADLINE sta=58.0 hp=345.95000000000005 counter=false iframe=false distance=1.9 bHP=201.859140625 bPoise=0.0 bMP=90.0 bStun=false bEffects={}",
+        "ADM03 tick=138 ns=332904555862200 STATE old=INVALIDATED fresh=WINDUP cooldown=0",
+        "ADM03 tick=144 ns=332904887822000 IMPACT human=0 HitReport[impactId=ImpactId[castId=b002417e-fe0e-47ef-a83b-978fba0b8d15, phase=DIRECT_AOE, ordinal=0, targetId=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c], skillId=heavy_strike, isBasic=false, sourceId=597b8668-c570-3381-8404-90fc22d4c220, targetKind=PLAYER, element=PHYSICAL, blockedOrFiltered=false, evaded=false, parried=false, crit=false, appliedHp=39.130770000000005, appliedPoise=0.0, staggerResult=StaggerResult[started=false, durationNanos=0, vulnerabilityBonus=0.0, castInterrupted=false, fizzleCostFraction=0.0, fizzleCooldownNanos=0], castInterrupted=false]",
+        "ADM03 tick=159 ns=332905609427500 AFTER_NEW sta=58.0 hp=345.95000000000005 counter=false iframe=false distance=1.9 bHP=162.728370625 bPoise=0.0 bMP=90.0 bStun=false bEffects={def-down=Sample[value=0.15, remainingNanos=4263731700]}",
+        "ADM03 tick=159 ns=332905609762600 ADM03_COMPLETE old=INVALIDATED new=COMMITTED"
+      ],
+      "driver": "255D0133751E83DEF6E6C4B2EA025E04CEEF35293EA1DD75CCC2EFB9ED28998C",
+      "pre": {
+        "database": "4A94EBF3879AFE6D85D9C668869A31E3D619AD3FE0720E649F319B17CF31B145",
+        "resources": [
+          [
+            "597b8668-c570-3381-8404-90fc22d4c220",
+            345.95000000000005,
+            90.0,
+            84.0,
+            108.996,
+            1797436814074
+          ],
+          [
+            "6d9ecccf-2bb2-3bd6-b969-c24f858bee5c",
+            201.859140625,
+            90.0,
+            60.0,
+            0.0,
+            1797436814121
+          ]
+        ],
+        "instances": 6,
+        "playerdata": {
+          "floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "179FC4E3296BFA20A5CA164EADDE190F06481A09B9B35E7D6DBB228ECDA5046D",
+          "floor_01_valthera/playerdata/6d9ecccf-2bb2-3bd6-b969-c24f858bee5c.dat": "9E88FF1B69FC9A4764CE684BCC1F3D0A6983BE01AD51042841CB5B71E4A02F14"
+        }
+      },
+      "post": {
+        "database": "E8AA5D09B363539A287831E521A0E959BC5D90E94D2DE9FAB6623C42D685F709",
+        "resources": [
+          [
+            "597b8668-c570-3381-8404-90fc22d4c220",
+            345.95000000000005,
+            90.0,
+            58.0,
+            108.996,
+            1797437479022
+          ],
+          [
+            "6d9ecccf-2bb2-3bd6-b969-c24f858bee5c",
+            162.728370625,
+            90.0,
+            60.0,
+            0.0,
+            1797437479010
+          ]
+        ],
+        "instances": 6,
+        "playerdata": {
+          "floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "4DBA3EF1EA6113E272777685ADD8FAE88DED2BCFC3520D9CCC3D27BD9DBC5D6D",
+          "floor_01_valthera/playerdata/6d9ecccf-2bb2-3bd6-b969-c24f858bee5c.dat": "3F63F8E13DD549A696910C492AC3564F52FDF0A73B0F10AC457087490AF7CE51"
+        }
+      },
+      "paperExit": 0,
+      "itemRowsUnchanged": true,
+      "sqliteQuickCheck": "ok",
+      "overlapNanos": 216563400,
+      "probeLF": "263116dadf0d36ff5285022fa551853324e31b06a14d495960568727335be136"
+    }
+  }
+}
