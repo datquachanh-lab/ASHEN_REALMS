@@ -472,7 +472,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
             case NEED_BLADE -> p.sendMessage("Đã né thành công. Dùng kiếm ô 1 đánh trúng quái.");
             case NEED_DODGE -> p.sendMessage("Đã đánh trúng quái. Chọn ô 1 và nhấn F để né.");
             case SUBMIT -> combat.plugin.getCharacterManager()
-                    .completeValtheraTraining(life.id(), generation, life.session().sessionEpoch())
+                    .completeValtheraTraining(life.id(), generation, life.session().sessionEpoch(),
+                            combat.plugin.getConfig().getBoolean("progression.valthera-smith-grant", false))
                     .whenComplete((ok, failure) -> {
                         if (failure != null) combat.plugin.getLogger().log(java.util.logging.Level.SEVERE,
                                 "Could not confirm Valthera training", failure);
@@ -482,7 +483,11 @@ public final class PaperSkills implements Listener,AutoCloseable {
                             CharacterData latest = combat.data(current);
                             if (latest == null || latest.generation() != generation) return;
                             readingTraining(life);
-                            if (Boolean.TRUE.equals(ok) && latest.isTutorialCompleted()) {
+                            if (ok != null && ok.completed() && latest.isTutorialCompleted()) {
+                                if (ok.awarded()) {
+                                    current.sendMessage("Thưởng tập luyện • 150 vàng, 4 Ashen Iron Shard, 2 Mossy Stone Core.");
+                                    current.sendMessage("Gõ /ashen blacksmith để rèn hoặc /ashen blacksmith cost rồi nhấn Tab.");
+                                }
                                 current.sendMessage("Đã hoàn thành hướng dẫn Valthera. Gõ /ashen class để xem các lớp nhân vật.");
                             } else {
                                 current.sendMessage("Chưa xác nhận được hướng dẫn. Kiểm tra /ashen profile trước khi thử lại ở phiên sau.");

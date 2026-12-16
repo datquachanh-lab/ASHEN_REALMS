@@ -1,0 +1,40 @@
+{
+  "stage": "GO",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 394,
+  "baseline": {
+    "tests": 1265,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "7222EC2D0207EB0208DBCC373B7071DD5E8E9332820F6CD0926DAEBC13F1984A"
+  },
+  "focused": {
+    "tests": 61,
+    "xml": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "A98ABE9281D97DC25D739316ABAC598D6B7FA68C1EFF06CC4EC278E7CA8E98AF"
+  },
+  "regression": {
+    "tests": 1272,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "8F33FC399EFBEBBA0F9CB1AC159F620307F8F3574078046150CB088B2EFE5B59"
+  },
+  "new_tests": [
+    "adminAndDisabledTrainingNeverPayOrBackfill",
+    "goldOverflowCannotCreatePartialGrant",
+    "grantCommitsOnceAcrossTwoSubmissionsToggleAndRestart",
+    "noFloorUnlockMeansNoGrant",
+    "questWriteFailureRollsBackBothMaterialsAndGold",
+    "secondMaterialIgnoredRollsBackFirstAndGold",
+    "staleSessionOrGenerationGetsNoGrant"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

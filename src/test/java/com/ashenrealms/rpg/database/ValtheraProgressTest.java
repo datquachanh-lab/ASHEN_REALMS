@@ -79,6 +79,82 @@ class ValtheraProgressTest {
         assertFalse(f.row().isTutorialCompleted());
     }
 
+    private void checkGrant(int gold, int iron, int moss) throws Exception {
+        assertEquals(gold, f.row().getGold());
+        assertEquals(iron, f.scalar("SELECT COALESCE(sum(quantity),0) FROM material_balances WHERE owner_generation_id=1 AND material_id='mat_floor_01'"));
+        assertEquals(moss, f.scalar("SELECT COALESCE(sum(quantity),0) FROM material_balances WHERE owner_generation_id=1 AND material_id='mat_floor_02'"));
+        assertEquals(0, f.scalar("SELECT count(*) FROM item_instances"));
+        assertEquals(0, f.scalar("SELECT count(*) FROM item_tx_ledger"));
+    }
+
+    @Test void grantCommitsOnceAcrossTwoSubmissionsToggleAndRestart() throws Exception {
+        var a = f.manager.completeValtheraTraining(f.u, 1, epoch, true);
+        var b = f.manager.completeValtheraTraining(f.u, 1, epoch, true);
+        assertTrue(a.join().awarded());
+        assertFalse(b.join().completed());
+        assertEquals(150, f.manager.getCached(f.u).orElseThrow().getGold());
+        checkGrant(150,4,2);
+        f.restart();
+        assertTrue(f.row().isTutorialCompleted());
+        checkGrant(150,4,2);
+        long next = f.manager.sessions().beginSession(f.u).sessionEpoch();
+        f.manager.loadPlayer(f.u,"QA",next).join();
+        assertTrue(f.manager.setTutorialCompleted(f.u,false).join());
+        var result = f.manager.completeValtheraTraining(f.u,1,next,true).join();
+        assertTrue(result.completed());
+        assertFalse(result.awarded());
+        checkGrant(150,4,2);
+        assertEquals(1,f.scalar("SELECT count(*) FROM player_floors WHERE completed_quests LIKE '%valthera_smith_grant_1%'"));
+    }
+
+    @Test void adminAndDisabledTrainingNeverPayOrBackfill() throws Exception {
+        assertTrue(f.manager.setTutorialCompleted(f.u,true).join());
+        assertFalse(f.manager.completeValtheraTraining(f.u,1,epoch,true).join().awarded());
+        assertTrue(f.manager.setTutorialCompleted(f.u,false).join());
+        assertTrue(f.manager.completeValtheraTraining(f.u,1,epoch).join());
+        assertFalse(f.manager.completeValtheraTraining(f.u,1,epoch,true).join().completed());
+        checkGrant(0,0,0);
+    }
+
+    @Test void staleSessionOrGenerationGetsNoGrant() throws Exception {
+        assertFalse(f.manager.completeValtheraTraining(f.u,2,epoch,true).join().completed());
+        assertFalse(f.manager.completeValtheraTraining(f.u,1,epoch+1,true).join().completed());
+        checkGrant(0,0,0);
+        assertFalse(f.row().isTutorialCompleted());
+    }
+
+    private void fault(String sql) throws Exception {
+        f.db.forGeneration(f.u,1,c -> {
+            try (var s = c.createStatement()) { s.execute(sql); }
+            return null;
+        }).join();
+        assertThrows(CompletionException.class, () -> f.manager.completeValtheraTraining(f.u,1,epoch,true).join());
+        checkGrant(0,0,0);
+        assertFalse(f.row().isTutorialCompleted());
+        assertFalse(f.manager.getCached(f.u).orElseThrow().isTutorialCompleted());
+        assertEquals(0, f.scalar("SELECT count(*) FROM player_floors WHERE completed_quests LIKE '%smith_grant%'"));
+    }
+
+    @Test void secondMaterialIgnoredRollsBackFirstAndGold() throws Exception {
+        fault("CREATE TRIGGER lost BEFORE INSERT ON material_balances WHEN NEW.material_id='mat_floor_02' BEGIN SELECT RAISE(IGNORE); END");
+    }
+
+    @Test void questWriteFailureRollsBackBothMaterialsAndGold() throws Exception {
+        fault("CREATE TRIGGER lost BEFORE UPDATE ON player_floors BEGIN SELECT RAISE(ABORT,'fault'); END");
+    }
+
+    @Test void noFloorUnlockMeansNoGrant() throws Exception {
+        fault("UPDATE player_floors SET unlocked_floors='[]'");
+    }
+
+    @Test void goldOverflowCannotCreatePartialGrant() throws Exception {
+        f.db.forGeneration(f.u,1,c -> f.players.creditGold(c,f.u,Long.MAX_VALUE,123)).join();
+        assertThrows(CompletionException.class, () -> f.manager.completeValtheraTraining(f.u,1,epoch,true).join());
+        assertEquals(Long.MAX_VALUE, f.row().getGold());
+        assertEquals(0, f.scalar("SELECT count(*) FROM material_balances"));
+        assertFalse(f.row().isTutorialCompleted());
+    }
+
     @Test void restrictsFloorAndStage() {
         var row = f.row();
         assertTrue(CharacterManager.trainingEligible(row, 1));

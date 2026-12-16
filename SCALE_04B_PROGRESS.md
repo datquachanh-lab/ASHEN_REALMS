@@ -10,6 +10,15 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GO–GP · Từ nhân vật mới đến Greatsword T1
+
+**Đã kiểm một hành trình trong sandbox.** Đề xuất thử nghiệm `progression.valthera-smith-grant` mặc định tắt. Khi bật cùng hướng dẫn Valthera, Core ghi 150 vàng, 4 Ashen Iron Shard, 2 Mossy Stone Core và dấu thưởng theo đời nhân vật trong cùng giao dịch SQLite V4 với hoàn thành hướng dẫn. Mức thử lấy theo một công thức hiện tại, chưa chốt cân bằng. Không có cấp bù tự động cho người đã hoàn thành. Lệnh quản trị đổi cờ không trả thưởng.
+
+- [GO ngoại tuyến](review/scale-04b/go.json) đạt 61/61 tập trung và 1.272/1.272 hồi quy. Kiểm hai yêu cầu liên tiếp, sai phiên và đời, chưa mở tầng, tràn số, lỗi ghi nguyên liệu thứ hai, lỗi ghi nhiệm vụ, restart và bật tắt cờ hướng dẫn. 394 đầu vào và 464 lớp khớp JAR.
+- [GP trên Paper 232](review/scale-04b/gp.json) dùng client 1.21.4 từ cache. Nhân vật Human nam mới, số dư 0, vào Nexus, đi Valthera, đánh golem đứng yên và né, chọn Vanguard. [Đủ 150/4/2](review/scale-04b/gp-ready.png), rèn một lần, chọn ô 8 và dùng `/ashen equip`. [Số dư về 0/0/0](review/scale-04b/gp-equipped.png). Weapon Power 18, độ bền 140/140, revision 0. Một giao dịch DELIVERED, một instance và một stack cùng ID ở playerdata, đúng chủ đời 1. Các hàng và hai inventory cũ nguyên vẹn.
+- GateQA tạo Nexus thử, đặt điểm vào và mô phỏng năm sự kiện chọn ô trong menu tộc, giới tính, lớp, công thức và nút rèn. Đánh, né, chọn ô 8 và các lệnh dùng client thật. Không cấp bằng SQL, không gọi thẳng engine rèn. Client và Paper thoát mã 0.
+- Chưa kiểm click vật lý, restart Paper với kiếm mới hay vòng lặp kiếm tài nguyên dài hạn. Thưởng hướng dẫn không thay thế loot M4. Chưa duyệt mức thưởng production. RELEASE HOLD.
+
 ## GM–GN · Xem số nguyên liệu còn thiếu trước khi rèn
 
 Dùng `/ashen blacksmith cost wpn_vanguard_greatsword` hoặc nhập `/ashen blacksmith cost ` rồi nhấn Tab. Người chơi có quyền Thợ Rèn xem được số đang có, số cần và phần thiếu. Lệnh đọc vàng và hai số dư cùng lúc theo UUID và đời nhân vật. Kết quả chỉ có giá trị tại thời điểm đọc. Việc chi tiêu vẫn do giao dịch rèn kiểm tra. Mở GUI như cũ bằng `/ashen blacksmith`.

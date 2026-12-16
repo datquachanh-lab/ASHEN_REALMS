@@ -456,13 +456,35 @@ public final class CharacterRepository {
             UUID uuid,
             boolean completed
     ) throws SQLException {
+        return writeTutorial(connection, uuid, completed, 0).completed();
+    }
+
+    public record TrainingResult(boolean completed, boolean awarded, long gold) {
+        public static final TrainingResult REJECTED = new TrainingResult(false, false, 0);
+    }
+
+    /** Only called for a server-confirmed pair of training actions, never by the admin flag. */
+    public TrainingResult finishTraining(Connection connection, UUID uuid, long generation) throws SQLException {
+        if (generation <= 0 || !GenerationFence.enabled(connection) || GenerationFence.expected(uuid) != generation)
+            throw new SQLException("Training requires the captured generation");
+        return writeTutorial(connection, uuid, true, generation);
+    }
+
+    private TrainingResult writeTutorial(Connection connection, UUID uuid, boolean completed,
+                                         long rewardGeneration) throws SQLException {
         if (!connection.getAutoCommit()) throw new SQLException("Tutorial update requires its own transaction");
+        boolean awarded = false;
+        long gold = 0;
         connection.setAutoCommit(false);
         boolean resolved = false;
         try {
             int updated;
             try (PreparedStatement stmt = connection.prepareStatement(
-                    "UPDATE players SET tutorial_completed = ?, updated_at = ? WHERE uuid = ?")) {
+                    "UPDATE players SET tutorial_completed = ?, updated_at = ? WHERE uuid = ?" +
+                    (rewardGeneration == 0 ? "" : " AND tutorial_completed=0 AND player_class IS NULL" +
+                            " AND race IS NOT NULL AND current_floor=1 AND EXISTS (SELECT 1 FROM character_generations g" +
+                            " WHERE g.uuid=players.uuid AND g.generation_id=?)"))) {
+                if (rewardGeneration > 0) stmt.setLong(4, rewardGeneration);
                 stmt.setInt(1, completed ? 1 : 0);
                 stmt.setLong(2, Instant.now().toEpochMilli());
                 stmt.setString(3, uuid.toString());
@@ -481,6 +503,27 @@ public final class CharacterRepository {
                 }
 
                 String updatedQuests = updateQuestArrayJson(existingQuests, "floor_01_tutorial", completed);
+                if (rewardGeneration > 0) {
+                    if (!hasValtheraAccess(connection, uuid)) throw new SQLException("Missing Valthera unlock");
+                    String marker = "valthera_smith_grant_" + rewardGeneration;
+                    String marked = updateQuestArrayJson(updatedQuests, marker, true);
+                    // Compare parsed quest IDs, including escaped JSON. Admin tutorial toggles preserve this marker.
+                    if (updateQuestArrayJson(updatedQuests, marker, false).equals(updatedQuests)) {
+                        var wallet = new MaterialWalletRepository();
+                        gold = Math.addExact(findGold(connection, uuid).orElseThrow(), 150L);
+                        long iron = Math.addExact(wallet.getBalance(connection, uuid, "mat_floor_01"), 4L);
+                        long moss = Math.addExact(wallet.getBalance(connection, uuid, "mat_floor_02"), 2L);
+                        if (creditGold(connection, uuid, 150, Instant.now().toEpochMilli()).orElseThrow() != gold)
+                            throw new SQLException("Training gold mismatch");
+                        wallet.credit(connection, uuid, "mat_floor_01", 4);
+                        wallet.credit(connection, uuid, "mat_floor_02", 2);
+                        if (wallet.getBalance(connection, uuid, "mat_floor_01") != iron
+                                || wallet.getBalance(connection, uuid, "mat_floor_02") != moss)
+                            throw new SQLException("Training materials mismatch");
+                        updatedQuests = marked;
+                        awarded = true;
+                    }
+                }
                 try (PreparedStatement floorStmt = connection.prepareStatement(
                         "UPDATE player_floors SET completed_quests = ? WHERE uuid = ?")) {
                     floorStmt.setString(1, updatedQuests);
@@ -491,7 +534,7 @@ public final class CharacterRepository {
 
             connection.commit();
             resolved = true;
-            return updated > 0;
+            return new TrainingResult(updated > 0, awarded, gold);
         } catch (SQLException | RuntimeException | Error ex) {
             try {
                 connection.rollback();
