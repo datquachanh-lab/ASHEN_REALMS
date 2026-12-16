@@ -10,6 +10,22 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FX · Vào lại sau 1,30 giây làm mất thời hạn hồi
+
+**Tái hiện trên Paper với FT, hồi thụ động chỉ bật trong sandbox.** [Mốc và hash](review/scale-04b/fx.json) · [925 mẫu và các sự kiện](review/scale-04b/fx.tsv). Dùng hai client cache riêng, cùng nhân vật đời 1, chỉ vào phiên 2 sau khi Paper ghi nhận phiên 1 đã rời. Lệnh damage dùng nguồn mob_attack từ golem đứng yên. Đo theo thời gian đơn điệu trên server.
+
+| Tick | Sự kiện | HP | Poise | Cờ |
+|---|---|---|---|---|
+| 864 | Core ghi nhận một đòn, trừ 2,887253 HP và 4 Poise | 544,956747 | 178,058 | Xem mẫu kế tiếp |
+| 872 | Mẫu cuối phiên 1 | 544,956747 | 178,058 | Bật |
+| 890 | Mẫu đầu phiên 2 sau đòn 1,300222 giây | 544,987848 | 178,144127 | Tắt |
+
+Hai lần hồi đầu xuất hiện trước 6 giây cho HP và 4 giây cho Poise của [§3.1](design_workspace/M2_2_GAME_DESIGN_COUNCIL/06_final_specification/08_PROGRESSION_AND_RESOURCE_MODEL.md). Lượng cộng nhỏ khớp nhịp mới. Không thấy cộng dồn cả thời gian vắng mặt. CombatLife.quit xóa trạng thái phiên, PaperSkills.retire loại đồng hồ hồi. Khi publish lại, RecoveryPulses khởi tạo đồng hồ không còn thời hạn cũ. FU cách nhau hơn 19 giây nên không phát hiện được trường hợp này.
+
+**Hướng sửa** · Giữ thời hạn gốc theo UUID và đời nhân vật trong cùng tiến trình. Chỉ chuyển phần thời gian còn lại sau xác minh phiên mới. Không chuyển hiệu ứng, quyền sử dụng, snapshot hoặc tích lũy hồi ngoại tuyến. Phân biệt thoát với chết, đổi đời và đổi thế giới. Chưa xác minh đường dùng Iron Wall rồi vào lại nhanh.
+
+FX đóng sạch Paper và cả hai client. SQLite V4, 6 instance, 5 liên kết, 25 giao dịch và hai Inventory giữ nguyên ngoài cập nhật thời gian và tài nguyên. FV và FW trước đó đều gặp glfw.dll+0x101ab khi đưa client đang chơi ra trước. Chưa thi triển kỹ năng, không có lượt vào thứ hai, Paper dừng mã 0 và đã kiểm lại dữ liệu. Không tính hai lượt đó là bằng chứng gameplay.
+
 ## FU · Đổi giáp ngực và đăng nhập lại trên Paper
 
 **Đạt trong mẫu đo.** Một server Paper 1.21.4 build 232, hai lượt vào nối tiếp từ cache 1.21.4 trên localhost. JAR FT từ `f605737` khớp 458 lớp của bản hồi quy. Bật hồi thụ động riêng cho bản sao. Cùng bộ đo với FS.
