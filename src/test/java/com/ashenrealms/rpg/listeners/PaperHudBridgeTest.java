@@ -279,6 +279,41 @@ class PaperHudBridgeTest extends PaperBridgeHarness {
     }
 
     @Test
+    void panelClearsIdlePoolsOnceAndRestoresLatestHealthWithoutStealingAlerts() {
+        var now = new AtomicLong();
+        var panel = new java.util.concurrent.atomic.AtomicBoolean();
+        var bar = new ActionBarPublisher(new CombatClock(now::get), p -> panel.get());
+        var spy = new PlayerSpy(caster.id(), caster.world(), "floor_01_valthera");
+        Player player = spy.playerProxy();
+        var collector = new HudSnapshotCollector(pools, combatLife, skills);
+        bar.admit(caster);
+        var first = collector.collect(caster, true, "", 0, 0).orElseThrow();
+        bar.publish(player, caster, first, 0);
+        assertTrue(spy.actionBars.getLast().startsWith("HP "));
+        panel.set(true);
+        now.set(200_000_000L);
+        bar.publish(player, caster, first, 4);
+        assertEquals("", spy.actionBars.getLast());
+        now.set(2_000_000_000L);
+        pools.consume(caster.id(), ResourceType.HP, 10);
+        var latest = collector.collect(caster, true, "", 0, now.get()).orElseThrow();
+        assertFalse(bar.publish(player, caster, latest, 40).shouldSend());
+        assertEquals(2, spy.actionBars.size());
+        bar.offerAlert(caster, new HudThrottlePolicy.Alert(3, "BOSS", 2_500_000_000L));
+        now.set(2_200_000_000L);
+        bar.publish(player, caster, latest, 44);
+        assertEquals("BOSS", spy.actionBars.getLast());
+        now.set(2_600_000_000L);
+        bar.publish(player, caster, latest, 52);
+        assertEquals("", spy.actionBars.getLast());
+        panel.set(false);
+        now.set(2_800_000_000L);
+        bar.publish(player, caster, latest, 56);
+        assertEquals(com.ashenrealms.rpg.hud.ActionBarFormatter.format(latest).text(), spy.actionBars.getLast());
+        assertNotEquals(spy.actionBars.getFirst(), spy.actionBars.getLast());
+    }
+
+    @Test
     void actionBarPublisherAvoidsComponentAllocationsWhenUnchangedOrThrottled() {
         var nowNanos = new AtomicLong(0L);
         CombatClock fakeClock = new CombatClock(nowNanos::get);

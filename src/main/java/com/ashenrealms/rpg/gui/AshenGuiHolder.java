@@ -31,6 +31,13 @@ public final class AshenGuiHolder implements InventoryHolder {
         this.styled = styled;
     }
 
+    /** Only inspect the open view for players who actually loaded a covering pack. */
+    public static boolean hasOpenPanel(Player player) {
+        if (!RoyalUi.panel(player)) return false;
+        return player.getOpenInventory().getTopInventory().getHolder(false) instanceof AshenGuiHolder menu
+                && coversInventory(menu.guiType, menu.styled, true);
+    }
+
     public boolean coversInventory(Player player) {
         return coversInventory(guiType, styled, RoyalUi.panel(player));
     }

@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IS · Ẩn dòng tài nguyên phía sau bảng lớn
+
+[Ảnh IQ](review/scale-04b/iq/client/smith.png) cho thấy chữ HP và Poise thừa ở hai bên Lò Rèn. Với pack Panel hoặc Compact đã nạp và bảng Hồ sơ hoặc Lò Rèn đang che túi, Core dùng cùng quy tắc hiển thị như khi đọc chat. Chỉ xóa dòng tài nguyên lúc nghỉ. Vẫn ưu tiên cảnh báo, trạng thái chiến đấu, khiên, hồi chiêu và hiệu ứng. Khi đóng bảng, HUD lấy dữ liệu mới nhất theo nhịp cập nhật hiện có. Không đổi thanh nhanh Vanilla, hướng dẫn di chuyển hay số dư.
+
+[Kiểm thử offline](review/scale-04b/is.json) đạt 28/28 tập trung, 1.412/1.412 hồi quy. Đối chiếu 480 lớp trong JAR. Plugin Panel qua kiểm tra 9, 27 và 54 ô. Ca mới kiểm tra bộ phát HUD với trạng thái mở bảng được truyền vào. Chưa đo thời gian chuyển cảnh trên client hoặc xác nhận trực tiếp việc che chữ. Paper và Minecraft IS NOT_RUN. RELEASE HOLD.
+
 ## IR · Đăng nhập lại và tháo Ashen Sentinel Helmet T1 · PASS trong mẫu QARanger
 
 Khởi động Paper trên bản sao dữ liệu đã lưu ở IQ. Hash DB, playerdata và hai plugin khớp [bằng chứng IQ](review/scale-04b/iq/client/result.json). Một client 1.21.4 từ cache, một lần đăng nhập. Không dùng lại lệnh trang bị, không rèn mới.

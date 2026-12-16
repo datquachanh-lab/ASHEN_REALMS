@@ -1,6 +1,6 @@
 # AshenPanelView · Thử nghiệm riêng cho Paper 1.21.4 build 232
 
-Phạm vi là Hồ sơ và Lò Rèn khi AshenGuiHolder xác nhận bảng đang che lưới với pack Panel. Không nhúng plugin vào Core. Chỉ dùng bản sao localhost với AshenRPG IF, IJ hoặc IP với bản plugin tương ứng và không có plugin bên thứ ba thay synchronizer. Không áp dụng cho production.
+Phạm vi là Hồ sơ và Lò Rèn khi AshenGuiHolder xác nhận bảng đang che lưới với pack Panel. Không nhúng plugin vào Core. Chỉ dùng bản sao localhost với AshenRPG IF, IJ, IP hoặc IS với bản plugin tương ứng và không có plugin bên thứ ba thay synchronizer. Không áp dụng cho production.
 
 ## Kiểm tra offline
 

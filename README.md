@@ -2,6 +2,8 @@
 
 > [IJ · Hồ sơ tên dài](SCALE_04B_PROGRESS.md) · [Ảnh offline](review/scale-04b/ij-name.png) · [Compact](ui/royal/README.md) · RELEASE HOLD
 
+> [IS · Ẩn dòng tài nguyên sau bảng lớn](SCALE_04B_PROGRESS.md) · [1.412/1.412 offline](review/scale-04b/is.json) · Client NOT_RUN · RELEASE HOLD
+
 > [IR · Đăng nhập lại và tháo mũ T1](SCALE_04B_PROGRESS.md) · [Ảnh và đối soát](review/scale-04b/ir/) · PASS trong mẫu QARanger · RELEASE HOLD
 
 > [IQ · Hồ sơ, Lò Rèn và mũ T1 trên Minecraft](SCALE_04B_PROGRESS.md) · [Ảnh và bằng chứng](review/scale-04b/iq/client/) · PARTIAL · RELEASE HOLD

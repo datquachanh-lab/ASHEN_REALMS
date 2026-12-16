@@ -44,6 +44,7 @@ public final class ActionBarPublisher implements AutoCloseable {
         }
     }
 
+    private final java.util.function.Predicate<Player> panelOpen;
     private final CombatClock clock;
     private final Map<UUID, Entry> entries = new HashMap<>();
     private boolean open = true;
@@ -57,6 +58,11 @@ public final class ActionBarPublisher implements AutoCloseable {
     private long alerts;
 
     public ActionBarPublisher(CombatClock clock) {
+        this(clock, com.ashenrealms.rpg.gui.AshenGuiHolder::hasOpenPanel);
+    }
+
+    ActionBarPublisher(CombatClock clock, java.util.function.Predicate<Player> panelOpen) {
+        this.panelOpen = Objects.requireNonNull(panelOpen);
         this.clock = Objects.requireNonNull(clock, "clock must not be null");
     }
 
@@ -124,7 +130,7 @@ public final class ActionBarPublisher implements AutoCloseable {
         }
 
         if (entry.reading && entry.readUntil - clock.monotonicNanos() <= 0) entry.reading = false;
-        HudRenderedKey key = ActionBarFormatter.format(snapshot, entry.reading);
+        HudRenderedKey key = ActionBarFormatter.format(snapshot, entry.reading || panelOpen.test(player));
         ActionBarDecision decision = entry.policy.evaluate(life, tick, key);
         if (!decision.shouldSend()) {
             if (decision.reason() == ActionBarDecision.Reason.SKIPPED_UNCHANGED) {
