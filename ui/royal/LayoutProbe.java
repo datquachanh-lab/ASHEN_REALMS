@@ -72,13 +72,13 @@ public class LayoutProbe {
         g.dispose();
         return result;
     }
-    static void verifySlots(BufferedImage img,int page) {
+    static void verifySlots(BufferedImage img,int page,boolean journal) {
         for(int slot=0;slot<(page<3?27:54);slot++){
             boolean clickable=switch(page){
                 case 0 -> slot>=10&&slot<=16;
                 case 1 -> slot==11||slot==15;
                 case 2 -> slot>=10&&slot<=16&&slot%2==0;
-                case 3 -> slot==13||slot>=19&&slot<=25||slot==39||slot==41;
+                case 3 -> slot==(journal?4:13)||slot>=19&&slot<=25||slot==39||slot==41;
                 case 4 -> slot<=5||slot==7||slot==40||slot>=10&&slot<=34&&slot%9>=1&&slot%9<=7;
                 default -> false;
             };
@@ -95,7 +95,7 @@ public class LayoutProbe {
         Path out=Files.createDirectories(Path.of(args[1]));
         for(int i=0;i<5;i++){
             var mask=probe.render(RoyalUi.page(i),i<3?102:156);
-            verifySlots(mask,i);
+            verifySlots(mask,i,args.length>2 && args[2].equals("journal"));
             ImageIO.write(mask,"png",out.resolve("page"+i+".png").toFile());
         }
         var sheet=new BufferedImage(7*176,520,BufferedImage.TYPE_INT_RGB);

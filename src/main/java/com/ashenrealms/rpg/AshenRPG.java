@@ -384,6 +384,7 @@ public final class AshenRPG extends JavaPlugin {
         );
         pluginManager.registerEvents(weapons, this);
         pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi(), this);
+        pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi.Offers(this), this);
         pluginManager.registerEvents(new GuiListener(characterManager, guiManager), this);
         if (blacksmithGui != null) {
             pluginManager.registerEvents(new BlacksmithMenuListener(blacksmithGui), this);

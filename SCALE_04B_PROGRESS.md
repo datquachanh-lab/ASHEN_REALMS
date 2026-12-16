@@ -2,6 +2,24 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HV · Kiểm tra giao diện trong Minecraft 1.21.4
+
+Ngày 16/12/2026, một client QARanger dùng lại qua ba phiên Paper 232 localhost, Java 21. Ảnh F2 dưới đây thuộc phiên cuối, 960 × 600, GUI Scale 2. [Hash từng phiên, pack và ảnh](review/scale-04b/hv.json).
+
+| Mục | Quan sát trực tiếp |
+|---|---|
+| [Hồ sơ](review/scale-04b/hv-profile.png) | Ranger cấp 1, chân dung Seraphim nam V5, HP 238/238, MP 75/90, STA 85/143, Poise 59/59 và hai bảng chỉ số. |
+| [Kỹ năng](review/scale-04b/hv-skills.png) | Sách đã chuyển lên hàng đầu, đọc được đủ số 1–7. Thanh nhanh có bảy biểu tượng riêng. |
+| [Lò Rèn](review/scale-04b/hv-smith.png) và [Rune](review/scale-04b/hv-runes.png) | 18 mẫu trang bị, mở được thẻ Rune với sáu biểu tượng. Không thực hiện giao dịch. |
+| [Celestial Blessing](review/scale-04b/hv-blessing.png) | MP 75 → 60, khiên tạm +19, hồi chiêu 30 giây. |
+| [Rapid Volley](review/scale-04b/hv-volley.png) | STA 85 → 63, thấy hạt xanh khi thi triển. Không đo sát thương hay hiệu ứng trúng mục tiêu. |
+
+**Hai lỗi đã xử lý.** HU có pack trong cache và thanh nhanh đổi hình nhưng menu vẫn cơ bản. Chưa xác minh thời điểm mất tín hiệu tải. HU2 gửi pack sau khi vào game, cả ba menu hiện hình nhưng sách che số 4. HV dùng [Journal](ui/royal/README.md) và chuyển đồng thời ô sách cùng vùng trong suốt.
+
+**Kiểm tra cuối.** Maven offline 48/48 ca tập trung, 1.382/1.382 hồi quy. Hai pack qua kiểm tra bố cục ngoại tuyến. Client nhận đúng từng byte của Journal. Paper tắt mã 0, SQLite integrity_check OK, 6 dòng item_instances và 25 dòng item_tx_ledger giữ nguyên. Hash DB nguồn và ba playerdata nguồn đều khớp.
+
+**Giới hạn.** Chỉ kiểm một chân dung trong game. R4 tắt nên ngoài thế giới vẫn là Steve. Chưa kiểm trực tiếp các lớp khác, mọi hiệu ứng, GUI scale khác, từ chối pack hoặc tải lỗi trên HV. RELEASE HOLD.
+
 ## HT · Thời điểm trúng đòn trong bản xem trước
 
 [Ảnh Thiên thạch](ui/royal/draw/demo-ht-contact.png) · [62 lượt đo](review/scale-04b/ht.json) · [Mở bản xem trước sau khi tải](ui/royal/Preview.html)

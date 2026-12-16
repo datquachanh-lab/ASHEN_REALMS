@@ -151,7 +151,7 @@ final class PlayerJournal {
         Inventory inv = page(AshenGuiHolder.GuiType.SKILLS, "Sổ kỹ năng", RoyalUi.ready(player) ? RoyalUi.page(3) : null);
         String race = d.hasRace() ? d.getRace().getId() : null;
         String role = d.hasPlayerClass() ? d.getPlayerClass().getId() : null;
-        card(inv, 13, ENCHANTED_BOOK, role == null ? "Chưa chọn lớp" : d.getPlayerClass().getDisplayName(),
+        card(inv, RoyalUi.bookSlot(player), ENCHANTED_BOOK, role == null ? "Chưa chọn lớp" : d.getPlayerClass().getDisplayName(),
                 race == null ? "Chưa chọn tộc" : d.getRace().getDisplayName(), "Ô 1 • Đánh thường   |   Ô 6 • Chủng tộc",
                 "Ô 2–5 • Kỹ năng lớp   |   Ô 7 • Tuyệt kỹ");
         for (int i = 1; i <= 7; i++) card(inv, 18+i, GRAY_DYE, "Ô " + i, i == 6 ? "/ashen race" : "/ashen class");

@@ -4,6 +4,37 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RoyalUiTest {
+    @Test void journalLayoutRequiresItsOwnSuccessfulLoad() {
+        var packs=new RoyalUi.Packs<Object>();
+        Object session=new Object();
+        var loaded=org.bukkit.event.player.PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED;
+        packs.update(session,RoyalUi.FORGE_PACK,loaded,true);
+        assertFalse(packs.journal(session));
+        packs.update(session,RoyalUi.JOURNAL_PACK,loaded,true);
+        assertTrue(packs.journal(session));
+        assertTrue(packs.forge(session));
+        assertFalse(packs.ready(new Object()));
+        assertTrue(packs.update(session,RoyalUi.JOURNAL_PACK,
+                org.bukkit.event.player.PlayerResourcePackStatusEvent.Status.DISCARDED,true));
+        assertFalse(packs.journal(session));
+        assertTrue(packs.forge(session));
+        packs.reset(session);
+        assertFalse(packs.ready(session));
+    }
+    @Test void optionalOfferNeverCompetesWithExistingPackOrR4() {
+        var local="http://127.0.0.1:25871/AshenRoyalForge.zip";
+        assertTrue(RoyalUi.offer(local,false,false));
+        assertTrue(RoyalUi.offer("https://example.org/royal.zip",false,false));
+        assertFalse(RoyalUi.offer(local,true,false));
+        assertFalse(RoyalUi.offer(local,false,true));
+        assertEquals(20,java.util.HexFormat.of().parseHex(RoyalUi.JOURNAL_SHA1).length);
+    }
+    @Test void absentOrInvalidSourceKeepsBasicMenu() {
+        assertFalse(RoyalUi.offer(null,false,false));
+        for (var url:java.util.List.of("", " ", "http://example.org/x", "file:///a", "https://bad host/",
+                "http://127.0.0.1.example.org/x", "https://user@example.org/x", "https://example.org/#x"))
+            assertFalse(RoyalUi.offer(url,false,false),url);
+    }
     @Test void overlayTilesReturnToTheirColumnWithoutCumulativeDrift() {
         for(int page=0;page<6;page++) {
             String s=((net.kyori.adventure.text.TextComponent)RoyalUi.page(page)).content();

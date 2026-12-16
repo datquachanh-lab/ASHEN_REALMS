@@ -11,6 +11,21 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## HV · Journal cho Minecraft 1.21.4
+
+[Ảnh thật và phạm vi kiểm chứng](../../SCALE_04B_PROGRESS.md) · [AshenRoyalJournal.zip](AshenRoyalJournal.zip)
+
+Mặc định không gửi pack. Sandbox HV phục vụ ZIP qua HTTP cục bộ, để trống `resource-pack=`, đặt `require-resource-pack=false`, tắt `r4-local.enabled` và dùng cấu hình AshenRPG sau.
+
+```yaml
+royal-ui:
+  journal-url: "http://127.0.0.1:25871/AshenRoyalJournal.zip"
+```
+
+Địa chỉ này chỉ dùng khi client cùng máy. Plugin nhận HTTPS hoặc HTTP tại 127.0.0.1, bỏ qua nếu server đã có pack hoặc bật R4 local. Plugin đề nghị tải ở tick tiếp theo sau join và chỉ chuyển menu sau SUCCESSFULLY_LOADED của pack đã nhận diện. Bỏ khóa journal-url để ngừng đề nghị ở phiên mới.
+
+Journal dùng SHA-1 `af41e5277075ecf6c105fdcd4125456d880c9d30`. Script build_journal.py tạo bản riêng từ Forge, thay bốn mảnh nền. Ô sách Journal là 4, Forge vẫn là 13 (đếm từ 0). Với Journal truyền thêm đối số thứ ba `journal` cho LayoutProbe. Các mốc dưới đây mô tả những phiên bản trước.
+
 ## HT · Xem từng lần trúng
 
 Chọn **Arcanist → Thiên thạch → Trúng · 34** để dừng ở 1,70 giây. Dùng thanh kéo để xem trước và sau mốc. Đổi sang **Không có mục tiêu** để so sánh. Với năm tên của Ranger, chọn mốc **5 đòn · 6**. Mở đầu và chớp trúng được phát riêng. Chọn tốc độ ×1 hoặc ×0,5. Khi hệ thống yêu cầu giảm chuyển động, bấm Phát tiếp để bắt đầu.
