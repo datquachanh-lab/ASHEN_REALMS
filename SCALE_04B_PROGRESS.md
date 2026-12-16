@@ -6,6 +6,12 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KQ · M3 · Đối chiếu JAR và ba pack
+
+[Kiểm chứng](review/scale-04b/kq/README.md) · [Kết quả tĩnh](review/scale-04b/kq/verification.json) · [Đăng nhập lại](review/scale-04b/kq/rejoin.json)
+
+Đối chiếu 3.528 đầu vào từ JAR KP với 1.764 mẫu trong Sentinel. Giữ nguyên ba nhánh hình kỹ năng dùng chung vật liệu và đường dự phòng Vanilla. Phiên đăng nhập lại sau nâng bậc kết thúc trước khi xác nhận pack. Bảy bảng SQLite và chín vật phẩm khớp sau shutdown. Kiểm hình ảnh client nhận Sentinel vẫn NOT_RUN, RC-19B mở. RELEASE HOLD.
+
 ## KP · M3 · Sentinel trong Lò Rèn và túi đồ
 
 [Phạm vi và hướng dẫn](review/scale-04b/kp/README.md) · [Thử nghiệm offline](review/scale-04b/kp/tests.json) · [Đăng nhập](review/scale-04b/kp/result.json) · [Nâng bậc](review/scale-04b/kp/upgrade.json) · [Pack tùy chọn](ui/royal/AshenRoyalSentinel.zip)
