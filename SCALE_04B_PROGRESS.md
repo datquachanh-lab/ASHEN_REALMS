@@ -2,6 +2,26 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IE · Rèn mũ T1 qua giao diện trên Paper
+
+**Rèn và giao đạt trong mẫu · Tooltip vật thật FAIL · Mặc và cộng chỉ số chưa xác minh · RELEASE HOLD**
+
+[Chi phí](review/scale-04b/ie-confirm.png) · [Đã giao](review/scale-04b/ie-delivered.png) · [Tooltip lộ trên bảng](review/scale-04b/ie-hover.png) · [Hash và giao dịch](review/scale-04b/ie.json)
+
+Cùng JAR ID, Guide, Minecraft 1.21.4 và Paper localhost. Bản sao mới, QARanger đời 1. Nhấn đe một lần cho Ashen Sentinel Helmet. Log có một dispatch, cùng mã giao dịch cho delivery và COMMITTED_DELIVERED. SQLite sau shutdown mã 0 kiểm tra toàn vẹn đạt.
+
+| Đối chiếu | Trước | Sau |
+|---|---|---|
+| Vàng | 150 | 50 |
+| Ashen Iron Shard / Mossy Stone Core | 4 / 2 | 2 / 0 |
+| Instance / giao dịch của QARanger | 0 / 0 | 1 / 1 DELIVERED |
+| Túi lưu trong playerdata | Trống | 1 mũ sắt, ô 8 |
+| Trang bị RPG đã mặc | Trống | Trống |
+
+PDC live qua console và NBT sau khi tắt cùng instance với payload và hàng vật phẩm, đúng chủ. Bản lưu xác nhận generation 1, revision 0. DB ghi T1, 120/120. Các hàng của chủ khác trong item_instances, player_equipment, material_balances và item_tx_ledger giữ nguyên. DB và playerdata nguồn giữ nguyên hash.
+
+Ở vị trí ô 8 sau khi giao, tooltip mũ hiện trên phần hướng dẫn mặc dù lưới được che. Không đặt cờ ẩn trên vật thật. Client QARanger ngắt trước khi hoàn tất thao tác đội, chưa xác định nguyên nhân. Không dùng cửa sổ khác thay thế. Lần thử tiếp theo cần dùng bản sao trạng thái IE sau tắt, không rèn lại. Chưa có bằng chứng bonus, reconnect hoặc giao đúng một lần ngoài mẫu này.
+
 ## ID · Hướng dẫn khi chưa trang bị
 
 **Đạt phần hiển thị trên QARanger · RELEASE HOLD** · [Guide](ui/royal/README.md) · [Màn hình Rèn](review/scale-04b/id-craft.png) · [Hướng dẫn trang bị](review/scale-04b/id-help.png)
