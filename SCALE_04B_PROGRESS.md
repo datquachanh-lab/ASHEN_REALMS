@@ -2,6 +2,22 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IM · Mũ đã đăng ký nằm trong túi khi tải lại dữ liệu
+
+**Offline đạt trong mô hình vị trí tổng hợp · Paper NOT_RUN · RELEASE HOLD** · [Phép đo](review/scale-04b/im/BagProbe.java) · [Số liệu](review/scale-04b/im/result.json)
+
+Ba lần mở độc lập cùng bản sao SQLite V4 của IG với Core IJ. Mỗi lần loadFromDatabase đều tìm thấy HELMET. Với vị trí ô 8, wornJoinPlan từ chối bằng lỗi đúng điều kiện, armorPlan nhận diện đúng mũ và không yêu cầu tăng revision. Với vị trí đội, wornJoinPlan khớp mà không cần CAS. Dữ liệu 16 bảng và SHA-256 DB giữ nguyên.
+
+| Vị trí giả định | VIT | DEF | HP hiện tại | Trần HP |
+|---|---:|---:|---:|---:|
+| Ô 8 | 10 | 10 | 237,5 | 237,5 |
+| Đang đội | 13 | 15 | 237,5 | 266 |
+| Ô 8 sau mở lại | 10 | 10 | 237,5 | 237,5 |
+
+BagProbe tự gọi unequip trong RAM ở nhánh túi theo điều kiện của PaperWeapons.reconcileArmor. Phép đo xác nhận hành vi Core sau quyết định này. Chưa chứng minh listener thực sự nhận đúng slot, trạng thái GUI hoặc thời điểm cộng và gỡ chỉ số trên client.
+
+Tái lập trong thư mục mới với bản sao fixture.db sau IG và config tương ứng. Dùng JDK 21, JAR IJ đứng đầu classpath trước thư viện Surefire, truyền năm đối số như ArmorProbe của IG. Không dùng dữ liệu thật.
+
 ## IK · Nhận Compact trên localhost
 
 **PARTIAL · RELEASE HOLD** · [Hash và nhật ký chọn lọc](review/scale-04b/ik.json)
