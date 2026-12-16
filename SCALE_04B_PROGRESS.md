@@ -2,6 +2,19 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IX · Hai đại kiếm đã lưu
+
+[Bảng xem trước](review/scale-04b/ix/preview.html) · [Kết quả và SHA-256](review/scale-04b/ix/result.json) · [Công cụ kiểm tra](review/scale-04b/ix/SavedProbe.java)
+
+Paper 1.21.4 đã đọc bản sao playerdata và SQLite chỉ đọc của SCALE-04A.12. Cả hai nhãn cũ hai dòng đã chuyển thành bảng bảy dòng trong bộ nhớ, giữ nguyên dữ liệu tùy chỉnh sau khi tuần tự hóa và đọc lại. Lần gọi cập nhật tiếp theo không yêu cầu ghi thêm.
+
+| Ô trên thanh nhanh | Bậc | Revision | Sức mạnh | STR | VIT | Độ bền RPG |
+|---|---|---|---|---|---|---|
+| 8 | T2 | 1 | 20,7 | +6,9 | +3,45 | 140/140 |
+| 9 | T3 | 3 | 23,76 | +7,92 | +3,96 | 130/140 |
+
+Hai tệp sao chép vẫn khớp SHA-256 với nguồn sau khi dừng. Không đăng nhập, không cấp vật phẩm. Chưa kiểm tra sự kiện đăng nhập cập nhật nhãn hay ảnh rê chuột trên client. RELEASE HOLD.
+
 ## IW · Bảng chỉ số khi trỏ vào vũ khí
 
 [So sánh T1–T3 trong HTML](review/scale-04b/iw/preview.html) dùng nội dung từ Paper. Vũ khí rèn mới, món đang dùng ở Lò Rèn và vũ khí cũ đủ bằng chứng có loại, lớp, bậc, độ hiếm, sức mạnh, chỉ số gốc, độ bền RPG, số rune trên ô đã mở, ô hỏng và lệnh trang bị hoặc cảnh báo hỏng. Xem trong túi hoặc thanh nhanh khi mở túi. Không cần font riêng. Không cộng rune hay bộ vào chỉ số gốc. Nhãn là dữ liệu hiển thị tại lần xác minh gần nhất.

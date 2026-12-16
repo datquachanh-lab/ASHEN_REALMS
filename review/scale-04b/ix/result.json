@@ -1,0 +1,23 @@
+{
+  "core_commit": "052a437",
+  "scope": "Paper 1.21.4, copied SCALE-04A.12 NBT + immutable SQLite, unregistered inventory, 0 logins",
+  "sha256": {
+    "SavedProbe.java": "3823A5B62C4F3C2362CBA08E9036AC2197B00F52FA2AE1DB9B4FDC5A7AE3728E",
+    "AshenRPG.jar": "5E0C9F030707B02DDCC3DA2F7C73211F191C8EB44628BA25883D228E8EBD07E2",
+    "latest.log": "49BFAF32D8E6AC3308C2D91D58D6E0985DA17AF95F7213D7C7484756A35C4527",
+    "saved.dat": "4386CBC50C27F1C77AAD455AB34790921B364D2B2ED88A3488F22304A6142C6F",
+    "saved.db": "E59EFDEE6A283B944173C7226D976A2B43317AB9A185DB86FBC02A691B26CAF9",
+    "SavedProbe.jar": "6836DA73639A204DB32459EDEAD4990DA4B82A90D65F41B0091FC27266587317",
+    "paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC"
+  },
+  "original_matches_copy": true,
+  "sandbox_db_and_playerdata_unchanged": true,
+  "events": [
+    "[21:33:43] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25719",
+    "[21:33:45] [Server thread/INFO]: [SavedProbe] IX slot=7 rev=1 [Tier: T2 | Rarity: COMMON, ◆ Greatsword • Dành cho Vanguard, Sức mạnh vũ khí: 20,7, Gốc: STR +6,9 • VIT +3,45, Độ bền RPG: 140/140, Rune: 0/0 • Ô hỏng: 0, Cầm tay chính • /ashen equip]",
+    "[21:33:45] [Server thread/INFO]: [SavedProbe] IX slot=8 rev=3 [Tier: T3 | Rarity: COMMON, ◆ Greatsword • Dành cho Vanguard, Sức mạnh vũ khí: 23,76, Gốc: STR +7,92 • VIT +3,96, Độ bền RPG: 130/140, Rune: 0/0 • Ô hỏng: 0, Cầm tay chính • /ashen equip]",
+    "[21:33:45] [Server thread/INFO]: [SavedProbe] IX PASS"
+  ],
+  "client_hover": "NOT_RUN",
+  "notes": "First harness compile used an unavailable API constant. Corrected harness uses NMS CUSTOM_DATA. Offline DNS blocked public key retrieval. No live join, delivery or combat assertion."
+}
