@@ -2,6 +2,8 @@
 <title>Ashen Realms · Sổ tay săn nguyên liệu</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#433246,#14141f 55%);font:16px/1.55 'Segoe UI',sans-serif;color:#49352d}main{max-width:1160px;margin:auto;padding:30px 18px}header{color:#ffe4aa;text-align:center}small{letter-spacing:.15em;font-weight:bold}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;margin:12px 0}h1{font-size:clamp(27px,5vw,46px)}h2{font-size:26px}nav,.row,.tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav{justify-content:center;margin:25px auto 16px}button,select,input{font:inherit;color:inherit;background:#ffedc8;padding:8px 12px;border:1px solid #986735;border-radius:5px;max-width:100%}button{background:#322528;color:#f6d8a1;cursor:pointer}button[aria-pressed=true]{background:#ffd890;color:#342424;box-shadow:0 0 0 2px #a87534}section{background:linear-gradient(120deg,#ffedc8,#f3d6a5);border:4px double #aa6b2a;border-radius:10px;padding:20px;margin:14px 0;box-shadow:0 5px 22px #0004}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}article{padding:14px;border:1px solid #bd915b;background:#fffbef50;border-radius:6px}p{margin:7px 0}img{width:60px;height:60px;image-rendering:pixelated;background:#252337;border:2px solid #bc843d;border-radius:6px;padding:4px}strong{color:#8a391d}label{display:grid;gap:5px;font-weight:bold}.tools{gap:16px}input{width:115px}.well{background:#30262a;color:#ffedc9;padding:16px;border-radius:6px;margin-top:15px}.well strong{color:#ffcd69;font-size:21px}footer{color:#ebd2b0}details{margin-top:12px}summary{cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #b89466;text-align:left}.scroll{overflow:auto}select{font-weight:400}hr{border:0;border-top:1px solid #bd915b;margin:16px 0}
+label,select,.tools>*{min-width:0;max-width:100%}
+@media(max-width:480px){main{padding:18px 8px}section{padding:12px}.tools label:first-child{width:100%}h2{font-size:22px}select{padding-inline:5px}.well{padding:10px}}
 </style>
 <main><header><small>ASHEN REALMS　✦　M3　·　ĐỀ XUẤT</small><h1>Sổ tay săn nguyên liệu</h1>Chọn một tầng để xem nguồn nguyên liệu, công thức rèn và đá nâng cấp.</header>
 <nav id="nav"></nav><section id="hunt"></section>
@@ -57,7 +59,7 @@ function stone(){
  (m?'<strong>'+fmt(y.count)+' đá kỳ vọng</strong> · Xác suất không nhận viên nào '+fmt(100*y.zero)+'%':'Chưa chốt chênh lệch cấp này')+'</div></div>'+
  '<p>Một lần nâng dùng '+e.cost+' đá và '+fmt(e.gold)+' vàng. Tỷ lệ thành công '+fmt(100*e.p)+'%. Bảo đảm ở lần '+e.cap+' nếu trượt liên tiếp.</p>'+
  '<p>Để lên một bậc từ đầu, trung bình '+fmt(e.tries)+' lần nâng, '+fmt(e.avg)+' đá và '+fmt(e.tries*e.gold)+' vàng. Trường hợp trượt đến bảo hiểm cần '+e.cap*e.cost+' đá.</p>'+
- (current===6?'<p>Đá T6 vẫn dùng cho bước cuối. Đá T7 chỉ có công thức ghép 5:1 và chưa có đích nâng tiếp, nên chưa đưa vào bảng rơi.</p>':'');
+ (current===6?'<div class="row">'+img('stone_t7')+'<div><b>Đá T7 · Chỉ ghép, không rơi</b><p>Giữ đá T6 để nâng trang bị lên T7. Ghép 5 đá T6 thành 1 đá T7 chưa giúp nâng thêm bậc vì hiện chưa có T8.</p></div></div>':'');
 }
 function select(i){
  if(current!==i)$('stocka').value=$('stockb').value='0';
