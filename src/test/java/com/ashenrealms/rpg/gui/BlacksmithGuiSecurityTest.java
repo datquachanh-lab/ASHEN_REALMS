@@ -149,6 +149,38 @@ class BlacksmithGuiSecurityTest {
     }
 
     @Test
+    void setThresholdsFollowEffectivePiecesEvenWithMaxTierWeapon() {
+        eqManager.equip(character, EquipmentSlot.WEAPON, sword.withTier(Tier.T7));
+        assertTrue(BlacksmithGui.setPreview(character, eqManager).isEmpty());
+        int count = 0;
+        for (var id : java.util.List.of("armor_ashen_helmet", "armor_ashen_chestplate", "armor_ashen_leggings",
+                "armor_ashen_boots", "acc_ashen_ring", "acc_ashen_amulet")) {
+            var template = eqManager.getRegistry().requireTemplate(id);
+            var piece = ItemInstance.createNew(UUID.randomUUID(), playerUuid, template, Rarity.COMMON);
+            eqManager.equip(character, template.slot(), piece);
+            var lines = BlacksmithGui.setPreview(character, eqManager);
+            assertEquals("Ashen Sentinel Set • " + (++count) + "/6", lines.getFirst());
+            for (int n : java.util.List.of(2, 4, 6))
+                assertTrue(lines.get(n / 2).startsWith(n + " món " + (count >= n ? "đang dùng" : "chưa đủ")));
+            assertTrue(lines.get(1).contains("DEF +8"));
+            assertTrue(lines.get(2).contains("STR +6"));
+            assertTrue(lines.get(3).contains("VIT +12"));
+        }
+    }
+
+    @Test
+    void brokenPieceCannotActivateSetPreview() {
+        eqManager.equip(character, EquipmentSlot.CHESTPLATE, t1Chest);
+        var helm = ItemInstance.createNew(UUID.randomUUID(), playerUuid,
+                eqManager.getRegistry().requireTemplate("armor_ashen_helmet"), Rarity.COMMON);
+        eqManager.equip(character, EquipmentSlot.HELMET, helm);
+        eqManager.syncUpdatedItemInLoadout(playerUuid, helm.withDurability(helm.durability().withDamage(120)));
+        var lines = BlacksmithGui.setPreview(character, eqManager);
+        assertTrue(lines.getFirst().endsWith("1/6"));
+        assertTrue(lines.get(1).startsWith("2 món chưa đủ"));
+    }
+
+    @Test
     void weaponDeltaMatchesRealReplacementAndPreservesCache() {
         eqManager.equip(character, EquipmentSlot.WEAPON, sword);
         CharacterStats base = statManager.recalculate(character, 1L);

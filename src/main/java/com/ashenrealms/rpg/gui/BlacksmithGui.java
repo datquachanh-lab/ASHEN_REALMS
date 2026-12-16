@@ -1198,7 +1198,38 @@ public final class BlacksmithGui {
     private List<String> previewLines(UUID uuid, SessionState state) {
         ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
         if (selected == null) return selectionHint(uuid, false);
-        return compareTier(characterManager.getCached(uuid).orElse(null), selected, equipmentManager, statManager);
+        var character = characterManager.getCached(uuid).orElse(null);
+        var lines = new ArrayList<>(compareTier(character, selected, equipmentManager, statManager));
+        if (character != null) lines.addAll(setPreview(character, equipmentManager));
+        return List.copyOf(lines);
+    }
+
+    static List<String> setPreview(CharacterData character, EquipmentManager equipment) {
+        var registry = equipment.getRegistry();
+        var counts = new java.util.TreeMap<String, Integer>();
+        var current = equipment.getEffectiveLoadout(character.getUuid());
+        for (var item : current.equippedItems()) {
+            if (item.isBroken() || !item.isOwnedBy(character.getUuid()) || item.generation() != character.generation()) continue;
+            registry.findTemplate(item.templateId()).map(ItemTemplate::setId)
+                    .ifPresent(id -> counts.merge(id, 1, Integer::sum));
+        }
+        var lines = new ArrayList<String>();
+        counts.forEach((id, count) -> registry.findSet(id).ifPresent(set -> {
+            lines.add(set.displayName() + " • " + count + "/" + set.pieceTemplateIds().size());
+            for (int threshold : List.of(2, 4, 6)) {
+                var values = switch (threshold) {
+                    case 2 -> set.bonus2();
+                    case 4 -> set.bonus4();
+                    default -> set.bonus6();
+                };
+                if (values.isEmpty()) continue;
+                var labels = new java.util.StringJoiner("  ");
+                values.forEach((stat, value) -> labels.add(stat.name() + " " + (value > 0 ? "+" : "")
+                        + java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString()));
+                lines.add(threshold + " món " + (count >= threshold ? "đang dùng" : "chưa đủ") + " • " + labels);
+            }
+        }));
+        return List.copyOf(lines);
     }
 
     static List<String> compareTier(CharacterData character, ItemInstance item, EquipmentManager equipment, StatManager stats) {

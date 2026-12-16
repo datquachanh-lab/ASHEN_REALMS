@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## JQ · M3 · RC-13 · Thưởng bộ trong Xem chỉ số
+
+[Bảng chỉ số Paper và kết quả kiểm thử](review/scale-04b/jq/result.json). Thưởng hiện hành lấy từ trang bị có hiệu lực, loại món hỏng, sai chủ hoặc sai đời. Mỗi dòng ghi riêng phần cộng thêm của mốc đó. Không sửa cân bằng.
+
+- Offline 155/155 tập trung, 1.467/1.467 hồi quy, giữ 1.465 ca trước. Hai ca mới kiểm từng mốc với kiếm T7 và loại mũ hỏng. Đã sửa lỗi tham chiếu biến cục bộ ở lần biên dịch test đầu. 485 lớp khớp JAR.
+- Paper 232, protocol 769 trên localhost. Đại kiếm T3, Sentinel 4/6. Mốc 2 cộng VIT 4 và DEF 8, mốc 4 cộng STR 6 và RES 6. Mốc 6 ghi chưa đủ. Cả sáu instance giữ nguyên ô, chủ, đời và revision. Không phát sinh giao dịch, server thoát mã 0.
+- RC-13 PARTIAL. Còn thiếu mẫu T7 trên client đồ họa với rune và phụ kiện thực tế. Không suy ra RC-16 từ tooltip.
+
 ## JP · M3 · RC-14 · Bảo vệ túi đồ tại Lò Rèn
 
 [Biên bản Paper và mã băm](review/scale-04b/jp/result.json) · [Fixture con trỏ](review/scale-04b/jp/GuardQA.java). Paper 232 từ chối Shift, phím số và nhấp đúp tại ô 40. Nhấp đúp có action NOTHING. Kéo bị từ chối tại ô 55–56, ô 40 đã có đồ nên không xuất hiện trong sự kiện kéo. Bốn đá cuội vẫn trên con trỏ ở tick sau, sau đóng menu lưu đúng bốn ở ô 7 (đếm từ 0). Sáu trang bị chỉ đổi lore, ledger không đổi. RC-14 PARTIAL vì dùng protocol 769, chưa kiểm thao tác chuột và Esc bằng client đồ họa.
