@@ -1,6 +1,7 @@
 package com.ashenrealms.rpg.listeners;
 
 import com.ashenrealms.rpg.combat.CombatClock;
+import com.ashenrealms.rpg.combat.SessionKey;
 import com.ashenrealms.rpg.hud.ActionBarDecision;
 import com.ashenrealms.rpg.hud.ActionBarFormatter;
 import com.ashenrealms.rpg.hud.HudPlayerSnapshot;
@@ -78,6 +79,13 @@ public final class ActionBarPublisher implements AutoCloseable {
         if (playerId != null) {
             entries.remove(playerId);
         }
+    }
+
+    void readingProfile(SessionKey session, UUID world) {
+        if (!open || session == null) return;
+        Entry entry = entries.get(session.uuid());
+        if (entry != null && entry.owner.session().equals(session) && entry.owner.world().equals(world))
+            readingChat(entry.owner);
     }
 
     /** One Vanilla chat fade interval. Retirement discards the deadline with its life. */

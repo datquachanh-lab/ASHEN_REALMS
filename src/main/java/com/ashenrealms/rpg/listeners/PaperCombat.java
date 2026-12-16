@@ -178,6 +178,13 @@ public final class PaperCombat implements AutoCloseable {
         return spawn != null && managed(spawn.getWorld()) && TrainingGate.safeLanding(spawn) ? spawn : null;
     }
 
+    /** The profile remains readable after training and with skills disabled. */
+    public void readingProfile(Player player) {
+        var bridge = hud;
+        if (bridge != null && player.isOnline() && !player.isDead())
+            bridge.actionBar().readingProfile(key(player), player.getWorld().getUID());
+    }
+
     public String trainingHint(Player player) {
         return skills == null ? null : skills.trainingHint(player);
     }

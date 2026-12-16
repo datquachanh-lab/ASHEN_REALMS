@@ -10,6 +10,14 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GK–GL · Hồ sơ sau khi chọn lớp
+
+**Đã khắc phục chồng chữ trong mẫu GJ ở 960×600.** Trước đây việc nhường chỗ cho chat phụ thuộc vào gợi ý hướng dẫn. Nhân vật đã chọn lớp không còn gợi ý. Nay lệnh `/ashen profile` có dữ liệu mở khoảng đọc riêng 10 giây cho đúng phiên và thế giới. Cảnh báo, trạng thái chiến đấu và hiệu ứng đang hoạt động vẫn được ưu tiên.
+
+- [GK ngoại tuyến](review/scale-04b/gk.json) đạt 36/36 tập trung và 1.262/1.262 hồi quy, gồm 1.261 ca cũ. Ca mới kiểm tra sai phiên, sai thế giới, xem lại trước hạn và hết hạn. Đối chiếu 392 đầu vào và 462 lớp trong JAR.
+- [GL trên Paper 232](review/scale-04b/gl.json) dùng bản sao sau khi GJ thoát, một client 1.21.4 từ cache và riêng AshenRPG. Human nam Vanguard đời 1 vẫn hoàn thành hướng dẫn. [Hồ sơ ở giây 7](review/scale-04b/gl-profile.png) đọc rõ. [HUD ở giây 12](review/scale-04b/gl-restored.png) trở lại với HP 250/346, MP 90/90, STA 85/120 và Poise 65/109. Đây là hai thời điểm quan sát, chưa đo chính xác tick chuyển trên client.
+- Ba inventory lưu trên đĩa giữ nguyên. SQLite chỉ thay đổi players.updated_at của nhân vật thử. Client và server cùng thoát mã 0. Chưa mở rộng kết luận sang các GUI scale khác hoặc khi giao chiến. RELEASE HOLD.
+
 ## GJ · Nhân vật mới từ Nexus đến Vanguard
 
 **PASS trong mẫu có mô phỏng thao tác chọn ô.** Paper 1.21.4 build 232, JAR GG tại `ea3aa14`, một client 1.21.4 từ cache trên localhost. GateQA đặt điểm vào Nexus và phát ba sự kiện InventoryClickEvent trên đúng menu đang mở cho Human, Nam và Vanguard. Chưa kiểm chuột thật. Client gửi lệnh, đánh trúng golem đứng yên và né bằng F. Cổng cùng hướng dẫn là tùy chọn của sandbox.

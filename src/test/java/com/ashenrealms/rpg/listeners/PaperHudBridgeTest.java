@@ -190,6 +190,33 @@ class PaperHudBridgeTest extends PaperBridgeHarness {
     }
 
     @Test
+    void profileWithoutTrainingHintRenewsReadingOnlyForCurrentSessionAndWorld() {
+        var now = new AtomicLong();
+        var bar = new ActionBarPublisher(new CombatClock(now::get));
+        var spy = new PlayerSpy(caster.id(), caster.world(), "floor_01_valthera");
+        var player = spy.playerProxy();
+        var initial = new HudSnapshotCollector(pools, combatLife, skills)
+                .collect(caster, true, "", 0, 0).orElseThrow();
+        bar.admit(caster);
+        bar.readingProfile(new SessionKey(caster.id(), caster.session().sessionEpoch()+1), caster.world());
+        bar.readingProfile(caster.session(), java.util.UUID.randomUUID());
+        bar.publish(player, caster, initial, 0);
+        assertTrue(spy.actionBars.getLast().startsWith("HP "));
+        bar.readingProfile(caster.session(), caster.world());
+        now.set(200_000_000L);
+        bar.publish(player, caster, initial, 4);
+        assertEquals("", spy.actionBars.getLast());
+        now.set(8_000_000_000L);
+        bar.readingProfile(caster.session(), caster.world());
+        now.set(10_000_000_000L);
+        bar.publish(player, caster, initial, 200);
+        assertEquals("", spy.actionBars.getLast());
+        now.set(18_000_000_000L);
+        bar.publish(player, caster, initial, 360);
+        assertTrue(spy.actionBars.getLast().startsWith("HP "));
+    }
+
+    @Test
     void readingClearsOnceThenRestoresLatestPoolsAtDeadline() {
         var now = new AtomicLong();
         var bar = new ActionBarPublisher(new CombatClock(now::get));

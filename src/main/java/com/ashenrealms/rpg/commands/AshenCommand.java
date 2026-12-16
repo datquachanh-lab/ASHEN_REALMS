@@ -215,6 +215,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         }
 
         CharacterData data = cached.get();
+        if (plugin != null && plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
         sendFormattedProfile(player, data);
         showTrainingHint(player);
         player.sendMessage(MessageUtils.info("Giới tính: " +
