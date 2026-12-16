@@ -31,6 +31,12 @@ class PlayerJournalTest {
         }
     }
 
+    @Test void statCardKeepsSwordArtWithoutWeaponAttributes() {
+        assertEquals(org.bukkit.Material.PAPER, PlayerJournal.statCarrier(org.bukkit.Material.IRON_SWORD));
+        assertEquals("minecraft:iron_sword", SkillArt.model("basic_vanguard").toString());
+        assertEquals(org.bukkit.Material.SHIELD, PlayerJournal.statCarrier(org.bukkit.Material.SHIELD));
+    }
+
     @Test void barsAndPrecision() {
         assertEquals(0, PlayerJournal.filled(0, 0));
         assertEquals(16, PlayerJournal.filled(501, 500));

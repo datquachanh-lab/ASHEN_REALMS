@@ -88,7 +88,16 @@ final class PlayerJournal {
         lines.add("Gốc  →  Hiệu lực");
         for (StatType t : types) lines.add(t.name() + "   " + number(stats.getBase(t)) + "  →  "
                 + number(stats.getFinal(t)) + (t == StatType.CRIT ? "%" : ""));
-        card(inv, slot, icon, title, lines.toArray(String[]::new));
+        // An actual sword contributes its own attack tooltip on the 1.21.4 client.
+        // Use a neutral carrier for the profile only, just like the skill cards.
+        card(inv, slot, statCarrier(icon), title, lines.toArray(String[]::new));
+        if (icon == IRON_SWORD) {
+            inv.getItem(slot).editMeta(meta -> meta.setItemModel(SkillArt.model("basic_vanguard")));
+        }
+    }
+
+    static Material statCarrier(Material icon) {
+        return icon == IRON_SWORD ? PAPER : icon;
     }
 
     static boolean belongs(SkillDefinition skill, String race, String role) {

@@ -91,7 +91,9 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 **[HF · Kiểm tra trên Paper](review/scale-04b/hf.json).** Đã dựng và đối chiếu nội dung 28 tổ hợp với hai trạng thái giá rèn. Một client thử Seraphim Ranger có đủ bảy ô đúng chủ và kỹ năng. [Ô 6](review/scale-04b/hf-seraphim.png) hiện Celestial Blessing. Ở bản HF, các ô 2–7 còn dùng chung hình tinh thể. Chưa kiểm trực quan tooltip của 28 tổ hợp.
 
-**HL · Sổ kỹ năng.** Mỗi ô có mô tả tác dụng. Ô 1 hiển thị nhịp đánh gốc, thay đổi theo AGI. Ô 2–7 ghi thời gian hồi cơ bản khi có. Xem [sổ ngoại tuyến](review/scale-04b/skills.html). Giao diện trong game vẫn cần nghiệm thu trực tiếp.
+**HM · [Kết quả client](SCALE_04B_PROGRESS.md).** Đã quan sát ba màn hình trên một Seraphim Ranger, chuyển sáu thẻ Lò Rèn và dùng Phước lành thiên giới. Chưa xác minh khi nhấp đã bị hủy. Các ảnh thuộc bản HL.
+
+**HL · Sổ kỹ năng.** Mỗi ô có mô tả tác dụng. Ô 1 hiển thị nhịp đánh gốc, thay đổi theo AGI. Ô 2–7 ghi thời gian hồi cơ bản khi có. Xem [sổ ngoại tuyến](review/scale-04b/skills.html). Phạm vi nghiệm thu hình ảnh còn giới hạn trong mẫu HM.
 
 **HI · Giao diện Vanilla.** Dùng `/ashen skills` để xem bảy ô theo lớp và tộc. Sổ hiển thị chi phí và thời gian cơ bản từ cấu hình. Thanh nhanh phản ánh hồi chiêu trong trận. Tám hình hạt màu phân biệt tín hiệu bắt đầu của 31 kỹ năng theo hình và màu. Chỉ người thi triển nhìn thấy. Tín hiệu này không chứng minh đánh trúng, hồi máu hay nhận buff.
 

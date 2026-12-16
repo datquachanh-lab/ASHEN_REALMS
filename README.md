@@ -1,5 +1,6 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [HM–HN · Ảnh nghiệm thu và giới hạn](SCALE_04B_PROGRESS.md) · [Sổ kỹ năng](review/scale-04b/hm-skills.png) · [Lò Rèn](review/scale-04b/hm-gold.png) · [Hồ sơ](review/scale-04b/hm-defense.png) · 1.335/1.335 ngoại tuyến · RELEASE HOLD
 > [HL · Mô tả 31 kỹ năng và xử lý nhấp chuột](SCALE_04B_PROGRESS.md) · 1.334/1.334 ngoại tuyến · Chờ kiểm trên Paper · RELEASE HOLD
 > [HK · Sổ kỹ năng tương tác](review/scale-04b/skills.html) · Tải HTML và mở ngoại tuyến để xem 31 tín hiệu thi triển.
 > [HI · Sổ kỹ năng, hồ sơ, Lò Rèn và hiệu ứng](SCALE_04B_PROGRESS.md) · 1.332/1.332 ngoại tuyến · RELEASE HOLD

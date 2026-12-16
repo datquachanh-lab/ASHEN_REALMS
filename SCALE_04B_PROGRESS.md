@@ -2,6 +2,27 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HN · Tooltip chỉ số cơ bản
+
+Mẫu HM cho thấy ô kiếm trong hồ sơ hiển thị thêm “6 Attack Damage” và “1.6 Attack Speed”. HN dùng PAPER với model minecraft:iron_sword trong đúng ô này, giữ nguyên trang bị và công thức. [145 ca tập trung và 1.335 ca hồi quy](review/scale-04b/hn.json) đạt, không bỏ qua. Đối chiếu 473 lớp trong JAR `8F63CEA69C19E0C4B841014BD3C648BAB58511AA1930EF113061DE86CFBD7138`. Chưa xác nhận trực tiếp tooltip mới trên Minecraft. Các ảnh HM bên dưới chụp trước sửa.
+
+## HM · Ảnh trực tiếp từ Minecraft 1.21.4
+
+**PARTIAL** · [Manifest HM](review/scale-04b/hm.json) · Paper 232, JAR HL, không Resource Pack. Một lần kết nối lại trên chính client HJ vào sandbox sao từ hồ sơ Seraphim nam. Hướng dẫn hoàn thành bằng đánh và né, chọn Ranger bằng chuột. Không cấp thêm đồ, không bấm xác nhận giao dịch.
+
+| Mục | Kết quả trong mẫu |
+|---|---|
+| [Sổ kỹ năng](review/scale-04b/hm-skills.png) | Đúng bảy ô và chủ sở hữu. [Ô 1](review/scale-04b/hm-basic.png) ghi nhịp 0,9 giây tùy AGI. Ô 6 ghi 15 MP, 30 giây, duy trì 5 giây và bán kính 10 khối. |
+| [Chiêu tộc](review/scale-04b/hm-cast.png) | Thấy hạt sáng gần HUD. MP 90 → 75, khiên +19, hồi 30 giây. Không suy ra hình sao hoàn chỉnh hoặc xác nhận 30 kỹ năng khác. |
+| [Hồ sơ](review/scale-04b/hm-hp.png) | HP 237,5/237,5. Máy chủ ghi MP 90/90, STA 85/142,945 và Poise 58,5/58,5. [Phòng thủ](review/scale-04b/hm-defense.png) hiện CRIT 5 → 11%. [Chỉ số cơ bản](review/scale-04b/hm-stats.png) hiện AGI 14,95 và DEX 16,52 nhưng còn lẫn hai dòng thuộc tính kiếm Vanilla. |
+| [Lò Rèn](review/scale-04b/hm-smith.png) | [Số dư 150 vàng](review/scale-04b/hm-gold.png). Cần 155 vàng cho Longbow. Có 4/3 Shard và 2/2 Core. Vẫn thiếu 5 vàng. |
+
+Sáu thẻ đều chuyển được bằng thao tác thật và hiện “Đang xem” trên [Rèn](review/scale-04b/hm-craft.png), [Nâng bậc](review/scale-04b/hm-upgrade.png), [Sửa chữa](review/scale-04b/hm-repair.png), [Khảm](review/scale-04b/hm-rune.png), [Ghép](review/scale-04b/hm-fusion.png), [Xem chỉ số](review/scale-04b/hm-preview.png). Chưa đánh giá nội dung khi có trang bị thật trong phiên này.
+
+**Nhấp đã hủy · UNKNOWN.** GateQA dòng 84 đọc getEnchantmentGlintOverride khi cờ chưa tồn tại, không ghi được TAB_CHECK. Cần kiểm hasEnchantmentGlintOverride trước khi đọc giá trị trong lần đo sau. Lỗi thuộc công cụ đo. Ảnh sáu thẻ không chứng minh xử lý hủy.
+
+**Sau đăng xuất.** Paper thoát 0, client ngắt kết nối, chưa xác nhận thoát ứng dụng. SQLite V4 kiểm tra toàn vẹn đạt. So với HJ chỉ bốn bảng thay đổi gồm players, player_floors, character_resources và material_balances. Nhân vật đời 1 lưu 75 MP, hai túi cũ khớp, túi thử không còn biểu tượng tạm. Không thay đổi ledger hay instance. Lỗi lấy khóa Yggdrasil khi cô lập mạng không cấp bằng chứng xác thực online.
+
 ## HL · Mô tả kỹ năng và xử lý nhấp chuột
 
 - Sổ hiển thị tác dụng của cả 31 kỹ năng. Ô 1 ghi nhịp đánh gốc và lưu ý AGI theo BasicAttackRules.cadence. Cơ chế tính không đổi. Sau khi xem hồ sơ trong chat, người chơi thấy cả hai lệnh mở giao diện.
