@@ -6,6 +6,15 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KC · M3 · Biểu tượng đá trong Lò Rèn
+
+[Đối chiếu cấu hình và gói tin](review/scale-04b/kc/result.json) · [Tra ID bằng registry Paper](review/scale-04b/kc/StoneIds.java).
+
+Trước đây sáu thẻ Ghép đá cùng dùng AMETHYST_SHARD. BlacksmithGui.renderFusionTab nay lấy placeholder của đá nguồn theo tier từ ItemRegistry. Giữ nguyên dự phòng khi thiếu định nghĩa, tỷ lệ 5:1, giá, điều kiện và thao tác giao dịch. Hai lượt biên dịch đầu dừng do vị trí file và khai báo IOException của test mới. Sau khi sửa, 32/32 tập trung, 1.477/1.477 hồi quy, không bỏ qua test.
+
+- RC-19A tĩnh. Đã tra model và texture trong client 1.21.4 cho 14 nguyên liệu, 7 đá, 18 trang bị và 6 rune. Giáp chỉ xét nhánh mặc định không trim. Không xác nhận render 3D tùy chỉnh.
+- Paper 232, JAR KC. Sáu thẻ ở ô 10–15 lần lượt gửi quartz, lapis_lazuli, emerald, amethyst_cluster, echo_shard và netherite_ingot. Tên ghép đúng từ T1 lên T2 tới T6 lên T7. Không bấm xác nhận. Bảy bảng dữ liệu và chín stack khớp sau shutdown sạch. Chưa kiểm trực quan bản KC. Các ảnh KA và KB thuộc JAR JS. RELEASE HOLD.
+
 ## KB · M3 · RC-14 và RC-19A trên client không pack
 
 [Biên bản](review/scale-04b/kb/result.json) · [Plugin quan sát](review/scale-04b/kb/GuardQA.java) · [Bản vẽ T1](review/scale-04b/kb/recipe.png) · [Túi sau Esc](review/scale-04b/kb/inventory.png)

@@ -1165,12 +1165,18 @@ public final class BlacksmithGui {
                 .build());
     }
 
+    static Material fusionIcon(ItemRegistry registry, Tier source) {
+        return registry.findStone(source)
+                .map(stone -> PaperAssetResolver.resolveMaterial(stone.asset(), Material.AMETHYST_SHARD))
+                .orElse(Material.AMETHYST_SHARD);
+    }
+
     private void renderFusionTab(Inventory inv, SessionState state) {
         Tier[] tiers = {Tier.T1, Tier.T2, Tier.T3, Tier.T4, Tier.T5, Tier.T6};
         for (int i = 0; i < tiers.length; i++) {
             Tier t = tiers[i];
             boolean selected = t == state.selectedFusionSourceTier();
-            inv.setItem(CONTENT_SLOTS[i], ItemBuilder.of(Material.AMETHYST_SHARD)
+            inv.setItem(CONTENT_SLOTS[i], ItemBuilder.of(fusionIcon(itemRegistry, t))
                     .name(Component.text("5x " + t.name() + " -> 1x " + t.next().orElse(Tier.T7).name(),
                             selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
                     .lore(List.of(Component.text(selected ? ">> Đang chọn <<" : "Nhấn để chọn",
