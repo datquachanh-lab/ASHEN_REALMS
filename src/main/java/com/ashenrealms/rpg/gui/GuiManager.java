@@ -282,6 +282,8 @@ public final class GuiManager {
                     player.sendMessage(MessageUtils.success(
                             "Bạn đã gia nhập Class " + chosenClass.getDisplayName()
                                     + " (" + chosenClass.getArchetype() + ")."));
+                    if (player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH) && plugin.getBlacksmithGui() != null)
+                        player.sendMessage(MessageUtils.info("Vũ khí Tầng 1 và nguyên liệu còn thiếu: /ashen blacksmith cost"));
                     player.sendMessage(MessageUtils.info("Gõ /ashen profile để kiểm tra thông tin nhân vật."));
                 } else {
                     player.sendMessage(MessageUtils.error(result.getMessage()));

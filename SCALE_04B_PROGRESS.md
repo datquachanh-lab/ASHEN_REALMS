@@ -10,6 +10,22 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GZ–HA · Tra chi phí vũ khí theo lớp
+
+Sau khi chọn lớp, dùng `/ashen blacksmith cost` để xem một vũ khí dùng hai nguyên liệu Tầng 1, số dư và phần còn thiếu. Nếu có nhiều lựa chọn hợp lệ, ưu tiên ít vàng nhất rồi mã công thức. Bỏ qua mã trang bị có nhiều công thức để tránh báo nhầm giá. Lệnh có mã cụ thể vẫn xem được món của lớp khác. Menu rèn ghi rõ lớp sử dụng và số nguyên liệu ngay ở nút xác nhận. Không đổi quyền rèn hay quyền trang bị.
+
+| Lớp | Gợi ý | Giá | Thiếu nếu có 150 vàng |
+|---|---|---:|---:|
+| Vanguard | Greatsword | 150 | 0 |
+| Ranger | Longbow | 155 | 5 |
+| Arcanist | Staff | 160 | 10 |
+| Warden | Tower Mace | 165 | 15 |
+
+- [GZ ngoại tuyến](review/scale-04b/gz.json) kiểm bốn lớp, hồ sơ chưa chọn lớp, công thức ở tầng cao hơn và công thức trùng. Đạt 31/31 tập trung và 1.290/1.290 hồi quy, 136 XML. 395 đầu vào khớp và 466 lớp Java trong JAR khớp hồi quy.
+- [HA trên Paper 232](review/scale-04b/ha.json) chỉ nạp AshenRPG trên bản sao GP. Một Vanguard đã chi hết thưởng. [Lệnh không mã](review/scale-04b/ha-starter.png) báo thiếu 150 vàng, 4 Shard và 2 Core. [Tra cứu Staff](review/scale-04b/ha-other.png) báo khác lớp, thiếu 160 vàng, 3 Shard và 2 Core. Ở 960×600, từ cuối câu hướng dẫn xuống dòng riêng.
+- Hai lệnh qua Minecraft 1.21.4 localhost. Không phát giao dịch. Một kiếm đúng ID, WP 18, STR 21,28, VIT 18,4. Dữ liệu SQLite được so sánh chỉ đổi thời gian cập nhật nhân vật. Inventory chỉ khác viết hoa mã màu tên. Client và server thoát mã 0.
+- Chưa thử trên Paper với nhân vật ba lớp khác, lời nhắc ngay lúc chọn lớp và tooltip nút rèn mới. Gợi ý không giải quyết chênh lệch vàng. P07 chờ Owner, thưởng thử mặc định tắt, RELEASE HOLD.
+
 ## GY · ADM-03 khi đổi phiên ngay trong một tick
 
 **Đạt ngoại tuyến, ADM-03 vẫn PARTIAL.** [Hai biến thể](src/test/java/com/ashenrealms/rpg/skills/ReplacedResourceLifeTest.java) đặt hai Heavy Strike cùng đến hạn ở 550 ms. Khi Core phát kết quả đòn đầu, bộ kiểm thử thay phiên của người còn lại và cho người đó vận Heavy Strike mới ngay trong hàm nhận sự kiện. Thử cả hai thứ tự thay bộ tài nguyên trước và sau khi thoát. Không phụ thuộc thứ tự duyệt người chơi.

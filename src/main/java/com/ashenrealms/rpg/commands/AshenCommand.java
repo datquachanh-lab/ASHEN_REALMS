@@ -181,9 +181,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length == 1) gui.open(player);
+        else if (args.length == 2 && args[1].equalsIgnoreCase("cost")) gui.showStarterCost(player);
         else if (args.length == 3 && args[1].equalsIgnoreCase("cost"))
             gui.showCost(player, args[2].toLowerCase(Locale.ROOT));
-        else player.sendMessage(MessageUtils.info("/ashen blacksmith cost <mã trang bị> • Nhấn Tab để xem danh sách."));
+        else player.sendMessage(MessageUtils.info("/ashen blacksmith cost [mã trang bị] • Bỏ mã để xem vũ khí theo lớp."));
         return true;
     }
 

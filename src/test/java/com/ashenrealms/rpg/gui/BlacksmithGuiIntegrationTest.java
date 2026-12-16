@@ -123,6 +123,41 @@ class BlacksmithGuiIntegrationTest {
                 db, charManager, charRepo, itemRepo, walletRepo, ledger, pityRepo, equipmentManager, statManager, FIXED_CLOCK);
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "VANGUARD,wpn_vanguard_greatsword,4,150,0",
+            "ARCANIST,wpn_arcanist_staff,3,160,10",
+            "RANGER,wpn_ranger_longbow,3,155,5",
+            "WARDEN,wpn_warden_tower_mace,3,165,15"
+    })
+    void valtheraWeaponUsesActualClassAndFloor(PlayerClass role, String expected, int shards, int price, int shortage) {
+        var recipe = BlacksmithGui.starter(role, itemRegistry, recipeRegistry).orElseThrow();
+        assertEquals(expected, recipe.templateId());
+        assertEquals("mat_floor_01", recipe.materialAId());
+        assertEquals(shards, recipe.materialAAmount());
+        assertEquals("mat_floor_02", recipe.materialBId());
+        assertEquals(2, recipe.materialBAmount());
+        assertEquals(price, recipe.goldCost());
+        assertEquals("Vàng 150/" + price + " • " + (shortage == 0 ? "đủ" : "thiếu " + shortage),
+                BlacksmithGui.costLine("Vàng", 150, recipe.goldCost()));
+        var weapon = itemRegistry.requireTemplate(expected);
+        assertEquals("Dành cho " + role.getDisplayName(), BlacksmithGui.equipmentRestriction(weapon, role));
+        for (var other : PlayerClass.values()) if (role != other)
+            assertTrue(BlacksmithGui.equipmentRestriction(weapon, other).startsWith("Khác lớp"));
+    }
+
+    @Test
+    void noSuggestionForUnassignedOrHigherFloorOrAmbiguousRecipe() {
+        assertTrue(BlacksmithGui.starter(null, itemRegistry, recipeRegistry).isEmpty());
+        var sword = recipeRegistry.findByTemplateId("wpn_vanguard_greatsword").orElseThrow();
+        var other = recipeRegistry.getRecipes().values().stream().filter(r -> !r.equals(sword)).toList();
+        assertTrue(BlacksmithGui.starter(PlayerClass.VANGUARD, itemRegistry, new CraftingRecipeRegistry(other)).isEmpty());
+        var duplicate = new CraftingRecipe("duplicate", sword.templateId(), sword.tier(), sword.rarity(),
+                sword.materialAId(), 1, sword.materialBId(), 1, 10);
+        assertTrue(BlacksmithGui.starter(PlayerClass.VANGUARD, itemRegistry,
+                new CraftingRecipeRegistry(List.of(sword, duplicate))).isEmpty());
+    }
+
     @AfterEach
     void tearDown() {
         if (db != null) {

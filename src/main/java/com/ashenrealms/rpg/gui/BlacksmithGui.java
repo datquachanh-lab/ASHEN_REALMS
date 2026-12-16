@@ -3,6 +3,8 @@ package com.ashenrealms.rpg.gui;
 import com.ashenrealms.rpg.AshenRPG;
 import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.character.CharacterManager;
+import com.ashenrealms.rpg.classes.PlayerClass;
+import com.ashenrealms.rpg.items.EquipmentCategory;
 import com.ashenrealms.rpg.crafting.CraftingRecipe;
 import com.ashenrealms.rpg.crafting.CraftingRecipeRegistry;
 import com.ashenrealms.rpg.crafting.DualMaterialCraftingEngine;
@@ -241,6 +243,46 @@ public final class BlacksmithGui {
         return recipeRegistry.getRecipes().values().stream().map(CraftingRecipe::templateId).distinct().sorted().toList();
     }
 
+    /** Only suggest a weapon if both materials come from floor 1 and its price is unambiguous. */
+    static Optional<CraftingRecipe> starter(PlayerClass role, ItemRegistry items, CraftingRecipeRegistry recipes) {
+        if (role == null) return Optional.empty();
+        return recipes.getRecipes().values().stream()
+                .filter(r -> items.findTemplate(r.templateId())
+                        .filter(t -> t.slot() == EquipmentSlot.WEAPON && t.isAllowedForClass(role.getId())).isPresent())
+                .filter(r -> items.findMaterial(r.materialAId()).filter(m -> m.floor() == 1).isPresent()
+                        && items.findMaterial(r.materialBId()).filter(m -> m.floor() == 1).isPresent())
+                .filter(r -> recipes.getRecipes().values().stream()
+                        .filter(other -> r.templateId().equals(other.templateId())).limit(2).count() == 1)
+                .min(java.util.Comparator.comparingLong(CraftingRecipe::goldCost).thenComparing(CraftingRecipe::id));
+    }
+
+    static String equipmentRestriction(ItemTemplate template, PlayerClass role) {
+        if (template == null) return "Chưa xác minh lớp sử dụng.";
+        if (template.category() == EquipmentCategory.UNIVERSAL) return "Mọi lớp đều dùng được.";
+        String names = template.allowedClasses().stream().sorted()
+                .map(id -> PlayerClass.fromId(id).map(PlayerClass::getDisplayName).orElse(id))
+                .collect(java.util.stream.Collectors.joining(", "));
+        String prefix = role != null && !template.isAllowedForClass(role.getId())
+                ? "Khác lớp của bạn • Dành cho " : "Dành cho ";
+        return prefix + names;
+    }
+
+    public void showStarterCost(Player player) {
+        UUID id = player.getUniqueId();
+        var data = characterManager.getCached(id).orElse(null);
+        if (data == null || characterManager.isLoading(id) || data.generation() != characterManager.generation(id)) {
+            player.sendMessage(MessageUtils.warn("Hồ sơ chưa sẵn sàng."));
+            return;
+        }
+        if (!data.hasPlayerClass()) {
+            player.sendMessage(MessageUtils.info("Chọn lớp qua /ashen class để xem gợi ý, hoặc nhập mã trang bị sau cost."));
+            return;
+        }
+        starter(data.getPlayerClass(), itemRegistry, recipeRegistry).ifPresentOrElse(
+                recipe -> showCost(player, recipe.templateId()),
+                () -> player.sendMessage(MessageUtils.warn("Chưa có gợi ý vũ khí Tầng 1. Nhấn Tab sau cost để chọn mã.")));
+    }
+
     static String costLine(String name, long available, long needed) {
         return name + " " + available + "/" + needed
                 + (available < needed ? " • thiếu " + (needed - available) : " • đủ");
@@ -280,14 +322,18 @@ public final class BlacksmithGui {
                         }
                         var balance = balances.get();
                         if (plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
-                        String name = itemRegistry.findTemplate(templateId).map(ItemTemplate::displayName).orElse(templateId);
+                        var data = characterManager.getCached(id).orElse(null);
+                        if (data == null || data.generation() != generation) return;
+                        var template = itemRegistry.findTemplate(templateId).orElse(null);
+                        String name = template == null ? templateId : template.displayName();
                         String a = itemRegistry.findMaterial(recipe.materialAId()).map(MaterialDefinition::displayName).orElse(recipe.materialAId());
                         String b = itemRegistry.findMaterial(recipe.materialBId()).map(MaterialDefinition::displayName).orElse(recipe.materialBId());
                         player.sendMessage(MessageUtils.info(name + " [T1] • Đang có / cần"));
+                        player.sendMessage(equipmentRestriction(template, data.getPlayerClass()));
                         player.sendMessage(costLine("Vàng", balance.gold(), recipe.goldCost()));
                         player.sendMessage(costLine(a, balance.first(), recipe.materialAAmount()));
                         player.sendMessage(costLine(b, balance.second(), recipe.materialBAmount()));
-                        player.sendMessage("Thợ Rèn sẽ kiểm tra lại khi rèn.");
+                        player.sendMessage("Mở /ashen blacksmith để chọn món. Chi phí sẽ được kiểm tra lại.");
                     });
                 });
     }
@@ -705,7 +751,8 @@ public final class BlacksmithGui {
         }
 
         switch (state.activeTab()) {
-            case CRAFT_T1 -> renderCraftTab(inv, state);
+            case CRAFT_T1 -> renderCraftTab(inv, state, characterManager.getCached(player.getUniqueId())
+                    .map(CharacterData::getPlayerClass).orElse(null));
             case TIER_UPGRADE -> renderUpgradeTab(inv, player.getUniqueId(), state);
             case REPAIR -> renderRepairTab(inv, player.getUniqueId(), state);
             case RUNE_INFUSION -> renderRuneTab(inv, player.getUniqueId(), state);
@@ -714,7 +761,7 @@ public final class BlacksmithGui {
         }
     }
 
-    private void renderCraftTab(Inventory inv, SessionState state) {
+    private void renderCraftTab(Inventory inv, SessionState state, PlayerClass role) {
         List<CraftingRecipe> recipes = new ArrayList<>(recipeRegistry.getRecipes().values());
         for (int i = 0; i < CONTENT_SLOTS.length && i < recipes.size(); i++) {
             CraftingRecipe r = recipes.get(i);
@@ -729,6 +776,7 @@ public final class BlacksmithGui {
                     .name(Component.text((tpl != null ? tpl.displayName() : r.templateId()) + " [T1]",
                             selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
                     .lore(List.of(
+                            Component.text(equipmentRestriction(tpl, role), NamedTextColor.YELLOW),
                             Component.text("Nguyên liệu A: " + matAName + " x" + r.materialAAmount(), NamedTextColor.GRAY),
                             Component.text("Nguyên liệu B: " + matBName + " x" + r.materialBAmount(), NamedTextColor.GRAY),
                             Component.text("/ashen blacksmith cost " + r.templateId(), NamedTextColor.AQUA),
@@ -747,10 +795,18 @@ public final class BlacksmithGui {
                 String name = itemRegistry.findTemplate(sel.templateId())
                         .map(ItemTemplate::displayName).orElse(sel.templateId());
                 actionLore.add(Component.text("Đã chọn: " + name + " [T1]", NamedTextColor.AQUA));
+                var template = itemRegistry.findTemplate(sel.templateId()).orElse(null);
+                actionLore.add(Component.text(equipmentRestriction(template, role), NamedTextColor.YELLOW));
+                for (String material : List.of(sel.materialAId(), sel.materialBId())) {
+                    String label = itemRegistry.findMaterial(material).map(MaterialDefinition::displayName).orElse(material);
+                    long amount = material.equals(sel.materialAId()) ? sel.materialAAmount() : sel.materialBAmount();
+                    actionLore.add(Component.text(label + " ×" + amount, NamedTextColor.GRAY));
+                }
                 actionLore.add(Component.text("Chi phí: " + sel.goldCost() + " Gold", NamedTextColor.GOLD));
                 actionLore.add(Component.text("Nhấn để Rèn ngay!", NamedTextColor.GREEN));
             }
         } else {
+            actionLore.add(Component.text("/ashen blacksmith cost • Gợi ý theo lớp", NamedTextColor.AQUA));
             actionLore.add(Component.text("Chọn một công thức ở trên trước", NamedTextColor.YELLOW));
         }
         actionLore.add(Component.text("Chỉ rèn trực tiếp T1 (M3-Q04)", NamedTextColor.GRAY));

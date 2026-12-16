@@ -25,7 +25,7 @@ V2 tổng hợp bản cập nhật của Đạt ngày 16/12 với [Blueprint l�
 | 2 | Xem `/ashen profile`, thử `/ashen class` | **Đã kiểm thử Paper.** Chưa hoàn thành hướng dẫn thì chưa được chọn lớp. |
 | 3 | Từ Nexus dùng `/ashen valthera` | **Đã kiểm thử trong sandbox.** Cần bật hướng dẫn và cổng, đã mở Tầng 1, hai thế giới đã nạp, điểm đến an toàn. Đích bị lấp thì từ chối. |
 | 4 | Đánh trúng quái bằng kiếm ô 1 và né bằng F | **Đã kiểm thử Paper.** Làm đủ hai bước trong cùng lượt sống, thế giới và phiên. Khi mới đạt 1/2, hệ thống nhắc bước còn thiếu. |
-| 5 | Chọn lớp, xem giá tại `/ashen blacksmith cost wpn_vanguard_greatsword` | **Đã kiểm thử Paper.** Tab gợi ý mã trang bị. Giá xem trước không giữ chỗ hay trừ tài nguyên. |
+| 5 | Chọn lớp, xem giá tại `/ashen blacksmith cost` hoặc thêm mã trang bị | **Đã kiểm thử Paper.** Tab gợi ý mã trang bị. Giá xem trước không giữ chỗ hay trừ tài nguyên. |
 | 6 | Mở `/ashen blacksmith`, chọn công thức, xác nhận rèn. Chọn ô chứa kiếm rồi dùng `/ashen equip` | **Đã kiểm thử trong mẫu Human nam Vanguard.** Cầm kiếm và kích hoạt trang bị RPG là hai thao tác riêng. Tháo bằng `/ashen unequip weapon`. |
 | 7 | Làm nhiệm vụ, đánh Boss, lấy Ấn Tầng, mở cõi tiếp theo | **Kế hoạch M4–M5.** Nguồn nguyên liệu lặp lại và điều kiện tiến tầng còn cần nghiệm thu. |
 
@@ -121,7 +121,7 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 ### Khả năng rèn vũ khí đầu tiên theo lớp
 
-**Đối chiếu tĩnh · Chờ Owner P07.** Với số dư đầu 0 và thưởng thử GO, chỉ 4/12 công thức vũ khí dùng cả hai nguyên liệu thuộc Valthera. Tám công thức khác cần ít nhất một nguyên liệu được cấu hình ở tầng cao hơn. T1 là cấp trang bị, không đảm bảo mọi công thức đều làm được ở Tầng 1.
+**[GZ ngoại tuyến](review/scale-04b/gz.json) · Chờ Owner P07.** Với số dư đầu 0 và thưởng thử GO, chỉ 4/12 công thức vũ khí dùng cả hai nguyên liệu thuộc Valthera. Tám công thức khác cần ít nhất một nguyên liệu được cấu hình ở tầng cao hơn. T1 là cấp trang bị, không đảm bảo mọi công thức đều làm được ở Tầng 1.
 
 | Lớp | Vũ khí | Shard / Core cần | Vàng cần | Còn thiếu sau thưởng |
 |---|---|---:|---:|---:|
@@ -129,6 +129,8 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 | Arcanist | Staff | 3 / 2 | 160 | 10 vàng |
 | Ranger | Longbow | 3 / 2 | 155 | 5 vàng |
 | Warden | Tower Mace | 3 / 2 | 165 | 15 vàng |
+
+[HA trên Paper](review/scale-04b/ha.json) xác nhận gợi ý Greatsword trên Vanguard và cảnh báo khác lớp khi tra Staff. Lệnh xem giá không trừ phí. Không thay đổi số vàng được cấp hoặc nguồn nguyên liệu.
 
 Nếu mục tiêu là cả bốn lớp đều có thể rèn ngay, cần quyết định cách bù phần thiếu. Nếu muốn người chơi phải kiếm thêm, cần chứng minh có nguồn vàng tiếp cận được trước khi chặn tiến trình. Khoản thưởng hiện đến **trước** lúc chọn lớp, nên không thể dựa vào lớp tương lai để tính số dư ở bước đó.
 
