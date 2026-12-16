@@ -1,0 +1,99 @@
+{
+  "commit": "e573283",
+  "scope": "Loopback protocol 769, Paper 232 with pack declined, QARanger generation 1, IR copy. No visual client or reward grant.",
+  "hashes": {
+    "AshenRPG.jar": "60B5CFE77400FD1873517B58B1D9238E36115B97252E0C096B6FD35853B79B3C",
+    "paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    "profile_session.py": "269372D522060ED4EE75A86B6681F3815C5A32B472674BF58BC6037955883B63",
+    "latest.log": "7E1573EBFCA7D1B8C3D0A0BC5715DABC67AFE39B932EAFCBD81DD191794B0A57",
+    "000-chat.bin": "BF60D7FDB6FBCE79FD83673DC3754E100FD891D8926F6C5694AEE21F85280B86",
+    "001-declined.bin": "11CDBF8C5BC54E5A668FA5C9575A2A4FD121D73549309F545FAE4E7BA15DA4AA",
+    "002-chat.bin": "98123FFC0877AEF96E99BFEBE672580876006367DEC01CD3C967938A5C4FEA89",
+    "003-open.bin": "F099C72A1883A2B8BB6FFF80E0DB0D59845EACBE1E06FE5D4EFE584C31748B92",
+    "004-items.bin": "9E8B056423ACE70D1667DD044E01D901F90798EB89EF33DE56BEA27D65B7C34C",
+    "005-clicked16.bin": "8511F5F691EF444936229EAF692DB59F5864BE83D4A677D72262B548D6D24F21",
+    "006-items.bin": "33A6F85B8D3D1AE21FAB14AF76C8BC5BAFB8FA4DB6CE81EBD65EE7B03FFDF2A9",
+    "007-update16.bin": "6FC25C9E1822872B3851A37871F86C8E3BE2A49ED1E5D4ED489EFAEC81804349",
+    "008-update40.bin": "F898D768C20228580EA40BBDCE5A35A535486615E91E7B512B54E8493F1986E7",
+    "009-clicked40.bin": "F898D768C20228580EA40BBDCE5A35A535486615E91E7B512B54E8493F1986E7",
+    "010-items.bin": "6069560F1BAA808BF32F8CBA484E61AEF27724AA1248EC057598F60AFA175231",
+    "011-update40.bin": "F898D768C20228580EA40BBDCE5A35A535486615E91E7B512B54E8493F1986E7",
+    "012-chat.bin": "D3BF008DCD85829DB27372BBC9D09DAB5DCF994B69BC5DC31627B8553B65D0CC",
+    "013-update40.bin": "069BE19EBBB5155C3F752CEE04ED018DD40626180936359F168CCFC841D0CE00",
+    "014-chat.bin": "529888F8207A5111459B89AE924CF3AA007D9692C703980F2D409FCCE16653D1",
+    "015-chat.bin": "5643E2AB9CF15FA26ADEDABD8E16CCF6650CD217581E69CAC7E4CE8955ECB097",
+    "016-chat.bin": "3ADA4E026E41DA3E6BEC01612D5789E864F2B12344D1C062FA43EB26FFFFB09B",
+    "017-chat.bin": "56017DB015D097D44EFCB6CC1E8FC654D4AC6DFC5152CC8278AA5FBBF5EE1E35",
+    "018-chat.bin": "0B22A3A119C7E0D02FDD2218524195496396C3B94685E64143C1C8552C5985FF",
+    "019-chat.bin": "509782AB0234EC3EEA3B4B68BDC2DABCDA9AE459BAF180E6A69F65A6ED00FC4E",
+    "trace.json": "F97F0BCCE9057C74DC01FE9D95D1A29C1CCEC697142D7D76AD55A85A4D292A7B"
+  },
+  "before": {
+    "ashen_realms.db": "E6609ABE3FF893F7FEFFA97E00B72DC2BF1339DBB6BEAF98E54553038BF5D221",
+    "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b.dat": "2F6494010251D13BD4E9D90CDC2B70C0D872CA1535BBA4F7051AC4D8E1C0E024"
+  },
+  "after": {
+    "ashen_realms.db": "E7799756CBFF609565E477B67E44B19A08537020089653A68AEA6CE1A507A44C",
+    "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b.dat": "BDFA59319794575D941A883F0BC421C3BF91DAFF8CF73B83472564ADE39ECC39"
+  },
+  "rows_compared": {
+    "schema_migrations": 4,
+    "item_instances": 7,
+    "player_equipment": 6,
+    "item_tx_ledger": 26,
+    "material_balances": 6,
+    "pity_state": 2,
+    "durability_death_ledger": 1,
+    "character_generations": 3,
+    "character_resources": 3,
+    "players": 3
+  },
+  "exception": "players.updated_at changed. Local DNS only, Yggdrasil key fetch unavailable.",
+  "events": [
+    "QARanger issued server command: /ashen blacksmith",
+    "[AshenRPG] [BlacksmithTx] dispatch action=CRAFT_T1 slot=40 recipe=recipe_wpn_ranger_longbow txId=f13af57b-b11f-46e9-bff9-1c668c9dea32 player=QARanger",
+    "[AshenRPG] [BlacksmithTx] complete action=CRAFT_T1 target=recipe_wpn_ranger_longbow txId=f13af57b-b11f-46e9-bff9-1c668c9dea32 status=REJECTED_INSUFFICIENT_RESOURCES msg=Insufficient material A: mat_floor_01",
+    "QARanger issued server command: /ashen blacksmith cost",
+    "All I/O tasks to complete"
+  ],
+  "helmet_unchanged": true,
+  "observed": {
+    "before_confirm": [
+      "Đã chọn: Ashen Longbow [T1]",
+      "Dành cho Ranger",
+      "Sức mạnh vũ khí: 16",
+      "Gốc: DEX +6 • CRIT +3%",
+      "Đang có / cần • Kiểm tra lại khi rèn",
+      "Ashen Iron Shard 2/3 • thiếu 1",
+      "Mossy Stone Core 0/2 • thiếu 2",
+      "Vàng 50/155 • thiếu 105",
+      "Nhấn sẽ thử rèn theo số dư thực.",
+      "Chỉ rèn trực tiếp trang bị T1."
+    ],
+    "after_confirm": [
+      "Đã chọn: Ashen Longbow [T1]",
+      "Dành cho Ranger",
+      "Sức mạnh vũ khí: 16",
+      "Gốc: DEX +6 • CRIT +3%",
+      "Đang có / cần • Kiểm tra lại khi rèn",
+      "Ashen Iron Shard 2/3 • thiếu 1",
+      "Mossy Stone Core 0/2 • thiếu 2",
+      "Vàng 50/155 • thiếu 105",
+      "Nhấn sẽ thử rèn theo số dư thực.",
+      "Chỉ rèn trực tiếp trang bị T1.",
+      "Không đủ vàng hoặc nguyên liệu."
+    ],
+    "feedback": [
+      "[AshenRPG] Thợ Rèn: Không đủ vàng hoặc nguyên liệu."
+    ],
+    "cost": [
+      "[AshenRPG] Ashen Longbow [T1] • Đang có / cần",
+      "Dành cho Ranger",
+      "Vàng 50/155 • thiếu 105",
+      "Ashen Iron Shard 2/3 • thiếu 1",
+      "Mossy Stone Core 0/2 • thiếu 2",
+      "Mở /ashen blacksmith để chọn món. Chi phí sẽ được kiểm tra lại."
+    ]
+  },
+  "client_visual": "NOT_RUN"
+}

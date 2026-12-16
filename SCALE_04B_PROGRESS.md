@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JK · Ranger chọn Longbow và xác nhận khi thiếu tài nguyên
+
+[Phiên Paper 232](review/scale-04b/jk/result.json) dùng bản sao IR, Core `e573283`, giao thức 769 trên localhost và từ chối pack. Không mở client đồ họa. Chọn Longbow ô 16 rồi bấm đe ô 40 đúng một lần. Bảng trước và sau, cùng lệnh xem giá, đều báo thiếu 1 Shard, 2 Core và 105 vàng.
+
+Core từ chối vì thiếu nguyên liệu A. Không dùng kết quả này làm bằng chứng riêng cho nhánh chỉ thiếu vàng. Sau thoát, số dư 50 vàng, 2 Shard và 0 Core giữ nguyên. Đối chiếu 26 giao dịch, 7 instance và mũ duy nhất tại ô 8, cùng PDC. Hồ sơ chỉ đổi thời gian cập nhật. Paper dừng sạch. Chưa kiểm trực quan và chưa rèn thành công Longbow trên Paper. RELEASE HOLD.
+
 ## JJ · Hồ sơ và Lò Rèn khi từ chối pack trong phiên đăng nhập Paper
 
 Một phiên Scale04A trên bản sao IR qua giao thức 769, localhost, Paper 232, Core `e573283`. Kết nối thử không có giao diện đồ họa. Đã gửi từ chối Compact, nhận dữ liệu từ ba lệnh thật và đóng hai menu. Không phát sự kiện thay cho lệnh, không giao dịch.
