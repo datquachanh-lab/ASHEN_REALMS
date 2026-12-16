@@ -1,0 +1,126 @@
+{
+  "EI": {
+    "jar": "DA0B33490074AE7526355FD519DF4E485C88A3ABD66B2221C67833F0AD6F605B",
+    "remap": "E01244BFF26587D8EBD3CA8DF4B80815A1FC9892B24DB865BCD86AB286AA4B9B",
+    "realStacksUnchanged": true,
+    "invocation": "PaperSkills.input via sandbox QA, online player",
+    "scope": "CC-01 native SUMMON_VEX, one warming and one static target",
+    "directSamples": 0,
+    "observations": [
+      [
+        227,
+        "PRE phase=2 spell=SUMMON_VEX cancel=false resolve=0"
+      ],
+      [
+        227,
+        "POST phase=2 spell=SUMMON_VEX cancel=false resolve=0"
+      ],
+      [
+        229,
+        "CONTROL vex=3 hp=250.0 spells=1 cancelled=false resolve=0"
+      ],
+      [
+        243,
+        "WARM resolve=0 sta=120.0 active=1.9386593305684212 static=1.9386593305684217"
+      ],
+      [
+        251,
+        "IMPACT_STATE warm=true activeHP=224.3248748779297 staticHP=224.3248748779297 activeStun=true staticStun=true resolve=0 sta=102.0"
+      ],
+      [
+        261,
+        "PRE phase=5 spell=SUMMON_VEX cancel=false resolve=0"
+      ],
+      [
+        261,
+        "POST phase=5 spell=SUMMON_VEX cancel=true resolve=0"
+      ],
+      [
+        278,
+        "FINAL spells=1 cancel=true vex=0 activeHP=224.3248748779297 staticHP=224.3248748779297 activeStun=false staticStun=false resolve=1"
+      ]
+    ],
+    "hashes": {
+      "verification.json": "B56F051497367974D7388A49DCF63B20BA36AE684E4D531ACDBF4D08B5B7D977",
+      "SourceQA.java": "A7BF9FC2EF97268E149E2D3BFEB51B7584D017FEFA476C874A5F208370D0F6A5",
+      "paper.log": "FA0DEE1EBD469F9B4271B326B86CBA3A9744BADA463FC4153DC728161EAA0FF9",
+      "hashes.json": "221F17AE485AA5202CF203BF1A7597C4709F2F13799088D420FECA7F7BA6F987"
+    }
+  },
+  "EJ": {
+    "jar": "DA0B33490074AE7526355FD519DF4E485C88A3ABD66B2221C67833F0AD6F605B",
+    "remap": "E01244BFF26587D8EBD3CA8DF4B80815A1FC9892B24DB865BCD86AB286AA4B9B",
+    "realStacksUnchanged": true,
+    "invocation": "PaperSkills.input via sandbox QA, online player",
+    "scope": "CC-01 native SUMMON_VEX, one warming and one static target",
+    "directSamples": 6,
+    "observations": [
+      [
+        246,
+        "PRE phase=2 spell=SUMMON_VEX cancel=false resolve=0"
+      ],
+      [
+        246,
+        "POST phase=2 spell=SUMMON_VEX cancel=false resolve=0"
+      ],
+      [
+        248,
+        "CONTROL vex=3 hp=250.0 spells=1 cancelled=false resolve=0"
+      ],
+      [
+        262,
+        "WARM resolve=0 sta=120.0 active=1.9386593305684212 static=1.9386593305684217"
+      ],
+      [
+        262,
+        "DEF=57.81"
+      ],
+      [
+        270,
+        "SAMPLE t8 active=true hp=224.3248748779297 live=224.3248748779297 poise=215.0 armor=0.0 stunned=true duration=1200000000 resolve=0"
+      ],
+      [
+        270,
+        "SAMPLE t8 active=false hp=224.3248748779297 live=224.3248748779297 poise=215.0 armor=0.0 stunned=true duration=1200000000 resolve=0"
+      ],
+      [
+        270,
+        "IMPACT_STATE warm=true activeHP=224.3248748779297 staticHP=224.3248748779297 activeStun=true staticStun=true resolve=0 sta=102.0"
+      ],
+      [
+        280,
+        "PRE phase=5 spell=SUMMON_VEX cancel=false resolve=0"
+      ],
+      [
+        280,
+        "POST phase=5 spell=SUMMON_VEX cancel=true resolve=0"
+      ],
+      [
+        281,
+        "SAMPLE t19 active=true hp=224.3248748779297 live=224.3248748779297 poise=215.0 armor=0.0 stunned=true duration=1200000000 resolve=1"
+      ],
+      [
+        281,
+        "SAMPLE t19 active=false hp=224.3248748779297 live=224.3248748779297 poise=215.0 armor=0.0 stunned=true duration=1200000000 resolve=1"
+      ],
+      [
+        296,
+        "SAMPLE t34 active=true hp=224.3248748779297 live=224.3248748779297 poise=215.0 armor=0.0 stunned=false duration=1200000000 resolve=1"
+      ],
+      [
+        296,
+        "SAMPLE t34 active=false hp=224.3248748779297 live=224.3248748779297 poise=215.0 armor=0.0 stunned=false duration=1200000000 resolve=1"
+      ],
+      [
+        297,
+        "FINAL spells=1 cancel=true vex=0 activeHP=224.3248748779297 staticHP=224.3248748779297 activeStun=false staticStun=false resolve=1"
+      ]
+    ],
+    "hashes": {
+      "verification.json": "5BC99D20AF8F26B38C8C846B46E2B2CC4442315365C1349C641619A3646E5E89",
+      "SourceQA.java": "E7CCEED7B658CFEF40961DE7BEE21857C33C8707889AA04D7CC4DA0791E8E508",
+      "paper.log": "0409C6E828BABE847A634189874BE48DBBB9AA6946ABBD9911348C54E7B6491E",
+      "hashes.json": "CC1A89D61DC701D153A014B64EA2DE97F39A42D98129AEB406FA24912FAAE141"
+    }
+  }
+}

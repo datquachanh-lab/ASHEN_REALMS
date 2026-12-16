@@ -1,3 +1,5 @@
+> **[Tiến độ hiện tại · 16/12/2026 · SCALE-04B DX và DZ](SCALE_04B_PROGRESS.md)** · RELEASE HOLD. Phần dưới lưu kết quả lịch sử.
+
 # ASHEN REALMS · M3-R4-SCALE-04B · Kiểm chứng kỹ năng Vanguard
 
 **RELEASE HOLD** · Paper 1.21.4 build 232 · Java 21 · SQLite V4 · 15/12/2026

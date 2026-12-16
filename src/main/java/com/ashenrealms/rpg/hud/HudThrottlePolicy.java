@@ -43,7 +43,8 @@ public final class HudThrottlePolicy {
         if (alert != null && alert.expiryNanos() - now <= 0) alert = null;
         String text = alert == null ? background.text() : alert.text();
         boolean same = text.equals(lastText);
-        if (same && now - lastSend < TTL_NANOS) {
+        // Clearing a settled background needs one send, never a periodic blank refresh.
+        if (same && (text.isEmpty() || now - lastSend < TTL_NANOS)) {
             unchanged++;
             return new ActionBarDecision(false, "", SKIPPED_UNCHANGED);
         }

@@ -1,0 +1,84 @@
+{
+  "previous": "CABFBC1E334B3F7C786A307BA48DCA9CA0B461A497B730CB83E9AFC3570E3BE9",
+  "current": "DA0B33490074AE7526355FD519DF4E485C88A3ABD66B2221C67833F0AD6F605B",
+  "classes": 446,
+  "changedClasses": [
+    "com/ashenrealms/rpg/combat/CcDrTracker$State.class",
+    "com/ashenrealms/rpg/combat/CcDrTracker$Status.class",
+    "com/ashenrealms/rpg/combat/CcDrTracker.class",
+    "com/ashenrealms/rpg/combat/CombatLife$Status.class",
+    "com/ashenrealms/rpg/combat/CombatLife.class",
+    "com/ashenrealms/rpg/skills/ActiveEffectRegistry$Sample.class",
+    "com/ashenrealms/rpg/skills/ActiveEffectRegistry.class",
+    "com/ashenrealms/rpg/skills/CombatSkillBridge.class"
+  ],
+  "removed": [
+    [
+      "public final class com.ashenrealms.rpg.combat.CombatLife",
+      "public com.ashenrealms.rpg.combat.CombatClock$Deadline acceptSkillStun(com.ashenrealms.rpg.combat.SessionKey, com.ashenrealms.rpg.combat.CcInput);",
+      "(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CcInput;)Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;"
+    ],
+    [
+      "public final class com.ashenrealms.rpg.combat.CombatLife",
+      "public void syncSkillStun(com.ashenrealms.rpg.combat.SessionKey, com.ashenrealms.rpg.combat.CombatClock$Deadline);",
+      "(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;)V"
+    ]
+  ],
+  "added": [
+    [
+      "public final class com.ashenrealms.rpg.combat.CombatLife",
+      "public com.ashenrealms.rpg.combat.CombatClock$Deadline acceptSkillControl(com.ashenrealms.rpg.combat.SessionKey, com.ashenrealms.rpg.combat.CcInput);",
+      "(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CcInput;)Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;"
+    ],
+    [
+      "public final class com.ashenrealms.rpg.combat.CombatLife",
+      "public void syncSkillControl(com.ashenrealms.rpg.combat.SessionKey, com.ashenrealms.rpg.combat.CombatClock$Deadline, com.ashenrealms.rpg.combat.CombatClock$Deadline);",
+      "(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;)V"
+    ]
+  ],
+  "oldSymbols": {
+    "acceptSkillStun": [
+      "com/ashenrealms/rpg/combat/CombatLife.class",
+      "com/ashenrealms/rpg/skills/CombatSkillBridge.class"
+    ],
+    "syncSkillStun": [
+      "com/ashenrealms/rpg/combat/CombatLife.class",
+      "com/ashenrealms/rpg/skills/CombatSkillBridge.class"
+    ],
+    "acceptSkillControl": [],
+    "syncSkillControl": []
+  },
+  "newSymbols": {
+    "acceptSkillStun": [],
+    "syncSkillStun": [],
+    "acceptSkillControl": [
+      "com/ashenrealms/rpg/combat/CombatLife.class",
+      "com/ashenrealms/rpg/skills/CombatSkillBridge.class"
+    ],
+    "syncSkillControl": [
+      "com/ashenrealms/rpg/combat/CombatLife.class",
+      "com/ashenrealms/rpg/skills/CombatSkillBridge.class"
+    ]
+  },
+  "javaMatches": [
+    "HEAD:src/main/java/com/ashenrealms/rpg/combat/CombatLife.java",
+    "HEAD:src/main/java/com/ashenrealms/rpg/skills/CombatSkillBridge.java"
+  ],
+  "git": "34890b36d4e0356e7e1dd135f909642d9b638765",
+  "remapped": "E01244BFF26587D8EBD3CA8DF4B80815A1FC9892B24DB865BCD86AB286AA4B9B",
+  "remappedPublicDescriptorsMatch": true,
+  "remappedSymbolsMatch": true,
+  "oldCall": [
+    "141: invokevirtual #797                // Method com/ashenrealms/rpg/combat/CombatLife.acceptSkillStun:(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CcInput;)Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;",
+    "205: invokevirtual #825                // Method com/ashenrealms/rpg/combat/CombatLife.syncSkillStun:(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;)V",
+    "78: invokevirtual #825                // Method com/ashenrealms/rpg/combat/CombatLife.syncSkillStun:(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;)V"
+  ],
+  "newCall": [
+    "157: invokevirtual #806                // Method com/ashenrealms/rpg/combat/CombatLife.acceptSkillControl:(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CcInput;)Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;",
+    "18: invokevirtual #898                // Method com/ashenrealms/rpg/combat/CombatLife.syncSkillControl:(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;)V"
+  ],
+  "remappedCall": [
+    "157: invokevirtual #1026               // Method com/ashenrealms/rpg/combat/CombatLife.acceptSkillControl:(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CcInput;)Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;",
+    "18: invokevirtual #1146               // Method com/ashenrealms/rpg/combat/CombatLife.syncSkillControl:(Lcom/ashenrealms/rpg/combat/SessionKey;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;Lcom/ashenrealms/rpg/combat/CombatClock$Deadline;)V"
+  ]
+}

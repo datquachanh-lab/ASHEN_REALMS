@@ -1,0 +1,58 @@
+{
+  "stage": "HS",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 411,
+  "baseline": {
+    "tests": 1371,
+    "xml": 145,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "99195ADF35C06DA0AB3AFFA8D93F50490AE9CC55F6EA208DCF3D8594F56636B5"
+  },
+  "focused": {
+    "tests": 236,
+    "xml": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "E83407113CCD6B98003082BDD59933917EE46B5290C26CB4B5D5625056AD45A3"
+  },
+  "regression": {
+    "tests": 1379,
+    "xml": 146,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "0DBFAAC9D8B92E418E899D1B5CDB7AF600F1713D3D6211EE0560B1FD42BDFBC3"
+  },
+  "new_tests": [
+    "directPlayerHitIsPublishedBeforeStartReturns",
+    "meteorKeepsOneContactAcrossTargetsAndGroundTicks",
+    "projectileSurvivesEightTickOpening",
+    "staleReceiptCannotStartAVisual(String)[1]",
+    "staleReceiptCannotStartAVisual(String)[2]",
+    "staleReceiptCannotStartAVisual(String)[3]",
+    "staleReceiptCannotStartAVisual(String)[4]",
+    "volleyPublishesFiveReportsAndOneCue"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD",
+  "candidate_sha256": "A04757467240393F359AAD43DE251282D0F9C91EB86D8FA73FC35DB9F202B22B",
+  "classes": 478,
+  "proof_sha256": "488E9AC4A823A0DB41072C55DFDB55F50AD7449C8752277157341ADEBBE0AAC9",
+  "journal_samples_sha256": "1D3543229EFDF77EC00EE392FF32E8C23E39C74CC8876D6EC3A8B8B09B48AFFD",
+  "levels": [
+    1,
+    17,
+    46
+  ],
+  "loadouts": 28,
+  "slots": 7,
+  "casts": 588,
+  "skills": 31,
+  "client": "NOT_RUN",
+  "fixture": "ConfirmedContactTest: in-memory combat, mock geometry and clock. No particle rendering.",
+  "contact_tests": 8,
+  "resource_pack_sha1": "acd534aab715db203e342fec560a8ba3028eede7"
+}

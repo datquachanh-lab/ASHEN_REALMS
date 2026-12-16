@@ -1,0 +1,297 @@
+{
+  "scope": "RC-16 partial. Paper 232 protocol 769, no graphics, no accessories. Human Vanguard level 1 common T3 Greatsword and common T1 Sentinel.",
+  "sequence": "Shift out helmet, chestplate, leggings and shift back in reverse order. /ashen profile after each change. Slots are raw window 0 indexes.",
+  "calculation": "Positive values rounded to nearest. n = count of intact worn Sentinel items. Base plus class flat plus gear plus set, then combined class and race percentages.",
+  "formulas": "STR (13+6*1.32+6*[n>=4])*1.12, VIT (13+3*1.32+[0,4,9,12][n-1])*1.15, AGI 14+2*[n>=2], DEF (14+[4,11,20,25][n-1]+8*[n>=2])*1.23, CRIT 5*1.03, RES (10+6*[n>=4])*1.03",
+  "profiles": {
+    "p4a": {
+      "slots": {
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8
+      },
+      "actual": {
+        "STR": 30,
+        "VIT": 33,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 5,
+        "RES": 16
+      },
+      "expected": {
+        "STR": 30,
+        "VIT": 33,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 5,
+        "RES": 16
+      },
+      "chat": [
+        "Chỉ số cơ bản: STR 30 | INT 10 | VIT 33 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 58 | CRIT 5% | RES 16"
+      ]
+    },
+    "p3a": {
+      "slots": {
+        "5": 10,
+        "6": 6,
+        "7": 7,
+        "8": 8
+      },
+      "actual": {
+        "STR": 23,
+        "VIT": 30,
+        "AGI": 16,
+        "DEF": 52,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "expected": {
+        "STR": 23,
+        "VIT": 30,
+        "AGI": 16,
+        "DEF": 52,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "chat": [
+        "Chỉ số cơ bản: STR 23 | INT 10 | VIT 30 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 52 | CRIT 5% | RES 10"
+      ]
+    },
+    "p2a": {
+      "slots": {
+        "5": 10,
+        "6": 11,
+        "7": 7,
+        "8": 8
+      },
+      "actual": {
+        "STR": 23,
+        "VIT": 24,
+        "AGI": 16,
+        "DEF": 41,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "expected": {
+        "STR": 23,
+        "VIT": 24,
+        "AGI": 16,
+        "DEF": 41,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "chat": [
+        "Chỉ số cơ bản: STR 23 | INT 10 | VIT 24 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 41 | CRIT 5% | RES 10"
+      ]
+    },
+    "p1": {
+      "slots": {
+        "5": 10,
+        "6": 11,
+        "7": 13,
+        "8": 8
+      },
+      "actual": {
+        "STR": 23,
+        "VIT": 20,
+        "AGI": 14,
+        "DEF": 22,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "expected": {
+        "STR": 23,
+        "VIT": 20,
+        "AGI": 14,
+        "DEF": 22,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "chat": [
+        "Chỉ số cơ bản: STR 23 | INT 10 | VIT 20 | AGI 14 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 22 | CRIT 5% | RES 10"
+      ]
+    },
+    "p2b": {
+      "slots": {
+        "5": 10,
+        "6": 11,
+        "7": 7,
+        "8": 8
+      },
+      "actual": {
+        "STR": 23,
+        "VIT": 24,
+        "AGI": 16,
+        "DEF": 41,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "expected": {
+        "STR": 23,
+        "VIT": 24,
+        "AGI": 16,
+        "DEF": 41,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "chat": [
+        "Chỉ số cơ bản: STR 23 | INT 10 | VIT 24 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 41 | CRIT 5% | RES 10"
+      ]
+    },
+    "p3b": {
+      "slots": {
+        "5": 10,
+        "6": 6,
+        "7": 7,
+        "8": 8
+      },
+      "actual": {
+        "STR": 23,
+        "VIT": 30,
+        "AGI": 16,
+        "DEF": 52,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "expected": {
+        "STR": 23,
+        "VIT": 30,
+        "AGI": 16,
+        "DEF": 52,
+        "CRIT": 5,
+        "RES": 10
+      },
+      "chat": [
+        "Chỉ số cơ bản: STR 23 | INT 10 | VIT 30 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 52 | CRIT 5% | RES 10"
+      ]
+    },
+    "p4b": {
+      "slots": {
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8
+      },
+      "actual": {
+        "STR": 30,
+        "VIT": 33,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 5,
+        "RES": 16
+      },
+      "expected": {
+        "STR": 30,
+        "VIT": 33,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 5,
+        "RES": 16
+      },
+      "chat": [
+        "Chỉ số cơ bản: STR 30 | INT 10 | VIT 33 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 58 | CRIT 5% | RES 16"
+      ]
+    }
+  },
+  "preservedStacks": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "newTransactions": 0,
+  "sha256": {
+    ".runtime_sandbox/jq_sentinel/target/AshenRPG.jar": "F326B5CAF53270B2CF1483351D93BDCD8885C1E56F2CE32E666C5A142CB84278",
+    ".runtime_sandbox/m3_thresholds/server/paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    ".runtime_sandbox/m3_thresholds/console.log": "1672F50BB45889A6968787BDEA304FB94F8156C6DD951B538A9A694120B8FFD6",
+    ".runtime_sandbox/m3_thresholds/profile_session.py": "A19E798A7E970AB3D2F5235F800C89AC304591F07664B3392EA6CC7713114F23",
+    ".runtime_sandbox/m22_cc04/server/plugins/AshenRPG/ashen_realms.db": "4A94EBF3879AFE6D85D9C668869A31E3D619AD3FE0720E649F319B17CF31B145",
+    ".runtime_sandbox/m3_thresholds/server/plugins/AshenRPG/ashen_realms.db": "E9B52BC06030419273A5B6219F3ADE4117BF0A268D9E5763E42AA489F4606CED",
+    ".runtime_sandbox/m22_cc04/server/floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "179FC4E3296BFA20A5CA164EADDE190F06481A09B9B35E7D6DBB228ECDA5046D",
+    ".runtime_sandbox/m3_thresholds/server/floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "7C8E3DEBEECDAC51300D9643E6A1226FA936AB92569126343A7C946BA6C84395",
+    ".runtime_sandbox/m3_thresholds/wire/trace.json": "0AD6246E283412FE8C07651ADE0505942B5C79789B5CB5442CF6DA0C915673B8",
+    "src/main/resources/config/classes.yml": "7B6B6FB8F810D38467445EB0BF1365A8180F5030CB0A3ACBC3A2DB188C704E0E",
+    "src/main/resources/config/stats.yml": "0E55AE7E2DFAAAA2257D1243C73CE0DE91B44B02725504F54C5CC63A9660DF9A",
+    "src/main/resources/config/races.yml": "6461989C94FBF1224F4075AB66ABFD89F64A2B5A45B3A0EED03B1875BB1C0316",
+    "src/main/resources/config/items.yml": "6DBC0330E1B061654FB6A823027CE53F650F52764DC30D749E426C47E70FE289",
+    ".runtime_sandbox/m3_thresholds/wire/003-slots.bin": "9493D27B2A882BE2A9E47144253B6DB76A4F688E7BF4D95B343458B73FA575F1",
+    ".runtime_sandbox/m3_thresholds/wire/012-chat.bin": "DC4F3F776FE06CD4665440388A0369289D0B2C09BB89C9A485172B8DE9D4AE20",
+    ".runtime_sandbox/m3_thresholds/wire/013-chat.bin": "C678128E27F4D66D69CFF312C326E07AF500C1D225EAED696BC8DD0D46F93FF1",
+    ".runtime_sandbox/m3_thresholds/wire/017-slots.bin": "9493D27B2A882BE2A9E47144253B6DB76A4F688E7BF4D95B343458B73FA575F1",
+    ".runtime_sandbox/m3_thresholds/wire/020-slots.bin": "68DB0175067E68D0144A6F2BFFC440B8007FA6702928D134FF60BA8A5506FF08",
+    ".runtime_sandbox/m3_thresholds/wire/029-chat.bin": "E44281D9519D34D9677331B4A754EB02602F35057A267B633B92761D387B9F3C",
+    ".runtime_sandbox/m3_thresholds/wire/030-chat.bin": "0420DB6D43EB8171777E0F46A17C32A3EDCB57502419729908FF7B3EDFB45FD8",
+    ".runtime_sandbox/m3_thresholds/wire/034-slots.bin": "68DB0175067E68D0144A6F2BFFC440B8007FA6702928D134FF60BA8A5506FF08",
+    ".runtime_sandbox/m3_thresholds/wire/037-slots.bin": "EC7B0EDAEE2C3F8412B8224C546BE820ED4E765BA05FF7616F2BC9B92015D139",
+    ".runtime_sandbox/m3_thresholds/wire/046-chat.bin": "E56DD2AF47BABF34FFED04ED86A69780443B899D557EA067169D5E8C9BE6A18E",
+    ".runtime_sandbox/m3_thresholds/wire/047-chat.bin": "9AE9DF234B00E49B1ABA0934197EA0C8CEC554092AFAC37DE1C31D75DED28943",
+    ".runtime_sandbox/m3_thresholds/wire/051-slots.bin": "EC7B0EDAEE2C3F8412B8224C546BE820ED4E765BA05FF7616F2BC9B92015D139",
+    ".runtime_sandbox/m3_thresholds/wire/054-slots.bin": "5EF90E6C7F00E0900F7B643484AD1D27ACE9695C2E3B5CB1D8CB0A72706C601D",
+    ".runtime_sandbox/m3_thresholds/wire/063-chat.bin": "ADB51C3147F083D3B552AA6F8F0B798A70A05D76FDE7C03F065A97D256D64FC8",
+    ".runtime_sandbox/m3_thresholds/wire/064-chat.bin": "E171188B47E5F8A231CFA91C69312F3BBFD69C7A97E5A0CBF7A5FABB42488486",
+    ".runtime_sandbox/m3_thresholds/wire/068-slots.bin": "5EF90E6C7F00E0900F7B643484AD1D27ACE9695C2E3B5CB1D8CB0A72706C601D",
+    ".runtime_sandbox/m3_thresholds/wire/071-slots.bin": "EC7B0EDAEE2C3F8412B8224C546BE820ED4E765BA05FF7616F2BC9B92015D139",
+    ".runtime_sandbox/m3_thresholds/wire/080-chat.bin": "E56DD2AF47BABF34FFED04ED86A69780443B899D557EA067169D5E8C9BE6A18E",
+    ".runtime_sandbox/m3_thresholds/wire/081-chat.bin": "9AE9DF234B00E49B1ABA0934197EA0C8CEC554092AFAC37DE1C31D75DED28943",
+    ".runtime_sandbox/m3_thresholds/wire/085-slots.bin": "EC7B0EDAEE2C3F8412B8224C546BE820ED4E765BA05FF7616F2BC9B92015D139",
+    ".runtime_sandbox/m3_thresholds/wire/088-slots.bin": "68DB0175067E68D0144A6F2BFFC440B8007FA6702928D134FF60BA8A5506FF08",
+    ".runtime_sandbox/m3_thresholds/wire/097-chat.bin": "E44281D9519D34D9677331B4A754EB02602F35057A267B633B92761D387B9F3C",
+    ".runtime_sandbox/m3_thresholds/wire/098-chat.bin": "0420DB6D43EB8171777E0F46A17C32A3EDCB57502419729908FF7B3EDFB45FD8",
+    ".runtime_sandbox/m3_thresholds/wire/102-slots.bin": "68DB0175067E68D0144A6F2BFFC440B8007FA6702928D134FF60BA8A5506FF08",
+    ".runtime_sandbox/m3_thresholds/wire/105-slots.bin": "9493D27B2A882BE2A9E47144253B6DB76A4F688E7BF4D95B343458B73FA575F1",
+    ".runtime_sandbox/m3_thresholds/wire/114-chat.bin": "DC4F3F776FE06CD4665440388A0369289D0B2C09BB89C9A485172B8DE9D4AE20",
+    ".runtime_sandbox/m3_thresholds/wire/115-chat.bin": "C678128E27F4D66D69CFF312C326E07AF500C1D225EAED696BC8DD0D46F93FF1"
+  }
+}

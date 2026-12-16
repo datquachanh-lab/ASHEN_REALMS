@@ -1,0 +1,27 @@
+{
+  "focused": 38,
+  "regression": 1177,
+  "original": 1162,
+  "added": 15,
+  "delta": [
+    "com/ashenrealms/rpg/combat/CcDrTracker$State.class",
+    "com/ashenrealms/rpg/combat/CcDrTracker$Status.class",
+    "com/ashenrealms/rpg/combat/CcDrTracker.class",
+    "com/ashenrealms/rpg/combat/CombatLife$Status.class",
+    "com/ashenrealms/rpg/combat/CombatLife.class",
+    "com/ashenrealms/rpg/skills/ActiveEffectRegistry$Sample.class",
+    "com/ashenrealms/rpg/skills/ActiveEffectRegistry.class",
+    "com/ashenrealms/rpg/skills/CombatSkillBridge.class"
+  ],
+  "files": [
+    "src/main/java/com/ashenrealms/rpg/combat/CcDrTracker.java",
+    "src/main/java/com/ashenrealms/rpg/combat/CombatLife.java",
+    "src/main/java/com/ashenrealms/rpg/skills/ActiveEffectRegistry.java",
+    "src/main/java/com/ashenrealms/rpg/skills/CombatSkillBridge.java",
+    "src/test/java/com/ashenrealms/rpg/skills/PlayerControlDeadlineTest.java"
+  ],
+  "baseline": "866DB6D6A0BD6C0E7883D41022DB34D1352CFCFB553915BA6561E8AB0036B627",
+  "failedRun": "F05067FA325677A6594F7579BAEB917E0CD1CB473775079797A27D7ACC9DFAFF",
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

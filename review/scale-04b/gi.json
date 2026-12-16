@@ -1,0 +1,40 @@
+{
+  "stage": "GI",
+  "base": "2d94741c8e90f9a2882a7e95e4104e40b3ed7c52",
+  "jar": "5E464D9F366377D734C97D217957AABECF0FCC8AF2158387F872F36F79E1A7DE",
+  "remap": "085EB5F54A8A6E4E7B2D2A7C71DDD63E1C6EC1BE1A34546038BF7374987E2AAD",
+  "classes": 462,
+  "inputs": 392,
+  "scope": "Paper 232 1.21.4 offline localhost, Drakari generation 2, optional Nexus entry to training",
+  "result": "PASS_OBSTRUCTED_THEN_CLEAR_SAMPLE",
+  "qa_jar": "894C3F413AEC4D515D4CAD998F28E76FA89D1ADADA01AC0C763056813769E746",
+  "qa_source": "8B76A15FB91FD5B62165FF8581C19A9651BDED60AED9C9F17348EA655B16273E",
+  "events": [
+    "[GateQA] TRAVEL floor_01_valthera -> world_nexus 8.5,-60.0,3.5",
+    "[GateQA] OBSTRUCTED world_nexus",
+    "/ashen class",
+    "/ashen valthera",
+    "[GateQA] BEFORE_CLEAR world_nexus",
+    "/ashen valthera",
+    "[GateQA] TRAVEL world_nexus -> floor_01_valthera 8.5,-60.0,3.5"
+  ],
+  "inventory_counts_unchanged": [
+    6,
+    0
+  ],
+  "instances": 6,
+  "equipment": 5,
+  "ledger": 25,
+  "db_changes": [
+    "players.updated_at"
+  ],
+  "gh_prelogin_stop": "99E3AC0CDE030DFFF560844D894972EF344DB5E21181FF5175FAFA46B0BB7464",
+  "paper_exit": 0,
+  "client_exit": 0,
+  "server_log": "59F14C0E169D97DB87E25615B07CAB71749B9B09890F92022CC4703B407EF8E2",
+  "client_log": "F09CDC468AF288A67061E1C999F4E344395E41ECD5146EFAA71F5FEC2E3E5DAE",
+  "images": {
+    "gi-hint.png": "48E04904224D55056BEC7AA4D4548F8A87141439331B3EBECABC7C24E3D79409",
+    "gi-blocked.png": "C976F974C61047C7E91AA317DD48C54B45CC3DD0C5C5AD6508D9D6D4E0E25690"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "core": "2A3BE49ED2BA09B6B13A2F43D5DAE3B493A41EE5B6768F5125940950FBA0B0CD",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "keepInventory": true,
+  "initialPlayer": "092E6D4EAA8C32E840548A0C200628BDFC7E48BB7C86068FA5E421B35372D8DD",
+  "initialDB": "2576B37A103BA019B7FDA500605B7F2D1E924FF5938FC700439548B40D3D6665",
+  "before": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      10,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      0,
+      "wpn_vanguard_greatsword",
+      3,
+      140,
+      140,
+      3
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "after": {
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      0,
+      "wpn_vanguard_greatsword",
+      3,
+      130,
+      140,
+      4
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      10,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      90,
+      100,
+      1
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      90,
+      100,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      80,
+      110,
+      3
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      110,
+      140,
+      3
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      130,
+      160,
+      3
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      90,
+      120,
+      3
+    ]
+  },
+  "events": [
+    "[02:31:37 INFO]: [DropQA] JT 105 BEFORE {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=2, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=3, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=2, c7be8d8e-702f-3f80-a843-8c75f2eb7481=0, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=2, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=0, fab95320-98dd-3546-8439-92e733088588=2}",
+    "[02:31:37 INFO]: [DropQA] JT 105 EVENT keep=true drops={}",
+    "[02:31:37 INFO]: [DropQA] JT 119 GROUND_PDC {}",
+    "[02:31:38 INFO]: [DropQA] JT 133 RECOVERED {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=4, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} slots=[WEAPON, HELMET, CHESTPLATE, LEGGINGS, BOOTS, RING, AMULET]",
+    "[02:31:41 INFO]: [DropQA] JT 182 STABLE {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=4, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} slots=[WEAPON, HELMET, CHESTPLATE, LEGGINGS, BOOTS, RING, AMULET]",
+    "[02:31:42 INFO]: [DropQA] JT 214 LOCATION 0 72455148-1f85-3d30-a6e3-7d571b9e2e7f",
+    "[02:31:42 INFO]: [DropQA] JT 214 LOCATION 9 ec2f42b0-501a-37a1-b133-1a2f3d568276",
+    "[02:31:42 INFO]: [DropQA] JT 214 LOCATION 10 f14d5c3f-f6a9-303c-9487-1615e8275203",
+    "[02:31:42 INFO]: [DropQA] JT 214 LOCATION 34 f71b2430-6247-3446-a88c-8f0b4f09a175",
+    "[02:31:42 INFO]: [DropQA] JT 214 LOCATION 35 c7be8d8e-702f-3f80-a843-8c75f2eb7481",
+    "[02:31:42 INFO]: [DropQA] JT 214 RESTORED {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=4, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} stats={STR=33.510400000000004, INT=10.0, VIT=47.104, AGI=16.0, DEX=10.0, WIS=13.0, DEF=57.81, CRIT=12.875, RES=20.6}"
+  ],
+  "receipts": [
+    [
+      "4c4d6676-3d10-31c1-b262-189315398d01",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "c224bb54-9062-3ca0-b1a4-d9be268e2ee2",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "3b1743a7-d9d6-3ed6-a036-932c39a4c892",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "ca747349-b5b2-3f47-b636-d768abcffce3",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "bc2789e1-f918-33bb-9327-57b15a737f65",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "6e63910f-010c-3104-a692-3f287dbec1be",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "81197477-799e-3838-8e97-a8a2783b73f5",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "21264842-e3e3-3d86-837f-d2d19acb19d7",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "02e0a312-7af7-36d7-a17d-c34965bfd161",
+      "DEATH_XP_V1",
+      "DELIVERED"
+    ]
+  ],
+  "db": "81C9295C554ADA4C0C1B12E66B086D228F087C733876E7C75365B282EC8A14B7",
+  "player": "ACB2F02D7BAF3860ABD2B57880A04392510669B69CAB57E01333CD6554905791",
+  "console": "9A102C7340E55CFB626D3BE336B4D63352C66B502EC952AF6CCBA14128E6DC6D",
+  "wire": "B6608845AB08EF3E42D31911EA08C1ED8155A20C9F21C004C1630D6C98D9355B",
+  "exit": 0
+}

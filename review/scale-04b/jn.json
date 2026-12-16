@@ -1,0 +1,162 @@
+{
+  "scope": "Only AshenRPG. Paper 232, protocol 769, no pack, no rendering, no confirmation.",
+  "inputs": "5572e09cc6b3085babe8f85f54a32eb12907467d7c4c40a0c7607d5920db5101",
+  "classes": 485,
+  "focused": 153,
+  "regression": 1465,
+  "retained": 1463,
+  "added": [
+    [
+      "com.ashenrealms.rpg.gui.WeaponTooltipTest",
+      "repairHoverQuotesActualMissingPointsAndKeepsBrokenWarning"
+    ],
+    [
+      "com.ashenrealms.rpg.gui.WeaponTooltipTest",
+      "forgeCardsDoNotAskToEquipTheRegisteredWeapon"
+    ]
+  ],
+  "serverExit": 0,
+  "cards": {
+    "Ashen Greatsword [T3]": [
+      "Tier: T3 | Rarity: COMMON",
+      "◆ Greatsword • Dành cho Vanguard",
+      "Sức mạnh vũ khí: 23,76",
+      "Gốc: STR +7,92 • VIT +3,96",
+      "Độ bền RPG: 110/140",
+      "Rune: 0/0 • Ô hỏng: 0",
+      "Chi phí sửa: 70 vàng",
+      "Nhấn để chọn"
+    ],
+    "Ashen Sentinel Helmet [T1]": [
+      "Tier: T1 | Rarity: COMMON",
+      "◆ Mũ • Mọi lớp đều dùng được.",
+      "Gốc: VIT +3 • DEF +5",
+      "Độ bền RPG: 100/120",
+      "Rune: 0/0 • Ô hỏng: 0",
+      "Chi phí sửa: 50 vàng",
+      "Nhấn để chọn"
+    ],
+    "Ashen Sentinel Chestplate [T1]": [
+      "Tier: T1 | Rarity: COMMON",
+      "◆ Áo giáp • Mọi lớp đều dùng được.",
+      "Gốc: VIT +5 • DEF +9",
+      "Độ bền RPG: 140/160",
+      "Rune: 0/0 • Ô hỏng: 0",
+      "Chi phí sửa: 50 vàng",
+      "Nhấn để chọn"
+    ],
+    "Ashen Sentinel Leggings [T1]": [
+      "Tier: T1 | Rarity: COMMON",
+      "◆ Quần giáp • Mọi lớp đều dùng được.",
+      "Gốc: AGI +2 • DEF +7",
+      "Độ bền RPG: 120/140",
+      "Rune: 0/0 • Ô hỏng: 0",
+      "Chi phí sửa: 50 vàng",
+      "Nhấn để chọn"
+    ],
+    "Ashen Sentinel Boots [T1]": [
+      "Tier: T1 | Rarity: COMMON",
+      "◆ Giày • Mọi lớp đều dùng được.",
+      "Gốc: AGI +4 • DEF +4",
+      "Độ bền RPG: 90/110",
+      "Rune: 0/0 • Ô hỏng: 0",
+      "Chi phí sửa: 50 vàng",
+      "Đang chọn"
+    ]
+  },
+  "button": [
+    "Độ bền: 90/110",
+    "Chi phí sửa: 50 vàng"
+  ],
+  "unchangedTables": [
+    "item_instances",
+    "player_equipment",
+    "material_balances",
+    "item_tx_ledger",
+    "pity_state",
+    "durability_death_ledger",
+    "schema_migrations",
+    "character_generations"
+  ],
+  "stacks": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "hashes": {
+    "AshenRPG.jar": "7359C06D4A0D698E6171679E2219819D3381F71483592C5085E786E3F3410393",
+    "focus.log": "CA7D2CDA01DAA6A0855200DE1DDC522BBD432691405CE770235B35B6A68B74DE",
+    "regression.log": "0EEC3C0A36F472F2A52313FCC1417AE136396B1EBDCEABD55E3AFABF9E2BDE04",
+    "package.log": "1BB22E3EE2E6BA7FAFDFB83201DC56AD3553340D9CE8723DAF8CDFAABA3BEF95",
+    "paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    "console.log": "270FECA0B0B01DEA89ABEC8E8B0ACD687AB9A4EF6CE7D5B2088297CC8D95FBB9",
+    "profile_session.py": "0CCA5858D4E90E1DC2385986D93A53F0286139F2AE7622CCE5F4C8A631FF74F3",
+    "000-chat.bin": "AA1598B7F3C1B280331C66B663917991C545406E10DE7886CE02954DB26A1FAB",
+    "001-chat.bin": "8B20AE27F53DE2C44ADF55D5F0FC0E25078585C534CA8F81CDB26773D9EF872D",
+    "002-chat.bin": "0EE9BBD4D22F84EAF9A9B4F9A175A15099817EFAD9E41561398A4611E3AA43BA",
+    "003-chat.bin": "9FDDD9E4DBCF00480578C309518D97E0A7C314B1B36FD00ECD61EFF47FF318D6",
+    "004-chat.bin": "AFA1AD13A621BBA5F4FECB5DCEADB64C9D8F0493D46A735AF5FDE04008B9BC5A",
+    "005-chat.bin": "B48BE818FA3F58A2676CAA8B01310F7BBC104054A53499CE185CAB6CE6E3831D",
+    "006-chat.bin": "07D5897676BED4F12B986AE4CA3A36B81907E8C8E3BD7FF9C730F0B7F4B27B76",
+    "007-chat.bin": "4E7919D84408AB240B1F76B389F97A215B0B5A69D9DD48765B1A44ABA5D37900",
+    "008-chat.bin": "F9D9FBFF97BAB7F250C7C43F0DA60456F8E1B0E06589E34BF7B73449D1B3D964",
+    "009-chat.bin": "16543C9321C3DD989CCC0374D1EAB5483F9923EF61B3D589631F282D59ADEF63",
+    "010-chat.bin": "DC4F3F776FE06CD4665440388A0369289D0B2C09BB89C9A485172B8DE9D4AE20",
+    "011-chat.bin": "C678128E27F4D66D69CFF312C326E07AF500C1D225EAED696BC8DD0D46F93FF1",
+    "012-chat.bin": "69FAEC3088641D5A279535DFC79E20E5066BDB408EC63A774DFA625FE0D07C06",
+    "013-chat.bin": "318EED29AB1B385105931C632426355F667B8308B6606208BC37342A0F7D9AF0",
+    "014-chat.bin": "95683549F15C809E5D2B94C01261B974FA7D3C718DCA94D65945C92245080D7E",
+    "015-open.bin": "F099C72A1883A2B8BB6FFF80E0DB0D59845EACBE1E06FE5D4EFE584C31748B92",
+    "016-items.bin": "F7408F94BA4FB47F42F3E01C0B4F30A0D54196ECF34B087BD93836BFA804AAE0",
+    "017-clicked2.bin": "AFB8504C8A8F68BCC58D24CF83860F98F11FFCF213EB567B1E521C5F3AF19096",
+    "018-items.bin": "E9EFE54B51D0AFB590128874A765994DA9127A794BE628B34B72FDBF8F46757A",
+    "019-clicked14.bin": "FE3902D429E22FA17582D6B9C7A34044A650A6E77FA256544030519E319C5D40",
+    "020-items.bin": "1177978CEC491A29C7A1421B3BC77EAB8AA473BBB3B2323B05AF191A1605B9C6",
+    "trace.json": "3C84DAC0304F4CC9963E0F10ED157076C98EC51D046A2295F60FE3C97839AACF"
+  }
+}

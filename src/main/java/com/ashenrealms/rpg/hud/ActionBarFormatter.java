@@ -7,6 +7,10 @@ public final class ActionBarFormatter {
     private ActionBarFormatter() {}
 
     public static HudRenderedKey format(HudPlayerSnapshot snapshot) {
+        return format(snapshot, false);
+    }
+
+    public static HudRenderedKey format(HudPlayerSnapshot snapshot, boolean readingChat) {
         var out = new StringBuilder(112);
         var resources = snapshot.resources().snapshot();
         for (ResourceType pool : ResourceType.values()) {
@@ -16,6 +20,7 @@ public final class ActionBarFormatter {
             if (pool == ResourceType.HP && snapshot.combat().shieldTotal() > 0)
                 out.append(" (+").append(Math.round(snapshot.combat().shieldTotal())).append(')');
         }
+        int poolsOnly = out.length();
         appendStatus(out, snapshot.combat());
         var cd = snapshot.cooldown();
         if (!cd.castingSkillId().isEmpty()) {
@@ -33,6 +38,9 @@ public final class ActionBarFormatter {
         if (buffs.unbreakableRemainingNanos() > 0) out.append(" | UNBRK");
         if (buffs.veilRemainingNanos() > 0) out.append(" | VEIL");
         if (buffs.counterRemainingNanos() > 0) out.append(" | CNTR");
+        // Never hide combat, casting, shields, cooldowns or an active buff.
+        if (readingChat && out.length() == poolsOnly && snapshot.combat().shieldTotal() <= 0)
+            return new HudRenderedKey("");
         return new HudRenderedKey(out.toString());
     }
 

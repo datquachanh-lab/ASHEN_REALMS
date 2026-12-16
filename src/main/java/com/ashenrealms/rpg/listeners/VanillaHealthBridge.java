@@ -54,6 +54,7 @@ public final class VanillaHealthBridge implements Listener {
         double capturedHealthScale = TARGET_HEALTH_SCALE;
         boolean capturedHealthScaled;
         double capturedAbsorption;
+        double projectedLimit = TARGET_MAX_HEALTH;
 
         BridgeState(Life life) {
             this.life = life;
@@ -131,7 +132,7 @@ public final class VanillaHealthBridge implements Listener {
         if (!state.activeInManagedWorld) {
             activate(player, state);
         }
-        applyView(player, view);
+        applyView(player, state, view);
     }
 
     private void activate(Player player, BridgeState state) {
@@ -164,12 +165,29 @@ public final class VanillaHealthBridge implements Listener {
         }
     }
 
-    private void applyView(Player player, VanillaHealthView view) {
+    // Paper converts setHealth to float before checking the effective attribute limit.
+    private static double writableHealth(double desired, double max) {
+        float candidate = (float) Math.min(desired, max);
+        return candidate > max ? Math.nextDown(candidate) : candidate;
+    }
+
+    private void capOnExit(Player player, double limit) {
+        double current = player.getHealth();
+        if (current > limit && !player.isDead()) {
+            player.setHealth(writableHealth(limit, limit));
+            healthWrites++;
+        }
+    }
+
+    private void applyView(Player player, BridgeState state, VanillaHealthView view) {
         UUID id = player.getUniqueId();
         reentryGuard.add(id);
         try {
             double maxAllowed = effectiveMaxHealth(player);
-            double targetHealth = Math.min(view.targetHealth(), maxAllowed);
+            // CraftPlayer scales raw health by scale / effective max. A modifier may
+            // prevent a base adjustment from reaching 20 or change during this life.
+            state.projectedLimit = view.targetHealth();
+            double targetHealth = writableHealth(view.targetHealth() / TARGET_HEALTH_SCALE * maxAllowed, maxAllowed);
             if (Math.abs(player.getHealth() - targetHealth) > EPSILON) {
                 player.setHealth(targetHealth);
                 healthWrites++;
@@ -208,8 +226,12 @@ public final class VanillaHealthBridge implements Listener {
         reentryGuard.add(id);
         try {
             AttributeInstance maxHealth = maxHealthLookup.apply(player);
+            // Discard any surplus used for scaling, never increase health on exit.
+            capOnExit(player, Math.min(state.projectedLimit, effectiveMaxHealth(player)));
             if (maxHealth != null && Math.abs(maxHealth.getBaseValue() - state.capturedBaseMaxHealth) > EPSILON) {
                 maxHealth.setBaseValue(state.capturedBaseMaxHealth);
+                // Read back the actual result including multiplicative modifiers.
+                capOnExit(player, effectiveMaxHealth(player));
             }
             if (Math.abs(player.getHealthScale() - state.capturedHealthScale) > EPSILON) {
                 player.setHealthScale(state.capturedHealthScale);

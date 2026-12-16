@@ -1,0 +1,71 @@
+{
+  "stage": "GJ",
+  "base": "ea3aa141dc7c112678be52c97ad573780b5d5edd",
+  "jar": "5E464D9F366377D734C97D217957AABECF0FCC8AF2158387F872F36F79E1A7DE",
+  "remap": "085EB5F54A8A6E4E7B2D2A7C71DDD63E1C6EC1BE1A34546038BF7374987E2AAD",
+  "scope": "Paper 232 localhost, synthetic first spawn, GUI clicks via Bukkit events, client inputs for commands, hit and dodge",
+  "result": "PASS_FLOW_WITH_SIMULATED_SELECTIONS",
+  "limitations": [
+    "physical mouse unverified",
+    "profile HUD overlap",
+    "restart not tested in GJ"
+  ],
+  "qa_jar": "0F928B07C45E377CCA6866036270B790B383776B2CB21FECF6FD21D0424A77B6",
+  "qa_source": "A9C4F342F9E66DC363CAD15720DF2685B5D9925A2D9FF86B2E9C7A5B46D1AFDC",
+  "events": [
+    "[GateQA] FIRST_NEXUS",
+    "[GateQA] TEST_CLICK race 10 [ashenrpg:race_id]",
+    "[GateQA] TEST_CLICK gender 11 [ashenrpg:r4_choice]",
+    "/ashen class",
+    "/ashen valthera",
+    "[GateQA] TRAVEL world_nexus -> floor_01_valthera 8.5,-60.0,3.5",
+    "/ashen class",
+    "/ashen class",
+    "[GateQA] TEST_CLICK class 10 [ashenrpg:class_id]",
+    "/ashen profile",
+    "/ashen valthera",
+    "/ashen class"
+  ],
+  "existing_inventories": [
+    6,
+    0
+  ],
+  "new_saved_stacks": 0,
+  "added": {
+    "players": {
+      "race": "human",
+      "player_class": "vanguard",
+      "level": 1,
+      "xp": 0,
+      "current_floor": 1,
+      "gold": 0,
+      "guild_id": null,
+      "tutorial_completed": 1,
+      "gender": "MALE"
+    },
+    "player_floors": {
+      "unlocked_floors": "[1]",
+      "obtained_seals": "[]",
+      "completed_quests": "[\"floor_01_tutorial\"]",
+      "faction_rep": "{}"
+    },
+    "character_resources": {
+      "current_hp": 250.0,
+      "current_mp": 90.0,
+      "current_sta": 85.0,
+      "current_poise": 65.0
+    },
+    "character_generations": {
+      "generation_id": 1
+    }
+  },
+  "paper_exit": 0,
+  "client_exit": 0,
+  "server_log": "4CD1B1CA27873C84DD0696B25055CFCD3052F01D638874F004429BCB04369078",
+  "client_log": "B724D2A2C5815C0526823388ACA791CE34DC80730F9F2249593E30F30AD93440",
+  "profile_private": "27FA3F59B029F89DED721E53526186FBB9B82F63A51BBD741B0B5F739CF47F30",
+  "images": {
+    "gj-hit.png": "6B71B1A87F0C47972DB4F96114674ABF9920C1C2AF563D103BB577DAED495890",
+    "gj-classes.png": "199A4EAB54600869CBD00F63CD37D775E075DCEC01F6F338E572D49A6CE30EE4"
+  }
+}

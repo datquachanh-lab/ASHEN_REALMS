@@ -6,6 +6,7 @@ import com.google.gson.Gson;
 import com.ashenrealms.rpg.crafting.DualMaterialCraftingEngine;
 import com.ashenrealms.rpg.database.ItemTransactionLedger.TxRecord;
 import com.ashenrealms.rpg.database.ItemTransactionLedger.TxState;
+import com.ashenrealms.rpg.crafting.TransactionCoordinator;
 import java.nio.charset.StandardCharsets;
 import java.sql.*;
 import java.util.*;
@@ -43,7 +44,7 @@ public final class DeathDurability {
 
     public record Armor(EquipmentSlot slot, WeaponCustody proof, int durability) {
         public Armor {
-            if (!slot.isArmor() || proof.id()==null || proof.template()==null || proof.template().isBlank()
+            if (!slot.isWearable() || proof.id()==null || proof.template()==null || proof.template().isBlank()
                     || proof.slot()!=index(slot) || proof.revision()<0 || durability<0)
                 throw new IllegalArgumentException("Invalid armor evidence");
         }
@@ -53,7 +54,11 @@ public final class DeathDurability {
                 case CHESTPLATE -> 38;
                 case LEGGINGS -> 37;
                 case BOOTS -> 36;
-                default -> throw new IllegalArgumentException("Not armor");
+                // Last two cells of the bottom storage row above the hotbar.
+                // Never reserve them or move a stack here to grant a bonus.
+                case RING -> 34;
+                case AMULET -> 35;
+                default -> throw new IllegalArgumentException("Not wearable");
             };
         }
     }
@@ -119,8 +124,8 @@ public final class DeathDurability {
                 throw new IllegalArgumentException("Invalid death target");
             if (target && (!owner.equals(weapon.owner()) || generation != weapon.life() ||
                     epoch != weapon.epoch() || weapon.id() == null || weapon.template() == null ||
-                    weapon.template().isBlank() || weapon.revision() < 0 || weapon.slot() < 7 ||
-                    weapon.slot() >= 36 || durability < 0 || (durability == 0) != (state == State.BROKEN)))
+                    weapon.template().isBlank() || weapon.revision() < 0 || !WeaponCustody.weaponSlot(weapon.slot()) ||
+                    durability < 0 || (durability == 0) != (state == State.BROKEN)))
                 throw new IllegalArgumentException("Invalid custody evidence");
         }
 
@@ -130,7 +135,14 @@ public final class DeathDurability {
     /** Weapon first if present, then armor in EquipmentSlot order. */
     record Link(UUID instance, UUID tx, String hash) {}
     record Summary(int version, String action, String request, long deathId, String slot,
-                   Snapshot snapshot, String snapshotHash, String result, List<Link> children, String upgradeHash) {}
+                   Snapshot snapshot, String snapshotHash, String result, List<Link> children, String upgradeHash,
+                   ArmorLink armorLink) {}
+    private record ArmorLink(WeaponCustody.Change change, String hash, int durability) {
+        Armor resolved(Armor piece) {
+            if (!piece.proof.equals(change.before())) return piece;
+            return new Armor(piece.slot,at(piece.proof,Math.incrementExact(piece.proof.revision())),durability);
+        }
+    }
     record Detail(int version, String action, String request, long deathId, UUID owner, long generation,
                   String slot, UUID instanceId, String template, int previousDurability, int durability,
                   int previousRevision, int revision, String cause, String result, String snapshotHash) {}
@@ -140,6 +152,7 @@ public final class DeathDurability {
     private static final class History {
         UUID claim;
         List<Proof> proof;
+        final Map<Integer,ArmorLink> armorLinks = new HashMap<>();
         final Map<Integer,ItemInstance> originals = new HashMap<>();
         final Set<UUID> unbound = new HashSet<>();
         final Map<Integer,UpgradeProof> linked = new HashMap<>();
@@ -171,7 +184,7 @@ public final class DeathDurability {
         }
     }
 
-    private static Bundle build(Snapshot s, long id, String upgradeHash) {
+    private static Bundle build(Snapshot s, long id, String upgradeHash, ArmorLink link) {
         String checksum = hash(JSON.toJson(s));
         String result = s.state == State.EFFECTIVE ? "DAMAGED" : s.state.name();
         var w = s.weapon;
@@ -187,6 +200,7 @@ public final class DeathDurability {
         var armor = new ArrayList<Detail>();
         var children = new ArrayList<>(links);
         for (Armor a : s.pieces()) {
+            if (link!=null) a=link.resolved(a);
             var p = a.proof();
             String key = s.key() + "/" + p.id();
             int next = a.durability == 0 ? p.revision() : Math.incrementExact(p.revision());
@@ -196,9 +210,9 @@ public final class DeathDurability {
             armor.add(edge);
             children.add(new Link(p.id(),tx(key),hash(JSON.toJson(edge))));
         }
-        int version = !armor.isEmpty() ? 3 : s.upgrade == null ? 1 : 2;
+        int version = link!=null ? 4 : !armor.isEmpty() ? 3 : s.upgrade == null ? 1 : 2;
         return new Bundle(new Summary(version,ACTION,s.key(),id,"WEAPON",
-                s,checksum,result,List.copyOf(children),upgradeHash),child,List.copyOf(armor));
+                s,checksum,result,List.copyOf(children),upgradeHash,link),child,List.copyOf(armor));
     }
 
     private void verifyRow(ItemTransactionLedger.TxRecord r, Snapshot s, String key, Object value)
@@ -214,7 +228,20 @@ public final class DeathDurability {
         check(parsed != null && parsed.deathId > 0 && parsed.snapshot != null, "Incomplete summary");
         Snapshot s = parsed.snapshot;
         check(parsed.upgradeHash == null || s.upgrade != null, "Unbound upgrade hash");
-        Bundle b = build(s, parsed.deathId, parsed.upgradeHash);
+        if (parsed.armorLink!=null) {
+            var link=parsed.armorLink;
+            var change=link.change;
+            var piece=s.pieces().stream().filter(a -> a.proof.equals(change.before())).findFirst()
+                    .orElseThrow(()->new SQLException("Unbound armor operation"));
+            var writer=ledger.findByTxId(c,change.tx()).orElseThrow(()->new SQLException("Missing armor writer"));
+            check(change.validRequest() && change.request().equals(writer.requestKey()) && change.action().equals(writer.action())
+                    && writer.ownerUuid().equals(s.owner) && writer.generation()==s.generation && writer.intact()
+                    && link.hash.equals(writer.payloadHash()) && writer.state()==TxState.DELIVERED && writer.attempt()==null
+                    && link.durability>0 && link.durability==("EQUIP_REPAIR".equals(change.action())
+                        ? Math.addExact(piece.durability,canonical(writer,Repair.class).restored()) : piece.durability),
+                    "Invalid armor writer at death");
+        }
+        Bundle b = build(s, parsed.deathId, parsed.upgradeHash,parsed.armorLink);
         verifyRow(row, s, s.key(), b.summary);
         if (b.detail != null) {
             var child = ledger.findByTxId(c, tx(b.detail.request)).orElse(null);
@@ -268,9 +295,14 @@ public final class DeathDurability {
     }
 
     public CompletableFuture<Receipt> submitConfirmed(Snapshot s, boolean exempt, CharacterManager characters) {
+        return submitConfirmed(s,exempt,characters,null);
+    }
+
+    public CompletableFuture<Receipt> submitConfirmed(Snapshot s, boolean exempt, CharacterManager characters,
+                                                       ArmorTicket ticket) {
         Objects.requireNonNull(characters);
         return db.forGeneration(s.owner,s.generation,c -> {
-            var receipt = apply(c,s,characters,exempt);
+            var receipt = apply(c,s,characters,exempt,ticket);
             try {
                 penalty(c,s,receipt.deathId(),exempt,characters,false);
                 characters.publishDeathXp(c,s.owner,s.generation,s.epoch);
@@ -290,7 +322,7 @@ public final class DeathDurability {
     }
 
     private ItemInstance armorRow(Connection c, EquipmentSlot slot, WeaponCustody proof) throws SQLException {
-        check(slot.isArmor() && (proof.slot()==Armor.index(slot) || proof.slot()>=7 && proof.slot()<36)
+        check(slot.isWearable() && (proof.slot()==Armor.index(slot) || proof.slot()>=7 && proof.slot()<36)
                 && weapons.registry().requireTemplate(proof.template()).slot()==slot
                 && new EquipmentRepository().findEquippedSlot(c,proof.owner(),slot).filter(proof.id()::equals).isPresent(),
                 "Armor slot changed");
@@ -298,7 +330,85 @@ public final class DeathDurability {
     }
 
     /** Only advance across a proven death edge. No adoption of an unrelated mutation. */
+    /** Capture only while the exact worn stack and the saved loadout agree. */
+    public static final class ArmorTicket {
+        private final EquipmentSlot slot;
+        private final WeaponCustody.Change change;
+        private final List<Proof> history;
+        private final int durability;
+
+        private ArmorTicket(EquipmentSlot slot, WeaponCustody.Change change, Plan initial) {
+            this.slot=slot;
+            this.change=change;
+            this.history=List.copyOf(initial.proof());
+            this.durability=initial.target().durability().current();
+        }
+    }
+
+    public ArmorTicket captureArmor(Connection c, EquipmentSlot slot, WeaponCustody.Change change,
+                                    WeaponCustody live, long epoch, int copies) throws SQLException {
+        check(slot!=null && slot.isWearable() && live!=null && live.slot()==Armor.index(slot)
+                && change!=null && live.equals(change.before()) && change.tx()!=null
+                && change.action()!=null && change.validRequest() && live.revision()>=0
+                && live.revision()<Integer.MAX_VALUE && copies==1 && live.epoch()==epoch,
+                "Invalid worn armor request");
+        var initial=armorPlan(c,slot,live);
+        check(!initial.advance() && live.matchesEquipment(initial.target(),epoch,copies)
+                && ledger.findByTxId(c,change.tx()).isEmpty(), "Unverified armor baseline");
+        return new ArmorTicket(slot,change,initial);
+    }
+
+    /** Receipt evidence only. A caller must re-read custody on the main thread before CAS. */
+    public Plan verifyArmorMutation(Connection c, ArmorTicket ticket, TransactionCoordinator.TxOutcome result,
+                                    WeaponCustody live, long epoch, int copies) throws SQLException {
+        check(ticket!=null && ticket.change.before().equals(live), "Changed armor before CAS");
+        return committedArmor(c,ticket,result,epoch,copies);
+    }
+
+    public void recheckArmorMutation(Connection c, ArmorTicket ticket, TransactionCoordinator.TxOutcome result,
+                                     Plan verified, WeaponCustody live, long epoch, int copies) throws SQLException {
+        check(ticket!=null && verified!=null && verified.after().equals(live)
+                && verified.equals(committedArmor(c,ticket,result,epoch,copies)), "Changed armor after CAS");
+    }
+
+    private Plan committedArmor(Connection c, ArmorTicket ticket, TransactionCoordinator.TxOutcome result,
+                                long epoch, int copies) throws SQLException {
+        var change=ticket.change;
+        var before=change.before();
+        var after=at(before,before.revision()+1);
+        check(result!=null && result.status()==TransactionCoordinator.TxStatus.COMMITTED_DELIVERED
+                && change.tx().equals(result.txId()) && after.matchesEquipment(result.updatedItem(),epoch,copies),
+                "Unconfirmed armor commit");
+        var current=armorPlan(c,ticket.slot,after);
+        check(!current.advance() && current.target().equals(result.updatedItem()), "Unexpected armor state");
+        var row=ledger.findByTxId(c,change.tx()).orElseThrow(()->new SQLException("Missing armor receipt"));
+        var edge=new Proof(change.tx(),change.action(),change.request(),row.payloadHash());
+        var prior=new ArrayList<>(current.proof());
+        check(row.payloadJson().equals(result.payloadJson()) && prior.remove(edge) && prior.equals(ticket.history),
+                "Armor history changed");
+        return new Plan(before,after,current.target(),current.claim(),null,List.copyOf(current.proof()));
+    }
+
     public Plan armorPlan(Connection c, EquipmentSlot slot, WeaponCustody live) throws SQLException {
+        return armorPlan(c,slot,live,false);
+    }
+
+    /** Only admission of an already worn piece may bridge a standalone committed upgrade. */
+    public Plan wornJoinPlan(Connection c,EquipmentSlot slot,WeaponCustody live,long epoch,int copies) throws SQLException {
+        check(slot!=null && slot.isWearable() && live!=null && live.slot()==Armor.index(slot)
+                && copies==1 && epoch>0 && epoch==live.epoch() && live.revision()>=0,
+                "Unverified worn armor admission");
+        return armorPlan(c,slot,live,true);
+    }
+
+    public void recheckWornJoin(Connection c, EquipmentSlot slot, WeaponCustody current, long epoch,
+                                int copies, Plan prior) throws SQLException {
+        check(prior!=null && prior.after().equals(current) && copies==1 && current.epoch()==epoch
+                && prior.equals(wornJoinPlan(c,slot,prior.before(),epoch,copies)),
+                "Worn armor proof changed after CAS");
+    }
+
+    private Plan armorPlan(Connection c, EquipmentSlot slot, WeaponCustody live, boolean admission) throws SQLException {
         scope(c,live.owner(),live.life());
         var item = items.findById(c,live.id()).orElseThrow();
         var after = at(live,item.revision());
@@ -306,8 +416,17 @@ public final class DeathDurability {
         var history = verifiedHistory(c,live,item);
         if (!after.equals(live)) {
             Detail edge = history.damage.get(item.revision());
+            if (admission && edge==null && history.claim==null
+                    && (long)live.revision()+1==item.revision()) {
+                var proof=standalone(c,live,item,history,slot);
+                return new Plan(live,after,item,null,proof,history.proof);
+            }
+            var link=history.armorLinks.get(item.revision());
+            boolean linked=link!=null && live.revision()==link.change.before().revision()
+                    && live.id().equals(link.change.before().id()) && live.template().equals(link.change.before().template());
             check(edge != null && history.claim != null && edge.slot.equals(slot.name())
-                    && edge.previousRevision==live.revision() && edge.revision==live.revision()+1,
+                    && edge.previousRevision==(long)live.revision()+(linked?1:0)
+                    && edge.revision()==(long)edge.previousRevision()+1,
                     "Unproven armor revision");
         }
         return new Plan(live,after,item,history.claim,null,history.proof);
@@ -320,6 +439,7 @@ public final class DeathDurability {
         check(s.equals(b.summary.snapshot), "Conflicting claim");
         if (s.weapon != null) validate(c, at(s.weapon, b.detail.revision), b.detail.durability);
         for (Armor a : s.pieces()) {
+            if (b.summary.armorLink!=null) a=b.summary.armorLink.resolved(a);
             var item = armorRow(c,a.slot,at(a.proof,a.durability==0 ? a.proof.revision() : Math.incrementExact(a.proof.revision())));
             check(item.durability().current()==Math.max(0,a.durability-10),"Armor post-state mismatch");
         }
@@ -327,10 +447,33 @@ public final class DeathDurability {
     }
 
     Receipt apply(Connection c, Snapshot s) throws SQLException {
-        return apply(c,s,null,false);
+        return apply(c,s,null,false,null);
     }
 
-    private Receipt apply(Connection c, Snapshot s, CharacterManager characters, boolean exempt) throws SQLException {
+    private ArmorLink resolveArmor(Connection c, Snapshot s, ArmorTicket ticket) throws SQLException {
+        if (ticket==null) return null;
+        var change=ticket.change;
+        var before=change.before();
+        check(s.pieces().contains(new Armor(ticket.slot,before,ticket.durability)), "Missing pending armor at claim");
+        var row=ledger.findByTxId(c,change.tx()).orElse(null);
+        if (row==null || row.state()==TxState.ROLLED_BACK) {
+            var original=armorPlan(c,ticket.slot,before);
+            check(!original.advance() && original.proof().equals(ticket.history),"Unconfirmed armor rollback");
+            return null;
+        }
+        var item=items.findById(c,before.id()).orElseThrow();
+        check(!item.isBroken() && before.revision()<Integer.MAX_VALUE-1, "Cannot debit pending armor");
+        var post=at(before,before.revision()+1);
+        var plan=armorPlan(c,ticket.slot,post);
+        check(!plan.advance() && post.epoch()==s.epoch && post.revision()==item.revision() && plan.target().equals(item),
+                "Wrong armor before death");
+        var prior=new ArrayList<>(plan.proof());
+        check(prior.remove(new Proof(change.tx(),change.action(),change.request(),row.payloadHash()))
+                && prior.equals(ticket.history),"Unproven armor operation at death");
+        return new ArmorLink(change,row.payloadHash(),item.durability().current());
+    }
+
+    Receipt apply(Connection c, Snapshot s, CharacterManager characters, boolean exempt, ArmorTicket ticket) throws SQLException {
         scope(c, s.owner, s.generation);
         check(c.getAutoCommit(), "Nested death transaction");
         var old = ledger.findByTxId(c, tx(s.key()));
@@ -366,10 +509,12 @@ public final class DeathDurability {
                     upgradeHash = row.payloadHash();
                 }
             }
-            var bundle = build(s, id, upgradeHash);
+            var link=resolveArmor(c,s,ticket);
+            var bundle = build(s, id, upgradeHash,link);
             ItemInstance before = s.weapon == null ? null : validate(c, s.weapon, s.durability);
             var armorRows = new ArrayList<ItemInstance>();
             for (Armor a : s.pieces()) {
+                if (link!=null) a=link.resolved(a);
                 var item = armorRow(c,a.slot,a.proof);
                 check(item.durability().current()==a.durability,"Armor durability changed");
                 requireHistory(c,a.proof,item);
@@ -509,6 +654,9 @@ public final class DeathDurability {
             if (!"DAMAGED".equals(edge.result)) continue;
             check(revisions.add(edge.revision), "Competing transitions");
             history.damage.put(edge.revision,edge);
+            var link=b.summary.armorLink;
+            if (link!=null && live.id().equals(link.change.before().id()))
+                history.armorLinks.put(edge.revision,link);
             if (edge.revision == item.revision()) {
                 check(item.durability().current() == edge.durability, "Incorrect post-death durability");
                 match = s.token;
@@ -522,6 +670,11 @@ public final class DeathDurability {
     // canonical receipts, allowing only validated death damage between upgrades.
     private UpgradeProof standalone(Connection c, WeaponCustody live, ItemInstance item,
                                     History history) throws SQLException {
+        return standalone(c,live,item,history,null);
+    }
+
+    private UpgradeProof standalone(Connection c, WeaponCustody live, ItemInstance item,
+                                    History history, EquipmentSlot wornSlot) throws SQLException {
         check(!item.isBroken(), "Broken weapon cannot resume an upgrade");
         Map<Integer, ItemTransactionLedger.TxRecord> upgrades = new TreeMap<>();
         String prefix = live.id() + "/";
@@ -561,9 +714,18 @@ public final class DeathDurability {
             tier = result.tierAfter();
         }
         var last = upgrades.get(item.revision());
-        check(last != null && tier == item.tier()
-                && new WeaponCustody.Change(last.txId(),last.action(),last.requestKey(),live)
-                        .provesTransition(last,item), "Invalid standalone transition");
+        check(last != null && tier == item.tier(), "Invalid standalone transition");
+        var change=new WeaponCustody.Change(last.txId(),last.action(),last.requestKey(),live);
+        if (wornSlot==null) {
+            check(change.provesTransition(last,item), "Invalid standalone transition");
+        } else {
+            // The canonical replay above pins the exact instance, request, result and revision.
+            check(wornSlot.isWearable() && live.slot()==Armor.index(wornSlot)
+                    && weapons.registry().requireTemplate(item.templateId()).slot()==wornSlot
+                    && change.validRequest() && live.revision()>=0 && (long)live.revision()+1==item.revision()
+                    && at(live,item.revision()).matchesEquipment(item,live.epoch(),1),
+                    "Invalid standalone armor transition");
+        }
         int durability = item.durability().current();
         for (var damage : history.damage.descendingMap().values()) {
             check(damage.durability() == durability, "Unexplained durability change");

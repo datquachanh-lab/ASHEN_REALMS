@@ -38,6 +38,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Logger;
 
+import com.ashenrealms.rpg.gui.SmithFeedback;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -245,6 +247,10 @@ class CraftingAndBlacksmithTest {
             assertTrue(failOutcome.isCommitted());
             assertEquals(Tier.T1, failOutcome.updatedItem().tier());
             assertEquals(rev + 1, failOutcome.updatedItem().revision());
+            var feedback = SmithFeedback.describe(failOutcome.txId(), "TIER_UPGRADE", baseItem.templateId(),
+                    baseItem.withRevision(rev), failOutcome);
+            assertFalse(feedback.success());
+            assertTrue(feedback.message().contains("Vẫn ở T1"), feedback.message());
             rev = failOutcome.updatedItem().revision();
         }
         assertEquals(3, TestDatabaseAccess.<Integer>executeSync(db, conn -> pityRepo.getFailCount(conn, player, Tier.T2)).intValue());
@@ -255,6 +261,8 @@ class CraftingAndBlacksmithTest {
         assertEquals(Tier.T2, pityOutcome.updatedItem().tier());
         assertEquals(List.of("rune_ruby"), pityOutcome.updatedItem().sockets().socketedRunes());
         assertEquals(0, TestDatabaseAccess.<Integer>executeSync(db, conn -> pityRepo.getFailCount(conn, player, Tier.T2)).intValue());
+        assertTrue(SmithFeedback.describe(pityTx, "TIER_UPGRADE", baseItem.templateId(),
+                baseItem.withRevision(rev), pityOutcome).success());
         long goldAfterPity = pityOutcome.updatedGold();
 
         // Retry same txId -> IDEMPOTENT_REPLAY, never rerolls or double-debits
@@ -330,6 +338,14 @@ class CraftingAndBlacksmithTest {
         assertEquals(1, failedInfuse.updatedItem().sockets().brokenSockets());
         assertEquals(0, failedInfuse.updatedItem().sockets().unlockedSockets());
 
+        assertTrue(SmithFeedback.describe(repaired.txId(), "REPAIR", damaged.templateId(), damaged, repaired).success());
+        assertTrue(SmithFeedback.describe(unlocked.txId(), "UNLOCK_SOCKET", damaged.templateId(),
+                repaired.updatedItem(), unlocked).success());
+        var miss = SmithFeedback.describe(failedInfuse.txId(), "INFUSE_RUNE", "rune_ruby",
+                unlocked.updatedItem(), failedInfuse);
+        assertFalse(miss.success());
+        assertTrue(miss.message().contains("hỏng một ô Rune"), miss.message());
+
         // Repair broken socket, then succeed infusion
         var repairedSocket = runeService.repairBrokenSocket(
                 UUID.randomUUID(), player, itemId, failedInfuse.updatedItem().revision())
@@ -341,6 +357,10 @@ class CraftingAndBlacksmithTest {
         var infused = runeService.infuseRune(
                 UUID.randomUUID(), player, itemId, repairedSocket.updatedItem().revision(), "rune_ruby")
                 .get(5, TimeUnit.SECONDS);
+        assertTrue(SmithFeedback.describe(repairedSocket.txId(), "REPAIR_BROKEN_SOCKET", damaged.templateId(),
+                failedInfuse.updatedItem(), repairedSocket).success());
+        assertTrue(SmithFeedback.describe(infused.txId(), "INFUSE_RUNE", "rune_ruby",
+                repairedSocket.updatedItem(), infused).success());
         assertEquals(List.of("rune_ruby"), infused.updatedItem().sockets().socketedRunes());
     }
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "71c749a",
+  "inputs_sha256": "68513a5fa73c5abaa91c043034aec4ccb570d8cf02e6577c6b1b0ce0d65be767",
+  "focused": 93,
+  "regression": 1428,
+  "new_tests": [
+    [
+      "com.ashenrealms.rpg.database.GenerationIdentityTest",
+      "mismatchedCraftWithValidChecksumCannotReserveDeliverOrAck"
+    ],
+    [
+      "com.ashenrealms.rpg.database.GenerationIdentityTest",
+      "paidCraftSurvivesFullBagAndRestartWithoutRechargingOrRedelivery"
+    ]
+  ],
+  "logs": {
+    "focus.log": "751447C7C4D3E92EC31B5CAAEF128D35A6B0EA89D84637BC2BBE8D8704024E86",
+    "regression.log": "237D0FC1C5B77C3CD49453520324772BAA32B7FEBE560BD5FA1775812C5237ED"
+  },
+  "historical_copies": {
+    "ix_saved2": {
+      "copy_sha256": "E59EFDEE6A283B944173C7226D976A2B43317AB9A185DB86FBC02A691B26CAF9",
+      "canonical_delivered_payloads": 2
+    },
+    "jb_paper": {
+      "copy_sha256": "E6609ABE3FF893F7FEFFA97E00B72DC2BF1339DBB6BEAF98E54553038BF5D221",
+      "canonical_delivered_payloads": 7
+    }
+  },
+  "unique_instances": 7,
+  "scope": "Offline SQLite V4. Callback false represents no delivery, true represents confirmed delivery. No Paper, no client or inventory mutation. Historical receipts checked for canonical bytes only, not replayed."
+}

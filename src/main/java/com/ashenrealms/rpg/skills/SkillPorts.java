@@ -78,6 +78,10 @@ public final class SkillPorts {
         /** Translate this CC intent through the target's WP04 Boss Poise policy. */
         void bossControl(Cast cast, Target target, Effect control, double skillPoise);
         void cleanse(Cast cast, UUID target, List<String> oldestFirst);
+        default boolean tryCleanse(Cast cast, UUID target, ActiveEffectRegistry effects, int limit) {
+            cleanse(cast,target,effects.cleanse(target,limit));
+            return true;
+        }
         void effect(Cast cast, UUID target, Effect kind, double magnitude, double seconds);
         void shield(Cast cast, UUID target, UUID grantId, double amount, double seconds);
     }

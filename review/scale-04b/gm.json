@@ -1,0 +1,36 @@
+{
+  "stage": "GM",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 394,
+  "baseline": {
+    "tests": 1262,
+    "xml": 135,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "E3E6F7E88726D7A180ADF805096E201D4420A93EC6D52CED29B70F594A85DDA9"
+  },
+  "focused": {
+    "tests": 22,
+    "xml": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "4F2712FC6E0EC4355C25ADF558261B8C90AAFB8E40FFF7B7A82E23883A36C236"
+  },
+  "regression": {
+    "tests": 1265,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "7222EC2D0207EB0208DBCC373B7071DD5E8E9332820F6CD0926DAEBC13F1984A"
+  },
+  "new_tests": [
+    "readsOnlyCurrentOwnerAndDoesNotSpend",
+    "shortagesAndSurplusAreExact",
+    "zeroWalletIsNotAnUnknownCharacter"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

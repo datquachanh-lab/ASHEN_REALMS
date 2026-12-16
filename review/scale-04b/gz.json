@@ -1,0 +1,38 @@
+{
+  "stage": "GZ",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 395,
+  "baseline": {
+    "tests": 1285,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "AAB17B169B10E7D561B75F2D7871BA29C37A5B65DA8D8F48ED25F3F10218AC61"
+  },
+  "focused": {
+    "tests": 31,
+    "xml": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "4453B4852857C64E41E5E6B454A42619E9F8738FAFBC0D70D47C80FFFB24773E"
+  },
+  "regression": {
+    "tests": 1290,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "660C503AC3C104AC0DA551060CA5AB880B505A297506D7F17B8BBE4EDA8D6FE4"
+  },
+  "new_tests": [
+    "noSuggestionForUnassignedOrHigherFloorOrAmbiguousRecipe",
+    "valtheraWeaponUsesActualClassAndFloor(PlayerClass, String, int, int, int)[1]",
+    "valtheraWeaponUsesActualClassAndFloor(PlayerClass, String, int, int, int)[2]",
+    "valtheraWeaponUsesActualClassAndFloor(PlayerClass, String, int, int, int)[3]",
+    "valtheraWeaponUsesActualClassAndFloor(PlayerClass, String, int, int, int)[4]"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

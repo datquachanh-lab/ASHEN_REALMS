@@ -298,6 +298,52 @@ public final class CharacterManager {
         });
     }
 
+    public CompletableFuture<Boolean> mayEnterTraining(UUID id, long generation, long epoch) {
+        if (!sessions.isCurrent(id, epoch) || !trainingEligible(cache.get(id), generation))
+            return CompletableFuture.completedFuture(false);
+        return databaseManager.forGeneration(id, generation, conn ->
+                trainingEligible(repository.findByUuid(conn, id).orElse(null), generation)
+                && repository.hasValtheraAccess(conn, id) && sessions.isCurrent(id, epoch));
+    }
+
+    /** Only the server-side training observer submits a completed pair of actions. */
+    public CompletableFuture<Boolean> completeValtheraTraining(UUID id, long generation, long epoch) {
+        return completeValtheraTraining(id, generation, epoch, false)
+                .thenApply(CharacterRepository.TrainingResult::completed);
+    }
+
+    public CompletableFuture<CharacterRepository.TrainingResult> completeValtheraTraining(
+            UUID id, long generation, long epoch, boolean smithGrant) {
+        var rejected = CharacterRepository.TrainingResult.REJECTED;
+        if (generation <= 0 || !sessions.isCurrent(id, epoch) || !trainingEligible(cache.get(id), generation))
+            return CompletableFuture.completedFuture(rejected);
+        return databaseManager.forGeneration(id, generation, conn -> {
+            CharacterData row = repository.findByUuid(conn, id).orElse(null);
+            if (!trainingEligible(row, generation) || !sessions.isCurrent(id, epoch)) return rejected;
+            var result = smithGrant ? repository.finishTraining(conn, id, generation)
+                    : new CharacterRepository.TrainingResult(repository.updateTutorialCompleted(conn, id, true), false, 0);
+            if (!result.completed()) return rejected;
+            synchronized (sessions) {
+                if (sessions.isCurrent(id, epoch)) {
+                    cache.computeIfPresent(id, (key, current) -> {
+                        if (current.generation() != generation) return current;
+                        CharacterData next = current.copy();
+                        next.setTutorialCompleted(true);
+                        if (result.awarded()) next.setGold(result.gold());
+                        next.setUpdatedAt(Instant.now().toEpochMilli());
+                        return next;
+                    });
+                }
+            }
+            return result;
+        });
+    }
+
+    public static boolean trainingEligible(CharacterData row, long generation) {
+        return row != null && generation > 0 && row.generation() == generation && row.hasRace()
+                && row.getCurrentFloor() == 1 && !row.hasPlayerClass() && !row.isTutorialCompleted();
+    }
+
     public CompletableFuture<Boolean> setTutorialCompleted(UUID uuid, boolean completed) {
         Objects.requireNonNull(uuid, "uuid must not be null");
         return databaseManager.forCharacter(uuid, conn -> {

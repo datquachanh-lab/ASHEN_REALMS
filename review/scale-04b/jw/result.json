@@ -1,0 +1,835 @@
+{
+  "scope": "Paper protocol 769. Driver reused compression variable as rune index. Ruby x4, first failed then repaired, three succeeded. Stopped on full socket menu before another click. Clean server exit then independent readback.",
+  "core": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "instance": [
+    "f14d5c3f-f6a9-303c-9487-1615e8275203",
+    "597b8668-c570-3381-8404-90fc22d4c220",
+    "wpn_vanguard_warhammer",
+    "COMMON",
+    0,
+    3,
+    0,
+    "[\"rune_ruby\",\"rune_ruby\",\"rune_ruby\"]",
+    7,
+    150,
+    150,
+    32,
+    1
+  ],
+  "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+  "generation": 1,
+  "transactions": [
+    [
+      "bef6f98c-cb06-4ecf-a3a2-06d8ca5145a4",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "UNLOCK_SOCKET",
+      "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"unlockedSockets\":1,\"revision\":25}",
+      "6857b6275817b5007e4ebe4077151ee39577ca2db5cd9430c0bdde74899d9fdf",
+      "DELIVERED",
+      1797441284276,
+      1797441284287,
+      1,
+      null,
+      "f14d5c3f-f6a9-303c-9487-1615e8275203/24"
+    ],
+    [
+      "1d0f7e98-466e-41c6-9546-f52753860c6c",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "INFUSE_RUNE",
+      "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"runeId\":\"rune_ruby\",\"succeeded\":false,\"brokenSockets\":1,\"revision\":26}",
+      "5e35645eb63513529a9177747f8531add7dd769556a65caf3f05f7a42c204ee1",
+      "DELIVERED",
+      1797441289280,
+      1797441289282,
+      1,
+      null,
+      "f14d5c3f-f6a9-303c-9487-1615e8275203/25/rune_ruby"
+    ],
+    [
+      "2a7094a3-fc73-4c19-9062-d935e6f6bafc",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "REPAIR_BROKEN_SOCKET",
+      "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"unlockedSockets\":1,\"brokenSockets\":0,\"revision\":27}",
+      "e37fd4746ccfaa722741890f7f198b6012d3986a28d5a6be411be469b7b0dbf8",
+      "DELIVERED",
+      1797441292521,
+      1797441292523,
+      1,
+      null,
+      "f14d5c3f-f6a9-303c-9487-1615e8275203/26"
+    ],
+    [
+      "4bc7918a-7df2-48a4-b78e-4a6efeb1e12e",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "INFUSE_RUNE",
+      "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"runeId\":\"rune_ruby\",\"succeeded\":true,\"brokenSockets\":0,\"revision\":28}",
+      "621d48c43fb92556c7d11300edc5f7e06d88df772945c15458dc25ba9f176d67",
+      "DELIVERED",
+      1797441296870,
+      1797441296872,
+      1,
+      null,
+      "f14d5c3f-f6a9-303c-9487-1615e8275203/27/rune_ruby"
+    ],
+    [
+      "97e637ab-ccee-4db2-b480-0a2c54da0f55",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "UNLOCK_SOCKET",
+      "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"unlockedSockets\":2,\"revision\":29}",
+      "90e06eb79e9a38c6af3d47395a6b6e1c40e58e8b806a241e20ade43ecef7da66",
+      "DELIVERED",
+      1797441300270,
+      1797441300270,
+      1,
+      null,
+      "f14d5c3f-f6a9-303c-9487-1615e8275203/28"
+    ],
+    [
+      "11d3479e-894f-44c2-8f3e-646ed3aa696b",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "INFUSE_RUNE",
+      "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"runeId\":\"rune_ruby\",\"succeeded\":true,\"brokenSockets\":0,\"revision\":30}",
+      "1bca68fb11573b410db17249cd5ae3b38dce209eb32a2180ef5a059542655900",
+      "DELIVERED",
+      1797441304768,
+      1797441304769,
+      1,
+      null,
+      "f14d5c3f-f6a9-303c-9487-1615e8275203/29/rune_ruby"
+    ],
+    [
+      "d9c2a44c-2d26-4ee4-8860-f30bcce89f29",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "UNLOCK_SOCKET",
+      "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"unlockedSockets\":3,\"revision\":31}",
+      "33db188c39b1400aef1d6190ea2099f1c97e94782da38f46b2a3fad6676582ea",
+      "DELIVERED",
+      1797441308264,
+      1797441308266,
+      1,
+      null,
+      "f14d5c3f-f6a9-303c-9487-1615e8275203/30"
+    ],
+    [
+      "97cd1a55-02d1-4562-a359-0f41b44a9617",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "INFUSE_RUNE",
+      "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"runeId\":\"rune_ruby\",\"succeeded\":true,\"brokenSockets\":0,\"revision\":32}",
+      "7e0ad7183f1b571c3075d7df001a0edbc861abdba4d8fd03b8c7d0a6dbaf5af7",
+      "DELIVERED",
+      1797441313261,
+      1797441313261,
+      1,
+      null,
+      "f14d5c3f-f6a9-303c-9487-1615e8275203/31/rune_ruby"
+    ]
+  ],
+  "startGold": 22600,
+  "finalGold": 20150,
+  "stacks": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      7,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "hashes": {
+    ".runtime_sandbox\\m3_jv_tiers\\server\\plugins\\AshenRPG\\ashen_realms.db": "8920AF426763FC66AE3012346017B2D7E1CDCAD50A90604D6F709144D1EF37AE",
+    ".runtime_sandbox\\m3_jv_tiers\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "C09D5D777396094B81F5E0C4872626AE30D61635358DC15F16BE89D420344FD9",
+    ".runtime_sandbox\\m3_jw_runes\\server\\plugins\\AshenRPG\\ashen_realms.db": "5AB85647965D76B437CE5D929907A7C8A8E87B10F128A19E4361A2B44C030607",
+    ".runtime_sandbox\\m3_jw_runes\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "A757248E79BEDA83CE1362CB61C7D75D5AD4CAF20705A60389523F06462D3B7A",
+    ".runtime_sandbox\\m3_jw_runes\\console.log": "C5E01EF55861FE554F2E8B64F14891F82C39945C5569E5E90C687364F707FE1B",
+    ".runtime_sandbox\\m3_jw_runes\\profile_session.py": "115F536875A89923A996B47D950ABCF85D3C44BC3AC86A1BE7C8C54880BADC2E",
+    ".runtime_sandbox\\m3_jw_resume\\server\\plugins\\AshenRPG\\ashen_realms.db": "FD6180A5F8A5D760A7699D5561A1174D9C08071CD0EDAB9ECCFBB25D2C866830",
+    ".runtime_sandbox\\m3_jw_resume\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "B54B842A886F792AC33D3E5CB80B4EC9923601BFAEAC7FB42DC2C101A68A1322",
+    ".runtime_sandbox\\m3_jw_resume\\console.log": "4BA45A0232032310257061F4C76E847605C3AB5614D140B1339509B5AF541EF5",
+    ".runtime_sandbox\\m3_jw_resume\\wire\\020-items.bin": "D27C00662CA74B5CE5E3E76B11A0FB816780354D57C56E6CF0982FC701C0705C"
+  },
+  "wireManifest": "db83ff182061a66786b45835c6f572ed54902536fc8785b6a02c985cd35e0ca7",
+  "beforeAndFeedback": [
+    "",
+    "[AshenRPG] Chào mừng trở lại, Scale04A! [Race: Human | Class: Vanguard | Level 1]",
+    "=== HỒ SƠ NHÂN VẬT: Scale04A ===",
+    "UUID: 597b8668-c570-3381-8404-90fc22d4c220",
+    "Chủng tộc (Race): Human",
+    "Class: Vanguard (Tank / Đấu sĩ)",
+    "Cấp độ (Level): 1 | XP: 0",
+    "Tầng hiện tại: Tầng 1 | Gold: 22600",
+    "Hướng dẫn Tầng 1: Đã hoàn thành",
+    "Tài nguyên: HP 346/768 | MP 90/102 | STA 84/126 | Poise 109/182",
+    "Chỉ số cơ bản: STR 38 | INT 10 | VIT 53 | AGI 16 | DEX 10",
+    "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21",
+    "Vũ khí • Ashen Warhammer [T7]  [Xem chỉ số]",
+    "[AshenRPG] Giới tính: Nam • /ashen gender",
+    "[Chỉ số] [Kỹ năng] [Giá rèn]",
+    "[AshenRPG] Thợ Rèn: Đã mở một ô Rune.",
+    "[AshenRPG] Thợ Rèn: Khảm thất bại. Đã tính phí, hỏng một ô Rune.",
+    "[AshenRPG] Thợ Rèn: Đã sửa một ô Rune.",
+    "[AshenRPG] Thợ Rèn: Đã khảm Rune.",
+    "[AshenRPG] Thợ Rèn: Đã mở một ô Rune.",
+    "[AshenRPG] Thợ Rèn: Đã khảm Rune.",
+    "[AshenRPG] Thợ Rèn: Đã mở một ô Rune.",
+    "[AshenRPG] Thợ Rèn: Đã khảm Rune."
+  ],
+  "afterRestart": [
+    "",
+    "[AshenRPG] Chào mừng trở lại, Scale04A! [Race: Human | Class: Vanguard | Level 1]",
+    "=== HỒ SƠ NHÂN VẬT: Scale04A ===",
+    "UUID: 597b8668-c570-3381-8404-90fc22d4c220",
+    "Chủng tộc (Race): Human",
+    "Class: Vanguard (Tank / Đấu sĩ)",
+    "Cấp độ (Level): 1 | XP: 0",
+    "Tầng hiện tại: Tầng 1 | Gold: 20150",
+    "Hướng dẫn Tầng 1: Đã hoàn thành",
+    "Tài nguyên: HP 346/768 | MP 90/102 | STA 84/126 | Poise 109/182",
+    "Chỉ số cơ bản: STR 51 | INT 10 | VIT 53 | AGI 16 | DEX 10",
+    "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21",
+    "Vũ khí • Ashen Warhammer [T7]  [Xem chỉ số]",
+    "[AshenRPG] Giới tính: Nam • /ashen gender",
+    "[Chỉ số] [Kỹ năng] [Giá rèn]"
+  ],
+  "preview": [
+    [
+      0,
+      "Rèn T1",
+      [
+        "Chọn mẫu để xem vàng và nguyên liệu.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      1,
+      "Nâng bậc",
+      [
+        "Kiểm tra bậc đích và tỉ lệ thành công.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      2,
+      "Sửa chữa",
+      [
+        "Xem độ bền và chi phí sửa.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      3,
+      "Khảm rune",
+      [
+        "Kiểm tra ô rune và vật phẩm đích.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      4,
+      "Ghép đá 5:1",
+      [
+        "Ghép năm viên cùng loại thành một.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      5,
+      "◆ Xem chỉ số",
+      [
+        "Đối chiếu chỉ số trước khi quyết định.",
+        "Đang xem"
+      ]
+    ],
+    [
+      7,
+      "20150 vàng",
+      [
+        "Số dư khi mở trang"
+      ]
+    ],
+    [
+      10,
+      "Ashen Warhammer [T7]",
+      [
+        "Tier: T7 | Rarity: COMMON",
+        "◆ Warhammer • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 47",
+        "Gốc: STR +11,75 • VIT +9,4",
+        "Độ bền RPG: 150/150",
+        "Rune: 3/3 • Ô hỏng: 0",
+        "◇ 1 RUBY Lv.1 · STR +4",
+        "◇ 2 RUBY Lv.1 · STR +4",
+        "◇ 3 RUBY Lv.1 · STR +4",
+        "Đang chọn"
+      ]
+    ],
+    [
+      11,
+      "Ashen Sentinel Helmet [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Mũ • Mọi lớp đều dùng được.",
+        "Gốc: VIT +3 • DEF +5",
+        "Độ bền RPG: 100/120",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      12,
+      "Ashen Sentinel Chestplate [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Áo giáp • Mọi lớp đều dùng được.",
+        "Gốc: VIT +5 • DEF +9",
+        "Độ bền RPG: 140/160",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      13,
+      "Ashen Sentinel Leggings [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Quần giáp • Mọi lớp đều dùng được.",
+        "Gốc: AGI +2 • DEF +7",
+        "Độ bền RPG: 120/140",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      14,
+      "Ashen Sentinel Boots [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Giày • Mọi lớp đều dùng được.",
+        "Gốc: AGI +4 • DEF +4",
+        "Độ bền RPG: 90/110",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      15,
+      "Ashen Sentinel Ring [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Nhẫn • Nhẫn ở ô 8 hàng ngay trên hotbar",
+        "Gốc: STR +3 • CRIT +2,5%",
+        "Độ bền RPG: 100/100",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      16,
+      "Ashen Sentinel Amulet [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Dây chuyền • Dây chuyền ở ô 9 hàng ngay trên hotbar",
+        "Gốc: WIS +3 • RES +4",
+        "Độ bền RPG: 100/100",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      40,
+      "Xem trước chỉ số",
+      [
+        "Đã đạt bậc tối đa T7.",
+        "Ashen Sentinel Set • 6/6",
+        "2 món đang dùng • VIT +4  DEF +8",
+        "4 món đang dùng • STR +6  RES +6",
+        "6 món đang dùng • VIT +12  CRIT +5",
+        "Nhấn để đọc trong chat"
+      ]
+    ],
+    [
+      54,
+      "Ashen Greatsword [T3]",
+      [
+        "Tier: T3 | Rarity: COMMON",
+        "◆ Greatsword • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 23,76",
+        "Gốc: STR +7,92 • VIT +3,96",
+        "Độ bền RPG: 110/140",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Cầm tay chính • /ashen equip"
+      ]
+    ],
+    [
+      57,
+      "Ashen Greatsword [T2]",
+      [
+        "Tier: T2 | Rarity: COMMON",
+        "◆ Greatsword • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 20,7",
+        "Gốc: STR +6,9 • VIT +3,45",
+        "Độ bền RPG: 140/140",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Cầm tay chính • /ashen equip"
+      ]
+    ],
+    [
+      79,
+      "Ashen Sentinel Ring [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Nhẫn • Nhẫn ở ô 8 hàng ngay trên hotbar",
+        "Gốc: STR +3 • CRIT +2,5%",
+        "Độ bền RPG: 100/100",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhẫn ở ô 8 hàng ngay trên hotbar • /ashen equip ring"
+      ]
+    ],
+    [
+      80,
+      "Ashen Sentinel Amulet [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Dây chuyền • Dây chuyền ở ô 9 hàng ngay trên hotbar",
+        "Gốc: WIS +3 • RES +4",
+        "Độ bền RPG: 100/100",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Dây chuyền ở ô 9 hàng ngay trên hotbar • /ashen equip amulet"
+      ]
+    ],
+    [
+      88,
+      "Ashen Warhammer [T7]",
+      [
+        "Tier: T7 | Rarity: COMMON",
+        "◆ Warhammer • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 47",
+        "Gốc: STR +11,75 • VIT +9,4",
+        "Độ bền RPG: 150/150",
+        "Rune: 3/3 • Ô hỏng: 0",
+        "◇ 1 RUBY Lv.1 · STR +4",
+        "◇ 2 RUBY Lv.1 · STR +4",
+        "◇ 3 RUBY Lv.1 · STR +4",
+        "Cầm tay chính • /ashen equip"
+      ]
+    ]
+  ],
+  "full": [
+    [
+      0,
+      "Rèn T1",
+      [
+        "Chọn mẫu để xem vàng và nguyên liệu.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      1,
+      "Nâng bậc",
+      [
+        "Kiểm tra bậc đích và tỉ lệ thành công.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      2,
+      "Sửa chữa",
+      [
+        "Xem độ bền và chi phí sửa.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      3,
+      "◆ Khảm rune",
+      [
+        "Kiểm tra ô rune và vật phẩm đích.",
+        "Đang xem"
+      ]
+    ],
+    [
+      4,
+      "Ghép đá 5:1",
+      [
+        "Ghép năm viên cùng loại thành một.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      5,
+      "Xem chỉ số",
+      [
+        "Đối chiếu chỉ số trước khi quyết định.",
+        "Nhấn để mở"
+      ]
+    ],
+    [
+      7,
+      "20150 vàng",
+      [
+        "Số dư khi mở trang"
+      ]
+    ],
+    [
+      10,
+      "Ashen Warhammer [T7]",
+      [
+        "Tier: T7 | Rarity: COMMON",
+        "◆ Warhammer • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 47",
+        "Gốc: STR +11,75 • VIT +9,4",
+        "Độ bền RPG: 150/150",
+        "Rune: 3/3 • Ô hỏng: 0",
+        "◇ 1 RUBY Lv.1 · STR +4",
+        "◇ 2 RUBY Lv.1 · STR +4",
+        "◇ 3 RUBY Lv.1 · STR +4",
+        "Đang chọn"
+      ]
+    ],
+    [
+      11,
+      "Ashen Sentinel Helmet [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Mũ • Mọi lớp đều dùng được.",
+        "Gốc: VIT +3 • DEF +5",
+        "Độ bền RPG: 100/120",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      12,
+      "Ashen Sentinel Chestplate [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Áo giáp • Mọi lớp đều dùng được.",
+        "Gốc: VIT +5 • DEF +9",
+        "Độ bền RPG: 140/160",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      13,
+      "Ashen Sentinel Leggings [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Quần giáp • Mọi lớp đều dùng được.",
+        "Gốc: AGI +2 • DEF +7",
+        "Độ bền RPG: 120/140",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      14,
+      "Ashen Sentinel Boots [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Giày • Mọi lớp đều dùng được.",
+        "Gốc: AGI +4 • DEF +4",
+        "Độ bền RPG: 90/110",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      15,
+      "Ashen Sentinel Ring [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Nhẫn • Nhẫn ở ô 8 hàng ngay trên hotbar",
+        "Gốc: STR +3 • CRIT +2,5%",
+        "Độ bền RPG: 100/100",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      16,
+      "Ashen Sentinel Amulet [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Dây chuyền • Dây chuyền ở ô 9 hàng ngay trên hotbar",
+        "Gốc: WIS +3 • RES +4",
+        "Độ bền RPG: 100/100",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhấn để chọn"
+      ]
+    ],
+    [
+      28,
+      "Crimson Ruby Rune",
+      [
+        "Cấp 1 • Common • Nếu khảm thành công",
+        "STR +4",
+        "Chưa có ô rune trống.",
+        "Nhấn để chọn rune"
+      ]
+    ],
+    [
+      29,
+      "Arcane Sapphire Rune",
+      [
+        "Cấp 1 • Common • Nếu khảm thành công",
+        "INT +4",
+        "Chưa có ô rune trống.",
+        "Nhấn để chọn rune"
+      ]
+    ],
+    [
+      30,
+      "Vital Emerald Rune",
+      [
+        "Cấp 1 • Common • Nếu khảm thành công",
+        "VIT +4",
+        "Chưa có ô rune trống.",
+        "Nhấn để chọn rune"
+      ]
+    ],
+    [
+      31,
+      "Swift Topaz Rune",
+      [
+        "Cấp 1 • Common • Nếu khảm thành công",
+        "AGI +4 • DEX +2",
+        "Chưa có ô rune trống.",
+        "Nhấn để chọn rune"
+      ]
+    ],
+    [
+      32,
+      "Mystic Amethyst Rune",
+      [
+        "Cấp 1 • Common • Nếu khảm thành công",
+        "WIS +4 • RES +2",
+        "Chưa có ô rune trống.",
+        "Nhấn để chọn rune"
+      ]
+    ],
+    [
+      33,
+      "Aegis Diamond Rune",
+      [
+        "Cấp 1 • Common • Nếu khảm thành công",
+        "DEF +4 • CRIT +1,5%",
+        "Chưa có ô rune trống.",
+        "Nhấn để chọn rune"
+      ]
+    ],
+    [
+      40,
+      "Đã hết ô rune",
+      [
+        "Ashen Warhammer [T7]",
+        "Không thể mở thêm ô Rune."
+      ]
+    ],
+    [
+      54,
+      "Ashen Greatsword [T3]",
+      [
+        "Tier: T3 | Rarity: COMMON",
+        "◆ Greatsword • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 23,76",
+        "Gốc: STR +7,92 • VIT +3,96",
+        "Độ bền RPG: 110/140",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Cầm tay chính • /ashen equip"
+      ]
+    ],
+    [
+      57,
+      "Ashen Greatsword [T2]",
+      [
+        "Tier: T2 | Rarity: COMMON",
+        "◆ Greatsword • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 20,7",
+        "Gốc: STR +6,9 • VIT +3,45",
+        "Độ bền RPG: 140/140",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Cầm tay chính • /ashen equip"
+      ]
+    ],
+    [
+      79,
+      "Ashen Sentinel Ring [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Nhẫn • Nhẫn ở ô 8 hàng ngay trên hotbar",
+        "Gốc: STR +3 • CRIT +2,5%",
+        "Độ bền RPG: 100/100",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Nhẫn ở ô 8 hàng ngay trên hotbar • /ashen equip ring"
+      ]
+    ],
+    [
+      80,
+      "Ashen Sentinel Amulet [T1]",
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Dây chuyền • Dây chuyền ở ô 9 hàng ngay trên hotbar",
+        "Gốc: WIS +3 • RES +4",
+        "Độ bền RPG: 100/100",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Dây chuyền ở ô 9 hàng ngay trên hotbar • /ashen equip amulet"
+      ]
+    ],
+    [
+      88,
+      "Ashen Warhammer [T7]",
+      [
+        "Tier: T7 | Rarity: COMMON",
+        "◆ Warhammer • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 47",
+        "Gốc: STR +11,75 • VIT +9,4",
+        "Độ bền RPG: 150/150",
+        "Rune: 3/3 • Ô hỏng: 0",
+        "◇ 1 RUBY Lv.1 · STR +4",
+        "◇ 2 RUBY Lv.1 · STR +4",
+        "◇ 3 RUBY Lv.1 · STR +4",
+        "Cầm tay chính • /ashen equip"
+      ]
+    ]
+  ],
+  "afterStacks": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      7,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  }
+}

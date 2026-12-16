@@ -1,0 +1,41 @@
+{
+  "stage": "GY",
+  "scope": "Offline Core. Two equal-deadline Heavy Strikes. First hit observer replaces the other session and starts a fresh cast. No direct call to commit.",
+  "inputs": 395,
+  "baseline": {
+    "tests": 1283,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "329E142AEB33734384B5B8FB5230085742A14CE883BA583982CA8BC2F746BC5C"
+  },
+  "focused": {
+    "tests": 18,
+    "xml": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "E5E776665B2A562C2413B057AA88B75DB39643BC5178D0EB8203243A49F8EEB4"
+  },
+  "regression": {
+    "tests": 1285,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "AAB17B169B10E7D561B75F2D7871BA29C37A5B65DA8D8F48ED25F3F10218AC61"
+  },
+  "new_tests": [
+    "secondCastInSameTickCannotCrossReconnectDuringFirstHit(boolean)[1]",
+    "secondCastInSameTickCannotCrossReconnectDuringFirstHit(boolean)[2]"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD",
+  "input_delta": [
+    "src/test/java/com/ashenrealms/rpg/skills/ReplacedResourceLifeTest.java"
+  ],
+  "source_sha256": "7C49CBF5008DC0F46842FD3649D621E642AA2848CBA331085AF0E6845F54A079",
+  "base": "209b9037a218353fc14790cf9d7b081cef362b7e",
+  "adm_03": "PARTIAL"
+}

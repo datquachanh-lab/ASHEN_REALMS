@@ -1,0 +1,288 @@
+{
+  "source": "7e80db4afeb9b936b8038bd34e615378f0500620",
+  "jar": "DA0B33490074AE7526355FD519DF4E485C88A3ABD66B2221C67833F0AD6F605B",
+  "status": "PARTIAL",
+  "evidence": {
+    "EA": {
+      "manifestSha256": "FC5140F94D0CFB322029CCF051ADBFEC60FAFB543E35DCBCCC4D810705FC059B",
+      "verificationSha256": "D9FD3DE0A00B9AF41B86A9BB8808179B2685896082FF052177DB62C77E01B398",
+      "samples": [
+        {
+          "life": "71",
+          "epoch": "3",
+          "WP": "10.0",
+          "damage": "9.0"
+        },
+        {
+          "life": "71",
+          "epoch": "3",
+          "WP": "18.0",
+          "damage": "16.2"
+        },
+        {
+          "life": "72",
+          "epoch": "4",
+          "WP": "10.0",
+          "damage": "9.0"
+        },
+        {
+          "life": "72",
+          "epoch": "4",
+          "WP": "10.0",
+          "damage": "9.0"
+        },
+        {
+          "life": "72",
+          "epoch": "4",
+          "WP": "10.0",
+          "damage": "9.0"
+        },
+        {
+          "life": "72",
+          "epoch": "4",
+          "WP": "18.0",
+          "damage": "16.2"
+        },
+        {
+          "life": "72",
+          "epoch": "4",
+          "WP": "18.0",
+          "damage": "16.2"
+        }
+      ],
+      "scope": "offline, synthetic DB V4, no physical weapon; simulated in-memory custody and loadout; real cast and damage pipeline",
+      "focused": 11,
+      "newCases": [
+        "retirementFencesCacheProofAndDamage"
+      ]
+    },
+    "EB": {
+      "manifestSha256": "3669406A725163C8C007C593F2DA1F4A0FE34126151DC7FA122B99C575230D55",
+      "verificationSha256": "403664B029B64F850026DFAD3B246955215DA93EF20E47B3E99D738566BBF2ED",
+      "paperLogSha256": "D5A1705F294756AFF06D1DA8B11E39065D9F3A0B7AF9B5FBE275EE7598BDC12E",
+      "paperExit": 0,
+      "scope": "Paper server, real deserialized ItemStack, proxy Player and inventory, no client or login",
+      "oldRejected": 7,
+      "freshMatched": 7,
+      "lateSyncDenied": 2,
+      "WP": 10
+    },
+    "EC": {
+      "manifestSha256": "C9DFEC18F2E951EAD1182F396C3BD31B43CAEFBDCABA6338203F41A4B5F05C37",
+      "verificationSha256": "AC6015D1D0AE79FC2522C16E68830320C43EA48D1060F5B5A723CD08A042049E",
+      "paperLogSha256": "5AA0F940F27973CE3E5E07D519905D770FD107CDA2D1D7660FD7100DD3DB66E6",
+      "paperExit": 0,
+      "remap": "E01244BFF26587D8EBD3CA8DF4B80815A1FC9892B24DB865BCD86AB286AA4B9B",
+      "clientExits": [
+        0,
+        0
+      ],
+      "realStacksUnchanged": true,
+      "unchangedTables": [
+        "schema_migrations",
+        "player_floors",
+        "item_instances",
+        "auction_listings",
+        "player_equipment",
+        "item_tx_ledger",
+        "legacy_material_balances",
+        "legacy_pity_state",
+        "legacy_durability_death_ledger",
+        "character_generations",
+        "material_balances",
+        "pity_state",
+        "durability_death_ledger",
+        "reset_holds"
+      ],
+      "events": [
+        {
+          "tick": 363,
+          "observation": "PRE_KICK caster=true online=true current=true mark=1030836900 pool=1030836900"
+        },
+        {
+          "tick": 364,
+          "observation": "AFTER caster=false online=true current=true mark=964462000 pool=964462000"
+        },
+        {
+          "tick": 367,
+          "observation": "DURING caster=false online=true current=true mark=837323600 pool=837323600"
+        },
+        {
+          "tick": 367,
+          "observation": "DODGE locked=true result=false before=110.0 after=110.0"
+        },
+        {
+          "tick": 368,
+          "observation": "MOVE phase=5 stunned=true cancelled=true delta=0.21"
+        },
+        {
+          "tick": 394,
+          "observation": "PAST caster=false online=true current=true mark=0 pool=0"
+        },
+        {
+          "tick": 394,
+          "observation": "DODGE locked=false result=true before=110.0 after=85.0"
+        },
+        {
+          "tick": 395,
+          "observation": "MOVE phase=6 stunned=false cancelled=false delta=0.21"
+        },
+        {
+          "tick": 412,
+          "observation": "EC_COMPLETE"
+        }
+      ]
+    },
+    "ED": {
+      "manifestSha256": "97F6E432DCDCF232206D4116B891B726021F106741EBFE1AD9EA05834414342D",
+      "verificationSha256": "C68323F36B1DABD9135EA62EF52612207BD1AF20AE9842D5714CA252225D97B6",
+      "paperLogSha256": "416D4C4CD86BEAE696A2480B6115E578691B34CB964DDCFBB2EB6793C35AA8C8",
+      "paperExit": 0,
+      "excluded": "GLFW failure on disconnected client, subsequent reconnect observer stalled on UUID lookup"
+    },
+    "EE": {
+      "manifestSha256": "CB9463DE239B6C864FB1EDA63D3B0594696340FFECB0E799359E6B2F07D174B7",
+      "verificationSha256": "D6286E29AE6A90E3544C77648692AD2218EB5DB2B9D55AA0384F588F483FD85A",
+      "paperLogSha256": "840EDD039FA9AA1F3B45EC1A4E4C1E260047B684423C1E80C8161CAB3EA30F98",
+      "paperExit": 0,
+      "remap": "E01244BFF26587D8EBD3CA8DF4B80815A1FC9892B24DB865BCD86AB286AA4B9B",
+      "clientExits": [
+        0,
+        0
+      ],
+      "realStacksUnchanged": true,
+      "unchangedTables": [
+        "schema_migrations",
+        "player_floors",
+        "item_instances",
+        "auction_listings",
+        "player_equipment",
+        "item_tx_ledger",
+        "legacy_material_balances",
+        "legacy_pity_state",
+        "legacy_durability_death_ledger",
+        "character_generations",
+        "material_balances",
+        "pity_state",
+        "durability_death_ledger",
+        "reset_holds"
+      ],
+      "events": [
+        {
+          "tick": 444,
+          "observation": "PRE_KICK caster=true online=true current=true mark=1018621400 pool=1018621400"
+        },
+        {
+          "tick": 444,
+          "observation": "QUIT_LOW caster=true online=true current=true mark=1014598400 pool=1014598400"
+        },
+        {
+          "tick": 444,
+          "observation": "QUIT_MON current=false"
+        },
+        {
+          "tick": 445,
+          "observation": "RETIRED left=971784400 current=false mark=null state=false hud=0"
+        },
+        {
+          "tick": 741,
+          "observation": "RETURN left=-13832713900 generation=2"
+        },
+        {
+          "tick": 741,
+          "observation": "RETURNED caster=true online=true current=true mark=0 pool=0"
+        },
+        {
+          "tick": 772,
+          "observation": "DODGE locked=false result=true before=110.0 after=85.0"
+        },
+        {
+          "tick": 774,
+          "observation": "MOVE phase=5 stunned=false cancelled=false delta=0.21"
+        },
+        {
+          "tick": 790,
+          "observation": "EE_COMPLETE"
+        }
+      ]
+    },
+    "EF": {
+      "paperLogSha256": "8A4B877EA1CB589C9D11C243F5B7D42B2978CD3DBCEE7E0D1AF090349013C130",
+      "paperExit": 0,
+      "excluded": "observer label mismatch before login"
+    },
+    "EG": {
+      "paperLogSha256": "EC996AE59CBD6F172F3845E825EE8AFC230FB8D05F183EF1D3173E61490271C2",
+      "paperExit": 0,
+      "excluded": "expired before cast"
+    },
+    "EH": {
+      "manifestSha256": "6DB347E04AD9391000415771692CB6AD55F3BFF1A6DB4E56DD87C454D36AC20E",
+      "verificationSha256": "2CBAE0F2258E9539593F1AEA666ABA1F2937BE805AA7E75CC70E0E46628137BB",
+      "paperLogSha256": "5B0B3445F94EF070B2DA78AEC8BF2383D3E0970D22E84509A9060D6885A1B39F",
+      "paperExit": 0,
+      "remap": "E01244BFF26587D8EBD3CA8DF4B80815A1FC9892B24DB865BCD86AB286AA4B9B",
+      "clientExits": [
+        0,
+        0
+      ],
+      "realStacksUnchanged": true,
+      "unchangedTables": [
+        "schema_migrations",
+        "player_floors",
+        "item_instances",
+        "auction_listings",
+        "player_equipment",
+        "item_tx_ledger",
+        "legacy_material_balances",
+        "legacy_pity_state",
+        "legacy_durability_death_ledger",
+        "character_generations",
+        "material_balances",
+        "pity_state",
+        "durability_death_ledger",
+        "reset_holds"
+      ],
+      "events": [
+        {
+          "tick": 687,
+          "observation": "PRE_KICK caster=true online=true current=true mark=1017001500 pool=1017001500"
+        },
+        {
+          "tick": 688,
+          "observation": "AFTER caster=false online=true current=true mark=960717500 pool=960717500"
+        },
+        {
+          "tick": 690,
+          "observation": "DURING caster=false online=true current=true mark=872771100 pool=872771100"
+        },
+        {
+          "tick": 717,
+          "observation": "PAST caster=false online=true current=true mark=0 pool=0"
+        },
+        {
+          "tick": 1038,
+          "observation": "EH_COMPLETE"
+        }
+      ],
+      "clientF2": [
+        {
+          "sha256": "417DC593F4BFEF9F35FB442F4B57EA6D5D989650CCFBF686759971354AEB00A9",
+          "observation": "HP 250 POISE 65"
+        },
+        {
+          "sha256": "B1BE11BAA872F1663DBB8CF50B75DD34611FBFFDF41FC9F4D3DA920152CA01AE",
+          "observation": "HP 214 POISE 30 STUN 0.7s after A left"
+        },
+        {
+          "sha256": "0D827F636AC8B3BC9933FC85EB26A7C0DFC90718E36AC690D801CDD5F925DD7F",
+          "observation": "COMBAT 2.0s"
+        },
+        {
+          "sha256": "7B746A0E08B0277D5089B2C23AD5633E54735D3C5E57AB7414860841F43E2C6C",
+          "observation": "no STUN or COMBAT"
+        }
+      ]
+    }
+  }
+}

@@ -163,15 +163,44 @@ public final class PaperCombat implements AutoCloseable {
     public CombatLife life() { return life; }
     public CombatHits hits() { return damage.pipeline(); }
     public void dispatch(Runnable action) { mailbox.post(action); }
+    public boolean trainingGateEnabled() {
+        return skills != null && plugin.getConfig().getBoolean("progression.valthera-training", false)
+                && plugin.getConfig().getBoolean("progression.nexus-training-gate", false);
+    }
+
+    public void enterTraining(Player player) {
+        if (trainingGateEnabled()) skills.enterTraining(player);
+    }
+
+    Location trainingSpawn() {
+        Location spawn = floorSpawn(config.getConfigurationSection("valthera-training-spawn"),
+                name -> plugin.getServer().getWorld(name));
+        return spawn != null && managed(spawn.getWorld()) && TrainingGate.safeLanding(spawn) ? spawn : null;
+    }
+
+    /** The profile remains readable after training and with skills disabled. */
+    public void readingProfile(Player player) {
+        var bridge = hud;
+        if (bridge != null && player.isOnline() && !player.isDead())
+            bridge.actionBar().readingProfile(key(player), player.getWorld().getUID());
+    }
+
+    public String trainingHint(Player player) {
+        return skills == null ? null : skills.trainingHint(player);
+    }
     public void joined(SessionKey key) { life.enter(key); }
     public com.ashenrealms.rpg.skills.SkillPorts.Life skillJoin(Player p,SessionKey key) {
-        return skills==null?null:skills.join(p,key);
+        return skills==null?null:skills.startLoad(p,key);
     }
     public boolean skillLifeCurrent(com.ashenrealms.rpg.skills.SkillPorts.Life captured) {
         return skills==null?captured==null:skills.current(captured);
     }
-    public void skillLoaded(SessionKey key,com.ashenrealms.rpg.skills.SkillPorts.Life captured) {
-        if(skills!=null) skills.loaded(key,captured);
+    boolean joinCurrent(SessionKey key,com.ashenrealms.rpg.skills.SkillPorts.Life ticket) {
+        return life.current(key) && (skills==null ? ticket==null
+                : ticket!=null && key.equals(ticket.session()) && skills.loading(ticket));
+    }
+    boolean finishSkillJoin(Player player,SessionKey key,com.ashenrealms.rpg.skills.SkillPorts.Life ticket,boolean showHud) {
+        return joinCurrent(key,ticket) && (skills==null || skills.finishLoad(player,key,ticket,showHud));
     }
     public void quit(SessionKey key) {
         if(hud!=null) hud.onLifePendingDeath(key);

@@ -33,6 +33,7 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     private static final class Flight {
         final Cast cast;
         final CombatClock.Deadline expiry;
+        boolean contactShown;
         final Map<UUID,Pin> targets=new HashMap<>();
         final Map<HitReport.ImpactId,Boolean> ownership=new HashMap<>();
         Flight(Cast cast,CombatClock clock) { this.cast=cast; expiry=clock.deadlineAfter(30_000_000_000L); }
@@ -47,6 +48,16 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     private final List<Runnable> detach=new ArrayList<>();
     private final Map<UUID,Flight> flights=new HashMap<>();
     private final Map<UUID,Hold> holds=new HashMap<>();
+    private java.util.function.BiConsumer<Life, PassiveRecovery.Event> recovery;
+
+    public void observeRecovery(java.util.function.BiConsumer<Life, PassiveRecovery.Event> listener) {
+        recovery = listener;
+    }
+
+    public boolean reserved(Life owner, ResourceType type) {
+        for (Hold h : holds.values()) if (h.owner.equals(owner) && h.type == type) return true;
+        return false;
+    }
     private boolean closed;
     public CombatSkillBridge(SkillCatalog catalog,CombatLife life,CombatHits hits,ResourceManager resources,
                              NonPlayerCombatRegistry registry,Scene scene) {
@@ -127,7 +138,14 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     }
     public OptionalLong lastSuccessfulDodge(Life owner) { return life.lastDodgeNanos(owner.session()); }
     public Blink blinkDestination(Life owner,double range) { return scene.blink(owner,range); }
-    public void committed(Cast c) { if (current(c.life())) flights.putIfAbsent(c.id(),new Flight(c,life.clock)); }
+    public void committed(Cast c) {
+        if (current(c.life()) && flights.putIfAbsent(c.id(),new Flight(c,life.clock)) == null
+                && recovery != null && c.skill().slot() != 1) {
+            // Only confirmed non-basic casts start the opt-in combat recovery window.
+            life.tag(c.life().session());
+            recovery.accept(c.life(), PassiveRecovery.Event.COMBAT_CAST);
+        }
+    }
     private boolean alive(CombatTarget target) {
         if (target==null || !target.equals(scene.target(target.id()))) return false;
         if (target instanceof NonPlayerTarget mob) return registry.alive(mob);
@@ -190,6 +208,11 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
         Hold h=Objects.requireNonNull(holds.remove(token),"Unknown hold");
         if (charge<h.amount && resources.getResources(h.owner.id()).orElse(null)==h.entry)
             resources.restore(h.owner.id(),h.type,h.amount-charge);
+        if (recovery != null && charge > 0 && current(h.owner)
+                && resources.getResources(h.owner.id()).orElse(null) == h.entry) {
+            if (h.type == ResourceType.MP) recovery.accept(h.owner, PassiveRecovery.Event.SPENT_MP);
+            if (h.type == ResourceType.STA) recovery.accept(h.owner, PassiveRecovery.Event.SPENT_STA);
+        }
     }
     public void restore(UUID target,SkillDefinition.Resource type,double amount) {
         if (scene.target(target) instanceof PlayerTarget player && alive(player)) resources.restore(target,ResourceType.valueOf(type.name()),amount);
@@ -204,6 +227,20 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
             return castId.equals(impact.castId()) && decisions.getOrDefault(impact,true);
         }
     }
+    /** Cosmetic only. Consume from the live hit observer, including hits published inside start(). */
+    public Optional<Cast> claimContactCue(HitReport report) {
+        if (!report.landed() || report.parried() || !(report.appliedHp()>0)) return Optional.empty();
+        Flight f=flights.get(report.castId());
+        if (f==null || f.contactShown || !f.cast.life().id().equals(report.sourceId())
+                || !f.cast.skill().id().equals(report.skillId())
+                || !Boolean.TRUE.equals(f.ownership.get(report.impactId())) || !usable(f)) return Optional.empty();
+        Pin pin=f.targets.get(report.targetId());
+        if (pin==null || pin.target.kind()!=report.targetKind()
+                || (pin.life!=null && !pin.life.equals(scene.lifeOf(report.targetId())))) return Optional.empty();
+        f.contactShown=true;
+        return Optional.of(f.cast);
+    }
+
     public Optional<Ownership> ownership(Cast cast) {
         Flight f=flights.get(cast.id());
         return usable(f) && f.cast.equals(cast)?Optional.of(new Ownership(f)):Optional.empty();
@@ -267,20 +304,21 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     }
     @Override public void trackedControl(Cast c, Target target, Effect effect, double amount, double seconds,
                                          ActiveEffectRegistry effects) {
-        if (effect != Effect.STUN || target.kind() != TargetKind.PLAYER) {
+        if (target.kind() != TargetKind.PLAYER ||
+                (effect != Effect.STUN && effect != Effect.ROOT && effect != Effect.STAGGER)) {
             Sink.super.trackedControl(c, target, effect, amount, seconds, effects);
             return;
         }
         if (!(recipient(c, target.id()) instanceof PlayerTarget player)) return;
         Life receiver = lifeOf(target.id());
         if (receiver == null || !receiver.session().equals(player.session())) return;
-        var input = new CcInput(CcInput.Kind.HARD_CC, Math.max(1, ActiveEffectRegistry.nanos(seconds)),
+        var input = new CcInput(cc(effect), Math.max(1, ActiveEffectRegistry.nanos(seconds)),
                 false, 0, c.skill().poisePerHit(c.actor().level()));
-        var deadline = life.acceptSkillStun(player.session(), input);
+        var deadline = life.acceptSkillControl(player.session(), input);
         if (deadline == null) return;
-        var key = ActiveEffectRegistry.key(c, target.id(), ActiveEffectRegistry.Kind.MARK, "control-STUN");
+        var key = ActiveEffectRegistry.key(c, target.id(), ActiveEffectRegistry.Kind.MARK, "control-" + effect.name());
         effects.putBuff(key, amount, deadline.startedAt() + deadline.durationNanos(), true);
-        life.syncSkillStun(player.session(), effects.remainingStun(receiver));
+        syncControl(receiver, effects);
         scene.effect(c, target.id(), effect, amount, deadline.durationNanos()/1e9);
     }
 
@@ -313,13 +351,25 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
                     correlation,c.life().id(),c.skill().id());
         }
     }
+    @Override public boolean tryCleanse(Cast c,UUID target,ActiveEffectRegistry effects,int limit) {
+        // Resolve once before mutating the FIFO. No second scene lookup between removal and stun sync.
+        CombatTarget recipient = recipient(c,target);
+        if (!(recipient instanceof PlayerTarget) || effects != casts.executor().effects()) return false;
+        finishCleanse(c,target,recipient,effects.cleanse(target,limit));
+        return true;
+    }
     public void cleanse(Cast c,UUID target,List<String> removed) {
-        CombatTarget recipient = recipient(c, target);
-        if (recipient == null) return;
-        if (recipient instanceof PlayerTarget player && removed.contains("control-STUN")) {
+        CombatTarget recipient = recipient(c,target);
+        if (recipient != null) finishCleanse(c,target,recipient,removed);
+    }
+    private void syncControl(Life receiver, ActiveEffectRegistry effects) {
+        life.syncSkillControl(receiver.session(), effects.remainingStun(receiver), effects.remainingRoot(receiver));
+    }
+    private void finishCleanse(Cast c,UUID target,CombatTarget recipient,List<String> removed) {
+        if (recipient instanceof PlayerTarget player && removed.stream().anyMatch(ActiveEffectRegistry::playerControl)) {
             Life receiver = lifeOf(target);
             if (receiver != null && receiver.session().equals(player.session()))
-                life.syncSkillStun(player.session(), casts.executor().effects().remainingStun(receiver));
+                syncControl(receiver, casts.executor().effects());
         }
         scene.cleanse(c,target,List.copyOf(removed));
     }

@@ -1,0 +1,177 @@
+{
+  "stage": "HE",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 396,
+  "baseline": {
+    "tests": 1297,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "912F0C79262657D8F3C46383057615229C478572713E8C427B08CF19B7A3481D"
+  },
+  "focused": {
+    "tests": 70,
+    "xml": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "4708BA4938964FAFB192A52C7AFE37C1B9832DE6B8A7D0561583ECC2DBE48D82"
+  },
+  "regression": {
+    "tests": 1326,
+    "xml": 137,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "0ABE68C0F9FC1096AD2101B0BDC8D760D30546F5679CCA1A338BC8A92E74728B"
+  },
+  "new_tests": [
+    "classCardMatchesRealBindings(Race, PlayerClass)[10]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[11]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[12]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[13]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[14]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[15]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[16]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[17]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[18]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[19]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[1]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[20]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[21]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[22]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[23]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[24]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[25]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[26]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[27]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[28]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[2]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[3]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[4]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[5]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[6]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[7]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[8]",
+    "classCardMatchesRealBindings(Race, PlayerClass)[9]",
+    "unboundMenuDoesNotGuessHuman"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD",
+  "sourceOrderByJUnitIndex": [
+    [
+      "HUMAN",
+      "VANGUARD"
+    ],
+    [
+      "HUMAN",
+      "ARCANIST"
+    ],
+    [
+      "HUMAN",
+      "RANGER"
+    ],
+    [
+      "HUMAN",
+      "WARDEN"
+    ],
+    [
+      "HIGH_ELF",
+      "VANGUARD"
+    ],
+    [
+      "HIGH_ELF",
+      "ARCANIST"
+    ],
+    [
+      "HIGH_ELF",
+      "RANGER"
+    ],
+    [
+      "HIGH_ELF",
+      "WARDEN"
+    ],
+    [
+      "DWARF",
+      "VANGUARD"
+    ],
+    [
+      "DWARF",
+      "ARCANIST"
+    ],
+    [
+      "DWARF",
+      "RANGER"
+    ],
+    [
+      "DWARF",
+      "WARDEN"
+    ],
+    [
+      "DRAKARI",
+      "VANGUARD"
+    ],
+    [
+      "DRAKARI",
+      "ARCANIST"
+    ],
+    [
+      "DRAKARI",
+      "RANGER"
+    ],
+    [
+      "DRAKARI",
+      "WARDEN"
+    ],
+    [
+      "BEASTFOLK",
+      "VANGUARD"
+    ],
+    [
+      "BEASTFOLK",
+      "ARCANIST"
+    ],
+    [
+      "BEASTFOLK",
+      "RANGER"
+    ],
+    [
+      "BEASTFOLK",
+      "WARDEN"
+    ],
+    [
+      "UMBRAKIN",
+      "VANGUARD"
+    ],
+    [
+      "UMBRAKIN",
+      "ARCANIST"
+    ],
+    [
+      "UMBRAKIN",
+      "RANGER"
+    ],
+    [
+      "UMBRAKIN",
+      "WARDEN"
+    ],
+    [
+      "SERAPHIM",
+      "VANGUARD"
+    ],
+    [
+      "SERAPHIM",
+      "ARCANIST"
+    ],
+    [
+      "SERAPHIM",
+      "RANGER"
+    ],
+    [
+      "SERAPHIM",
+      "WARDEN"
+    ]
+  ],
+  "coverage": "Source Cartesian enumeration mapped to indexed JUnit cases. SkillHotbar lookup for slots 1-7, not casting or client rendering."
+}

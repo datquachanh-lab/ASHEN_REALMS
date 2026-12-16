@@ -1,0 +1,24 @@
+{
+  "parent": "7a760c1",
+  "scope": "SQLite V4 offline, inventory labels only",
+  "inputs": "f565626a12c8f2becd69f4fe6d9ae50d0b1889e9788710b74cd115ab77cf0cc2",
+  "focus": 110,
+  "regression": 1433,
+  "retained": 1432,
+  "additional": [
+    [
+      "com.ashenrealms.rpg.database.WeaponTransactionsTest",
+      "labelBatchReadsOneLedgerAndKeepsIndependentFences"
+    ]
+  ],
+  "sha256": {
+    "focus.log": "E046F78CC506927A88C8B6F1C7E9283514F4F416C9AEAF599D8D8356DE4725AF",
+    "regression.log": "2C84AE4D1C2B91584D8F177A2A558B03EB08738E1095DDB2A882F87524CE6102"
+  },
+  "observations": [
+    "One ledger query for two eligible labels plus five invalid candidates",
+    "Second lookup reads fresh receipts and omits only the conflicting instance"
+  ],
+  "paper": "NOT_RUN",
+  "client": "NOT_RUN"
+}

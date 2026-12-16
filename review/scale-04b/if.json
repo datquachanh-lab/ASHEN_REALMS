@@ -1,0 +1,36 @@
+{
+  "jar": "DD7417A5519B199A682C0CF6544EA8D1A9130B897983452AE6B70F544C922D89",
+  "classes": 480,
+  "prior": 1399,
+  "focused": 121,
+  "regression": 1404,
+  "log_sha256": "929658B7E238A82E23BE9513FD2BB5751927986293E7263C25AC4F9BA8EFEE09",
+  "focus_sha256": "6A71CD5F386173CAE912321FB0EDFCE858A771F6BF76619ACE5C908A3A94383F",
+  "inputs_sha256": "8f60ca554d9bd98ff872a41402e2f214cc1335d6aaf881c61b087c9bb4afee1e",
+  "new_tests": [
+    [
+      "com.ashenrealms.rpg.commands.ArmorCommandTest",
+      "acceptsOnlyArmorSlots"
+    ],
+    [
+      "com.ashenrealms.rpg.database.WornRegistrationTest",
+      "explicitRegistrationChecksPhysicalSlotReceiptAndCommitBoundary(EquipmentSlot, Path)[1]"
+    ],
+    [
+      "com.ashenrealms.rpg.database.WornRegistrationTest",
+      "explicitRegistrationChecksPhysicalSlotReceiptAndCommitBoundary(EquipmentSlot, Path)[2]"
+    ],
+    [
+      "com.ashenrealms.rpg.database.WornRegistrationTest",
+      "explicitRegistrationChecksPhysicalSlotReceiptAndCommitBoundary(EquipmentSlot, Path)[3]"
+    ],
+    [
+      "com.ashenrealms.rpg.database.WornRegistrationTest",
+      "explicitRegistrationChecksPhysicalSlotReceiptAndCommitBoundary(EquipmentSlot, Path)[4]"
+    ]
+  ],
+  "paper": "NOT_RUN",
+  "client": "NOT_RUN",
+  "schema_change": false,
+  "release": "HOLD"
+}

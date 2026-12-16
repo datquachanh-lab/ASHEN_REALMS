@@ -148,8 +148,49 @@ public final class PaperAssetResolver {
                 id.toString().equalsIgnoreCase(tags.get(INSTANCE, PersistentDataType.STRING));
     }
 
+    private static boolean outsidePlayerInventory(Player p, UUID id) {
+        if (isId(p.getItemOnCursor(), id)) return true;
+        for (var stack : p.getEnderChest().getContents()) if (isId(stack, id)) return true;
+        for (var stack : p.getOpenInventory().getTopInventory().getContents()) if (isId(stack, id)) return true;
+        return false;
+    }
+
+    public enum DeliveryPresence { ABSENT, VERIFIED, AMBIGUOUS }
+
+    /** Main thread, direct slots visible to this player only. No search of unloaded storage or drops. */
+    public static DeliveryPresence deliveryPresence(Player player, UUID owner, long generation,
+                                                     UUID instance, String template, Material material) {
+        if (generation <= 0 || !player.getUniqueId().equals(owner) || outsidePlayerInventory(player, instance))
+            return DeliveryPresence.AMBIGUOUS;
+        boolean found = false;
+        for (var stack : player.getInventory().getContents()) {
+            if (!isId(stack, instance)) continue;
+            if (found || stack.getAmount() != 1 || stack.getType() != material
+                    || !deliveryTags(stack.getItemMeta().getPersistentDataContainer(),owner,generation,instance,template))
+                return DeliveryPresence.AMBIGUOUS;
+            found = true;
+        }
+        return found ? DeliveryPresence.VERIFIED : DeliveryPresence.ABSENT;
+    }
+
+    static boolean deliveryTags(PersistentDataContainer tags, UUID owner, long generation,
+                                UUID instance, String template) {
+        return generation > 0 && !tags.has(PROTECTED)
+                && tags.has(INSTANCE, PersistentDataType.STRING)
+                && instance.toString().equals(tags.get(INSTANCE, PersistentDataType.STRING))
+                && tags.has(OWNER, PersistentDataType.STRING)
+                && owner.toString().equals(tags.get(OWNER, PersistentDataType.STRING))
+                && tags.has(LIFE, PersistentDataType.LONG)
+                && Long.valueOf(generation).equals(tags.get(LIFE, PersistentDataType.LONG))
+                && tags.has(TEMPLATE, PersistentDataType.STRING)
+                && template.equals(tags.get(TEMPLATE, PersistentDataType.STRING))
+                && tags.has(REVISION, PersistentDataType.INTEGER)
+                && Integer.valueOf(0).equals(tags.get(REVISION, PersistentDataType.INTEGER));
+    }
+
     static int locate(Player p, UUID id) {
         if (id == null) return -1;
+        if (isId(p.getInventory().getItem(0), id)) return 0;
         for (int i = 7; i < 36; i++) if (isId(p.getInventory().getItem(i), id)) return i;
         return -1;
     }
@@ -163,11 +204,13 @@ public final class PaperAssetResolver {
     }
 
     static WeaponCustody readUnique(Player p, int slot, long epoch, ItemRegistry registry) {
-        return slot < 7 || slot >= 36 ? null : readEquipment(p,slot,epoch,registry);
+        return !WeaponCustody.weaponSlot(slot) ? null : readEquipment(p,slot,epoch,registry);
     }
 
     static WeaponCustody readEquipment(Player p,int slot,long epoch,ItemRegistry registry) {
-        return slot < 7 ? null : readPhysical(p,slot,epoch,registry);
+        if (slot != 0) return slot < 7 ? null : readPhysical(p,slot,epoch,registry);
+        var live = readPhysical(p,0,epoch,registry);
+        return live != null && registry.requireTemplate(live.template()).slot().isWeapon() ? live : null;
     }
 
     // Pickup can precede skill hotbar installation. Only move a unique physical stack
@@ -181,6 +224,9 @@ public final class PaperAssetResolver {
             var proof=readPhysical(p,i,epoch,registry);
             if (proof==null || !owner.equals(proof.owner()) || generation!=proof.life()
                     || !expected.contains(proof.id())) continue;
+            // A saved physical weapon already occupies its permanent button on rejoin.
+            // Leave it in place for the normal receipt and custody verification below.
+            if (i==0 && registry.requireTemplate(proof.template()).slot().isWeapon()) continue;
             int dest=emptyStorage(slot -> bag.getItem(slot)==null);
             if (dest<0) return;
             bag.setItem(dest,stack);
@@ -210,9 +256,7 @@ public final class PaperAssetResolver {
             return null;
         for (int i = 0; i < p.getInventory().getSize(); i++)
             if (i != slot && isId(p.getInventory().getItem(i), id)) return null;
-        if (isId(p.getItemOnCursor(), id)) return null;
-        for (var stack : p.getEnderChest().getContents()) if (isId(stack, id)) return null;
-        for (var stack : p.getOpenInventory().getTopInventory().getContents()) if (isId(stack, id)) return null;
+        if (outsidePlayerInventory(p, id)) return null;
         return new WeaponCustody(UUID.fromString(tags.get(OWNER,PersistentDataType.STRING)),
                 tags.get(LIFE,PersistentDataType.LONG),epoch,slot,id,template,tags.get(REVISION,PersistentDataType.INTEGER));
     }

@@ -1,0 +1,88 @@
+{
+  "input": {
+    "ashen_realms.db": "D42F67D3F85B71EAD9F6C40A1F5AF59AF32269655CD8F4866DA2F1DE9C077BC4",
+    "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b.dat": "8DCC454244E177363B3EC1F41B29FEF16A1E706A3EBE226AB9D6117A2A3CBC92"
+  },
+  "output": {
+    "ashen_realms.db": "E6609ABE3FF893F7FEFFA97E00B72DC2BF1339DBB6BEAF98E54553038BF5D221",
+    "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b.dat": "2F6494010251D13BD4E9D90CDC2B70C0D872CA1535BBA4F7051AC4D8E1C0E024",
+    "latest.log": "BA4BF5E5D0F96764AFDC4C08DEC990E50841E826D5E9CCABD2EA2E85CD87850A",
+    "AshenPanelView.jar": "07434A53013DE9327C6851741606CDCD779CF91F6CD723D95B058F20EDFDD60A",
+    "AshenRPG.jar": "7345C0249C1E830483A8B50FA05E0AA7088594EBE3FEB6DBB59938325E4A2B2E",
+    "head.png": "4A652C87AAE82BE1FC7EFFF7750B94FA1CFC03792A8B9868AAADD80618DB144B",
+    "hotbar.png": "894D2EDDFA8588410E26A08A98AD5266A9653ACA902CF15FB20CC880792C9F2B",
+    "rejoin.png": "01BF4A2E3D27B39BD9BAE6BBDCD24047A3D3FB7CDAE1EEDC2BD899C6FDC3DFA1",
+    "removed.png": "E97F1B5EDFC95760CF61A3351A58320C045A0DAC7CA1F266C97697036C4F027A"
+  },
+  "sqlite_before": [
+    [
+      [
+        "ec4a0d69-4628-3455-9cc7-d58fe645c31c",
+        "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b",
+        "armor_ashen_helmet",
+        "COMMON",
+        0,
+        0,
+        0,
+        "[]",
+        1,
+        120,
+        120,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        "HELMET",
+        "ec4a0d69-4628-3455-9cc7-d58fe645c31c"
+      ]
+    ]
+  ],
+  "sqlite_after": [
+    [
+      [
+        "ec4a0d69-4628-3455-9cc7-d58fe645c31c",
+        "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b",
+        "armor_ashen_helmet",
+        "COMMON",
+        0,
+        0,
+        0,
+        "[]",
+        1,
+        120,
+        120,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        "HELMET",
+        "ec4a0d69-4628-3455-9cc7-d58fe645c31c"
+      ]
+    ]
+  ],
+  "playerdata_slots": [
+    103,
+    7
+  ],
+  "instance_id_occurrences": [
+    1,
+    1
+  ],
+  "client_exit": 0,
+  "paper_exit": 0,
+  "lines": [
+    "[20:58:10] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key",
+    "[20:58:31] [Server thread/INFO]: QARanger joined the game",
+    "[20:58:31] [Server thread/INFO]: [AshenRPG] [Weapon] unarmed owner=cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b generation=1 epoch=1 STR=10.0 VIT=13.0 bridge=NOT_READY active=null",
+    "[20:59:26] [Server thread/INFO]: QARanger has the following entity data: {count: 1, Slot: 103b, components: {\"minecraft:lore\": ['{\"color\":\"gray\",\"italic\":false,\"text\":\"Tier: T1 | Rarity: COMMON\"}', '{\"color\":\"aqua\",\"italic\":false,\"text\":\"Slot: HELMET\"}'], \"minecraft:custom_name\": '{\"bold\":true,\"color\":\"#D4AF37\",\"italic\":false,\"text\":\"Ashen Sentinel Helmet [T1]\"}', \"minecraft:custom_data\": {PublicBukkitValues: {\"ashenrpg:item_template_id\": \"armor_ashen_helmet\", \"ashenrpg:item_instance_id\": \"ec4a0d69-4628-3455-9cc7-d58fe645c31c\", \"ashenrpg:character_generation\": 1L, \"ashenrpg:item_owner\": \"cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b\", \"ashenrpg:item_revision\": 0}}, \"minecraft:hide_additional_tooltip\": {}}, id: \"minecraft:iron_helmet\"}",
+    "[21:00:28] [Server thread/INFO]: QARanger issued server command: /ashen profile gui",
+    "[21:00:43] [Server thread/INFO]: [AshenRPG] [Weapon] armor reconciliation owner=cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b generation=1 epoch=1 STR=10.0 VIT=10.0 bridge=UNEQUIPPED/10.0 active=null",
+    "[21:00:55] [Server thread/INFO]: QARanger issued server command: /ashen profile gui",
+    "[21:01:13] [Server thread/INFO]: QARanger left the game",
+    "[21:01:36] [Server thread/INFO]: Stopping server"
+  ]
+}

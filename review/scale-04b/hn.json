@@ -1,0 +1,34 @@
+{
+  "stage": "HN",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 403,
+  "baseline": {
+    "tests": 1334,
+    "xml": 141,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "1909B3C3847D0AC2F141460E7DD2559B2D7FCAE0678C0A4FFD07B88220B84856"
+  },
+  "focused": {
+    "tests": 145,
+    "xml": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "E0F60D55FE7BA57110FAD218CB8214A56161FF406863AE4EB3994E3F3727C939"
+  },
+  "regression": {
+    "tests": 1335,
+    "xml": 141,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "1F7376779585045A57711969258CDE53D338820770C0DA4877972B730446FCFA"
+  },
+  "new_tests": [
+    "statCardKeepsSwordArtWithoutWeaponAttributes"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

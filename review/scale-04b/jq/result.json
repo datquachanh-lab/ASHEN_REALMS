@@ -1,0 +1,118 @@
+{
+  "scope": "RC-13 PARTIAL, Paper 232 protocol 769, T3 and 4/6. No graphics or actual upgrade.",
+  "offline": {
+    "focused": 155,
+    "regression": 1467,
+    "retained": 1465,
+    "added": [
+      [
+        "com.ashenrealms.rpg.gui.BlacksmithGuiSecurityTest",
+        "setThresholdsFollowEffectivePiecesEvenWithMaxTierWeapon"
+      ],
+      [
+        "com.ashenrealms.rpg.gui.BlacksmithGuiSecurityTest",
+        "brokenPieceCannotActivateSetPreview"
+      ]
+    ],
+    "inputsSha256": "610366760e2a0c0d0792493e2205135a25bb6745011480f05e236b5ce502b447",
+    "classes": 485
+  },
+  "lore": [
+    "Ashen Greatsword • T3 → T4 nếu thành công",
+    "Sức mạnh vũ khí  23.76 → 27.36",
+    "STR  30.15 → 31.49",
+    "VIT  33.30 → 33.99",
+    "HP tối đa  547.84 → 555.43",
+    "Ashen Sentinel Set • 4/6",
+    "2 món đang dùng • VIT +4  DEF +8",
+    "4 món đang dùng • STR +6  RES +6",
+    "6 món chưa đủ • VIT +12  CRIT +5",
+    "Nhấn để đọc trong chat"
+  ],
+  "stacksUnchangedByInstanceSlotTemplateAndRevision": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "newTransactions": 0,
+  "sha256": {
+    ".runtime_sandbox/jq_sentinel/target/AshenRPG.jar": "F326B5CAF53270B2CF1483351D93BDCD8885C1E56F2CE32E666C5A142CB84278",
+    ".runtime_sandbox/m3_setmenu/server/paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    ".runtime_sandbox/m3_setmenu/console.log": "205417D5F82DBCBD23FE19132BD510A93B2BC850B3DC4BD77C49983A4A282D36",
+    ".runtime_sandbox/m3_setmenu/profile_session.py": "0256E24DF493DADA18F1E6DBBEEB6D0F2E4A2AE1A58A14CC0F6C532DDF76EDF1",
+    ".runtime_sandbox/m22_cc04/server/plugins/AshenRPG/ashen_realms.db": "4A94EBF3879AFE6D85D9C668869A31E3D619AD3FE0720E649F319B17CF31B145",
+    ".runtime_sandbox/m3_setmenu/server/plugins/AshenRPG/ashen_realms.db": "1ECA8699259996261E82F32C7D0F45DE9890664C77FA850A94597DF4DFA8841F",
+    ".runtime_sandbox/m22_cc04/server/floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "179FC4E3296BFA20A5CA164EADDE190F06481A09B9B35E7D6DBB228ECDA5046D",
+    ".runtime_sandbox/m3_setmenu/server/floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "D15225759EDE813CDB8821AE81993CEB583E4A5E541FDB63F8EF20D0975F4110",
+    ".runtime_sandbox/jq_sentinel/focus.log": "22FA8E92B985592966E783F7A76E522ABFEFF39A0BCB5DC3DC77A7853B1E9C77",
+    ".runtime_sandbox/jq_sentinel/regression.log": "10ED8CE663C6321DAFFCF2B3F5079B0EFD33E992A862E027892BB7EF436BFBD9",
+    ".runtime_sandbox/jq_sentinel/package.log": "256F0CC89D0EB39621CAB7323F49C7C79DADB792C62B30289F53032305B607EE",
+    ".runtime_sandbox/m3_setmenu/wire/000-chat.bin": "AA1598B7F3C1B280331C66B663917991C545406E10DE7886CE02954DB26A1FAB",
+    ".runtime_sandbox/m3_setmenu/wire/001-chat.bin": "8B20AE27F53DE2C44ADF55D5F0FC0E25078585C534CA8F81CDB26773D9EF872D",
+    ".runtime_sandbox/m3_setmenu/wire/002-chat.bin": "0EE9BBD4D22F84EAF9A9B4F9A175A15099817EFAD9E41561398A4611E3AA43BA",
+    ".runtime_sandbox/m3_setmenu/wire/003-chat.bin": "9FDDD9E4DBCF00480578C309518D97E0A7C314B1B36FD00ECD61EFF47FF318D6",
+    ".runtime_sandbox/m3_setmenu/wire/004-chat.bin": "AFA1AD13A621BBA5F4FECB5DCEADB64C9D8F0493D46A735AF5FDE04008B9BC5A",
+    ".runtime_sandbox/m3_setmenu/wire/005-chat.bin": "B48BE818FA3F58A2676CAA8B01310F7BBC104054A53499CE185CAB6CE6E3831D",
+    ".runtime_sandbox/m3_setmenu/wire/006-chat.bin": "07D5897676BED4F12B986AE4CA3A36B81907E8C8E3BD7FF9C730F0B7F4B27B76",
+    ".runtime_sandbox/m3_setmenu/wire/007-chat.bin": "4E7919D84408AB240B1F76B389F97A215B0B5A69D9DD48765B1A44ABA5D37900",
+    ".runtime_sandbox/m3_setmenu/wire/008-chat.bin": "F9D9FBFF97BAB7F250C7C43F0DA60456F8E1B0E06589E34BF7B73449D1B3D964",
+    ".runtime_sandbox/m3_setmenu/wire/009-chat.bin": "16543C9321C3DD989CCC0374D1EAB5483F9923EF61B3D589631F282D59ADEF63",
+    ".runtime_sandbox/m3_setmenu/wire/010-chat.bin": "DC4F3F776FE06CD4665440388A0369289D0B2C09BB89C9A485172B8DE9D4AE20",
+    ".runtime_sandbox/m3_setmenu/wire/011-chat.bin": "C678128E27F4D66D69CFF312C326E07AF500C1D225EAED696BC8DD0D46F93FF1",
+    ".runtime_sandbox/m3_setmenu/wire/012-chat.bin": "69FAEC3088641D5A279535DFC79E20E5066BDB408EC63A774DFA625FE0D07C06",
+    ".runtime_sandbox/m3_setmenu/wire/013-chat.bin": "318EED29AB1B385105931C632426355F667B8308B6606208BC37342A0F7D9AF0",
+    ".runtime_sandbox/m3_setmenu/wire/014-chat.bin": "95683549F15C809E5D2B94C01261B974FA7D3C718DCA94D65945C92245080D7E",
+    ".runtime_sandbox/m3_setmenu/wire/015-open.bin": "F099C72A1883A2B8BB6FFF80E0DB0D59845EACBE1E06FE5D4EFE584C31748B92",
+    ".runtime_sandbox/m3_setmenu/wire/016-items.bin": "C777376C79E637A1E08FF96EF46DC2EC4855A7C8D93153B55AFF8C7CD3604271",
+    ".runtime_sandbox/m3_setmenu/wire/017-clicked5.bin": "6A0BB8195D741B26E590CE73892848542FE9507FAC7A3959D1C770C89BE338B4",
+    ".runtime_sandbox/m3_setmenu/wire/018-items.bin": "AB6CC460FAF77E79716D863C3B0047829F0199C2C8C4434ACF1945A69DFD85F6",
+    ".runtime_sandbox/m3_setmenu/wire/019-clicked10.bin": "F44482E4CFB5F3F58D2DCADA020BDA6BCDDFF7A7FCFF0904DBA02DD955ED254E",
+    ".runtime_sandbox/m3_setmenu/wire/020-items.bin": "A9ACD9A9EE7D8B290F931A6D75C22A9321FED8B98EBB78B1A25007892CEE9278",
+    ".runtime_sandbox/m3_setmenu/wire/trace.json": "9029E263DCDD7E63542C7084F147961190D78A52B9FC71BDBB1AABC8444E42D8"
+  }
+}

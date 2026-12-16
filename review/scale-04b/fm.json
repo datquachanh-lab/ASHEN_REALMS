@@ -1,0 +1,45 @@
+{
+  "stage": "FM",
+  "source": "bed7d791e4acb7721ca311b361a12ccdec8b57ed",
+  "jar": "0B9070B034AECE6E211B1B2C1483641D3D7F703B2B3757B5767065D10AF801A1",
+  "remap": "B3F5CCA7AD154DA3AAECE267C8AD92B7915D915D22FF3190DCA27E1FA88C3BCE",
+  "scope": "Offline localhost Paper 1.21.4 build 232; enabled training; real client",
+  "result": "PASS_TUTORIAL_AND_REOPEN_CLASS_MENU_ONLY",
+  "starts": 3,
+  "joins": 2,
+  "early_stop": "stale ready log, no login, DB and playerdata unchanged",
+  "server_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "client_exit_codes": [
+    0,
+    0
+  ],
+  "golem_hp": [
+    100,
+    87.5
+  ],
+  "sta": [
+    110,
+    85,
+    85
+  ],
+  "generation": 2,
+  "quest_count": 1,
+  "class_selected": false,
+  "unchanged": {
+    "item_instances": 6,
+    "player_equipment": 5,
+    "item_tx_ledger": 25,
+    "rpg_stacks": 6
+  },
+  "inventory_delta": "4 vanilla iron ingots after restart; golem cleanup then Acquire Hardware; exact drop source unproven",
+  "images": {
+    "fm-complete.png": "BD85C3B8A9F504C6EDABADF665FA1DC2948C8430F02390DE76963EAAF46DFE90",
+    "fm-class.png": "3CA5C61F28B2879CABDFF5A1BF226AFE9F4D70A2378B801B3FACCD0227464EB8",
+    "fm-rejoin.png": "98CB88A5A3506A19CDA7FD7D6CE743C1AE540A0D8738A3BE3D2187947EFCF33E"
+  },
+  "release": "HOLD"
+}

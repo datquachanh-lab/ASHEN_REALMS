@@ -1,0 +1,139 @@
+{
+  "scope": "login and clean server shutdown only",
+  "core": "742D256D209B6969F7DF9DB9BA31F26948D7654DB1BCCB834E248DCD1E59231F",
+  "sourceDB": "8B6C96B7DE116E6542B6C34D799BF9CF1F66FF03D1EBC4F8A23E963153004F5F",
+  "sourcePlayer": "8494366B88A291B3FB2F036652A5CF0CB25AA40BD28B507C67A70997198A9222",
+  "afterDB": "4532B4EE24977F4EB576973CF6DB1F430F14AD0816D138F51EDFC9F32E15F14E",
+  "afterPlayer": "4BC4CAA437FA3F0217C7AAB0639E81045DAD8FB30D145C0C736F476774985400",
+  "tablesEqual": [
+    "item_instances",
+    "item_tx_ledger",
+    "material_balances",
+    "player_equipment",
+    "pity_state",
+    "durability_death_ledger",
+    "schema_migrations"
+  ],
+  "itemsCompared": {
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      0,
+      "wpn_vanguard_greatsword",
+      3,
+      130,
+      140,
+      4,
+      [
+        "ashen:atelier/human_vanguard_greatsword_t3"
+      ],
+      "minecraft:iron_sword",
+      null
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5,
+      [
+        "ashen:atelier/human_vanguard_greatsword_t3"
+      ],
+      "minecraft:iron_sword",
+      null
+    ],
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      10,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32,
+      [
+        "ashen:atelier/human_vanguard_warhammer_t7"
+      ],
+      "minecraft:iron_axe",
+      null
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      2,
+      90,
+      100,
+      2,
+      [
+        "ashen:sentinel/human_vanguard_ring_t2"
+      ],
+      "minecraft:gold_nugget",
+      null
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      2,
+      90,
+      100,
+      2,
+      [
+        "ashen:sentinel/human_vanguard_amulet_t2"
+      ],
+      "minecraft:emerald",
+      null
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      80,
+      110,
+      3,
+      [
+        "ashen:sentinel/human_vanguard_boots_t1"
+      ],
+      "minecraft:iron_boots",
+      null
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      110,
+      140,
+      3,
+      [
+        "ashen:sentinel/human_vanguard_leggings_t1"
+      ],
+      "minecraft:iron_leggings",
+      null
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      130,
+      160,
+      3,
+      [
+        "ashen:sentinel/human_vanguard_chestplate_t1"
+      ],
+      "minecraft:iron_chestplate",
+      null
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      2,
+      90,
+      120,
+      4,
+      [
+        "ashen:sentinel/human_vanguard_helmet_t2"
+      ],
+      "minecraft:iron_helmet",
+      null
+    ]
+  },
+  "serverLog": "45CA85F927C3090870EACCF46387C491882B15CB109B6DAF9DD5A241A54D1242",
+  "clientLog": "F8E5D16471DEB0AB283A86A9AC40D2E74A4BC732C82E83793DB5A043314D7A4A",
+  "packRender": "NOT_RUN"
+}

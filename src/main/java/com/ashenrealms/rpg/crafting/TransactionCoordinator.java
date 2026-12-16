@@ -72,6 +72,9 @@ public final class TransactionCoordinator {
     @FunctionalInterface
     public interface DeliveryCallback {
         boolean tryDeliver(UUID ownerUuid, ItemTransactionLedger.TxRecord record);
+
+        /** Optional recipient-specific check on the DB worker, before reservation and again before ACK. */
+        default boolean accepts(ItemTransactionLedger.TxRecord record, ItemInstance item) { return true; }
     }
 
     public record WorkResult(
@@ -445,7 +448,7 @@ public final class TransactionCoordinator {
                 default -> false;
             };
         UUID id = extractInstanceId(record.payloadJson());
-        if (id==null || callback==null || !eligible(c,record,id)) return false;
+        if (id==null || callback==null || !eligible(c,record,id,callback)) return false;
         String claim = UUID.randomUUID().toString();
         if (!ledger.attempt(c,record,null,claim,false)) return false;
         // Claim persists even if the callback throws or resumes after the wait timed out.
@@ -453,16 +456,18 @@ public final class TransactionCoordinator {
         if (!claim.equals(claimed.attempt())) throw new SQLException("Claim lost");
         boolean delivered = callback.tryDeliver(record.ownerUuid(),claimed);
         if (delivered) checkpointListener.onCheckpoint(TxCheckpoint.AFTER_DELIVERY_BEFORE_ACK,record.txId());
-        if (!eligible(c,record,id)) throw new SQLException("Instance changed during delivery");
+        if (!eligible(c,record,id,callback)) throw new SQLException("Instance changed during delivery");
         if (!ledger.attempt(c,record,claim,null,delivered)) throw new SQLException("Lost delivery claim");
         return delivered;
     }
 
-    private boolean eligible(Connection c,ItemTransactionLedger.TxRecord tx,UUID id) throws SQLException {
+    private boolean eligible(Connection c,ItemTransactionLedger.TxRecord tx,UUID id,
+                             DeliveryCallback callback) throws SQLException {
         var item=itemRepository.findById(c,id).orElse(null);
         if (item==null || !item.isOwnedBy(tx.ownerUuid()) || item.generation()!=tx.generation()
                 || item.revision()!=0 || !"T1".equals(item.tier().name())
                 || com.ashenrealms.rpg.database.GenerationFence.state(c,tx.ownerUuid())!=tx.generation()) return false;
+        if (!callback.accepts(tx,item)) return false;
         String payload=tx.payloadJson();
         if (!payload.contains("\"templateId\":\""+item.templateId()+"\"")
                 || payload.indexOf("\"templateId\"")!=payload.lastIndexOf("\"templateId\"")

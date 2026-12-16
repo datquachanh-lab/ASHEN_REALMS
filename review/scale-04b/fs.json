@@ -1,0 +1,48 @@
+{
+  "run": "FS",
+  "jar": "BB6374AFD49EF90F44D5DC614616F7715A9F3C0A08BFAAADFDA1B22EF3E99311",
+  "probe": "0B888F50D777C8D8C770F4794F9F3AD6AC6B6A29193C4F258EAA033821775343",
+  "remap": "17BE43D34A03EE6F5D2DE2AEFEC3679A01C9BCBA62EECD0D23BEA66EA00AA7D8",
+  "server_log": "11554BD6A016D5F23C11A7972440A3F83E64EC72C06A41F3F5163A804D542F69",
+  "samples": 2584,
+  "inventory_unchanged": [
+    6,
+    0
+  ],
+  "instances": 6,
+  "ledger": 25,
+  "skills": [
+    {
+      "pool": "MP",
+      "cost": 22.0,
+      "consume_tick": 488,
+      "on_tick": 489,
+      "off_tick": 609,
+      "duration_s": 5.9967312,
+      "delay_s": 0.0087108,
+      "first_gain_s": 2.5547594,
+      "rates": [
+        1.95,
+        5.4001
+      ]
+    },
+    {
+      "pool": "STA",
+      "cost": 26.0,
+      "consume_tick": 2481,
+      "on_tick": 2493,
+      "off_tick": 2613,
+      "duration_s": 5.99999,
+      "delay_s": 0.5615841,
+      "first_gain_s": 1.1110722,
+      "rates": [
+        11.15
+      ]
+    }
+  ],
+  "files": {
+    "fs.tsv": "2106770917670B13AED459B8DA1C511557DCA19ABFA3C12BF579A90E5D93667F",
+    "fs-wall.png": "A477227FA043A88DA99981E46CF379CA1348A97A0F8ACD5D28052C204DB59674",
+    "fs-strike.png": "E5F857723ED7999237137ADA971F70257721A9CF71D4873E98C3C5E4A3A146B4"
+  }
+}

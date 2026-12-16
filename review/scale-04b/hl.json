@@ -1,0 +1,35 @@
+{
+  "stage": "HL",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 403,
+  "baseline": {
+    "tests": 1332,
+    "xml": 140,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "FC472A2FC94F29FF01DFDE496E98925D8DABA9D8682E9980981A16DDCB412A23"
+  },
+  "focused": {
+    "tests": 144,
+    "xml": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "6CBE66A393FCBDD861D3F44D3EF6E936074B4BCDE1F2006172CC0F25B85CA8B7"
+  },
+  "regression": {
+    "tests": 1334,
+    "xml": 141,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "1909B3C3847D0AC2F141460E7DD2559B2D7FCAE0678C0A4FFD07B88220B84856"
+  },
+  "new_tests": [
+    "balanceAndFrameCannotDispatchActions",
+    "onlySmithReceivesSmithClicksAndBothRespectCancellation"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

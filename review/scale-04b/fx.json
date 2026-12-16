@@ -1,0 +1,42 @@
+{
+  "run": "FX",
+  "status": "EARLY_RECOVERY_REPRODUCED",
+  "source": "f6057373f1ee73593e2134cd35901918da9dded7",
+  "jar": "3379604D704FF0AC8CE2E3DEB92143C2A9937B8FFED6FCA664642BFFC9B52B09",
+  "probe": "0B888F50D777C8D8C770F4794F9F3AD6AC6B6A29193C4F258EAA033821775343",
+  "remap": "49068EFC25136FEBF2FB44BB4D71BA92D57DEE167136863B0A69329B234A6864",
+  "server_log": "EA31C2417E1471E9A3E6AF3F4E7D3AB9324DDAB930CF32F6D12BFA24E543373D",
+  "client_logs": [
+    "057EBD65C96AB16F43A1F3979287F3A32BCA8685EC2BE43C4FBBFA09F38F585C",
+    "14E38F402EB1536FFD3370680CC963617CB520B468A9F4EF64AAD3985208C752"
+  ],
+  "samples": 925,
+  "inventory_unchanged": [
+    6,
+    0
+  ],
+  "instances": 6,
+  "equipment": 5,
+  "ledger": 25,
+  "tsv": "F24F375C8A0E0DF91ADFADE6BAFC31DE3246EECDCA67D60BBBF3E188A001E908",
+  "hit_tick": 864,
+  "last_session1_tick": 872,
+  "first_session2_tick": 890,
+  "hit_to_new_sample_s": 1.3002218,
+  "aborted_before_cast": [
+    {
+      "stage": "skill_fv",
+      "frame": "glfw.dll+0x101ab",
+      "client_exit": 3221226505,
+      "server_exit": 0,
+      "log": "97DE4BB9D222AF696F327D375E4E5DDC827E49A270D0D3109A64E03BCEEAEB47"
+    },
+    {
+      "stage": "skill_fw",
+      "frame": "glfw.dll+0x101ab",
+      "client_exit": 3221226505,
+      "server_exit": 0,
+      "log": "4B1102D88129B38986752A574048BAC4D35A9DE7A5ED005D24E21FED44181F0F"
+    }
+  ]
+}

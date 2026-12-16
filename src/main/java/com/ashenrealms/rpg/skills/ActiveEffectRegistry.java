@@ -35,9 +35,9 @@ public final class ActiveEffectRegistry {
         Entry entry = new Entry();
         entry.recipientLife = world.lifeOf(key.target());
         entry.nonPlayerGeneration = world.nonPlayerGeneration(key.target());
-        // A landed player stun follows the target's accepted DR duration. Keep the
+        // A landed player movement lock follows the target's accepted DR duration. Keep the
         // source in the key to distinguish concurrent marks, never to run a callback.
-        if (key.kind() == Kind.MARK && "control-STUN".equals(key.name()) && entry.recipientLife != null) {
+        if (key.kind() == Kind.MARK && playerControl(key.name()) && entry.recipientLife != null) {
             if (!world.current(key.source()) || !targetCurrent(key, entry)) return;
             entry.recipientOwned = true;
         }
@@ -48,11 +48,28 @@ public final class ActiveEffectRegistry {
         entries.put(key, entry);
     }
 
+    static boolean playerControl(String name) {
+        return "control-STUN".equals(name) || "control-STAGGER".equals(name) || "control-ROOT".equals(name);
+    }
+
     CombatClock.Deadline remainingStun(Life target) {
+        return remainingControl(target, false);
+    }
+
+    CombatClock.Deadline remainingRoot(Life target) {
+        return remainingControl(target, true);
+    }
+
+    // STAGGER is a hard control on the HUD, not a Poise break or a STUN mark.
+    private CombatClock.Deadline remainingControl(Life target, boolean root) {
         long now = clock.monotonicNanos();
         long left = 0;
-        for (Entry e : entries.values()) {
-            if (e.recipientOwned && target.equals(e.recipientLife)) left = Math.max(left, e.ends - now);
+        for (var item : entries.entrySet()) {
+            Entry e = item.getValue();
+            if (e.recipientOwned && target.equals(e.recipientLife)
+                    && root == "control-ROOT".equals(item.getKey().name())) {
+                left = Math.max(left, e.ends - now);
+            }
         }
         return left > 0 ? new CombatClock.Deadline(now, left) : null;
     }
@@ -142,7 +159,10 @@ public final class ActiveEffectRegistry {
     }
 
     private boolean valid(Key key, Entry entry) {
-        return (entry.recipientOwned || world.current(key.source())) && targetCurrent(key, entry);
+        // A player movement lock follows the accepted life until expiry or retirement, just like CombatLife.
+        // A missing entity view alone is not a new session and must not erase its cleanseable mark.
+        if (entry.recipientOwned) return world.current(entry.recipientLife);
+        return world.current(key.source()) && targetCurrent(key, entry);
     }
 
     private boolean targetCurrent(Key key,Entry entry) {

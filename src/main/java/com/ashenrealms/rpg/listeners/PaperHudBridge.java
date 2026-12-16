@@ -112,7 +112,7 @@ public final class PaperHudBridge implements AutoCloseable {
                 player -> {
                     int slot = player.getInventory().getHeldItemSlot();
                     ItemStack item = player.getInventory().getItemInMainHand();
-                    String skillId = skills.hotbar().skillIdOf(item);
+                    String skillId = skills.heldSkill(player,item);
                     return new ActiveSkillProbe.HeldSkill(skillId, slot + 1);
                 }
         );

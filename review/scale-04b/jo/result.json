@@ -1,0 +1,439 @@
+{
+  "scope": "RC-09 success & RC-11 T1 to T2, RC-12 no T7 source in Paper menu. Local protocol 769, no rendering. No forced RNG.",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "core": "7359C06D4A0D698E6171679E2219819D3381F71483592C5085E786E3F3410393",
+  "exit": [
+    0,
+    0
+  ],
+  "ruby": {
+    "console.log": "345A9FE72B38130A35E4C01EA3A06064FDBEF5AE5496E21727ED5BBCB43306EB",
+    "profile_session.py": "C74B815E730F8579DA9E43EF3E0A5BA067DE458D7D73A18A600C79E1730D0AD9",
+    "server/plugins/AshenRPG/ashen_realms.db": "AA0E0B93CC0C5A991B45F0EE19A1053ADC7E408E9F9B50358D56E23274DBDA58",
+    "server/floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "3D4FE26D4B7D1C3FC39F623CEBBF857EA5C04B07DBB1ABC6141EDAB845CE8A4B",
+    "wire/000-chat.bin": "AA1598B7F3C1B280331C66B663917991C545406E10DE7886CE02954DB26A1FAB",
+    "wire/001-chat.bin": "8B20AE27F53DE2C44ADF55D5F0FC0E25078585C534CA8F81CDB26773D9EF872D",
+    "wire/002-chat.bin": "C2E75DA761874A7C162CC66809639AD95D699872BCA2C85A3CEEEF698F00C29A",
+    "wire/003-open.bin": "F099C72A1883A2B8BB6FFF80E0DB0D59845EACBE1E06FE5D4EFE584C31748B92",
+    "wire/004-items.bin": "8FDC38D5A34CC900B919BCD0A0CAF0B081E48FD3F3E44019DA56BB8DA27F7B51",
+    "wire/005-clicked3.bin": "B579A50CC91AB2BD948B8F4A299471C95681584542C48454873BDFAAD229F30A",
+    "wire/006-items.bin": "A4FDBF4A119C8BF099212EF6AFE82843CBA853D6A45AB27D0597D8C53A098B34",
+    "wire/007-clicked10.bin": "F44482E4CFB5F3F58D2DCADA020BDA6BCDDFF7A7FCFF0904DBA02DD955ED254E",
+    "wire/008-items.bin": "99B7DF8FD7D34EB4A457AA360CDE2774C46C50B92D05E3EF009509E95AD0DD9B",
+    "wire/009-clicked40.bin": "67B38CE4D0B2FBA2BD23E74E0540517C1A24312CACB7BC02D4A0626DD46521A6",
+    "wire/010-items.bin": "EA3B6E1933040F7DC4EED441872C654A9D0B4C728B8C3E24F9ECD9215ECB2BA5",
+    "wire/011-update40.bin": "67B38CE4D0B2FBA2BD23E74E0540517C1A24312CACB7BC02D4A0626DD46521A6",
+    "wire/012-chat.bin": "61DBFC8E2A04DFA478C9E929B1FCF53AD82171E51D08E75D91BF4A196E363CD2",
+    "wire/013-chat.bin": "F6695A34566B96694034BB4943BB2E1162E645D092CBD834C9EC8841AEC4C6B2",
+    "wire/014-update40.bin": "0E28BFEDC14489A8D8B262C7CD60AD8DC1D1352876E1FD51972FF59DB820DF80",
+    "wire/015-clicked10.bin": "66455062D300A47D02002C5ED5FB95D6DA6C65B20111ADE6662104D624779B7B",
+    "wire/016-items.bin": "D712725624CFF3AB5B214551451EB8C735FA98E0B0A0C218B98AA9DC2A4F9EE7",
+    "wire/017-clicked28.bin": "B14F8BEB605B2DDBB8295987E704ADC35F7739DB60A7073A2FB44FB7A6A42C79",
+    "wire/018-items.bin": "F7EA9AA9A637880DFBA556BCE492CCEFAADB35965B2DD9DED1A490C13BE1E2D0",
+    "wire/019-clicked40.bin": "DF4372206752E864311289ED30224ADBFC0A182DE9BC2272B858DE21FD785F4B",
+    "wire/020-items.bin": "D14759479AA0C5E563E29BC50E02C3B39AED748AFC0A557D5B1518BB2135FB56",
+    "wire/021-update40.bin": "DF4372206752E864311289ED30224ADBFC0A182DE9BC2272B858DE21FD785F4B",
+    "wire/022-chat.bin": "08E487020CC8BDE238C299A7ACACD7CD53F34B1E16C9C0C33AC1C1CF57B4F1ED",
+    "wire/023-chat.bin": "4BE5AA27B573BD9ED582E2297B2D6E7784E7490466348AAEFBC3887C185C155C",
+    "wire/024-update40.bin": "E4332011370AFEBD55516183BDEAD3C2AEE650BD5247040830AC7A4EF4C1CA39",
+    "wire/025-chat.bin": "0EE9BBD4D22F84EAF9A9B4F9A175A15099817EFAD9E41561398A4611E3AA43BA",
+    "wire/026-chat.bin": "9FDDD9E4DBCF00480578C309518D97E0A7C314B1B36FD00ECD61EFF47FF318D6",
+    "wire/027-chat.bin": "AFA1AD13A621BBA5F4FECB5DCEADB64C9D8F0493D46A735AF5FDE04008B9BC5A",
+    "wire/028-chat.bin": "B48BE818FA3F58A2676CAA8B01310F7BBC104054A53499CE185CAB6CE6E3831D",
+    "wire/029-chat.bin": "07D5897676BED4F12B986AE4CA3A36B81907E8C8E3BD7FF9C730F0B7F4B27B76",
+    "wire/030-chat.bin": "4E7919D84408AB240B1F76B389F97A215B0B5A69D9DD48765B1A44ABA5D37900",
+    "wire/031-chat.bin": "F9D9FBFF97BAB7F250C7C43F0DA60456F8E1B0E06589E34BF7B73449D1B3D964",
+    "wire/032-chat.bin": "16543C9321C3DD989CCC0374D1EAB5483F9923EF61B3D589631F282D59ADEF63",
+    "wire/033-chat.bin": "9B7429CEBB5368E078B9ABDE7DCABAE4F187EBAB3A7C3247BCD041192629BE7A",
+    "wire/034-chat.bin": "C678128E27F4D66D69CFF312C326E07AF500C1D225EAED696BC8DD0D46F93FF1",
+    "wire/035-chat.bin": "A14CA9E8911E9A5DF8831DA9862EC06076F3C5186684B5806BAC5A317ABF711D",
+    "wire/036-chat.bin": "318EED29AB1B385105931C632426355F667B8308B6606208BC37342A0F7D9AF0",
+    "wire/037-chat.bin": "95683549F15C809E5D2B94C01261B974FA7D3C718DCA94D65945C92245080D7E"
+  },
+  "fusion": {
+    "console.log": "53C12C97C22661D46606AF1C7023A65F91658287A87C61D50FC27765D3F3FCFC",
+    "profile_session.py": "62228CDDE6F1A2311836A8E8B31663DDFB054F89F096BD3D34450FE2E25BFE69",
+    "server/plugins/AshenRPG/ashen_realms.db": "1D1D5125AA497CB0FDF908CCB2ED22E2F39BA99BF941D4B1A5AC5A2FAB930AC8",
+    "server/floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "F94FD665C2A9C9C768DA77C9927EF73201675AEB396BFF0A247841E5616C9E69",
+    "wire/000-chat.bin": "AA1598B7F3C1B280331C66B663917991C545406E10DE7886CE02954DB26A1FAB",
+    "wire/001-chat.bin": "8B20AE27F53DE2C44ADF55D5F0FC0E25078585C534CA8F81CDB26773D9EF872D",
+    "wire/002-chat.bin": "65555CB58C16C3D183B1D39D430E28C756DCBC7EBC8DADF2A4E4F025416E1AB7",
+    "wire/003-chat.bin": "0EE9BBD4D22F84EAF9A9B4F9A175A15099817EFAD9E41561398A4611E3AA43BA",
+    "wire/004-chat.bin": "9FDDD9E4DBCF00480578C309518D97E0A7C314B1B36FD00ECD61EFF47FF318D6",
+    "wire/005-chat.bin": "AFA1AD13A621BBA5F4FECB5DCEADB64C9D8F0493D46A735AF5FDE04008B9BC5A",
+    "wire/006-chat.bin": "B48BE818FA3F58A2676CAA8B01310F7BBC104054A53499CE185CAB6CE6E3831D",
+    "wire/007-chat.bin": "07D5897676BED4F12B986AE4CA3A36B81907E8C8E3BD7FF9C730F0B7F4B27B76",
+    "wire/008-chat.bin": "43C258D9F7ECB11109F05D41D2FAC1D6E8AFA78D561F4A969E3A905C265420B9",
+    "wire/009-chat.bin": "F9D9FBFF97BAB7F250C7C43F0DA60456F8E1B0E06589E34BF7B73449D1B3D964",
+    "wire/010-chat.bin": "16543C9321C3DD989CCC0374D1EAB5483F9923EF61B3D589631F282D59ADEF63",
+    "wire/011-chat.bin": "9B7429CEBB5368E078B9ABDE7DCABAE4F187EBAB3A7C3247BCD041192629BE7A",
+    "wire/012-chat.bin": "C678128E27F4D66D69CFF312C326E07AF500C1D225EAED696BC8DD0D46F93FF1",
+    "wire/013-chat.bin": "A14CA9E8911E9A5DF8831DA9862EC06076F3C5186684B5806BAC5A317ABF711D",
+    "wire/014-chat.bin": "318EED29AB1B385105931C632426355F667B8308B6606208BC37342A0F7D9AF0",
+    "wire/015-chat.bin": "95683549F15C809E5D2B94C01261B974FA7D3C718DCA94D65945C92245080D7E",
+    "wire/016-open.bin": "F099C72A1883A2B8BB6FFF80E0DB0D59845EACBE1E06FE5D4EFE584C31748B92",
+    "wire/017-items.bin": "BE76B6EE2448D7E448D1395D9C8155B6A3DDBFD4909722B96D68B3FF0989EAE0",
+    "wire/018-clicked4.bin": "02811F4D70D2E4FA91D001F524204CD7A881EDF6202638B0E80F5AC11236A719",
+    "wire/019-items.bin": "6D64CB050A75A16E8472C651CD32287BE51DB1C7532068CF1635146B35364C3F",
+    "wire/020-clicked10.bin": "1BD75C898A30588059F86E5299F5834929A9E44B6AEF997955EC1D0E63BF028E",
+    "wire/021-items.bin": "BBA8B48CC8D4114CA9F67BAE1750CEAF646AF987C47DB65C44426061960D1AE7",
+    "wire/022-clicked40.bin": "B7F64C73F0228B916F9CEFC8844480C6C88113B3CB058F0C4C069BCD4E6A8582",
+    "wire/023-items.bin": "CAAB6C0304C80F66BF2CFF48A0AC04F63C36600F707AA595F1A39F89DCDE26CB",
+    "wire/024-update40.bin": "B7F64C73F0228B916F9CEFC8844480C6C88113B3CB058F0C4C069BCD4E6A8582",
+    "wire/025-chat.bin": "8582C0D80E3F186A26D59F1EE9204DD4910D682BC844332BD7C8170BAF1E52C2",
+    "wire/026-update40.bin": "2FB101D6DB33531EC7336C2DF442564FC1DA5E020C543F386CAB95D9793834F5"
+  },
+  "probe": [
+    "JO 0 ARMED",
+    "JO 72 CREDIT GoldMutationResult[status=SUCCESS, newGold=550]",
+    "JO 73 OBSERVED rev=5 gold=550 pdc=5 sockets=SocketState[unlockedSockets=0, brokenSockets=0, socketedRunes=[]] stats={STR=30.150400000000005, INT=10.0, VIT=33.303999999999995, AGI=16.0, DEX=10.0, WIS=10.0, DEF=57.81, CRIT=5.15, RES=16.48}",
+    "JO 220 OBSERVED rev=6 gold=300 pdc=6 sockets=SocketState[unlockedSockets=1, brokenSockets=0, socketedRunes=[]] stats={STR=30.150400000000005, INT=10.0, VIT=33.303999999999995, AGI=16.0, DEX=10.0, WIS=10.0, DEF=57.81, CRIT=5.15, RES=16.48}",
+    "JO 349 OBSERVED rev=7 gold=0 pdc=7 sockets=SocketState[unlockedSockets=1, brokenSockets=0, socketedRunes=[rune_ruby]] stats={STR=34.63040000000001, INT=10.0, VIT=33.303999999999995, AGI=16.0, DEX=10.0, WIS=10.0, DEF=57.81, CRIT=5.15, RES=16.48}"
+  ],
+  "reload": [
+    "JO 0 ARMED",
+    "JO 71 RELOADED SocketState[unlockedSockets=1, brokenSockets=0, socketedRunes=[rune_ruby]] stats={STR=34.63040000000001, INT=10.0, VIT=33.303999999999995, AGI=16.0, DEX=10.0, WIS=10.0, DEF=57.81, CRIT=5.15, RES=16.48}",
+    "JO 71 STONE 5",
+    "JO 72 GOLD GoldMutationResult[status=SUCCESS, newGold=100]",
+    "JO 73 READY"
+  ],
+  "ledger": [
+    [
+      "3cf9bd9c-83e9-4ed0-8342-7777f5d8c8a2",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "UNLOCK_SOCKET",
+      "{\"instanceId\":\"ec2f42b0-501a-37a1-b133-1a2f3d568276\",\"unlockedSockets\":1,\"revision\":6}",
+      "7416d8f9a9b2936b550af224d11f93e8ead9e684adb511cb67fef3ea2b0f7a04",
+      "DELIVERED",
+      1797438602468,
+      1797438602469,
+      1,
+      null,
+      "ec2f42b0-501a-37a1-b133-1a2f3d568276/5"
+    ],
+    [
+      "2613345d-9e60-4414-8790-62ab61f5846a",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "INFUSE_RUNE",
+      "{\"instanceId\":\"ec2f42b0-501a-37a1-b133-1a2f3d568276\",\"runeId\":\"rune_ruby\",\"succeeded\":true,\"brokenSockets\":0,\"revision\":7}",
+      "ba4ac7c7df993031e3e9ebd83e6ce3a0aeb94aea0d4bcdf6cb96d836202ad7fa",
+      "DELIVERED",
+      1797438608927,
+      1797438608929,
+      1,
+      null,
+      "ec2f42b0-501a-37a1-b133-1a2f3d568276/6/rune_ruby"
+    ],
+    [
+      "b61f265b-21b6-4171-8aa2-c3cc5266b328",
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "STONE_FUSION",
+      "{\"sourceStone\":\"stone_t1\",\"targetStone\":\"stone_t2\",\"ratio\":5}",
+      "ec34c24a6f093814bff507c41769079655613c8ab10ab20393a54e1473751788",
+      "DELIVERED",
+      1797438698003,
+      1797438698004,
+      1,
+      null,
+      "T1"
+    ]
+  ],
+  "counts": [
+    25,
+    27,
+    28
+  ],
+  "walletBefore": {
+    "mat_floor_01": 0,
+    "mat_floor_02": 0,
+    "stone_t1": 0,
+    "stone_t2": 0
+  },
+  "walletAfter": {
+    "mat_floor_01": 0,
+    "mat_floor_02": 0,
+    "stone_t1": 0,
+    "stone_t2": 1
+  },
+  "before": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "after": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      7
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "afterRestart": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      7
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "physicalLore": [
+    "Tier: T3 | Rarity: COMMON",
+    "◆ Greatsword • Dành cho Vanguard",
+    "Sức mạnh vũ khí: 23,76",
+    "Gốc: STR +7,92 • VIT +3,96",
+    "Độ bền RPG: 110/140",
+    "Rune: 1/1 • Ô hỏng: 0",
+    "◇ 1 RUBY Lv.1 · STR +4",
+    "Cầm tay chính • /ashen equip"
+  ],
+  "rubyClicks": [
+    [
+      "005-clicked3.bin",
+      "Khảm rune",
+      "Kiểm tra ô rune và vật phẩm đích.",
+      "Nhấn để mở"
+    ],
+    [
+      "007-clicked10.bin",
+      "Ashen Greatsword [T3]",
+      "Tier: T3 | Rarity: COMMON",
+      "◆ Greatsword • Dành cho Vanguard",
+      "Sức mạnh vũ khí: 23,76",
+      "Gốc: STR +7,92 • VIT +3,96",
+      "Độ bền RPG: 110/140",
+      "Rune: 0/0 • Ô hỏng: 0",
+      "Nhấn để chọn"
+    ],
+    [
+      "009-clicked40.bin",
+      "Mở ô rune",
+      "Ashen Greatsword [T3]",
+      "Mở ô Rune (250g)"
+    ],
+    [
+      "015-clicked10.bin",
+      "Ashen Greatsword [T3]",
+      "Tier: T3 | Rarity: COMMON",
+      "◆ Greatsword • Dành cho Vanguard",
+      "Sức mạnh vũ khí: 23,76",
+      "Gốc: STR +7,92 • VIT +3,96",
+      "Độ bền RPG: 110/140",
+      "Rune: 0/1 • Ô hỏng: 0",
+      "Nhấn để chọn"
+    ],
+    [
+      "017-clicked28.bin",
+      "Crimson Ruby Rune",
+      "Cấp 1 • Common • Nếu khảm thành công",
+      "STR +4",
+      "Nhấn để chọn rune"
+    ],
+    [
+      "019-clicked40.bin",
+      "Khảm rune",
+      "Ashen Greatsword [T3]",
+      "Crimson Ruby Rune",
+      "Cấp 1 • Common • Nếu khảm thành công",
+      "STR +4",
+      "Khảm: 300g • 75%",
+      "Thất bại vẫn tốn phí và hỏng một ô Rune."
+    ]
+  ],
+  "fusionClicks": [
+    [
+      "018-clicked4.bin",
+      "Ghép đá 5:1",
+      "Ghép năm viên cùng loại thành một.",
+      "Nhấn để mở"
+    ],
+    [
+      "020-clicked10.bin",
+      "5x T1 -> 1x T2",
+      ">> Đang chọn <<"
+    ],
+    [
+      "022-clicked40.bin",
+      "Dung Hợp Đá 5:1",
+      "Dung hợp: 5x T1 -> 1x T2",
+      "Chi phí: 100 vàng"
+    ]
+  ],
+  "fusionSources": [
+    "5x T1 -> 1x T2",
+    "5x T2 -> 1x T3",
+    "5x T3 -> 1x T4",
+    "5x T4 -> 1x T5",
+    "5x T5 -> 1x T6",
+    "5x T6 -> 1x T7"
+  ],
+  "chat": [
+    "",
+    "[AshenRPG] Chào mừng trở lại, Scale04A! [Race: Human | Class: Vanguard | Level 1]",
+    "JO_READY_5",
+    "[AshenRPG] Thợ Rèn: Đã mở một ô Rune.",
+    "JO_READY_6",
+    "[AshenRPG] Thợ Rèn: Đã khảm Rune.",
+    "JO_READY_7",
+    "=== HỒ SƠ NHÂN VẬT: Scale04A ===",
+    "UUID: 597b8668-c570-3381-8404-90fc22d4c220",
+    "Chủng tộc (Race): Human",
+    "Class: Vanguard (Tank / Đấu sĩ)",
+    "Cấp độ (Level): 1 | XP: 0",
+    "Tầng hiện tại: Tầng 1 | Gold: 0",
+    "Hướng dẫn Tầng 1: Đã hoàn thành",
+    "Tài nguyên: HP 346/548 | MP 90/90 | STA 84/126 | Poise 109/182",
+    "Chỉ số cơ bản: STR 35 | INT 10 | VIT 33 | AGI 16 | DEX 10",
+    "Phòng thủ & Chí mạng: WIS 10 | DEF 58 | CRIT 5% | RES 16",
+    "Vũ khí • Ashen Greatsword [T3]  [Xem chỉ số]",
+    "[AshenRPG] Giới tính: Nam • /ashen gender",
+    "[Chỉ số] [Kỹ năng] [Giá rèn]"
+  ],
+  "reloadChat": [
+    "",
+    "[AshenRPG] Chào mừng trở lại, Scale04A! [Race: Human | Class: Vanguard | Level 1]",
+    "JO_READY_1",
+    "=== HỒ SƠ NHÂN VẬT: Scale04A ===",
+    "UUID: 597b8668-c570-3381-8404-90fc22d4c220",
+    "Chủng tộc (Race): Human",
+    "Class: Vanguard (Tank / Đấu sĩ)",
+    "Cấp độ (Level): 1 | XP: 0",
+    "Tầng hiện tại: Tầng 1 | Gold: 100",
+    "Hướng dẫn Tầng 1: Đã hoàn thành",
+    "Tài nguyên: HP 346/548 | MP 90/90 | STA 84/126 | Poise 109/182",
+    "Chỉ số cơ bản: STR 35 | INT 10 | VIT 33 | AGI 16 | DEX 10",
+    "Phòng thủ & Chí mạng: WIS 10 | DEF 58 | CRIT 5% | RES 16",
+    "Vũ khí • Ashen Greatsword [T3]  [Xem chỉ số]",
+    "[AshenRPG] Giới tính: Nam • /ashen gender",
+    "[Chỉ số] [Kỹ năng] [Giá rèn]",
+    "[AshenRPG] Thợ Rèn: Đã dung hợp đá."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "stage": "HP",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 406,
+  "baseline": {
+    "tests": 1335,
+    "xml": 141,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "1F7376779585045A57711969258CDE53D338820770C0DA4877972B730446FCFA"
+  },
+  "focused": {
+    "tests": 148,
+    "xml": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "B9390460F4C570252A1F010689DD59FCB92F5051A4C0AFB7D504D19BDCA6198B"
+  },
+  "regression": {
+    "tests": 1338,
+    "xml": 143,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "9292695BDE410B03AF92FDFCF76CF268C06D40FEC30C422B244E8A453556C242"
+  },
+  "new_tests": [
+    "identitiesRetainTheirV5PortraitOrder",
+    "overlayTilesReturnToTheirColumnWithoutCumulativeDrift",
+    "thirtyOneDistinctBoundedTrajectories"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

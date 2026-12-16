@@ -24,6 +24,7 @@ public final class SkillHotbar {
     public interface Bag<T> {
         // A cursor stack can need its original slot back when Paper closes the menu.
         default boolean carrying() { return false; }
+        default boolean occupiedByWeapon(T item) { return false; }
         T item(int index);
         void set(int index,T item);
         boolean marked(T item);
@@ -47,6 +48,7 @@ public final class SkillHotbar {
             T original=originals.get(index);
             if(!Objects.equals(original,bag.item(index))) { complete=false;continue; }
             Binding expected=bindings.get(index);
+            if (index==0 && original!=null && bag.occupiedByWeapon(original)) continue;
             if(original!=null && !bag.marked(original)) {
                 while(!destinations.isEmpty() && bag.item(destinations.peek())!=null)destinations.remove();
                 if(!destinations.isEmpty())bag.set(destinations.remove(),original);

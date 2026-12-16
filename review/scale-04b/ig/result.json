@@ -1,0 +1,95 @@
+{
+  "mode": "Offline IE database copy with synthetic worn-slot custody; no client or Paper",
+  "jar": "DD7417A5519B199A682C0CF6544EA8D1A9130B897983452AE6B70F544C922D89",
+  "probe": "759E2E35F7F718A9066251CF1A4D6B7DEF77F31D3103A76F15F4CFE4DC8D9C3C",
+  "ie_db": "9107A022BF481D69B75E48ACB66461541EE1EAC3D33F8D7DCF8A29BB45A05586",
+  "fixture_after": "27639FEEC798EAF8C74BECAA9B5D9EB602A3B2D8197F90F7D97B70222CE33BDB",
+  "source_slot": 7,
+  "added_slot": "HELMET",
+  "instance": "ec4a0d69-4628-3455-9cc7-d58fe645c31c",
+  "unchanged_tables": [
+    "schema_migrations",
+    "players",
+    "player_floors",
+    "item_instances",
+    "auction_listings",
+    "character_resources",
+    "item_tx_ledger",
+    "legacy_material_balances",
+    "legacy_pity_state",
+    "legacy_durability_death_ledger",
+    "character_generations",
+    "material_balances",
+    "pity_state",
+    "durability_death_ledger",
+    "reset_holds"
+  ],
+  "columns": [
+    "VIT",
+    "DEF",
+    "HP",
+    "MaxHP"
+  ],
+  "samples": [
+    {
+      "session": 1,
+      "stage": "worn",
+      "values": [
+        13.0,
+        15.0,
+        237.5,
+        266.0
+      ]
+    },
+    {
+      "session": 1,
+      "stage": "repeat",
+      "values": [
+        13.0,
+        15.0,
+        237.5,
+        266.0
+      ]
+    },
+    {
+      "session": 1,
+      "stage": "off",
+      "values": [
+        10.0,
+        10.0,
+        237.5,
+        237.5
+      ]
+    },
+    {
+      "session": 2,
+      "stage": "worn",
+      "values": [
+        13.0,
+        15.0,
+        237.5,
+        266.0
+      ]
+    },
+    {
+      "session": 2,
+      "stage": "repeat",
+      "values": [
+        13.0,
+        15.0,
+        237.5,
+        266.0
+      ]
+    },
+    {
+      "session": 2,
+      "stage": "off",
+      "values": [
+        10.0,
+        10.0,
+        237.5,
+        237.5
+      ]
+    }
+  ]
+}

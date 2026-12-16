@@ -1,0 +1,44 @@
+{
+  "stage": "FT",
+  "status": "OFFLINE_RECOVERY_BOUNDARIES",
+  "runtime": "NOT_RUN",
+  "production_enabled": false,
+  "inputs": 390,
+  "baseline": {
+    "tests": 1238,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "BCCC8DD8C3B474AF41511E1ED32E9F056A0A45E203A447FACD471FCEBFEC519E"
+  },
+  "focused": {
+    "tests": 57,
+    "xml": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "4A7C7F2668FF8829CEA3A55A9BB5BF76459F0E4E8D6A2B4082F43DE1A3971BDD"
+  },
+  "regression": {
+    "tests": 1242,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "CBA647AF1EAD2D00B04983BC5928E1309234D036344ADF89CC965A4F3A5313C1"
+  },
+  "added": 4,
+  "missing": 0,
+  "before": {
+    "raisingMaxDoesNotRetroactivelyHealDuringSlowTick": "expected: <40.0> but was: <58.0>",
+    "staleEpochCannotAttachToReconnectedPoolsEvenWithPositiveGate": "expected: <40.0> but was: <43.0>"
+  },
+  "before_log_sha256": "D9CE20D769626E4F5CF975EC470B6C7D706AACA22FC02178F47EAF5896E9A361",
+  "added_cases": [
+    "lowerMaxDoesNotEraseCombatOrManaDelay",
+    "raisingMaxDoesNotRetroactivelyHealDuringSlowTick",
+    "reconnectDoesNotCreditTimeAwayOrReplayPreviousLifeEvents",
+    "staleEpochCannotAttachToReconnectedPoolsEvenWithPositiveGate"
+  ]
+}

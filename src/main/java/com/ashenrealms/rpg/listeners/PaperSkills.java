@@ -1,8 +1,10 @@
 package com.ashenrealms.rpg.listeners;
 
 import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.character.CharacterManager;
 import com.ashenrealms.rpg.combat.*;
 import com.ashenrealms.rpg.resources.ResourceType;
+import com.ashenrealms.rpg.resources.PassiveRecovery;
 import com.ashenrealms.rpg.skills.*;
 import com.ashenrealms.rpg.stats.*;
 import org.bukkit.*;
@@ -25,6 +27,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final StatConfig stats;
     private final ClassModifierRegistry classes;
     private final SkillCatalog catalog;
+    private final TrainingGate gate = new TrainingGate();
+    private final ValtheraTraining training;
+    private final RecoveryPulses recovery;
     private final SkillLives sessions=new SkillLives();
     private final PaperSkillScene scene;
     private final CombatSkillBridge bridge;
@@ -34,11 +39,15 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final SkillInventoryListener inventory;
     private final NamespacedKey speedKey;
     private final Map<UUID,UUID> issuances=new HashMap<>();
+    // Mark only temporary icons whose tooltips we hid. No ItemStack snapshot or slot restore.
+    private final Map<UUID,SkillHotbar.Binding[]> coveredIcons=new HashMap<>();
+    private final Set<UUID> panelOpened=new HashSet<>();
     private final Map<UUID,Profile> synced=new HashMap<>();
     private final Set<UUID> awaitingWorldLoad=new HashSet<>();
     private final Set<UUID> admitted=new HashSet<>(),syncing=new HashSet<>(),publishingMob=new HashSet<>();
     private final Map<Contact,Receipt> receipts=new HashMap<>();
     private final Map<UUID,List<HitReport.ImpactId>> earlyBasic=new HashMap<>();
+    private final CastCue cues=new CastCue();
     private final Map<UUID,Cast> recent=new HashMap<>();
     private final Map<UUID,CombatClock.Deadline> tutorialCd=new HashMap<>();
     private final StatChangeListener observer;
@@ -48,9 +57,14 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private boolean open;
     private PaperSkills(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
         this.combat=combat;this.catalog=catalog;this.stats=stats;this.classes=classes;layout=new SkillHotbar(catalog);
+        training = combat.plugin.getConfig().getBoolean("progression.valthera-training", false)
+                ? new ValtheraTraining() : null;
         scene=new PaperSkillScene(combat,sessions.current);items=new PaperHotbar(combat.plugin);
-        inventory=new SkillInventoryListener(items::marked);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
+        inventory=new SkillInventoryListener(items::marked,items::generated);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
         bridge=new CombatSkillBridge(catalog,combat.life,combat.hits(),combat.plugin.getResourceManager(),scene.registry,scene);
+        recovery = combat.plugin.getConfig().getBoolean("progression.passive-recovery", false)
+                ? new RecoveryPulses(combat.plugin.getResourceManager(), combat.life) : null;
+        if (recovery != null) bridge.observeRecovery(recovery::note);
         observer=(id,previous,snapshot)-> {
             Life captured=sessions.current.get(id);
             sessions.post(combat.mailbox,captured,()->{
@@ -75,8 +89,15 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 }
             });
             s.detach.add(combat.hits().observe(s::afterHit));
+            if (s.training != null || s.recovery != null) s.detach.add(combat.life.observeDodge(key -> {
+                Life life = s.sessions.current.get(key.uuid());
+                if (life != null && life.session().equals(key)) {
+                    if (s.recovery != null) s.recovery.note(life, PassiveRecovery.Event.DODGED);
+                    s.train(life, ValtheraTraining.Step.DODGE);
+                }
+            }));
             s.detach.add(combat.life.observeRetirement((key,death)->{
-                if(death) s.quit(key);
+                if(death) s.endLife(key);
             }));
             combat.plugin.getStatManager().registerListener(s.observer);
             var pm=combat.plugin.getServer().getPluginManager();
@@ -89,14 +110,38 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(!open || !combat.life.current(key))return null;
         Life prior=sessions.current.get(key.uuid());
         if(prior!=null && prior.session().equals(key) && prior.world().equals(player.getWorld().getUID()))return prior;
-        if(prior!=null)retire(prior);
+        if(prior!=null)retire(prior,prior.session().equals(key));
         Life l=sessions.begin(key,player.getWorld().getUID());issuances.put(key.uuid(),UUID.randomUUID());return l;
     }
-    void loaded(SessionKey key,Life captured) {
-        if(captured==null || !captured.session().equals(key))return;
-        Player p=online(captured);
-        if(p!=null) { admitted.add(key.uuid());refresh(p); }
-        else if(open && sessions.valid(captured))awaitingWorldLoad.add(key.uuid());
+    Life startLoad(Player p,SessionKey key) {
+        return sessions.startLoad(join(p,key));
+    }
+    boolean loading(Life ticket) {
+        return open && sessions.loadTarget(ticket)!=null;
+    }
+    boolean finishLoad(Player player,SessionKey key,Life ticket,boolean showHud) {
+        Life live=sessions.loadTarget(ticket);
+        if(live==null || !live.session().equals(key) || player!=online(live) || !resourcesReady(live)
+                || !sessions.finishLoad(ticket,live)) return false;
+        return publish(live,showHud);
+    }
+    private boolean resourcesReady(Life live) {
+        var resources=combat.plugin.getResourceManager();
+        return !resources.isCustodyPending(live.id()) && resources.hasActiveEntry(live.id());
+    }
+    private boolean publish(Life live,boolean showHud) {
+        if(live==null || !sessions.valid(live))return false;
+        Player p=online(live);
+        var resources=combat.plugin.getResourceManager();
+        if(!SkillLives.canPublish(sessions.loading(live),resources.isCustodyPending(live.id()),
+                resources.hasActiveEntry(live.id()),p!=null))return false;
+        awaitingWorldLoad.remove(live.id());
+        if(admitted.add(live.id())) {
+            refresh(p);
+            if (recovery != null) recover(live, p);
+            if(showHud && isAdmitted(live)) combat.notifyHudReady(live);
+        }
+        return isAdmitted(live);
     }
     private Player online(Life l) {
         if(!open || !sessions.valid(l) || !combat.plugin.isEnabled() || !combat.life.alive(l.session()))return null;
@@ -126,15 +171,39 @@ public final class PaperSkills implements Listener,AutoCloseable {
         var binding=layout.binding(id,issuances.get(id),profile.race,profile.profession,slot);
         return binding==null?null:new SkillHotbar.Binding(id,slot,binding.skill(),binding.issuance(),profile.generation);
     }
+    void rebind(Player p) {
+        synced.remove(p.getUniqueId());
+        refresh(p);
+    }
+
+    String heldSkill(Player p, ItemStack stack) {
+        var weapons = combat.plugin.getWeapons();
+        if (p.getInventory().getHeldItemSlot()==0 && weapons!=null && weapons.basicReady(p)) {
+            var b=binding(p,profile(combat.data(p)),0);
+            if (b!=null) return b.skill();
+        }
+        return items.skillIdOf(stack);
+    }
+
     private void refresh(Player p) {
         if(!ready(p))return;
         Profile profile=profile(combat.data(p));UUID id=p.getUniqueId();
         List<SkillHotbar.Binding> plan=new ArrayList<>(7);
         for(int i=0;i<7;i++)plan.add(binding(p,profile,i));
+        boolean checkCover=panelOpened.remove(id);
         if(!profile.equals(synced.get(id)) && syncing.add(id)) {
             try {
-                if(items.sync(p,plan)) synced.put(id,profile);
+                var weapons = combat.plugin.getWeapons();
+                if (items.sync(p, plan, null, weapons==null ? null : weapons.pinned(p))) {
+                    synced.put(id, profile);
+                    checkCover=true;
+                    train(sessions.current.get(id), ValtheraTraining.Step.INTRO);
+                }
             } finally { syncing.remove(id); }
+        }
+        if(checkCover && p.getOpenInventory().getTopInventory().getHolder()
+                instanceof com.ashenrealms.rpg.gui.AshenGuiHolder holder && holder.coversInventory(p)) {
+            applyCover(p,plan);
         }
         syncSlotCooldowns(p,plan);
         speed(p,profile.race==null?"":profile.race,TargetKind.PLAYER,Math.max(combat.life.slowRatio(combat.key(p)),
@@ -218,18 +287,41 @@ public final class PaperSkills implements Listener,AutoCloseable {
     @EventHandler(ignoreCancelled=true) public void target(EntityTargetLivingEntityEvent e) {
         if(e.getTarget() instanceof Player p && scene.concealed(p.getUniqueId(),e.getEntity()))e.setCancelled(true);
     }
+    private boolean canRecover(Life life, Player p, long generation) {
+        if (!isAdmitted(life) || sessions.loading(life) || !resourcesReady(life) || online(life) != p
+                || !combat.managed(p.getWorld())
+                || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE) return false;
+        var data = combat.data(p);
+        return data != null && data.hasRace() && data.generation() == generation;
+    }
+
+    private void recover(Life life, Player p) {
+        var data = p == null ? null : combat.data(p);
+        if (data == null || !canRecover(life, p, data.generation())) {
+            recovery.suspend(life, combat.life.clock.monotonicNanos());
+            return;
+        }
+        long generation = data.generation();
+        recovery.pulse(life, generation, combat.life.clock.monotonicNanos(),
+                combat.life.staggered(life.session()), combat.life.tagged(life.session()),
+                () -> canRecover(life, p, generation), type -> bridge.reserved(life, type));
+    }
+
     private void tick() {
         if(!open)return;
         bridge.advance();scene.prune();int tick=Bukkit.getCurrentTick();
+        cues.tick(tick,this::online);
+        if (recovery != null && tick % 20 == 0) recovery.prune(combat.life.clock.monotonicNanos());
         earlyBasic.clear();
         receipts.values().removeIf(r->r.tick!=tick);
         recent.values().removeIf(c->bridge.ownership(c).isEmpty() && bridge.casts().windup(c.life().session())==null);
         for(Life l:List.copyOf(sessions.current.values())) {
             Player p=online(l);
-            if(p!=null && awaitingWorldLoad.contains(l.id()) && combat.plugin.getResourceManager().hasActiveEntry(l.id())) {
-                awaitingWorldLoad.remove(l.id());loaded(l.session(),l);
+            if(p!=null && awaitingWorldLoad.contains(l.id()) && !sessions.loading(l)) {
+                publish(l,true);
             }
             if(p!=null)refresh(p);
+            if (recovery != null) recover(l, p);
         }
         for(UUID id:scene.trackedMobs()) {
             Entity e=PaperSkillScene.entity(id);
@@ -241,7 +333,13 @@ public final class PaperSkills implements Listener,AutoCloseable {
     }
     private void afterHit(HitReport r) {
         if(!open)return;
+        if (recovery != null && r.landed() && !r.parried() && (r.appliedHp() > 0 || r.appliedPoise() > 0)) {
+            if (r.sourceId() != null) recovery.note(sessions.current.get(r.sourceId()), PassiveRecovery.Event.DEALT_DAMAGE);
+            if (r.targetKind() == TargetKind.PLAYER)
+                recovery.note(sessions.current.get(r.targetId()), PassiveRecovery.Event.TOOK_HIT);
+        }
         Cast c=recent.get(r.castId());
+        bridge.claimContactCue(r).ifPresent(source -> cues.impact(source,r.targetId(),this::online));
         if(c==null && r.isBasic()) earlyBasic.computeIfAbsent(r.castId(),k->new ArrayList<>()).add(r.impactId());
         if(c!=null && r.isBasic()) bridge.ownership(c).ifPresent(ticket->receipts.put(new Contact(c.life().id(),r.targetId()),
                 new Receipt(ticket,r.impactId(),Bukkit.getCurrentTick())));
@@ -297,7 +395,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
         }
         CharacterData data=combat.data(p);Profile profile=profile(data);
         var b=binding(p,profile,index);
-        boolean matches=items.matches(stack,b);
+        var weapons = combat.plugin.getWeapons();
+        boolean physical=index==0 && weapons!=null && weapons.pinned(p)!=null;
+        boolean matches=physical ? b!=null && b.weapon() && weapons.basicReady(p) : items.matches(stack,b);
         boolean accepted=input.dispatch(Bukkit.getCurrentTick(),index,left,mainHand,b,matches,
                 ()->actor(p,data),bridge,this::track,this::tutorial);
         if (combat.debugTelemetry()) {
@@ -305,15 +405,130 @@ public final class PaperSkills implements Listener,AutoCloseable {
                     + " slot=" + index + " left=" + left + " main=" + mainHand
                     + " skill=" + (b != null ? b.skill() : "null") + " matches=" + matches + " accepted=" + accepted);
         }
-        return accepted || marked || left;
+        return accepted || marked || left || physical;
     }
     private void track(Cast c) {
         recent.put(c.id(),c);scene.capture(c);
+        var caster = online(c.life());
+        if (caster != null) cues.start(caster,c,Bukkit.getCurrentTick());
         var impacts=earlyBasic.remove(c.id());
         if(impacts!=null)bridge.ownership(c).ifPresent(ticket->{
             for(var key:impacts)receipts.put(new Contact(c.life().id(),key.targetId()),new Receipt(ticket,key,Bukkit.getCurrentTick()));
         });
     }
+    private boolean canDepart(Player p, Life life, long generation) {
+        if (training == null || !combat.trainingGateEnabled() || !isAdmitted(life)
+                || !resourcesReady(life) || online(life) != p || !p.hasPermission("ashenrpg.profile")
+                || !p.getWorld().getName().equals("world_nexus") || p.isInsideVehicle()
+                || !p.getPassengers().isEmpty() || p.isGliding() || p.isFlying() || p.isSleeping()
+                || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE
+                || !CharacterManager.trainingEligible(combat.data(p), generation)
+                || combat.plugin.getWeapons() == null || combat.plugin.getWeapons().travelBlocked(life.id())
+                || combat.life.castLocked(life.session()) || immobilized(life.id())) return false;
+        var status = combat.life.peekStatus(life.session(), combat.life.clock.monotonicNanos());
+        return status.alive() && !status.deathPending() && status.combatTagRemainingNanos() == 0
+                && status.rootRemainingNanos() == 0 && status.stunRemainingNanos() == 0;
+    }
+
+    void enterTraining(Player p) {
+        Life life = sessions.current.get(p.getUniqueId());
+        CharacterData row = combat.data(p);
+        long generation = row == null ? 0 : row.generation();
+        if (!canDepart(p, life, generation)) {
+            p.sendMessage("Cổng chỉ dành cho nhân vật sẵn sàng tại Nexus, chưa hoàn thành hướng dẫn Tầng 1.");
+            return;
+        }
+        var request = gate.begin(life, generation, combat.life.clock.monotonicNanos());
+        if (request == null) {
+            p.sendMessage("Đang kiểm tra quyền vào Valthera.");
+            return;
+        }
+        combat.plugin.getCharacterManager().mayEnterTraining(life.id(), generation, life.session().sessionEpoch())
+                .whenComplete((allowed, error) -> sessions.post(combat.mailbox, life, () -> {
+                    if (!gate.finish(request, combat.life.clock.monotonicNanos())) return;
+                    Player current = online(life);
+                    if (current == null) return;
+                    if (error != null || !Boolean.TRUE.equals(allowed) || !canDepart(current, life, generation)) {
+                        current.sendMessage("Chưa xác minh được quyền vào Valthera. Bạn vẫn ở Nexus.");
+                        return;
+                    }
+                    Location target = combat.trainingSpawn();
+                    if (target == null) {
+                        current.sendMessage("Điểm đến Valthera chưa sẵn sàng. Hãy báo quản trị viên.");
+                        return;
+                    }
+                    if (!current.teleport(target, PlayerTeleportEvent.TeleportCause.PLUGIN)) {
+                        current.sendMessage("Dịch chuyển đã bị hủy.");
+                    }
+                }));
+    }
+
+    private void readingTraining(Life life) {
+        var hud = combat.hud;
+        if (hud != null) hud.actionBar().readingChat(life);
+    }
+
+    String trainingHint(Player p) {
+        if (training == null || !open) return null;
+        CharacterData row = combat.data(p);
+        if (row == null || !CharacterManager.trainingEligible(row, row.generation())) return null;
+        Life life = sessions.current.get(p.getUniqueId());
+        boolean ready = isAdmitted(life) && resourcesReady(life) && online(life) == p;
+        if (!"floor_01_valthera".equals(p.getWorld().getName())) {
+            if (ready) readingTraining(life);
+            if (ready && combat.trainingGateEnabled() && p.getWorld().getName().equals("world_nexus"))
+                return "Từ Nexus, gõ /ashen valthera để đến sân tập Tầng 1.";
+            return "Hướng dẫn Tầng 1 • Đến Valthera để tập đánh và né. Dùng /ashen profile để xem tiến độ.";
+        }
+        if (!ready || !combat.managed(p.getWorld()) || combat.safe(p)
+                || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE) return null;
+        String hint = training.hint(life, row.generation());
+        if (hint != null) readingTraining(life);
+        return hint;
+    }
+
+    private void train(Life life, ValtheraTraining.Step step) {
+        if (training == null || !isAdmitted(life) || !resourcesReady(life)) return;
+        Player p = online(life);
+        if (p == null || !"floor_01_valthera".equals(p.getWorld().getName())
+                || !combat.managed(p.getWorld()) || combat.safe(p)
+                || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE) return;
+        CharacterData row = combat.data(p);
+        if (row == null || !CharacterManager.trainingEligible(row, row.generation())) return;
+        long generation = row.generation();
+        var result = training.advance(life, generation, step);
+        if (result != ValtheraTraining.Result.NONE) readingTraining(life);
+        switch (result) {
+            case STARTED -> p.sendMessage("Valthera • Dùng kiếm ô 1 đánh trúng quái và nhấn F để né. Hoàn thành cả hai trước khi chết, đổi thế giới hoặc thoát.");
+            case NEED_BLADE -> p.sendMessage("Đã né thành công. Dùng kiếm ô 1 đánh trúng quái.");
+            case NEED_DODGE -> p.sendMessage("Đã đánh trúng quái. Chọn ô 1 và nhấn F để né.");
+            case SUBMIT -> combat.plugin.getCharacterManager()
+                    .completeValtheraTraining(life.id(), generation, life.session().sessionEpoch(),
+                            combat.plugin.getConfig().getBoolean("progression.valthera-smith-grant", false))
+                    .whenComplete((ok, failure) -> {
+                        if (failure != null) combat.plugin.getLogger().log(java.util.logging.Level.SEVERE,
+                                "Could not confirm Valthera training", failure);
+                        sessions.post(combat.mailbox, life, () -> {
+                            Player current = online(life);
+                            if (current == null || !isAdmitted(life)) return;
+                            CharacterData latest = combat.data(current);
+                            if (latest == null || latest.generation() != generation) return;
+                            readingTraining(life);
+                            if (ok != null && ok.completed() && latest.isTutorialCompleted()) {
+                                if (ok.awarded()) {
+                                    current.sendMessage("Thưởng tập luyện • 150 vàng, 4 Ashen Iron Shard, 2 Mossy Stone Core.");
+                                    current.sendMessage("Gõ /ashen blacksmith để rèn hoặc /ashen blacksmith cost rồi nhấn Tab.");
+                                }
+                                current.sendMessage("Đã hoàn thành hướng dẫn Valthera. Gõ /ashen class để xem các lớp nhân vật.");
+                            } else {
+                                current.sendMessage("Chưa xác nhận được hướng dẫn. Kiểm tra /ashen profile trước khi thử lại ở phiên sau.");
+                            }
+                        });
+                    });
+            case NONE -> { }
+        }
+    }
+
     private void tutorial(Actor actor) {
         Life l=actor.life();long now=combat.life.clock.monotonicNanos();var cd=tutorialCd.get(l.id());
         if(combat.life.castLocked(l.session()) || combat.life.staggered(l.session()) || (cd!=null && cd.isActiveAt(now)))return;
@@ -332,8 +547,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 List.of(),List.of(),false,false,false);
         double roll=scene.roll();var calc=new DamageCalculator();var damage=calc.calculate(formula,roll);
         var key=new HitReport.ImpactId(c.id(),SkillPhase.Kind.MELEE,0,t.id());
-        bridge.resolve(new Impact(key,c,t,"PHYSICAL",damage.finalDamage(),damage.finalDamage(),damage.critical(),
+        var outcome = bridge.resolve(new Impact(key,c,t,"PHYSICAL",damage.finalDamage(),damage.finalDamage(),damage.critical(),
                 blade.poisePerHit(actor.level()),true,true,false,formula,roll));
+        if (training != null && outcome.committed() && ValtheraTraining.counts(l, outcome.report()))
+            train(l, ValtheraTraining.Step.BLADE);
     }
     @EventHandler(priority=EventPriority.HIGH) public void interact(PlayerInteractEvent e) {
         clickEvent(e,(left,main)->main?input(e.getPlayer(),left,true):marked(e.getItem()));
@@ -362,42 +579,86 @@ public final class PaperSkills implements Listener,AutoCloseable {
         // Vanilla quick-move can fill an empty reserved slot while a race/class choice is pending.
         if(e.isShiftClick())synced.remove(e.getWhoClicked().getUniqueId());
     }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void inventoryOpened(org.bukkit.event.inventory.InventoryOpenEvent event) {
+        if (event.getPlayer() instanceof Player player && event.getInventory().getHolder()
+                instanceof com.ashenrealms.rpg.gui.AshenGuiHolder holder && holder.coversInventory(player))
+            panelOpened.add(player.getUniqueId());
+    }
+    private void applyCover(Player player,List<SkillHotbar.Binding> plan) {
+        UUID id=player.getUniqueId();
+        var hide=io.papermc.paper.datacomponent.DataComponentTypes.HIDE_TOOLTIP;
+        for(int slot=0;slot<7;slot++) {
+            ItemStack stack=player.getInventory().getItem(slot);
+            var binding=plan.get(slot);
+            if (!items.tooltipTarget(stack,binding,id,issuances.get(id),slot) || stack.hasData(hide)) continue;
+            stack.setData(hide);
+            coveredIcons.computeIfAbsent(id,ignored -> new SkillHotbar.Binding[7])[slot]=binding;
+        }
+    }
+    private void releaseCover(Player player) {
+        UUID id=player.getUniqueId();
+        panelOpened.remove(id);
+        var hidden=coveredIcons.remove(id);
+        if (hidden==null) return;
+        var hide=io.papermc.paper.datacomponent.DataComponentTypes.HIDE_TOOLTIP;
+        for(int slot=0;slot<hidden.length;slot++) {
+            if (hidden[slot]==null) continue;
+            ItemStack stack=player.getInventory().getItem(slot);
+            if (items.tooltipTarget(stack,hidden[slot],id,issuances.get(id),slot) && stack.hasData(hide))
+                stack.unsetData(hide);
+        }
+    }
     @EventHandler(priority=EventPriority.MONITOR) public void inventoryClosed(org.bukkit.event.inventory.InventoryCloseEvent e) {
+        if (e.getPlayer() instanceof Player player) releaseCover(player);
         synced.remove(e.getPlayer().getUniqueId());
     }
     @EventHandler(priority=EventPriority.MONITOR) public void world(PlayerChangedWorldEvent e) {
         Player p=e.getPlayer();SessionKey key=combat.key(p);boolean ready=admitted.contains(key.uuid());
         if(combat.hud!=null) combat.hud.onWorldTransition(p,sessions.current.get(key.uuid()));
         Life l=join(p,key);
-        if(ready) {
-            loaded(key,l);
-            if(combat.hud!=null && combat.life.alive(key)) combat.hud.onLifeReady(l);
-        } else awaitingWorldLoad.add(key.uuid());
+        if(l!=null && (!ready || !publish(l,true))) awaitingWorldLoad.add(key.uuid());
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void died(PlayerDeathEvent e) {
         // The WP04 claim retires managed deaths. Vanilla deaths outside combat still end this inventory life.
-        if (!combat.managed(e.getEntity().getWorld())) quit(combat.key(e.getEntity()));
+        if (!combat.managed(e.getEntity().getWorld())) endLife(combat.key(e.getEntity()));
     }
     void respawn(com.destroystokyo.paper.event.player.PlayerPostRespawnEvent e) {
         Player p=e.getPlayer();SessionKey key=combat.key(p);
         var l=join(p,key);sessions.post(combat.mailbox,l,()-> {
-            loaded(key,l);
-            if(combat.hud!=null && combat.life.alive(key)) combat.hud.onLifeReady(l);
+            if(!publish(l,true))awaitingWorldLoad.add(key.uuid());
         });
     }
     @EventHandler public void mobRemoved(org.bukkit.event.entity.EntityRemoveEvent e) { scene.retireMob(e.getEntity().getUniqueId()); }
-    void quit(SessionKey key) {
-        Life l=sessions.current.get(key.uuid());if(l!=null && l.session().equals(key))retire(l);
+    private void endLife(SessionKey key) {
+        Life l = sessions.current.get(key.uuid());
+        if (l == null || !l.session().equals(key)) return;
+        if (recovery != null) recovery.died(l);
+        retire(l);
     }
-    private void retire(Life l) {
+    void quit(SessionKey key) {
+        Life l = sessions.current.get(key.uuid());
+        if (l == null || !l.session().equals(key)) return;
+        if (recovery != null) recovery.suspend(l, combat.life.clock.monotonicNanos());
+        retire(l);
+    }
+    private void retire(Life l) { retire(l,false); }
+    private void retire(Life l,boolean worldChange) {
+        if (worldChange && recovery != null) recovery.suspend(l, combat.life.clock.monotonicNanos());
         if(combat.hud!=null) combat.hud.onLifeRetired(l);
-        bridge.clearSession(l);sessions.retire(l);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
+        panelOpened.remove(l.id());
+        coveredIcons.remove(l.id());
+        bridge.clearSession(l);sessions.retire(l,worldChange);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
         recent.values().removeIf(c->c.life().equals(l));receipts.keySet().removeIf(k->k.caster.equals(l.id()) || k.target.equals(l.id()));
+        gate.retire(l);
+        if (training != null) training.retire(l);
+        if (recovery != null) recovery.retire(l);
         tutorialCd.remove(l.id());
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
     }
     @Override public void close() {
-        open=false;combat.skills=null;scene.summons.clear();
+        panelOpened.clear();coveredIcons.clear();
+        cues.clear();open=false;combat.skills=null;scene.summons.clear();
         release(bridge::close);
         if(timer!=null)release(timer::cancel);
         if(extension!=null)release(extension);

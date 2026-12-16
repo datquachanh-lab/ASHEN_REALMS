@@ -1,0 +1,67 @@
+{
+  "stage": "HG",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 397,
+  "baseline": {
+    "tests": 1326,
+    "xml": 137,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "0ABE68C0F9FC1096AD2101B0BDC8D760D30546F5679CCA1A338BC8A92E74728B"
+  },
+  "focused": {
+    "tests": 96,
+    "xml": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "874A6E8454E6F4A3D5CF12BE7D8619E6B5E19F387E688248C67775B158BCE49D"
+  },
+  "regression": {
+    "tests": 1329,
+    "xml": 138,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "EC34530B93C1E38756C374EB72081A2703B07ECDF77F2AC3DA65802246286CE7"
+  },
+  "new_tests": [
+    "distinctModelsAcrossEveryRealLoadout",
+    "raceSkillAvailableBeforeClassSelection",
+    "tutorialAndUnknownFallbacks"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD",
+  "vanillaItemModels": {
+    "shield_bash": "sentry_armor_trim_smithing_template",
+    "heavy_strike": "iron_axe",
+    "iron_wall": "iron_ingot",
+    "counter_stance": "golden_sword",
+    "unbreakable": "totem_of_undying",
+    "arcane_bolt": "echo_shard",
+    "flame_burst": "blaze_powder",
+    "frost_nova": "snowball",
+    "arcane_shield": "ender_pearl",
+    "meteor_fall": "fire_charge",
+    "precise_shot": "spectral_arrow",
+    "rapid_volley": "wind_charge",
+    "hunter_trap": "tripwire_hook",
+    "shadow_step": "rabbit_hide",
+    "rain_of_arrows": "firework_rocket",
+    "healing_light": "glowstone_dust",
+    "sacred_shield": "gold_ingot",
+    "purifying_wave": "prismarine_shard",
+    "guardian_bond": "chain",
+    "divine_sanctuary": "nether_star",
+    "human_resolve": "golden_apple",
+    "elven_focus": "emerald",
+    "mountain_stance": "brick",
+    "dragon_roar": "dragon_breath",
+    "predator_instinct": "rabbit_foot",
+    "veil_of_shadow": "phantom_membrane",
+    "celestial_blessing": "feather"
+  },
+  "clientSHA1": "a7e5a6024bfd3cd614625aa05629adf760020304",
+  "verified": "All 27 item definitions, generated or handheld model parents and layer0 PNG signatures in 1.21.4 client cache"
+}

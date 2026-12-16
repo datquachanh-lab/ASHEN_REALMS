@@ -1,0 +1,116 @@
+{
+  "stage": "HM",
+  "baseline": "HL",
+  "scope": "One resumed Seraphim session with the existing client. Class chosen through real client. GateQA on Paper loopback.",
+  "jarSHA256": "B9C4BD5CA5893E577D4C3590D097FD54A978499C7F4B3FC10A3582482FF9954A",
+  "manifestSHA256": "96FE2465796E816CD4CACDEA4BAE37A9F8C00FF22F7B327A98DDBD347E497D76",
+  "remapSHA256": "94C3AD0E71674A152A93DF12D5E669944A2F2259DFBD9DA1C411DD78BA571147",
+  "paperSHA256": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "gateSHA256": "25BB59DFE08D23338E2D7437D6AB3FCB2FC7FE9EF0C443CF2B973375414EB6A5",
+  "paperLogSHA256": "4F90433761C47FDCB004F920C2BBCF2D31EAA14DE1BFBCD1215B598514B4BA0A",
+  "paperExit": 0,
+  "clientExit": "UNCONFIRMED",
+  "sampleCount": 31,
+  "columns": [
+    "slotZeroBased",
+    "skill",
+    "material",
+    "itemModel",
+    "cooldownGroup",
+    "label"
+  ],
+  "live": [
+    [
+      "0",
+      "basic_ranger",
+      "BOW",
+      "none",
+      "ashenrpg:skill_basic_ranger",
+      "basic ranger"
+    ],
+    [
+      "1",
+      "precise_shot",
+      "AMETHYST_SHARD",
+      "minecraft:spectral_arrow",
+      "ashenrpg:skill_precise_shot",
+      "2 \u2022 Precise Shot"
+    ],
+    [
+      "2",
+      "rapid_volley",
+      "AMETHYST_SHARD",
+      "minecraft:wind_charge",
+      "ashenrpg:skill_rapid_volley",
+      "3 \u2022 Rapid Volley"
+    ],
+    [
+      "3",
+      "hunter_trap",
+      "AMETHYST_SHARD",
+      "minecraft:tripwire_hook",
+      "ashenrpg:skill_hunter_trap",
+      "4 \u2022 Hunter Trap"
+    ],
+    [
+      "4",
+      "shadow_step",
+      "AMETHYST_SHARD",
+      "minecraft:rabbit_hide",
+      "ashenrpg:skill_shadow_step",
+      "5 \u2022 Shadow Step"
+    ],
+    [
+      "5",
+      "celestial_blessing",
+      "AMETHYST_SHARD",
+      "minecraft:feather",
+      "ashenrpg:skill_celestial_blessing",
+      "6 \u2022 Celestial Blessing"
+    ],
+    [
+      "6",
+      "rain_of_arrows",
+      "AMETHYST_SHARD",
+      "minecraft:firework_rocket",
+      "ashenrpg:skill_rain_of_arrows",
+      "7 \u2022 Rain Of Arrows"
+    ]
+  ],
+  "slotOwnerTagsMatched": true,
+  "images": {
+    "hm-stats.png": "71010AAD49E2A95A0A6C6543964083CD9A70D049C68951B54EB728FB3B59F053",
+    "hm-hp.png": "61BD81FC7C909DFB60591C59051963ECB0C37BD631B0816EAE088F247B82AA31",
+    "hm-defense.png": "503D46226D7D1F3CBA071CB5308A9AB1FD85CA48B2BCD133C518B289F9FBC862",
+    "hm-skills.png": "420538551F2A833EA998A5E3523F9D9B18DF625AD9C29F2185FBE1D3454086C2",
+    "hm-basic.png": "45DD573E4FE99BAD727781F470E5CC5011D928E7AE1903F6AB7FCA81B4B8E7BB",
+    "hm-smith.png": "F93A98D26AE404624F0BE8A0BC1C1737C2A57AACF48AE6622ED39563F938FE44",
+    "hm-upgrade.png": "A652DF7F63CF3BF624E8D102DB0D1B90D190F6E84AD4265BA9238D1A8C394C76",
+    "hm-craft.png": "65B3E81FF0B479CAA6B1A2AB7F63307D760DE6A9D9082D363744A277143F7DCD",
+    "hm-gold.png": "A9459F9BAB34B8CF2262ECB3749D0E609B4607ECBAB00ACA306DFE15AFEADAFC",
+    "hm-cast.png": "93DA1035D889CA63B7D1E16B0131C0C0D33A777CCB22C80A52102CF527FBD43C",
+    "hm-repair.png": "CE6FC1F606900068FBFC2671ECE886B4BCF9DFE79C6BDD86759D7A0AFA92154F",
+    "hm-rune.png": "0409C25B541345EAC354F1979F0C374C04D8B1EDAAA3297CFACDE08DE3464870",
+    "hm-fusion.png": "A9BA79212F22AD9BDE53658478DE4F686818D03BFC1AD40B33411423BD61FB93",
+    "hm-preview.png": "A3DC6A95A57864E1216659B2434FDDAECA26B89D33364301479443B1F9EC3461"
+  },
+  "observed": {
+    "profile": "PARTIAL: Vanilla attack lines on base stat icon",
+    "slots": "7 Ranger hotbar entries",
+    "tabs": "Six selected labels seen via client",
+    "cancelledClick": "UNKNOWN: GateQA.java:84 read an absent glint override",
+    "beforeMP": 90,
+    "castMP": 75,
+    "shield": 19,
+    "cooldownSampleSeconds": 30,
+    "gold": 150,
+    "savedMP": 75
+  },
+  "baselineInventoryCounts": [
+    6,
+    0
+  ],
+  "originalRowsPreserved": true,
+  "integrityCheck": "ok",
+  "release": "HOLD"
+}

@@ -16,6 +16,9 @@ import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.stats.CharacterStats;
 import com.ashenrealms.rpg.stats.StatManager;
 import com.ashenrealms.rpg.utils.MessageUtils;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
@@ -39,6 +42,12 @@ import java.util.logging.Level;
  * Handles {@code /ashen} subcommands: {@code profile}, {@code race}, {@code class}, and {@code admin}.
  */
 public final class AshenCommand implements CommandExecutor, TabCompleter {
+    static com.ashenrealms.rpg.items.EquipmentSlot wearableSlot(String value) {
+        for (var slot : com.ashenrealms.rpg.items.EquipmentSlot.values())
+            if (slot.isWearable() && slot.name().equalsIgnoreCase(value)) return slot;
+        return null;
+    }
+
 
     public static final String PERM_PROFILE = "ashenrpg.profile";
     public static final String PERM_RACE = "ashenrpg.race";
@@ -134,14 +143,24 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 boolean remove = sub.equals("unequip");
                 if (!(sender instanceof Player p) || !sender.hasPermission(PERM_PROFILE)) {
                     sender.sendMessage(MessageUtils.warn("Cần quyền truy cập hồ sơ nhân vật."));
+                } else if (!remove && args.length==2 && wearableSlot(args[1])!=null) {
+                    plugin.getWeapons().command(p,false,wearableSlot(args[1]));
                 } else if (remove ? args.length != 2 || !args[1].equalsIgnoreCase("weapon") : args.length != 1) {
-                    sender.sendMessage(MessageUtils.info("/ashen equip | /ashen unequip weapon"));
+                    sender.sendMessage(MessageUtils.info("/ashen equip [helmet|chestplate|leggings|boots|ring|amulet] | /ashen unequip weapon"));
                 } else {
                     plugin.getWeapons().command(p, remove);
                 }
                 yield true;
             }
-            case "profile" -> handleProfile(sender);
+            case "valthera" -> {
+                if (args.length != 1 || !(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                        || plugin == null || plugin.getCombat() == null || !plugin.getCombat().trainingGateEnabled()) {
+                    sender.sendMessage(MessageUtils.warn("Không thể dùng cổng hướng dẫn Valthera."));
+                } else plugin.getCombat().enterTraining(p);
+                yield true;
+            }
+            case "profile" -> handleProfile(sender, args.length == 2 && args[1].equalsIgnoreCase("gui") ? "profile" : "");
+            case "skills" -> handleProfile(sender, "skills");
             case "race" -> handleRace(sender);
             case "gender" -> {
                 if (sender instanceof Player player && player.hasPermission(PERM_RACE)) {
@@ -150,7 +169,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 yield true;
             }
             case "class" -> handleClass(sender);
-            case "blacksmith" -> handleBlacksmith(sender);
+            case "blacksmith" -> handleBlacksmith(sender, args);
             case "admin" -> handleAdmin(sender, Arrays.copyOfRange(args, 1, args.length));
             default -> {
                 sendUsage(sender);
@@ -159,7 +178,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         };
     }
 
-    private boolean handleBlacksmith(CommandSender sender) {
+    private boolean handleBlacksmith(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MessageUtils.error("Lệnh /ashen blacksmith chỉ dành cho người chơi trong game."));
             return true;
@@ -173,11 +192,21 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(MessageUtils.error("Hệ thống Thợ Rèn chưa sẵn sàng."));
             return true;
         }
-        gui.open(player);
+        if (args.length == 1) gui.open(player);
+        else if (args.length == 2 && args[1].equalsIgnoreCase("cost")) gui.showStarterCost(player);
+        else if (args.length == 3 && args[1].equalsIgnoreCase("cost"))
+            gui.showCost(player, args[2].toLowerCase(Locale.ROOT));
+        else player.sendMessage(MessageUtils.info("/ashen blacksmith cost [mã trang bị] • Bỏ mã để xem vũ khí theo lớp."));
         return true;
     }
 
-    private boolean handleProfile(CommandSender sender) {
+    private void showTrainingHint(Player player) {
+        if (plugin == null || plugin.getCombat() == null) return;
+        String hint = plugin.getCombat().trainingHint(player);
+        if (hint != null) player.sendMessage(MessageUtils.info(hint));
+    }
+
+    private boolean handleProfile(CommandSender sender, String page) {
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MessageUtils.error("Lệnh /ashen profile chỉ dành cho người chơi trong game."));
             return true;
@@ -202,10 +231,37 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         }
 
         CharacterData data = cached.get();
+        if (!page.isEmpty()) {
+            if (guiManager != null) guiManager.openJournal(player, data, page.equals("skills"));
+            return true;
+        }
+        if (plugin != null && plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
         sendFormattedProfile(player, data);
+        if (plugin != null && plugin.getWeapons() != null)
+            plugin.getWeapons().profileWeapon(player,data)
+                    .map(com.ashenrealms.rpg.gui.WeaponTooltip::profileLine).ifPresent(player::sendMessage);
+        showTrainingHint(player);
         player.sendMessage(MessageUtils.info("Giới tính: " +
                 (data.gender()==null ? "Chưa chọn" : data.gender().label) + " • /ashen gender"));
+        player.sendMessage(journalLinks(player.hasPermission(PERM_BLACKSMITH)));
         return true;
+    }
+
+    // Each click goes through the normal command checks in the player's current session.
+    static Component journalLinks(boolean mayReadPrices) {
+        Component links = Component.empty()
+                .append(link("Chỉ số", "/ashen profile gui"))
+                .append(Component.space())
+                .append(link("Kỹ năng", "/ashen skills"));
+        // Opening the forge can reconcile pending items. Only request a read-only quote here.
+        return mayReadPrices ? links.append(Component.space())
+                .append(link("Giá rèn", "/ashen blacksmith cost")) : links;
+    }
+
+    private static Component link(String label, String command) {
+        return Component.text("[" + label + "]", NamedTextColor.GOLD)
+                .hoverEvent(Component.text(command, NamedTextColor.YELLOW))
+                .clickEvent(ClickEvent.runCommand(command));
     }
 
     private boolean handleRace(CommandSender sender) {
@@ -246,7 +302,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(MessageUtils.warn(SelectionResult.CHARACTER_NOT_LOADED.getMessage()));
             return true;
         }
-        guiManager.openClassSelection(player);
+        if (!guiManager.openClassSelection(player)) showTrainingHint(player);
         return true;
     }
 
@@ -615,6 +671,9 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     ) {
         if (args.length == 1) {
             List<String> options = new ArrayList<>(List.of("profile", "race", "class", "blacksmith", "equip", "unequip"));
+            if (plugin != null && plugin.getCombat() != null && plugin.getCombat().trainingGateEnabled()
+                    && sender.hasPermission(PERM_PROFILE)) options.add("valthera");
+            if (sender.hasPermission(PERM_PROFILE)) options.add("skills");
             if (sender.hasPermission(PERM_RACE)) options.add("gender");
             if (sender.hasPermission(PERM_ADMIN)) {
                 options.add("admin");
@@ -622,6 +681,18 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             return filterPrefix(options, args[0]);
         }
 
+        if (args.length >= 2 && args[0].equalsIgnoreCase("blacksmith")
+                && sender instanceof Player && sender.hasPermission(PERM_BLACKSMITH)) {
+            if (args.length == 2) return filterPrefix(List.of("cost"), args[1]);
+            var smith = blacksmithGui != null ? blacksmithGui : plugin == null ? null : plugin.getBlacksmithGui();
+            if (args.length == 3 && args[1].equalsIgnoreCase("cost") && smith != null)
+                return filterPrefix(smith.templateIds(), args[2]);
+        }
+
+        if (args.length == 2 && args[0].equalsIgnoreCase("profile") && sender.hasPermission(PERM_PROFILE))
+            return filterPrefix(List.of("gui"), args[1]);
+        if (args.length == 2 && args[0].equalsIgnoreCase("equip") && sender.hasPermission(PERM_PROFILE))
+            return filterPrefix(List.of("helmet","chestplate","leggings","boots","ring","amulet"), args[1]);
         if (args.length == 2 && args[0].equalsIgnoreCase("unequip"))
             return filterPrefix(List.of("weapon"), args[1]);
 
@@ -757,7 +828,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     }
 
     private void sendUsage(CommandSender sender) {
-        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile|race|class|blacksmith|equip|unequip weapon"
+        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile [gui]|skills|race|class|blacksmith|equip|unequip weapon"
                 + (sender.hasPermission(PERM_RACE) ? "|gender" : "")
                 + (sender.hasPermission(PERM_ADMIN) ? "|admin" : "") + ">"));
     }

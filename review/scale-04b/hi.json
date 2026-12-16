@@ -1,0 +1,36 @@
+{
+  "stage": "HI",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 402,
+  "baseline": {
+    "tests": 1329,
+    "xml": 138,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "EC34530B93C1E38756C374EB72081A2703B07ECDF77F2AC3DA65802246286CE7"
+  },
+  "focused": {
+    "tests": 137,
+    "xml": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "BB24845A66AA0B0E068336CD4D1859314BFF6F9BCC5F402A1376318F4BF2FF2C"
+  },
+  "regression": {
+    "tests": 1332,
+    "xml": 140,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "FC472A2FC94F29FF01DFDE496E98925D8DABA9D8682E9980981A16DDCB412A23"
+  },
+  "new_tests": [
+    "allLoadoutsMatchSevenSlots",
+    "barsAndPrecision",
+    "boundedLocalCues"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

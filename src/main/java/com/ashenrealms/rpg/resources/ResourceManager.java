@@ -56,6 +56,8 @@ public final class ResourceManager {
         long generation;
         final CharacterResources resources;
         final long sessionEpoch;
+        // Connection epoch from custody admission, distinct from the resource manager's epoch.
+        final long custodySession;
         volatile boolean persistedCharacter;
         private long mutationVersion;
         private long persistedVersion;
@@ -67,6 +69,13 @@ public final class ResourceManager {
                 long initialMutationVersion,
                 long initialPersistedVersion, long generation
         ) {
+            this(resources, sessionEpoch, persistedCharacter, initialMutationVersion, initialPersistedVersion,
+                    generation, 0);
+        }
+
+        ManagedEntry(CharacterResources resources, long sessionEpoch, boolean persistedCharacter,
+                     long initialMutationVersion, long initialPersistedVersion, long generation, long custodySession) {
+            this.custodySession = custodySession;
             this.generation = generation;
             this.resources = resources;
             this.sessionEpoch = sessionEpoch;
@@ -218,7 +227,7 @@ public final class ResourceManager {
             var value = restored == null ? new CharacterResources(id,max) : restored.resources();
             long version = globalVersionClock.updateAndGet(v -> Math.max(v,raw.retryVersion()) + 1);
             boolean clean = restored != null && !restored.repaired() && raw.retryVersion() == 0;
-            activeEntries.put(id,new ManagedEntry(value,epoch,true,version,clean ? version : 0,token.generation()));
+            activeEntries.put(id,new ManagedEntry(value,epoch,true,version,clean ? version : 0,token.generation(),token.session()));
             waiting.remove(id,token);
             installed.set(true);
             return epoch;
@@ -468,6 +477,16 @@ public final class ResourceManager {
                         .snapshot()));
     }
 
+    /** Non-custody entries still rely on the caller's live session admission check. */
+    public Optional<CharacterResources> recoveryPools(UUID uuid, long generation, long session) {
+        ManagedEntry entry = activeEntries.get(uuid);
+        if (entry == null || session <= 0 || generation <= 0 || entry.generation != generation
+                || (entry.custodySession != 0 && entry.custodySession != session)
+                || !isSessionEpochCurrent(uuid, entry.sessionEpoch) || isCustodyPending(uuid))
+            return Optional.empty();
+        return Optional.of(entry.resources);
+    }
+
     public Optional<CharacterResources> getResources(UUID uuid) {
         if (uuid == null) {
             return Optional.empty();
@@ -535,6 +554,19 @@ public final class ResourceManager {
     }
 
     public ResourceOperationResult restore(UUID uuid, ResourceType type, double amount) {
+        return restore(uuid, type, amount, null, 0, null);
+    }
+
+    /** A passive credit is valid only for the exact live pool used in the calculation. */
+    public boolean restorePassive(CharacterResources expected, long generation, ResourceSnapshot basis,
+                                  ResourceType type, double amount) {
+        if (expected == null || basis == null || generation <= 0 || !Double.isFinite(amount) || amount <= 0
+                || !expected.getOwnerUuid().equals(basis.getOwnerUuid())) return false;
+        return restore(basis.getOwnerUuid(), type, amount, expected, generation, basis).isSuccess();
+    }
+
+    private ResourceOperationResult restore(UUID uuid, ResourceType type, double amount,
+                                            CharacterResources expected, long generation, ResourceSnapshot basis) {
         Objects.requireNonNull(uuid, "uuid must not be null");
         Objects.requireNonNull(type, "type must not be null");
         ManagedEntry entry = activeEntries.get(uuid);
@@ -544,6 +576,16 @@ public final class ResourceManager {
         ResourceOperationResult result;
         double newCurrent = 0.0;
         synchronized (entry) {
+            if (expected != null && (entry.resources != expected || activeEntries.get(uuid) != entry
+                    || entry.generation != generation || !entry.persistedCharacter
+                    || !isSessionEpochCurrent(uuid, entry.sessionEpoch) || isCustodyPending(uuid)
+                    || databaseManager == null || databaseManager.generation(uuid) != generation
+                    || expected.getCurrent(ResourceType.HP) <= 0
+                    || expected.getMax(type) != basis.getMax(type)
+                    || expected.getCurrent(type) != basis.getCurrent(type)
+                    || amount > basis.getMax(type) - basis.getCurrent(type))) {
+                return ResourceOperationResult.RESOURCE_NOT_FOUND;
+            }
             result = entry.resources.restore(type, amount);
             if (result.isSuccess()) {
                 runBeforeVersionIncrementHook();

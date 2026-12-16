@@ -1,0 +1,99 @@
+{
+  "stage": "HH",
+  "inputs": 397,
+  "classes": 466,
+  "jarSHA256": "7971BE0B6E9B02DED028AD7CDFCE5790F4D362FD7857CFCF7E1345570F58EFBB",
+  "manifestSHA256": "1E612F743281EA9FD0D95D30800F74A72B13C2E5E463832B481507958BFC6132",
+  "remapSHA256": "5093E7F775A2A97F6236D50466070244903DFD63782EE91709F2D2144EE36720",
+  "paperSHA256": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "gateSHA256": "759A65D21A5937CD0985848E68BF997055A33ABAB3A2E266B87343091A16D8F4",
+  "paperLogSHA256": "279274CC0DED27FDF98438CCAC4C1005169C0B7248F8AF643656E5205CA60990",
+  "clientLogSHA256": "1EB9148280E3761FADABCCBBB7DAE792DF856F96D36D8538127A8853A9444CD6",
+  "paperExit": 0,
+  "clientExit": 0,
+  "scope": "GateQA reflected PaperHotbar.create and matches on 31 isolated bindings. One live Seraphim Ranger from fresh localhost world copy. Simulated selection clicks, client attack and dodge followed by real Use on slot 6.",
+  "sampleCount": 31,
+  "selected": "Seraphim Ranger",
+  "columns": [
+    "slotZeroBased",
+    "skill",
+    "material",
+    "itemModel",
+    "cooldownGroup",
+    "label"
+  ],
+  "live": [
+    [
+      "0",
+      "basic_ranger",
+      "BOW",
+      "none",
+      "ashenrpg:skill_basic_ranger",
+      "basic ranger"
+    ],
+    [
+      "1",
+      "precise_shot",
+      "AMETHYST_SHARD",
+      "minecraft:spectral_arrow",
+      "ashenrpg:skill_precise_shot",
+      "2 \u2022 Precise Shot"
+    ],
+    [
+      "2",
+      "rapid_volley",
+      "AMETHYST_SHARD",
+      "minecraft:wind_charge",
+      "ashenrpg:skill_rapid_volley",
+      "3 \u2022 Rapid Volley"
+    ],
+    [
+      "3",
+      "hunter_trap",
+      "AMETHYST_SHARD",
+      "minecraft:tripwire_hook",
+      "ashenrpg:skill_hunter_trap",
+      "4 \u2022 Hunter Trap"
+    ],
+    [
+      "4",
+      "shadow_step",
+      "AMETHYST_SHARD",
+      "minecraft:rabbit_hide",
+      "ashenrpg:skill_shadow_step",
+      "5 \u2022 Shadow Step"
+    ],
+    [
+      "5",
+      "celestial_blessing",
+      "AMETHYST_SHARD",
+      "minecraft:feather",
+      "ashenrpg:skill_celestial_blessing",
+      "6 \u2022 Celestial Blessing"
+    ],
+    [
+      "6",
+      "rain_of_arrows",
+      "AMETHYST_SHARD",
+      "minecraft:firework_rocket",
+      "ashenrpg:skill_rain_of_arrows",
+      "7 \u2022 Rain Of Arrows"
+    ]
+  ],
+  "slotOwnerTagsMatched": true,
+  "images": {
+    "hh-ready.png": "07905B2BD0208DBA92ECF4BF5E9BF16D9408C2ACF30DD30BB887C0046DB88F18",
+    "hh-cast.png": "A5B0691482ADA31983F2FEBD06AADBB0BE2A487C1D7D0993EA0D6B2EFA3240B7",
+    "hh-recovered.png": "B41BBE572AD5A9C63A319E01437AACF74441219200300872CF2C237BC1158C2C"
+  },
+  "observedHUD": {
+    "beforeMP": 90,
+    "castMP": 75,
+    "shield": 19,
+    "cooldownSampleSeconds": 29.7
+  },
+  "savedMP": 75,
+  "unrelatedRowsAndBagsIntact": true,
+  "integrityCheck": "ok",
+  "release": "HOLD"
+}

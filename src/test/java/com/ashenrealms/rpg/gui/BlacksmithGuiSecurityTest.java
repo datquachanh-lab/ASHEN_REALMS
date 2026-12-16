@@ -1,5 +1,7 @@
 package com.ashenrealms.rpg.gui;
 
+import com.ashenrealms.rpg.crafting.TransactionCoordinator.TxStatus;
+import com.ashenrealms.rpg.crafting.TransactionCoordinator.TxOutcome;
 import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.classes.PlayerClass;
 import com.ashenrealms.rpg.items.EquipmentManager;
@@ -11,6 +13,7 @@ import com.ashenrealms.rpg.items.ItemRegistry;
 import com.ashenrealms.rpg.items.Rarity;
 import com.ashenrealms.rpg.items.Tier;
 import com.ashenrealms.rpg.race.Race;
+import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.stats.CharacterStats;
 import com.ashenrealms.rpg.stats.ClassModifierRegistry;
 import com.ashenrealms.rpg.stats.RaceModifierRegistry;
@@ -68,8 +71,14 @@ class BlacksmithGuiSecurityTest {
         assertFalse(BlacksmithGui.isActionSlot(0));
     }
 
-    @Test
-    void statPreviewDoesNotMutateEquippedLoadoutOrStatCache() throws Exception {
+    private EquipmentManager eqManager;
+    private StatManager statManager;
+    private UUID playerUuid;
+    private CharacterData character;
+    private ItemInstance t1Chest, sword;
+
+    @org.junit.jupiter.api.BeforeEach
+    void setup() throws Exception {
         ItemRegistry itemRegistry;
         StatConfig statConfig;
         RaceModifierRegistry raceMods;
@@ -85,16 +94,240 @@ class BlacksmithGuiSecurityTest {
             classMods = ClassModifierRegistry.fromConfig(YamlConfiguration.loadConfiguration(new InputStreamReader(classes, StandardCharsets.UTF_8)), null);
         }
 
-        EquipmentManager eqManager = new EquipmentManager(itemRegistry);
-        StatManager statManager = new StatManager(statConfig, raceMods, classMods);
+        eqManager = new EquipmentManager(itemRegistry);
+        statManager = new StatManager(statConfig, raceMods, classMods);
         statManager.registerProvider(new EquipmentStatProvider(eqManager));
 
-        UUID playerUuid = UUID.randomUUID();
-        CharacterData character = CharacterData.createNew(playerUuid, "Previewer", Race.HUMAN, 1, 1000L);
+        playerUuid = UUID.randomUUID();
+        character = CharacterData.createNew(playerUuid, "Previewer", Race.HUMAN, 1, 1000L);
         character.setPlayerClass(PlayerClass.VANGUARD);
 
-        ItemInstance t1Chest = ItemInstance.createNew(
+        t1Chest = ItemInstance.createNew(
                 UUID.randomUUID(), playerUuid, itemRegistry.requireTemplate("armor_ashen_chestplate"), Rarity.COMMON);
+        sword = ItemInstance.createNew(UUID.randomUUID(), playerUuid,
+                itemRegistry.requireTemplate("wpn_vanguard_greatsword"), Rarity.COMMON);
+    }
+
+    private final BlacksmithGui.SessionState state = new BlacksmithGui.SessionState();
+
+    private ItemInstance resolve(ItemInstance weapon) {
+        return state.resolve(playerUuid, java.util.Map.of(EquipmentSlot.CHESTPLATE, t1Chest, EquipmentSlot.WEAPON, weapon));
+    }
+
+    private void select(ItemInstance item) {
+        BlacksmithGui.applyContentSelection(state, BlacksmithGui.SessionState.token(item));
+    }
+
+    @Test
+    void neverSelectsFirstOrParsesMalformedAction() {
+        assertEquals(null, resolve(sword));
+        BlacksmithGui.applyContentSelection(state, "item:invalid");
+        assertEquals(null, resolve(sword));
+        select(sword);
+        assertEquals(sword, resolve(sword));
+        assertEquals(null, state.resolve(playerUuid, java.util.Map.of(EquipmentSlot.CHESTPLATE, t1Chest)));
+        assertEquals(null, resolve(sword));
+    }
+
+    @Test
+    void revisionOrTabChangeInvalidatesSelection() {
+        select(sword);
+        assertEquals(null, resolve(sword.withNextRevision()));
+        assertEquals(null, resolve(sword));
+        select(t1Chest);
+        state.setActiveTab(BlacksmithGui.Tab.REPAIR);
+        assertEquals(null, resolve(sword));
+    }
+
+    @Test
+    void checksOwnerAndGenerationEvenWithMatchingToken() {
+        select(sword);
+        assertEquals(null, resolve(sword.withOwner(UUID.randomUUID())));
+        ItemInstance other = new ItemInstance(sword.instanceId(), playerUuid, sword.templateId(), sword.rarity(),
+                sword.tier(), sword.durability(), sword.revision(), 0, sword.sockets(), 2);
+        select(other);
+        assertEquals(null, resolve(other));
+    }
+
+    @Test
+    void setThresholdsFollowEffectivePiecesEvenWithMaxTierWeapon() {
+        eqManager.equip(character, EquipmentSlot.WEAPON, sword.withTier(Tier.T7));
+        assertTrue(BlacksmithGui.setPreview(character, eqManager).isEmpty());
+        int count = 0;
+        for (var id : java.util.List.of("armor_ashen_helmet", "armor_ashen_chestplate", "armor_ashen_leggings",
+                "armor_ashen_boots", "acc_ashen_ring", "acc_ashen_amulet")) {
+            var template = eqManager.getRegistry().requireTemplate(id);
+            var piece = ItemInstance.createNew(UUID.randomUUID(), playerUuid, template, Rarity.COMMON);
+            eqManager.equip(character, template.slot(), piece);
+            var lines = BlacksmithGui.setPreview(character, eqManager);
+            assertEquals("Ashen Sentinel Set • " + (++count) + "/6", lines.getFirst());
+            for (int n : java.util.List.of(2, 4, 6))
+                assertTrue(lines.get(n / 2).startsWith(n + " món " + (count >= n ? "đang dùng" : "chưa đủ")));
+            assertTrue(lines.get(1).contains("DEF +8"));
+            assertTrue(lines.get(2).contains("STR +6"));
+            assertTrue(lines.get(3).contains("VIT +12"));
+        }
+    }
+
+    @Test
+    void sentinelStatsTrackWeaponSwapsAndBrokenAmuletWithoutStacking() {
+        for (var id : java.util.List.of("armor_ashen_helmet", "armor_ashen_chestplate", "armor_ashen_leggings",
+                "armor_ashen_boots", "acc_ashen_ring", "acc_ashen_amulet")) {
+            var t = eqManager.getRegistry().requireTemplate(id);
+            eqManager.equip(character, t.slot(), ItemInstance.createNew(UUID.randomUUID(), playerUuid, t, Rarity.COMMON));
+        }
+        // Independent level-one Human Vanguard expectations for the configured common T1 set.
+        var scales = java.util.Map.of(Tier.T1, 1.00, Tier.T4, 1.52, Tier.T7, 2.35);
+        for (var tier : java.util.List.of(Tier.T1, Tier.T4, Tier.T7)) {
+            assertSentinelStats(0, true);
+            var equipped = sword.withTier(tier);
+            eqManager.equip(character, EquipmentSlot.WEAPON, equipped);
+            assertSentinelStats(scales.get(tier), true);
+            BlacksmithGui.compareTier(character, equipped, eqManager, statManager);
+            assertSentinelStats(scales.get(tier), true);
+            eqManager.unequip(playerUuid, EquipmentSlot.WEAPON);
+        }
+        var amulet = eqManager.getLoadout(playerUuid).get(EquipmentSlot.AMULET).orElseThrow();
+        eqManager.syncUpdatedItemInLoadout(playerUuid, amulet.withDurability(amulet.durability().withDamage(100)));
+        assertSentinelStats(0, false);
+        eqManager.syncUpdatedItemInLoadout(playerUuid, amulet);
+        assertSentinelStats(0, true);
+    }
+
+    private void assertSentinelStats(double weaponScale, boolean amulet) {
+        var stats = statManager.calculateSnapshotOnly(character);
+        double vit = (25 + (amulet ? 12 : 0) + 3 * weaponScale) * 1.15;
+        double def = 47 * 1.23;
+        assertEquals((22 + 6 * weaponScale) * 1.12, stats.getFinal(StatType.STR), 1e-6);
+        assertEquals(vit, stats.getFinal(StatType.VIT), 1e-6);
+        assertEquals(def, stats.getFinal(StatType.DEF), 1e-6);
+        assertEquals((amulet ? 20 : 16) * 1.03, stats.getFinal(StatType.RES), 1e-6);
+        assertEquals((amulet ? 12.5 : 7.5) * 1.03, stats.getFinal(StatType.CRIT), 1e-6);
+        assertEquals((165 + 10 * vit) * 1.10, stats.getMaxResource(ResourceType.HP), 1e-6);
+        assertEquals(amulet ? 102 : 90, stats.getMaxResource(ResourceType.MP), 1e-6);
+        assertEquals(126, stats.getMaxResource(ResourceType.STA), 1e-6);
+        assertEquals((65 + 1.5 * def) * 1.20, stats.getMaxResource(ResourceType.POISE), 1e-6);
+        var lines = BlacksmithGui.setPreview(character, eqManager);
+        assertTrue(lines.get(3).startsWith(amulet ? "6 món đang dùng" : "6 món chưa đủ"));
+    }
+
+    @Test
+    void brokenPieceCannotActivateSetPreview() {
+        eqManager.equip(character, EquipmentSlot.CHESTPLATE, t1Chest);
+        var helm = ItemInstance.createNew(UUID.randomUUID(), playerUuid,
+                eqManager.getRegistry().requireTemplate("armor_ashen_helmet"), Rarity.COMMON);
+        eqManager.equip(character, EquipmentSlot.HELMET, helm);
+        eqManager.syncUpdatedItemInLoadout(playerUuid, helm.withDurability(helm.durability().withDamage(120)));
+        var lines = BlacksmithGui.setPreview(character, eqManager);
+        assertTrue(lines.getFirst().endsWith("1/6"));
+        assertTrue(lines.get(1).startsWith("2 món chưa đủ"));
+    }
+
+    @Test
+    void weaponDeltaMatchesRealReplacementAndPreservesCache() {
+        eqManager.equip(character, EquipmentSlot.WEAPON, sword);
+        CharacterStats base = statManager.recalculate(character, 1L);
+        var lines = BlacksmithGui.compareTier(character, sword, eqManager, statManager);
+        assertTrue(lines.contains("Sức mạnh vũ khí  18.00 → 20.70"), lines.toString());
+        assertEquals(sword, eqManager.getLoadout(playerUuid).weapon().orElseThrow());
+        assertEquals(base, statManager.getStats(playerUuid).orElseThrow());
+        eqManager.equip(character, EquipmentSlot.WEAPON, sword.withTier(Tier.T2));
+        CharacterStats actual = statManager.recalculate(character, 2L);
+        assertTrue(lines.contains(String.format(java.util.Locale.ROOT, "STR  %.2f → %.2f",
+                base.getFinal(StatType.STR), actual.getFinal(StatType.STR))), lines.toString());
+    }
+
+    @Test
+    void disabledWeaponDoesNotLeakIntoArmorPreview() {
+        eqManager.equip(character, EquipmentSlot.CHESTPLATE, t1Chest);
+        var before = BlacksmithGui.compareTier(character, t1Chest, eqManager, statManager);
+        assertTrue(before.stream().anyMatch(s -> s.startsWith("DEF ")));
+        eqManager.equip(character, EquipmentSlot.WEAPON, sword);
+        eqManager.bindWeaponGate((item, epoch) -> false);
+        assertEquals(before, BlacksmithGui.compareTier(character, t1Chest, eqManager, statManager));
+        assertTrue(BlacksmithGui.compareTier(character, sword, eqManager, statManager).getFirst().contains("chưa có hiệu lực"));
+    }
+
+    private TxOutcome outcome(TxStatus status, ItemInstance item) {
+        return new TxOutcome(UUID.randomUUID(), status, null, null, item, "Committed and delivered");
+    }
+
+    @Test
+    void onlyFreshDeliveryCanReportSuccess() {
+        for (var status : TxStatus.values()) {
+            var result = outcome(status, sword.withTier(Tier.T2).withNextRevision());
+            var feedback = SmithFeedback.describe(result.txId(), "TIER_UPGRADE", sword.templateId(), sword, result);
+            assertEquals(status == TxStatus.COMMITTED_DELIVERED, feedback.success(), status.toString());
+            assertFalse(feedback.message().contains("Committed"));
+            if (status == TxStatus.DATABASE_ERROR) assertTrue(feedback.message().contains("Đừng bấm lại"));
+        }
+    }
+
+    @Test
+    void conflictingCallbacksCannotReportUpgrade() {
+        ItemInstance next = sword.withTier(Tier.T2).withNextRevision();
+        var good = outcome(TxStatus.COMMITTED_DELIVERED, next);
+        assertFalse(SmithFeedback.describe(UUID.randomUUID(), "TIER_UPGRADE", "", sword, good).success());
+        for (var wrong : java.util.List.of(next.withOwner(UUID.randomUUID()), next.withNextRevision(), next.withTier(Tier.T3))) {
+            var result = outcome(TxStatus.COMMITTED_DELIVERED, wrong);
+            assertTrue(SmithFeedback.describe(result.txId(), "TIER_UPGRADE", "", sword, result)
+                    .message().contains("đối soát"));
+        }
+    }
+
+    @Test
+    void failedRuneCanLeaveSocketIntact() {
+        ItemInstance open = sword.withSockets(sword.sockets().withUnlockedSocket());
+        var miss = outcome(TxStatus.COMMITTED_DELIVERED, open.withNextRevision());
+        var feedback = SmithFeedback.describe(miss.txId(), "INFUSE_RUNE", "rune_ruby", open, miss);
+        assertFalse(feedback.success());
+        assertTrue(feedback.message().contains("còn nguyên"));
+        var other = outcome(TxStatus.COMMITTED_DELIVERED,
+                open.withSockets(open.sockets().withSocketedRune("rune_topaz")).withNextRevision());
+        assertFalse(SmithFeedback.describe(other.txId(), "INFUSE_RUNE", "rune_ruby", open, other).success());
+    }
+
+    @Test
+    void oddsAreNotTruncatedAndRuneSelectionCannotLeakAcrossItems() {
+        assertEquals("29%", SmithFeedback.percent(.29));
+        assertEquals("0.25%", SmithFeedback.percent(.0025));
+        select(sword);
+        BlacksmithGui.applyContentSelection(state, "rune:rune_ruby");
+        assertEquals("rune_ruby", state.selectedRuneId());
+        select(t1Chest);
+        assertEquals(null, state.selectedRuneId());
+        BlacksmithGui.applyContentSelection(state, "rune:rune_topaz");
+        state.setActiveTab(BlacksmithGui.Tab.REPAIR);
+        assertEquals(null, state.selectedRuneId());
+    }
+
+    @Test
+    void staleResultCannotRefreshClosedReopenedOrChangedMenu() {
+        UUID first = UUID.randomUUID(), second = UUID.randomUUID();
+        state.beginAction(first);
+        assertFalse(state.acceptFeedback(null, first));
+        assertFalse(state.acceptFeedback(new BlacksmithGui.SessionState(), first));
+        state.beginAction(second);
+        assertFalse(state.acceptFeedback(state, first));
+        assertTrue(state.acceptFeedback(state, second));
+        assertFalse(state.acceptFeedback(state, second));
+        state.beginAction(first);
+        select(sword);
+        assertFalse(state.acceptFeedback(state, first));
+        state.beginAction(second);
+        state.setActiveTab(BlacksmithGui.Tab.REPAIR);
+        assertFalse(state.acceptFeedback(state, second));
+    }
+
+    @Test
+    void maxTierHasNoFictitiousUpgrade() {
+        ItemInstance max = sword.withTier(Tier.T7);
+        eqManager.equip(character, EquipmentSlot.WEAPON, max);
+        assertEquals(java.util.List.of("Đã đạt bậc tối đa T7."), BlacksmithGui.compareTier(character, max, eqManager, statManager));
+    }
+
+    @Test
+    void statPreviewDoesNotMutateEquippedLoadoutOrStatCache() throws Exception {
         eqManager.equip(character, EquipmentSlot.CHESTPLATE, t1Chest);
         CharacterStats baseline = statManager.recalculate(character, 1L);
 

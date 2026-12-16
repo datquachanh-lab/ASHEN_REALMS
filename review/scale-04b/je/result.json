@@ -1,0 +1,28 @@
+{
+  "parent": "c053b66",
+  "scope": "Paper 1.21.4 isolated non-login actor, in-memory slot scenarios. No real delivery, ACK or login.",
+  "inputs": "cb96c77793982d32731addfc67418acbdcc9ecfd5c73293524eac609bbbd5f92",
+  "classes": 485,
+  "focus": 104,
+  "regression": 1432,
+  "sha256": {
+    "PresenceProbe.java": "5F8DEDDA458D756A5A731CF2AB86D31303D3918FBBEE3AF3513D5EFFBC9D228E",
+    "AshenRPG.jar": "6B5C43DF0E567FE66253B93CCEFE6BD79E0352180E6AE16D94B0AF7E19211EC9",
+    "latest.log": "C770865D3BB1C762F3222E8E952DE88E94A0482B2A087CB06385877C788DCD05",
+    "saved.dat": "2F6494010251D13BD4E9D90CDC2B70C0D872CA1535BBA4F7051AC4D8E1C0E024",
+    "saved.db": "E6609ABE3FF893F7FEFFA97E00B72DC2BF1339DBB6BEAF98E54553038BF5D221",
+    "package.log": "BE85E2106D23A1CF999B2ABB6AF06710F36E35B9CA00C24959A4EC72C68A615B",
+    "focus.log": "6A4B8CA9D9B7394E146F1EF79263AB3D5C3FAC113AC9129F58E45F7E948F0D62",
+    "regression.log": "B1969715E44E57E59DF0039CA3861509305A9D52DAC537764145AE77E39F060C",
+    "PresenceProbe.jar": "E37FB57F598FF873734F726F981DA0744E33BE49938AE93477482937150A8706",
+    "paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC"
+  },
+  "source_copies_unchanged": true,
+  "sandbox_db_and_playerdata_unchanged": true,
+  "events": [
+    "[22:12:50] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25719",
+    "[22:12:53] [Server thread/INFO]: [PresenceProbe] JE PASS {saved=VERIFIED, duplicateBag=AMBIGUOUS, enderAndBag=AMBIGUOUS, enderOnly=AMBIGUOUS, openAndBag=AMBIGUOUS, openOnly=AMBIGUOUS, cursorAndBag=AMBIGUOUS, cursorOnly=AMBIGUOUS, absent=ABSENT, protected=AMBIGUOUS, noncanonical=AMBIGUOUS, restored=VERIFIED} wrongLife,wrongMaterial,wrongOwner=AMBIGUOUS"
+  ],
+  "client_hover": "NOT_RUN",
+  "notes": "First probe stopped on missing connection during crafting grid write. Retested using detached chest menu. Offline DNS blocked public key retrieval. Direct slots only. Not a world/container scan or proof of exactly-once."
+}

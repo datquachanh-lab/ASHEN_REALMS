@@ -3,6 +3,8 @@ package com.ashenrealms.rpg.database;
 import com.ashenrealms.rpg.character.*;
 import com.ashenrealms.rpg.character.recovery.CharacterRecoveryLog;
 import com.ashenrealms.rpg.crafting.TransactionCoordinator;
+import com.ashenrealms.rpg.crafting.CraftingConfigLoader;
+import com.ashenrealms.rpg.crafting.DualMaterialCraftingEngine;
 import com.ashenrealms.rpg.items.*;
 import com.ashenrealms.rpg.race.Race;
 import com.ashenrealms.rpg.resources.StoredResources;
@@ -390,5 +392,101 @@ class GenerationIdentityTest {
         db.executeSync(c->c.createStatement().executeUpdate("DELETE FROM character_generations"));
         assertThrows(CompletionException.class,()->manager.adminSetRace(u,"QA",Race.DWARF).join());
         assertEquals(1,scalar("SELECT count(*) FROM players"));
+    }
+
+    private final Path configs = Path.of("src/main/resources/config");
+
+    private ItemRegistry templates() throws Exception {
+        return ItemConfigLoader.loadFromPaths(configs.resolve("items.yml"), configs.resolve("runes.yml"));
+    }
+
+    private DualMaterialCraftingEngine forge(TransactionCoordinator co) throws Exception {
+        return new DualMaterialCraftingEngine(co, templates(),
+                CraftingConfigLoader.loadRecipes(configs.resolve("recipes.yml")));
+    }
+
+    @Test void paidCraftSurvivesFullBagAndRestartWithoutRechargingOrRedelivery() throws Exception {
+        create();
+        db.forGeneration(u, 1, c -> {
+            players.creditGold(c,u,150,1000).orElseThrow();
+            wallet.credit(c,u,"mat_floor_01",4);
+            wallet.credit(c,u,"mat_floor_02",2);
+            return true;
+        }).join();
+        var tx = UUID.randomUUID();
+        var calls = new AtomicInteger();
+        var result = forge(coordinator()).craft(tx,u,"recipe_wpn_vanguard_greatsword",Tier.T1,(owner,record) -> {
+            calls.incrementAndGet();
+            return false;
+        }).join();
+        assertEquals(TransactionCoordinator.TxStatus.COMMITTED_PENDING_DELIVERY,result.status());
+        assertEquals(1,calls.get());
+        assertEquals(0,scalar("SELECT count(*) FROM item_tx_ledger WHERE delivery_attempt IS NOT NULL"));
+        restart();
+        var co = coordinator();
+        var engine = forge(co);
+        var delivery = engine.verifiedDelivery((owner,record) -> {
+            assertEquals(u,owner);
+            assertEquals(tx,record.txId());
+            assertEquals(1,record.generation());
+            assertNotNull(record.attempt());
+            assertEquals(DualMaterialCraftingEngine.craftPayload(record.requestKey(),result.updatedItem()),record.payloadJson());
+            calls.incrementAndGet();
+            return true;
+        });
+        assertEquals(List.of(tx),co.reconcilePendingDeliveries(u,delivery).join());
+        assertTrue(co.reconcilePendingDeliveries(u,delivery).join().isEmpty());
+        assertEquals(2,calls.get());
+        assertEquals(1,scalar("SELECT count(*) FROM item_instances"));
+        assertEquals(1,scalar("SELECT count(*) FROM item_tx_ledger WHERE state='DELIVERED' AND delivery_attempt IS NULL"));
+        db.forGeneration(u,1,c -> {
+            assertEquals(0L,players.findGold(c,u).orElseThrow());
+            assertEquals(0L,wallet.getBalance(c,u,"mat_floor_01"));
+            assertEquals(0L,wallet.getBalance(c,u,"mat_floor_02"));
+            assertEquals(result.updatedItem(),items.findById(c,result.updatedItem().instanceId()).orElseThrow());
+            return true;
+        }).join();
+    }
+
+    @Test void mismatchedCraftWithValidChecksumCannotReserveDeliverOrAck() throws Exception {
+        create();
+        var co = coordinator();
+        var template = templates().requireTemplate("armor_ashen_helmet");
+        var key = "recipe_armor_ashen_helmet";
+        var calls = new AtomicInteger();
+        var delivery = forge(co).verifiedDelivery((owner,receipt) -> { calls.incrementAndGet(); return true; });
+        for (var mismatch : List.of("rarity","tier","recipe","duplicate","missing","damage","socket")) {
+            var pristine = ItemInstance.createNew(UUID.randomUUID(),u,template,Rarity.RARE).issuedFor(1);
+            var body = DualMaterialCraftingEngine.craftPayload(key,pristine);
+            var json = switch (mismatch) {
+                case "rarity" -> body.replace("RARE","COMMON");
+                case "tier" -> body.replace("T1","T2");
+                case "recipe" -> body.replace(key,"other");
+                case "duplicate" -> body.replace("}",",\"rarity\":\"RARE\"}");
+                case "missing" -> body.substring(0,body.indexOf(",\"rarity\""))+"}";
+                default -> body;
+            };
+            var before = switch (mismatch) {
+                case "damage" -> pristine.withDurability(pristine.durability().withDamage(1));
+                case "socket" -> pristine.withSockets(new SocketState(1,0,List.of()));
+                default -> pristine;
+            };
+            var tx = UUID.randomUUID();
+            var result = co.executeAsync(tx,u,"CRAFT_T1",key,c -> {
+                items.insert(c,before);
+                return new TransactionCoordinator.WorkResult(json,null,before);
+            },delivery).join();
+            assertEquals(TransactionCoordinator.TxStatus.COMMITTED_PENDING_DELIVERY,result.status(),mismatch);
+            assertTrue(db.forGeneration(u,1,c -> ledger.findByTxId(c,tx).orElseThrow().intact()).join());
+        }
+        restart();
+        var after = coordinator();
+        assertTrue(after.reconcilePendingDeliveries(u,forge(after).verifiedDelivery((owner,r) -> {
+            calls.incrementAndGet();
+            return true;
+        })).join().isEmpty());
+        assertEquals(0,calls.get());
+        assertEquals(7,scalar("SELECT count(*) FROM item_tx_ledger WHERE state='COMMITTED_PENDING_DELIVERY' AND delivery_attempt IS NULL"));
+        assertEquals(7,scalar("SELECT count(*) FROM item_instances"));
     }
 }

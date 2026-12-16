@@ -123,6 +123,69 @@ class BlacksmithGuiIntegrationTest {
                 db, charManager, charRepo, itemRepo, walletRepo, ledger, pityRepo, equipmentManager, statManager, FIXED_CLOCK);
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "VANGUARD,wpn_vanguard_greatsword,4,150,0",
+            "ARCANIST,wpn_arcanist_staff,3,160,10",
+            "RANGER,wpn_ranger_longbow,3,155,5",
+            "WARDEN,wpn_warden_tower_mace,3,165,15"
+    })
+    void valtheraWeaponUsesActualClassAndFloor(PlayerClass role, String expected, int shards, int price, int shortage) {
+        var recipe = BlacksmithGui.starter(role, itemRegistry, recipeRegistry).orElseThrow();
+        assertEquals(expected, recipe.templateId());
+        assertEquals("mat_floor_01", recipe.materialAId());
+        assertEquals(shards, recipe.materialAAmount());
+        assertEquals("mat_floor_02", recipe.materialBId());
+        assertEquals(2, recipe.materialBAmount());
+        assertEquals(price, recipe.goldCost());
+        assertEquals("Vàng 150/" + price + " • " + (shortage == 0 ? "đủ" : "thiếu " + shortage),
+                BlacksmithGui.costLine("Vàng", 150, recipe.goldCost()));
+        var weapon = itemRegistry.requireTemplate(expected);
+        assertEquals("Dành cho " + role.getDisplayName(), BlacksmithGui.equipmentRestriction(weapon, role));
+        for (var other : PlayerClass.values()) if (role != other)
+            assertTrue(BlacksmithGui.equipmentRestriction(weapon, other).startsWith("Khác lớp"));
+    }
+
+    @Test
+    void noSuggestionForUnassignedOrHigherFloorOrAmbiguousRecipe() {
+        assertTrue(BlacksmithGui.starter(null, itemRegistry, recipeRegistry).isEmpty());
+        var sword = recipeRegistry.findByTemplateId("wpn_vanguard_greatsword").orElseThrow();
+        var other = recipeRegistry.getRecipes().values().stream().filter(r -> !r.equals(sword)).toList();
+        assertTrue(BlacksmithGui.starter(PlayerClass.VANGUARD, itemRegistry, new CraftingRecipeRegistry(other)).isEmpty());
+        var duplicate = new CraftingRecipe("duplicate", sword.templateId(), sword.tier(), sword.rarity(),
+                sword.materialAId(), 1, sword.materialBId(), 1, 10);
+        assertTrue(BlacksmithGui.starter(PlayerClass.VANGUARD, itemRegistry,
+                new CraftingRecipeRegistry(List.of(sword, duplicate))).isEmpty());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "VANGUARD,Greatsword,150,150,đủ",
+            "ARCANIST,Staff,150,160,thiếu 10",
+            "RANGER,Longbow,150,155,thiếu 5",
+            "WARDEN,Tower Mace,150,165,thiếu 15",
+            "WARDEN,Tower Mace,0,165,thiếu 165",
+            "RANGER,Longbow,180,155,đủ"
+    })
+    void classPreviewShowsOnlyGoldCoverage(PlayerClass role, String weapon, long gold, long price, String outcome) {
+        var lines = BlacksmithGui.classPreview(role, gold, itemRegistry, recipeRegistry);
+        assertEquals(2, lines.size());
+        assertEquals("Rèn Ashen " + weapon + " [T1]",
+                ((net.kyori.adventure.text.TextComponent) lines.getFirst()).content());
+        assertEquals("Vàng " + gold + "/" + price + " • " + outcome,
+                ((net.kyori.adventure.text.TextComponent) lines.getLast()).content());
+        assertEquals(gold < price ? net.kyori.adventure.text.format.NamedTextColor.YELLOW
+                : net.kyori.adventure.text.format.NamedTextColor.WHITE, lines.getLast().color());
+    }
+
+    @Test
+    void classPreviewOmitsUnavailableRecipe() {
+        var recipes = recipeRegistry.getRecipes().values().stream()
+                .filter(r -> !r.templateId().equals("wpn_ranger_longbow")).toList();
+        assertTrue(BlacksmithGui.classPreview(PlayerClass.RANGER, 150, itemRegistry,
+                new CraftingRecipeRegistry(recipes)).isEmpty());
+    }
+
     @AfterEach
     void tearDown() {
         if (db != null) {

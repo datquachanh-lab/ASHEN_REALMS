@@ -1,3 +1,96 @@
+> [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
+
+### Trang bị và giao diện · RELEASE HOLD
+
+[Báo cáo hiện hành](SCALE_04B_PROGRESS.md) · [Hướng dẫn giao diện](ui/royal/README.md) · [Đối chiếu mũ đã lưu](review/scale-04b/jb/result.json)
+
+| Mục | Xem trước HTML sau khi tải về | Kiểm tra trên Paper |
+|---|---|---|
+| Chỉ số khi rê chuột | [Đại kiếm T2 và T3](review/scale-04b/ix/preview.html) | [Hai vật phẩm đã lưu](review/scale-04b/ix/result.json) · [84 mẫu](review/scale-04b/iw/result.json) |
+| Khảm rune | [Bảy trạng thái](review/scale-04b/iy/preview.html) | [Bảng rune](review/scale-04b/iy/result.json) · [Nút xác nhận](review/scale-04b/iz/result.json) |
+| Rèn và nâng bậc | [Chọn món, độ hiếm và bậc](review/scale-04b/ja/preview.html) | [18 bản vẽ](review/scale-04b/iu/result.json) · [756 bảng nâng bậc](review/scale-04b/ja/result.json) |
+
+Các bảng trên được kiểm trong bộ nhớ Paper. Trải nghiệm rê chuột trên client với bản mới còn chờ xác minh. [Hồ sơ tên dài](review/scale-04b/ij-name.png) · [Ẩn dòng tài nguyên sau bảng lớn](review/scale-04b/is.json).
+
+> [IR · Đăng nhập lại và tháo mũ T1](SCALE_04B_PROGRESS.md) · [Ảnh và đối soát](review/scale-04b/ir/) · PASS trong mẫu QARanger · RELEASE HOLD
+
+> [IQ · Hồ sơ, Lò Rèn và mũ T1 trên Minecraft](SCALE_04B_PROGRESS.md) · [Ảnh và bằng chứng](review/scale-04b/iq/client/) · PARTIAL · RELEASE HOLD
+
+> [II · Kiểm tra 90 ô trên Paper](SCALE_04B_PROGRESS.md) · [Bằng chứng](review/scale-04b/ii/result.json) · Client NOT_RUN · RELEASE HOLD
+
+> [IH · Mũ Sentinel và tooltip](SCALE_04B_PROGRESS.md) · [Plugin thử riêng](ui/royal/panel-view/) · Client PARTIAL · RELEASE HOLD
+
+> [IG · Chỉ số và trần HP của mũ Sentinel](SCALE_04B_PROGRESS.md) · [Số đo offline](review/scale-04b/ig/result.json) · Paper NOT_RUN
+
+> [IF · Xác nhận giáp đã mặc](SCALE_04B_PROGRESS.md) · [Kết quả offline](review/scale-04b/if.json) · Paper NOT_RUN
+
+> [IE · Rèn và giao mũ T1](SCALE_04B_PROGRESS.md) · [Ảnh giao dịch](review/scale-04b/ie-delivered.png) · [Tooltip còn lộ](review/scale-04b/ie-hover.png)
+
+> [ID · Đối chiếu sáu thẻ Lò rèn](SCALE_04B_PROGRESS.md) · [Hướng dẫn trang bị](review/scale-04b/id-help.png) · [Pack Guide](ui/royal/README.md) · RELEASE HOLD
+
+> [IB · Bản vẽ Lò rèn](SCALE_04B_PROGRESS.md) · [Trước khi chọn](review/scale-04b/ib-preview.png) · [Đã chọn](review/scale-04b/ib-selected.png)
+
+> [IA · Hồ sơ và Lò rèn trên Minecraft](SCALE_04B_PROGRESS.md) · [Hồ sơ](review/scale-04b/ia-profile.png) · [Lò rèn](review/scale-04b/ia-smith.png) · RELEASE HOLD
+
+> [Lịch sử HZ · Bảng lớn 960 × 480](SCALE_04B_PROGRESS.md) · [Lỗi tooltip trước IA](review/scale-04b/hz-smith-hover.png) · RELEASE HOLD
+
+> [HY · Hồ sơ và Lò Rèn không hiện lưới túi](SCALE_04B_PROGRESS.md) · [Hồ sơ](review/scale-04b/hy-profile.png) · [Lò Rèn](review/scale-04b/hy-smith.png) · RELEASE HOLD
+
+> [HV · Kiểm tra trong Minecraft](SCALE_04B_PROGRESS.md) · [Ảnh hồ sơ](review/scale-04b/hv-profile.png) · [Pack Journal](ui/royal/AshenRoyalJournal.zip) · RELEASE HOLD
+
+> [HT · Xem từng lần trúng](ui/royal/README.md) · [62 cảnh ngoại tuyến](review/scale-04b/ht.json) · RELEASE HOLD
+> [HS · Tín hiệu trúng đòn](ui/royal/README.md) · [1.379/1.379 ngoại tuyến](review/scale-04b/hs.json) · Chưa đo trên client · RELEASE HOLD
+> [HR · Giá kỹ năng theo cấp](ui/royal/README.md) · [1.371/1.371 ngoại tuyến](review/scale-04b/hr.json) · 588 lượt thi triển trên 28 tổ hợp · RELEASE HOLD
+> [HQ · 25 biểu tượng Lò Rèn](ui/royal/README.md) · [1.342/1.342 ngoại tuyến](review/scale-04b/hq.json) · Chưa chạy client · RELEASE HOLD
+> [HP · Giao diện Hoàng Gia và 31 hiệu ứng](ui/royal/README.md) · [Xem trước](ui/royal/Preview.html) · 1.338/1.338 offline · Chưa chạy client · RELEASE HOLD
+> [HM–HN · Ảnh nghiệm thu và giới hạn](SCALE_04B_PROGRESS.md) · [Sổ kỹ năng](review/scale-04b/hm-skills.png) · [Lò Rèn](review/scale-04b/hm-gold.png) · [Hồ sơ](review/scale-04b/hm-defense.png) · 1.335/1.335 ngoại tuyến · RELEASE HOLD
+> [HL · Mô tả 31 kỹ năng và xử lý nhấp chuột](SCALE_04B_PROGRESS.md) · 1.334/1.334 ngoại tuyến · Chờ kiểm trên Paper · RELEASE HOLD
+> [HK · Sổ kỹ năng tương tác](review/scale-04b/skills.html) · Tải HTML và mở ngoại tuyến để xem 31 tín hiệu thi triển.
+> [HI · Sổ kỹ năng, hồ sơ, Lò Rèn và hiệu ứng](SCALE_04B_PROGRESS.md) · 1.332/1.332 ngoại tuyến · RELEASE HOLD
+> [HG–HH · 27 biểu tượng kỹ năng Vanilla](SCALE_04B_PROGRESS.md) · 1.329/1.329 ngoại tuyến · [Seraphim Ranger trong Minecraft](review/scale-04b/hh-ready.png) · RELEASE HOLD
+> [HF · Menu trên Paper và thanh kỹ năng Seraphim Ranger](SCALE_04B_PROGRESS.md) · 56 mô tả ItemStack · 1 nhân vật thật trong sandbox · RELEASE HOLD
+> [HE · Thanh kỹ năng theo tộc và lớp](SCALE_04B_PROGRESS.md) · 28 tổ hợp đối chiếu ngoại tuyến · 1.326/1.326 kiểm thử · RELEASE HOLD
+> [HC–HD · Xem giá rèn trước khi chọn lớp](SCALE_04B_PROGRESS.md) · 1.297/1.297 ngoại tuyến · Đã kiểm tra 4 lớp và quyền Thợ Rèn trên Paper · RELEASE HOLD
+> [HB · Giá rèn đã kiểm trên Paper cho đủ bốn lớp qua HA và HB](SCALE_04B_PROGRESS.md) · Ba lớp thiếu 5–15 vàng sau tập luyện · RELEASE HOLD
+> [GZ–HA · Tra vũ khí Tầng 1 theo lớp](SCALE_04B_PROGRESS.md) · `/ashen blacksmith cost` · 1.290/1.290 ngoại tuyến · RELEASE HOLD
+> [GY · Heavy Strike khi đổi phiên giữa tick](SCALE_04B_PROGRESS.md) · 1.285/1.285 ngoại tuyến · ADM-03 vẫn PARTIAL · RELEASE HOLD
+> [GW–GX · Phân biệt trượt có tính phí và thiếu nguyên liệu](SCALE_04B_PROGRESS.md) · 1.283/1.283 ngoại tuyến · [Ảnh Minecraft](review/scale-04b/gx-rejected.png) · RELEASE HOLD
+> [GR–GU · Xem trước chỉ số tại Thợ Rèn](SCALE_04B_PROGRESS.md) · 1.278/1.278 ngoại tuyến · [Ảnh Minecraft](review/scale-04b/gu-preview.png) · RELEASE HOLD
+> [GO–GP · Nhân vật mới tập luyện, rèn và trang bị Greatsword T1](SCALE_04B_PROGRESS.md) · 1.272/1.272 ngoại tuyến · Thưởng sandbox mặc định tắt · RELEASE HOLD
+> [GB · Iron Wall sau khi vào lại](SCALE_04B_PROGRESS.md) · Giữ 68/90 MP và hồi chiêu theo mốc cũ · 2 ảnh F2 · RELEASE HOLD
+> [FY và FZ · Vào lại nhanh](SCALE_04B_PROGRESS.md) · 1.250/1.250 ngoại tuyến · Đã sửa lỗi hồi sớm trong mẫu Paper sau trúng đòn · RELEASE HOLD
+> [FU · Đổi giáp và đăng nhập lại](SCALE_04B_PROGRESS.md) · 1.242/1.242 ngoại tuyến · Paper đạt trong mẫu hai phiên cách nhau 19,123 giây
+> [FS · Iron Wall và Heavy Strike trên Paper](SCALE_04B_PROGRESS.md) · Cờ giao tranh đúng 120 tick mỗi lần · 35/38 ca Vanguard đạt, 3 ca còn thiếu bằng chứng · RELEASE HOLD
+
+> [FO/FP · Hồi STA sau né đã kiểm trên Paper](SCALE_04B_PROGRESS.md) · 1.233/1.233 offline · Mặc định tắt · RELEASE HOLD
+
+> [FN · Hồi tài nguyên](SCALE_04B_PROGRESS.md) · 1.224/1.224 offline · Chỉ kiểm bộ tính, chưa bật trên Paper · RELEASE HOLD
+
+> [FL · Bài tập Valthera thử nghiệm](SCALE_04B_PROGRESS.md) · 1.209/1.209 offline · Mặc định tắt · [FM · Đã mở lại menu lớp sau restart trên Paper](review/scale-04b/fm-rejoin.png) · RELEASE HOLD
+
+> [FI · Bảo toàn tiến độ hướng dẫn](SCALE_04B_PROGRESS.md) · 1.191/1.191 offline · FJ/FK đạt phạm vi lệnh và GUI trên Paper · RELEASE HOLD
+
+# ASHEN REALMS · Điểm bắt đầu rà soát ngày 16/12/2026
+
+**RELEASE HOLD** · [Báo cáo mới nhất](SCALE_04B_PROGRESS.md) · [38 ca Vanguard](review/scale-04b/MATRIX.md) · [Lộ trình Vanilla-first](design_workspace/M3_VANILLA_FIRST_RESET/05_REVISED_PROJECT_ROADMAP.md)
+
+| Phạm vi | Đã xác nhận | Còn mở |
+|---|---|---|
+| Gameplay và nhận diện | Paper 1.21.4, Java 21, SQLite V4. Core giữ UUID và đời nhân vật. Định hướng Vanilla-first, pack tùy chọn | R4 HD nâng cao và Split01 chưa được duyệt tích hợp. Chưa kiểm tải 100 người hoặc xác thực online |
+| SCALE-04A | Owner chấp nhận sandbox kèm ngoại lệ. RT-10 và RT-12 đạt trong mẫu, lần nâng cấp tự nhiên lên T3 thành công | RT-11 thất bại có commit chỉ đạt offline. INT-02 một phần. INT-05, 08, 09, 10 chưa chạy Paper tại mốc này |
+| SCALE-04B | DX đạt 1.177 ca hồi quy. Đã kiểm lại JAR và XML lưu riêng. Ma trận nhiều phiên bản ghi 35 PASS, 3 PARTIAL | Chưa chứng minh an toàn mọi trường hợp crash hoặc giao vật phẩm đúng một lần trên cả SQLite và Paper |
+| Kiếm hướng dẫn | FD/FE trên DX ghi nhận ba lần cấp theo phiên, dọn khi thoát và cấp mới sau restart | Không giải thích hồi tố hình ảnh ở VF-01. Tách kiếm hướng dẫn khỏi vật phẩm RPG bền vững |
+
+## Ba câu hỏi dành cho người rà soát
+
+1. **DMG-05** · Bằng chứng nào phân biệt giữ chuột nhiều tick với nhiều lần nhấp? Đã có đối chứng đòn quét Vanilla.
+2. **CC-04** · Có thể ghi nhận đầu vào thật sau khi phiên đích mới sẵn sàng nhưng trước khi choáng PvP cũ hết hạn không? FC đã đo được cửa sổ này qua API.
+3. **ADM-03** · Khi thoát đã loại cast khỏi danh sách tick, có đường gọi thực tế nào còn mang token cũ sang phiên mới? FF đã thử phát lại qua bộ lập lịch Paper, chưa thấy Core tự gọi lại token cũ.
+
+Phần từ ngày 13/12 bên dưới là ảnh chụp tiến độ lịch sử. Ưu tiên báo cáo mới cho trạng thái hiện hành.
+
+---
+
 # ASHEN REALMS · Rà soát tiến độ ngày 13/12/2026
 
 **Trạng thái hiện tại** · Đã có nền gameplay trên Paper, 14 mẫu nhân vật được duyệt và bằng chứng R4 HD chạy với hai client localhost. Bản xử lý trùng ô vẫn ở giai đoạn thử nghiệm. Chưa triển khai production.

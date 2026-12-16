@@ -212,6 +212,7 @@ public final class AshenRPG extends JavaPlugin {
 
             var catalog=com.ashenrealms.rpg.config.SkillConfigLoader.load(loadYamlConfig("config/skills.yml"));
             combat = new PaperCombat(this);
+            guiManager.attachSkillCatalog(catalog);
             skills=com.ashenrealms.rpg.listeners.PaperSkills.open(combat,catalog,statConfig,classModifiers);
             var weaponBridge = new WeaponPowerBridge(equipmentManager, itemRegistry);
             skills.attachWeaponPowerBridge(weaponBridge);
@@ -274,6 +275,7 @@ public final class AshenRPG extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        com.ashenrealms.rpg.gui.RoyalUi.clear();
         String pluginName = getPluginMeta().getName();
         String pluginVersion = getPluginMeta().getVersion();
 
@@ -381,6 +383,8 @@ public final class AshenRPG extends JavaPlugin {
                 this
         );
         pluginManager.registerEvents(weapons, this);
+        pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi(), this);
+        pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi.Offers(this), this);
         pluginManager.registerEvents(new GuiListener(characterManager, guiManager), this);
         if (blacksmithGui != null) {
             pluginManager.registerEvents(new BlacksmithMenuListener(blacksmithGui), this);

@@ -1,0 +1,133 @@
+{
+  "runtime": "Paper 232 / protocol 769 localhost only. No rendered frames. Pack status sent by protocol harness, no network pack download.",
+  "serverExit": 0,
+  "playerStacks": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      7,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "checks": [
+    "item_instances",
+    "item_tx_ledger",
+    "material_balances",
+    "player_equipment",
+    "stack identity and revision"
+  ],
+  "windows": [
+    {
+      "file": "001-items.bin",
+      "op": "join",
+      "id": 0,
+      "size": 46,
+      "hidden": []
+    },
+    {
+      "file": "020-items.bin",
+      "op": "ashen profile gui",
+      "id": 1,
+      "size": 90,
+      "hidden": []
+    },
+    {
+      "file": "023-items.bin",
+      "op": "ashen blacksmith",
+      "id": 2,
+      "size": 90,
+      "hidden": []
+    },
+    {
+      "file": "026-items.bin",
+      "op": "ashen profile gui",
+      "id": 3,
+      "size": 90,
+      "hidden": []
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m3_jz_decline\\server\\plugins\\AshenRPG.jar": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174",
+    ".runtime_sandbox\\m3_jz_decline\\server\\plugins\\AshenPanelView.jar": "1DA495E1624DBF23EC3FDDF81F8D8A77F910933B60168B6020B2B9328348298D",
+    ".runtime_sandbox\\m3_jz_decline\\server\\versions\\1.21.4\\paper-1.21.4.jar": "9CD431F4B77D66A3BD565C01720DAE617843684A363C4D9AD2EAB590F8450819",
+    ".runtime_sandbox\\m3_jw_resume\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "B54B842A886F792AC33D3E5CB80B4EC9923601BFAEAC7FB42DC2C101A68A1322",
+    ".runtime_sandbox\\m3_jz_decline\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "63074CB6800A477B70EC46073C3E9F31376D51F386CBE473E484983607467A9B",
+    ".runtime_sandbox\\m3_jw_resume\\server\\plugins\\AshenRPG\\ashen_realms.db": "FD6180A5F8A5D760A7699D5561A1174D9C08071CD0EDAB9ECCFBB25D2C866830",
+    ".runtime_sandbox\\m3_jz_decline\\server\\plugins\\AshenRPG\\ashen_realms.db": "3B9B46E758AF0609CD6B166D493F06E772FE6C60181535B18C1901EA88A1BF78",
+    ".runtime_sandbox\\m3_jz_decline\\console.log": "D28C9B8D25221EC170C47BFB8C38083544CE8386A86E3553CB2C278F32448154",
+    ".runtime_sandbox\\m3_jz_decline\\profile_session.py": "27773E2C4D1A9651E02D3C0177E1586754175BB55E723D8CDEAD82D01497B8D9",
+    ".runtime_sandbox\\m3_jz_decline\\wire\\trace.json": "87F60468E8939569F7715BC67663B7F4733BAA54F05BF86BF0F91FF8E33DB108",
+    ".runtime_sandbox\\m3_jz_decline\\wire\\001-items.bin": "F0AF2EF941D5EC6D5B69F8C5A3278624572DCF54460BB0985E379DEBEA7C838A",
+    ".runtime_sandbox\\m3_jz_decline\\wire\\020-items.bin": "2FB2ECA9614E3A7C73E3CA02FC2ADD5FC36385A8AC1F36483064B55E0ECC6DEF",
+    ".runtime_sandbox\\m3_jz_decline\\wire\\023-items.bin": "5CEE2110D163D2E5905EC3E30D00EF3D5C37D8D111E1E7F58A4F43F0F2B5C12B",
+    ".runtime_sandbox\\m3_jz_decline\\wire\\026-items.bin": "6A036C2F05EA5AC8213451BD1B39C376F1886AB3F687A4CA7272BA6829A2E3D8"
+  },
+  "wireHash": "f8dd2f57093cc705f764b80ae9bda344a7fec1e8e1a9d2cce40c95adf12bde4c",
+  "status": "protocol declined Compact, no hide tooltip on 3 windows"
+}

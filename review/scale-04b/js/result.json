@@ -1,0 +1,364 @@
+{
+  "offline": {
+    "focus": 179,
+    "regression": 1476,
+    "added": [
+      [
+        "com.ashenrealms.rpg.database.ArmorDeathOrderTest",
+        "bindDeathToExactWriter(EquipmentSlot, boolean, Path)[9]"
+      ],
+      [
+        "com.ashenrealms.rpg.database.ArmorDeathOrderTest",
+        "bindDeathToExactWriter(EquipmentSlot, boolean, Path)[10]"
+      ],
+      [
+        "com.ashenrealms.rpg.database.ArmorDeathOrderTest",
+        "bindDeathToExactWriter(EquipmentSlot, boolean, Path)[11]"
+      ],
+      [
+        "com.ashenrealms.rpg.database.ArmorDeathOrderTest",
+        "bindDeathToExactWriter(EquipmentSlot, boolean, Path)[12]"
+      ],
+      [
+        "com.ashenrealms.rpg.database.ArmorResumeTest",
+        "restartAfterCommitBeforeArmorCas(EquipmentSlot, Path)[5]"
+      ],
+      [
+        "com.ashenrealms.rpg.database.ArmorResumeTest",
+        "restartAfterCommitBeforeArmorCas(EquipmentSlot, Path)[6]"
+      ],
+      [
+        "com.ashenrealms.rpg.listeners.ArmorJoinGateTest",
+        "admissionWithAndWithoutWeapon(EquipmentSlot)[5]"
+      ],
+      [
+        "com.ashenrealms.rpg.listeners.ArmorJoinGateTest",
+        "admissionWithAndWithoutWeapon(EquipmentSlot)[6]"
+      ]
+    ],
+    "renamed": {
+      "acceptsOnlyArmorSlots": "acceptsOnlyWearableSlots",
+      "suggestionNeverExecutesOrOffersAccessories": "suggestionNeverExecutesForAnyOfSevenSlots",
+      "accessoriesDoNotPromiseAnEquipCommand": "accessoriesIdentifyPhysicalSlotAndEquipCommand"
+    },
+    "inputs": "3ec9df8fbcfba71ddc64ae846ad53b6e91a04cb76d69416ad4bd6f5979861180",
+    "classes": 485,
+    "initialErrors": "2 fixture assertions assumed all worn slots >=36, preserved armor rule and added real weapon category rejection for accessories",
+    "hashes": {
+      ".runtime_sandbox\\js_jewelry\\focus.log": "5072DC86C1FD729956C164FC189283E020FD5C91752E003F958AC99093D72660",
+      ".runtime_sandbox\\js_jewelry\\regression.log": "62466F21910BA6202ABA31046C396CD98600618059E2A3AFCCD02F89F142147F",
+      ".runtime_sandbox\\js_jewelry\\package.log": "5373A876A2CA3E3E00A05C87C3E36EE892F7EF3AE6BA7609188C5CAA0CF6C230",
+      ".runtime_sandbox\\js_wearables\\focus.log": "0B7C97F672C29BDAAE712AC315DA35820B400D9185819522953046635BD5E0E4"
+    }
+  },
+  "core": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "scope": "Offline & localhost protocol 769 only. No client graphics. Clean shutdown then isolated copies.",
+  "admission": [
+    "Tài nguyên: HP 346/700 | MP 90/102 | STA 84/126 | Poise 109/182",
+    "Chỉ số cơ bản: STR 34 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+    "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+  ],
+  "forge": [
+    "Ashen Greatsword • T3 → T4 nếu thành công",
+    "Sức mạnh vũ khí  23.76 → 27.36",
+    "STR  33.51 → 34.85",
+    "VIT  47.10 → 47.79",
+    "HP tối đa  699.64 → 707.23",
+    "Ashen Sentinel Set • 6/6",
+    "2 món đang dùng • VIT +4  DEF +8",
+    "4 món đang dùng • STR +6  RES +6",
+    "6 món đang dùng • VIT +12  CRIT +5",
+    "Nhấn để đọc trong chat"
+  ],
+  "cards": [
+    "Ashen Greatsword [T3]",
+    "Ashen Sentinel Helmet [T1]",
+    "Ashen Sentinel Chestplate [T1]",
+    "Ashen Sentinel Leggings [T1]",
+    "Ashen Sentinel Boots [T1]",
+    "Ashen Sentinel Ring [T1]",
+    "Ashen Sentinel Amulet [T1]"
+  ],
+  "fixtures": {
+    "m3_sentinel": {
+      "gold": 250,
+      "materials": {
+        "mat_floor_01": 0,
+        "mat_floor_02": 0,
+        "stone_t1": 0,
+        "stone_t2": 0,
+        "mat_floor_04": 2,
+        "mat_floor_05": 2,
+        "mat_floor_06": 2,
+        "mat_floor_07": 2
+      },
+      "rows": 6,
+      "slots": 5,
+      "wireManifest": "5deaf34aefb5bf51f2bd519890b6f3f353dabc2561876eb89e6875d0f7522318",
+      "sha256": {
+        "server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "47B4AC5E24D657537BBB4A3268772B36191C54F0C63D42ED6048E3C1C6DCC6C9",
+        "server\\plugins\\AshenRPG\\ashen_realms.db": "DE0FA42415B06DA0B8D98C3C19E44657E25D38C8FFD7530AC2601E1158CD4785",
+        "console.log": "009CB6E1ED7FAA6207B0506209801A2920DEE927681AE22949859E7567844A47",
+        "profile_session.py": "98A03EAA7CD1B423824CEBF169A906DBD38A7BDE252C1C37E8971422126E4733",
+        "server\\plugins\\AshenRPG.jar": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174",
+        "server\\plugins\\SentinelQA.jar": "4C0084D88CC5C1D3EB3F06F64E9BC34D9522D71820CF88F398027062A0322447"
+      },
+      "note": "QA helper stopped before craft due to immediate cache check. Verified committed funds after clean stop. No second grant. Helper omitted in later copies."
+    },
+    "m3_js_craft": {
+      "gold": 0,
+      "materials": {
+        "mat_floor_01": 0,
+        "mat_floor_02": 0,
+        "stone_t1": 0,
+        "stone_t2": 0,
+        "mat_floor_04": 0,
+        "mat_floor_05": 0,
+        "mat_floor_06": 0,
+        "mat_floor_07": 0
+      },
+      "rows": 8,
+      "slots": 5,
+      "wireManifest": "f4abaa3d8870ee5be8b65331977a191391f9ddf73089354e7cd5eb983aa2e40a",
+      "sha256": {
+        "server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "1B93910066A8CF93149A85BA0B8EBA431E69EEBF678F5660D32304FD8BF8998E",
+        "server\\plugins\\AshenRPG\\ashen_realms.db": "A2285511A4794261E5BA9E4DA36B71DBCD93292C963DD93F9E269229C47BCBEE",
+        "console.log": "EE4E30A066FFF9310BD9F1DFAB436B1D40A56779048E8CF9C76DFF0CA3BE415D",
+        "profile_session.py": "C7BD0C30CC256FD3DE52B152447459DFD4DD3279A8666650EA38098F6FE68FCF",
+        "server\\plugins\\AshenRPG.jar": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174"
+      }
+    },
+    "m3_js_equip": {
+      "gold": 0,
+      "materials": {
+        "mat_floor_01": 0,
+        "mat_floor_02": 0,
+        "stone_t1": 0,
+        "stone_t2": 0,
+        "mat_floor_04": 0,
+        "mat_floor_05": 0,
+        "mat_floor_06": 0,
+        "mat_floor_07": 0
+      },
+      "rows": 8,
+      "slots": 7,
+      "wireManifest": "24b0b012764d0a13350b1f7ccc01cbfe9f7a1e270c7fd9dc718ada3d848b5aba",
+      "sha256": {
+        "server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "9E0D412398E2D61A8133D2FB915270353CD53F543E8ED8564A40332074A0D42F",
+        "server\\plugins\\AshenRPG\\ashen_realms.db": "3A4FF67D62A8757B18E3B627C64E70723EB4513F0518ABC2C3845D411CD18EA7",
+        "console.log": "A56CC3795F3681327167E5FE4332956EF3F7B5C4A4EC1A077DA3698DDB751C81",
+        "profile_session.py": "C6CDE57F0E8EDE5648187AFABFBA2610F98AC8D8BABD055B908C6F72618AE2EF",
+        "server\\plugins\\AshenRPG.jar": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174"
+      }
+    },
+    "m3_js_rejoin": {
+      "gold": 0,
+      "materials": {
+        "mat_floor_01": 0,
+        "mat_floor_02": 0,
+        "stone_t1": 0,
+        "stone_t2": 0,
+        "mat_floor_04": 0,
+        "mat_floor_05": 0,
+        "mat_floor_06": 0,
+        "mat_floor_07": 0
+      },
+      "rows": 8,
+      "slots": 7,
+      "wireManifest": "29a82ccb0baa0e3a3a1a241182ce62decc0b0f636228f2fc5a3388705cd0b3d0",
+      "sha256": {
+        "server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "937811A5BF335B2C4C937F903F9491C381F78064B43BB23C1F6A968F7CFAFA98",
+        "server\\plugins\\AshenRPG\\ashen_realms.db": "36E9F832A3CF77734858FFDBB36B1CC6433B9A0B615A7F6019A165596BA1D9F0",
+        "console.log": "DF42ECE8E7FFF8845DA9D0C3496487E3214D8F1E9D04B5070BB3C9EB56C39C5A",
+        "profile_session.py": "0256E24DF493DADA18F1E6DBBEEB6D0F2E4A2AE1A58A14CC0F6C532DDF76EDF1",
+        "server\\plugins\\AshenRPG.jar": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174"
+      }
+    }
+  },
+  "receipts": [
+    {
+      "tx": "60c2da0e-a95a-4051-992e-a9bf38dbb2bd",
+      "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+      "generation": 1,
+      "status": "DELIVERED",
+      "action": "CRAFT_T1",
+      "payload": "{\"recipeId\":\"recipe_acc_ashen_ring\",\"templateId\":\"acc_ashen_ring\",\"instanceId\":\"f71b2430-6247-3446-a88c-8f0b4f09a175\",\"tier\":\"T1\",\"rarity\":\"COMMON\"}",
+      "hash": "30e69cc2fc8b7a94ad81ecff59e0138912c2eccb5770cc0508d627c039f7307b",
+      "reservation": null
+    },
+    {
+      "tx": "d2147d0a-c729-40e7-bf9b-c15da6fdd419",
+      "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+      "generation": 1,
+      "status": "DELIVERED",
+      "action": "CRAFT_T1",
+      "payload": "{\"recipeId\":\"recipe_acc_ashen_amulet\",\"templateId\":\"acc_ashen_amulet\",\"instanceId\":\"c7be8d8e-702f-3f80-a843-8c75f2eb7481\",\"tier\":\"T1\",\"rarity\":\"COMMON\"}",
+      "hash": "259f564f12d7af52cc67d361427a2871dbc946779bd675f65f99d2de481ef6da",
+      "reservation": null
+    }
+  ],
+  "stacks": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "profile": {
+    "p4": {
+      "slots": {
+        "ring": 43,
+        "amulet": 44
+      },
+      "actual": {
+        "STR": 30,
+        "VIT": 33,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 5,
+        "RES": 16
+      },
+      "chat": [
+        "Tài nguyên: HP 346/548 | MP 90/90 | STA 84/126 | Poise 109/182",
+        "Chỉ số cơ bản: STR 30 | INT 10 | VIT 33 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 58 | CRIT 5% | RES 16"
+      ]
+    },
+    "p5": {
+      "slots": {
+        "ring": 34,
+        "amulet": 44
+      },
+      "actual": {
+        "STR": 34,
+        "VIT": 33,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 8,
+        "RES": 16
+      },
+      "chat": [
+        "Tài nguyên: HP 346/548 | MP 90/90 | STA 84/126 | Poise 109/182",
+        "Chỉ số cơ bản: STR 34 | INT 10 | VIT 33 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 58 | CRIT 8% | RES 16"
+      ]
+    },
+    "p6": {
+      "slots": {
+        "ring": 34,
+        "amulet": 35
+      },
+      "actual": {
+        "STR": 34,
+        "VIT": 47,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 13,
+        "RES": 21
+      },
+      "chat": [
+        "Tài nguyên: HP 346/700 | MP 90/102 | STA 84/126 | Poise 109/182",
+        "Chỉ số cơ bản: STR 34 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+      ]
+    },
+    "p5b": {
+      "slots": {
+        "ring": 34,
+        "amulet": 44
+      },
+      "actual": {
+        "STR": 34,
+        "VIT": 33,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 8,
+        "RES": 16
+      },
+      "chat": [
+        "Tài nguyên: HP 346/548 | MP 90/90 | STA 84/126 | Poise 109/182",
+        "Chỉ số cơ bản: STR 34 | INT 10 | VIT 33 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 10 | DEF 58 | CRIT 8% | RES 16"
+      ]
+    },
+    "p6b": {
+      "slots": {
+        "ring": 34,
+        "amulet": 35
+      },
+      "actual": {
+        "STR": 34,
+        "VIT": 47,
+        "AGI": 16,
+        "DEF": 58,
+        "CRIT": 13,
+        "RES": 21
+      },
+      "chat": [
+        "Tài nguyên: HP 346/700 | MP 90/102 | STA 84/126 | Poise 109/182",
+        "Chỉ số cơ bản: STR 34 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+        "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+      ]
+    }
+  }
+}

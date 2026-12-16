@@ -1,6 +1,7 @@
 package com.ashenrealms.rpg.listeners;
 
 import com.ashenrealms.rpg.combat.CombatClock;
+import com.ashenrealms.rpg.combat.SessionKey;
 import com.ashenrealms.rpg.hud.ActionBarDecision;
 import com.ashenrealms.rpg.hud.ActionBarFormatter;
 import com.ashenrealms.rpg.hud.HudPlayerSnapshot;
@@ -34,6 +35,8 @@ public final class ActionBarPublisher implements AutoCloseable {
     private static final class Entry {
         final Life owner;
         final HudThrottlePolicy policy;
+        boolean reading;
+        long readUntil;
 
         Entry(Life owner, CombatClock clock) {
             this.owner = owner;
@@ -41,6 +44,7 @@ public final class ActionBarPublisher implements AutoCloseable {
         }
     }
 
+    private final java.util.function.Predicate<Player> panelOpen;
     private final CombatClock clock;
     private final Map<UUID, Entry> entries = new HashMap<>();
     private boolean open = true;
@@ -54,6 +58,11 @@ public final class ActionBarPublisher implements AutoCloseable {
     private long alerts;
 
     public ActionBarPublisher(CombatClock clock) {
+        this(clock, com.ashenrealms.rpg.gui.AshenGuiHolder::hasOpenPanel);
+    }
+
+    ActionBarPublisher(CombatClock clock, java.util.function.Predicate<Player> panelOpen) {
+        this.panelOpen = Objects.requireNonNull(panelOpen);
         this.clock = Objects.requireNonNull(clock, "clock must not be null");
     }
 
@@ -76,6 +85,22 @@ public final class ActionBarPublisher implements AutoCloseable {
         if (playerId != null) {
             entries.remove(playerId);
         }
+    }
+
+    void readingProfile(SessionKey session, UUID world) {
+        if (!open || session == null) return;
+        Entry entry = entries.get(session.uuid());
+        if (entry != null && entry.owner.session().equals(session) && entry.owner.world().equals(world))
+            readingChat(entry.owner);
+    }
+
+    /** One Vanilla chat fade interval. Retirement discards the deadline with its life. */
+    void readingChat(Life life) {
+        if (!open || life == null) return;
+        Entry entry = entries.get(life.id());
+        if (entry == null || !entry.owner.equals(life)) return;
+        entry.reading = true;
+        entry.readUntil = clock.monotonicNanos() + 10_000_000_000L;
     }
 
     public void offerAlert(Life life, HudThrottlePolicy.Alert alert) {
@@ -104,7 +129,8 @@ public final class ActionBarPublisher implements AutoCloseable {
             return new ActionBarDecision(false, "", ActionBarDecision.Reason.SKIPPED_UNAVAILABLE);
         }
 
-        HudRenderedKey key = ActionBarFormatter.format(snapshot);
+        if (entry.reading && entry.readUntil - clock.monotonicNanos() <= 0) entry.reading = false;
+        HudRenderedKey key = ActionBarFormatter.format(snapshot, entry.reading || panelOpen.test(player));
         ActionBarDecision decision = entry.policy.evaluate(life, tick, key);
         if (!decision.shouldSend()) {
             if (decision.reason() == ActionBarDecision.Reason.SKIPPED_UNCHANGED) {
@@ -115,7 +141,7 @@ public final class ActionBarPublisher implements AutoCloseable {
             return decision;
         }
 
-        Component component = Component.text(decision.text());
+        Component component = palette(decision.text());
         componentAllocations++;
         player.sendActionBar(component);
         actionBarSends++;
@@ -125,6 +151,23 @@ public final class ActionBarPublisher implements AutoCloseable {
             alerts++;
         }
         return decision;
+    }
+
+    static Component palette(String text) {
+        if (text.isEmpty()) return Component.empty();
+        var result=Component.text();
+        int start=0;
+        while (start<text.length()) {
+            int end=text.indexOf(" | ",start);
+            String part=text.substring(start,end<0?text.length():end);
+            int color=part.startsWith("HP ")?0xff6861:part.startsWith("MP ")?0x66baff:
+                    part.startsWith("STA ")?0xa1e969:part.startsWith("POISE ")?0xde9eff:0xffd77b;
+            if (start>0) result.append(Component.text(" | ",net.kyori.adventure.text.format.TextColor.color(0xb59062)));
+            result.append(Component.text(part,net.kyori.adventure.text.format.TextColor.color(color)));
+            if (end<0) break;
+            start=end+3;
+        }
+        return result.build();
     }
 
     public Telemetry telemetry() {

@@ -1,0 +1,34 @@
+{
+  "stage": "GK",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 392,
+  "baseline": {
+    "tests": 1261,
+    "xml": 135,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "0BFB1AEB1EFBF7ED1C2A3D2EC89C4C6F982370A2A7FED7FFAB6A273C80D0CA9F"
+  },
+  "focused": {
+    "tests": 36,
+    "xml": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "7AAD39E773B5B79AC15BEBB9F91977E449A2A894720639F75BC24E689AFD9D0C"
+  },
+  "regression": {
+    "tests": 1262,
+    "xml": 135,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "E3E6F7E88726D7A180ADF805096E201D4420A93EC6D52CED29B70F594A85DDA9"
+  },
+  "new_tests": [
+    "profileWithoutTrainingHintRenewsReadingOnlyForCurrentSessionAndWorld"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

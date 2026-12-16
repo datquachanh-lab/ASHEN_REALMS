@@ -36,6 +36,38 @@ import java.util.logging.Level;
  */
 public final class GuiManager {
 
+    private com.ashenrealms.rpg.skills.SkillCatalog journalCatalog;
+
+    public void attachSkillCatalog(com.ashenrealms.rpg.skills.SkillCatalog catalog) {
+        journalCatalog = catalog;
+    }
+
+    public void openJournal(org.bukkit.entity.Player player, com.ashenrealms.rpg.character.CharacterData data,
+                            boolean skills) {
+        var id = player.getUniqueId();
+        if (!id.equals(data.getUuid())) return;
+        if (skills) {
+            if (journalCatalog != null && statManager != null) {
+                boolean confirmed = resourceManager != null && !resourceManager.isCustodyPending(id);
+                PlayerJournal.skills(player, data, journalCatalog, new SkillReadout(data, statManager, confirmed));
+            }
+            else player.sendMessage("Sổ kỹ năng chưa sẵn sàng.");
+            return;
+        }
+        if (resourceManager == null || statManager == null || resourceManager.isCustodyPending(id)) {
+            player.sendMessage("Đang đối soát trang bị. Hãy mở lại hồ sơ sau.");
+            return;
+        }
+        var stats = statManager.getStats(id).orElse(null);
+        var pool = resourceManager.getSnapshot(id).orElse(null);
+        if (stats == null || pool == null || !id.equals(stats.getOwnerUuid()) || !id.equals(pool.getOwnerUuid())) {
+            player.sendMessage("Chỉ số chưa sẵn sàng.");
+            return;
+        }
+        PlayerJournal.profile(player, data, stats, pool, plugin.getWeapons() == null
+                ? java.util.Optional.empty() : plugin.getWeapons().profileWeapon(player, data));
+    }
+
     private final AshenRPG plugin;
     private final CharacterManager characterManager;
     private final StatManager statManager;
@@ -84,7 +116,7 @@ public final class GuiManager {
         }
 
         openGuis.put(uuid, AshenGuiHolder.GuiType.RACE_SELECTION);
-        player.openInventory(RaceSelectionGui.create(raceKey));
+        player.openInventory(RaceSelectionGui.create(raceKey, RoyalUi.ready(player)));
         return true;
     }
 
@@ -100,7 +132,7 @@ public final class GuiManager {
         }
         var holder = new AshenGuiHolder(AshenGuiHolder.GuiType.GENDER_SELECTION);
         var inventory = plugin.getServer().createInventory(holder,27,
-                Component.text(s.race().getDisplayName()+" • Chọn giới tính",NamedTextColor.GOLD));
+                RoyalUi.ready(player) ? RoyalUi.page(1) : Component.text(s.race().getDisplayName()+" • Chọn giới tính",NamedTextColor.GOLD));
         holder.setInventory(inventory);
         for (var gender:CharacterGender.values()) {
             boolean male=gender==CharacterGender.MALE;
@@ -149,7 +181,10 @@ public final class GuiManager {
         }
 
         openGuis.put(uuid, AshenGuiHolder.GuiType.CLASS_SELECTION);
-        player.openInventory(ClassSelectionGui.create(classKey));
+        BlacksmithGui smith = player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH)
+                ? plugin.getBlacksmithGui() : null;
+        CharacterData profile = cached.orElseThrow();
+        player.openInventory(ClassSelectionGui.create(classKey, smith, profile.getGold(), profile.getRace(), RoyalUi.ready(player)));
         return true;
     }
 
@@ -282,6 +317,8 @@ public final class GuiManager {
                     player.sendMessage(MessageUtils.success(
                             "Bạn đã gia nhập Class " + chosenClass.getDisplayName()
                                     + " (" + chosenClass.getArchetype() + ")."));
+                    if (player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH) && plugin.getBlacksmithGui() != null)
+                        player.sendMessage(MessageUtils.info("Vũ khí Tầng 1 và nguyên liệu còn thiếu: /ashen blacksmith cost"));
                     player.sendMessage(MessageUtils.info("Gõ /ashen profile để kiểm tra thông tin nhân vật."));
                 } else {
                     player.sendMessage(MessageUtils.error(result.getMessage()));

@@ -1,0 +1,238 @@
+{
+  "core": "2A3BE49ED2BA09B6B13A2F43D5DAE3B493A41EE5B6768F5125940950FBA0B0CD",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "keepInventory": false,
+  "initialPlayer": "092E6D4EAA8C32E840548A0C200628BDFC7E48BB7C86068FA5E421B35372D8DD",
+  "initialDB": "2576B37A103BA019B7FDA500605B7F2D1E924FF5938FC700439548B40D3D6665",
+  "before": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      10,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      0,
+      "wpn_vanguard_greatsword",
+      3,
+      140,
+      140,
+      3
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "after": {
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      0,
+      "wpn_vanguard_greatsword",
+      3,
+      130,
+      140,
+      4
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      7,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      9,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      90,
+      100,
+      1
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      90,
+      100,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      80,
+      110,
+      3
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      110,
+      140,
+      3
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      130,
+      160,
+      3
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      90,
+      120,
+      3
+    ]
+  },
+  "events": [
+    "[02:30:27 INFO]: [DropQA] JT 91 BEFORE {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=2, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=3, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=2, c7be8d8e-702f-3f80-a843-8c75f2eb7481=0, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=2, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=0, fab95320-98dd-3546-8439-92e733088588=2}",
+    "[02:30:27 INFO]: [DropQA] JT 91 EVENT keep=false drops={6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=2, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=3, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=2, c7be8d8e-702f-3f80-a843-8c75f2eb7481=0, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=2, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=0, fab95320-98dd-3546-8439-92e733088588=2}",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND 72455148-1f85-3d30-a6e3-7d571b9e2e7f entity=3878b573-392b-45fb-b9a8-58db47bce662",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND ec2f42b0-501a-37a1-b133-1a2f3d568276 entity=2cbe6184-a472-4a37-b81f-5cac8bef7d1b",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND f14d5c3f-f6a9-303c-9487-1615e8275203 entity=9721f7cc-962a-4797-960e-0cd35152bb25",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND f71b2430-6247-3446-a88c-8f0b4f09a175 entity=068dec15-e72f-49e6-9dfa-486539fe4a13",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND c7be8d8e-702f-3f80-a843-8c75f2eb7481 entity=593770bb-fba8-4d26-8bbb-d95d59cbce91",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND 6d4dabc0-9514-3daa-91cb-a15d2e26e1a6 entity=3bafd64b-e51f-4af2-a2d8-c39842eaf1b8",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND fab95320-98dd-3546-8439-92e733088588 entity=a306985c-9d67-4c33-9d7d-23105e64e891",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND 728f3236-cd6a-36a9-9eaf-1959d30bff5d entity=c7e093ad-f3e1-4b07-8b9d-7559020b25e8",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5 entity=08002180-dddb-40ee-975b-6a5a183d2253",
+    "[02:30:27 INFO]: [DropQA] JT 105 GROUND_PDC {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=2, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=3, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=2, c7be8d8e-702f-3f80-a843-8c75f2eb7481=0, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=2, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=0, fab95320-98dd-3546-8439-92e733088588=2}",
+    "[02:30:29 INFO]: [DropQA] JT 130 PICK ec2f42b0-501a-37a1-b133-1a2f3d568276 entity=2cbe6184-a472-4a37-b81f-5cac8bef7d1b",
+    "[02:30:29 INFO]: [DropQA] JT 130 PICK 72455148-1f85-3d30-a6e3-7d571b9e2e7f entity=3878b573-392b-45fb-b9a8-58db47bce662",
+    "[02:30:29 INFO]: [DropQA] JT 130 PICK f14d5c3f-f6a9-303c-9487-1615e8275203 entity=9721f7cc-962a-4797-960e-0cd35152bb25",
+    "[02:30:29 INFO]: [DropQA] JT 130 PICK e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5 entity=08002180-dddb-40ee-975b-6a5a183d2253",
+    "[02:30:29 INFO]: [DropQA] JT 135 PICK 6d4dabc0-9514-3daa-91cb-a15d2e26e1a6 entity=3bafd64b-e51f-4af2-a2d8-c39842eaf1b8",
+    "[02:30:29 INFO]: [DropQA] JT 145 PICK c7be8d8e-702f-3f80-a843-8c75f2eb7481 entity=593770bb-fba8-4d26-8bbb-d95d59cbce91",
+    "[02:30:30 INFO]: [DropQA] JT 155 PICK f71b2430-6247-3446-a88c-8f0b4f09a175 entity=068dec15-e72f-49e6-9dfa-486539fe4a13",
+    "[02:30:30 INFO]: [DropQA] JT 165 PICK fab95320-98dd-3546-8439-92e733088588 entity=a306985c-9d67-4c33-9d7d-23105e64e891",
+    "[02:30:31 INFO]: [DropQA] JT 175 PICK 728f3236-cd6a-36a9-9eaf-1959d30bff5d entity=c7e093ad-f3e1-4b07-8b9d-7559020b25e8",
+    "[02:30:31 INFO]: [DropQA] JT 176 RECOVERED {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=4, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} slots=[WEAPON]",
+    "[02:30:33 INFO]: [DropQA] JT 225 STABLE {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=4, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} slots=[WEAPON]",
+    "[02:30:40 INFO]: [DropQA] JT 358 LOCATION 0 72455148-1f85-3d30-a6e3-7d571b9e2e7f",
+    "[02:30:40 INFO]: [DropQA] JT 358 LOCATION 7 ec2f42b0-501a-37a1-b133-1a2f3d568276",
+    "[02:30:40 INFO]: [DropQA] JT 358 LOCATION 9 f14d5c3f-f6a9-303c-9487-1615e8275203",
+    "[02:30:40 INFO]: [DropQA] JT 358 LOCATION 34 f71b2430-6247-3446-a88c-8f0b4f09a175",
+    "[02:30:40 INFO]: [DropQA] JT 358 LOCATION 35 c7be8d8e-702f-3f80-a843-8c75f2eb7481",
+    "[02:30:40 INFO]: [DropQA] JT 358 RESTORED {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=4, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f14d5c3f-f6a9-303c-9487-1615e8275203=32, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} stats={STR=33.510400000000004, INT=10.0, VIT=47.104, AGI=16.0, DEX=10.0, WIS=13.0, DEF=57.81, CRIT=12.875, RES=20.6}"
+  ],
+  "receipts": [
+    [
+      "055cf4b8-d011-3ad2-b907-6eeac138c45a",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "969ce2f3-6683-364b-836e-7ec73fe969e2",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "3b551604-7e8d-3372-a5ba-c186115fda89",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "fd227929-8af0-3d29-9c61-99f01f01ad5a",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "5a54b6ba-b140-3e95-97bf-b7d41871c75c",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "c40d3835-fc9f-349a-a9fb-905c8b4f5c51",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "23295bb0-7bee-379f-a140-b451530ad1a0",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "89104369-7455-3833-a9bd-dd9bb347a630",
+      "DEATH_DURABILITY_V1",
+      "DELIVERED"
+    ],
+    [
+      "a6d2bd18-b905-3765-85e3-ac58fd4de711",
+      "DEATH_XP_V1",
+      "DELIVERED"
+    ]
+  ],
+  "db": "6624C88005154310F2E18DAFA76560A74F15E76D8103587C1810477A4F1BC8F5",
+  "player": "D20EF7B52C3E093E0DE41400A30BBC0535E7B7663FA4067BD8CAA740F7BF3835",
+  "console": "C435AF3175A4D3F6F3629B2F8F0EDBD75C39F67C83A5675441A5E9BA7DE44669",
+  "wire": "EA8C079006A9FE082F86227EDD170BD8F886C944AA95E6306684B3BF817FF2DB",
+  "exit": 0
+}

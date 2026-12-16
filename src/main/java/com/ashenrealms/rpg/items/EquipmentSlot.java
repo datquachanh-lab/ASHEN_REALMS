@@ -21,6 +21,11 @@ public enum EquipmentSlot {
         return this == HELMET || this == CHESTPLATE || this == LEGGINGS || this == BOOTS;
     }
 
+    /** Has a designated physical position, unlike the freely selected weapon. */
+    public boolean isWearable() {
+        return isArmor() || isAccessory();
+    }
+
     public boolean isAccessory() {
         return this == RING || this == AMULET;
     }

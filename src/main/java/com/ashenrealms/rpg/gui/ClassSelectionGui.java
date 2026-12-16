@@ -1,6 +1,7 @@
 package com.ashenrealms.rpg.gui;
 
 import com.ashenrealms.rpg.classes.PlayerClass;
+import com.ashenrealms.rpg.race.Race;
 import com.ashenrealms.rpg.utils.ItemBuilder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -42,12 +43,40 @@ public final class ClassSelectionGui {
         return Optional.empty();
     }
 
+    static List<Component> description(PlayerClass role, Race race, List<Component> prices) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.text(role.getArchetype(), NamedTextColor.YELLOW));
+        lines.add(Component.text("Chỉ số chính: " + String.join(", ", role.getPrimaryStats()), NamedTextColor.GRAY));
+        for (String task : role.getRoles()) {
+            lines.add(Component.text("• " + task, NamedTextColor.WHITE));
+        }
+        lines.addAll(prices);
+        lines.add(Component.text("Ô 1 chuột trái • Ô 2–7 chuột phải", NamedTextColor.GOLD));
+        List<String> skills = role.getSkills();
+        for (int slot = 2; slot <= 5; slot++) {
+            lines.add(Component.text(slot + " • " + skills.get(slot - 2), NamedTextColor.AQUA));
+        }
+        String racial = race == null ? "Kỹ năng tộc" : race.getSkillName() + " (tộc)";
+        lines.add(Component.text("6 • " + racial, NamedTextColor.LIGHT_PURPLE));
+        lines.add(Component.text("7 • " + skills.getLast(), NamedTextColor.GOLD));
+        lines.add(Component.text("Nhấn để chọn " + role.getDisplayName(), NamedTextColor.GREEN));
+        return List.copyOf(lines);
+    }
+
     public static Inventory create(NamespacedKey classKey) {
+        return create(classKey, null, 0, null);
+    }
+
+    static Inventory create(NamespacedKey classKey, BlacksmithGui smith, long gold, Race race) {
+        return create(classKey, smith, gold, race, false);
+    }
+
+    static Inventory create(NamespacedKey classKey, BlacksmithGui smith, long gold, Race race, boolean styled) {
         AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.CLASS_SELECTION);
         Inventory inventory = Bukkit.createInventory(
                 holder,
                 INVENTORY_SIZE,
-                Component.text("AshenRPG - Chọn Class", NamedTextColor.GOLD, TextDecoration.BOLD)
+                styled ? RoyalUi.page(2) : Component.text("AshenRPG - Chọn Class", NamedTextColor.GOLD, TextDecoration.BOLD)
         );
         holder.setInventory(inventory);
 
@@ -55,28 +84,15 @@ public final class ClassSelectionGui {
                 .name(Component.text(" ", NamedTextColor.DARK_GRAY))
                 .hideFlags()
                 .build();
-        for (int slot = 0; slot < INVENTORY_SIZE; slot++) {
+        if (!styled) for (int slot = 0; slot < INVENTORY_SIZE; slot++) {
             inventory.setItem(slot, filler);
         }
 
         PlayerClass[] classes = PlayerClass.values();
         for (int i = 0; i < classes.length && i < CLASS_SLOTS.length; i++) {
             PlayerClass playerClass = classes[i];
-            List<Component> lore = new ArrayList<>();
-            lore.add(Component.text("Phân loại: " + playerClass.getArchetype(), NamedTextColor.YELLOW));
-            lore.add(Component.text("Chỉ số chính: " + String.join(", ", playerClass.getPrimaryStats()), NamedTextColor.GRAY));
-            lore.add(Component.empty());
-            lore.add(Component.text("Vai trò:", NamedTextColor.GOLD));
-            for (String role : playerClass.getRoles()) {
-                lore.add(Component.text("  - " + role, NamedTextColor.WHITE));
-            }
-            lore.add(Component.empty());
-            lore.add(Component.text("Kỹ năng:", NamedTextColor.GOLD));
-            for (String skill : playerClass.getSkills()) {
-                lore.add(Component.text("  • " + skill, NamedTextColor.AQUA));
-            }
-            lore.add(Component.empty());
-            lore.add(Component.text("Nhấn để chọn Class này", NamedTextColor.GREEN));
+            List<Component> prices = smith == null ? List.of() : smith.classPreview(playerClass, gold);
+            List<Component> lore = description(playerClass, race, prices);
 
             ItemStack icon = ItemBuilder.of(playerClass.getIconMaterial())
                     .name(Component.text(playerClass.getDisplayName(), NamedTextColor.LIGHT_PURPLE, TextDecoration.BOLD))

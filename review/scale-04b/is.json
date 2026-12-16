@@ -1,0 +1,32 @@
+{
+  "scope": "offline only",
+  "focus": 28,
+  "regression": 1412,
+  "retained": 1411,
+  "added": [
+    [
+      "com.ashenrealms.rpg.listeners.PaperHudBridgeTest",
+      "panelClearsIdlePoolsOnceAndRestoresLatestHealthWithoutStealingAlerts"
+    ]
+  ],
+  "skipped": 0,
+  "classes": 480,
+  "inputs_sha256": "af544d6a650240aeff47ffae8a5e28bd815922577c23e4b990791fe00d9dbbf8",
+  "inputs_recipe": "UTF8, pom.xml then sorted src files by Windows Path, each posix path + space + uppercase SHA256 + LF",
+  "sha256": {
+    "AshenRPG.jar": "98EE792315A52D033F96941E1DD631E4443A592A912A765FFE60063B6EF096A1",
+    "AshenPanelView.jar": "81ECDB31B1DFD44499D269FD7F2337E9168431C9FA0F5235BB780157BCD4FC0D",
+    "focus.log": "90F851E41B8BD01FC4C09A2CA367138E9BEC2FA2DCCE1519A3872019AF7E44E4",
+    "panel.log": "51CEBAD875C6E3FBB3199DDAA75DD5ABA3BA5DC532EEEA88AC0476D561A8CAFA",
+    "pkg.log": "0FD290581A2110FBCFE40CD9EE8685AE1731C6A0AAFB0007DAE64A4943475D2F",
+    "regression.log": "94B1751FFD7723B9065B77AE1B6397B20316A8A9144363A35BB2487A50E9B4FE"
+  },
+  "panel": [
+    "PASS top=9",
+    "PASS top=27",
+    "PASS top=54",
+    "SHA256 81ECDB31B1DFD44499D269FD7F2337E9168431C9FA0F5235BB780157BCD4FC0D"
+  ],
+  "paper": "NOT_RUN",
+  "client": "NOT_RUN"
+}
