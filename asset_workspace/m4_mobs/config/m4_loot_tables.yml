@@ -1,0 +1,519 @@
+schema_version: "m4_v1"
+rules:
+  anti_farm_level_diff_multipliers:
+    - player_above_mob_min: 11
+      loot_multiplier: 0.05
+    - player_above_mob_min: 6
+      player_above_mob_max: 10
+      loot_multiplier: 0.25
+    - player_above_mob_min: 1
+      player_above_mob_max: 5
+      loot_multiplier: 0.7
+    - player_above_mob_min: 0
+      player_above_mob_max: 0
+      loot_multiplier: 1.0
+    - mob_above_player_min: 5
+      mob_above_player_max: 10
+      loot_multiplier: 1.1
+  dynamic_boss_scaling:
+    1_player:
+      hp_mult: 1.0
+      dmg_mult: 1.0
+      extra_aoe: false
+      summon_adds: false
+    2_players:
+      hp_mult: 1.65
+      dmg_mult: 1.15
+      extra_aoe: false
+      summon_adds: false
+    3_players:
+      hp_mult: 2.3
+      dmg_mult: 1.3
+      extra_aoe: true
+      summon_adds: true
+    4_players:
+      hp_mult: 2.95
+      dmg_mult: 1.45
+      extra_aoe: true
+      summon_adds: true
+    5_players:
+      hp_mult: 3.6
+      dmg_mult: 1.6
+      extra_aoe: true
+      summon_adds: true
+  combat_authority_contract:
+    damage_engine: "AshenRPG_DamageCalculator"
+    dodge_iframes_seconds: 0.4
+    dodge_stamina_cost_default: 25.0
+    dodge_stamina_cost_umbrakin: 22.5
+    bettermodel_role: "VISUAL_AND_ANIMATION_PLAYBACK_ONLY"
+loot_tables:
+  world_01_normal:
+    rolls:
+      - item: "knight_steel"
+        chance_pct: 40.0
+        min_qty: 1
+        max_qty: 2
+      - item: "valor_essence"
+        chance_pct: 15.0
+        min_qty: 1
+        max_qty: 1
+      - item: "upgrade_stone_t1"
+        chance_pct: 5.0
+        min_qty: 1
+        max_qty: 1
+  world_01_elite:
+    rolls:
+      - item: "knight_steel"
+        chance_pct: 80.0
+        min_qty: 3
+        max_qty: 5
+      - item: "valor_essence"
+        chance_pct: 50.0
+        min_qty: 1
+        max_qty: 3
+      - item: "upgrade_stone_t1"
+        chance_pct: 25.0
+        min_qty: 1
+        max_qty: 2
+  world_01_mini_boss:
+    rolls:
+      - item: "knight_steel"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "valor_essence"
+        chance_pct: 100.0
+        min_qty: 5
+        max_qty: 8
+      - item: "upgrade_stone_t1"
+        chance_pct: 100.0
+        min_qty: 3
+        max_qty: 5
+  world_01_world_guardian:
+    per_player_instanced_loot: true
+    rolls:
+      - item: "knight_steel"
+        chance_pct: 100.0
+        min_qty: 20
+        max_qty: 30
+      - item: "valor_essence"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "upgrade_stone_t1"
+        chance_pct: 100.0
+        min_qty: 8
+        max_qty: 12
+      - item: "floor_01_seal"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        requires_main_quest: true
+      - item: "solar_heart"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        first_clear_or_quest: true
+  world_02_normal:
+    rolls:
+      - item: "elderwood"
+        chance_pct: 40.0
+        min_qty: 1
+        max_qty: 2
+      - item: "spirit_crystal"
+        chance_pct: 15.0
+        min_qty: 1
+        max_qty: 1
+      - item: "upgrade_stone_t2"
+        chance_pct: 5.0
+        min_qty: 1
+        max_qty: 1
+  world_02_elite:
+    rolls:
+      - item: "elderwood"
+        chance_pct: 80.0
+        min_qty: 3
+        max_qty: 5
+      - item: "spirit_crystal"
+        chance_pct: 50.0
+        min_qty: 1
+        max_qty: 3
+      - item: "upgrade_stone_t2"
+        chance_pct: 25.0
+        min_qty: 1
+        max_qty: 2
+  world_02_mini_boss:
+    rolls:
+      - item: "elderwood"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "spirit_crystal"
+        chance_pct: 100.0
+        min_qty: 5
+        max_qty: 8
+      - item: "upgrade_stone_t2"
+        chance_pct: 100.0
+        min_qty: 3
+        max_qty: 5
+  world_02_world_guardian:
+    per_player_instanced_loot: true
+    rolls:
+      - item: "elderwood"
+        chance_pct: 100.0
+        min_qty: 20
+        max_qty: 30
+      - item: "spirit_crystal"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "upgrade_stone_t2"
+        chance_pct: 100.0
+        min_qty: 8
+        max_qty: 12
+      - item: "floor_02_seal"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        requires_main_quest: true
+      - item: "verdant_seed"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        first_clear_or_quest: true
+  world_03_normal:
+    rolls:
+      - item: "blackforge_alloy"
+        chance_pct: 40.0
+        min_qty: 1
+        max_qty: 2
+      - item: "runic_core"
+        chance_pct: 15.0
+        min_qty: 1
+        max_qty: 1
+      - item: "upgrade_stone_t3"
+        chance_pct: 5.0
+        min_qty: 1
+        max_qty: 1
+  world_03_elite:
+    rolls:
+      - item: "blackforge_alloy"
+        chance_pct: 80.0
+        min_qty: 3
+        max_qty: 5
+      - item: "runic_core"
+        chance_pct: 50.0
+        min_qty: 1
+        max_qty: 3
+      - item: "upgrade_stone_t3"
+        chance_pct: 25.0
+        min_qty: 1
+        max_qty: 2
+  world_03_mini_boss:
+    rolls:
+      - item: "blackforge_alloy"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "runic_core"
+        chance_pct: 100.0
+        min_qty: 5
+        max_qty: 8
+      - item: "upgrade_stone_t3"
+        chance_pct: 100.0
+        min_qty: 3
+        max_qty: 5
+  world_03_world_guardian:
+    per_player_instanced_loot: true
+    rolls:
+      - item: "blackforge_alloy"
+        chance_pct: 100.0
+        min_qty: 20
+        max_qty: 30
+      - item: "runic_core"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "upgrade_stone_t3"
+        chance_pct: 100.0
+        min_qty: 8
+        max_qty: 12
+      - item: "floor_03_seal"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        requires_main_quest: true
+      - item: "tidal_crown"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        first_clear_or_quest: true
+  world_04_normal:
+    rolls:
+      - item: "ancient_beastbone"
+        chance_pct: 40.0
+        min_qty: 1
+        max_qty: 2
+      - item: "primal_essence"
+        chance_pct: 15.0
+        min_qty: 1
+        max_qty: 1
+      - item: "upgrade_stone_t4"
+        chance_pct: 5.0
+        min_qty: 1
+        max_qty: 1
+  world_04_elite:
+    rolls:
+      - item: "ancient_beastbone"
+        chance_pct: 80.0
+        min_qty: 3
+        max_qty: 5
+      - item: "primal_essence"
+        chance_pct: 50.0
+        min_qty: 1
+        max_qty: 3
+      - item: "upgrade_stone_t4"
+        chance_pct: 25.0
+        min_qty: 1
+        max_qty: 2
+  world_04_mini_boss:
+    rolls:
+      - item: "ancient_beastbone"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "primal_essence"
+        chance_pct: 100.0
+        min_qty: 5
+        max_qty: 8
+      - item: "upgrade_stone_t4"
+        chance_pct: 100.0
+        min_qty: 3
+        max_qty: 5
+  world_04_world_guardian:
+    per_player_instanced_loot: true
+    rolls:
+      - item: "ancient_beastbone"
+        chance_pct: 100.0
+        min_qty: 20
+        max_qty: 30
+      - item: "primal_essence"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "upgrade_stone_t4"
+        chance_pct: 100.0
+        min_qty: 8
+        max_qty: 12
+      - item: "floor_04_seal"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        requires_main_quest: true
+      - item: "ember_core"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        first_clear_or_quest: true
+  world_05_normal:
+    rolls:
+      - item: "grave_metal"
+        chance_pct: 40.0
+        min_qty: 1
+        max_qty: 2
+      - item: "soul_fragment"
+        chance_pct: 15.0
+        min_qty: 1
+        max_qty: 1
+      - item: "upgrade_stone_t5"
+        chance_pct: 5.0
+        min_qty: 1
+        max_qty: 1
+  world_05_elite:
+    rolls:
+      - item: "grave_metal"
+        chance_pct: 80.0
+        min_qty: 3
+        max_qty: 5
+      - item: "soul_fragment"
+        chance_pct: 50.0
+        min_qty: 1
+        max_qty: 3
+      - item: "upgrade_stone_t5"
+        chance_pct: 25.0
+        min_qty: 1
+        max_qty: 2
+  world_05_mini_boss:
+    rolls:
+      - item: "grave_metal"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "soul_fragment"
+        chance_pct: 100.0
+        min_qty: 5
+        max_qty: 8
+      - item: "upgrade_stone_t5"
+        chance_pct: 100.0
+        min_qty: 3
+        max_qty: 5
+  world_05_world_guardian:
+    per_player_instanced_loot: true
+    rolls:
+      - item: "grave_metal"
+        chance_pct: 100.0
+        min_qty: 20
+        max_qty: 30
+      - item: "soul_fragment"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "upgrade_stone_t5"
+        chance_pct: 100.0
+        min_qty: 8
+        max_qty: 12
+      - item: "floor_05_seal"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        requires_main_quest: true
+      - item: "soul_prism"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        first_clear_or_quest: true
+  world_06_normal:
+    rolls:
+      - item: "draconic_scale"
+        chance_pct: 40.0
+        min_qty: 1
+        max_qty: 2
+      - item: "elemental_heart"
+        chance_pct: 15.0
+        min_qty: 1
+        max_qty: 1
+      - item: "upgrade_stone_t6"
+        chance_pct: 5.0
+        min_qty: 1
+        max_qty: 1
+  world_06_elite:
+    rolls:
+      - item: "draconic_scale"
+        chance_pct: 80.0
+        min_qty: 3
+        max_qty: 5
+      - item: "elemental_heart"
+        chance_pct: 50.0
+        min_qty: 1
+        max_qty: 3
+      - item: "upgrade_stone_t6"
+        chance_pct: 25.0
+        min_qty: 1
+        max_qty: 2
+  world_06_mini_boss:
+    rolls:
+      - item: "draconic_scale"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "elemental_heart"
+        chance_pct: 100.0
+        min_qty: 5
+        max_qty: 8
+      - item: "upgrade_stone_t6"
+        chance_pct: 100.0
+        min_qty: 3
+        max_qty: 5
+  world_06_world_guardian:
+    per_player_instanced_loot: true
+    rolls:
+      - item: "draconic_scale"
+        chance_pct: 100.0
+        min_qty: 20
+        max_qty: 30
+      - item: "elemental_heart"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "upgrade_stone_t6"
+        chance_pct: 100.0
+        min_qty: 8
+        max_qty: 12
+      - item: "floor_06_seal"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        requires_main_quest: true
+      - item: "moon_fragment"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        first_clear_or_quest: true
+  world_07_normal:
+    rolls:
+      - item: "astral_alloy"
+        chance_pct: 40.0
+        min_qty: 1
+        max_qty: 2
+      - item: "divine_essence"
+        chance_pct: 15.0
+        min_qty: 1
+        max_qty: 1
+      - item: "upgrade_stone_t7"
+        chance_pct: 5.0
+        min_qty: 1
+        max_qty: 1
+  world_07_elite:
+    rolls:
+      - item: "astral_alloy"
+        chance_pct: 80.0
+        min_qty: 3
+        max_qty: 5
+      - item: "divine_essence"
+        chance_pct: 50.0
+        min_qty: 1
+        max_qty: 3
+      - item: "upgrade_stone_t7"
+        chance_pct: 25.0
+        min_qty: 1
+        max_qty: 2
+  world_07_mini_boss:
+    rolls:
+      - item: "astral_alloy"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "divine_essence"
+        chance_pct: 100.0
+        min_qty: 5
+        max_qty: 8
+      - item: "upgrade_stone_t7"
+        chance_pct: 100.0
+        min_qty: 3
+        max_qty: 5
+  world_07_world_guardian:
+    per_player_instanced_loot: true
+    rolls:
+      - item: "astral_alloy"
+        chance_pct: 100.0
+        min_qty: 20
+        max_qty: 30
+      - item: "divine_essence"
+        chance_pct: 100.0
+        min_qty: 10
+        max_qty: 15
+      - item: "upgrade_stone_t7"
+        chance_pct: 100.0
+        min_qty: 8
+        max_qty: 12
+      - item: "floor_07_seal"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        requires_main_quest: true
+      - item: "celestial_sigil"
+        chance_pct: 100.0
+        min_qty: 1
+        max_qty: 1
+        first_clear_or_quest: true

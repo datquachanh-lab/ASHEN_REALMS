@@ -1,0 +1,366 @@
+schema_version: "m4_v1"
+worlds:
+  world_01:
+    world_name: "Valoria (Valthera)"
+    theme: "Medieval High Fantasy"
+    recommended_level: "1-8"
+    safe_zone_no_spawn: true
+    safe_zone_radius_blocks: 120
+    dynamic_spawn:
+      enabled: true
+      check_interval_ticks: 100
+      min_distance_from_player: 18
+      max_distance_from_player: 44
+      max_mobs_per_player: 6
+      world_entity_cap: 120
+      mini_boss_zone_cooldown_seconds: 600
+      despawn_idle_no_player_seconds: 90
+      tier_weights_pct:
+        NORMAL: 95.5
+        ELITE: 4.0
+        MINI_BOSS: 0.5
+      pools:
+        NORMAL:
+          - "valthera_ash_boar"
+          - "valthera_ash_cultist"
+          - "valthera_ashen_wolf"
+          - "valthera_fallen_militia"
+          - "valthera_hollow_archer"
+          - "valthera_moss_crawler"
+          - "valthera_pebble_golem"
+          - "valthera_rotting_hound"
+          - "valthera_rusted_rat"
+          - "valthera_scavenger_crow"
+          - "valthera_starving_brigand"
+          - "valthera_timber_bear"
+        ELITE:
+          - "valthera_briar_stalker"
+          - "valthera_hollow_sharpshooter"
+          - "valthera_mercenary_halberdier"
+          - "valthera_moss_sentinel"
+          - "valthera_oathbreaker_knight"
+          - "valthera_runic_warden_corrupt"
+        MINI_BOSS:
+          - "valthera_armored_warbear"
+          - "valthera_crimson_executioner"
+          - "valthera_gilded_warhound"
+          - "valthera_wardstone_colossus"
+    world_guardian_arena:
+      mob_id: "valthera_fallen_guardian"
+      requires_challenge_key: true
+      max_party_size: 5
+      solo_allowed: true
+      rewards_floor_seal: "floor_01_seal"
+      rewards_divine_relic: "solar_heart"
+  world_02:
+    world_name: "Sylvaris"
+    theme: "Ancient Nature Fantasy"
+    recommended_level: "9-16"
+    safe_zone_no_spawn: true
+    safe_zone_radius_blocks: 120
+    dynamic_spawn:
+      enabled: true
+      check_interval_ticks: 100
+      min_distance_from_player: 18
+      max_distance_from_player: 44
+      max_mobs_per_player: 6
+      world_entity_cap: 120
+      mini_boss_zone_cooldown_seconds: 600
+      despawn_idle_no_player_seconds: 90
+      tier_weights_pct:
+        NORMAL: 95.5
+        ELITE: 4.0
+        MINI_BOSS: 0.5
+      pools:
+        NORMAL:
+          - "sylvaris_amber_beetle"
+          - "sylvaris_bloom_weaver"
+          - "sylvaris_blossom_mantis"
+          - "sylvaris_canopy_owl"
+          - "sylvaris_grove_moth"
+          - "sylvaris_lantern_wisp"
+          - "sylvaris_moss_tortoise"
+          - "sylvaris_silk_weaver"
+          - "sylvaris_snaptrap_flora"
+          - "sylvaris_spore_crawler"
+          - "sylvaris_vine_serpent"
+          - "sylvaris_wild_stag"
+        ELITE:
+          - "sylvaris_antler_alpha"
+          - "sylvaris_canopy_wyvern"
+          - "sylvaris_elder_treant"
+          - "sylvaris_grove_sentinel"
+          - "sylvaris_mycelium_brute"
+          - "sylvaris_spirit_fox"
+        MINI_BOSS:
+          - "sylvaris_ancient_shellback"
+          - "sylvaris_archdruid_queen"
+          - "sylvaris_heartwood_hydra"
+          - "sylvaris_verdant_stag_lord"
+    world_guardian_arena:
+      mob_id: "sylvaris_ancient_forest_warden"
+      requires_challenge_key: true
+      max_party_size: 5
+      solo_allowed: true
+      rewards_floor_seal: "floor_02_seal"
+      rewards_divine_relic: "verdant_seed"
+  world_03:
+    world_name: "Khazrund (Khaz Drumm)"
+    theme: "Runic Forge Fantasy"
+    recommended_level: "17-23"
+    safe_zone_no_spawn: true
+    safe_zone_radius_blocks: 120
+    dynamic_spawn:
+      enabled: true
+      check_interval_ticks: 100
+      min_distance_from_player: 18
+      max_distance_from_player: 44
+      max_mobs_per_player: 6
+      world_entity_cap: 120
+      mini_boss_zone_cooldown_seconds: 600
+      despawn_idle_no_player_seconds: 90
+      tier_weights_pct:
+        NORMAL: 95.5
+        ELITE: 4.0
+        MINI_BOSS: 0.5
+      pools:
+        NORMAL:
+          - "khazdrumm_basalt_crab"
+          - "khazdrumm_clockwork_scarab"
+          - "khazdrumm_crystal_bat"
+          - "khazdrumm_ember_salamander"
+          - "khazdrumm_forge_imp"
+          - "khazdrumm_magma_worm"
+          - "khazdrumm_pickaxe_revenant"
+          - "khazdrumm_rune_sentry"
+          - "khazdrumm_runic_wisp"
+          - "khazdrumm_slag_slime"
+          - "khazdrumm_steam_hound"
+          - "khazdrumm_tunnel_mole"
+        ELITE:
+          - "khazdrumm_clockwork_valkyrie"
+          - "khazdrumm_crystal_drake"
+          - "khazdrumm_magma_elemental"
+          - "khazdrumm_obsidian_gargoyle"
+          - "khazdrumm_runesmith_guard"
+          - "khazdrumm_steam_juggernaut"
+        MINI_BOSS:
+          - "khazdrumm_clockwork_sovereign"
+          - "khazdrumm_crystal_wyrm"
+          - "khazdrumm_forge_scorpion"
+          - "khazdrumm_furnace_behemoth"
+    world_guardian_arena:
+      mob_id: "khazdrumm_iron_colossus"
+      requires_challenge_key: true
+      max_party_size: 5
+      solo_allowed: true
+      rewards_floor_seal: "floor_03_seal"
+      rewards_divine_relic: "tidal_crown"
+  world_04:
+    world_name: "Drak'Gor"
+    theme: "Primal Tribal Fantasy"
+    recommended_level: "24-30"
+    safe_zone_no_spawn: true
+    safe_zone_radius_blocks: 120
+    dynamic_spawn:
+      enabled: true
+      check_interval_ticks: 100
+      min_distance_from_player: 18
+      max_distance_from_player: 44
+      max_mobs_per_player: 6
+      world_entity_cap: 120
+      mini_boss_zone_cooldown_seconds: 600
+      despawn_idle_no_player_seconds: 90
+      tier_weights_pct:
+        NORMAL: 95.5
+        ELITE: 4.0
+        MINI_BOSS: 0.5
+      pools:
+        NORMAL:
+          - "drakgor_bone_vulture"
+          - "drakgor_desert_raptor"
+          - "drakgor_dune_hyena"
+          - "drakgor_dune_mantis"
+          - "drakgor_dune_scarab"
+          - "drakgor_fossil_centipede"
+          - "drakgor_horned_lizard"
+          - "drakgor_razor_boar"
+          - "drakgor_sand_cobra"
+          - "drakgor_totem_wisp"
+          - "drakgor_tribal_shaman"
+          - "drakgor_tribal_spearman"
+        ELITE:
+          - "drakgor_mammoth_brute"
+          - "drakgor_sand_basilisk"
+          - "drakgor_sand_golem"
+          - "drakgor_sand_rhino"
+          - "drakgor_sun_chieftain"
+          - "drakgor_tribal_berserker"
+        MINI_BOSS:
+          - "drakgor_bone_leviathan"
+          - "drakgor_dread_scorpion"
+          - "drakgor_sabretooth_alpha"
+          - "drakgor_warlord_chieftain"
+    world_guardian_arena:
+      mob_id: "drakgor_primal_behemoth"
+      requires_challenge_key: true
+      max_party_size: 5
+      solo_allowed: true
+      rewards_floor_seal: "floor_04_seal"
+      rewards_divine_relic: "ember_core"
+  world_05:
+    world_name: "Noctharis"
+    theme: "Gothic Dark Fantasy"
+    recommended_level: "31-37"
+    safe_zone_no_spawn: true
+    safe_zone_radius_blocks: 120
+    dynamic_spawn:
+      enabled: true
+      check_interval_ticks: 100
+      min_distance_from_player: 18
+      max_distance_from_player: 44
+      max_mobs_per_player: 6
+      world_entity_cap: 120
+      mini_boss_zone_cooldown_seconds: 600
+      despawn_idle_no_player_seconds: 90
+      tier_weights_pct:
+        NORMAL: 95.5
+        ELITE: 4.0
+        MINI_BOSS: 0.5
+      pools:
+        NORMAL:
+          - "noctharis_bell_acolyte"
+          - "noctharis_chime_chandelier"
+          - "noctharis_coffin_mimic"
+          - "noctharis_crawling_hand"
+          - "noctharis_crypt_ghoul"
+          - "noctharis_gargoyle_imp"
+          - "noctharis_grave_bell_crawler"
+          - "noctharis_grimoire_mimic"
+          - "noctharis_hourglass_phantom"
+          - "noctharis_lantern_wraith"
+          - "noctharis_soul_leech"
+          - "noctharis_weeping_banshee"
+        ELITE:
+          - "noctharis_blood_mirror"
+          - "noctharis_crypt_vampire"
+          - "noctharis_hearse_wraith"
+          - "noctharis_iron_executioner"
+          - "noctharis_iron_maiden"
+          - "noctharis_pendulum_wraith"
+        MINI_BOSS:
+          - "noctharis_belfry_leviathan"
+          - "noctharis_cathedral_reaper"
+          - "noctharis_dullahan_rider"
+          - "noctharis_iron_ophanim"
+    world_guardian_arena:
+      mob_id: "noctharis_veiled_prophet"
+      requires_challenge_key: true
+      max_party_size: 5
+      solo_allowed: true
+      rewards_floor_seal: "floor_05_seal"
+      rewards_divine_relic: "soul_prism"
+  world_06:
+    world_name: "Draconis"
+    theme: "Draconic Elemental Fantasy"
+    recommended_level: "38-45"
+    safe_zone_no_spawn: true
+    safe_zone_radius_blocks: 120
+    dynamic_spawn:
+      enabled: true
+      check_interval_ticks: 100
+      min_distance_from_player: 18
+      max_distance_from_player: 44
+      max_mobs_per_player: 6
+      world_entity_cap: 120
+      mini_boss_zone_cooldown_seconds: 600
+      despawn_idle_no_player_seconds: 90
+      tier_weights_pct:
+        NORMAL: 95.5
+        ELITE: 4.0
+        MINI_BOSS: 0.5
+      pools:
+        NORMAL:
+          - "draconis_ash_cobra"
+          - "draconis_basalt_tortoise"
+          - "draconis_cinder_imp"
+          - "draconis_crystal_crab"
+          - "draconis_ember_drakeling"
+          - "draconis_flame_jelly"
+          - "draconis_frost_basilisk"
+          - "draconis_obsidian_salamander"
+          - "draconis_prism_moth"
+          - "draconis_rune_obelisk"
+          - "draconis_scale_sentinel"
+          - "draconis_volt_wyrmling"
+        ELITE:
+          - "draconis_elemental_archon"
+          - "draconis_frost_drake"
+          - "draconis_magma_behemoth"
+          - "draconis_obsidian_warden"
+          - "draconis_storm_serpent"
+          - "draconis_volcanic_wyvern"
+        MINI_BOSS:
+          - "draconis_glacius_leviathan"
+          - "draconis_ignis_hydra"
+          - "draconis_obsidian_juggernaut"
+          - "draconis_tempest_sovereign"
+    world_guardian_arena:
+      mob_id: "draconis_crimson_dragon_lord"
+      requires_challenge_key: true
+      max_party_size: 5
+      solo_allowed: true
+      rewards_floor_seal: "floor_06_seal"
+      rewards_divine_relic: "moon_fragment"
+  world_07:
+    world_name: "Aetherion"
+    theme: "Divine Astral Fantasy"
+    recommended_level: "46-50"
+    safe_zone_no_spawn: true
+    safe_zone_radius_blocks: 120
+    dynamic_spawn:
+      enabled: true
+      check_interval_ticks: 100
+      min_distance_from_player: 18
+      max_distance_from_player: 44
+      max_mobs_per_player: 6
+      world_entity_cap: 120
+      mini_boss_zone_cooldown_seconds: 600
+      despawn_idle_no_player_seconds: 90
+      tier_weights_pct:
+        NORMAL: 95.5
+        ELITE: 4.0
+        MINI_BOSS: 0.5
+      pools:
+        NORMAL:
+          - "aetherion_astral_stag"
+          - "aetherion_astrolabe_wisp"
+          - "aetherion_celestial_owl"
+          - "aetherion_eclipse_ophanim"
+          - "aetherion_fallen_acolyte"
+          - "aetherion_ivory_sentinel"
+          - "aetherion_lunar_moth"
+          - "aetherion_marble_lion"
+          - "aetherion_nebula_manta"
+          - "aetherion_prism_harp"
+          - "aetherion_solar_phoenix"
+          - "aetherion_starlight_cherub"
+        ELITE:
+          - "aetherion_astral_pegasus"
+          - "aetherion_fallen_seraph"
+          - "aetherion_radiant_paladin"
+          - "aetherion_star_leviathan"
+          - "aetherion_valkyrie_justicar"
+          - "aetherion_zodiac_arbiter"
+        MINI_BOSS:
+          - "aetherion_astral_sphinx"
+          - "aetherion_cosmic_orrery"
+          - "aetherion_fallen_archangel"
+          - "aetherion_solaris_phoenix"
+    world_guardian_arena:
+      mob_id: "aetherion_celestial_sentinel"
+      requires_challenge_key: true
+      max_party_size: 5
+      solo_allowed: true
+      rewards_floor_seal: "floor_07_seal"
+      rewards_divine_relic: "celestial_sigil"
