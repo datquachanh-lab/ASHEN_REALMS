@@ -1,12 +1,16 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
-> [IJ · Hồ sơ tên dài](SCALE_04B_PROGRESS.md) · [Ảnh offline](review/scale-04b/ij-name.png) · [Compact](ui/royal/README.md) · RELEASE HOLD
+### Trang bị và giao diện · RELEASE HOLD
 
-> [IW · Bảng chỉ số vũ khí](SCALE_04B_PROGRESS.md) · [84 mẫu Paper](review/scale-04b/iw/result.json) · Client NOT_RUN · RELEASE HOLD
+[Báo cáo hiện hành](SCALE_04B_PROGRESS.md) · [Hướng dẫn giao diện](ui/royal/README.md) · [Đối chiếu mũ đã lưu](review/scale-04b/jb/result.json)
 
-> [IU · Xem chỉ số trước khi rèn](SCALE_04B_PROGRESS.md) · [1.415/1.415 offline và 18 bản vẽ trên Paper](review/scale-04b/iu/result.json) · Client NOT_RUN · RELEASE HOLD
+| Mục | Xem trước HTML sau khi tải về | Kiểm tra trên Paper |
+|---|---|---|
+| Chỉ số khi rê chuột | [Đại kiếm T2 và T3](review/scale-04b/ix/preview.html) | [Hai vật phẩm đã lưu](review/scale-04b/ix/result.json) · [84 mẫu](review/scale-04b/iw/result.json) |
+| Khảm rune | [Bảy trạng thái](review/scale-04b/iy/preview.html) | [Bảng rune](review/scale-04b/iy/result.json) · [Nút xác nhận](review/scale-04b/iz/result.json) |
+| Rèn và nâng bậc | [Chọn món, độ hiếm và bậc](review/scale-04b/ja/preview.html) | [18 bản vẽ](review/scale-04b/iu/result.json) · [756 bảng nâng bậc](review/scale-04b/ja/result.json) |
 
-> [IS · Ẩn dòng tài nguyên sau bảng lớn](SCALE_04B_PROGRESS.md) · [1.412/1.412 offline](review/scale-04b/is.json) · Client NOT_RUN · RELEASE HOLD
+Các bảng trên được kiểm trong bộ nhớ Paper. Trải nghiệm rê chuột trên client với bản mới còn chờ xác minh. [Hồ sơ tên dài](review/scale-04b/ij-name.png) · [Ẩn dòng tài nguyên sau bảng lớn](review/scale-04b/is.json).
 
 > [IR · Đăng nhập lại và tháo mũ T1](SCALE_04B_PROGRESS.md) · [Ảnh và đối soát](review/scale-04b/ir/) · PASS trong mẫu QARanger · RELEASE HOLD
 

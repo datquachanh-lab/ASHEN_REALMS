@@ -274,6 +274,7 @@ public final class BlacksmithGui {
 
     static String equipmentRestriction(ItemTemplate template, PlayerClass role) {
         if (template == null) return "Chưa xác minh lớp sử dụng.";
+        if (template.slot().isAccessory()) return "Chưa hỗ trợ lệnh trang bị phụ kiện.";
         if (template.category() == EquipmentCategory.UNIVERSAL) return "Mọi lớp đều dùng được.";
         String names = template.allowedClasses().stream().sorted()
                 .map(id -> PlayerClass.fromId(id).map(PlayerClass::getDisplayName).orElse(id))
@@ -742,7 +743,7 @@ public final class BlacksmithGui {
         ItemStack stack = new ItemStack(mat);
         ItemMeta meta = stack.getItemMeta();
         if (template != null) {
-            var label = template.slot().isWeapon()
+            var label = template.slot().isWeapon() || template.slot().isArmor()
                     ? WeaponTooltip.crafted(template, Rarity.fromKey(Objects.toString(extractJsonField(json,"rarity"),"COMMON")).orElse(Rarity.COMMON))
                     : EquipmentLabel.of(template,Tier.T1,Rarity.COMMON);
             meta.displayName(label.name());
@@ -1209,7 +1210,7 @@ public final class BlacksmithGui {
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
                             selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))
-                    .lore(tpl != null && tpl.slot().isWeapon() ? WeaponTooltip.of(tpl,item,itemRegistry).lore() : List.of(
+                    .lore(tpl != null && !tpl.slot().isAccessory() ? WeaponTooltip.of(tpl,item,itemRegistry).lore() : List.of(
                             Component.text("Slot: " + entry.getKey().name(), NamedTextColor.GRAY),
                             Component.text("Độ bền: " + item.durability().current() + "/" + item.durability().max(), NamedTextColor.WHITE),
                             Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"

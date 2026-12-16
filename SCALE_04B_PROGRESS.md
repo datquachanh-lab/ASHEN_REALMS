@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JB · Bảng giáp và giới hạn phụ kiện
+
+[Đối chiếu mũ QARanger](review/scale-04b/jb/result.json) · [Mã kiểm tra](review/scale-04b/jb/ArmorProbe.java)
+
+Bốn món giáp có nhãn tiếng Việt, chỉ số gốc, độ bền RPG, rune và lệnh trang bị theo ô. Khi hỏng, nhãn cảnh báo sửa chữa. Nhãn cũ chỉ được thay tại bước kiểm chứng vật phẩm, giữ tên riêng và ghi chú bổ sung. Lệnh trang bị phụ kiện chưa có trên Paper, nên công thức nhẫn và dây chuyền ghi rõ giới hạn trước khi rèn.
+
+Offline đạt 63/63 tập trung, 1.426/1.426 hồi quy. Đã kiểm đúng ô, sai ô, phiên cũ, revision cũ, tên riêng và ghi chú qua hỏng và sửa. Paper đọc bản sao playerdata IR ô 8 và SQLite chỉ đọc. Mũ T1 revision 0 hiển thị VIT +3, DEF +5, độ bền 120/120. Dữ liệu tùy chỉnh giữ nguyên sau khi đọc lại, cập nhật lần hai không yêu cầu ghi thêm. SHA-256 DB và playerdata khớp nguồn. Chưa kiểm đăng nhập thật và rê chuột với JAR này. Ba ô giáp còn lại chỉ kiểm offline. RELEASE HOLD.
+
 ## JA · So sánh trước khi nâng bậc
 
 [Bản xem trước tương tác](review/scale-04b/ja/preview.html) · [Bằng chứng Paper](review/scale-04b/ja/result.json) · [Công cụ kiểm tra](review/scale-04b/ja/TierProbe.java)

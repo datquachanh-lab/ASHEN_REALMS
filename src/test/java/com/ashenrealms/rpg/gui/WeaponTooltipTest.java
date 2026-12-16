@@ -201,4 +201,56 @@ class WeaponTooltipTest {
         }
         assertEquals(648, count);
     }
+
+    private WeaponCustody armorProof(ItemInstance item, int slot) {
+        return new WeaponCustody(owner,1,2,slot,item.instanceId(),item.templateId(),item.revision());
+    }
+
+    @Test void armorUsesTheRightWornSlotAndRetainsNotesAcrossWearAndRepair() {
+        int checked = 0;
+        for (var t : registry.getTemplates().values()) {
+            if (!t.slot().isArmor()) continue;
+            var item = ItemInstance.createNew(UUID.randomUUID(),owner,t,Rarity.COMMON).issuedFor(1);
+            int slot = com.ashenrealms.rpg.database.DeathDurability.Armor.index(t.slot());
+            var label = EquipmentLabel.of(t,Tier.T1,Rarity.COMMON);
+            var crafted = WeaponTooltip.crafted(t,Rarity.COMMON);
+            var lines = text(crafted);
+            assertTrue(lines.getLast().endsWith("/ashen equip " + t.slot().name().toLowerCase(Locale.ROOT)));
+            assertTrue(lines.stream().anyMatch(x -> x.startsWith("Gốc: ")));
+            assertTrue(lines.stream().noneMatch(x -> x.contains("Sức mạnh vũ khí")));
+            for (int i = 36; i <= 39; i++) {
+                var update = WeaponTooltip.refreshArmor(label,t,item,armorProof(item,i),2,registry);
+                assertEquals(i == slot, update.isPresent());
+                if (i == slot) assertEquals(crafted, update.orElseThrow());
+            }
+            assertEquals(crafted, WeaponTooltip.refreshArmor(label,t,item,proof(item),2,registry).orElseThrow());
+            assertTrue(WeaponTooltip.refreshArmor(label,t,item,armorProof(item,6),2,registry).isEmpty());
+            assertTrue(WeaponTooltip.refreshArmor(label,t,item,armorProof(item,slot),3,registry).isEmpty());
+            assertTrue(WeaponTooltip.refreshArmor(label,t,item,armorProof(item,slot),2,registry).isPresent());
+            assertTrue(WeaponTooltip.refresh(label,t,item,proof(item),2,registry).isEmpty());
+            var notes = new ArrayList<>(crafted.lore());
+            notes.add(Component.text("Kỷ vật"));
+            var named = new EquipmentLabel(Component.text("Sol"),notes);
+            var damaged = item.withDurability(item.durability().withDamage(item.durability().max())).withNextRevision();
+            assertTrue(WeaponTooltip.refreshArmor(named,t,damaged,armorProof(item,slot),2,registry).isEmpty());
+            var broken = WeaponTooltip.refreshArmor(named,t,damaged,armorProof(damaged,slot),2,registry).orElseThrow();
+            assertTrue(text(broken).stream().anyMatch(x -> x.startsWith("Đã hỏng")));
+            var fixed = item.withRevision(2).withTier(Tier.T2).withSockets(new SocketState(1,0,List.of("rune_ruby")));
+            var restored = WeaponTooltip.refreshArmor(broken,t,fixed,armorProof(fixed,slot),2,registry).orElseThrow();
+            assertEquals(named.name(),restored.name());
+            assertEquals("Kỷ vật",text(restored).getLast());
+            assertTrue(text(restored).contains("◇ 1 RUBY Lv.1 · STR +4"));
+            assertTrue(WeaponTooltip.refreshArmor(restored,t,fixed,armorProof(fixed,slot),2,registry).isEmpty());
+            checked++;
+        }
+        assertEquals(4, checked);
+    }
+
+    @Test void accessoriesDoNotPromiseAnEquipCommand() {
+        for (var id : List.of("acc_ashen_ring", "acc_ashen_amulet")) {
+            var template = registry.requireTemplate(id);
+            assertTrue(BlacksmithGui.equipmentRestriction(template,null).contains("Chưa hỗ trợ"));
+            assertTrue(BlacksmithGui.equipHint(template.slot()).isEmpty());
+        }
+    }
 }

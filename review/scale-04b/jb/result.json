@@ -1,0 +1,29 @@
+{
+  "parent": "dac18eb",
+  "scope": "Paper 1.21.4 unregistered inventory, IR helmet from copied playerdata + read-only SQLite, no login.",
+  "inputs": "b1fcd2fd831d07e700a2a7afd2a20e34a9131e47e9970411fe433fef265e7890",
+  "classes": 483,
+  "focus": 63,
+  "regression": 1426,
+  "sha256": {
+    "ArmorProbe.java": "47F7FB5ED07338619BA9E3CBACEA469203D9583EE2DB514429706C23D052297F",
+    "AshenRPG.jar": "F97C64E317A6F2201901D7400A415B44CD9F7D7FA5EA2A124211B4A211931AF7",
+    "latest.log": "F7A5113D84274A9A2B22F0965E3B9ABD42A890DEB9BBB8E2E7A068A7AAD4DFA5",
+    "saved.dat": "2F6494010251D13BD4E9D90CDC2B70C0D872CA1535BBA4F7051AC4D8E1C0E024",
+    "saved.db": "E6609ABE3FF893F7FEFFA97E00B72DC2BF1339DBB6BEAF98E54553038BF5D221",
+    "package.log": "F214400B445009C8FA06E8F3ABE840FDDA1C12B6C94E79C1222A46D335539292",
+    "focus.log": "94CF41724D00E323FF4B9843111320A6C0703A88A273BD7E02320D9144970A19",
+    "regression.log": "DAF1CA5881BFEA81C547BACBAECB6EBC77C057BA47285989C6D8C3CD0FDE3552",
+    "ArmorProbe.jar": "C5DE4C0D141D35AFAE2AAC554A26288A79171389AA85C86DF768265076E6E56F",
+    "paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC"
+  },
+  "source_copies_unchanged": true,
+  "sandbox_db_and_playerdata_unchanged": true,
+  "events": [
+    "[21:55:53] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25719",
+    "[21:55:55] [Server thread/INFO]: [ArmorProbe] JB slot=7 rev=0 [Tier: T1 | Rarity: COMMON, ◆ Mũ • Mọi lớp đều dùng được., Gốc: VIT +3 • DEF +5, Độ bền RPG: 120/120, Rune: 0/0 • Ô hỏng: 0, Mặc rồi dùng /ashen equip helmet]",
+    "[21:55:55] [Server thread/INFO]: [ArmorProbe] JB PASS"
+  ],
+  "client_hover": "NOT_RUN",
+  "notes": "Offline DNS blocked public key retrieval. No equip, no write to original playerdata, no real login callback. Other three armor slots tested offline only."
+}

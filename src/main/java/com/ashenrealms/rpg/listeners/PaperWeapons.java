@@ -196,7 +196,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             var label = new EquipmentLabel(stack.getData(DataComponentTypes.CUSTOM_NAME),
                     lore == null ? List.of() : lore.lines());
             var template = core.getItemRegistry().requireTemplate(live.template());
-            (template.slot().isArmor() ? label.updateArmor(template,item,live,session)
+            (template.slot().isArmor() ? WeaponTooltip.refreshArmor(label,template,item,live,session,core.getItemRegistry())
                     : WeaponTooltip.refresh(label,template,item,live,session,core.getItemRegistry())).ifPresent(next -> {
                 if (!Objects.equals(next.name(),label.name()))
                     stack.setData(DataComponentTypes.CUSTOM_NAME,next.name());
@@ -210,7 +210,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         }
     }
 
-    // Unequipped weapons from earlier releases may already have a current PDC but an old label.
+    // Stored weapons and armor from earlier releases may already have a current PDC but an old label.
     // Do not block login or use this path to repair revisions or activate equipment.
     private void refreshStoredLabels(Player p, long life, long session) {
         UUID id = p.getUniqueId();
@@ -219,9 +219,9 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         for (int slot=7; slot<36; slot++) {
             try {
                 var w = PaperAssetResolver.readUnique(p,slot,session,core.getItemRegistry());
-                if (w != null && id.equals(w.owner()) && w.life()==life
-                        && !w.id().equals(equipped) && core.getItemRegistry().requireTemplate(w.template()).slot().isWeapon())
-                    candidates.add(w);
+                if (w == null || !id.equals(w.owner()) || w.life()!=life || w.id().equals(equipped)) continue;
+                var type = core.getItemRegistry().requireTemplate(w.template()).slot();
+                if (type.isWeapon() || type.isArmor()) candidates.add(w);
             } catch (RuntimeException malformed) {
                 core.getLogger().warning("[Weapon] invalid label candidate in slot " + slot);
             }

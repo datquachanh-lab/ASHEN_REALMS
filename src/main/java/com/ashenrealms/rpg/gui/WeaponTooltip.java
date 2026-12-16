@@ -106,12 +106,29 @@ public final class WeaponTooltip {
         return values.length() == 0 ? "—" : values.toString();
     }
 
+    private static String category(ItemTemplate t) {
+        return switch (t.slot()) {
+            case WEAPON -> t.weaponType().getDisplayName();
+            case HELMET -> "Mũ";
+            case CHESTPLATE -> "Áo giáp";
+            case LEGGINGS -> "Quần giáp";
+            case BOOTS -> "Giày";
+            case RING -> "Nhẫn";
+            case AMULET -> "Dây chuyền";
+        };
+    }
+
+    private static Component instruction(EquipmentSlot slot) {
+        if (slot.isWeapon()) return FOOT;
+        if (slot.isAccessory()) throw new IllegalArgumentException("Accessory has no Paper equip command");
+        return line("Mặc rồi dùng /ashen equip " + slot.name().toLowerCase(Locale.ROOT), NamedTextColor.GRAY);
+    }
+
     private static EquipmentLabel card(ItemTemplate t, Tier tier, Rarity rarity, DurabilityState wear, SocketState sockets) {
-        if (!t.slot().isWeapon()) throw new IllegalArgumentException("Weapon required");
         var basic = EquipmentLabel.of(t, tier, rarity);
         var lines = new ArrayList<Component>();
         lines.add(basic.lore().getFirst());
-        lines.add(line("◆ " + t.weaponType().getDisplayName() + " • " +
+        lines.add(line("◆ " + category(t) + " • " +
                 BlacksmithGui.equipmentRestriction(t, null), TextColor.color(0xF4CE88)));
         for (var stat : baseStats(t, tier, rarity))
             lines.add(stat.decoration(TextDecoration.ITALIC, false));
@@ -119,7 +136,7 @@ public final class WeaponTooltip {
                 wear.isBroken() ? NamedTextColor.RED : NamedTextColor.WHITE));
         lines.add(line("Rune: " + sockets.socketedRunes().size() + "/" + sockets.unlockedSockets()
                 + " • Ô hỏng: " + sockets.brokenSockets(), NamedTextColor.LIGHT_PURPLE));
-        lines.add(wear.isBroken() ? BROKEN : FOOT);
+        lines.add(wear.isBroken() ? BROKEN : instruction(t.slot()));
         return new EquipmentLabel(basic.name(), List.copyOf(lines));
     }
 
@@ -146,7 +163,7 @@ public final class WeaponTooltip {
             while (end < lore.size() && socketLine(lore.get(end), end - n + 2)) end++;
             if (end >= lore.size()) return 0;
             boolean broken = BROKEN.equals(lore.get(end));
-            if (!broken && !FOOT.equals(lore.get(end))) return 0;
+            if (!broken && !instruction(t.slot()).equals(lore.get(end))) return 0;
             if (!(lore.get(n-3) instanceof TextComponent hp) || !hp.content().matches("Độ bền RPG: [0-9]+/[0-9]+")
                     || !hp.equals(line(hp.content(), broken ? NamedTextColor.RED : NamedTextColor.WHITE))) return 0;
             if (!(lore.get(n-2) instanceof TextComponent rune) || !rune.content().matches("Rune: [0-9]+/[0-9]+ • Ô hỏng: [0-9]+")
@@ -166,7 +183,17 @@ public final class WeaponTooltip {
                                                     WeaponCustody live, long epoch, ItemRegistry registry) {
         if (!t.slot().isWeapon() || !live.matches(item,epoch,1) || !t.templateId().equals(item.templateId()))
             return Optional.empty();
-        var updated = old.update(t,item,live,epoch);
+        return merge(old, t, item, registry, old.update(t,item,live,epoch));
+    }
+
+    public static Optional<EquipmentLabel> refreshArmor(EquipmentLabel old, ItemTemplate t, ItemInstance item,
+                                                         WeaponCustody live, long epoch, ItemRegistry registry) {
+        if (!EquipmentLabel.matchesArmor(t,item,live,epoch)) return Optional.empty();
+        return merge(old, t, item, registry, old.updateArmor(t,item,live,epoch));
+    }
+
+    private static Optional<EquipmentLabel> merge(EquipmentLabel old, ItemTemplate t, ItemInstance item,
+                                                   ItemRegistry registry, Optional<EquipmentLabel> updated) {
         var target = of(t,item,registry);
         if (old.lore().equals(target.lore())) return updated;
         int count = prefix(old.lore(),t,item.rarity());
