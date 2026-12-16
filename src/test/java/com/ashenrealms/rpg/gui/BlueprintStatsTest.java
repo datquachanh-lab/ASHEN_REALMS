@@ -49,4 +49,35 @@ class BlueprintStatsTest {
         assertTrue(BlacksmithGui.blueprintStats(rare,null).isEmpty());
         assertTrue(BlacksmithGui.blueprintStats(rare,items.requireTemplate("armor_ashen_helmet")).isEmpty());
     }
+
+    @Test void starterCardsKeepClassPricesAndFloorSourcesSeparateFromTier() {
+        var roles = com.ashenrealms.rpg.classes.PlayerClass.values();
+        var plain = PlainTextComponentSerializer.plainText();
+        var starters = new java.util.HashSet<String>();
+        for (var role : roles) {
+            var starter = BlacksmithGui.starter(role,items,recipes).orElseThrow();
+            assertTrue(starters.add(starter.id()));
+            for (var recipe : recipes.getRecipes().values()) {
+                var tpl = items.requireTemplate(recipe.templateId());
+                boolean suggested = recipe.id().equals(starter.id());
+                for (boolean selected : new boolean[]{true,false}) {
+                    var lines = BlacksmithGui.craftPreview(recipe,tpl,items,role,selected,suggested)
+                            .stream().map(plain::serialize).toList();
+                    assertEquals(suggested,lines.getFirst().equals("★ Gợi ý Tầng 1 • " + role.getDisplayName()));
+                    assertEquals(selected,lines.getLast().startsWith("Đã chọn"));
+                    assertTrue(lines.contains("Chi phí: " + recipe.goldCost() + " vàng"));
+                    assertTrue(lines.containsAll(lines(recipe)));
+                    for (var id : List.of(recipe.materialAId(),recipe.materialBId())) {
+                        var material = items.findMaterial(id).orElseThrow();
+                        assertTrue(lines.stream().anyMatch(line -> line.startsWith(
+                                material.displayName() + " (Tầng " + material.floor() + ") ×")));
+                        if (suggested) assertEquals(1,material.floor());
+                    }
+                }
+            }
+        }
+        assertEquals(4,starters.size());
+        assertTrue(BlacksmithGui.starter(null,items,recipes).isEmpty());
+        assertEquals("unknown",BlacksmithGui.materialSource(items,"unknown"));
+    }
 }

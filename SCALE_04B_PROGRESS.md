@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JH · Gợi ý bản vẽ theo lớp trong Lò Rèn
+
+Khi chưa chọn món, bản vẽ vũ khí Tầng 1 phù hợp với lớp phát sáng và có dấu ★ trên bảng chỉ số. Rê lên đe để xem tên và giá gợi ý. Khi chọn món khác, ánh sáng chuyển theo lựa chọn. Gợi ý không tự chọn, không giữ chỗ, không trừ phí. Nhân vật chưa chọn lớp không có gợi ý. Mỗi nguyên liệu ghi tầng theo cấu hình, chưa xác nhận quái nào rơi nguyên liệu.
+
+- [Kết quả](review/scale-04b/jh/result.json) · [Bộ đo](review/scale-04b/jh/GuideProbe.java). Offline 139/139 tập trung, 1.462/1.462 hồi quy.
+- Paper 1.21.4 trên localhost, menu tách riêng. 190 trạng thái gồm 5 trạng thái lớp × 19 lựa chọn × 2 chế độ model. 3.420 lượt kiểm thẻ, đối chiếu mã thao tác, model, cờ phát sáng và nội dung. SQLite và playerdata khớp trước và sau.
+- Chưa kiểm hình ảnh, nhấp chuột hoặc giao dịch qua client ở mốc này. Giá và phần thưởng giữ nguyên. RELEASE HOLD.
+
 ## JG · Vũ khí đầu tiên cho cả bảy tộc và bốn lớp
 
 [28/28 ca SQLite V4](review/scale-04b/jg/result.json) · [Mã kiểm thử](src/test/java/com/ashenrealms/rpg/database/FirstWeaponJourneyTest.java) · 138/138 tập trung · 1.461/1.461 hồi quy, không bỏ qua ca cũ.

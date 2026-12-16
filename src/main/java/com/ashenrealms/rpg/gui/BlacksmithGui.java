@@ -891,22 +891,38 @@ public final class BlacksmithGui {
         return List.copyOf(lines);
     }
 
+    static String materialSource(ItemRegistry registry, String id) {
+        return registry.findMaterial(id)
+                .map(m -> m.displayName() + " (Tầng " + m.floor() + ")").orElse(id);
+    }
+
+    // A recommendation never sets the selected recipe or authorizes spending.
+    static List<Component> craftPreview(CraftingRecipe recipe, ItemTemplate template, ItemRegistry registry,
+                                        PlayerClass role, boolean selected, boolean suggested) {
+        var lines = new ArrayList<>(blueprintLore(recipe, template, equipmentRestriction(template,role),
+                materialSource(registry,recipe.materialAId()),materialSource(registry,recipe.materialBId()),selected));
+        if (suggested && role != null)
+            lines.addFirst(Component.text("★ Gợi ý Tầng 1 • " + role.getDisplayName(),GOLD_ACCENT));
+        return List.copyOf(lines);
+    }
+
     private void renderCraftTab(Inventory inv, SessionState state, boolean forge, PlayerClass role) {
         List<CraftingRecipe> recipes = new ArrayList<>(recipeRegistry.getRecipes().values());
+        var starterId = starter(role,itemRegistry,recipeRegistry).map(CraftingRecipe::id).orElse(null);
         for (int i = 0; i < CONTENT_SLOTS.length && i < recipes.size(); i++) {
             CraftingRecipe r = recipes.get(i);
             ItemTemplate tpl = itemRegistry.findTemplate(r.templateId()).orElse(null);
             Material mat = tpl != null ? PaperAssetResolver.resolveMaterial(tpl.asset(), Material.IRON_SWORD) : Material.IRON_SWORD;
             boolean selected = r.id().equals(state.selectedRecipeId());
-            String matAName = itemRegistry.findMaterial(r.materialAId())
-                    .map(MaterialDefinition::displayName).orElse(r.materialAId());
-            String matBName = itemRegistry.findMaterial(r.materialBId())
-                    .map(MaterialDefinition::displayName).orElse(r.materialBId());
-            inv.setItem(CONTENT_SLOTS[i], ForgeIcon.preview(ForgeIcon.button(mat, forge, r.templateId())
+            boolean suggested = r.id().equals(starterId);
+            var icon = ForgeIcon.preview(ForgeIcon.button(mat, forge, r.templateId())
                     .name(Component.text((tpl != null ? tpl.displayName() : r.templateId()) + " [T1]",
                             selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
-                    .lore(blueprintLore(r, tpl, equipmentRestriction(tpl, role), matAName, matBName, selected))
-                    .persistentString(actionKey, "recipe:" + r.id())));
+                    .lore(craftPreview(r,tpl,itemRegistry,role,selected,suggested))
+                    .persistentString(actionKey, "recipe:" + r.id()));
+            if (selected || (suggested && state.selectedRecipeId() == null))
+                icon.editMeta(meta -> meta.setEnchantmentGlintOverride(true));
+            inv.setItem(CONTENT_SLOTS[i], icon);
         }
         renderCraftAction(inv, state, role);
     }
@@ -980,6 +996,9 @@ public final class BlacksmithGui {
                 else actionLore.add(Component.text("Nhấn sẽ thử rèn theo số dư thực.", NamedTextColor.GRAY));
             }
         } else {
+            starter(role,itemRegistry,recipeRegistry).ifPresent(recipe -> actionLore.add(Component.text(
+                    "★ " + itemRegistry.requireTemplate(recipe.templateId()).displayName()
+                            + " • " + recipe.goldCost() + " vàng",GOLD_ACCENT)));
             actionLore.add(Component.text("Rê chuột lên bản vẽ để xem chi phí.", NamedTextColor.AQUA));
             actionLore.add(Component.text("Chọn một công thức ở trên trước", NamedTextColor.YELLOW));
         }
