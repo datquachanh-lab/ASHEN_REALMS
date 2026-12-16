@@ -89,6 +89,43 @@ public class LayoutProbe {
             }
         }
     }
+    // The Java client places a large chest at ((width-176)/2, (height-222)/2).
+    // Title artwork starts 24 units left and 32 above it. Test every visible subpixel
+    // against that origin, independently of the shader's depth ordering.
+    static void verifyPanel(BufferedImage forge, BufferedImage profile) {
+        verifySlots(forge,4,true);
+        int top=forge.getHeight(),bottom=-1,minAlpha=255;
+        for(int y=0;y<forge.getHeight();y++) for(int x=0;x<forge.getWidth();x++) {
+            int alpha=forge.getRGB(x,y)>>>24;
+            if(alpha>=26) { top=Math.min(y,top);bottom=Math.max(y,bottom); }
+            if(x>=24*4 && x<200*4 && y>=139*4 && y<254*4)
+                minAlpha=Math.min(minAlpha,alpha);
+        }
+        System.out.println("forge min alpha "+minAlpha+" y "+top/4.+".."+bottom/4.);
+        if(minAlpha<255)throw new AssertionError("inventory gap");
+        int count=0;
+        for(int w:new int[]{320,321,427,480,640,853,960,1280,1920})
+            for(int h:new int[]{240,241,255,270,284,285,286,287,300,359,360,480,540,720,1080}) {
+                int origin=(h-222)/2-32;
+                if(origin*4+top<0 || origin*4+bottom>=4*h)
+                    throw new AssertionError("forge clipped at "+w+"x"+h+" y="+
+                            (origin+top/4.)+".."+(origin+bottom/4.));
+                double sx=Math.min(1.54,(w-2.)/224),sy=Math.min(1.54,(h-2.)/156);
+                double dx=w*.5+((w-176)/2-24-w*.5)*sx;
+                double dy=h*.5+(origin+65-h*.5)*sy;
+                if(dx<0 || dy<0 || dx+224*sx>w || dy+156*sy>h)
+                    throw new AssertionError("profile clipped "+w+"x"+h);
+                // Test inside the full 176x222 grey background on an empty profile.
+                for(int i=0;i<176;i++) for(int j=0;j<222;j++){
+                    int px=(int)(4*((w-176)/2+i+.5-dx)/sx);
+                    int py=(int)(4*((h-222)/2+j+.5-dy)/sy);
+                    if((profile.getRGB(px,py)>>>24)<255)throw new AssertionError("profile gap "+px+","+py);
+                }
+                count++;
+            }
+        System.out.println(count+" viewport pairs, visible forge y "+top/4.+".."+bottom/4.);
+    }
+
     public static void main(String[] args)throws Exception {
         LayoutProbe probe;
         try(var archive=new ZipFile(args[0])) {probe=new LayoutProbe(archive);}
@@ -97,6 +134,11 @@ public class LayoutProbe {
             var mask=probe.render(RoyalUi.page(i),i<3?102:156);
             verifySlots(mask,i,args.length>2 && args[2].equals("journal"));
             ImageIO.write(mask,"png",out.resolve("page"+i+".png").toFile());
+        }
+        if(args.length>3 && args[3].equals("panel")) {
+            var forge=probe.render(RoyalUi.forgeTitle(true),264);
+            ImageIO.write(forge,"png",out.resolve("desk.png").toFile());
+            verifyPanel(forge,probe.render(RoyalUi.page(5),156));
         }
         var sheet=new BufferedImage(7*176,520,BufferedImage.TYPE_INT_RGB);
         var g=sheet.createGraphics();

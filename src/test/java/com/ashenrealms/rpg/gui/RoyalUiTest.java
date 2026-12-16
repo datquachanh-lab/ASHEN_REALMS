@@ -4,6 +4,23 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RoyalUiTest {
+    @Test void fitPreservesThePanelProtocolWithoutSubstitutingArchiveHashes() {
+        var a=RoyalUi.archive("fit","panel","journal");
+        var b=RoyalUi.archive(null,"panel","journal");
+        var c=RoyalUi.archive(null,null,"journal");
+        assertEquals(RoyalUi.PANEL_PACK,a.id());
+        assertEquals(a.id(),b.id());
+        assertNotEquals(a.id(),c.id());
+        assertEquals("fit",a.url());
+        assertEquals("panel",b.url());
+        assertEquals("journal",c.url());
+        assertEquals("b54edd98e30e07cf6b7050a2ebc4aa0194b43b73",a.sha1());
+        assertEquals("365cbfeb9e10cae3019990fe5132b2a784a0b547",b.sha1());
+        assertEquals(RoyalUi.JOURNAL_SHA1,c.sha1());
+        assertFalse(RoyalUi.offer(RoyalUi.archive(null,null,null).url(),false,false));
+        assertFalse(RoyalUi.offer(RoyalUi.archive("","https://example.org/p.zip",null).url(),false,false));
+    }
+
     @Test void onlyThePanelPackGetsTheExtendedForgeAndPortrait() {
         var packs=new RoyalUi.Packs<Object>();
         var player=new Object();

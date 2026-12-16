@@ -18,6 +18,7 @@ public final class RoyalUi implements Listener {
 
     public static final UUID JOURNAL_PACK=UUID.fromString("2c54b170-035f-450a-b61f-972cec8ea99f");
     static final UUID PANEL_PACK=UUID.fromString("274a13e0-da33-4c64-a90f-a8a5f8aa91dc");
+    static final String FIT_SHA1="b54edd98e30e07cf6b7050a2ebc4aa0194b43b73";
     static final String PANEL_SHA1="365cbfeb9e10cae3019990fe5132b2a784a0b547";
     static final String JOURNAL_SHA1="af41e5277075ecf6c105fdcd4125456d880c9d30";
     // Disabled by default. A separate server pack or R4 owns delivery if configured.
@@ -31,17 +32,25 @@ public final class RoyalUi implements Listener {
         } catch (IllegalArgumentException badUrl) { return false; }
     }
 
+    // Panel and Fit share the same glyph contract, but not the same archive.
+    record Archive(UUID id, String url, String sha1) {}
+    static Archive archive(String fit, String panel, String journal) {
+        if (fit!=null) return new Archive(PANEL_PACK,fit,FIT_SHA1);
+        if (panel!=null) return new Archive(PANEL_PACK,panel,PANEL_SHA1);
+        return new Archive(JOURNAL_PACK,journal,JOURNAL_SHA1);
+    }
+
     public record Offers(org.bukkit.plugin.java.JavaPlugin plugin) implements Listener {
         @EventHandler public void join(PlayerJoinEvent event) {
             var cfg=plugin.getConfig();
-            boolean panel=cfg.isString("royal-ui.panel-url");
-            String url=cfg.getString(panel?"royal-ui.panel-url":"royal-ui.journal-url","");
-            if (!offer(url,plugin.getServer().getServerResourcePack()!=null,cfg.getBoolean("r4-local.enabled"))) return;
+            var pack=archive(cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
+                    cfg.getString("royal-ui.journal-url"));
+            if (!offer(pack.url(),plugin.getServer().getServerResourcePack()!=null,cfg.getBoolean("r4-local.enabled"))) return;
             Player p=event.getPlayer();
             plugin.getServer().getScheduler().runTask(plugin,()->{
                 if (!p.isOnline() || plugin.getServer().getPlayer(p.getUniqueId())!=p || ready(p)) return;
                 try {
-                    p.addResourcePack(panel?PANEL_PACK:JOURNAL_PACK,url,HexFormat.of().parseHex(panel?PANEL_SHA1:JOURNAL_SHA1),"Ashen Realms • Royal UI",false);
+                    p.addResourcePack(pack.id(),pack.url(),HexFormat.of().parseHex(pack.sha1()),"Ashen Realms • Royal UI",false);
                 } catch (RuntimeException unavailable) {
                     plugin.getLogger().warning("Royal UI unavailable. Keeping basic menus ("+unavailable.getClass().getSimpleName()+")");
                 }

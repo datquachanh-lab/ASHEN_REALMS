@@ -11,11 +11,17 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## HZ · Fit cho cửa sổ thấp
+
+[Ảnh F2 và giới hạn](../../SCALE_04B_PROGRESS.md) · [AshenRoyalFit.zip](AshenRoyalFit.zip). Dùng JDK 21, Python và `python ui/royal/build_panel.py` để tạo Fit từ Journal. Hash SHA-1 thử nghiệm là `b54edd98e30e07cf6b7050a2ebc4aa0194b43b73`. Trong sandbox cùng máy, đặt `royal-ui.fit-url` thành `http://127.0.0.1:25871/AshenRoyalFit.zip` khi đang phục vụ file này. Thứ tự cấu hình là fit-url, panel-url, journal-url. Xóa khóa ưu tiên để trở lại cấu hình cũ. Mỗi URL dùng hash tương ứng, không trộn file. Điều kiện về R4, shader và pack máy chủ của HY vẫn áp dụng.
+
+Chạy LayoutProbe với classpath của plugin HZ và các dependency có sẵn, truyền `AshenRoyalFit.zip output journal panel`. Tham số cuối bật kiểm tra vùng nút, nền túi và biên cho 135 kích thước GUI. Đây là phép kiểm ảnh và tọa độ từ font. Nó không đo tooltip do client dựng sau lớp nền. **Còn lỗi** khi con trỏ đi qua vị trí cũ của kỹ năng trong túi, bảng mô tả vẫn xuất hiện.
+
 ## HY · Panel cho Java 1.21.4
 
 [Ảnh và bằng chứng](../../SCALE_04B_PROGRESS.md) · [AshenRoyalPanel.zip](AshenRoyalPanel.zip)
 
-Dùng plugin HY và một pack tùy chọn. Chạy `python ui/royal/build_panel.py` với JDK 21 để dựng lại từ Journal. Kiểm SHA-1 trùng `365cbfeb9e10cae3019990fe5132b2a784a0b547` trước khi phục vụ. Thử nghiệm cùng máy dùng URL bên dưới với resource-pack trống, require-resource-pack=false và R4 local tắt.
+Dùng plugin HY và một pack tùy chọn. Để dựng lại bản HY từ Journal, dùng script và PanelArt.java tại commit `281b669`. Kiểm SHA-1 trùng `365cbfeb9e10cae3019990fe5132b2a784a0b547` trước khi phục vụ. Thử nghiệm cùng máy dùng URL bên dưới với resource-pack trống, require-resource-pack=false và R4 local tắt.
 
 ```yaml
 royal-ui:

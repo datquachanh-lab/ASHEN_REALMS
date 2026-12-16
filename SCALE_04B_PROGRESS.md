@@ -2,6 +2,19 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HZ · Kiểm tra bảng lớn ở 960 × 480
+
+**PARTIAL · RELEASE HOLD** · [Bằng chứng](review/scale-04b/hz.json) · [Pack Fit](ui/royal/README.md)
+
+| Màn hình | Khung và nội dung | Khi trỏ vào vị trí cũ của ô 2 |
+|---|---|---|
+| Hồ sơ | [Hiện đầy đủ](review/scale-04b/hz-profile.png) | [FAIL · Precise Shot che chỉ số](review/scale-04b/hz-profile-hover.png) |
+| Lò Rèn | [Đủ tiêu đề, ô rèn và viền dưới](review/scale-04b/hz-smith.png) | [FAIL · Precise Shot che hướng dẫn](review/scale-04b/hz-smith-hover.png) |
+
+Ở chiều cao GUI 240, nền HY bắt đầu tại −23 và kết thúc ngoài mép dưới. Fit rút gọn tiêu đề, giữ nguyên các vùng bấm, lót nền và đưa phần nhìn thấy vào khung. Đo tĩnh trên JAR HZ và pack Fit đạt 135 cặp rộng × cao, 70 hồ sơ và 5 mặt nạ menu. Maven offline 26/26 tập trung, 1.386/1.386 hồi quy. Thử thật trên một cửa sổ Minecraft Java 1.21.4 GUI Scale 2, QARanger, Paper 232 localhost. Client nhận đúng từng byte, Paper tắt mã 0. DB nguồn và ba tệp playerdata nguồn giữ nguyên hash, 6 hàng vật phẩm và 25 hàng sổ giao dịch khớp sau tắt. Không rèn, không đổi trang bị.
+
+Lưới đã được che nhưng Minecraft vẫn nhận diện vị trí ô bên dưới. Cần kiểm cả tooltip công thức dài, con trỏ trên các ô có đồ và màn hình E trước khi nghiệm thu. Không che toàn bộ tooltip, không xóa hoặc thay stack thật.
+
 ## HY · Bảng lớn không hiện lưới túi đồ
 
 [Hồ sơ](review/scale-04b/hy-profile.png) · [Lò Rèn](review/scale-04b/hy-smith.png) · [Rune](review/scale-04b/hy-runes.png) · [Phím E](review/scale-04b/hy-inventory.png) · [Hash và đối soát](review/scale-04b/hy.json)
