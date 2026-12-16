@@ -18,6 +18,15 @@ final class ForgeIcon {
             "rune_ruby", "rune_sapphire", "rune_emerald", "rune_topaz", "rune_amethyst",
             "rune_diamond", "coins");
 
+    // Only use the additional archive's exact, known keys on transient smith cards.
+    static NamespacedKey supply(boolean loaded, String id, String model) {
+        if (!loaded || id == null || model == null) return null;
+        if (id.matches("mat_floor_(0[1-9]|1[0-4])") && model.equals("ashen:mat/"+id.substring(4))
+                || id.matches("stone_t[1-7]") && model.equals("ashen:stone/"+id.substring(6)))
+            return NamespacedKey.fromString(model);
+        return null;
+    }
+
     static NamespacedKey model(boolean loaded, String id) {
         return loaded && id!=null && ART.contains(id) ? NamespacedKey.fromString("ashen:smith/"+id) : null;
     }

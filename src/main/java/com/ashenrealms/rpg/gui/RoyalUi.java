@@ -37,6 +37,11 @@ public final class RoyalUi implements Listener {
 
     // Panel and Fit share the same glyph contract, but not the same archive.
     record Archive(UUID id, String url, String sha1) {}
+    static final UUID FOUNDRY_PACK=UUID.fromString("b2252c63-0c3e-45a9-b808-6384d15c243b");
+    static Archive foundry(String url, Archive fallback) {
+        return url == null || url.isBlank() ? fallback :
+                new Archive(FOUNDRY_PACK,url,"96ddbcc27c53323862be476318cc2402d3f41e7b");
+    }
     static final String SENTINEL_SHA1 = "3710097ef7e63ca778a5396db641de79de9e954c";
     static Archive sentinel(String url, Archive fallback) {
         return url == null || url.isBlank() ? fallback : new Archive(COMPACT_PACK,url,SENTINEL_SHA1);
@@ -64,8 +69,8 @@ public final class RoyalUi implements Listener {
     public record Offers(org.bukkit.plugin.java.JavaPlugin plugin) implements Listener {
         @EventHandler public void join(PlayerJoinEvent event) {
             var cfg=plugin.getConfig();
-            var pack=sentinel(cfg.getString("royal-ui.sentinel-url"),atelier(cfg.getString("royal-ui.atelier-url"),archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
-                    cfg.getString("royal-ui.journal-url"))));
+            var pack=foundry(cfg.getString("royal-ui.foundry-url"),sentinel(cfg.getString("royal-ui.sentinel-url"),atelier(cfg.getString("royal-ui.atelier-url"),archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
+                    cfg.getString("royal-ui.journal-url")))));
             if (!offer(pack.url(),plugin.getServer().getServerResourcePack()!=null,cfg.getBoolean("r4-local.enabled"))) return;
             Player p=event.getPlayer();
             plugin.getServer().getScheduler().runTask(plugin,()->{
@@ -84,13 +89,14 @@ public final class RoyalUi implements Listener {
         private final Map<P,Set<UUID>> sessions = new IdentityHashMap<>();
         boolean ready(P p) { return sessions.containsKey(p); }
         boolean forge(P p) { return sessions.getOrDefault(p,Set.of()).contains(FORGE_PACK) || journal(p); }
-        boolean compact(P p) { return sessions.getOrDefault(p,Set.of()).contains(COMPACT_PACK); }
+        boolean foundry(P p) { return sessions.getOrDefault(p,Set.of()).contains(FOUNDRY_PACK); }
+        boolean compact(P p) { return foundry(p) || sessions.getOrDefault(p,Set.of()).contains(COMPACT_PACK); }
         boolean panel(P p) { return compact(p) || sessions.getOrDefault(p,Set.of()).contains(PANEL_PACK); }
         boolean journal(P p) { return panel(p) || sessions.getOrDefault(p,Set.of()).contains(JOURNAL_PACK); }
         void reset(P p) { sessions.remove(p); }
 
         boolean update(P p, UUID id, PlayerResourcePackStatusEvent.Status status, boolean online) {
-            if (!PACK.equals(id) && !FORGE_PACK.equals(id) && !JOURNAL_PACK.equals(id) && !PANEL_PACK.equals(id) && !COMPACT_PACK.equals(id)) return false;
+            if (!PACK.equals(id) && !FORGE_PACK.equals(id) && !JOURNAL_PACK.equals(id) && !PANEL_PACK.equals(id) && !COMPACT_PACK.equals(id) && !FOUNDRY_PACK.equals(id)) return false;
             if (online && status==PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED) {
                 sessions.computeIfAbsent(p,k->new HashSet<>()).add(id);
                 return false;
@@ -107,12 +113,13 @@ public final class RoyalUi implements Listener {
         boolean journal=loaded.journal(p);
         boolean panel=loaded.panel(p);
         boolean compact=loaded.compact(p);
+        boolean foundry=loaded.foundry(p);
         if (!loaded.update(p,e.getID(),e.getStatus(),p.isOnline()) || !p.isOnline()) return;
         // An open title and its custom items belong to the previous client pack.
         if (p.getOpenInventory().getTopInventory().getHolder() instanceof AshenGuiHolder menu
                 && (!ready(p) || (compact && !loaded.compact(p) && menu.getGuiType()==AshenGuiHolder.GuiType.PROFILE)
                 || (panel && !loaded.panel(p)) || (journal!=loaded.journal(p) && menu.getGuiType()==AshenGuiHolder.GuiType.SKILLS)
-                || (menu.getGuiType()==AshenGuiHolder.GuiType.BLACKSMITH && !loaded.forge(p)))) {
+                || (menu.getGuiType()==AshenGuiHolder.GuiType.BLACKSMITH && (!loaded.forge(p) || (foundry && !loaded.foundry(p)))))) {
             p.closeInventory();
         }
     }
@@ -122,6 +129,7 @@ public final class RoyalUi implements Listener {
     static boolean compact(Player p) { return loaded.compact(p); }
     static boolean panel(Player p) { return loaded.panel(p); }
     static int bookSlot(Player p) { return loaded.journal(p) ? 4 : 13; }
+    static boolean foundry(Player p) { return loaded.foundry(p); }
     static boolean forge(Player p) { return loaded.forge(p); }
 
     private final StringBuilder text = new StringBuilder();

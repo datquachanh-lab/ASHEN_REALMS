@@ -71,6 +71,8 @@ public final class BlacksmithGui {
 
     public static final int INVENTORY_SIZE = 54;
     public static final int ACTION_SLOT = 40;
+    static final int FIRST_PREVIEW = 38;
+    static final int SECOND_PREVIEW = 42;
     public static final TextColor HEADER_HEX = TextColor.color(0x49352D);
     public static final TextColor GOLD_ACCENT = EquipmentLabel.GOLD;
 
@@ -854,14 +856,14 @@ public final class BlacksmithGui {
 
         switch (state.activeTab()) {
             case CRAFT_T1 -> {
-                renderCraftTab(inv, player.getUniqueId(), state, forge, characterManager.getCached(player.getUniqueId())
+                renderCraftTab(inv, player.getUniqueId(), state, forge, forge && RoyalUi.foundry(player), characterManager.getCached(player.getUniqueId())
                         .map(CharacterData::getPlayerClass).orElse(null));
                 requestPrice(player, inv, state);
             }
             case TIER_UPGRADE -> renderUpgradeTab(inv, player.getUniqueId(), state, forge);
             case REPAIR -> renderRepairTab(inv, player.getUniqueId(), state, forge);
             case RUNE_INFUSION -> renderRuneTab(inv, player.getUniqueId(), state, forge);
-            case STONE_FUSION -> renderFusionTab(inv, state);
+            case STONE_FUSION -> renderFusionTab(inv, state, forge && RoyalUi.foundry(player));
             case STAT_PREVIEW -> renderStatPreviewTab(inv, player.getUniqueId(), state, forge);
         }
     }
@@ -917,7 +919,7 @@ public final class BlacksmithGui {
         return icon;
     }
 
-    private void renderCraftTab(Inventory inv, UUID uuid, SessionState state, boolean forge, PlayerClass role) {
+    private void renderCraftTab(Inventory inv, UUID uuid, SessionState state, boolean forge, boolean foundry, PlayerClass role) {
         List<CraftingRecipe> recipes = new ArrayList<>(recipeRegistry.getRecipes().values());
         var starterId = starter(role,itemRegistry,recipeRegistry).map(CraftingRecipe::id).orElse(null);
         for (int i = 0; i < CONTENT_SLOTS.length && i < recipes.size(); i++) {
@@ -935,7 +937,7 @@ public final class BlacksmithGui {
                 icon.editMeta(meta -> meta.setEnchantmentGlintOverride(true));
             inv.setItem(CONTENT_SLOTS[i], decorate(icon, uuid, state.generation, r.templateId(), Tier.T1));
         }
-        renderCraftAction(inv, state, role);
+        renderCraftAction(inv, state, role, foundry);
     }
 
     private void requestPrice(Player player, Inventory inv, SessionState state) {
@@ -961,7 +963,7 @@ public final class BlacksmithGui {
                             return;
                         }
                         characterManager.getCached(id).filter(c -> c.generation() == life)
-                                .ifPresent(c -> renderCraftAction(top,state,c.getPlayerClass()));
+                                .ifPresent(c -> renderCraftAction(top,state,c.getPlayerClass(),top.getHolder() instanceof AshenGuiHolder gui && gui.styled() && RoyalUi.foundry(player)));
                     });
                 });
     }
@@ -986,7 +988,19 @@ public final class BlacksmithGui {
                 available < price ? NamedTextColor.YELLOW : NamedTextColor.GREEN);
     }
 
-    private void renderCraftAction(Inventory inv, SessionState state, PlayerClass role) {
+    private void showIngredient(Inventory inv, int slot, String id, long cost, Long held, boolean foundry) {
+        itemRegistry.findMaterial(id).ifPresent(mat -> {
+            var icon = ItemBuilder.of(PaperAssetResolver.resolveMaterial(mat.asset(),Material.IRON_NUGGET))
+                    .icon(ForgeIcon.supply(foundry,id,mat.asset().modelKey()))
+                    .name(Component.text(mat.displayName()+" ×"+cost,GOLD_ACCENT))
+                    .lore(List.of(held == null ? Component.text("Cần "+cost,NamedTextColor.GRAY)
+                                    : balanceLine("Trong ví",held,cost),
+                            Component.text("Nguyên liệu • Tầng "+mat.floor(),NamedTextColor.GRAY)));
+            inv.setItem(slot,ForgeIcon.preview(icon));
+        });
+    }
+
+    private void renderCraftAction(Inventory inv, SessionState state, PlayerClass role, boolean foundry) {
         List<Component> actionLore = new ArrayList<>();
         if (state.selectedRecipeId() != null) {
             CraftingRecipe sel = recipeRegistry.getRecipes().get(state.selectedRecipeId());
@@ -1001,6 +1015,10 @@ public final class BlacksmithGui {
                 var second = itemRegistry.findMaterial(sel.materialBId()).map(MaterialDefinition::displayName).orElse(sel.materialBId());
                 actionLore.addAll(priceLines(sel,first,second,state));
                 var balance = state.balances;
+                showIngredient(inv,FIRST_PREVIEW,sel.materialAId(),sel.materialAAmount(),
+                        balance==null ? null : balance.first(),foundry);
+                showIngredient(inv,SECOND_PREVIEW,sel.materialBId(),sel.materialBAmount(),
+                        balance==null ? null : balance.second(),foundry);
                 if (balance != null && balance.gold() >= sel.goldCost()
                         && balance.first() >= sel.materialAAmount() && balance.second() >= sel.materialBAmount())
                     actionLore.add(Component.text("Nhấn để rèn một lần.", NamedTextColor.GREEN));
@@ -1184,12 +1202,19 @@ public final class BlacksmithGui {
                 .orElse(Material.AMETHYST_SHARD);
     }
 
-    private void renderFusionTab(Inventory inv, SessionState state) {
+    private ItemBuilder stoneCard(Tier tier, boolean foundry) {
+        var icon=ItemBuilder.of(fusionIcon(itemRegistry,tier));
+        itemRegistry.findStone(tier).ifPresent(stone ->
+                icon.icon(ForgeIcon.supply(foundry,stone.id(),stone.asset().modelKey())));
+        return icon;
+    }
+
+    private void renderFusionTab(Inventory inv, SessionState state, boolean foundry) {
         Tier[] tiers = {Tier.T1, Tier.T2, Tier.T3, Tier.T4, Tier.T5, Tier.T6};
         for (int i = 0; i < tiers.length; i++) {
             Tier t = tiers[i];
             boolean selected = t == state.selectedFusionSourceTier();
-            inv.setItem(CONTENT_SLOTS[i], ItemBuilder.of(fusionIcon(itemRegistry, t))
+            inv.setItem(CONTENT_SLOTS[i], stoneCard(t,foundry)
                     .name(Component.text("5x " + t.name() + " -> 1x " + t.next().orElse(Tier.T7).name(),
                             selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
                     .lore(List.of(Component.text(selected ? ">> Đang chọn <<" : "Nhấn để chọn",
@@ -1200,6 +1225,12 @@ public final class BlacksmithGui {
         }
         List<Component> lore = new ArrayList<>();
         Tier src = state.selectedFusionSourceTier();
+        src.next().ifPresent(dest -> {
+            inv.setItem(FIRST_PREVIEW,ForgeIcon.preview(stoneCard(src,foundry)
+                    .name(Component.text("Cần 5 đá "+src.name(),GOLD_ACCENT))));
+            inv.setItem(SECOND_PREVIEW,ForgeIcon.preview(stoneCard(dest,foundry)
+                    .name(Component.text("Nhận 1 đá "+dest.name(),NamedTextColor.GREEN))));
+        });
         lore.add(Component.text("Dung hợp: 5x " + src.name() + " -> 1x " + src.next().orElse(Tier.T7).name(), NamedTextColor.AQUA));
         lore.add(Component.text("Chi phí: " + enhancementConfig.getStoneFusion().goldCost() + " vàng", NamedTextColor.GOLD));
         if (state.feedback() != null) {

@@ -6,6 +6,12 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KR · M3 · Nguyên liệu và đá trong Lò Rèn
+
+[Ảnh duyệt](ui/royal/smith_supplies.png) · [Hướng dẫn](review/scale-04b/kr/README.md) · [Đối chiếu JAR và pack](review/scale-04b/kr/archive.json) · [Kiểm thử](review/scale-04b/kr/tests.json)
+
+Foundry bổ sung 14 hình nguyên liệu và 7 hình đá. Hai ô xem cho chế tạo và ghép đá, không thay đổi công thức. 18 công thức hiện dùng 11 nguyên liệu. 184/184 tập trung, 1.491/1.491 hồi quy offline. Không khởi động sandbox hay client. Chưa kiểm render hoặc tương tác trong game. RC-19B mở. RELEASE HOLD.
+
 ## KQ · M3 · Đối chiếu JAR và ba pack
 
 [Kiểm chứng](review/scale-04b/kq/README.md) · [Kết quả tĩnh](review/scale-04b/kq/verification.json) · [Đăng nhập lại](review/scale-04b/kq/rejoin.json)
