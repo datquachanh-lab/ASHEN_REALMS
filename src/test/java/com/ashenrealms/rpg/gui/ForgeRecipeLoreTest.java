@@ -9,6 +9,27 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ForgeRecipeLoreTest {
+    @Test void guideIsOptInAndPreservesOlderPacks() {
+        var current = RoyalUi.archive("guide", "fit", null, null);
+        assertEquals("guide", current.url());
+        assertEquals("a793ae15ce4aa772b82e9f1f4a52a09e4eea9a33", current.sha1());
+        assertEquals(RoyalUi.archive("fit", null, null), RoyalUi.archive(null, "fit", null, null));
+    }
+
+    @Test void emptyLoadoutNeverPointsToEmptySlots() {
+        for (boolean rune : List.of(true, false)) {
+            var hint = String.join(" ", BlacksmithGui.selectionHint(true, rune));
+            assertTrue(hint.contains("/ashen equip"));
+            assertFalse(hint.contains("ở trên"));
+        }
+    }
+
+    @Test void runeGuidanceRequiresAnItemFirst() {
+        assertEquals(List.of("Chọn trang bị ở trên.", "Chọn rune nếu còn ô trống."),
+                BlacksmithGui.selectionHint(false, true));
+        assertEquals(List.of("Chọn trang bị ở trên."), BlacksmithGui.selectionHint(false, false));
+    }
+
     private static List<String> lines(boolean selected, long cost) {
         var recipe = new CraftingRecipe("forge_test", "internal_id", Tier.T1, Rarity.COMMON,
                 "mat_a", 4, "mat_b", 2, cost);

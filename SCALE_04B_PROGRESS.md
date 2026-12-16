@@ -2,6 +2,24 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## ID · Hướng dẫn khi chưa trang bị
+
+**Đạt phần hiển thị trên QARanger · RELEASE HOLD** · [Guide](ui/royal/README.md) · [Màn hình Rèn](review/scale-04b/id-craft.png) · [Hướng dẫn trang bị](review/scale-04b/id-help.png)
+
+[IC](review/scale-04b/ic.json) dùng lại đúng JAR IB. Nâng và Sửa yêu cầu chọn món từ lưới trống. Hướng dẫn chọn bản vẽ vẫn xuất hiện ở thẻ Chỉ số. [ID](review/scale-04b/id.json) dùng bảng hướng dẫn chung, chỉ cách mặc giáp và cầm vũ khí RPG trước khi gõ `/ashen equip`. Tờ giấy trong lưới là biểu tượng hướng dẫn, không có mã giao dịch.
+
+| Thẻ | Trước | Sau |
+|---|---|---|
+| Nâng | [Fit](review/scale-04b/ic-upgrade.png) | [Guide](review/scale-04b/id-upgrade.png) |
+| Sửa | [Fit](review/scale-04b/ic-repair.png) | [Guide](review/scale-04b/id-repair.png) |
+| Rune | [Fit](review/scale-04b/ic-rune.png) | [Guide](review/scale-04b/id-rune.png) |
+| Ghép | [Fit](review/scale-04b/ic-fusion.png) | [Guide](review/scale-04b/id-fusion.png) |
+| Chỉ số | [Fit](review/scale-04b/ic-stats.png) | [Guide](review/scale-04b/id-stats.png) |
+
+- ID đạt 102/102 ca tập trung và 1.399/1.399 hồi quy, không bỏ qua. Đã so khớp 480 class. Kiểm tĩnh 135 cặp kích thước, 70 hồ sơ, 5 mặt nạ và 14 tên dài.
+- Hai phiên Paper localhost độc lập, Minecraft 1.21.4, 960 × 501, GUI scale 2. Client nhận đúng từng byte pack. Sau mỗi phiên, Paper dừng mã 0. SQLite kiểm tra toàn vẹn đạt. QARanger vẫn có 150 vàng. So sánh toàn bảng với bản gốc khớp cả 6 vật phẩm, 25 giao dịch, 6 hàng số dư nguyên liệu và 5 hàng trang bị.
+- Chỉ chuyển thẻ và rê chuột. Không nhấn xác nhận, không thử giao dịch hoặc nhân vật đang mặc đồ trong lượt này. Không xác nhận lại màn hình E trên ID. Tooltip vật phẩm thật ở vùng che và các shader khác vẫn cần kiểm tra.
+
 ## IB · Bản vẽ Lò rèn
 
 **Đạt trong mẫu Greatsword T1 · RELEASE HOLD** · [Kết quả và SHA](review/scale-04b/ib.json)

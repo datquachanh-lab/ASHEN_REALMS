@@ -11,13 +11,19 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## ID · Sổ tay chung cho sáu thẻ
+
+[Tải Guide](AshenRoyalGuide.zip) · [Ảnh chụp trên Paper](../../SCALE_04B_PROGRESS.md). Dựng bằng JDK 21 và Python với `python ui/royal/build_panel.py` từ Journal. SHA-1 `a793ae15ce4aa772b82e9f1f4a52a09e4eea9a33`. Chỉ tám ảnh desk4–11 khác Fit.
+
+Trong sandbox cùng máy, phục vụ đúng tệp này rồi đặt `royal-ui.guide-url` thành `http://127.0.0.1:25871/AshenRoyalGuide.zip`. Guide ưu tiên trước Fit, Panel và Journal. Bỏ khóa guide-url để dùng lại lựa chọn trước. Không trộn SHA-1 giữa các bản. Các giới hạn của Fit vẫn áp dụng. Cấu hình mặc định không tự gửi pack.
+
 ## IA · Mô tả biểu tượng tạm
 
 Dùng lại AshenRoyalFit.zip với AshenRPG mới. Khi bảng Fit đang che túi, PaperSkills đặt HIDE_TOOLTIP lên biểu tượng kỹ năng tạm khớp binding sau refresh. Khi đóng, chỉ gỡ cờ đã đặt nếu biểu tượng còn khớp. Không phục hồi từ bản sao vật phẩm. Không sửa tooltip vật phẩm thật hoặc bản vẽ. Không cần plugin ngoài. Khi thiếu pack, giữ giao diện dự phòng.
 
 ## HZ · Fit cho cửa sổ thấp
 
-[Ảnh F2 và giới hạn](../../SCALE_04B_PROGRESS.md) · [AshenRoyalFit.zip](AshenRoyalFit.zip). Dùng JDK 21, Python và `python ui/royal/build_panel.py` để tạo Fit từ Journal. Hash SHA-1 thử nghiệm là `b54edd98e30e07cf6b7050a2ebc4aa0194b43b73`. Trong sandbox cùng máy, đặt `royal-ui.fit-url` thành `http://127.0.0.1:25871/AshenRoyalFit.zip` khi đang phục vụ file này. Thứ tự cấu hình là fit-url, panel-url, journal-url. Xóa khóa ưu tiên để trở lại cấu hình cũ. Mỗi URL dùng hash tương ứng, không trộn file. Điều kiện về R4, shader và pack máy chủ của HY vẫn áp dụng.
+[Ảnh F2 và giới hạn](../../SCALE_04B_PROGRESS.md) · [AshenRoyalFit.zip](AshenRoyalFit.zip). Bản Fit lưu tại commit 5644abb cùng mã dựng tương ứng. Hash SHA-1 thử nghiệm là `b54edd98e30e07cf6b7050a2ebc4aa0194b43b73`. Trong sandbox cùng máy, đặt `royal-ui.fit-url` thành `http://127.0.0.1:25871/AshenRoyalFit.zip` khi đang phục vụ file này. Thứ tự cấu hình là fit-url, panel-url, journal-url. Xóa khóa ưu tiên để trở lại cấu hình cũ. Mỗi URL dùng hash tương ứng, không trộn file. Điều kiện về R4, shader và pack máy chủ của HY vẫn áp dụng.
 
 Chạy LayoutProbe với classpath của plugin HZ và các dependency có sẵn, truyền `AshenRoyalFit.zip output journal panel`. Tham số cuối bật kiểm tra vùng nút, nền túi và biên cho 135 kích thước GUI. Đây là phép kiểm ảnh và tọa độ từ font. Nó không đo tooltip do client dựng sau lớp nền. **Còn lỗi** khi con trỏ đi qua vị trí cũ của kỹ năng trong túi, bảng mô tả vẫn xuất hiện.
 

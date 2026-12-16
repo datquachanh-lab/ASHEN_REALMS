@@ -18,6 +18,7 @@ public final class RoyalUi implements Listener {
 
     public static final UUID JOURNAL_PACK=UUID.fromString("2c54b170-035f-450a-b61f-972cec8ea99f");
     static final UUID PANEL_PACK=UUID.fromString("274a13e0-da33-4c64-a90f-a8a5f8aa91dc");
+    static final String GUIDE_SHA1="a793ae15ce4aa772b82e9f1f4a52a09e4eea9a33";
     static final String FIT_SHA1="b54edd98e30e07cf6b7050a2ebc4aa0194b43b73";
     static final String PANEL_SHA1="365cbfeb9e10cae3019990fe5132b2a784a0b547";
     static final String JOURNAL_SHA1="af41e5277075ecf6c105fdcd4125456d880c9d30";
@@ -34,6 +35,10 @@ public final class RoyalUi implements Listener {
 
     // Panel and Fit share the same glyph contract, but not the same archive.
     record Archive(UUID id, String url, String sha1) {}
+    static Archive archive(String guide, String fit, String panel, String journal) {
+        return guide == null ? archive(fit, panel, journal) : new Archive(PANEL_PACK, guide, GUIDE_SHA1);
+    }
+
     static Archive archive(String fit, String panel, String journal) {
         if (fit!=null) return new Archive(PANEL_PACK,fit,FIT_SHA1);
         if (panel!=null) return new Archive(PANEL_PACK,panel,PANEL_SHA1);
@@ -43,7 +48,7 @@ public final class RoyalUi implements Listener {
     public record Offers(org.bukkit.plugin.java.JavaPlugin plugin) implements Listener {
         @EventHandler public void join(PlayerJoinEvent event) {
             var cfg=plugin.getConfig();
-            var pack=archive(cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
+            var pack=archive(cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
                     cfg.getString("royal-ui.journal-url"));
             if (!offer(pack.url(),plugin.getServer().getServerResourcePack()!=null,cfg.getBoolean("r4-local.enabled"))) return;
             Player p=event.getPlayer();

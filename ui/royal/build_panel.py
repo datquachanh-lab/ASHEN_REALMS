@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
     font['providers'].append(dict(type='bitmap',file='ashen:font/'+name,height=42,ascent=45-138-i//4*42,chars=[chr(0xeb00+i)]))
 data['assets/ashen/font/royal.json']=json.dumps(font,separators=(',',':')).encode()
 data['assets/minecraft/shaders/core/rendertype_text.vsh']=(d/'panel.vsh').read_bytes().replace(b'\r\n',b'\n')
-out=d/'AshenRoyalFit.zip'
+out=d/'AshenRoyalGuide.zip'
 with zipfile.ZipFile(out,'w') as z:
  for k,v in sorted(data.items()):z.writestr(zipfile.ZipInfo(k),v,compress_type=zipfile.ZIP_DEFLATED)
 print(hashlib.sha1(out.read_bytes()).hexdigest())

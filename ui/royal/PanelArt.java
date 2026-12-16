@@ -32,8 +32,8 @@ class PanelArt extends ForgeArt {
         }
         plate("",262);
         banner(112,151,170,"SỔ TAY THỢ RÈN");
-        String[] labels={"Chọn bản vẽ","Đối chiếu chi phí","Xác nhận"};
-        String[] hints={"Xem yêu cầu lớp","Kiểm tra nguyên liệu","Bấm ô thao tác"};
+        String[] labels={"Chọn thẻ","Xem chi tiết","Thao tác"};
+        String[] hints={"Hàng trên cùng","Rê vào biểu tượng","Đọc kỹ trước khi bấm"};
         for(int i=0;i<3;i++){
             int x=55+57*i;
             box(x-27,169,54,54,0xffe5b6,0x9c6439);
@@ -42,7 +42,7 @@ class PanelArt extends ForgeArt {
             txt(labels[i],x,204,6,ink,true,49);
             txt(hints[i],x,214,5,ink,true,49);
         }
-        txt("Rê chuột lên biểu tượng để xem chi tiết",112,240,6,ink,true,162);
+        txt("Hãy trang bị món đồ trước khi nâng, sửa hoặc khảm.",112,240,6,ink,true,162);
         // Fill any antialiasing pinholes inside the vanilla container only.
         g.setComposite(java.awt.AlphaComposite.DstOver);
         g.setColor(new java.awt.Color(0xf6d9ae));

@@ -862,14 +862,14 @@ public final class BlacksmithGui {
         ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
         List<Component> lore = new ArrayList<>();
         if (selected != null) {
-            lore.add(Component.text("Current Tier: " + selected.tier().name(), NamedTextColor.AQUA));
+            lore.add(Component.text("Bậc hiện tại: " + selected.tier().name(), NamedTextColor.AQUA));
             if (selected.tier() == Tier.T7) {
-                lore.add(Component.text("Next Tier: MAX TIER", NamedTextColor.GOLD));
+                lore.add(Component.text("Đã đạt bậc tối đa", NamedTextColor.GOLD));
             } else {
                 enhancementConfig.findUpgradeRule(selected.tier()).ifPresent(rule -> {
-                    lore.add(Component.text("Next Tier: " + rule.toTier().name(), NamedTextColor.GREEN));
-                    lore.add(Component.text("Stone: " + rule.stoneTier().name() + " x" + rule.stoneCost(), NamedTextColor.GRAY));
-                    lore.add(Component.text("Gold: " + rule.goldCost(), NamedTextColor.GOLD));
+                    lore.add(Component.text("Bậc tiếp theo: " + rule.toTier().name(), NamedTextColor.GREEN));
+                    lore.add(Component.text("Đá " + rule.stoneTier().name() + " ×" + rule.stoneCost(), NamedTextColor.GRAY));
+                    lore.add(Component.text("Chi phí: " + rule.goldCost() + " vàng", NamedTextColor.GOLD));
                     lore.add(Component.text("Tỉ lệ cơ bản: " + SmithFeedback.percent(rule.successRate()), NamedTextColor.YELLOW));
                     if (rule.successRate() < 1) {
                         lore.add(Component.text("Thất bại vẫn tốn phí và đá.", NamedTextColor.RED));
@@ -879,13 +879,13 @@ public final class BlacksmithGui {
                 });
             }
         } else {
-            lore.add(Component.text("Chọn trang bị ở trên", NamedTextColor.GRAY));
+            selectionHint(uuid, false).forEach(s -> lore.add(Component.text(s, NamedTextColor.GRAY)));
         }
         if (state.feedback() != null) {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
         }
         inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.SMITHING_TABLE)
-                .name(Component.text("Nâng Cấp Tier", GOLD_ACCENT, TextDecoration.BOLD))
+                .name(Component.text("Nâng bậc trang bị", GOLD_ACCENT, TextDecoration.BOLD))
                 .lore(lore)
                 .hideFlags()
                 .build());
@@ -899,9 +899,9 @@ public final class BlacksmithGui {
             int missing = selected.durability().max() - selected.durability().current();
             long cost = enhancementConfig.getRepair().calculateCost(missing);
             lore.add(Component.text("Độ bền: " + selected.durability().current() + "/" + selected.durability().max(), NamedTextColor.AQUA));
-            lore.add(Component.text(missing == 0 ? "Độ bền đã đầy." : "Chi phí sửa: " + cost + " Gold", NamedTextColor.GOLD));
+            lore.add(Component.text(missing == 0 ? "Độ bền đã đầy." : "Chi phí sửa: " + cost + " vàng", NamedTextColor.GOLD));
         } else {
-            lore.add(Component.text("Chọn trang bị ở trên", NamedTextColor.GRAY));
+            selectionHint(uuid, false).forEach(s -> lore.add(Component.text(s, NamedTextColor.GRAY)));
         }
         if (state.feedback() != null) {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
@@ -936,7 +936,7 @@ public final class BlacksmithGui {
         ItemInstance selectedItem = resolveSelectedEquippedItem(uuid, state);
         if (selectedItem != null) {
             if (selectedItem.sockets().brokenSockets() > 0) {
-                lore.add(Component.text("Hành động: Sửa Broken Socket (" + enhancementConfig.getRuneInfusion().repairBrokenSocketGoldCost() + "g)", NamedTextColor.RED));
+                lore.add(Component.text("Sửa ô rune hỏng (" + enhancementConfig.getRuneInfusion().repairBrokenSocketGoldCost() + "g)", NamedTextColor.RED));
             } else if (selectedItem.sockets().freeSockets() <= 0) {
                 lore.add(Component.text(canUnlock(selectedItem)
                         ? "Mở ô Rune (" + enhancementConfig.getRuneInfusion().unlockSocketGoldCost() + "g)"
@@ -953,13 +953,13 @@ public final class BlacksmithGui {
                             : "Thất bại vẫn tốn phí, ô Rune còn nguyên.", NamedTextColor.RED));
             }
         } else {
-            lore.add(Component.text("Chọn trang bị trước, rồi chọn Rune nếu có ô trống.", NamedTextColor.GRAY));
+            selectionHint(uuid, true).forEach(s -> lore.add(Component.text(s, NamedTextColor.GRAY)));
         }
         if (state.feedback() != null) {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
         }
         inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.ENCHANTING_TABLE)
-                .name(Component.text("Mở / Khảm / Sửa Socket", GOLD_ACCENT, TextDecoration.BOLD))
+                .name(Component.text("Mở, khảm hoặc sửa ô rune", GOLD_ACCENT, TextDecoration.BOLD))
                 .lore(lore)
                 .hideFlags()
                 .build());
@@ -982,7 +982,7 @@ public final class BlacksmithGui {
         List<Component> lore = new ArrayList<>();
         Tier src = state.selectedFusionSourceTier();
         lore.add(Component.text("Dung hợp: 5x " + src.name() + " -> 1x " + src.next().orElse(Tier.T7).name(), NamedTextColor.AQUA));
-        lore.add(Component.text("Chi phí: " + enhancementConfig.getStoneFusion().goldCost() + " Gold", NamedTextColor.GOLD));
+        lore.add(Component.text("Chi phí: " + enhancementConfig.getStoneFusion().goldCost() + " vàng", NamedTextColor.GOLD));
         if (state.feedback() != null) {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
         }
@@ -995,7 +995,7 @@ public final class BlacksmithGui {
 
     private List<String> previewLines(UUID uuid, SessionState state) {
         ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
-        if (selected == null) return List.of("Chọn trang bị để xem trước chỉ số.");
+        if (selected == null) return selectionHint(uuid, false);
         return compareTier(characterManager.getCached(uuid).orElse(null), selected, equipmentManager, statManager);
     }
 
@@ -1036,7 +1036,7 @@ public final class BlacksmithGui {
         renderEquippedItems(inv, uuid, state, forge);
         List<Component> lore = new ArrayList<>();
         for (String line : previewLines(uuid, state)) lore.add(Component.text(line, NamedTextColor.AQUA));
-        lore.add(Component.text("Nhấn để đọc trong chat", NamedTextColor.GRAY));
+        if (resolveSelectedEquippedItem(uuid, state) != null) lore.add(Component.text("Nhấn để đọc trong chat", NamedTextColor.GRAY));
         inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.SPYGLASS)
                 .name(Component.text("Xem trước chỉ số", GOLD_ACCENT, TextDecoration.BOLD))
                 .lore(lore)
@@ -1044,9 +1044,29 @@ public final class BlacksmithGui {
                 .build());
     }
 
+    static List<String> selectionHint(boolean empty, boolean rune) {
+        if (empty) return List.of("Chưa có trang bị RPG đang dùng.",
+                "Giáp RPG: mặc vào đúng ô.",
+                "Vũ khí RPG: cầm rồi gõ /ashen equip.");
+        return rune ? List.of("Chọn trang bị ở trên.", "Chọn rune nếu còn ô trống.")
+                : List.of("Chọn trang bị ở trên.");
+    }
+
+    private List<String> selectionHint(UUID uuid, boolean rune) {
+        return selectionHint(equipmentManager.getLoadout(uuid).isEmpty(), rune);
+    }
+
     private void renderEquippedItems(Inventory inv, UUID uuid, SessionState state, boolean forge) {
         Map<EquipmentSlot, ItemInstance> slots = equipmentManager.getLoadout(uuid).slots();
         ItemInstance chosen = state.resolve(uuid, slots);
+        if (slots.isEmpty()) {
+            inv.setItem(13, ItemBuilder.of(Material.PAPER)
+                    .name(Component.text("Hướng dẫn trang bị", GOLD_ACCENT))
+                    .lore(selectionHint(true, false).stream()
+                            .map(s -> (Component) Component.text(s, NamedTextColor.WHITE)).toList())
+                    .hideFlags().build());
+            return;
+        }
         int idx = 0;
         for (Map.Entry<EquipmentSlot, ItemInstance> entry : slots.entrySet()) {
             if (idx >= 7) {
