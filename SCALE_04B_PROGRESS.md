@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JL · M3 · Từ chối sửa trang bị còn nguyên độ bền
+
+[Đối chiếu RC-08](review/scale-04b/jl.json) · PASS hành vi Paper, chưa kiểm trực quan. QARanger đăng nhập bản sao IL bằng giao thức 769, từ chối pack, mở Lò Rèn. Chọn Sửa chữa ở ô 2, mũ Sentinel T1 ở ô 10, xác nhận một lần ở ô 40 sau khi kiểm đúng 120/120. Server trả “Độ bền đã đầy.” Không chuyển yêu cầu đến dịch vụ sửa chữa.
+
+Vàng 50 → 50. Đối chiếu toàn bộ 26 giao dịch, 7 instance, liên kết trang bị, số dư nguyên liệu, pity, đời nhân vật và lịch sử migration không đổi. Inventory NBT chỉ khác lore mũ ô 103, từ nhãn slot cũ sang mô tả chi tiết VIT +3 và DEF +5. Owner, generation 1, revision 0 và instance giữ nguyên. SQLite quick_check đạt, Paper thoát 0. Chưa chứng minh nhánh sửa thành công RC-07.
+
 ## M2.1 và M2.2 · Đối chiếu cuối trên SQLite V4
 
 [Báo cáo và dữ liệu](review/m2-close/README.md) · 8/8 giá trị tài nguyên khớp sau restart. Ma trận 37/38 PASS trong phạm vi mẫu. Owner đã duyệt đóng M2.1 và M2.2 với ADM-03 PARTIAL. Chuyển sang M3. RELEASE HOLD.
