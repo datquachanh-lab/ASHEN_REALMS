@@ -2,6 +2,20 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IR · Đăng nhập lại và tháo Ashen Sentinel Helmet T1 · PASS trong mẫu QARanger
+
+Khởi động Paper trên bản sao dữ liệu đã lưu ở IQ. Hash DB, playerdata và hai plugin khớp [bằng chứng IQ](review/scale-04b/iq/client/result.json). Một client 1.21.4 từ cache, một lần đăng nhập. Không dùng lại lệnh trang bị, không rèn mới.
+
+| Trạng thái | DEF | VIT | HP | Poise |
+|---|---:|---:|---:|---:|
+| [Khi đã đội ở IQ](review/scale-04b/iq/client/after.png) | 15 | 13 | 238/266 | 59/65 |
+| [Vào lại sau restart](review/scale-04b/ir/rejoin.png) | 15 | 13 | 238/266 | 59/65 |
+| [Sau tháo](review/scale-04b/ir/removed.png) | 10 | 10 | 238/238 | 59/59 |
+
+[Ô đầu](review/scale-04b/ir/head.png) → [ô 8](review/scale-04b/ir/hotbar.png). [Log và đối soát](review/scale-04b/ir/result.json) xác nhận một instance trong mỗi bản playerdata, cùng chủ, đời 1, revision 0 và độ bền SQLite 120/120. Liên kết HELMET vẫn lưu trong player_equipment. Khi mũ rời ô đầu, PaperWeapons.reconcileArmor gọi EquipmentManager.unequip(UUID, slot) để bỏ hiệu lực trong bộ nhớ. Không dùng liên kết DB để kết luận đang mặc.
+
+Client và Paper thoát mã 0. Hướng dẫn Vanilla vẫn che một phần bảng. Chưa kiểm lần đăng nhập tiếp theo khi mũ nằm trong túi. Không kết luận đã sửa lỗi GLFW của IQ. RELEASE HOLD.
+
 ## IQ · Hồ sơ và Lò Rèn trên Minecraft 1.21.4 · PARTIAL
 
 - [Paper cô lập](review/scale-04b/iq/result.json) kiểm tra Core IP với plugin Panel. Cả hai chế độ giữ 5 lệnh hướng dẫn và 18 công thức. Ô 88 ẩn tooltip khi dùng bảng trang trí và khôi phục sau đó. Phép đo dùng container thử, không đăng nhập. Yggdrasil không truy cập được trong môi trường offline.
