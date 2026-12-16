@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KE · M3 · RC-19A · 45 biểu tượng Vanilla
+
+[Ảnh F2](review/scale-04b/ke/vanilla.png) · [Đối chiếu từng ô](review/scale-04b/ke/result.json) · [Bảng thử riêng](review/scale-04b/ke/GalleryQA.java) · [Metadata JV](review/scale-04b/jv/result.json)
+
+- PASS hiển thị mẫu không pack trên Minecraft 1.21.4 và Paper 232, JAR KC. Năm hàng trên là bảng QA chỉ xem. Từ ô 0 có 18 trang bị, 14 nguyên liệu, 7 đá và 6 rune. 45 mã khớp cấu hình, dùng 38 hình Vanilla khác nhau. Không có AIR hoặc ô tím đen. Một số món dùng chung hình, cần đọc tên để phân biệt. Bảng QA lấy tên và vật liệu của registry, không tạo instance, không mô phỏng lore.
+- Đối chiếu lại 25 quan sát Paper JV của cùng Warhammer từ revision 0 đến 24. Tên và dòng tier khớp từ T1 tới T7. So sánh byte 485 class dự án giữa JV và KC, chỉ BlacksmithGui và BlacksmithGui$1 khác nhau. Đây là bằng chứng metadata lịch sử, chưa xác nhận trực quan từng tooltip trên KC.
+- Tắt sạch, SQLite quick_check đạt, bảy bảng khớp nguồn, giữ 20.150 vàng và chín stack đúng ô, chủ, đời, revision. RC-19B chưa nghiệm thu. M4 chưa mở. RELEASE HOLD.
+
 ## KD · M3 · Kiểm tra Ghép đá và Rune trong Minecraft
 
 [Biên bản và SHA-256](review/scale-04b/kd/result.json) · [Chọn T6](review/scale-04b/kd/tier.png) · [Giá ghép](review/scale-04b/kd/price.png) · [Búa T7](review/scale-04b/kd/weapon.png) · [Rune](review/scale-04b/kd/rune.png)
