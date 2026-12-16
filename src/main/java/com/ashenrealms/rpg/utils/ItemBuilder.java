@@ -28,6 +28,11 @@ public final class ItemBuilder {
         return new ItemBuilder(material, 1);
     }
 
+    public ItemBuilder icon(NamespacedKey model) {
+        if (itemMeta != null && model != null) itemMeta.setItemModel(model);
+        return this;
+    }
+
     public ItemBuilder name(Component name) {
         if (itemMeta != null) {
             itemMeta.displayName(name.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));

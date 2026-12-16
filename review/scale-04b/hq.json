@@ -1,0 +1,49 @@
+{
+  "stage": "HQ",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 408,
+  "baseline": {
+    "tests": 1338,
+    "xml": 143,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "9292695BDE410B03AF92FDFCF76CF268C06D40FEC30C422B244E8A453556C242"
+  },
+  "focused": {
+    "tests": 152,
+    "xml": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "C535B15050C44ED934EB03DDC26E47A7BC1D3BEAD474CFA9CC1310F1A6CB3F27"
+  },
+  "regression": {
+    "tests": 1342,
+    "xml": 144,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "670C91EC8B8CABEA496B6D3B23F045845EE539E57EA171FA7E1EC7136A82FBE0"
+  },
+  "new_tests": [
+    "baseAndExtendedCanBeRemovedIndependently",
+    "noEarlyOptInOrForeignPack",
+    "resolvedModelsCoverEveryRecipeAndRuneOnlyAfterLoad",
+    "sameIdentityDifferentConnectionAndLateStatus"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD",
+  "candidate_sha256": "85BAA824841F820FDDC411F47AD66ACDE5E3A5DACF81A2BBD40B2014FABC437B",
+  "class_count": 477,
+  "build_proof_sha256": "D185F9FF0ED5475EEC4F072C639B12FC4617323A8E652270685BEE4921B80C56",
+  "archive_sha256": "29E28DAB69EA7D09027BA56646F86DCCBF95134B32ACC4E3737AC4125BC8DF3A",
+  "pack_id": "05c85fe9-2681-4694-b790-32a9ae499fde",
+  "pack_sha1": "acd534aab715db203e342fec560a8ba3028eede7",
+  "preserved_base_files": 265,
+  "extra_models": 25,
+  "profile_compositions": 70,
+  "menu_masks": 5,
+  "client": "NOT_RUN",
+  "production": "UNCHANGED"
+}

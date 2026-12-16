@@ -1,0 +1,27 @@
+package com.ashenrealms.rpg.gui;
+
+import com.ashenrealms.rpg.utils.ItemBuilder;
+import java.util.Set;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+
+/** Only for freshly built menu entries. Never decorate a physical or delivered item. */
+final class ForgeIcon {
+    private ForgeIcon() {}
+    private static final Set<String> ART=Set.of(
+            "wpn_vanguard_greatsword", "wpn_vanguard_longsword", "wpn_vanguard_warhammer",
+            "wpn_arcanist_staff", "wpn_arcanist_grimoire", "wpn_arcanist_wand",
+            "wpn_ranger_longbow", "wpn_ranger_crossbow", "wpn_ranger_twin_daggers",
+            "wpn_warden_tower_mace", "wpn_warden_halberd", "wpn_warden_runic_blade",
+            "armor_ashen_helmet", "armor_ashen_chestplate", "armor_ashen_leggings",
+            "armor_ashen_boots", "acc_ashen_ring", "acc_ashen_amulet",
+            "rune_ruby", "rune_sapphire", "rune_emerald", "rune_topaz", "rune_amethyst",
+            "rune_diamond", "coins");
+
+    static NamespacedKey model(boolean loaded, String id) {
+        return loaded && id!=null && ART.contains(id) ? NamespacedKey.fromString("ashen:smith/"+id) : null;
+    }
+    static ItemBuilder button(Material material, boolean loaded, String id) {
+        return ItemBuilder.of(material).icon(model(loaded,id));
+    }
+}

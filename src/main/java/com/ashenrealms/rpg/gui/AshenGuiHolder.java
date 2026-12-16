@@ -20,9 +20,17 @@ public final class AshenGuiHolder implements InventoryHolder {
     private final GuiType guiType;
     private Inventory inventory;
 
+    private final boolean styled;
     public AshenGuiHolder(GuiType guiType) {
-        this.guiType = guiType;
+        this(guiType,false);
     }
+
+    AshenGuiHolder(GuiType guiType, boolean styled) {
+        this.guiType = guiType;
+        this.styled = styled;
+    }
+
+    boolean styled() { return styled; }
 
     public GuiType getGuiType() {
         return guiType;

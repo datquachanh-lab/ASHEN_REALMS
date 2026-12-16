@@ -11,11 +11,21 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## HQ · Biểu tượng trong menu thử nghiệm
+
+![Biểu tượng trong ZIP HQ](draw/demo-hq-symbols.png)
+
+Bản HQ dùng [AshenRoyalForge.zip](AshenRoyalForge.zip) độc lập, format 46, ID `05c85fe9-2681-4694-b790-32a9ae499fde`, SHA-1 `acd534aab715db203e342fec560a8ba3028eede7`. Chỉ cần một gói tùy chọn. Bản này chứa đủ 265 tệp HP giữ nguyên nội dung, thêm 75 tệp cho 18 mẫu trang bị, 6 rune và vàng. Giữ gói HP bên dưới để đối chiếu. Không dùng ID của HQ để phát ZIP HP.
+
+Trong JAR HQ, nút công thức, trang bị trong danh sách Lò Rèn, rune và số dư mới dùng các model này khi client báo tải thành công đúng ID. Nhiều bậc của cùng một mẫu dùng chung biểu tượng, tên và lore vẫn thể hiện bậc. Nút xác nhận giữ vật liệu gốc. Ô trang bị thật và vật phẩm được giao không dùng biểu tượng menu. Người chỉ tải HP vẫn dùng khung cũ. Tên mẫu chưa có hình riêng dùng vật liệu mặc định. Nếu client báo mất gói đang dùng, menu có thể đóng để tránh giữ tiêu đề hoặc icon thiếu tài nguyên. Mở lại để dùng giao diện còn khả dụng.
+
+Dựng riêng gói mở rộng với `python build_forge.py` trong thư mục này từ ZIP HP nguyên bản. Với CP chứa JAR HQ và thư viện hồi quy, dùng quy trình LayoutProbe bên dưới, biên dịch cùng ForgeProbe.java rồi chạy `com.ashenrealms.rpg.gui.ForgeProbe AshenRoyal.zip AshenRoyalForge.zip smith.csv` trong thư mục tạm có đủ ba đầu vào. [Ảnh đối chiếu](draw/demo-hq-craft.png) dùng thứ tự CSV, phần trong suốt là vùng để Minecraft vẽ bên dưới, chưa thể hiện nền ô, nút xác nhận hoặc hiệu ứng chọn. [Kết quả](../../review/scale-04b/hq.json) chỉ áp dụng offline. Chưa xác minh client nhận pack, render trong game hoặc sự kiện gỡ pack thực.
+
 ## Lò rèn · Duyệt ngoại tuyến
 
 ![Mười tám công thức](draw/demo-smith-craft.png)
 
-Chọn thẻ, sau đó chọn món, đá hoặc rune. Đổi mức hao mòn trên thanh trượt Sửa chữa. Bảng minh họa 18 mẫu T1, sáu bước nâng, phí sửa, sáu rune và ghép đá. Thẻ chỉ số dùng số gốc của mẫu. Trong game, so sánh đổi bậc cần tải trang bị có hiệu lực và các hiệu chỉnh của nhân vật. Không mô phỏng giao dịch, số dư, RNG hay Pity cá nhân. Giá và tỉ lệ là cấu hình HP đang thử. 25 hình mới trong smith.png dùng ImageGen. Chưa đưa vào ZIP tài nguyên hay plugin.
+Chọn thẻ, sau đó chọn món, đá hoặc rune. Đổi mức hao mòn trên thanh trượt Sửa chữa. Bảng minh họa 18 mẫu T1, sáu bước nâng, phí sửa, sáu rune và ghép đá. Thẻ chỉ số dùng số gốc của mẫu. Trong game, so sánh đổi bậc cần tải trang bị có hiệu lực và các hiệu chỉnh của nhân vật. Không mô phỏng giao dịch, số dư, RNG hay Pity cá nhân. Giá và tỉ lệ là cấu hình HP đang thử. 25 hình mới trong smith.png dùng ImageGen. Lượt HP chỉ dùng trong HTML. HQ đã tích hợp riêng cho menu thử nghiệm.
 
 **Chênh lệch dữ liệu P07.** Cả BlacksmithGui.renderCraftTab và DualMaterialCraftingEngine đều đọc công thức. Các mẫu sau có cặp gợi ý khác. Số trong bảng là hậu tố của mat_floor_, không phải số tầng.
 
@@ -32,7 +42,7 @@ Từ thư mục gốc chạy `node ui/royal/check_preview.cjs` để kiểm tra 
 
 ## Đối chiếu bố cục từ gói HP
 
-Bản HTML chứa sẵn hình và dữ liệu. Mở tệp trực tiếp rồi chọn Hồ sơ, Sổ kỹ năng, Lò rèn hoặc Hiệu ứng. Lò rèn có sáu thẻ tra cứu. Biểu tượng mới chỉ áp dụng trong HTML. Hình bên dưới ghép từ chuỗi tiêu đề do chính JAR HP tạo với dữ liệu tổng hợp.
+Bản HTML chứa sẵn hình và dữ liệu. Mở tệp trực tiếp rồi chọn Hồ sơ, Sổ kỹ năng, Lò rèn hoặc Hiệu ứng. Lò rèn có sáu thẻ tra cứu. HTML minh họa thao tác, phần HQ bên dưới ghi phạm vi tích hợp. Hình bên dưới ghép từ chuỗi tiêu đề do chính JAR HP tạo với dữ liệu tổng hợp.
 
 ![Bảy cặp chân dung V5](draw/demo-layout-portraits.png)
 

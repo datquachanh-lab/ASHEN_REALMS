@@ -736,11 +736,11 @@ public final class BlacksmithGui {
     }
 
     private Inventory buildInventory(Player player, SessionState state) {
-        AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.BLACKSMITH);
+        AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.BLACKSMITH, RoyalUi.ready(player));
         Inventory inv = Bukkit.createInventory(
                 holder,
                 INVENTORY_SIZE,
-                RoyalUi.ready(player) ? RoyalUi.page(4) : Component.text("Lò Rèn Ashen", HEADER_HEX, TextDecoration.BOLD)
+                holder.styled() ? RoyalUi.page(4) : Component.text("Lò Rèn Ashen", HEADER_HEX, TextDecoration.BOLD)
         );
         holder.setInventory(inv);
         populateInventory(inv, player, state);
@@ -748,10 +748,11 @@ public final class BlacksmithGui {
     }
 
     private void populateInventory(Inventory inv, Player player, SessionState state) {
-        boolean styled = RoyalUi.ready(player);
+        boolean styled = inv.getHolder() instanceof AshenGuiHolder holder && holder.styled() && RoyalUi.ready(player);
+        boolean forge = styled && RoyalUi.forge(player);
         if (styled) inv.clear(); else PlayerJournal.frame(inv);
         characterManager.getCached(player.getUniqueId()).ifPresent(d ->
-                inv.setItem(7, ItemBuilder.of(Material.GOLD_NUGGET)
+                inv.setItem(7, ForgeIcon.button(Material.GOLD_NUGGET, forge, "coins")
                         .name(Component.text(d.getGold() + " vàng", GOLD_ACCENT))
                         .lore(List.of(Component.text("Số dư khi mở trang", NamedTextColor.WHITE))).hideFlags().build()));
 
@@ -786,17 +787,17 @@ public final class BlacksmithGui {
         }
 
         switch (state.activeTab()) {
-            case CRAFT_T1 -> renderCraftTab(inv, state, characterManager.getCached(player.getUniqueId())
+            case CRAFT_T1 -> renderCraftTab(inv, state, forge, characterManager.getCached(player.getUniqueId())
                     .map(CharacterData::getPlayerClass).orElse(null));
-            case TIER_UPGRADE -> renderUpgradeTab(inv, player.getUniqueId(), state);
-            case REPAIR -> renderRepairTab(inv, player.getUniqueId(), state);
-            case RUNE_INFUSION -> renderRuneTab(inv, player.getUniqueId(), state);
+            case TIER_UPGRADE -> renderUpgradeTab(inv, player.getUniqueId(), state, forge);
+            case REPAIR -> renderRepairTab(inv, player.getUniqueId(), state, forge);
+            case RUNE_INFUSION -> renderRuneTab(inv, player.getUniqueId(), state, forge);
             case STONE_FUSION -> renderFusionTab(inv, state);
-            case STAT_PREVIEW -> renderStatPreviewTab(inv, player.getUniqueId(), state);
+            case STAT_PREVIEW -> renderStatPreviewTab(inv, player.getUniqueId(), state, forge);
         }
     }
 
-    private void renderCraftTab(Inventory inv, SessionState state, PlayerClass role) {
+    private void renderCraftTab(Inventory inv, SessionState state, boolean forge, PlayerClass role) {
         List<CraftingRecipe> recipes = new ArrayList<>(recipeRegistry.getRecipes().values());
         for (int i = 0; i < CONTENT_SLOTS.length && i < recipes.size(); i++) {
             CraftingRecipe r = recipes.get(i);
@@ -807,7 +808,7 @@ public final class BlacksmithGui {
                     .map(MaterialDefinition::displayName).orElse(r.materialAId());
             String matBName = itemRegistry.findMaterial(r.materialBId())
                     .map(MaterialDefinition::displayName).orElse(r.materialBId());
-            inv.setItem(CONTENT_SLOTS[i], ItemBuilder.of(mat)
+            inv.setItem(CONTENT_SLOTS[i], ForgeIcon.button(mat, forge, r.templateId())
                     .name(Component.text((tpl != null ? tpl.displayName() : r.templateId()) + " [T1]",
                             selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
                     .lore(List.of(
@@ -855,8 +856,8 @@ public final class BlacksmithGui {
                 .build());
     }
 
-    private void renderUpgradeTab(Inventory inv, UUID uuid, SessionState state) {
-        renderEquippedItems(inv, uuid, state);
+    private void renderUpgradeTab(Inventory inv, UUID uuid, SessionState state, boolean forge) {
+        renderEquippedItems(inv, uuid, state, forge);
         ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
         List<Component> lore = new ArrayList<>();
         if (selected != null) {
@@ -889,8 +890,8 @@ public final class BlacksmithGui {
                 .build());
     }
 
-    private void renderRepairTab(Inventory inv, UUID uuid, SessionState state) {
-        renderEquippedItems(inv, uuid, state);
+    private void renderRepairTab(Inventory inv, UUID uuid, SessionState state, boolean forge) {
+        renderEquippedItems(inv, uuid, state, forge);
         ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
         List<Component> lore = new ArrayList<>();
         if (selected != null) {
@@ -916,13 +917,13 @@ public final class BlacksmithGui {
                 (long) item.sockets().unlockedSockets() + item.sockets().brokenSockets() < t.maxSockets()).isPresent();
     }
 
-    private void renderRuneTab(Inventory inv, UUID uuid, SessionState state) {
-        renderEquippedItems(inv, uuid, state);
+    private void renderRuneTab(Inventory inv, UUID uuid, SessionState state, boolean forge) {
+        renderEquippedItems(inv, uuid, state, forge);
         List<RuneDefinition> runes = new ArrayList<>(itemRegistry.getRunes().values());
         for (int i = 0; i < 6 && i < runes.size(); i++) {
             RuneDefinition rune = runes.get(i);
             boolean selected = rune.id().equals(state.selectedRuneId());
-            inv.setItem(28 + i, ItemBuilder.of(PaperAssetResolver.resolveMaterial(rune.asset(), Material.DIAMOND))
+            inv.setItem(28 + i, ForgeIcon.button(PaperAssetResolver.resolveMaterial(rune.asset(), Material.DIAMOND), forge, rune.id())
                     .name(Component.text(rune.displayName(), selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
                     .lore(List.of(Component.text(selected ? ">> Đang chọn <<" : "Nhấn để chọn Rune",
                             selected ? NamedTextColor.GREEN : NamedTextColor.GRAY)))
@@ -1030,8 +1031,8 @@ public final class BlacksmithGui {
         if (!a.equals(b)) lines.add(label + "  " + a + " → " + b);
     }
 
-    private void renderStatPreviewTab(Inventory inv, UUID uuid, SessionState state) {
-        renderEquippedItems(inv, uuid, state);
+    private void renderStatPreviewTab(Inventory inv, UUID uuid, SessionState state, boolean forge) {
+        renderEquippedItems(inv, uuid, state, forge);
         List<Component> lore = new ArrayList<>();
         for (String line : previewLines(uuid, state)) lore.add(Component.text(line, NamedTextColor.AQUA));
         lore.add(Component.text("Nhấn để đọc trong chat", NamedTextColor.GRAY));
@@ -1042,7 +1043,7 @@ public final class BlacksmithGui {
                 .build());
     }
 
-    private void renderEquippedItems(Inventory inv, UUID uuid, SessionState state) {
+    private void renderEquippedItems(Inventory inv, UUID uuid, SessionState state, boolean forge) {
         Map<EquipmentSlot, ItemInstance> slots = equipmentManager.getLoadout(uuid).slots();
         ItemInstance chosen = state.resolve(uuid, slots);
         int idx = 0;
@@ -1054,7 +1055,7 @@ public final class BlacksmithGui {
             ItemTemplate tpl = itemRegistry.findTemplate(item.templateId()).orElse(null);
             Material mat = tpl != null ? PaperAssetResolver.resolveMaterial(tpl.asset(), Material.IRON_CHESTPLATE) : Material.IRON_CHESTPLATE;
             boolean selected = item.equals(chosen);
-            inv.setItem(CONTENT_SLOTS[idx++], ItemBuilder.of(mat)
+            inv.setItem(CONTENT_SLOTS[idx++], ForgeIcon.button(mat, forge, item.templateId())
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
                             selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))

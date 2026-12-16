@@ -14,17 +14,41 @@ import java.util.*;
 /** Optional 1.21.4 inventory title overlay. The font contract lives in ui/royal/build.py. */
 public final class RoyalUi implements Listener {
     public static final UUID PACK = UUID.fromString("6573a410-1d05-4b86-872f-42cdb7e29082");
-    private static final Set<Player> loaded = Collections.newSetFromMap(new IdentityHashMap<>());
+    public static final UUID FORGE_PACK = UUID.fromString("05c85fe9-2681-4694-b790-32a9ae499fde");
 
-    @EventHandler public void status(PlayerResourcePackStatusEvent e) {
-        if (!PACK.equals(e.getID())) return;
-        if (e.getStatus() == PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED && e.getPlayer().isOnline())
-            loaded.add(e.getPlayer());
-        else loaded.remove(e.getPlayer());
+    // Player objects have connection lifetime. Do not share pack state between reconnects.
+    static final class Packs<P> {
+        private final Map<P,Set<UUID>> sessions = new IdentityHashMap<>();
+        boolean ready(P p) { return sessions.containsKey(p); }
+        boolean forge(P p) { return sessions.getOrDefault(p,Set.of()).contains(FORGE_PACK); }
+        void reset(P p) { sessions.remove(p); }
+
+        boolean update(P p, UUID id, PlayerResourcePackStatusEvent.Status status, boolean online) {
+            if (!PACK.equals(id) && !FORGE_PACK.equals(id)) return false;
+            if (online && status==PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED) {
+                sessions.computeIfAbsent(p,k->new HashSet<>()).add(id);
+                return false;
+            }
+            var current=sessions.get(p);
+            if (current==null || !current.remove(id)) return false;
+            if (current.isEmpty()) reset(p);
+            return true;
+        }
     }
-    @EventHandler public void quit(PlayerQuitEvent e) { loaded.remove(e.getPlayer()); }
-    public static void clear() { loaded.clear(); }
-    static boolean ready(Player p) { return loaded.contains(p); }
+    private static final Packs<Player> loaded=new Packs<>();
+    @EventHandler public void status(PlayerResourcePackStatusEvent e) {
+        Player p=e.getPlayer();
+        if (!loaded.update(p,e.getID(),e.getStatus(),p.isOnline()) || !p.isOnline()) return;
+        // An open title and its custom items belong to the previous client pack.
+        if (p.getOpenInventory().getTopInventory().getHolder() instanceof AshenGuiHolder menu
+                && (!ready(p) || (menu.getGuiType()==AshenGuiHolder.GuiType.BLACKSMITH && !loaded.forge(p)))) {
+            p.closeInventory();
+        }
+    }
+    @EventHandler public void quit(PlayerQuitEvent e) { loaded.reset(e.getPlayer()); }
+    public static void clear() { loaded.sessions.clear(); }
+    static boolean ready(Player p) { return loaded.ready(p); }
+    static boolean forge(Player p) { return loaded.forge(p); }
 
     private final StringBuilder text = new StringBuilder();
     private int cursor = 32;

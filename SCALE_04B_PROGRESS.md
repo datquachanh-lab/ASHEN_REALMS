@@ -2,6 +2,10 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HQ · Lò Rèn trong candidate ngoại tuyến
+
+[Hướng dẫn và preview](ui/royal/README.md) · [Kiểm định](review/scale-04b/hq.json). 152/152 tập trung, 1.342/1.342 hồi quy, đủ 1.338 ca HP. Đối chiếu 477 class với JAR mới. Bộ mở rộng giữ 265 tệp cũ và ánh xạ 25 hình chỉ trên nút GUI. Đã kiểm nhánh chưa tải, lỗi, hai ID gói và phiên kết nối tách biệt bằng unit test. Kiểm chuỗi model đến PNG trên ZIP bằng ForgeProbe. Chưa chạy Paper hay client, chưa duyệt mỹ thuật và chưa phát pack. Không đổi cân bằng hoặc dữ liệu. RELEASE HOLD.
+
 ## HP · Lò Rèn ngoại tuyến
 
 [Tra cứu](ui/royal/Preview.html) · [Ảnh và sáu chênh lệch P07](ui/royal/README.md). 228 kiểm tra logic Lò Rèn, 224 lựa chọn trang và 392 lựa chọn kỹ năng qua Node. Kiểm dữ liệu 4 YAML trong JAR HP, 27 định nghĩa model dự phòng trùng JSON Vanilla 1.21.4. Chỉ thay đổi bản thiết kế và kiểm tra ngoại tuyến. Chưa tích hợp atlas Lò Rèn vào game hoặc duyệt giá. RELEASE HOLD.
