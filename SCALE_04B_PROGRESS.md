@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JE · Kiểm tra vật phẩm trước và sau khi Lò Rèn giao đồ
+
+- Khi có hai bản cùng mã, sai chủ, sai đời, sai revision hoặc vật phẩm trên con trỏ, trong rương Ender hay khung trên của menu, Lò Rèn giữ giao dịch chờ đối soát. Không giao thêm hoặc xác nhận dựa trên bản mơ hồ.
+- Offline đạt 104/104 và hồi quy 1.432/1.432. [Bằng chứng Paper](review/scale-04b/je/result.json) dùng mũ T1 từ bản sao playerdata. Lần đầu thiếu kết nối khi ghi ô chế tạo. Lần sau dùng menu rương trong bộ nhớ, kiểm 15 tình huống và dừng sạch.
+- Chỉ kiểm ô trực tiếp. Chưa kiểm vật phẩm lồng, đồ rơi, giao nhận qua client và xác nhận giao dịch thực trong lượt này. RELEASE HOLD.
+
 ## JD · Số dư trên nút rèn T1
 
 [Kiểm tra Paper](review/scale-04b/jd/result.json) · [Mã kiểm tra](review/scale-04b/jd/PriceProbe.java) · [Kiểm thử SQLite](src/test/java/com/ashenrealms/rpg/gui/CraftingCostTest.java)

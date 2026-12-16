@@ -28,6 +28,7 @@ import com.ashenrealms.rpg.items.EquipmentStatProvider;
 import com.ashenrealms.rpg.items.Tier;
 import com.ashenrealms.rpg.items.Rarity;
 import com.ashenrealms.rpg.listeners.PaperAssetResolver;
+import com.ashenrealms.rpg.listeners.PaperAssetResolver.DeliveryPresence;
 import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.stats.CharacterStats;
 import com.ashenrealms.rpg.stats.StatManager;
@@ -728,24 +729,6 @@ public final class BlacksmithGui {
         };
     }
 
-    private int verifiedCopies(Player player, ItemTransactionLedger.TxRecord record, String instance,
-                               String template,Material material) {
-        int copies=0;
-        for (var stack : player.getInventory().getContents()) {
-            if (stack==null || !stack.hasItemMeta()) continue;
-            var data=stack.getItemMeta().getPersistentDataContainer();
-            if (!instance.equals(data.get(itemInstanceKey,PersistentDataType.STRING))) continue;
-            if (stack.getAmount()!=1 || stack.getType()!=material ||
-                    !template.equals(data.get(itemTemplateKey,PersistentDataType.STRING)) ||
-                    !Integer.valueOf(0).equals(data.get(itemRevisionKey,PersistentDataType.INTEGER)) ||
-                    !record.ownerUuid().toString().equals(data.get(new NamespacedKey(plugin,"item_owner"),PersistentDataType.STRING)) ||
-                    !Long.valueOf(record.generation()).equals(data.get(new NamespacedKey(plugin,"character_generation"),PersistentDataType.LONG)))
-                return -1;
-            copies++;
-        }
-        return copies;
-    }
-
     private DeliveryResult deliverCraftedItemOnMainThread(Player player, ItemTransactionLedger.TxRecord record,long epoch) {
         if (!plugin.isEnabled() || player == null || !player.isOnline()) return DeliveryResult.NOT_GIVEN;
         boolean scoped = record.generation()>0;
@@ -763,9 +746,12 @@ public final class BlacksmithGui {
         Material mat = template != null
                 ? PaperAssetResolver.resolveMaterial(template.asset(), Material.IRON_SWORD)
                 : Material.IRON_SWORD;
+        UUID physicalId = scoped ? UUID.fromString(instanceId) : null;
         if (scoped) {
-            int copies=verifiedCopies(player,record,instanceId,templateId,mat);
-            if (copies!=0) return copies==1 ? DeliveryResult.VERIFIED : DeliveryResult.UNKNOWN;
+            var presence = PaperAssetResolver.deliveryPresence(player, record.ownerUuid(),
+                    record.generation(), physicalId, templateId, mat);
+            if (presence == DeliveryPresence.AMBIGUOUS) return DeliveryResult.UNKNOWN;
+            if (presence == DeliveryPresence.VERIFIED) return DeliveryResult.VERIFIED;
         } else if (hasInstanceInInventory(player,instanceId)) return DeliveryResult.VERIFIED;
         if (player.getInventory().firstEmpty()==-1) return DeliveryResult.NOT_GIVEN;
 
@@ -795,7 +781,8 @@ public final class BlacksmithGui {
         boolean ok = leftover.isEmpty();
         log(Level.INFO, "[BlacksmithTx] delivery=" + (ok ? "DELIVERED" : "LEFTOVER")
                 + " txId=" + record.txId() + " instanceId=" + instanceId + " template=" + templateId);
-        if (!ok || (scoped && (verifiedCopies(player,record,instanceId,templateId,mat)!=1 ||
+        if (!ok || (scoped && (PaperAssetResolver.deliveryPresence(player,record.ownerUuid(),
+                record.generation(),physicalId,templateId,mat) != DeliveryPresence.VERIFIED ||
                 !characterManager.sessions().isCurrent(record.ownerUuid(),epoch)))) return DeliveryResult.UNKNOWN;
         return DeliveryResult.VERIFIED;
     }

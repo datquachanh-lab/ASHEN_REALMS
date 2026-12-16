@@ -148,6 +148,46 @@ public final class PaperAssetResolver {
                 id.toString().equalsIgnoreCase(tags.get(INSTANCE, PersistentDataType.STRING));
     }
 
+    private static boolean outsidePlayerInventory(Player p, UUID id) {
+        if (isId(p.getItemOnCursor(), id)) return true;
+        for (var stack : p.getEnderChest().getContents()) if (isId(stack, id)) return true;
+        for (var stack : p.getOpenInventory().getTopInventory().getContents()) if (isId(stack, id)) return true;
+        return false;
+    }
+
+    public enum DeliveryPresence { ABSENT, VERIFIED, AMBIGUOUS }
+
+    /** Main thread, direct slots visible to this player only. No search of unloaded storage or drops. */
+    public static DeliveryPresence deliveryPresence(Player player, UUID owner, long generation,
+                                                     UUID instance, String template, Material material) {
+        if (generation <= 0 || !player.getUniqueId().equals(owner) || outsidePlayerInventory(player, instance))
+            return DeliveryPresence.AMBIGUOUS;
+        boolean found = false;
+        for (var stack : player.getInventory().getContents()) {
+            if (!isId(stack, instance)) continue;
+            if (found || stack.getAmount() != 1 || stack.getType() != material
+                    || !deliveryTags(stack.getItemMeta().getPersistentDataContainer(),owner,generation,instance,template))
+                return DeliveryPresence.AMBIGUOUS;
+            found = true;
+        }
+        return found ? DeliveryPresence.VERIFIED : DeliveryPresence.ABSENT;
+    }
+
+    static boolean deliveryTags(PersistentDataContainer tags, UUID owner, long generation,
+                                UUID instance, String template) {
+        return generation > 0 && !tags.has(PROTECTED)
+                && tags.has(INSTANCE, PersistentDataType.STRING)
+                && instance.toString().equals(tags.get(INSTANCE, PersistentDataType.STRING))
+                && tags.has(OWNER, PersistentDataType.STRING)
+                && owner.toString().equals(tags.get(OWNER, PersistentDataType.STRING))
+                && tags.has(LIFE, PersistentDataType.LONG)
+                && Long.valueOf(generation).equals(tags.get(LIFE, PersistentDataType.LONG))
+                && tags.has(TEMPLATE, PersistentDataType.STRING)
+                && template.equals(tags.get(TEMPLATE, PersistentDataType.STRING))
+                && tags.has(REVISION, PersistentDataType.INTEGER)
+                && Integer.valueOf(0).equals(tags.get(REVISION, PersistentDataType.INTEGER));
+    }
+
     static int locate(Player p, UUID id) {
         if (id == null) return -1;
         for (int i = 7; i < 36; i++) if (isId(p.getInventory().getItem(i), id)) return i;
@@ -210,9 +250,7 @@ public final class PaperAssetResolver {
             return null;
         for (int i = 0; i < p.getInventory().getSize(); i++)
             if (i != slot && isId(p.getInventory().getItem(i), id)) return null;
-        if (isId(p.getItemOnCursor(), id)) return null;
-        for (var stack : p.getEnderChest().getContents()) if (isId(stack, id)) return null;
-        for (var stack : p.getOpenInventory().getTopInventory().getContents()) if (isId(stack, id)) return null;
+        if (outsidePlayerInventory(p, id)) return null;
         return new WeaponCustody(UUID.fromString(tags.get(OWNER,PersistentDataType.STRING)),
                 tags.get(LIFE,PersistentDataType.LONG),epoch,slot,id,template,tags.get(REVISION,PersistentDataType.INTEGER));
     }

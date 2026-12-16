@@ -89,6 +89,51 @@ class PaperEquipmentAdapterTest {
     }
 
     @Test
+    void deliveryProofExcludesForeignStaleProtectedAndMalformedData() {
+        UUID owner = UUID.randomUUID();
+        UUID id = UUID.fromString("abcdef10-4321-4321-8321-432143214321");
+        var values = new HashMap<String,Object>();
+        values.put("item_owner",owner.toString());
+        values.put("character_generation",1L);
+        values.put("item_instance_id",id.toString());
+        values.put("item_template_id","wpn_vanguard_greatsword");
+        values.put("item_revision",0);
+        var tags = (PersistentDataContainer)Proxy.newProxyInstance(getClass().getClassLoader(),
+                new Class[]{PersistentDataContainer.class},(p,m,a) -> {
+                    var k = (NamespacedKey)a[0];
+                    assertEquals("ashenrpg",k.getNamespace());
+                    var value = values.get(k.getKey());
+                    return switch (m.getName()) {
+                        case "has" -> value != null && (a.length == 1 ||
+                                ((org.bukkit.persistence.PersistentDataType<?,?>)a[1]).getPrimitiveType().isInstance(value));
+                        case "get" -> value;
+                        default -> throw new AssertionError(m);
+                    };
+                });
+        java.util.function.BooleanSupplier verified = () ->
+                PaperAssetResolver.deliveryTags(tags,owner,1,id,"wpn_vanguard_greatsword");
+        assertTrue(verified.getAsBoolean());
+        for (String key : java.util.List.copyOf(values.keySet())) {
+            var original = values.remove(key);
+            assertFalse(verified.getAsBoolean(),key);
+            values.put(key,(byte)1);
+            assertFalse(verified.getAsBoolean(),key);
+            values.put(key,original);
+        }
+        assertFalse(PaperAssetResolver.deliveryTags(tags,UUID.randomUUID(),1,id,"wpn_vanguard_greatsword"));
+        assertFalse(PaperAssetResolver.deliveryTags(tags,owner,2,id,"wpn_vanguard_greatsword"));
+        assertFalse(PaperAssetResolver.deliveryTags(tags,owner,1,id,"armor_ashen_helmet"));
+        values.put("protected",(byte)1);
+        assertFalse(verified.getAsBoolean());
+        values.remove("protected");
+        values.put("item_revision",1);
+        assertFalse(verified.getAsBoolean());
+        values.put("item_revision",0);
+        values.put("item_instance_id",id.toString().toUpperCase(java.util.Locale.ROOT));
+        assertFalse(verified.getAsBoolean());
+    }
+
+    @Test
     void legacyModelFallbackRequiresMatchingCharacterTemplateAndMaterial() {
         UUID owner = UUID.randomUUID();
         String model = "ashen:weapon/vanguard_greatsword";
