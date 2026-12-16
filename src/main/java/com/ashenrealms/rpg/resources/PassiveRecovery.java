@@ -37,6 +37,33 @@ public final class PassiveRecovery {
         last = admittedAtNanos;
     }
 
+    /** Only remaining delays can cross a session boundary. No balance, rate or offline credit. */
+    public record Delays(java.util.UUID owner, long generation, long sampledAt, long combat, long mana, long stamina, long poise) {
+        public boolean expired(long now) {
+            return Long.compareUnsigned(now - sampledAt,
+                    Math.max(Math.max(combat, mana), Math.max(stamina, poise))) >= 0;
+        }
+    }
+
+    public Delays detach(long now, Set<Event> pending) {
+        if (retired || now - last < 0) return null;
+        elapse(now);
+        apply(pending);
+        retire();
+        return new Delays(admission.life().id(), admission.characterGeneration(), now, combatLeft, manaLeft, staminaLeft, poiseLeft);
+    }
+
+    public PassiveRecovery(Admission admission, long now, Delays delays) {
+        this(admission, now);
+        if (delays == null || delays.expired(now) || !admission.life().id().equals(delays.owner())
+                || admission.characterGeneration() != delays.generation()) return;
+        long elapsed = now - delays.sampledAt();
+        combatLeft = Math.max(0, delays.combat() - elapsed);
+        manaLeft = Math.max(0, delays.mana() - elapsed);
+        staminaLeft = Math.max(0, delays.stamina() - elapsed);
+        poiseLeft = Math.max(0, delays.poise() - elapsed);
+    }
+
     public void retire() {
         retired = true;
     }
@@ -84,12 +111,22 @@ public final class PassiveRecovery {
                     result.put(pool, amount);
                 }
             }
-            combatLeft = Math.max(0, combatLeft - elapsed);
-            manaLeft = Math.max(0, manaLeft - elapsed);
-            staminaLeft = Math.max(0, staminaLeft - elapsed);
-            poiseLeft = Math.max(0, poiseLeft - elapsed);
-            last = now;
+            elapse(now);
         }
+        apply(outcomes);
+        return result == null ? Map.of() : Map.copyOf(result);
+    }
+
+    private void elapse(long now) {
+        long elapsed = now - last;
+        combatLeft = Math.max(0, combatLeft - elapsed);
+        manaLeft = Math.max(0, manaLeft - elapsed);
+        staminaLeft = Math.max(0, staminaLeft - elapsed);
+        poiseLeft = Math.max(0, poiseLeft - elapsed);
+        last = now;
+    }
+
+    private void apply(Set<Event> outcomes) {
         for (Event event : outcomes) {
             switch (event) {
                 case DEALT_DAMAGE, COMBAT_CAST -> combatLeft = 6 * SECOND;
@@ -102,7 +139,6 @@ public final class PassiveRecovery {
                 case DODGED -> staminaLeft = 1_200_000_000L;
             }
         }
-        return result == null ? Map.of() : Map.copyOf(result);
     }
 
     private static boolean valid(ResourceSnapshot snapshot) {

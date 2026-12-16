@@ -10,6 +10,21 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FY và FZ · Giữ thời hạn khi vào lại sau trúng đòn
+
+**Đạt trong mẫu Paper 1.21.4 build 232, cùng JVM.** Dùng lại công cụ và nguồn sát thương của FX trên bản sao độc lập, bật riêng hồi thụ động. Hai client 1.21.4 từ cache vào nối tiếp với cùng nhân vật, cùng đời. Một đòn trừ 2,887253 HP và 4 Poise. Thời gian sau đây tính bằng giây kể từ khi Core báo đòn trúng.
+
+| Phiên đo | Mẫu đầu phiên mới | Cờ tắt trong phiên mới | Hồi Poise đầu | Hồi HP đầu |
+|---|---:|---:|---:|---:|
+| [FX trước sửa](review/scale-04b/fx.tsv) | 1,300 | Đã tắt lúc vào | 1,300 | 1,300 |
+| [FZ sau sửa](review/scale-04b/fz.tsv) | 1,391 | 6,017 | 4,068 | 6,066 |
+
+[Ảnh F2 sau khi vào lại](review/scale-04b/fz.png) còn COMBAT. Mẫu 841 và 861 khớp HP 544,956747 và Poise 178,058. Không cộng bù khi vắng mặt. Các mốc trên là lần đầu quan sát theo nhịp server. [Đối chiếu FZ](review/scale-04b/fz.json) gồm 894 mẫu. Paper và hai client đóng mã 0. SQLite V4 kiểm tra toàn vẹn đạt, 6 instance, 5 liên kết, 25 giao dịch và hai túi NBT khớp trước và sau.
+
+[Kiểm thử FY](review/scale-04b/fy.json) đạt 73/73 tập trung và 1.250/1.250 hồi quy, đủ 1.242 ca cũ. Đối chiếu 390 đầu vào, 134 XML hồi quy và 460 lớp trong JAR. [RecoveryPulses](src/main/java/com/ashenrealms/rpg/listeners/RecoveryPulses.java) giữ tạm thời hạn theo UUID, đời nhân vật và phiên. Khi được phép chơi lại, bộ hồi trừ thời gian đã qua và CombatLife dùng mốc cũ. Không giữ đối tượng người chơi, vật phẩm hay số dư qua bước này. Xóa khi chết, bỏ qua khi khác đời. Dọn mốc hết hạn mỗi 20 tick.
+
+Chạy `python -B review/scale-04b/verify_fz.py` để kiểm hai TSV và hash ảnh. Công cụ không kiểm lại DB hoặc playerdata riêng. Chưa thử Iron Wall rồi vào lại nhanh trên Paper, chưa giữ thời hạn qua restart. Không thay đổi công thức, mặc định vẫn tắt. Không nâng kết quả CC-04.
+
 ## FX · Vào lại sau 1,30 giây làm mất thời hạn hồi
 
 **Tái hiện trên Paper với FT, hồi thụ động chỉ bật trong sandbox.** [Mốc và hash](review/scale-04b/fx.json) · [925 mẫu và các sự kiện](review/scale-04b/fx.tsv). Dùng hai client cache riêng, cùng nhân vật đời 1, chỉ vào phiên 2 sau khi Paper ghi nhận phiên 1 đã rời. Lệnh damage dùng nguồn mob_attack từ golem đứng yên. Đo theo thời gian đơn điệu trên server.

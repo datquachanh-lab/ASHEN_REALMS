@@ -1,4 +1,4 @@
-> [FX · Vào lại nhanh](SCALE_04B_PROGRESS.md) · HP và Poise hồi sớm trên FT khi bật hồi thụ động · RELEASE HOLD
+> [FY và FZ · Vào lại nhanh](SCALE_04B_PROGRESS.md) · 1.250/1.250 ngoại tuyến · Đã sửa lỗi hồi sớm trong mẫu Paper sau trúng đòn · RELEASE HOLD
 > [FU · Đổi giáp và đăng nhập lại](SCALE_04B_PROGRESS.md) · 1.242/1.242 ngoại tuyến · Paper đạt trong mẫu hai phiên cách nhau 19,123 giây
 > [FS · Iron Wall và Heavy Strike trên Paper](SCALE_04B_PROGRESS.md) · Cờ giao tranh đúng 120 tick mỗi lần · 35/38 ca Vanguard đạt, 3 ca còn thiếu bằng chứng · RELEASE HOLD
 

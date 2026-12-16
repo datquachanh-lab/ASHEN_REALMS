@@ -174,4 +174,82 @@ class RecoveryPulsesTest {
         assertEquals(40 + .015 * max(HP), value(HP), 1e-8);
         assertEquals(20 + .5 * (25 + .10 * max(STA)), value(STA), 1e-8);
     }
+
+    private void reconnect(long epoch, long ms) {
+        resources.unloadAndSaveAsync(fixture.id).join();
+        var gate = resources.beginCustody(fixture.id, 1, epoch);
+        life = new Life(new SessionKey(fixture.id,epoch), 2, life.world());
+        tick(ms - 10);
+        assertTrue(resources.completeCustody(fixture.read(gate),epoch,fixture.stats));
+        tick(ms);
+    }
+
+    @Test void hitThenTwoReconnectsRetainOnlyOriginalDeadlines() {
+        pulses.note(life, TOOK_HIT);
+        tick(5100);
+        pulses.suspend(life, 5_400_000_000L);
+        reconnect(15, 6400);
+        tick(6550);
+        assertEquals(40, value(HP));
+        assertEquals(20, value(POISE));
+        pulses.suspend(life, 6_700_000_000L);
+        reconnect(16, 8100);
+        tick(9100);
+        assertEquals(20, value(POISE));
+        tick(9600);
+        assertEquals(20 + .06 * max(POISE), value(POISE), 1e-8);
+        tick(11100);
+        assertEquals(40, value(HP));
+        tick(11600);
+        assertEquals(40 + .015 * max(HP), value(HP), 1e-8);
+    }
+
+    @Test void pendingEventsSurviveDisconnectBeforePulse() {
+        pulses.note(life, COMBAT_CAST);
+        pulses.note(life, SPENT_MP);
+        pulses.note(life, DODGED);
+        pulses.suspend(life, 5_100_000_000L);
+        reconnect(15, 5600);
+        tick(6300);
+        assertEquals(20, value(STA));
+        tick(7600);
+        assertEquals(20, value(MP));
+        assertTrue(value(STA) > 20);
+        tick(8100);
+        assertEquals(20 + .5 * (1.5 + .005 * max(MP)), value(MP), 1e-8);
+        assertEquals(40, value(HP));
+    }
+
+    @Test void worldChangeCannotRestartOrRemoveTimer() {
+        pulses.note(life, DEALT_DAMAGE);
+        tick(5100);
+        pulses.suspend(life, 5_200_000_000L);
+        life = new Life(life.session(), 3, UUID.randomUUID());
+        tick(6000);
+        tick(11100);
+        assertEquals(40, value(HP));
+        tick(12100);
+        assertEquals(40 + .03 * max(HP), value(HP), 1e-8);
+    }
+
+    @Test void deathClearsPausedTimersBeforeRespawn() {
+        pulses.note(life, TOOK_HIT);
+        pulses.suspend(life, 5_100_000_000L);
+        pulses.died(life);
+        life = new Life(life.session(), 3, life.world());
+        tick(5200);
+        tick(6200);
+        assertEquals(40 + .03 * max(HP), value(HP), 1e-8);
+    }
+
+    @Test void expiredPauseDoesNotCreditOfflineTime() {
+        pulses.note(life, TOOK_HIT);
+        pulses.suspend(life, 5_100_000_000L);
+        pulses.prune(11_100_000_000L);
+        reconnect(15, 20000);
+        assertEquals(40, value(HP));
+        assertEquals(20, value(POISE));
+        tick(21000);
+        assertEquals(40 + .03 * max(HP), value(HP), 1e-8);
+    }
 }

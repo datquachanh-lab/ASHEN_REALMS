@@ -8,6 +8,9 @@ import com.ashenrealms.rpg.resources.ResourceManager;
 import com.ashenrealms.rpg.resources.ResourceSnapshot;
 import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.skills.SkillPorts.Life;
+import com.ashenrealms.rpg.combat.CombatClock;
+import com.ashenrealms.rpg.combat.CombatLife;
+import java.util.UUID;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,17 +25,48 @@ final class RecoveryPulses {
         final PassiveRecovery clock;
         ResourceSnapshot previous;
         final EnumSet<Event> events = EnumSet.noneOf(Event.class);
-        Window(Admission owner, CharacterResources entry, long now) {
+        Window(Admission owner, CharacterResources entry, long now, PassiveRecovery.Delays delays) {
             this.owner = owner;
             this.entry = entry;
-            clock = new PassiveRecovery(owner, now);
+            clock = new PassiveRecovery(owner, now, delays);
         }
     }
 
     private final Map<Life, Window> windows = new HashMap<>();
     private final ResourceManager resources;
 
-    RecoveryPulses(ResourceManager resources) { this.resources = resources; }
+    private record Pause(long generation, long epoch, PassiveRecovery.Delays delays, CombatClock.Deadline tag) {
+        boolean expired(long now) {
+            return delays.expired(now) && (tag == null || !tag.isActiveAt(now));
+        }
+    }
+    private final Map<UUID, Pause> paused = new HashMap<>();
+    private final CombatLife combatLife;
+
+    RecoveryPulses(ResourceManager resources) { this(resources, null); }
+    RecoveryPulses(ResourceManager resources, CombatLife combatLife) {
+        this.resources = resources;
+        this.combatLife = combatLife;
+    }
+
+    void suspend(Life life, long now) {
+        Window w = windows.remove(life);
+        if (w == null) return;
+        var delays = w.clock.detach(now, w.events);
+        if (delays == null) return;
+        var pause = new Pause(w.owner.characterGeneration(), life.session().sessionEpoch(),
+                delays, combatLife == null ? null : combatLife.combatDeadline(life.session()));
+        if (!pause.expired(now)) paused.merge(life.id(), pause, (a,b) -> a.epoch > b.epoch ? a : b);
+    }
+
+    void died(Life life) {
+        retire(life);
+        paused.computeIfPresent(life.id(), (id,p) -> p.epoch <= life.session().sessionEpoch() ? null : p);
+    }
+
+    void prune(long now) {
+        if (!paused.isEmpty()) paused.values().removeIf(p -> p.expired(now));
+    }
 
     void note(Life life, Event event) {
         Window window = windows.get(life);
@@ -55,9 +89,14 @@ final class RecoveryPulses {
         Window w = windows.get(life);
         if (w == null || w.entry != entry || w.owner.characterGeneration() != generation) {
             retire(life);
-            w = new Window(new Admission(life, generation), entry, now);
+            Pause pause = paused.get(life.id());
+            if (pause != null && pause.epoch > life.session().sessionEpoch()) return;
+            paused.remove(life.id());
+            boolean resume = pause != null && pause.generation == generation && !pause.expired(now);
+            w = new Window(new Admission(life, generation), entry, now, resume ? pause.delays : null);
             windows.put(life, w);
-            if (tagged) w.events.add(Event.TOOK_HIT);
+            if (resume && combatLife != null) combatLife.resumeCombatTag(life.session(), pause.tag);
+            if (!resume && tagged) w.events.add(Event.TOOK_HIT);
         }
         var snapshot = entry.snapshot();
         var previous = w.previous;

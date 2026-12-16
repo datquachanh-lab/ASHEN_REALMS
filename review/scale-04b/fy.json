@@ -1,0 +1,58 @@
+{
+  "stage": "FY",
+  "status": "OFFLINE_RECONNECT",
+  "production_enabled": false,
+  "inputs": 390,
+  "baseline": {
+    "tests": 1242,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "CBA647AF1EAD2D00B04983BC5928E1309234D036344ADF89CC965A4F3A5313C1"
+  },
+  "focused": {
+    "tests": 73,
+    "xml": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "A7F80CBC4E56F490D0AB20CDA38959144AFB73E88D2DDD00D0E254245C0CDFD1"
+  },
+  "regression": {
+    "tests": 1250,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "CD12D08A8A5A7E649497D1F4767411C923E0A3BC6307EDDBFBBE098292CDB2B0"
+  },
+  "added": 8,
+  "missing": 0,
+  "added_cases": [
+    "deathClearsPausedTimersBeforeRespawn",
+    "delaysBoundToOwnerAndCharacterGeneration",
+    "expiredPauseDoesNotCreditOfflineTime",
+    "hitThenTwoReconnectsRetainOnlyOriginalDeadlines",
+    "pendingEventsSurviveDisconnectBeforePulse",
+    "reconnectResumesOriginalTagWithoutExtendingOrOverwritingAnotherHit",
+    "resumeAcrossSignedClockWrap",
+    "worldChangeCannotRestartOrRemoveTimer"
+  ],
+  "jar": "614F83730C6F051A8F494C30A7BA36CF97ADA4CC17FD00BD4C432903B682BF44",
+  "classes": 460,
+  "package_log": "935E67E22215B14BE4516E7A83DF9EBBF504407DB7618F7F521303AC0F151D56",
+  "changed_classes": [
+    "com/ashenrealms/rpg/combat/CombatLife$Status.class",
+    "com/ashenrealms/rpg/combat/CombatLife.class",
+    "com/ashenrealms/rpg/listeners/PaperSkills$2.class",
+    "com/ashenrealms/rpg/listeners/PaperSkills.class",
+    "com/ashenrealms/rpg/listeners/RecoveryPulses$1.class",
+    "com/ashenrealms/rpg/listeners/RecoveryPulses$Pause.class",
+    "com/ashenrealms/rpg/listeners/RecoveryPulses$Window.class",
+    "com/ashenrealms/rpg/listeners/RecoveryPulses.class",
+    "com/ashenrealms/rpg/resources/PassiveRecovery$1.class",
+    "com/ashenrealms/rpg/resources/PassiveRecovery$Delays.class",
+    "com/ashenrealms/rpg/resources/PassiveRecovery.class"
+  ]
+}

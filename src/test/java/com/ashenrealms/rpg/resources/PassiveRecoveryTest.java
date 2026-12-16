@@ -126,4 +126,24 @@ class PassiveRecoveryTest {
         var other=new PassiveRecovery(token,Long.MAX_VALUE-499_999_999);
         assertEquals(7.5,other.settle(token,Long.MIN_VALUE+500_000_000,low,false,Set.of()).get(HP),1e-9);
     }
+
+    @Test void delaysBoundToOwnerAndCharacterGeneration() {
+        var delays = clock.detach(0, Set.of(TOOK_HIT));
+        assertTrue(at(10000).isEmpty());
+        for (Admission other : Set.of(new Admission(token.life(), 4),
+                new Admission(new Life(new SessionKey(UUID.randomUUID(), 2), 3, world), 3))) {
+            var next = new PassiveRecovery(other, 0, delays);
+            var initial = new ResourceSnapshot(other.life().id(),
+                    Map.of(HP,50.,MP,0.,STA,0.,POISE,1.),caps);
+            assertEquals(7.5, next.settle(other, 1_000_000_000L, initial, false, Set.of()).get(HP), 1e-9);
+        }
+    }
+
+    @Test void resumeAcrossSignedClockWrap() {
+        long start = Long.MAX_VALUE - 500_000_000;
+        var delays = new PassiveRecovery(token,start).detach(start,Set.of(DEALT_DAMAGE));
+        var next = new PassiveRecovery(token, start + 1_000_000_000L, delays);
+        assertFalse(next.settle(token,start + 6_000_000_000L,low,false,Set.of()).containsKey(HP));
+        assertEquals(7.5,next.settle(token,start + 7_000_000_000L,low,false,Set.of()).get(HP),1e-9);
+    }
 }

@@ -58,7 +58,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         inventory=new SkillInventoryListener(items::marked,items::generated);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
         bridge=new CombatSkillBridge(catalog,combat.life,combat.hits(),combat.plugin.getResourceManager(),scene.registry,scene);
         recovery = combat.plugin.getConfig().getBoolean("progression.passive-recovery", false)
-                ? new RecoveryPulses(combat.plugin.getResourceManager()) : null;
+                ? new RecoveryPulses(combat.plugin.getResourceManager(), combat.life) : null;
         if (recovery != null) bridge.observeRecovery(recovery::note);
         observer=(id,previous,snapshot)-> {
             Life captured=sessions.current.get(id);
@@ -92,7 +92,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 }
             }));
             s.detach.add(combat.life.observeRetirement((key,death)->{
-                if(death) s.quit(key);
+                if(death) s.endLife(key);
             }));
             combat.plugin.getStatManager().registerListener(s.observer);
             var pm=combat.plugin.getServer().getPluginManager();
@@ -272,7 +272,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private void recover(Life life, Player p) {
         var data = p == null ? null : combat.data(p);
         if (data == null || !canRecover(life, p, data.generation())) {
-            recovery.retire(life);
+            recovery.suspend(life, combat.life.clock.monotonicNanos());
             return;
         }
         long generation = data.generation();
@@ -284,6 +284,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private void tick() {
         if(!open)return;
         bridge.advance();scene.prune();int tick=Bukkit.getCurrentTick();
+        if (recovery != null && tick % 20 == 0) recovery.prune(combat.life.clock.monotonicNanos());
         earlyBasic.clear();
         receipts.values().removeIf(r->r.tick!=tick);
         recent.values().removeIf(c->bridge.ownership(c).isEmpty() && bridge.casts().windup(c.life().session())==null);
@@ -478,7 +479,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void died(PlayerDeathEvent e) {
         // The WP04 claim retires managed deaths. Vanilla deaths outside combat still end this inventory life.
-        if (!combat.managed(e.getEntity().getWorld())) quit(combat.key(e.getEntity()));
+        if (!combat.managed(e.getEntity().getWorld())) endLife(combat.key(e.getEntity()));
     }
     void respawn(com.destroystokyo.paper.event.player.PlayerPostRespawnEvent e) {
         Player p=e.getPlayer();SessionKey key=combat.key(p);
@@ -487,11 +488,21 @@ public final class PaperSkills implements Listener,AutoCloseable {
         });
     }
     @EventHandler public void mobRemoved(org.bukkit.event.entity.EntityRemoveEvent e) { scene.retireMob(e.getEntity().getUniqueId()); }
+    private void endLife(SessionKey key) {
+        Life l = sessions.current.get(key.uuid());
+        if (l == null || !l.session().equals(key)) return;
+        if (recovery != null) recovery.died(l);
+        retire(l);
+    }
     void quit(SessionKey key) {
-        Life l=sessions.current.get(key.uuid());if(l!=null && l.session().equals(key))retire(l);
+        Life l = sessions.current.get(key.uuid());
+        if (l == null || !l.session().equals(key)) return;
+        if (recovery != null) recovery.suspend(l, combat.life.clock.monotonicNanos());
+        retire(l);
     }
     private void retire(Life l) { retire(l,false); }
     private void retire(Life l,boolean worldChange) {
+        if (worldChange && recovery != null) recovery.suspend(l, combat.life.clock.monotonicNanos());
         if(combat.hud!=null) combat.hud.onLifeRetired(l);
         bridge.clearSession(l);sessions.retire(l,worldChange);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
         recent.values().removeIf(c->c.life().equals(l));receipts.keySet().removeIf(k->k.caster.equals(l.id()) || k.target.equals(l.id()));

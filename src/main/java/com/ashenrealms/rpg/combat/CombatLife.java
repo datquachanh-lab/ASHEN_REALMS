@@ -127,6 +127,15 @@ public final class CombatLife {
 
     public boolean immuneFrame(SessionKey key) { return current(key) && active(states.get(key.uuid()).iframe); }
     public boolean grace(SessionKey key) { return current(key) && active(states.get(key.uuid()).grace); }
+    public CombatClock.Deadline combatDeadline(SessionKey key) {
+        return tagged(key) ? states.get(key.uuid()).tag : null;
+    }
+
+    /** Called only after character and resource admission. Never restart the six seconds. */
+    public void resumeCombatTag(SessionKey key, CombatClock.Deadline original) {
+        if (alive(key) && !tagged(key) && active(original)) states.get(key.uuid()).tag = original;
+    }
+
     public boolean tagged(SessionKey key) { return current(key) && active(states.get(key.uuid()).tag); }
     public void attack(SessionKey key) { if (current(key)) states.get(key.uuid()).grace = null; }
     public void tag(SessionKey key) { if (current(key)) states.get(key.uuid()).tag = clock.deadlineAfter(6 * SECOND); }

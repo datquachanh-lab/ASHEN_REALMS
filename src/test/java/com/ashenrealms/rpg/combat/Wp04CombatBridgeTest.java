@@ -222,4 +222,23 @@ class Wp04CombatBridgeTest {
         nanos.set(17_000_000_000L); life.tick(); assertFalse(life.coolingDown(next, "long"));
         life.close(); assertFalse(life.enter(next)); assertEquals(0, life.shields.activeSessionCount());
     }
+
+    @Test void reconnectResumesOriginalTagWithoutExtendingOrOverwritingAnotherHit() {
+        life.tag(key);
+        var deadline = life.combatDeadline(key);
+        life.quit(key);
+        var next = sessions.beginSession(key.uuid());
+        assertTrue(life.enter(next));
+        nanos.set(1_300_000_000L);
+        life.resumeCombatTag(next, deadline);
+        assertTrue(life.tagged(next));
+        nanos.set(6_000_000_000L);
+        assertFalse(life.tagged(next));
+        life.resumeCombatTag(next, deadline);
+        assertFalse(life.tagged(next));
+        life.tag(next);
+        var recent = life.combatDeadline(next);
+        life.resumeCombatTag(next, deadline);
+        assertEquals(recent, life.combatDeadline(next));
+    }
 }
