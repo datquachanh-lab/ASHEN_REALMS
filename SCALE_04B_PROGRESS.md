@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JF · Bảng chỉ số khi đăng nhập
+
+Khi có nhiều món trong túi cần làm mới, Core đọc lịch sử đã giao một lần cho nhóm đó. Từng món vẫn phải khớp chủ, đời, phiên, ô, revision và biên nhận. Không giữ kết quả qua phiên. Việc trang bị vẫn kiểm riêng.
+
+[SQLite V4 offline](review/scale-04b/jf/result.json) đạt 110/110 tập trung và 1.433/1.433 hồi quy. Hai kiếm hợp lệ dùng một truy vấn lịch sử. Lần đọc mới thấy biên nhận trùng của một kiếm thì chỉ bỏ qua kiếm đó. Chưa đo độ trễ đăng nhập, tải 100 người hoặc hiển thị trên client cho thay đổi này.
+
+Xem [mẫu bảng vũ khí](review/scale-04b/iw/preview.html), [so sánh nâng cấp](review/scale-04b/ja/preview.html) và [dữ liệu hai kiếm đã kiểm trên Paper](review/scale-04b/ix/result.json). HTML là bản xem trước, không phải ảnh chụp trong game.
+
 ## JE · Kiểm tra vật phẩm trước và sau khi Lò Rèn giao đồ
 
 - Khi có hai bản cùng mã, sai chủ, sai đời, sai revision hoặc vật phẩm trên con trỏ, trong rương Ender hay khung trên của menu, Lò Rèn giữ giao dịch chờ đối soát. Không giao thêm hoặc xác nhận dựa trên bản mơ hồ.

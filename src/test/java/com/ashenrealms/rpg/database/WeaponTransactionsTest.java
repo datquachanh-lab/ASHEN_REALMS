@@ -60,6 +60,46 @@ class WeaponTransactionsTest {
         });
     }
 
+    @Test void labelBatchReadsOneLedgerAndKeepsIndependentFences() throws Exception {
+        f.db.executeSync(c -> {
+            try (var scope = GenerationFence.bind(c, owner, 1)) {
+                var reads = new AtomicInteger();
+                var counted = (Connection) java.lang.reflect.Proxy.newProxyInstance(getClass().getClassLoader(),
+                        new Class<?>[]{Connection.class}, (proxy,method,args) -> {
+                            if (method.getName().equals("prepareStatement") && args[0].toString().contains("FROM item_tx_ledger"))
+                                reads.incrementAndGet();
+                            try { return method.invoke(c,args); }
+                            catch (java.lang.reflect.InvocationTargetException e) { throw e.getCause(); }
+                        });
+                var refused = new ArrayList<String>();
+                var id = first.id();
+                var key = first.template();
+                var labels = store.storedLabels(counted,owner,1,11,List.of(first,second,
+                        new WeaponCustody(owner,2,11,7,id,key,0),
+                        new WeaponCustody(owner,1,12,7,id,key,0),
+                        new WeaponCustody(owner,1,11,7,id,key,1),
+                        new WeaponCustody(owner,1,11,36,id,key,0),
+                        new WeaponCustody(UUID.randomUUID(),1,11,7,id,key,0)),refused::add);
+                assertEquals(1,reads.get());
+                assertEquals(5,refused.size());
+                assertEquals(Set.of(first,second),labels.keySet());
+                assertEquals(id,labels.get(first).instanceId());
+                assertEquals(second.id(),labels.get(second).instanceId());
+                assertThrows(SQLException.class,()->store.storedLabels(c,owner,2,11,List.of(first),refused::add));
+                var tx = UUID.randomUUID();
+                var row = f.ledger.findDeliveredByOwner(c,owner).stream()
+                        .filter(r->r.payloadJson().contains(id.toString())).findFirst().orElseThrow();
+                f.ledger.recordPendingDelivery(c,tx,owner,"CRAFT_T1",row.payloadJson(),"duplicate-proof");
+                assertTrue(f.ledger.attempt(c,f.ledger.findByTxId(c,tx).orElseThrow(),null,"dup",false));
+                assertTrue(f.ledger.attempt(c,f.ledger.findByTxId(c,tx).orElseThrow(),"dup",null,true));
+                assertEquals(Set.of(second),store.storedLabels(counted,owner,1,11,
+                        List.of(first,second),refused::add).keySet());
+                assertEquals(2,reads.get());
+            }
+            return null;
+        });
+    }
+
     private void change(WeaponCustody held, boolean remove) throws SQLException {
         f.db.executeSync(c -> {
             try (var scope = GenerationFence.bind(c, owner, 1)) {

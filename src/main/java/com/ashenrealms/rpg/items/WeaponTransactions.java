@@ -38,12 +38,38 @@ public final class WeaponTransactions {
     }
 
     public ItemInstance ownedEquipment(Connection c, WeaponCustody held) throws SQLException {
-        UUID owner = held.owner();
-        if (!GenerationFence.enabled(c) || GenerationFence.expected(owner) != held.life() ||
-                GenerationFence.state(c, owner) != held.life() || held.life() <= 0)
+        requireGeneration(c,held.owner(),held.life());
+        return verifiedItem(c,held,ledger.findDeliveredByOwner(c,held.owner()));
+    }
+
+    private void requireGeneration(Connection c, UUID owner, long life) throws SQLException {
+        if (!GenerationFence.enabled(c) || GenerationFence.expected(owner) != life ||
+                GenerationFence.state(c, owner) != life || life <= 0)
             throw new SQLException("Wrong generation");
+    }
+
+    /** One read per login batch. Never cache receipts across sessions or use this for equip. */
+    public Map<WeaponCustody,ItemInstance> storedLabels(Connection c, UUID owner, long life, long session,
+            List<WeaponCustody> candidates, java.util.function.Consumer<String> rejected) throws SQLException {
+        requireGeneration(c,owner,life);
+        var issued = ledger.findDeliveredByOwner(c,owner).stream()
+                .filter(row -> "CRAFT_T1".equals(row.action())).toList();
+        var verified = new LinkedHashMap<WeaponCustody,ItemInstance>();
+        for (var w : candidates) {
+            if (!owner.equals(w.owner()) || w.life()!=life || w.epoch()!=session || w.slot()<7 || w.slot()>=36) {
+                rejected.accept(w.id() + " invalid session or slot");
+                continue;
+            }
+            try { verified.put(w,verifiedItem(c,w,issued)); }
+            catch (SQLException ex) { rejected.accept(w.id() + " " + ex.getMessage()); }
+        }
+        return verified;
+    }
+
+    private ItemInstance verifiedItem(Connection c, WeaponCustody held,
+            List<ItemTransactionLedger.TxRecord> issued) throws SQLException {
         var item = items.findById(c, held.id()).orElseThrow(() -> new SQLException("Missing instance"));
-        if (!held.matchesEquipment(item, held.epoch(), 1) || !held.issued(ledger.findDeliveredByOwner(c, owner)))
+        if (!held.matchesEquipment(item, held.epoch(), 1) || !held.issued(issued))
             throw new SQLException("Ownership, delivery or revision mismatch");
         try (var q = c.prepareStatement("SELECT 1 FROM auction_listings WHERE item_instance_id=?")) {
             q.setString(1, held.id().toString());

@@ -227,16 +227,9 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             }
         }
         if (candidates.isEmpty()) return;
-        core.getDatabaseManager().forGeneration(id,life,c -> {
-            var verified = new LinkedHashMap<WeaponCustody,ItemInstance>();
-            for (var w : candidates) {
-                try { verified.put(w,store.owned(c,w)); }
-                catch (SQLException rejected) {
-                    core.getLogger().warning("[Weapon] label withheld " + w.id() + " " + rejected.getMessage());
-                }
-            }
-            return verified;
-        }).whenComplete((verified,error) -> {
+        core.getDatabaseManager().forGeneration(id,life,c ->
+                store.storedLabels(c,id,life,session,candidates,
+                        reason -> core.getLogger().warning("[Weapon] label withheld " + reason))).whenComplete((verified,error) -> {
             if (error != null) {
                 core.getLogger().warning("[Weapon] label lookup deferred " + error);
                 return;
