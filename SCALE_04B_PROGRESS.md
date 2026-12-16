@@ -2,6 +2,16 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IZ · Xem trước khi khảm tại Lò Rèn
+
+[Log và SHA-256](review/scale-04b/iz/result.json) · [Mã kiểm tra](review/scale-04b/iz/ForgeProbe.java)
+
+Rê chuột lên một trong sáu rune để xem chỉ số cấp 1. Khi chưa chọn món, hiển thị chỉ số gốc. Khi chọn trang bị, hiển thị giá trị nếu thành công theo độ hiếm. Nút xác nhận phân biệt mở, sửa và khảm. Giá, xác suất và cảnh báo vẫn theo cấu hình. Không thay đổi giao dịch hoặc cân bằng.
+
+Offline 52/52 tập trung, 1.422/1.422 hồi quy. Paper 1.21.4 kiểm 60/60 biểu tượng qua 10 lần dựng menu bằng hàm thật trên inventory tách riêng. Năm trạng thái gồm chưa chọn, mở ô, sửa ô, khảm và lựa chọn cũ sai revision. Hai chế độ bật/tắt model cho cùng nội dung nút. Ví dụ Diamond cấp 1 trên Greatsword Rare có DEF +4,72 và CRIT +1,77% nếu thành công. Chi phí thử 300 vàng, tỷ lệ 75%, thất bại mất phí và hỏng một ô. Đổi revision yêu cầu chọn lại.
+
+Trang bị thử chỉ ở bộ nhớ. DB và playerdata sandbox khớp trước/sau. Chưa kiểm rê chuột trên client, tải pack hay khảm thật. RELEASE HOLD.
+
 ## IY · Chỉ số từng rune trên vũ khí
 
 Bảng trong túi và Lò Rèn dùng chung cách đọc cấp và hệ số hiếm với EquipmentStatProvider. Từng dòng ghi ô, loại, cấp và phần cộng riêng. Ví dụ với vũ khí Rare, Ruby cấp 2 cho STR +9,44 và Diamond cấp 1 cho DEF +4,72 cùng CRIT +1,77%. Đây là dữ liệu thử tổng hợp, không phải rune trên hai kiếm IX. Rune chưa biết chỉ hiện “Chưa xác định”. Món hỏng vẫn ghi số ô và cảnh báo, ẩn dòng cộng thêm.

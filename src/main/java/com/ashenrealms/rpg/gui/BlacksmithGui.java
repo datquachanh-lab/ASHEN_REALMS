@@ -24,6 +24,7 @@ import com.ashenrealms.rpg.items.ItemRegistry;
 import com.ashenrealms.rpg.items.ItemTemplate;
 import com.ashenrealms.rpg.items.MaterialDefinition;
 import com.ashenrealms.rpg.items.RuneDefinition;
+import com.ashenrealms.rpg.items.EquipmentStatProvider;
 import com.ashenrealms.rpg.items.Tier;
 import com.ashenrealms.rpg.items.Rarity;
 import com.ashenrealms.rpg.listeners.PaperAssetResolver;
@@ -978,33 +979,63 @@ public final class BlacksmithGui {
                 (long) item.sockets().unlockedSockets() + item.sockets().brokenSockets() < t.maxSockets()).isPresent();
     }
 
+    static List<Component> runePreview(RuneDefinition rune, ItemInstance item) {
+        // Infusion inserts the bare rune ID. The provider treats this as level one.
+        var rarity = item == null ? Rarity.COMMON : item.rarity();
+        var bonus = new EquipmentStatProvider.RuneBonus(rune, 1, rarity);
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.text(item == null ? "Cấp 1 • Chỉ số gốc" :
+                "Cấp 1 • " + rarity.getDisplayName() + " • Nếu khảm thành công", NamedTextColor.GRAY));
+        lines.add(Component.text(WeaponTooltip.runeValues(bonus), NamedTextColor.LIGHT_PURPLE));
+        if (item == null) {
+            lines.add(Component.text("Chọn trang bị để xem chỉ số theo độ hiếm.", NamedTextColor.YELLOW));
+        } else {
+            if (item.isBroken())
+                lines.add(Component.text("Trang bị hỏng không nhận chỉ số.", NamedTextColor.RED));
+            if (item.sockets().brokenSockets() > 0)
+                lines.add(Component.text("Cần sửa ô rune trước.", NamedTextColor.YELLOW));
+            else if (item.sockets().freeSockets() == 0)
+                lines.add(Component.text("Chưa có ô rune trống.", NamedTextColor.YELLOW));
+        }
+        return List.copyOf(lines);
+    }
+
     private void renderRuneTab(Inventory inv, UUID uuid, SessionState state, boolean forge) {
         renderEquippedItems(inv, uuid, state, forge);
+        ItemInstance selectedItem = resolveSelectedEquippedItem(uuid, state);
         List<RuneDefinition> runes = new ArrayList<>(itemRegistry.getRunes().values());
         for (int i = 0; i < 6 && i < runes.size(); i++) {
             RuneDefinition rune = runes.get(i);
             boolean selected = rune.id().equals(state.selectedRuneId());
+            var details = new ArrayList<>(runePreview(rune, selectedItem));
+            details.add(Component.text(selected ? "◆ Đang chọn" : "Nhấn để chọn rune",
+                    selected ? NamedTextColor.GREEN : NamedTextColor.GRAY));
             inv.setItem(28 + i, ForgeIcon.button(PaperAssetResolver.resolveMaterial(rune.asset(), Material.DIAMOND), forge, rune.id())
                     .name(Component.text(rune.displayName(), selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
-                    .lore(List.of(Component.text(selected ? ">> Đang chọn <<" : "Nhấn để chọn Rune",
-                            selected ? NamedTextColor.GREEN : NamedTextColor.GRAY)))
+                    .lore(details)
                     .persistentString(actionKey, "rune:" + rune.id())
                     .hideFlags()
                     .build());
         }
         List<Component> lore = new ArrayList<>();
-        ItemInstance selectedItem = resolveSelectedEquippedItem(uuid, state);
+        String actionName = "Chọn trang bị";
         if (selectedItem != null) {
+            lore.add(Component.text(itemRegistry.findTemplate(selectedItem.templateId()).map(t -> t.displayName()).orElse("Trang bị")
+                    + " [" + selectedItem.tier() + "]", GOLD_ACCENT));
             if (selectedItem.sockets().brokenSockets() > 0) {
+                actionName = "Sửa ô rune hỏng";
                 lore.add(Component.text("Sửa ô rune hỏng (" + enhancementConfig.getRuneInfusion().repairBrokenSocketGoldCost() + "g)", NamedTextColor.RED));
             } else if (selectedItem.sockets().freeSockets() <= 0) {
+                actionName = canUnlock(selectedItem) ? "Mở ô rune" : "Đã hết ô rune";
                 lore.add(Component.text(canUnlock(selectedItem)
                         ? "Mở ô Rune (" + enhancementConfig.getRuneInfusion().unlockSocketGoldCost() + "g)"
                         : "Không thể mở thêm ô Rune.", NamedTextColor.YELLOW));
             } else {
                 var rule = enhancementConfig.getRuneInfusion();
                 var rune = state.selectedRuneId() == null ? null : itemRegistry.findRune(state.selectedRuneId()).orElse(null);
+                actionName = rune == null ? "Chọn rune" : "Khảm rune";
                 lore.add(Component.text(rune == null ? "Chọn Rune để khảm." : rune.displayName(), NamedTextColor.AQUA));
+                if (rune != null) lore.addAll(runePreview(rune, selectedItem));
                 lore.add(Component.text("Khảm: " + rule.infusionGoldCost() + "g • "
                         + SmithFeedback.percent(rule.infusionSuccessRate()), NamedTextColor.GREEN));
                 if (rule.infusionSuccessRate() < 1)
@@ -1019,7 +1050,7 @@ public final class BlacksmithGui {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
         }
         inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.ENCHANTING_TABLE)
-                .name(Component.text("Mở, khảm hoặc sửa ô rune", GOLD_ACCENT, TextDecoration.BOLD))
+                .name(Component.text(actionName, GOLD_ACCENT, TextDecoration.BOLD))
                 .lore(lore)
                 .hideFlags()
                 .build());

@@ -64,17 +64,21 @@ public final class WeaponTooltip {
                 continue;
             }
             var rune = bonus.get();
-            var values = new StringJoiner(" • ");
-            for (var type : rune.definition().statBonuses().keySet()) {
-                double value = rune.value(type);
-                if (value != 0) values.add(type.name() + " " + (value > 0 ? "+" : "")
-                        + number(value) + (type == StatType.CRIT ? "%" : ""));
-            }
             lines.add(line(label + rune.definition().runeType().name() + " Lv." + rune.level()
-                    + " · " + (values.length() == 0 ? "—" : values), NamedTextColor.LIGHT_PURPLE));
+                    + " · " + runeValues(rune), NamedTextColor.LIGHT_PURPLE));
         }
         lines.add(footer);
         return new EquipmentLabel(base.name(), List.copyOf(lines));
+    }
+
+    static String runeValues(EquipmentStatProvider.RuneBonus rune) {
+        var values = new StringJoiner(" • ");
+        for (var type : rune.definition().statBonuses().keySet()) {
+            double value = rune.value(type);
+            if (value != 0) values.add(type.name() + " " + (value > 0 ? "+" : "")
+                    + number(value) + (type == StatType.CRIT ? "%" : ""));
+        }
+        return values.length() == 0 ? "—" : values.toString();
     }
 
     private static EquipmentLabel card(ItemTemplate t, Tier tier, Rarity rarity, DurabilityState wear, SocketState sockets) {

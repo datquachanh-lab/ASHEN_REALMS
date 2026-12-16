@@ -110,4 +110,39 @@ class WeaponTooltipTest {
         var repaired = changed.withRevision(damaged.revision() + 1);
         assertEquals(next, WeaponTooltip.refresh(broken, sword, repaired, proof(repaired), 2, registry).orElseThrow());
     }
+
+    private static List<String> preview(RuneDefinition rune, ItemInstance target) {
+        return BlacksmithGui.runePreview(rune, target).stream()
+                .map(PlainTextComponentSerializer.plainText()::serialize).toList();
+    }
+
+    @Test void allSmithRuneForecastsMatchWeaponDetailsForLevelOne() {
+        assertEquals(6, registry.getRunes().size());
+        for (var rarity : Rarity.values()) {
+            var empty = ItemInstance.createNew(UUID.randomUUID(), owner, sword, rarity).issuedFor(1)
+                    .withSockets(new SocketState(1, 0, List.of()));
+            for (var rune : registry.getRunes().values()) {
+                var expected = preview(rune, empty);
+                assertEquals(2, expected.size());
+                assertTrue(expected.getFirst().contains(rarity.getDisplayName()));
+                var socketed = empty.withSockets(empty.sockets().withSocketedRune(rune.id())).withNextRevision();
+                assertTrue(text(WeaponTooltip.of(sword, socketed, registry))
+                        .contains("◇ 1 " + rune.runeType().name() + " Lv.1 · " + expected.get(1)));
+                assertEquals("Chưa có ô rune trống.", preview(rune, socketed).getLast());
+            }
+        }
+    }
+
+    @Test void smithSeparatesUnscaledPreviewMissingSocketsAndBrokenGear() {
+        var ruby = registry.findRune("rune_ruby").orElseThrow();
+        var base = preview(ruby, null);
+        assertTrue(base.getFirst().contains("Chỉ số gốc"));
+        assertEquals("STR +4", base.get(1));
+        assertTrue(base.getLast().startsWith("Chọn trang bị"));
+        var item = fresh.withSockets(new SocketState(1, 1, List.of()))
+                .withDurability(fresh.durability().withDamage(140));
+        var locked = preview(ruby, item);
+        assertTrue(locked.contains("Trang bị hỏng không nhận chỉ số."));
+        assertEquals("Cần sửa ô rune trước.", locked.getLast());
+    }
 }
