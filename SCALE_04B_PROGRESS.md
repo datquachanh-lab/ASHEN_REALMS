@@ -2,6 +2,16 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HY · Bảng lớn không hiện lưới túi đồ
+
+[Hồ sơ](review/scale-04b/hy-profile.png) · [Lò Rèn](review/scale-04b/hy-smith.png) · [Rune](review/scale-04b/hy-runes.png) · [Phím E](review/scale-04b/hy-inventory.png) · [Hash và đối soát](review/scale-04b/hy.json)
+
+Minecraft Java 1.21.4, Paper 232 localhost, QARanger, 960 × 600, GUI Scale 2. Bỏ thử nghiệm giao diện sách. Với [Panel](ui/royal/README.md), hồ sơ giấy cổ nằm giữa màn hình. Lò Rèn giữ vị trí các ô thao tác, thêm hướng dẫn vào vùng lưới cũ. Đã bấm thẻ Rune thấy sáu biểu tượng và tooltip. Phím E vẫn hiện cung và sáu biểu tượng kỹ năng. Không rèn thử, không đổi vật phẩm. HUD phía sau vẫn hiện mờ.
+
+Maven offline đạt 25/25 tập trung và 1.385/1.385 hồi quy. Pack nhận qua localhost trùng từng byte. Paper tắt mã 0, SQLite integrity_check OK, cả 6 dòng vật phẩm và 25 dòng ledger khớp nguồn. DB nguồn và ba playerdata nguồn giữ nguyên hash. Liên kết chat từ /ashen profile tới chỉ số, kỹ năng, tra giá rèn có kiểm thử offline.
+
+Giới hạn: che phần hiển thị, các ô vẫn tồn tại bên dưới và listener vẫn chặn thao tác. Chưa xác minh tooltip khi rê trực tiếp lên mọi ô bị che, độ phân giải khác, pack chồng lớp hoặc từ chối pack trên HY. Không công nhận tương thích mọi shader. RELEASE HOLD.
+
 ## HV · Kiểm tra giao diện trong Minecraft 1.21.4
 
 Ngày 16/12/2026, một client QARanger dùng lại qua ba phiên Paper 232 localhost, Java 21. Ảnh F2 dưới đây thuộc phiên cuối, 960 × 600, GUI Scale 2. [Hash từng phiên, pack và ảnh](review/scale-04b/hv.json).

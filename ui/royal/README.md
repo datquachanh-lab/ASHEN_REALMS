@@ -11,6 +11,21 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## HY · Panel cho Java 1.21.4
+
+[Ảnh và bằng chứng](../../SCALE_04B_PROGRESS.md) · [AshenRoyalPanel.zip](AshenRoyalPanel.zip)
+
+Dùng plugin HY và một pack tùy chọn. Chạy `python ui/royal/build_panel.py` với JDK 21 để dựng lại từ Journal. Kiểm SHA-1 trùng `365cbfeb9e10cae3019990fe5132b2a784a0b547` trước khi phục vụ. Thử nghiệm cùng máy dùng URL bên dưới với resource-pack trống, require-resource-pack=false và R4 local tắt.
+
+```yaml
+royal-ui:
+  panel-url: "http://127.0.0.1:25871/AshenRoyalPanel.zip"
+```
+
+panel-url ưu tiên hơn journal-url. Chỉ sau SUCCESSFULLY_LOADED đúng ID mới bật bố cục Panel. Khi thiếu pack, người chơi vẫn dùng GUI cơ bản có túi đồ Vanilla. Xóa khóa panel-url và nối lại với cấu hình Journal cũ để quay về HV.
+
+Pack thay vertex shader rendertype_text dùng chung. Hai mã màu RGB FDF1C7 và FBF2C6 trong phép chiếu GUI đánh dấu lớp hồ sơ và lò rèn. Tránh dùng lại hai màu này cho chữ khác vì có thể kích hoạt cùng biến đổi. Cần kiểm lại nếu thay phiên bản Minecraft, đổi scale hay dùng pack khác có shader riêng. Không sửa slot, không giả gói inventory. Khu vực hướng dẫn là ảnh tĩnh, giao dịch vẫn dùng ô thao tác cũ.
+
 ## HV · Journal cho Minecraft 1.21.4
 
 [Ảnh thật và phạm vi kiểm chứng](../../SCALE_04B_PROGRESS.md) · [AshenRoyalJournal.zip](AshenRoyalJournal.zip)

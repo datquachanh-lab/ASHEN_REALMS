@@ -4,6 +4,25 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RoyalUiTest {
+    @Test void onlyThePanelPackGetsTheExtendedForgeAndPortrait() {
+        var packs=new RoyalUi.Packs<Object>();
+        var player=new Object();
+        var success=org.bukkit.event.player.PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED;
+        packs.update(player,RoyalUi.JOURNAL_PACK,success,true);
+        assertFalse(packs.panel(player));
+        assertEquals(RoyalUi.page(4),RoyalUi.forgeTitle(false));
+        packs.update(player,RoyalUi.PANEL_PACK,success,true);
+        assertTrue(packs.panel(player) && packs.journal(player) && packs.forge(player));
+        var forge=(net.kyori.adventure.text.TextComponent)RoyalUi.forgeTitle(true);
+        assertEquals(48,forge.content().length());
+        assertEquals(0xfbf2c6,forge.color().value());
+        assertEquals(0xfdf1c7,RoyalUi.profileTitle(RoyalUi.page(5),true).color().value());
+        assertNull(RoyalUi.profileTitle(null,true));
+        packs.update(player,RoyalUi.PANEL_PACK,org.bukkit.event.player.PlayerResourcePackStatusEvent.Status.DISCARDED,true);
+        assertFalse(packs.panel(player));
+        assertTrue(packs.journal(player));
+    }
+
     @Test void journalLayoutRequiresItsOwnSuccessfulLoad() {
         var packs=new RoyalUi.Packs<Object>();
         Object session=new Object();

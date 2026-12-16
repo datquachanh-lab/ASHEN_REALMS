@@ -56,7 +56,7 @@ final class PlayerJournal {
 
     static void profile(Player player, CharacterData d, CharacterStats stats, ResourceSnapshot pool) {
         Component title = RoyalUi.ready(player) ? RoyalUi.profile(d,stats,pool) : null;
-        Inventory inv = page(AshenGuiHolder.GuiType.PROFILE, "Hồ sơ nhân vật", title);
+        Inventory inv = page(AshenGuiHolder.GuiType.PROFILE, "Hồ sơ nhân vật", RoyalUi.profileTitle(title, RoyalUi.panel(player)));
         if (title != null) { player.openInventory(inv); return; }
         card(inv, 10, PLAYER_HEAD, d.getUsername(), d.hasRace() ? d.getRace().getDisplayName() : "Chưa chọn tộc",
                 d.gender() == null ? "Chưa chọn giới tính" : d.gender().label);

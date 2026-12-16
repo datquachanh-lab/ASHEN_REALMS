@@ -740,7 +740,7 @@ public final class BlacksmithGui {
         Inventory inv = Bukkit.createInventory(
                 holder,
                 INVENTORY_SIZE,
-                holder.styled() ? RoyalUi.page(4) : Component.text("Lò Rèn Ashen", HEADER_HEX, TextDecoration.BOLD)
+                holder.styled() ? RoyalUi.forgeTitle(RoyalUi.panel(player)) : Component.text("Lò Rèn Ashen", HEADER_HEX, TextDecoration.BOLD)
         );
         holder.setInventory(inv);
         populateInventory(inv, player, state);

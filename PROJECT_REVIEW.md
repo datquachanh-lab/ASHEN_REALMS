@@ -1,5 +1,7 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [HY · Hồ sơ và Lò Rèn không hiện lưới túi](SCALE_04B_PROGRESS.md) · [Hồ sơ](review/scale-04b/hy-profile.png) · [Lò Rèn](review/scale-04b/hy-smith.png) · RELEASE HOLD
+
 > [HV · Kiểm tra trong Minecraft](SCALE_04B_PROGRESS.md) · [Ảnh hồ sơ](review/scale-04b/hv-profile.png) · [Pack Journal](ui/royal/AshenRoyalJournal.zip) · RELEASE HOLD
 
 > [HT · Xem từng lần trúng](ui/royal/README.md) · [62 cảnh ngoại tuyến](review/scale-04b/ht.json) · RELEASE HOLD

@@ -16,6 +16,9 @@ import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.stats.CharacterStats;
 import com.ashenrealms.rpg.stats.StatManager;
 import com.ashenrealms.rpg.utils.MessageUtils;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
@@ -229,8 +232,25 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         showTrainingHint(player);
         player.sendMessage(MessageUtils.info("Giới tính: " +
                 (data.gender()==null ? "Chưa chọn" : data.gender().label) + " • /ashen gender"));
-        player.sendMessage(MessageUtils.info("Chỉ số: /ashen profile gui  •  Kỹ năng: /ashen skills"));
+        player.sendMessage(journalLinks(player.hasPermission(PERM_BLACKSMITH)));
         return true;
+    }
+
+    // Each click goes through the normal command checks in the player's current session.
+    static Component journalLinks(boolean mayReadPrices) {
+        Component links = Component.empty()
+                .append(link("Chỉ số", "/ashen profile gui"))
+                .append(Component.space())
+                .append(link("Kỹ năng", "/ashen skills"));
+        // Opening the forge can reconcile pending items. Only request a read-only quote here.
+        return mayReadPrices ? links.append(Component.space())
+                .append(link("Giá rèn", "/ashen blacksmith cost")) : links;
+    }
+
+    private static Component link(String label, String command) {
+        return Component.text("[" + label + "]", NamedTextColor.GOLD)
+                .hoverEvent(Component.text(command, NamedTextColor.YELLOW))
+                .clickEvent(ClickEvent.runCommand(command));
     }
 
     private boolean handleRace(CommandSender sender) {

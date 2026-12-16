@@ -17,6 +17,8 @@ public final class RoyalUi implements Listener {
     public static final UUID FORGE_PACK = UUID.fromString("05c85fe9-2681-4694-b790-32a9ae499fde");
 
     public static final UUID JOURNAL_PACK=UUID.fromString("2c54b170-035f-450a-b61f-972cec8ea99f");
+    static final UUID PANEL_PACK=UUID.fromString("274a13e0-da33-4c64-a90f-a8a5f8aa91dc");
+    static final String PANEL_SHA1="365cbfeb9e10cae3019990fe5132b2a784a0b547";
     static final String JOURNAL_SHA1="af41e5277075ecf6c105fdcd4125456d880c9d30";
     // Disabled by default. A separate server pack or R4 owns delivery if configured.
     static boolean offer(String url, boolean serverPack, boolean r4) {
@@ -32,13 +34,14 @@ public final class RoyalUi implements Listener {
     public record Offers(org.bukkit.plugin.java.JavaPlugin plugin) implements Listener {
         @EventHandler public void join(PlayerJoinEvent event) {
             var cfg=plugin.getConfig();
-            String url=cfg.getString("royal-ui.journal-url","");
+            boolean panel=cfg.isString("royal-ui.panel-url");
+            String url=cfg.getString(panel?"royal-ui.panel-url":"royal-ui.journal-url","");
             if (!offer(url,plugin.getServer().getServerResourcePack()!=null,cfg.getBoolean("r4-local.enabled"))) return;
             Player p=event.getPlayer();
             plugin.getServer().getScheduler().runTask(plugin,()->{
                 if (!p.isOnline() || plugin.getServer().getPlayer(p.getUniqueId())!=p || ready(p)) return;
                 try {
-                    p.addResourcePack(JOURNAL_PACK,url,HexFormat.of().parseHex(JOURNAL_SHA1),"Ashen Realms • Royal UI",false);
+                    p.addResourcePack(panel?PANEL_PACK:JOURNAL_PACK,url,HexFormat.of().parseHex(panel?PANEL_SHA1:JOURNAL_SHA1),"Ashen Realms • Royal UI",false);
                 } catch (RuntimeException unavailable) {
                     plugin.getLogger().warning("Royal UI unavailable. Keeping basic menus ("+unavailable.getClass().getSimpleName()+")");
                 }
@@ -51,11 +54,12 @@ public final class RoyalUi implements Listener {
         private final Map<P,Set<UUID>> sessions = new IdentityHashMap<>();
         boolean ready(P p) { return sessions.containsKey(p); }
         boolean forge(P p) { return sessions.getOrDefault(p,Set.of()).contains(FORGE_PACK) || journal(p); }
-        boolean journal(P p) { return sessions.getOrDefault(p,Set.of()).contains(JOURNAL_PACK); }
+        boolean panel(P p) { return sessions.getOrDefault(p,Set.of()).contains(PANEL_PACK); }
+        boolean journal(P p) { return panel(p) || sessions.getOrDefault(p,Set.of()).contains(JOURNAL_PACK); }
         void reset(P p) { sessions.remove(p); }
 
         boolean update(P p, UUID id, PlayerResourcePackStatusEvent.Status status, boolean online) {
-            if (!PACK.equals(id) && !FORGE_PACK.equals(id) && !JOURNAL_PACK.equals(id)) return false;
+            if (!PACK.equals(id) && !FORGE_PACK.equals(id) && !JOURNAL_PACK.equals(id) && !PANEL_PACK.equals(id)) return false;
             if (online && status==PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED) {
                 sessions.computeIfAbsent(p,k->new HashSet<>()).add(id);
                 return false;
@@ -70,10 +74,11 @@ public final class RoyalUi implements Listener {
     @EventHandler public void status(PlayerResourcePackStatusEvent e) {
         Player p=e.getPlayer();
         boolean journal=loaded.journal(p);
+        boolean panel=loaded.panel(p);
         if (!loaded.update(p,e.getID(),e.getStatus(),p.isOnline()) || !p.isOnline()) return;
         // An open title and its custom items belong to the previous client pack.
         if (p.getOpenInventory().getTopInventory().getHolder() instanceof AshenGuiHolder menu
-                && (!ready(p) || (journal!=loaded.journal(p) && menu.getGuiType()==AshenGuiHolder.GuiType.SKILLS)
+                && (!ready(p) || (panel && !loaded.panel(p)) || (journal!=loaded.journal(p) && menu.getGuiType()==AshenGuiHolder.GuiType.SKILLS)
                 || (menu.getGuiType()==AshenGuiHolder.GuiType.BLACKSMITH && !loaded.forge(p)))) {
             p.closeInventory();
         }
@@ -81,6 +86,7 @@ public final class RoyalUi implements Listener {
     @EventHandler public void quit(PlayerQuitEvent e) { loaded.reset(e.getPlayer()); }
     public static void clear() { loaded.sessions.clear(); }
     static boolean ready(Player p) { return loaded.ready(p); }
+    static boolean panel(Player p) { return loaded.panel(p); }
     static int bookSlot(Player p) { return loaded.journal(p) ? 4 : 13; }
     static boolean forge(Player p) { return loaded.forge(p); }
 
@@ -100,6 +106,17 @@ public final class RoyalUi implements Listener {
         return Component.text(text.toString(), NamedTextColor.WHITE).font(Key.key("ashen:royal"));
     }
     static Component page(int page) { return new RoyalUi(page).title(); }
+
+    static Component forgeTitle(boolean panel) {
+        RoyalUi ui=new RoyalUi(4);
+        if (!panel) return ui.title();
+        for (int i=0;i<12;i++) ui.put(i%4*56,0xeb00+i,56);
+        return ui.title().color(net.kyori.adventure.text.format.TextColor.color(0xfbf2c6));
+    }
+    static Component profileTitle(Component title, boolean panel) {
+        return title==null || !panel ? title :
+                title.color(net.kyori.adventure.text.format.TextColor.color(0xfdf1c7));
+    }
 
     void value(int x, int row, Object data, int limit) {
         String s = data.toString();
