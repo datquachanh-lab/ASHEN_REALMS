@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HK · Sổ kỹ năng xem ngoại tuyến
+
+[Tải tệp HTML](review/scale-04b/skills.html) và mở bằng trình duyệt. Chọn tộc, lớp và ô 1–7, kéo thanh xoay để xem vị trí tín hiệu. Tệp tự chứa, không kết nối server. Thông số trích từ config/skills.yml trong JAR HI. Công cụ cục bộ gọi SkillArt.of, SkillArt.model và CastCue.point trên bản đã đóng gói để lấy tên, biểu tượng, màu và tọa độ (làm tròn 4 chữ số thập phân).
+
+Chạy `node review/scale-04b/check-skills.cjs` từ thư mục gốc. Kiểm tra logic bằng DOM tối thiểu đạt 196 lựa chọn (4 × 7 × 7), đủ 31 mã và 37 góc xoay mỗi lựa chọn, không còn tâm hạt ngoài vùng an toàn. Chưa kiểm giao diện trên trình duyệt thật. Sơ đồ này không thay bằng chứng HJ trong Minecraft.
+
 ## HI · Giao diện và tín hiệu thi triển
 
 | Mở trong game | Quan sát | Giới hạn |
