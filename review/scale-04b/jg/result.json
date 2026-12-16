@@ -1,0 +1,275 @@
+{
+  "parent": "4e26143",
+  "inputs": "c1a128f1fcf889fd387bae70c7eaf5c22dcbf53f8157fac1db9ff6fff2669e07",
+  "sha256": {
+    "FirstWeaponJourneyTest.java": "117D50F6D6A8CF7E450C4FCF0F7E9503731E42D123868A02CEDF53256CA91ED1",
+    "focus.log": "4D8A49FE6765FD7EF28B4C511915454D2EC04E0541BC4817605E04B611CC2120",
+    "regression.log": "C667AA29A93B5F9A0C431EA32EB70ECDD273FC580D022ED93B9EAB91B480F9FC",
+    "items.yml": "6DBC0330E1B061654FB6A823027CE53F650F52764DC30D749E426C47E70FE289",
+    "recipes.yml": "62CED82EC0A51392208AA66977B1B7B0BD3D416180990B736772FA86A02215FE",
+    "runes.yml": "27AF8CB7BB1F966C37DB02AB858014D3D87FB8CC0A6B0175D0BAA4DDC89BCB5B"
+  },
+  "xml": {
+    "focus": "95ED81287C724BBD44DF162D74C81ED1892D643C995CEA1D01ED85EA61952F82",
+    "target/surefire-reports": "423D55B799844A10469E0821714BDEE33724AF60FACB7F1D74DA10E0029DF8A2"
+  },
+  "focus": 138,
+  "regression": 1461,
+  "retained": 1433,
+  "scope": "SQLite V4 offline fixtures. 150 gold + 4/2 materials. Synthetic top-up only after rejection. Receipt callback and custody simulated. DB reopen, not Paper restart. No real client, loot or gold source.",
+  "index": "Surefire ordinal mapped by Race.values() then Starter declaration order",
+  "passed": [
+    {
+      "test": "firstWeapons()[1]",
+      "race": "HUMAN",
+      "job": "VANGUARD",
+      "template": "wpn_vanguard_greatsword",
+      "shortfall": 0,
+      "shards_after": 0,
+      "power": 18
+    },
+    {
+      "test": "firstWeapons()[2]",
+      "race": "HUMAN",
+      "job": "ARCANIST",
+      "template": "wpn_arcanist_staff",
+      "shortfall": 10,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[3]",
+      "race": "HUMAN",
+      "job": "RANGER",
+      "template": "wpn_ranger_longbow",
+      "shortfall": 5,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[4]",
+      "race": "HUMAN",
+      "job": "WARDEN",
+      "template": "wpn_warden_tower_mace",
+      "shortfall": 15,
+      "shards_after": 1,
+      "power": 15
+    },
+    {
+      "test": "firstWeapons()[5]",
+      "race": "HIGH_ELF",
+      "job": "VANGUARD",
+      "template": "wpn_vanguard_greatsword",
+      "shortfall": 0,
+      "shards_after": 0,
+      "power": 18
+    },
+    {
+      "test": "firstWeapons()[6]",
+      "race": "HIGH_ELF",
+      "job": "ARCANIST",
+      "template": "wpn_arcanist_staff",
+      "shortfall": 10,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[7]",
+      "race": "HIGH_ELF",
+      "job": "RANGER",
+      "template": "wpn_ranger_longbow",
+      "shortfall": 5,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[8]",
+      "race": "HIGH_ELF",
+      "job": "WARDEN",
+      "template": "wpn_warden_tower_mace",
+      "shortfall": 15,
+      "shards_after": 1,
+      "power": 15
+    },
+    {
+      "test": "firstWeapons()[9]",
+      "race": "DWARF",
+      "job": "VANGUARD",
+      "template": "wpn_vanguard_greatsword",
+      "shortfall": 0,
+      "shards_after": 0,
+      "power": 18
+    },
+    {
+      "test": "firstWeapons()[10]",
+      "race": "DWARF",
+      "job": "ARCANIST",
+      "template": "wpn_arcanist_staff",
+      "shortfall": 10,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[11]",
+      "race": "DWARF",
+      "job": "RANGER",
+      "template": "wpn_ranger_longbow",
+      "shortfall": 5,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[12]",
+      "race": "DWARF",
+      "job": "WARDEN",
+      "template": "wpn_warden_tower_mace",
+      "shortfall": 15,
+      "shards_after": 1,
+      "power": 15
+    },
+    {
+      "test": "firstWeapons()[13]",
+      "race": "DRAKARI",
+      "job": "VANGUARD",
+      "template": "wpn_vanguard_greatsword",
+      "shortfall": 0,
+      "shards_after": 0,
+      "power": 18
+    },
+    {
+      "test": "firstWeapons()[14]",
+      "race": "DRAKARI",
+      "job": "ARCANIST",
+      "template": "wpn_arcanist_staff",
+      "shortfall": 10,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[15]",
+      "race": "DRAKARI",
+      "job": "RANGER",
+      "template": "wpn_ranger_longbow",
+      "shortfall": 5,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[16]",
+      "race": "DRAKARI",
+      "job": "WARDEN",
+      "template": "wpn_warden_tower_mace",
+      "shortfall": 15,
+      "shards_after": 1,
+      "power": 15
+    },
+    {
+      "test": "firstWeapons()[17]",
+      "race": "BEASTFOLK",
+      "job": "VANGUARD",
+      "template": "wpn_vanguard_greatsword",
+      "shortfall": 0,
+      "shards_after": 0,
+      "power": 18
+    },
+    {
+      "test": "firstWeapons()[18]",
+      "race": "BEASTFOLK",
+      "job": "ARCANIST",
+      "template": "wpn_arcanist_staff",
+      "shortfall": 10,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[19]",
+      "race": "BEASTFOLK",
+      "job": "RANGER",
+      "template": "wpn_ranger_longbow",
+      "shortfall": 5,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[20]",
+      "race": "BEASTFOLK",
+      "job": "WARDEN",
+      "template": "wpn_warden_tower_mace",
+      "shortfall": 15,
+      "shards_after": 1,
+      "power": 15
+    },
+    {
+      "test": "firstWeapons()[21]",
+      "race": "UMBRAKIN",
+      "job": "VANGUARD",
+      "template": "wpn_vanguard_greatsword",
+      "shortfall": 0,
+      "shards_after": 0,
+      "power": 18
+    },
+    {
+      "test": "firstWeapons()[22]",
+      "race": "UMBRAKIN",
+      "job": "ARCANIST",
+      "template": "wpn_arcanist_staff",
+      "shortfall": 10,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[23]",
+      "race": "UMBRAKIN",
+      "job": "RANGER",
+      "template": "wpn_ranger_longbow",
+      "shortfall": 5,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[24]",
+      "race": "UMBRAKIN",
+      "job": "WARDEN",
+      "template": "wpn_warden_tower_mace",
+      "shortfall": 15,
+      "shards_after": 1,
+      "power": 15
+    },
+    {
+      "test": "firstWeapons()[25]",
+      "race": "SERAPHIM",
+      "job": "VANGUARD",
+      "template": "wpn_vanguard_greatsword",
+      "shortfall": 0,
+      "shards_after": 0,
+      "power": 18
+    },
+    {
+      "test": "firstWeapons()[26]",
+      "race": "SERAPHIM",
+      "job": "ARCANIST",
+      "template": "wpn_arcanist_staff",
+      "shortfall": 10,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[27]",
+      "race": "SERAPHIM",
+      "job": "RANGER",
+      "template": "wpn_ranger_longbow",
+      "shortfall": 5,
+      "shards_after": 1,
+      "power": 16
+    },
+    {
+      "test": "firstWeapons()[28]",
+      "race": "SERAPHIM",
+      "job": "WARDEN",
+      "template": "wpn_warden_tower_mace",
+      "shortfall": 15,
+      "shards_after": 1,
+      "power": 15
+    }
+  ]
+}

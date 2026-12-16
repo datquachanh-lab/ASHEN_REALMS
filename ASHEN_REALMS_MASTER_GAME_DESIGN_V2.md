@@ -154,6 +154,8 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 [HB trên Paper](review/scale-04b/hb.json) xác nhận số thiếu trong bảng cho Ranger, Arcanist và Warden sau khi mỗi nhân vật nhận thưởng tập luyện một lần. Đã kiểm tra gợi ý và số dư sau thoát. Chưa rèn ba món này.
 
+[JG ngoại tuyến](review/scale-04b/jg/result.json) đã kiểm 28 tổ hợp tộc và lớp qua rèn, gửi lại mã giao dịch, mở lại SQLite V4, trang bị và tháo. 21 tổ hợp thiếu vàng giữ nguyên số dư và nguyên liệu sau khi bị từ chối. Sau khi bù bằng fixture, cả 28 tổ hợp đạt khi đủ chi phí. Callback và quyền giữ vật phẩm được mô phỏng. Vẫn cần kiểm hành trình thật trên Paper và nguồn vàng trong game.
+
 [HC ngoại tuyến](review/scale-04b/hc.json) bổ sung tên vũ khí và phần vàng còn thiếu vào mô tả từng lớp trước khi chọn. Số dư lấy từ hồ sơ lúc mở menu. [HD trên Paper](review/scale-04b/hd.json) xác nhận nội dung bốn ô theo quyền khi mở menu. Chưa xác minh trực quan độ dài tooltip trên client. Trong Core hiện tại, chưa tìm thấy hoạt động người chơi nào bù phần thiếu sau thưởng tập luyện.
 
 Nếu mục tiêu là cả bốn lớp đều có thể rèn ngay, cần quyết định cách bù phần thiếu. Nếu muốn người chơi phải kiếm thêm, cần chứng minh có nguồn vàng tiếp cận được trước khi chặn tiến trình. Khoản thưởng hiện đến **trước** lúc chọn lớp, nên không thể dựa vào lớp tương lai để tính số dư ở bước đó.

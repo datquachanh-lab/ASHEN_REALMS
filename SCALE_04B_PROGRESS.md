@@ -2,6 +2,21 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JG · Vũ khí đầu tiên cho cả bảy tộc và bốn lớp
+
+[28/28 ca SQLite V4](review/scale-04b/jg/result.json) · [Mã kiểm thử](src/test/java/com/ashenrealms/rpg/database/FirstWeaponJourneyTest.java) · 138/138 tập trung · 1.461/1.461 hồi quy, không bỏ qua ca cũ.
+
+| Lớp | Vũ khí T1 | Thiếu khi có 150 vàng | Sức mạnh sau trang bị | Chỉ số cộng thêm |
+|---|---|---:|---:|---|
+| Vanguard | Greatsword | 0 | 18 | STR +6, VIT +3 |
+| Arcanist | Staff | 10 | 16 | INT +7, WIS +3 |
+| Ranger | Longbow | 5 | 16 | DEX +6, CRIT +3% |
+| Warden | Tower Mace | 15 | 15 | WIS +5, VIT +4 |
+
+Mỗi ca bắt đầu với 4 Shard và 2 Core. Trong 21 ca thiếu vàng, giao dịch bị từ chối, không mất nguyên liệu, không tạo vật phẩm hoặc hàng giao dịch. Chỉ dữ liệu thử mới được bù đúng phần thiếu. Cả 28 ca rèn thành công khi đủ chi phí. Gửi lại mã giao dịch không gọi giao lần hai. Sau khi mở lại SQLite, vật phẩm chưa tự trang bị. Trang bị đúng món cho chỉ số trên, tháo ra thì hết bonus.
+
+Callback giao và bằng chứng cầm đồ được mô phỏng. Chưa kiểm túi thật, thao tác GUI hoặc khởi động lại Paper trong lượt này. Nguồn vàng cho ba lớp còn thiếu vẫn chờ quyết định. Không đổi kinh tế hoặc công thức. RELEASE HOLD.
+
 ## JF · Bảng chỉ số khi đăng nhập
 
 Khi có nhiều món trong túi cần làm mới, Core đọc lịch sử đã giao một lần cho nhóm đó. Từng món vẫn phải khớp chủ, đời, phiên, ô, revision và biên nhận. Không giữ kết quả qua phiên. Việc trang bị vẫn kiểm riêng.
