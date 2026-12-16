@@ -10,6 +10,21 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GB · Iron Wall và hồi MP khi vào lại nhanh
+
+**Đạt trong mẫu Paper 1.21.4 build 232, cùng JVM, hồi thụ động bật trong sandbox.** Hai client từ cache kết nối nối tiếp bằng cùng nhân vật. Plugin QA chọn ô 4 và phát một sự kiện Bukkit `RIGHT_CLICK_AIR`. Có tiêu hao thực qua Core, chưa chứng minh thao tác phím K. Lượt GA trước đó gặp GLFW ở menu và chưa đăng nhập.
+
+| Mốc kể từ lúc trừ 22 MP | Quan sát |
+|---|---|
+| 1,225 s | Phiên 2 giữ 68/90 MP như cuối phiên 1 và còn cờ giao tranh |
+| 2,597 s | Lần hồi MP đầu tiên. Tốc độ 1,950 MP/s trong khoảng 2,7–5,8 s |
+| 6,047 s | Lần đầu thấy hết giao tranh. Tốc độ 5,400 MP/s trong khoảng 6,2–8,7 s |
+| 18,047 s | Lần đầu thấy hồi chiêu bằng 0. Sai lệch so với hạn 18 s dưới 2 ms tại mỗi lần đọc thời gian còn lại |
+
+[Ảnh khi giao tranh](review/scale-04b/gb.png) hiện MP 72/90, COMBAT 1,4 s và CD 13,4 s. [Ảnh sau giao tranh](review/scale-04b/gb-full.png) hiện MP 90/90 và CD 7,6 s. Mốc trên là thời điểm lấy mẫu, có khoảng trống khi đổi phiên.
+
+[Manifest GB](review/scale-04b/gb.json) và [dữ liệu](review/scale-04b/gb.tsv) dùng tick, nano giây tương đối, loại bản ghi. Dòng wall ghi phiên và nano giây hồi chiêu còn lại. Chạy `python -B review/scale-04b/verify_gb.py` với Python 3.10+ để kiểm 1.175 mẫu tài nguyên, 446 mẫu hồi chiêu và hash ảnh. Đối chiếu riêng tại máy thử cho thấy SQLite toàn vẹn, 6 instance, 5 liên kết trang bị, 25 giao dịch và Inventory NBT của hai nhân vật khớp trước/sau. Paper và cả hai client thoát mã 0. Chưa kiểm qua restart. Giữ 35/38 và RELEASE HOLD.
+
 ## FY và FZ · Giữ thời hạn khi vào lại sau trúng đòn
 
 **Đạt trong mẫu Paper 1.21.4 build 232, cùng JVM.** Dùng lại công cụ và nguồn sát thương của FX trên bản sao độc lập, bật riêng hồi thụ động. Hai client 1.21.4 từ cache vào nối tiếp với cùng nhân vật, cùng đời. Một đòn trừ 2,887253 HP và 4 Poise. Thời gian sau đây tính bằng giây kể từ khi Core báo đòn trúng.
@@ -23,7 +38,7 @@ Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy
 
 [Kiểm thử FY](review/scale-04b/fy.json) đạt 73/73 tập trung và 1.250/1.250 hồi quy, đủ 1.242 ca cũ. Đối chiếu 390 đầu vào, 134 XML hồi quy và 460 lớp trong JAR. [RecoveryPulses](src/main/java/com/ashenrealms/rpg/listeners/RecoveryPulses.java) giữ tạm thời hạn theo UUID, đời nhân vật và phiên. Khi được phép chơi lại, bộ hồi trừ thời gian đã qua và CombatLife dùng mốc cũ. Không giữ đối tượng người chơi, vật phẩm hay số dư qua bước này. Xóa khi chết, bỏ qua khi khác đời. Dọn mốc hết hạn mỗi 20 tick.
 
-Chạy `python -B review/scale-04b/verify_fz.py` để kiểm hai TSV và hash ảnh. Công cụ không kiểm lại DB hoặc playerdata riêng. Chưa thử Iron Wall rồi vào lại nhanh trên Paper, chưa giữ thời hạn qua restart. Không thay đổi công thức, mặc định vẫn tắt. Không nâng kết quả CC-04.
+Chạy `python -B review/scale-04b/verify_fz.py` để kiểm hai TSV và hash ảnh. Công cụ không kiểm lại DB hoặc playerdata riêng. Tại mốc FZ chưa thử Iron Wall vào lại nhanh. GB đã bổ sung mẫu cùng JVM. Không thay đổi công thức, mặc định vẫn tắt. Không nâng kết quả CC-04.
 
 ## FX · Vào lại sau 1,30 giây làm mất thời hạn hồi
 
