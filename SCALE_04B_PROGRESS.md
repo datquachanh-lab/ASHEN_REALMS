@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HT · Thời điểm trúng đòn trong bản xem trước
+
+[Ảnh Thiên thạch](ui/royal/draw/demo-ht-contact.png) · [62 lượt đo](review/scale-04b/ht.json) · [Mở bản xem trước sau khi tải](ui/royal/Preview.html)
+
+Đã chạy 31 kỹ năng có và không có mục tiêu bằng BridgeFixture với JAR HS. Mẫu cấp 1 ghi 40 lượt trừ HP và 18 yêu cầu chớp. Thiên thạch thi triển ở tick 18 và trúng ở 34, 54, 74, 94, 114. Năm tên trúng cùng tick 6. Cả 31 cảnh không có mục tiêu đều không phát yêu cầu chớp. Kiểm 2.245 khung thời gian của giao diện gồm cả tạm dừng và chuyển mốc. Ảnh từ Edge ngoại tuyến chỉ hiển thị phần hiệu ứng. Chưa xác minh hạt trong Minecraft, điều kiện phản đòn hay độ trễ mạng. Không đổi plugin và pack.
+
 ## HS · Xác nhận trúng đòn
 
 [Đối soát XML và JAR](review/scale-04b/hs.json) · 236/236 tập trung, 1.379/1.379 hồi quy, giữ đủ 1.371 ca HR. 478 class khớp JAR HS. Xác minh lại 588 giá trong bản xem trước. Không đổi pack, cân bằng hay dữ liệu.

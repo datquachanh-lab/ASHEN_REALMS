@@ -1,6 +1,6 @@
 # Ashen Realms · Hoàng Gia
 
-Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp, tộc và giới tính, bấm từng biểu tượng rồi xoay góc nhìn. Khung minh họa dùng hình V5 hiện có. Đường hạt lấy từ CastCue.frame trong JAR HP. Chuyển động được phát chậm, lặp lại để so sánh. Chớp tiếp xúc cần trúng đích thực tế nên không có trong mô phỏng.
+Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp, tộc và giới tính, bấm từng biểu tượng rồi xoay góc nhìn. Khung minh họa dùng hình V5 hiện có. Đường hạt lấy từ CastCue.frame trong JAR HP. Chuyển động được phát chậm, lặp lại để so sánh. Từ HT, chớp tại mục tiêu minh họa thời điểm Core yêu cầu hiệu ứng trong cảnh thử.
 
 ![Vanguard](draw/demo-bar0.png)
 ![Arcanist](draw/demo-bar1.png)
@@ -10,6 +10,14 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 [Hồ sơ](draw/demo-profile.png) · [Sổ kỹ năng](draw/demo-3.png) · [Lò Rèn](draw/demo-smith-craft.png)
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
+
+## HT · Xem từng lần trúng
+
+Chọn **Arcanist → Thiên thạch → Trúng · 34** để dừng ở 1,70 giây. Dùng thanh kéo để xem trước và sau mốc. Đổi sang **Không có mục tiêu** để so sánh. Với năm tên của Ranger, chọn mốc **5 đòn · 6**. Mở đầu và chớp trúng được phát riêng. Chọn tốc độ ×1 hoặc ×0,5. Khi hệ thống yêu cầu giảm chuyển động, bấm Phát tiếp để bắt đầu.
+
+[Ảnh bản xem trước](draw/demo-ht-contact.png) · [Trình xuất](ContactSamples.java) · [Dữ liệu kiểm tra](../../review/scale-04b/ht.json)
+
+Mỗi kỹ năng chạy riêng qua BridgeFixture cấp 1, đồng hồ 20 tick/giây trong 10 giây. Quái mô phỏng có 10.000 HP, đứng cách 2 khối và không đánh trả. Mẫu không có lượt trừ HP chưa đủ để kết luận chiêu không gây sát thương ở tình huống khác. Chọn cấp 17 hoặc 46 chỉ thay bảng giá. Dấu sao năm tia kéo dài 5 tick để dễ xem. Màu và độ dài của chớp minh họa chưa đo trong Minecraft.
 
 ## HS · Tín hiệu trúng đòn
 

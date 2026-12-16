@@ -1,5 +1,6 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [HT · Xem từng lần trúng](ui/royal/README.md) · [62 cảnh ngoại tuyến](review/scale-04b/ht.json) · RELEASE HOLD
 > [HS · Tín hiệu trúng đòn](ui/royal/README.md) · [1.379/1.379 ngoại tuyến](review/scale-04b/hs.json) · Chưa đo trên client · RELEASE HOLD
 > [HR · Giá kỹ năng theo cấp](ui/royal/README.md) · [1.371/1.371 ngoại tuyến](review/scale-04b/hr.json) · 588 lượt thi triển trên 28 tổ hợp · RELEASE HOLD
 > [HQ · 25 biểu tượng Lò Rèn](ui/royal/README.md) · [1.342/1.342 ngoại tuyến](review/scale-04b/hq.json) · Chưa chạy client · RELEASE HOLD
