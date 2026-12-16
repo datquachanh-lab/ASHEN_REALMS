@@ -1,0 +1,90 @@
+{
+  "scope": "Paper 1.21.4 loopback, three sequential Human male profiles. GateQA simulated menu clicks for race, gender and class. Real client attack, dodge and /ashen blacksmith cost. Optional training and grant enabled. No craft attempted.",
+  "status": "PASS_COST_LOOKUP_ONLY",
+  "jarSHA256": "A09244B808C0073DE5E7C2F5510CA01E17229AFCBC97AE9D8BE47E26307EA61F",
+  "paperSHA256": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "gateSHA256": "DCFFD25C23ED24B84E8EB7F40D684673F81CC9B756AB65DFD432F23046053953",
+  "paperExit": 0,
+  "paperLogSHA256": "31FE13DF7117DE8431B903EACDB2133BD4536F84EE0449695CF06D51D5E4A84C",
+  "changedTables": {
+    "players": 3,
+    "player_floors": 3,
+    "character_resources": 3,
+    "character_generations": 3,
+    "material_balances": 6
+  },
+  "oldRowsIntact": true,
+  "oldInventoriesIntact": true,
+  "integrityCheck": "ok",
+  "cases": [
+    {
+      "playerClass": "Arcanist",
+      "weapon": "Ashen Staff [T1]",
+      "gold": 150,
+      "cost": 160,
+      "missing": 10,
+      "shard": [
+        4,
+        3
+      ],
+      "core": [
+        2,
+        2
+      ],
+      "tutorialCompleted": true,
+      "grantMarker": true,
+      "generation": 1,
+      "savedStacks": 0,
+      "clientExit": 0,
+      "logSHA256": "D43E54022BA662D69AE5A18B2D743023CD945AD303F5CE34570BFDD166962967",
+      "image": "hb-arcanist.png",
+      "imageSHA256": "68F0E2579A7E701AEDC816B3BD5071293BBD79F7B33400F4FE6B5EE610DEE9DE"
+    },
+    {
+      "playerClass": "Ranger",
+      "weapon": "Ashen Longbow [T1]",
+      "gold": 150,
+      "cost": 155,
+      "missing": 5,
+      "shard": [
+        4,
+        3
+      ],
+      "core": [
+        2,
+        2
+      ],
+      "tutorialCompleted": true,
+      "grantMarker": true,
+      "generation": 1,
+      "savedStacks": 0,
+      "clientExit": 0,
+      "logSHA256": "592815FDABE005DA7B632F9D5F7F63418397DC33B7FF28A1527BFDF97D0EB655",
+      "image": "hb-ranger.png",
+      "imageSHA256": "D319AC109AD28A005539784775897F3CFCF7BABEF69AC66CD9ACDDE1C544FA29"
+    },
+    {
+      "playerClass": "Warden",
+      "weapon": "Ashen Tower Mace [T1]",
+      "gold": 150,
+      "cost": 165,
+      "missing": 15,
+      "shard": [
+        4,
+        3
+      ],
+      "core": [
+        2,
+        2
+      ],
+      "tutorialCompleted": true,
+      "grantMarker": true,
+      "generation": 1,
+      "savedStacks": 0,
+      "clientExit": 0,
+      "logSHA256": "82E9F3013212A6F370784B628F6E8E83A3D37D625B2D7BE5D3BC533B2A8CD802",
+      "image": "hb-warden.png",
+      "imageSHA256": "368BE4A4142629F1E32EF6CAD0AC744B773C9434DA148474B61D0DE732ADD014"
+    }
+  ]
+}

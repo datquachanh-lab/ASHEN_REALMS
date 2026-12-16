@@ -10,6 +10,22 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## HB · Sau tập luyện, ba lớp đủ nguyên liệu nhưng thiếu vàng
+
+**16/12/2026 · PASS trong phạm vi tra giá.** Trên Paper 1.21.4, cả ba nhân vật Human nam mới đều nhận 150 vàng, 4 Ashen Iron Shard và 2 Mossy Stone Core khi hoàn thành bài tập Valthera. Mỗi công thức dưới đây cần 3 Shard và 2 Core. Kết hợp với HA, lệnh `/ashen blacksmith cost` đã gợi ý đúng vũ khí Tầng 1 cho bốn lớp.
+
+| Ảnh trong game | Món T1 | Giá | Còn thiếu |
+|---|---|---:|---:|
+| [Ranger](review/scale-04b/hb-ranger.png) | Longbow | 155 | 5 |
+| [Arcanist](review/scale-04b/hb-arcanist.png) | Staff | 160 | 10 |
+| [Warden](review/scale-04b/hb-warden.png) | Tower Mace | 165 | 15 |
+
+**Cách kiểm tra.** Ba client chạy lần lượt trên localhost. GateQA chuẩn bị điểm xuất phát và mô phỏng thao tác chọn tộc, giới tính, lớp trong GUI. Client thực đi tới Valthera, đánh trúng golem đứng yên, né và tra giá. Tùy chọn thưởng được bật riêng trong sandbox. Không cấp bù, chưa thử rèn ba món trên.
+
+**[Đối soát HB](review/scale-04b/hb.json).** Sau khi ba client và Paper thoát với mã 0, SQLite kiểm tra toàn vẹn thành công. Mỗi nhân vật đời 1 có đúng hai dấu hoàn thành bài tập và nhận thưởng, số dư khớp ảnh. Không phát sinh instance hoặc giao dịch rèn. Túi đã lưu của ba nhân vật mới trống. Các hàng dữ liệu cũ và hai túi có sẵn giữ nguyên.
+
+P07 chờ quyết định về nguồn vàng đầu game. Giữ nguyên giá, thưởng mặc định tắt và RELEASE HOLD.
+
 ## GZ–HA · Tra chi phí vũ khí theo lớp
 
 Sau khi chọn lớp, dùng `/ashen blacksmith cost` để xem một vũ khí dùng hai nguyên liệu Tầng 1, số dư và phần còn thiếu. Nếu có nhiều lựa chọn hợp lệ, ưu tiên ít vàng nhất rồi mã công thức. Bỏ qua mã trang bị có nhiều công thức để tránh báo nhầm giá. Lệnh có mã cụ thể vẫn xem được món của lớp khác. Menu rèn ghi rõ lớp sử dụng và số nguyên liệu ngay ở nút xác nhận. Không đổi quyền rèn hay quyền trang bị.

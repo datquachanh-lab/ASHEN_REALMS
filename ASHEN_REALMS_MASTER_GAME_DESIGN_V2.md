@@ -132,6 +132,8 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 [HA trên Paper](review/scale-04b/ha.json) xác nhận gợi ý Greatsword trên Vanguard và cảnh báo khác lớp khi tra Staff. Lệnh xem giá không trừ phí. Không thay đổi số vàng được cấp hoặc nguồn nguyên liệu.
 
+[HB trên Paper](review/scale-04b/hb.json) xác nhận số thiếu trong bảng cho Ranger, Arcanist và Warden sau khi mỗi nhân vật nhận thưởng tập luyện một lần. Đã kiểm tra gợi ý và số dư sau thoát. Chưa rèn ba món này.
+
 Nếu mục tiêu là cả bốn lớp đều có thể rèn ngay, cần quyết định cách bù phần thiếu. Nếu muốn người chơi phải kiếm thêm, cần chứng minh có nguồn vàng tiếp cận được trước khi chặn tiến trình. Khoản thưởng hiện đến **trước** lúc chọn lớp, nên không thể dựa vào lớp tương lai để tính số dư ở bước đó.
 
 **Rune · Chờ Owner.** Ô khảm có thể bị khóa, trống, đã khảm hoặc hỏng. Bảng giữ cả đề xuất ngày 16/12 và [runes.yml hiện tại](src/main/resources/config/runes.yml). Chưa thay đổi chỉ số.
