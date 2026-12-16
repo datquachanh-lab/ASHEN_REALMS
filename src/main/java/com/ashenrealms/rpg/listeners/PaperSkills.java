@@ -44,6 +44,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final Set<UUID> admitted=new HashSet<>(),syncing=new HashSet<>(),publishingMob=new HashSet<>();
     private final Map<Contact,Receipt> receipts=new HashMap<>();
     private final Map<UUID,List<HitReport.ImpactId>> earlyBasic=new HashMap<>();
+    private final CastCue cues=new CastCue();
     private final Map<UUID,Cast> recent=new HashMap<>();
     private final Map<UUID,CombatClock.Deadline> tutorialCd=new HashMap<>();
     private final StatChangeListener observer;
@@ -285,6 +286,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private void tick() {
         if(!open)return;
         bridge.advance();scene.prune();int tick=Bukkit.getCurrentTick();
+        cues.tick(tick,this::online);
         if (recovery != null && tick % 20 == 0) recovery.prune(combat.life.clock.monotonicNanos());
         earlyBasic.clear();
         receipts.values().removeIf(r->r.tick!=tick);
@@ -313,6 +315,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 recovery.note(sessions.current.get(r.targetId()), PassiveRecovery.Event.TOOK_HIT);
         }
         Cast c=recent.get(r.castId());
+        if(c!=null && r.landed() && !r.parried() && r.appliedHp()>0) cues.impact(c,r.targetId(),this::online);
         if(c==null && r.isBasic()) earlyBasic.computeIfAbsent(r.castId(),k->new ArrayList<>()).add(r.impactId());
         if(c!=null && r.isBasic()) bridge.ownership(c).ifPresent(ticket->receipts.put(new Contact(c.life().id(),r.targetId()),
                 new Receipt(ticket,r.impactId(),Bukkit.getCurrentTick())));
@@ -381,7 +384,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private void track(Cast c) {
         recent.put(c.id(),c);scene.capture(c);
         var caster = online(c.life());
-        if (caster != null) CastCue.show(caster, c.skill().id(), combat.plugin.getLogger());
+        if (caster != null) cues.start(caster,c,Bukkit.getCurrentTick());
         var impacts=earlyBasic.remove(c.id());
         if(impacts!=null)bridge.ownership(c).ifPresent(ticket->{
             for(var key:impacts)receipts.put(new Contact(c.life().id(),key.targetId()),new Receipt(ticket,key,Bukkit.getCurrentTick()));
@@ -595,7 +598,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
     }
     @Override public void close() {
-        open=false;combat.skills=null;scene.summons.clear();
+        cues.clear();open=false;combat.skills=null;scene.summons.clear();
         release(bridge::close);
         if(timer!=null)release(timer::cancel);
         if(extension!=null)release(extension);

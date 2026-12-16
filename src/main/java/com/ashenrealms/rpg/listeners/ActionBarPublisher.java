@@ -135,7 +135,7 @@ public final class ActionBarPublisher implements AutoCloseable {
             return decision;
         }
 
-        Component component = Component.text(decision.text());
+        Component component = palette(decision.text());
         componentAllocations++;
         player.sendActionBar(component);
         actionBarSends++;
@@ -145,6 +145,23 @@ public final class ActionBarPublisher implements AutoCloseable {
             alerts++;
         }
         return decision;
+    }
+
+    static Component palette(String text) {
+        if (text.isEmpty()) return Component.empty();
+        var result=Component.text();
+        int start=0;
+        while (start<text.length()) {
+            int end=text.indexOf(" | ",start);
+            String part=text.substring(start,end<0?text.length():end);
+            int color=part.startsWith("HP ")?0xff6861:part.startsWith("MP ")?0x66baff:
+                    part.startsWith("STA ")?0xa1e969:part.startsWith("POISE ")?0xde9eff:0xffd77b;
+            if (start>0) result.append(Component.text(" | ",net.kyori.adventure.text.format.TextColor.color(0xb59062)));
+            result.append(Component.text(part,net.kyori.adventure.text.format.TextColor.color(color)));
+            if (end<0) break;
+            start=end+3;
+        }
+        return result.build();
     }
 
     public Telemetry telemetry() {

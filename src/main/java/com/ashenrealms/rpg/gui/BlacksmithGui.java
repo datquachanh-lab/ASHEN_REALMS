@@ -740,7 +740,7 @@ public final class BlacksmithGui {
         Inventory inv = Bukkit.createInventory(
                 holder,
                 INVENTORY_SIZE,
-                Component.text("Lò Rèn Ashen", HEADER_HEX, TextDecoration.BOLD)
+                RoyalUi.ready(player) ? RoyalUi.page(4) : Component.text("Lò Rèn Ashen", HEADER_HEX, TextDecoration.BOLD)
         );
         holder.setInventory(inv);
         populateInventory(inv, player, state);
@@ -748,7 +748,8 @@ public final class BlacksmithGui {
     }
 
     private void populateInventory(Inventory inv, Player player, SessionState state) {
-        PlayerJournal.frame(inv);
+        boolean styled = RoyalUi.ready(player);
+        if (styled) inv.clear(); else PlayerJournal.frame(inv);
         characterManager.getCached(player.getUniqueId()).ifPresent(d ->
                 inv.setItem(7, ItemBuilder.of(Material.GOLD_NUGGET)
                         .name(Component.text(d.getGold() + " vàng", GOLD_ACCENT))
@@ -769,6 +770,17 @@ public final class BlacksmithGui {
                     .lore(List.of(Component.text(hint, TextColor.color(0xffeac2)),
                             Component.text(active ? "Đang xem" : "Nhấn để mở", NamedTextColor.AQUA)))
                     .hideFlags().build();
+            if (styled) {
+                String icon = switch (tab) {
+                    case CRAFT_T1 -> "forge";
+                    case TIER_UPGRADE -> "upgrade";
+                    case REPAIR -> "repair";
+                    case RUNE_INFUSION -> "runes";
+                    case STONE_FUSION -> "fusion";
+                    case STAT_PREVIEW -> "elven_focus";
+                };
+                button.editMeta(meta -> meta.setItemModel(org.bukkit.NamespacedKey.fromString("ashen:"+icon)));
+            }
             if (active) button.editMeta(meta -> meta.setEnchantmentGlintOverride(true));
             inv.setItem(tab.slot(), button);
         }

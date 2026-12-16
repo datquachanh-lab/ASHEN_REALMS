@@ -112,7 +112,7 @@ public final class GuiManager {
         }
 
         openGuis.put(uuid, AshenGuiHolder.GuiType.RACE_SELECTION);
-        player.openInventory(RaceSelectionGui.create(raceKey));
+        player.openInventory(RaceSelectionGui.create(raceKey, RoyalUi.ready(player)));
         return true;
     }
 
@@ -128,7 +128,7 @@ public final class GuiManager {
         }
         var holder = new AshenGuiHolder(AshenGuiHolder.GuiType.GENDER_SELECTION);
         var inventory = plugin.getServer().createInventory(holder,27,
-                Component.text(s.race().getDisplayName()+" • Chọn giới tính",NamedTextColor.GOLD));
+                RoyalUi.ready(player) ? RoyalUi.page(1) : Component.text(s.race().getDisplayName()+" • Chọn giới tính",NamedTextColor.GOLD));
         holder.setInventory(inventory);
         for (var gender:CharacterGender.values()) {
             boolean male=gender==CharacterGender.MALE;
@@ -180,7 +180,7 @@ public final class GuiManager {
         BlacksmithGui smith = player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH)
                 ? plugin.getBlacksmithGui() : null;
         CharacterData profile = cached.orElseThrow();
-        player.openInventory(ClassSelectionGui.create(classKey, smith, profile.getGold(), profile.getRace()));
+        player.openInventory(ClassSelectionGui.create(classKey, smith, profile.getGold(), profile.getRace(), RoyalUi.ready(player)));
         return true;
     }
 

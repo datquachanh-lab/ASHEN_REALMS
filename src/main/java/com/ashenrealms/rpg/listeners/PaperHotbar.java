@@ -156,6 +156,9 @@ final class PaperHotbar {
             meta.displayName(Component.text(b.skill().replace('_', ' ')));
         } else {
             meta.setItemModel(skillModel(b));
+            var visual = meta.getCustomModelDataComponent();
+            visual.setStrings(java.util.List.of("ashen:" + b.skill()));
+            meta.setCustomModelDataComponent(visual);
             meta.displayName(Component.text(skillLabel(b)).decoration(
                     net.kyori.adventure.text.format.TextDecoration.ITALIC, false));
         }

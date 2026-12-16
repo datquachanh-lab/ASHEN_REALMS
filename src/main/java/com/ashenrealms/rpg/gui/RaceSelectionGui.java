@@ -42,11 +42,15 @@ public final class RaceSelectionGui {
     }
 
     public static Inventory create(NamespacedKey raceKey) {
+        return create(raceKey, false);
+    }
+
+    static Inventory create(NamespacedKey raceKey, boolean styled) {
         AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.RACE_SELECTION);
         Inventory inventory = Bukkit.createInventory(
                 holder,
                 INVENTORY_SIZE,
-                Component.text("AshenRPG - Chọn Chủng Tộc", NamedTextColor.GOLD, TextDecoration.BOLD)
+                styled ? RoyalUi.page(0) : Component.text("AshenRPG - Chọn Chủng Tộc", NamedTextColor.GOLD, TextDecoration.BOLD)
         );
         holder.setInventory(inventory);
 
@@ -54,7 +58,7 @@ public final class RaceSelectionGui {
                 .name(Component.text(" ", NamedTextColor.DARK_GRAY))
                 .hideFlags()
                 .build();
-        for (int slot = 0; slot < INVENTORY_SIZE; slot++) {
+        if (!styled) for (int slot = 0; slot < INVENTORY_SIZE; slot++) {
             inventory.setItem(slot, filler);
         }
 

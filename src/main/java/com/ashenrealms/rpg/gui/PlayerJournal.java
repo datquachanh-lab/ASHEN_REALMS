@@ -31,11 +31,11 @@ final class PlayerJournal {
         }
     }
 
-    private static Inventory page(AshenGuiHolder.GuiType type, String name) {
+    private static Inventory page(AshenGuiHolder.GuiType type, String name, Component title) {
         var holder = new AshenGuiHolder(type);
-        Inventory inv = Bukkit.createInventory(holder, 54, Component.text(name, INK, TextDecoration.BOLD));
+        Inventory inv = Bukkit.createInventory(holder, 54, title != null ? title : Component.text(name, INK, TextDecoration.BOLD));
         holder.setInventory(inv);
-        frame(inv);
+        if (title == null) frame(inv);
         return inv;
     }
 
@@ -55,7 +55,9 @@ final class PlayerJournal {
     }
 
     static void profile(Player player, CharacterData d, CharacterStats stats, ResourceSnapshot pool) {
-        Inventory inv = page(AshenGuiHolder.GuiType.PROFILE, "Hồ sơ nhân vật");
+        Component title = RoyalUi.ready(player) ? RoyalUi.profile(d,stats,pool) : null;
+        Inventory inv = page(AshenGuiHolder.GuiType.PROFILE, "Hồ sơ nhân vật", title);
+        if (title != null) { player.openInventory(inv); return; }
         card(inv, 10, PLAYER_HEAD, d.getUsername(), d.hasRace() ? d.getRace().getDisplayName() : "Chưa chọn tộc",
                 d.gender() == null ? "Chưa chọn giới tính" : d.gender().label);
         card(inv, 12, BOOK, d.hasPlayerClass() ? d.getPlayerClass().getDisplayName() : "Chưa chọn lớp",
@@ -146,7 +148,7 @@ final class PlayerJournal {
     }
 
     static void skills(Player player, CharacterData d, SkillCatalog catalog) {
-        Inventory inv = page(AshenGuiHolder.GuiType.SKILLS, "Sổ kỹ năng");
+        Inventory inv = page(AshenGuiHolder.GuiType.SKILLS, "Sổ kỹ năng", RoyalUi.ready(player) ? RoyalUi.page(3) : null);
         String race = d.hasRace() ? d.getRace().getId() : null;
         String role = d.hasPlayerClass() ? d.getPlayerClass().getId() : null;
         card(inv, 13, ENCHANTED_BOOK, role == null ? "Chưa chọn lớp" : d.getPlayerClass().getDisplayName(),
@@ -169,7 +171,7 @@ final class PlayerJournal {
             if (s.range() > 0) lines.add("Tầm  " + number(s.range()) + " khối");
             if (s.radius() > 0) lines.add("Bán kính  " + number(s.radius()) + " khối");
             card(inv, index, AMETHYST_SHARD, s.slot() + " • " + art.title(), lines.toArray(String[]::new));
-            inv.getItem(index).editMeta(meta -> meta.setItemModel(SkillArt.model(s.id())));
+            inv.getItem(index).editMeta(meta -> meta.setItemModel(RoyalUi.ready(player) ? org.bukkit.NamespacedKey.fromString("ashen:"+s.id()) : SkillArt.model(s.id())));
         }
         card(inv, 39, CLOCK, "Hồi chiêu", "Xem thời gian thực trên thanh nhanh.", "Chi phí trong sổ là giá trị cơ bản.");
         card(inv, 41, PAPER, "Hồ sơ nhân vật", "/ashen profile gui");

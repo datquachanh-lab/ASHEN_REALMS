@@ -68,11 +68,15 @@ public final class ClassSelectionGui {
     }
 
     static Inventory create(NamespacedKey classKey, BlacksmithGui smith, long gold, Race race) {
+        return create(classKey, smith, gold, race, false);
+    }
+
+    static Inventory create(NamespacedKey classKey, BlacksmithGui smith, long gold, Race race, boolean styled) {
         AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.CLASS_SELECTION);
         Inventory inventory = Bukkit.createInventory(
                 holder,
                 INVENTORY_SIZE,
-                Component.text("AshenRPG - Chọn Class", NamedTextColor.GOLD, TextDecoration.BOLD)
+                styled ? RoyalUi.page(2) : Component.text("AshenRPG - Chọn Class", NamedTextColor.GOLD, TextDecoration.BOLD)
         );
         holder.setInventory(inventory);
 
@@ -80,7 +84,7 @@ public final class ClassSelectionGui {
                 .name(Component.text(" ", NamedTextColor.DARK_GRAY))
                 .hideFlags()
                 .build();
-        for (int slot = 0; slot < INVENTORY_SIZE; slot++) {
+        if (!styled) for (int slot = 0; slot < INVENTORY_SIZE; slot++) {
             inventory.setItem(slot, filler);
         }
 

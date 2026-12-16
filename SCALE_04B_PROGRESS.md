@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HP · Giao diện Hoàng Gia và chuyển động kỹ năng
+
+[Thiết kế và giới hạn](ui/royal/README.md) · [Xem thử](ui/royal/Preview.html) · [Đối chiếu XML](review/scale-04b/hp.json)
+
+Tái sử dụng 14 chân dung V5. Sáu trang dùng font tùy chọn, 4 lớp dùng 31 quỹ đạo kỹ năng. Giữ thanh tài nguyên, điều kiện kích hoạt, hồi chiêu và cân bằng. Các ảnh HP là minh họa, HM là bằng chứng client lịch sử.
+
+Đã khắc phục hai lỗi biên dịch và thu gọn quỹ đạo thiên thạch, mưa tên sau lỗi kiểm tra chiều cao. Lượt cuối đạt 148/148 và 1.338/1.338, gồm đủ 1.335 ca HN. Đối chiếu 475 class với JAR F5759ADCAFDEA1805548514CAE05BCEFE300D923E5EE9B147CB6B59227C78CFE. Kiểm 392 tổ hợp chọn ô bằng Node với DOM mô phỏng. Paper và Minecraft NOT_RUN theo quyết định Owner. Chưa phát hành.
+
 ## HN · Tooltip chỉ số cơ bản
 
 Mẫu HM cho thấy ô kiếm trong hồ sơ hiển thị thêm “6 Attack Damage” và “1.6 Attack Speed”. HN dùng PAPER với model minecraft:iron_sword trong đúng ô này, giữ nguyên trang bị và công thức. [145 ca tập trung và 1.335 ca hồi quy](review/scale-04b/hn.json) đạt, không bỏ qua. Đối chiếu 473 lớp trong JAR `8F63CEA69C19E0C4B841014BD3C648BAB58511AA1930EF113061DE86CFBD7138`. Chưa xác nhận trực tiếp tooltip mới trên Minecraft. Các ảnh HM bên dưới chụp trước sửa.
