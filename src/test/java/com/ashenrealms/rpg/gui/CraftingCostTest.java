@@ -63,4 +63,74 @@ class CraftingCostTest {
         assertEquals("B 3/2 • đủ", BlacksmithGui.costLine("B",3,2));
         assertEquals("Vàng 0/0 • đủ", BlacksmithGui.costLine("Vàng",0,0));
     }
+
+    private java.util.List<String> price(BlacksmithGui.SessionState state) {
+        return BlacksmithGui.priceLines(recipe,"Sắt","Đá",state).stream()
+                .map(net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()::serialize)
+                .toList();
+    }
+
+    @Test void selectedRecipeShowsOneWalletSnapshotWithoutSpending() {
+        var state = new BlacksmithGui.SessionState();
+        assertNull(state.startPriceRead());
+        BlacksmithGui.applyContentSelection(state,"recipe:r");
+        var request = state.startPriceRead();
+        assertNotNull(request);
+        assertTrue(price(state).getLast().startsWith("Đang kiểm tra"));
+        db.forGeneration(id,1,c -> {
+            characters.creditGold(c,id,90,1234).orElseThrow();
+            var wallet = new MaterialWalletRepository();
+            wallet.credit(c,id,"a",5);
+            wallet.credit(c,id,"b",1);
+            return null;
+        }).join();
+        var snapshot = db.supplyAsync(c -> CraftingBalances.read(c,id,1,recipe)).join().orElseThrow();
+        assertTrue(state.finishPriceRead(request,snapshot));
+        assertTrue(price(state).containsAll(java.util.List.of("Sắt 5/4 • đủ","Đá 1/2 • thiếu 1","Vàng 90/150 • thiếu 60")));
+        assertFalse(state.finishPriceRead(request,null));
+        assertEquals(snapshot,db.supplyAsync(c -> CraftingBalances.read(c,id,1,recipe)).join().orElseThrow());
+    }
+
+    @Test void rapidReselectionDoesNotPublishOldBalancesOrClearANewerRead() {
+        var state = new BlacksmithGui.SessionState();
+        state.setSelectedRecipeId("r");
+        Object first = state.startPriceRead();
+        state.setSelectedRecipeId("other");
+        assertNull(state.startPriceRead());
+        state.setSelectedRecipeId("r");
+        assertNull(state.startPriceRead());
+        var old = new CraftingBalances(1000,20,20);
+        assertFalse(state.finishPriceRead(first,old));
+        var latest = state.startPriceRead();
+        assertNotNull(latest);
+        assertFalse(state.finishPriceRead(first,old));
+        assertNull(state.startPriceRead());
+        assertTrue(state.finishPriceRead(latest,null));
+        assertTrue(price(state).getLast().startsWith("Chưa đọc"));
+        assertFalse(price(state).toString().contains("1000"));
+        assertFalse(price(state).toString().contains("thiếu"));
+    }
+
+    @Test void tabChangePaymentAndNewSessionInvalidateEarlierSnapshot() {
+        var state = new BlacksmithGui.SessionState();
+        state.setSelectedRecipeId("r");
+        var first = state.startPriceRead();
+        var old = new CraftingBalances(150,4,2);
+        state.setActiveTab(BlacksmithGui.Tab.REPAIR);
+        assertFalse(state.finishPriceRead(first,old));
+        assertNull(state.startPriceRead());
+        state.setActiveTab(BlacksmithGui.Tab.CRAFT_T1);
+        var second = state.startPriceRead();
+        UUID tx = UUID.randomUUID();
+        state.beginAction(tx);
+        assertFalse(state.finishPriceRead(second,old));
+        assertNull(state.startPriceRead());
+        assertTrue(state.acceptFeedback(state,tx));
+        var third = state.startPriceRead();
+        var other = new BlacksmithGui.SessionState();
+        other.setSelectedRecipeId("r");
+        assertFalse(other.finishPriceRead(third,old));
+        assertTrue(state.finishPriceRead(third,new CraftingBalances(0,0,0)));
+        assertTrue(price(state).contains("Vàng 0/150 • thiếu 150"));
+    }
 }

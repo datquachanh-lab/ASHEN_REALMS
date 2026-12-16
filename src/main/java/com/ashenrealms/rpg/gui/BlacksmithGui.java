@@ -115,7 +115,35 @@ public final class BlacksmithGui {
         private String feedback;
         private UUID lastAction;
 
-        void beginAction(UUID id) { lastAction = id; }
+        // Main thread only. One wallet read per open menu at a time. A → B → A is three selections.
+        private Object priceVersion = new Object();
+        private Object readingPrice;
+        private CraftingBalances balances;
+        private boolean priceUnavailable;
+
+        private void invalidatePrice() {
+            priceVersion = new Object();
+            balances = null;
+            priceUnavailable = false;
+        }
+
+        Object startPriceRead() {
+            if (readingPrice != null || lastAction != null || activeTab != Tab.CRAFT_T1 || selectedRecipeId == null)
+                return null;
+            readingPrice = priceVersion;
+            return priceVersion;
+        }
+
+        boolean finishPriceRead(Object version, CraftingBalances result) {
+            if (version == null || version != readingPrice) return false;
+            readingPrice = null;
+            if (version != priceVersion) return false;
+            balances = result;
+            priceUnavailable = result == null;
+            return true;
+        }
+
+        void beginAction(UUID id) { invalidatePrice(); lastAction = id; }
         boolean acceptFeedback(SessionState visible, UUID id) {
             if (this != visible || id == null || !id.equals(lastAction)) return false;
             lastAction = null;
@@ -124,13 +152,14 @@ public final class BlacksmithGui {
 
         public Tab activeTab() { return activeTab; }
         public void setActiveTab(Tab tab) {
+            invalidatePrice();
             selectedToken = null;
             selectedRuneId = null;
             lastAction = null;
             this.activeTab = Objects.requireNonNull(tab);
         }
         public String selectedRecipeId() { return selectedRecipeId; }
-        public void setSelectedRecipeId(String id) { this.selectedRecipeId = id; }
+        public void setSelectedRecipeId(String id) { invalidatePrice(); this.selectedRecipeId = id; }
         static String token(ItemInstance item) {
             return "item:" + item.instanceId() + ":" + item.revision() + ":" + item.generation();
         }
@@ -837,8 +866,11 @@ public final class BlacksmithGui {
         }
 
         switch (state.activeTab()) {
-            case CRAFT_T1 -> renderCraftTab(inv, state, forge, characterManager.getCached(player.getUniqueId())
-                    .map(CharacterData::getPlayerClass).orElse(null));
+            case CRAFT_T1 -> {
+                renderCraftTab(inv, state, forge, characterManager.getCached(player.getUniqueId())
+                        .map(CharacterData::getPlayerClass).orElse(null));
+                requestPrice(player, inv, state);
+            }
             case TIER_UPGRADE -> renderUpgradeTab(inv, player.getUniqueId(), state, forge);
             case REPAIR -> renderRepairTab(inv, player.getUniqueId(), state, forge);
             case RUNE_INFUSION -> renderRuneTab(inv, player.getUniqueId(), state, forge);
@@ -889,6 +921,58 @@ public final class BlacksmithGui {
                     .lore(blueprintLore(r, tpl, equipmentRestriction(tpl, role), matAName, matBName, selected))
                     .persistentString(actionKey, "recipe:" + r.id())));
         }
+        renderCraftAction(inv, state, role);
+    }
+
+    private void requestPrice(Player player, Inventory inv, SessionState state) {
+        var recipe = recipeRegistry.findById(state.selectedRecipeId()).orElse(null);
+        if (recipe == null || state.generation <= 0) return;
+        Object version = state.startPriceRead();
+        if (version == null) return;
+        UUID id = player.getUniqueId();
+        long life = state.generation;
+        long epoch = state.epoch;
+        var holder = inv.getHolder();
+        plugin.getDatabaseManager().supplyAsync(c -> CraftingBalances.read(c,id,life,recipe))
+                .whenComplete((result, error) -> {
+                    if (!plugin.isEnabled()) return;
+                    plugin.getServer().getScheduler().runTask(plugin, () -> {
+                        if (sessions.get(id) != state || !player.isOnline() || Bukkit.getPlayer(id) != player
+                                || !characterManager.sessions().isCurrent(id,epoch)
+                                || characterManager.generation(id) != life || characterManager.isLoading(id)) return;
+                        var top = player.getOpenInventory().getTopInventory();
+                        if (!(holder instanceof AshenGuiHolder) || top.getHolder() != holder) return;
+                        if (!state.finishPriceRead(version, error == null && result != null ? result.orElse(null) : null)) {
+                            requestPrice(player,top,state);
+                            return;
+                        }
+                        characterManager.getCached(id).filter(c -> c.generation() == life)
+                                .ifPresent(c -> renderCraftAction(top,state,c.getPlayerClass()));
+                    });
+                });
+    }
+
+    static List<Component> priceLines(CraftingRecipe recipe, String first, String second, SessionState state) {
+        var b = state.balances;
+        if (b == null || !recipe.id().equals(state.selectedRecipeId())) {
+            return List.of(Component.text(first + " ×" + recipe.materialAAmount(), NamedTextColor.GRAY),
+                    Component.text(second + " ×" + recipe.materialBAmount(), NamedTextColor.GRAY),
+                    Component.text("Chi phí: " + recipe.goldCost() + " vàng", NamedTextColor.GOLD),
+                    Component.text(state.priceUnavailable ? "Chưa đọc được số dư. Chọn lại mẫu." :
+                            "Đang kiểm tra số dư…", NamedTextColor.YELLOW));
+        }
+        return List.of(Component.text("Đang có / cần • Kiểm tra lại khi rèn", NamedTextColor.GRAY),
+                balanceLine(first,b.first(),recipe.materialAAmount()),
+                balanceLine(second,b.second(),recipe.materialBAmount()),
+                balanceLine("Vàng",b.gold(),recipe.goldCost()));
+    }
+
+    private static Component balanceLine(String label, long available, long price) {
+        return Component.text(costLine(label,available,price),
+                available < price ? NamedTextColor.YELLOW : NamedTextColor.GREEN);
+    }
+
+    private void renderCraftAction(Inventory inv, SessionState state, PlayerClass role) {
         List<Component> actionLore = new ArrayList<>();
         if (state.selectedRecipeId() != null) {
             CraftingRecipe sel = recipeRegistry.getRecipes().get(state.selectedRecipeId());
@@ -899,13 +983,14 @@ public final class BlacksmithGui {
                 var template = itemRegistry.findTemplate(sel.templateId()).orElse(null);
                 actionLore.add(Component.text(equipmentRestriction(template, role), NamedTextColor.YELLOW));
                 actionLore.addAll(blueprintStats(sel, template));
-                for (String material : List.of(sel.materialAId(), sel.materialBId())) {
-                    String label = itemRegistry.findMaterial(material).map(MaterialDefinition::displayName).orElse(material);
-                    long amount = material.equals(sel.materialAId()) ? sel.materialAAmount() : sel.materialBAmount();
-                    actionLore.add(Component.text(label + " ×" + amount, NamedTextColor.GRAY));
-                }
-                actionLore.add(Component.text("Chi phí: " + sel.goldCost() + " vàng", NamedTextColor.GOLD));
-                actionLore.add(Component.text("Nhấn để Rèn ngay!", NamedTextColor.GREEN));
+                var first = itemRegistry.findMaterial(sel.materialAId()).map(MaterialDefinition::displayName).orElse(sel.materialAId());
+                var second = itemRegistry.findMaterial(sel.materialBId()).map(MaterialDefinition::displayName).orElse(sel.materialBId());
+                actionLore.addAll(priceLines(sel,first,second,state));
+                var balance = state.balances;
+                if (balance != null && balance.gold() >= sel.goldCost()
+                        && balance.first() >= sel.materialAAmount() && balance.second() >= sel.materialBAmount())
+                    actionLore.add(Component.text("Nhấn để rèn một lần.", NamedTextColor.GREEN));
+                else actionLore.add(Component.text("Nhấn sẽ thử rèn theo số dư thực.", NamedTextColor.GRAY));
             }
         } else {
             actionLore.add(Component.text("Rê chuột lên bản vẽ để xem chi phí.", NamedTextColor.AQUA));

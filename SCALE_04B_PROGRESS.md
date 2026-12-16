@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JD · Số dư trên nút rèn T1
+
+[Kiểm tra Paper](review/scale-04b/jd/result.json) · [Mã kiểm tra](review/scale-04b/jd/PriceProbe.java) · [Kiểm thử SQLite](src/test/java/com/ashenrealms/rpg/gui/CraftingCostTest.java)
+
+Sau khi chọn mẫu, rê chuột lên nút rèn để xem vàng và hai nguyên liệu đang có, cần và còn thiếu. Dữ liệu được đọc từ một truy vấn SQLite ngoài luồng chính. Chưa lấy được số dư thì giữ giá và ghi rõ tình trạng. Mỗi menu chỉ chờ một truy vấn tại một thời điểm. Đổi mẫu, đổi tab hoặc bắt đầu giao dịch làm kết quả cũ hết hiệu lực. Bấm nút vẫn thực hiện yêu cầu rèn, Core kiểm lại số dư và không giữ chỗ trước.
+
+Offline 99/99 tập trung, 1.431/1.431 hồi quy, gồm đổi A → B → A, chuyển tab và đọc lại sau giao dịch. Paper 108/108 trường hợp trên inventory tách riêng, 18 công thức × 3 trạng thái số dư thử × 2 chế độ model. 53 ô còn lại không đổi khi cập nhật nút xác nhận. DB và playerdata sandbox khớp trước/sau. Chưa quan sát callback với người chơi online hoặc rê chuột trong client. RELEASE HOLD.
+
 ## JC · Đối chiếu biên nhận rèn trước giao
 
 [Kết quả SQLite và mã băm](review/scale-04b/jc.json) · [Kiểm thử](src/test/java/com/ashenrealms/rpg/database/GenerationIdentityTest.java)
