@@ -151,7 +151,8 @@ public final class GuiManager {
         openGuis.put(uuid, AshenGuiHolder.GuiType.CLASS_SELECTION);
         BlacksmithGui smith = player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH)
                 ? plugin.getBlacksmithGui() : null;
-        player.openInventory(ClassSelectionGui.create(classKey, smith, cached.orElseThrow().getGold()));
+        CharacterData profile = cached.orElseThrow();
+        player.openInventory(ClassSelectionGui.create(classKey, smith, profile.getGold(), profile.getRace()));
         return true;
     }
 

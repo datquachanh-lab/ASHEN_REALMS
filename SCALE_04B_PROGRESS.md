@@ -10,6 +10,14 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## HE · Xem trước thanh kỹ năng khi chọn lớp
+
+**16/12/2026 · 28/28 tổ hợp khớp ngoại tuyến.** Menu ghi thao tác chuột mặc định ở ô 1 và 2–7, đánh số bốn kỹ năng lớp, thêm kỹ năng tộc ở ô 6 và giữ tuyệt kỹ ở ô 7. Ví dụ, Ranger Human có Human Resolve giữa Shadow Step và Rain of Arrows. Ranger Seraphim có Celestial Blessing ở cùng vị trí. Mô tả giảm từ 19 xuống 15 dòng khi có giá rèn, còn 13 dòng khi ẩn giá. Giữ vai trò, chỉ số, quyền xem giá và xử lý nhấp chọn.
+
+[Kiểm thử](src/test/java/com/ashenrealms/rpg/gui/ClassHotbarPreviewTest.java) duyệt 7 tộc × 4 lớp, so sánh với SkillHotbar nạp từ skills.yml, kiểm tra đòn thường theo lớp và tên kỹ năng ô 2–7. Một ca riêng kiểm tra menu thiếu thông tin tộc. [Kết quả](review/scale-04b/he.json) gồm 70/70 tập trung và 1.326/1.326 hồi quy, không bỏ qua ca nào. XML ghi số thứ tự từng ca, tên cặp lấy theo thứ tự hai enum trong nguồn.
+
+Chưa kiểm trên Paper bản HE. Ảnh HD thuộc bản trước. Số tổ hợp khớp tên và ô không chứng minh 28 bộ kỹ năng đã được kích hoạt trong game. Không thay đổi chi phí, hồi chiêu hoặc sát thương.
+
 ## HD · Quyền xem giá trước khi chọn lớp
 
 **16/12/2026 · PASS trên Paper cho nội dung và quyền khi mở menu.** Một nhân vật Human mới trên localhost hoàn thành bài đánh và né, nhận 150 vàng trong sandbox bật thưởng. Cùng nhân vật mở [menu chọn lớp](review/scale-04b/hd-menu.png) ba lần qua lệnh client. GateQA đọc mô tả ItemStack tại InventoryOpenEvent, tạm thu hồi quyền Thợ Rèn riêng trên nhân vật thử rồi gỡ quyền phủ định trước lần mở cuối.

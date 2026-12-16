@@ -87,6 +87,8 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 Đây là giá trị nền trước các bổ trợ. `CLAMP_CURRENT` giữ lượng hiện tại khi trần tăng, chỉ hạ lượng vượt trần đã xác nhận. Trong lúc chờ xác minh quyền giữ trang bị, Core phải khóa hành động phụ thuộc và tránh ghi HP theo trần tạm.
 
+**[HE · Xem trước thanh kỹ năng](review/scale-04b/he.json).** Menu chọn lớp hiển thị thao tác chuột mặc định, kỹ năng lớp ở ô 2–5, kỹ năng của tộc đã chọn ở ô 6 và tuyệt kỹ ở ô 7. Đối chiếu ngoại tuyến đủ 28 tổ hợp. Chưa kiểm hiệu ứng chiến đấu hoặc khả năng đọc tooltip của từng tổ hợp bằng phép thử này.
+
 **[31 định nghĩa](src/main/resources/config/skills.yml)** gồm 4 đòn thường, 20 kỹ năng lớp và 7 kỹ năng tộc. Ô 1 dùng chuột trái. Ô 2–7 dùng chuột phải, ô 6 luôn theo tộc. Ô 8–9 dành cho vật phẩm người chơi.
 
 | Lớp | Ô 2 | Ô 3 | Ô 4 | Ô 5 | Ô 7 |
