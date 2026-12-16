@@ -51,3 +51,5 @@ Tại Thợ Rèn, 3 X + 1 Y → 1 A và 1 X + 3 Y → 1 B, chỉ dùng nguyên l
 ## 4. Cách xem và đối chiếu
 
 Chạy `python -B build.py` tại thư mục này với PyYAML để tạo lại sổ tay từ Foundry và YAML. `node verify.cjs` kiểm các phép tính, chuyển tầng, khóa công thức và dữ liệu của 126 tổ hợp bằng DOM tối giản. Mỗi tổ hợp kiểm thêm bốn trạng thái ví gồm đủ cả hai, dư A thiếu B, thiếu A đủ B và ví trống. Không dùng kết quả này thay cho ảnh trình duyệt, gameplay hay đo kinh tế trên server.
+
+Chạy `python -B verify_layout.py` bằng Chrome đã cài hoặc truyền đường dẫn Chrome làm tham số đầu tiên. Kiểm tra HTML trong hồ sơ tạm tại 320, 360 và 1280 px. Mỗi độ rộng kiểm 126 lựa chọn, tên món, độ tràn ngang của các vùng chính và 21 ảnh có chiều rộng nội tại. Bảng đối chiếu cho phép cuộn riêng. Phép đo này chưa xác minh giao diện trong Minecraft.
