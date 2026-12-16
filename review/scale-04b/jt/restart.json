@@ -1,0 +1,130 @@
+{
+  "scope": "Clean restart of copied drop branch after re-equipping, AshenRPG only",
+  "core": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "exit": 0,
+  "stacks": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      8,
+      "wpn_vanguard_greatsword",
+      3,
+      100,
+      140,
+      6
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      14,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      90,
+      100,
+      1
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      90,
+      100,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      80,
+      110,
+      3
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      110,
+      140,
+      3
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      130,
+      160,
+      3
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      90,
+      120,
+      3
+    ]
+  },
+  "ledgerRows": 36,
+  "newTx": 0,
+  "deathCount": [
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      1,
+      6,
+      1797440605409
+    ]
+  ],
+  "stats": [
+    "Tài nguyên: HP 346/700 | MP 90/102 | STA 120/126 | Poise 109/182",
+    "Chỉ số cơ bản: STR 34 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+    "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+  ],
+  "setLore": [
+    "Ashen Greatsword • T3 → T4 nếu thành công",
+    "Sức mạnh vũ khí  23.76 → 27.36",
+    "STR  33.51 → 34.85",
+    "VIT  47.10 → 47.79",
+    "HP tối đa  699.64 → 707.23",
+    "Ashen Sentinel Set • 6/6",
+    "2 món đang dùng • VIT +4  DEF +8",
+    "4 món đang dùng • STR +6  RES +6",
+    "6 món đang dùng • VIT +12  CRIT +5",
+    "Nhấn để đọc trong chat"
+  ],
+  "weapon": [
+    "[00:05:45 INFO]: [AshenRPG] [Weapon] post-admission bridge=EQUIPPED_VALID/23.76 active=WeaponCustody[owner=597b8668-c570-3381-8404-90fc22d4c220, life=1, epoch=1, slot=8, id=ec2f42b0-501a-37a1-b133-1a2f3d568276, template=wpn_vanguard_greatsword, revision=6] STR=33.510400000000004 VIT=47.104 modifiers=[equip:slot:WEAPON:ec2f42b0-501a-37a1-b133-1a2f3d568276:str=7.92, equip:slot:WEAPON:ec2f42b0-501a-37a1-b133-1a2f3d568276:vit=3.96] HP=345.95000000000005/699.644"
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m3_jt_resume\\console.log": "1C161577C5B303EF7F2A82D62BD6633F538EB50E45C7990AB948277B92B0C347",
+    ".runtime_sandbox\\m3_jt_resume\\server\\plugins\\AshenRPG\\ashen_realms.db": "2358EA817E5B856CDB0BC0277E0CF1F4E76F2B8D888B3903A75E8E827C9AE40D",
+    ".runtime_sandbox\\m3_jt_resume\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "DF82967440D9CC9623E447318465800179DA299A500A76FDFF4F4719B9E8184C",
+    ".runtime_sandbox\\m3_jt_resume\\profile_session.py": "0256E24DF493DADA18F1E6DBBEEB6D0F2E4A2AE1A58A14CC0F6C532DDF76EDF1",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\000-chat.bin": "AA1598B7F3C1B280331C66B663917991C545406E10DE7886CE02954DB26A1FAB",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\001-chat.bin": "8B20AE27F53DE2C44ADF55D5F0FC0E25078585C534CA8F81CDB26773D9EF872D",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\002-chat.bin": "0EE9BBD4D22F84EAF9A9B4F9A175A15099817EFAD9E41561398A4611E3AA43BA",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\003-chat.bin": "9FDDD9E4DBCF00480578C309518D97E0A7C314B1B36FD00ECD61EFF47FF318D6",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\004-chat.bin": "AFA1AD13A621BBA5F4FECB5DCEADB64C9D8F0493D46A735AF5FDE04008B9BC5A",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\005-chat.bin": "B48BE818FA3F58A2676CAA8B01310F7BBC104054A53499CE185CAB6CE6E3831D",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\006-chat.bin": "07D5897676BED4F12B986AE4CA3A36B81907E8C8E3BD7FF9C730F0B7F4B27B76",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\007-chat.bin": "4E7919D84408AB240B1F76B389F97A215B0B5A69D9DD48765B1A44ABA5D37900",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\008-chat.bin": "F9D9FBFF97BAB7F250C7C43F0DA60456F8E1B0E06589E34BF7B73449D1B3D964",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\009-chat.bin": "5969E3725A8AA3FB895E88FEEC8AC234902868E48607AE89DE001BA95159306A",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\010-chat.bin": "D883CBF5A07151CC89C51FBB65394FEC1D000CF27A53AF0AC9C6C1183B687691",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\011-chat.bin": "2A29BD104861D5404C0C8FEF57DFF811BD5B3A73235FF2633451674A0A59BE8A",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\012-chat.bin": "13EC17BAD9896960B8C41C5005686045E599644621BE591F07B540BFCA424A56",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\013-chat.bin": "318EED29AB1B385105931C632426355F667B8308B6606208BC37342A0F7D9AF0",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\014-chat.bin": "95683549F15C809E5D2B94C01261B974FA7D3C718DCA94D65945C92245080D7E",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\015-open.bin": "F099C72A1883A2B8BB6FFF80E0DB0D59845EACBE1E06FE5D4EFE584C31748B92",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\016-items.bin": "C5F1CBCBEE7505AA9B32C1D2A33C305056494D268A6716D35BD114335B14D5AE",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\017-clicked5.bin": "6A0BB8195D741B26E590CE73892848542FE9507FAC7A3959D1C770C89BE338B4",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\018-items.bin": "9213ADEF7B6B825872591B46858E9991C43A371A822846CED7AFB0713C915B39",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\019-clicked10.bin": "3D7C0E5296C1DD4D2C786A4D6B3D5DEC441406EEB4E14D95436E208E12635F5A",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\020-items.bin": "E1299A9CDE1FAE189E51A9A61477CB354828681E17C482BA97D09935E7F5D8D1",
+    ".runtime_sandbox\\m3_jt_resume\\wire\\trace.json": "7ABB003093CA54F4F38BBC845F0163A032534BFA0F37B9309BF7EAD9BBE4B563"
+  }
+}

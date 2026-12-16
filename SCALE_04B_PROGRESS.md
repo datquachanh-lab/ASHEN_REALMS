@@ -6,6 +6,16 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## JT · M3 · Hao mòn và phục hồi cả bảy ô trang bị
+
+Hai bản sao độc lập từ JS, cùng Paper 232, JAR JS và SQLite V4. [DropQA](review/scale-04b/jt/DropQA.java) gọi setHealth(0) một lần ở mỗi bản, hồi sinh và đưa người chơi tới vật rơi bằng teleport. Không ghi vào stack, SQLite hoặc PDC. Client giao thức 769 thao tác túi. Nguyên nhân chết trong receipt là UNKNOWN, không kiểm đòn đánh chí mạng tự nhiên.
+
+- [Rơi đồ](review/scale-04b/jt/m3_jt_drop.json) · 8/8 mã thực thể và instance trùng giữa đất và sự kiện nhặt. Trước khi mặc lại, STR 23, VIT 20, DEF 17, RES 10. Sau khi mặc lại và đặt đúng phụ kiện, STR 34, VIT 47, DEF 58, RES 21.
+- [Giữ đồ](review/scale-04b/jt/m3_jt_keep.json) · Không phát hiện thực thể rơi hay lượt nhặt RPG. Cả hai nhánh đều có một sự kiện chết, một biên nhận tổng và bảy biên nhận theo món khớp checksum. Mỗi món đang trang bị giảm 10 điểm, tăng 1 revision. Nhẫn và dây chuyền còn 90/100, kiếm T3 còn 100/140. Kiếm T2 dự phòng giữ 140/140 và revision 1.
+- [Khởi động lại](review/scale-04b/jt/restart.json) · Dùng bản sao sau phục hồi nhánh rơi, chỉ nạp AshenRPG. Tám món giữ đúng ô và PDC, không thêm giao dịch. Hồ sơ, 6/6 và Weapon Power 23,76 khớp. Ba server tắt sạch.
+
+RC-17 đạt phần hao mòn theo quy tắc hiện hành trừ 10 điểm. Checklist cũ ghi 10%, không dùng mẫu này để xác nhận mức phần trăm hay thử đến hỏng mọi món. Chưa kiểm thao tác đồ họa. RELEASE HOLD.
+
 ## JS · M3 · Nhẫn, dây chuyền và bộ Sentinel 6/6
 
 [Biên nhận, hồ sơ, số dư, hash, kết quả offline](review/scale-04b/js/result.json) · [Công cụ cấp nguyên liệu trên bản sao](review/scale-04b/js/SentinelQA.java). Kết quả này thay giới hạn phụ kiện trong JB, JQ và JR cho bản JS. SQLite V4, Paper 232, client giao thức 769 trên localhost. RELEASE HOLD.

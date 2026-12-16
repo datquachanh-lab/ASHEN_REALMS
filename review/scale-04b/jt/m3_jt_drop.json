@@ -1,0 +1,384 @@
+{
+  "mode": "m3_jt_drop",
+  "exit": 0,
+  "hashes": {
+    ".runtime_sandbox\\m3_js_rejoin\\server\\plugins\\AshenRPG\\ashen_realms.db": "36E9F832A3CF77734858FFDBB36B1CC6433B9A0B615A7F6019A165596BA1D9F0",
+    ".runtime_sandbox\\m3_js_rejoin\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "937811A5BF335B2C4C937F903F9491C381F78064B43BB23C1F6A968F7CFAFA98",
+    ".runtime_sandbox\\m3_jt_drop\\server\\plugins\\AshenRPG\\ashen_realms.db": "D7EECB3D7F1D63308645D988E509A26184E64F6E41332701B03F454236D5E2D4",
+    ".runtime_sandbox\\m3_jt_drop\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "7652AEC8303908E18BF0ED427126AB4DC5757EBF3F58CC3AA471729824A5F1B3",
+    ".runtime_sandbox\\m3_jt_drop\\profile_session.py": "E2F1CB4EB3702C4269CD23D2AC1E00B4A7C81C385EA8958ACDE60741C8625385",
+    ".runtime_sandbox\\m3_jt_drop\\console.log": "B0ED57CC2E4132F288E50782E554F5F663E309D6FE468ED1476D466091153D2B",
+    ".runtime_sandbox\\m3_jt_drop\\server\\plugins\\DropQA.jar": "EF927390187B9D0248D8B2EFECD8E4183FC49C22540F8FC6F8B066D95E89CB9D",
+    ".runtime_sandbox\\m3_jt_drop\\wire\\trace.json": "387795565C9FC3EB298E5BC36E580705B067007ED1AA8B7F2E1465C11BC50903"
+  },
+  "profiles": {
+    "profile0": [
+      "Tài nguyên: HP 346/396 | MP 90/90 | STA 120/120 | Poise 109/109",
+      "Chỉ số cơ bản: STR 23 | INT 10 | VIT 20 | AGI 10 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 10 | DEF 17 | CRIT 5% | RES 10"
+    ],
+    "profile6": [
+      "Tài nguyên: HP 346/700 | MP 90/102 | STA 120/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 34 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ]
+  },
+  "events": [
+    "JT 112 BEFORE {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=2, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=1, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=2, c7be8d8e-702f-3f80-a843-8c75f2eb7481=0, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=2, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f71b2430-6247-3446-a88c-8f0b4f09a175=0, fab95320-98dd-3546-8439-92e733088588=2}",
+    "JT 112 EVENT keep=false drops={6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=2, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=1, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=2, c7be8d8e-702f-3f80-a843-8c75f2eb7481=0, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=2, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f71b2430-6247-3446-a88c-8f0b4f09a175=0, fab95320-98dd-3546-8439-92e733088588=2}",
+    "JT 126 GROUND ec2f42b0-501a-37a1-b133-1a2f3d568276 entity=8ecc878c-f4bf-4e6c-ba35-afea1cc399a6",
+    "JT 126 GROUND 72455148-1f85-3d30-a6e3-7d571b9e2e7f entity=57fb342d-7a31-4665-8e2c-853e538f0945",
+    "JT 126 GROUND f71b2430-6247-3446-a88c-8f0b4f09a175 entity=5279dc7f-391c-4202-a4e5-aef46a3bc206",
+    "JT 126 GROUND c7be8d8e-702f-3f80-a843-8c75f2eb7481 entity=a289d751-66be-4f5b-a3e6-499bef4f9812",
+    "JT 126 GROUND 6d4dabc0-9514-3daa-91cb-a15d2e26e1a6 entity=76adfba4-7137-476a-9c6a-fce5f2fcfc1b",
+    "JT 126 GROUND fab95320-98dd-3546-8439-92e733088588 entity=35197e12-ba40-4d0c-bb07-04e86a4438b4",
+    "JT 126 GROUND 728f3236-cd6a-36a9-9eaf-1959d30bff5d entity=51701287-6ac5-4b3b-8542-b9abb64af0f1",
+    "JT 126 GROUND e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5 entity=4f881e1d-c605-4e8b-b9b5-40fd751a1c3f",
+    "JT 126 GROUND_PDC {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=2, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=1, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=2, c7be8d8e-702f-3f80-a843-8c75f2eb7481=0, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=2, ec2f42b0-501a-37a1-b133-1a2f3d568276=5, f71b2430-6247-3446-a88c-8f0b4f09a175=0, fab95320-98dd-3546-8439-92e733088588=2}",
+    "JT 151 PICK e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5 entity=4f881e1d-c605-4e8b-b9b5-40fd751a1c3f",
+    "JT 156 PICK ec2f42b0-501a-37a1-b133-1a2f3d568276 entity=8ecc878c-f4bf-4e6c-ba35-afea1cc399a6",
+    "JT 166 PICK 728f3236-cd6a-36a9-9eaf-1959d30bff5d entity=51701287-6ac5-4b3b-8542-b9abb64af0f1",
+    "JT 176 PICK 6d4dabc0-9514-3daa-91cb-a15d2e26e1a6 entity=76adfba4-7137-476a-9c6a-fce5f2fcfc1b",
+    "JT 176 PICK fab95320-98dd-3546-8439-92e733088588 entity=35197e12-ba40-4d0c-bb07-04e86a4438b4",
+    "JT 186 PICK c7be8d8e-702f-3f80-a843-8c75f2eb7481 entity=a289d751-66be-4f5b-a3e6-499bef4f9812",
+    "JT 196 PICK f71b2430-6247-3446-a88c-8f0b4f09a175 entity=5279dc7f-391c-4202-a4e5-aef46a3bc206",
+    "JT 206 PICK 72455148-1f85-3d30-a6e3-7d571b9e2e7f entity=57fb342d-7a31-4665-8e2c-853e538f0945",
+    "JT 207 RECOVERED {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=1, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=6, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} slots=[WEAPON]",
+    "JT 256 STABLE {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=1, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=6, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} slots=[WEAPON]",
+    "JT 402 RESTORED {6d4dabc0-9514-3daa-91cb-a15d2e26e1a6=3, 72455148-1f85-3d30-a6e3-7d571b9e2e7f=1, 728f3236-cd6a-36a9-9eaf-1959d30bff5d=3, c7be8d8e-702f-3f80-a843-8c75f2eb7481=1, e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5=3, ec2f42b0-501a-37a1-b133-1a2f3d568276=6, f71b2430-6247-3446-a88c-8f0b4f09a175=1, fab95320-98dd-3546-8439-92e733088588=3} stats={STR=33.510400000000004, INT=10.0, VIT=47.104, AGI=16.0, DEX=10.0, WIS=13.0, DEF=57.81, CRIT=12.875, RES=20.6}"
+  ],
+  "gear": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": "WEAPON",
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": "HELMET",
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": "CHESTPLATE",
+    "fab95320-98dd-3546-8439-92e733088588": "LEGGINGS",
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": "BOOTS",
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": "RING",
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": "AMULET"
+  },
+  "before": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "after": {
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      8,
+      "wpn_vanguard_greatsword",
+      3,
+      100,
+      140,
+      6
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      14,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      90,
+      100,
+      1
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      90,
+      100,
+      1
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      80,
+      110,
+      3
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      110,
+      140,
+      3
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      130,
+      160,
+      3
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      90,
+      120,
+      3
+    ]
+  },
+  "summary": {
+    "version": 3,
+    "action": "DEATH_DURABILITY_V1",
+    "request": "DEATH_DURABILITY_V1/597b8668-c570-3381-8404-90fc22d4c220/1/46ea856c-9baf-4135-a201-e630a2893b53",
+    "deathId": 6,
+    "slot": "WEAPON",
+    "snapshot": {
+      "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+      "generation": 1,
+      "epoch": 1,
+      "token": "46ea856c-9baf-4135-a201-e630a2893b53",
+      "world": "56652f31-5c31-43c8-b545-7327ec7922a8",
+      "cause": "UNKNOWN",
+      "routed": false,
+      "keepInventory": false,
+      "state": "EFFECTIVE",
+      "weapon": {
+        "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+        "life": 1,
+        "epoch": 1,
+        "slot": 9,
+        "id": "ec2f42b0-501a-37a1-b133-1a2f3d568276",
+        "template": "wpn_vanguard_greatsword",
+        "revision": 5
+      },
+      "durability": 110,
+      "armor": [
+        {
+          "slot": "HELMET",
+          "proof": {
+            "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+            "life": 1,
+            "epoch": 1,
+            "slot": 39,
+            "id": "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5",
+            "template": "armor_ashen_helmet",
+            "revision": 2
+          },
+          "durability": 100
+        },
+        {
+          "slot": "CHESTPLATE",
+          "proof": {
+            "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+            "life": 1,
+            "epoch": 1,
+            "slot": 38,
+            "id": "728f3236-cd6a-36a9-9eaf-1959d30bff5d",
+            "template": "armor_ashen_chestplate",
+            "revision": 2
+          },
+          "durability": 140
+        },
+        {
+          "slot": "LEGGINGS",
+          "proof": {
+            "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+            "life": 1,
+            "epoch": 1,
+            "slot": 37,
+            "id": "fab95320-98dd-3546-8439-92e733088588",
+            "template": "armor_ashen_leggings",
+            "revision": 2
+          },
+          "durability": 120
+        },
+        {
+          "slot": "BOOTS",
+          "proof": {
+            "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+            "life": 1,
+            "epoch": 1,
+            "slot": 36,
+            "id": "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6",
+            "template": "armor_ashen_boots",
+            "revision": 2
+          },
+          "durability": 90
+        },
+        {
+          "slot": "RING",
+          "proof": {
+            "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+            "life": 1,
+            "epoch": 1,
+            "slot": 34,
+            "id": "f71b2430-6247-3446-a88c-8f0b4f09a175",
+            "template": "acc_ashen_ring",
+            "revision": 0
+          },
+          "durability": 100
+        },
+        {
+          "slot": "AMULET",
+          "proof": {
+            "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+            "life": 1,
+            "epoch": 1,
+            "slot": 35,
+            "id": "c7be8d8e-702f-3f80-a843-8c75f2eb7481",
+            "template": "acc_ashen_amulet",
+            "revision": 0
+          },
+          "durability": 100
+        }
+      ]
+    },
+    "snapshotHash": "e4019651f402b81333cc0a1d2cc41614b215325345773778a3782f9e016da794",
+    "result": "DAMAGED",
+    "children": [
+      {
+        "instance": "ec2f42b0-501a-37a1-b133-1a2f3d568276",
+        "tx": "f6670059-1950-31cd-a20a-a3c04f11090e",
+        "hash": "c6a761318833b2d24d80cf0ebf78fb8f6794da8ae334cdb3586a98a9f7fe8a57"
+      },
+      {
+        "instance": "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5",
+        "tx": "b97bf71b-85bf-3b94-bd44-a9a38344895a",
+        "hash": "3b0d7241ffdca581a1262cf9dff7c3fb6f501284ac0480438686db2f9faae177"
+      },
+      {
+        "instance": "728f3236-cd6a-36a9-9eaf-1959d30bff5d",
+        "tx": "0719fd26-0d07-3429-b110-092066d435e3",
+        "hash": "d609e351f2476c4179de5fc79050da6928a28c039f0b7d8732f10fa8b45bef7b"
+      },
+      {
+        "instance": "fab95320-98dd-3546-8439-92e733088588",
+        "tx": "784fb2aa-3694-3269-9b5a-86b4d1edc20a",
+        "hash": "c71caee7a2364beb26b2a0fee3c60f8a4a5d2e9a54959920cfc598b3a6521051"
+      },
+      {
+        "instance": "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6",
+        "tx": "7b6f7d5b-d7cc-3f74-881c-f5d1cd7b9e13",
+        "hash": "13897db49189258cf238a52bfc423a3249be3bfd6f2776e41f059e6d8f9175ce"
+      },
+      {
+        "instance": "f71b2430-6247-3446-a88c-8f0b4f09a175",
+        "tx": "e86757cd-e663-3624-ae43-8765e7a8dfcb",
+        "hash": "b08ceb8401569642aa4457407bff018e5a24c596a045c9d8c137ed7c099ae4f5"
+      },
+      {
+        "instance": "c7be8d8e-702f-3f80-a843-8c75f2eb7481",
+        "tx": "cedb18a9-ef5f-372c-a8f1-2b48722398cd",
+        "hash": "5e375986324883000a234724ae34863a8a2ce4e5f79cf4c30bbc73ccdf603e0d"
+      }
+    ]
+  },
+  "childRows": [
+    {
+      "tx": "f6670059-1950-31cd-a20a-a3c04f11090e",
+      "hash": "c6a761318833b2d24d80cf0ebf78fb8f6794da8ae334cdb3586a98a9f7fe8a57",
+      "payload": "{\"version\":1,\"action\":\"DEATH_DURABILITY_V1\",\"request\":\"DEATH_DURABILITY_V1/597b8668-c570-3381-8404-90fc22d4c220/1/46ea856c-9baf-4135-a201-e630a2893b53/ec2f42b0-501a-37a1-b133-1a2f3d568276\",\"deathId\":6,\"owner\":\"597b8668-c570-3381-8404-90fc22d4c220\",\"generation\":1,\"slot\":\"WEAPON\",\"instanceId\":\"ec2f42b0-501a-37a1-b133-1a2f3d568276\",\"template\":\"wpn_vanguard_greatsword\",\"previousDurability\":110,\"durability\":100,\"previousRevision\":5,\"revision\":6,\"cause\":\"UNKNOWN\",\"result\":\"DAMAGED\",\"snapshotHash\":\"e4019651f402b81333cc0a1d2cc41614b215325345773778a3782f9e016da794\"}"
+    },
+    {
+      "tx": "b97bf71b-85bf-3b94-bd44-a9a38344895a",
+      "hash": "3b0d7241ffdca581a1262cf9dff7c3fb6f501284ac0480438686db2f9faae177",
+      "payload": "{\"version\":3,\"action\":\"DEATH_DURABILITY_V1\",\"request\":\"DEATH_DURABILITY_V1/597b8668-c570-3381-8404-90fc22d4c220/1/46ea856c-9baf-4135-a201-e630a2893b53/e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5\",\"deathId\":6,\"owner\":\"597b8668-c570-3381-8404-90fc22d4c220\",\"generation\":1,\"slot\":\"HELMET\",\"instanceId\":\"e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5\",\"template\":\"armor_ashen_helmet\",\"previousDurability\":100,\"durability\":90,\"previousRevision\":2,\"revision\":3,\"cause\":\"UNKNOWN\",\"result\":\"DAMAGED\",\"snapshotHash\":\"e4019651f402b81333cc0a1d2cc41614b215325345773778a3782f9e016da794\"}"
+    },
+    {
+      "tx": "0719fd26-0d07-3429-b110-092066d435e3",
+      "hash": "d609e351f2476c4179de5fc79050da6928a28c039f0b7d8732f10fa8b45bef7b",
+      "payload": "{\"version\":3,\"action\":\"DEATH_DURABILITY_V1\",\"request\":\"DEATH_DURABILITY_V1/597b8668-c570-3381-8404-90fc22d4c220/1/46ea856c-9baf-4135-a201-e630a2893b53/728f3236-cd6a-36a9-9eaf-1959d30bff5d\",\"deathId\":6,\"owner\":\"597b8668-c570-3381-8404-90fc22d4c220\",\"generation\":1,\"slot\":\"CHESTPLATE\",\"instanceId\":\"728f3236-cd6a-36a9-9eaf-1959d30bff5d\",\"template\":\"armor_ashen_chestplate\",\"previousDurability\":140,\"durability\":130,\"previousRevision\":2,\"revision\":3,\"cause\":\"UNKNOWN\",\"result\":\"DAMAGED\",\"snapshotHash\":\"e4019651f402b81333cc0a1d2cc41614b215325345773778a3782f9e016da794\"}"
+    },
+    {
+      "tx": "784fb2aa-3694-3269-9b5a-86b4d1edc20a",
+      "hash": "c71caee7a2364beb26b2a0fee3c60f8a4a5d2e9a54959920cfc598b3a6521051",
+      "payload": "{\"version\":3,\"action\":\"DEATH_DURABILITY_V1\",\"request\":\"DEATH_DURABILITY_V1/597b8668-c570-3381-8404-90fc22d4c220/1/46ea856c-9baf-4135-a201-e630a2893b53/fab95320-98dd-3546-8439-92e733088588\",\"deathId\":6,\"owner\":\"597b8668-c570-3381-8404-90fc22d4c220\",\"generation\":1,\"slot\":\"LEGGINGS\",\"instanceId\":\"fab95320-98dd-3546-8439-92e733088588\",\"template\":\"armor_ashen_leggings\",\"previousDurability\":120,\"durability\":110,\"previousRevision\":2,\"revision\":3,\"cause\":\"UNKNOWN\",\"result\":\"DAMAGED\",\"snapshotHash\":\"e4019651f402b81333cc0a1d2cc41614b215325345773778a3782f9e016da794\"}"
+    },
+    {
+      "tx": "7b6f7d5b-d7cc-3f74-881c-f5d1cd7b9e13",
+      "hash": "13897db49189258cf238a52bfc423a3249be3bfd6f2776e41f059e6d8f9175ce",
+      "payload": "{\"version\":3,\"action\":\"DEATH_DURABILITY_V1\",\"request\":\"DEATH_DURABILITY_V1/597b8668-c570-3381-8404-90fc22d4c220/1/46ea856c-9baf-4135-a201-e630a2893b53/6d4dabc0-9514-3daa-91cb-a15d2e26e1a6\",\"deathId\":6,\"owner\":\"597b8668-c570-3381-8404-90fc22d4c220\",\"generation\":1,\"slot\":\"BOOTS\",\"instanceId\":\"6d4dabc0-9514-3daa-91cb-a15d2e26e1a6\",\"template\":\"armor_ashen_boots\",\"previousDurability\":90,\"durability\":80,\"previousRevision\":2,\"revision\":3,\"cause\":\"UNKNOWN\",\"result\":\"DAMAGED\",\"snapshotHash\":\"e4019651f402b81333cc0a1d2cc41614b215325345773778a3782f9e016da794\"}"
+    },
+    {
+      "tx": "e86757cd-e663-3624-ae43-8765e7a8dfcb",
+      "hash": "b08ceb8401569642aa4457407bff018e5a24c596a045c9d8c137ed7c099ae4f5",
+      "payload": "{\"version\":3,\"action\":\"DEATH_DURABILITY_V1\",\"request\":\"DEATH_DURABILITY_V1/597b8668-c570-3381-8404-90fc22d4c220/1/46ea856c-9baf-4135-a201-e630a2893b53/f71b2430-6247-3446-a88c-8f0b4f09a175\",\"deathId\":6,\"owner\":\"597b8668-c570-3381-8404-90fc22d4c220\",\"generation\":1,\"slot\":\"RING\",\"instanceId\":\"f71b2430-6247-3446-a88c-8f0b4f09a175\",\"template\":\"acc_ashen_ring\",\"previousDurability\":100,\"durability\":90,\"previousRevision\":0,\"revision\":1,\"cause\":\"UNKNOWN\",\"result\":\"DAMAGED\",\"snapshotHash\":\"e4019651f402b81333cc0a1d2cc41614b215325345773778a3782f9e016da794\"}"
+    },
+    {
+      "tx": "cedb18a9-ef5f-372c-a8f1-2b48722398cd",
+      "hash": "5e375986324883000a234724ae34863a8a2ce4e5f79cf4c30bbc73ccdf603e0d",
+      "payload": "{\"version\":3,\"action\":\"DEATH_DURABILITY_V1\",\"request\":\"DEATH_DURABILITY_V1/597b8668-c570-3381-8404-90fc22d4c220/1/46ea856c-9baf-4135-a201-e630a2893b53/c7be8d8e-702f-3f80-a843-8c75f2eb7481\",\"deathId\":6,\"owner\":\"597b8668-c570-3381-8404-90fc22d4c220\",\"generation\":1,\"slot\":\"AMULET\",\"instanceId\":\"c7be8d8e-702f-3f80-a843-8c75f2eb7481\",\"template\":\"acc_ashen_amulet\",\"previousDurability\":100,\"durability\":90,\"previousRevision\":0,\"revision\":1,\"cause\":\"UNKNOWN\",\"result\":\"DAMAGED\",\"snapshotHash\":\"e4019651f402b81333cc0a1d2cc41614b215325345773778a3782f9e016da794\"}"
+    }
+  ],
+  "xp": {
+    "token": "46ea856c-9baf-4135-a201-e630a2893b53",
+    "epoch": 1,
+    "death": 6,
+    "exempt": false,
+    "before": 0,
+    "after": 0
+  },
+  "wireManifest": "006436913b7032495e32edd2aa6d5736af8558c0afa3ac870c34f44f0b2707ec"
+}
