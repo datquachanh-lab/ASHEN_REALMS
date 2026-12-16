@@ -83,4 +83,31 @@ class WeaponTooltipTest {
         var custom=new EquipmentLabel(old.name(),List.of(Component.text("Tự đặt")));
         assertTrue(WeaponTooltip.refresh(custom,sword,fresh,live,2).isEmpty());
     }
+
+    @Test void socketDetailsFollowLevelRarityAndDurabilityWithoutCountingTwice() {
+        var socketed = ItemInstance.createNew(UUID.randomUUID(), owner, sword, Rarity.RARE).issuedFor(1)
+                .withSockets(new SocketState(3, 0, List.of("rune_ruby:2", "rune_diamond", "unknown")));
+        var prior = WeaponTooltip.of(sword, socketed);
+        var notes = new ArrayList<>(prior.lore());
+        notes.add(Component.text("Kỷ vật"));
+        var custom = new EquipmentLabel(Component.text("Sol"), notes);
+        var label = WeaponTooltip.refresh(custom, sword, socketed, proof(socketed), 2, registry).orElseThrow();
+        assertTrue(text(label).contains("◇ 1 RUBY Lv.2 · STR +9,44"));
+        assertTrue(text(label).stream().anyMatch(x -> x.startsWith("◇ 2 DIAMOND Lv.1") &&
+                x.contains("DEF +4,72") && x.contains("CRIT +1,77%")));
+        assertTrue(text(label).contains("◇ 3 Chưa xác định"));
+        assertEquals(custom.name(), label.name());
+        assertTrue(WeaponTooltip.refresh(label, sword, socketed, proof(socketed), 2, registry).isEmpty());
+        var changed = socketed.withSockets(new SocketState(3, 0, List.of("rune_sapphire"))).withNextRevision();
+        assertTrue(WeaponTooltip.refresh(label, sword, changed, proof(socketed), 2, registry).isEmpty());
+        var next = WeaponTooltip.refresh(label, sword, changed, proof(changed), 2, registry).orElseThrow();
+        assertEquals(List.of("◇ 1 SAPPHIRE Lv.1 · INT +4,72"),
+                text(next).stream().filter(x -> x.startsWith("◇")).toList());
+        var damaged = changed.withDurability(changed.durability().withDamage(140)).withNextRevision();
+        var broken = WeaponTooltip.refresh(next, sword, damaged, proof(damaged), 2, registry).orElseThrow();
+        assertTrue(text(broken).stream().noneMatch(x -> x.startsWith("◇")));
+        assertEquals("Kỷ vật", text(broken).getLast());
+        var repaired = changed.withRevision(damaged.revision() + 1);
+        assertEquals(next, WeaponTooltip.refresh(broken, sword, repaired, proof(repaired), 2, registry).orElseThrow());
+    }
 }

@@ -1162,7 +1162,7 @@ public final class BlacksmithGui {
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
                             selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))
-                    .lore(tpl != null && tpl.slot().isWeapon() ? WeaponTooltip.of(tpl,item).lore() : List.of(
+                    .lore(tpl != null && tpl.slot().isWeapon() ? WeaponTooltip.of(tpl,item,itemRegistry).lore() : List.of(
                             Component.text("Slot: " + entry.getKey().name(), NamedTextColor.GRAY),
                             Component.text("Độ bền: " + item.durability().current() + "/" + item.durability().max(), NamedTextColor.WHITE),
                             Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"

@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IY · Chỉ số từng rune trên vũ khí
+
+Bảng trong túi và Lò Rèn dùng chung cách đọc cấp và hệ số hiếm với EquipmentStatProvider. Từng dòng ghi ô, loại, cấp và phần cộng riêng. Ví dụ với vũ khí Rare, Ruby cấp 2 cho STR +9,44 và Diamond cấp 1 cho DEF +4,72 cùng CRIT +1,77%. Đây là dữ liệu thử tổng hợp, không phải rune trên hai kiếm IX. Rune chưa biết chỉ hiện “Chưa xác định”. Món hỏng vẫn ghi số ô và cảnh báo, ẩn dòng cộng thêm.
+
+Offline đạt 44/44 tập trung và 1.420/1.420 hồi quy, 0 bỏ qua. Đối chiếu XML giữ đủ 1.419 ca IW. Ca mới WeaponTooltipTest.socketDetailsFollowLevelRarityAndDurabilityWithoutCountingTwice kiểm thay rune, sai revision, hỏng, sửa, tên và ghi chú riêng. Phạm vi IY chưa kiểm Paper hoặc client. RELEASE HOLD.
+
 ## IX · Hai đại kiếm đã lưu
 
 [Bảng xem trước](review/scale-04b/ix/preview.html) · [Kết quả và SHA-256](review/scale-04b/ix/result.json) · [Công cụ kiểm tra](review/scale-04b/ix/SavedProbe.java)

@@ -73,14 +73,11 @@ public final class EquipmentStatProvider implements StatModifierProvider {
             // 2. Socketed runes scaled by Base x RuneLevel x Rarity
             List<String> runes = item.sockets().socketedRunes();
             for (int i = 0; i < runes.size(); i++) {
-                RuneSpec spec = parseRuneSpec(runes.get(i));
-                RuneDefinition rune = registry.findRune(spec.runeId()).orElse(null);
-                if (rune == null) {
-                    continue;
-                }
-                double runeFactor = spec.level() * item.rarity().getMultiplier();
-                for (Map.Entry<StatType, Double> runeStat : rune.statBonuses().entrySet()) {
-                    double value = runeStat.getValue() * runeFactor;
+                var bonus = resolveRune(registry, runes.get(i), item.rarity());
+                if (bonus.isEmpty()) continue;
+                var resolved = bonus.get();
+                for (Map.Entry<StatType, Double> runeStat : resolved.definition().statBonuses().entrySet()) {
+                    double value = resolved.value(runeStat.getKey());
                     if (value != 0.0) {
                         modifiers.add(new StatModifier(
                                 "equip:rune:" + slot.name() + ":" + item.instanceId() + ":" + i + ":" + runeStat.getKey().getKey(),
@@ -125,6 +122,18 @@ public final class EquipmentStatProvider implements StatModifierProvider {
         }
 
         return List.copyOf(modifiers);
+    }
+
+    /** Potential per-socket values. Effective equipment and durability gates stay with the caller. */
+    public record RuneBonus(RuneDefinition definition, int level, Rarity rarity) {
+        public double value(StatType type) {
+            return definition.statBonuses().getOrDefault(type, 0.0) * (level * rarity.getMultiplier());
+        }
+    }
+
+    public static java.util.Optional<RuneBonus> resolveRune(ItemRegistry registry, String raw, Rarity rarity) {
+        var spec = parseRuneSpec(raw);
+        return registry.findRune(spec.runeId()).map(rune -> new RuneBonus(rune, spec.level(), rarity));
     }
 
     private record RuneSpec(String runeId, int level) {}

@@ -197,7 +197,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                     lore == null ? List.of() : lore.lines());
             var template = core.getItemRegistry().requireTemplate(live.template());
             (template.slot().isArmor() ? label.updateArmor(template,item,live,session)
-                    : WeaponTooltip.refresh(label,template,item,live,session)).ifPresent(next -> {
+                    : WeaponTooltip.refresh(label,template,item,live,session,core.getItemRegistry())).ifPresent(next -> {
                 if (!Objects.equals(next.name(),label.name()))
                     stack.setData(DataComponentTypes.CUSTOM_NAME,next.name());
                 if (!next.lore().equals(label.lore()))

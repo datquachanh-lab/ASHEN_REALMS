@@ -45,8 +45,36 @@ public final class WeaponTooltip {
     }
 
     static EquipmentLabel of(ItemTemplate t, ItemInstance item) {
+        return of(t, item, null);
+    }
+
+    static EquipmentLabel of(ItemTemplate t, ItemInstance item, ItemRegistry registry) {
         if (!t.templateId().equals(item.templateId())) throw new IllegalArgumentException("Wrong template");
-        return card(t, item.tier(), item.rarity(), item.durability(), item.sockets());
+        var base = card(t, item.tier(), item.rarity(), item.durability(), item.sockets());
+        var runes = item.sockets().socketedRunes();
+        if (registry == null || item.isBroken() || runes.isEmpty() || base.lore().size() + runes.size() > 256)
+            return base;
+        var lines = new ArrayList<>(base.lore());
+        var footer = lines.removeLast();
+        for (int i = 0; i < runes.size(); i++) {
+            var bonus = EquipmentStatProvider.resolveRune(registry, runes.get(i), item.rarity());
+            String label = "◇ " + (i + 1) + " ";
+            if (bonus.isEmpty()) {
+                lines.add(line(label + "Chưa xác định", NamedTextColor.GRAY));
+                continue;
+            }
+            var rune = bonus.get();
+            var values = new StringJoiner(" • ");
+            for (var type : rune.definition().statBonuses().keySet()) {
+                double value = rune.value(type);
+                if (value != 0) values.add(type.name() + " " + (value > 0 ? "+" : "")
+                        + number(value) + (type == StatType.CRIT ? "%" : ""));
+            }
+            lines.add(line(label + rune.definition().runeType().name() + " Lv." + rune.level()
+                    + " · " + (values.length() == 0 ? "—" : values), NamedTextColor.LIGHT_PURPLE));
+        }
+        lines.add(footer);
+        return new EquipmentLabel(base.name(), List.copyOf(lines));
     }
 
     private static EquipmentLabel card(ItemTemplate t, Tier tier, Rarity rarity, DurabilityState wear, SocketState sockets) {
@@ -66,6 +94,15 @@ public final class WeaponTooltip {
         return new EquipmentLabel(basic.name(), List.copyOf(lines));
     }
 
+    private static boolean socketLine(Component component, int index) {
+        if (!(component instanceof TextComponent text)) return false;
+        String start = "◇ " + index + " ";
+        if (component.equals(line(start + "Chưa xác định", NamedTextColor.GRAY))) return true;
+        String stat = "[A-Z_]+ [+-][0-9]+(?:,[0-9]+)?%?";
+        return text.content().matches(start + "[A-Z_]+ Lv[.][0-9]+ · (?:—|" + stat + "(?: • " + stat + ")*)")
+                && component.equals(line(text.content(), NamedTextColor.LIGHT_PURPLE));
+    }
+
     // Only the original two lines or a complete Core card may be replaced. Keep extra lore verbatim.
     private static int prefix(List<Component> lore, ItemTemplate t, Rarity rarity) {
         if (lore.size() < 2) return 0;
@@ -76,23 +113,32 @@ public final class WeaponTooltip {
             var fixed = card(t, tier, rarity, DurabilityState.full(t.baseMaxDurability()), SocketState.EMPTY).lore();
             int n = fixed.size();
             if (lore.size() < n || !lore.subList(0,n-3).equals(fixed.subList(0,n-3))) return 0;
-            boolean broken = BROKEN.equals(lore.get(n-1));
-            if (!broken && !FOOT.equals(lore.get(n-1))) return 0;
+            int end = n - 1;
+            while (end < lore.size() && socketLine(lore.get(end), end - n + 2)) end++;
+            if (end >= lore.size()) return 0;
+            boolean broken = BROKEN.equals(lore.get(end));
+            if (!broken && !FOOT.equals(lore.get(end))) return 0;
             if (!(lore.get(n-3) instanceof TextComponent hp) || !hp.content().matches("Độ bền RPG: [0-9]+/[0-9]+")
                     || !hp.equals(line(hp.content(), broken ? NamedTextColor.RED : NamedTextColor.WHITE))) return 0;
             if (!(lore.get(n-2) instanceof TextComponent rune) || !rune.content().matches("Rune: [0-9]+/[0-9]+ • Ô hỏng: [0-9]+")
                     || !rune.equals(line(rune.content(), NamedTextColor.LIGHT_PURPLE))) return 0;
-            return n;
+            if (end > n - 1 && (broken || !rune.content().startsWith("Rune: " + (end - n + 1) + "/"))) return 0;
+            return end + 1;
         }
         return 0;
     }
 
     public static Optional<EquipmentLabel> refresh(EquipmentLabel old, ItemTemplate t, ItemInstance item,
                                                     WeaponCustody live, long epoch) {
+        return refresh(old, t, item, live, epoch, null);
+    }
+
+    public static Optional<EquipmentLabel> refresh(EquipmentLabel old, ItemTemplate t, ItemInstance item,
+                                                    WeaponCustody live, long epoch, ItemRegistry registry) {
         if (!t.slot().isWeapon() || !live.matches(item,epoch,1) || !t.templateId().equals(item.templateId()))
             return Optional.empty();
         var updated = old.update(t,item,live,epoch);
-        var target = of(t,item);
+        var target = of(t,item,registry);
         if (old.lore().equals(target.lore())) return updated;
         int count = prefix(old.lore(),t,item.rarity());
         if (count == 0) return updated;
