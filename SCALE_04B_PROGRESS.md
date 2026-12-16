@@ -6,6 +6,13 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## JU · M3 · RC-15 · Vanguard cầm gậy Arcanist
+
+[Đối chiếu trước và sau](review/scale-04b/ju/result.json) · [ClassQA](review/scale-04b/ju/ClassQA.java). Bản sao độc lập JS, Paper 232 và protocol 769. Cấp đúng 160 vàng, 3 nguyên liệu tầng 1 và 2 nguyên liệu tầng 2 qua API Core. Rèn Ashen Staff T1 qua menu một lần. Công cụ QA chuyển ô đang cầm sang ô 8 khi gậy tới và đọc kết quả bridge hiện hành bằng reflection. Không viết ô trang bị hoặc sửa PDC.
+
+- RC-15 PASS trong mẫu này. Hai lần `/ashen equip` đều bị từ chối vì sai lớp. Khi kiếm T3 đang trang bị, giữ 23,76. Sau lệnh tháo kiếm chủ động, giữ mức tay không 10,0. Cả hai lần đều không cộng INT, WIS hay thay đổi các chỉ số hiển thị.
+- 9 instance đúng chủ, đời và revision trong playerdata. Tám stack cũ giữ nguyên vị trí. Thêm duy nhất một giao dịch rèn đã giao. Sau shutdown không còn ô WEAPON đã đăng ký, sáu món Sentinel không đổi. Không đo đòn tấn công thực hay đồ họa. RELEASE HOLD.
+
 ## JT · M3 · Hao mòn và phục hồi cả bảy ô trang bị
 
 Hai bản sao độc lập từ JS, cùng Paper 232, JAR JS và SQLite V4. [DropQA](review/scale-04b/jt/DropQA.java) gọi setHealth(0) một lần ở mỗi bản, hồi sinh và đưa người chơi tới vật rơi bằng teleport. Không ghi vào stack, SQLite hoặc PDC. Client giao thức 769 thao tác túi. Nguyên nhân chết trong receipt là UNKNOWN, không kiểm đòn đánh chí mạng tự nhiên.

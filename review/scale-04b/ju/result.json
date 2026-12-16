@@ -1,0 +1,190 @@
+{
+  "scope": "RC-15 Vanguard vs Ashen Staff, Paper localhost protocol 769, no graphics, no attack",
+  "core": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "exit": 0,
+  "fixture": "160 gold, 3 mat_floor_01 and 2 mat_floor_02 via Core APIs",
+  "steps": [
+    "before craft",
+    "staff in hand",
+    "rejected with sword equipped",
+    "after explicit unequip",
+    "rejected with no weapon equipped"
+  ],
+  "bridge": [
+    "EQUIPPED_VALID/23.76 held=AIR equipped=wpn_vanguard_greatsword",
+    "EQUIPPED_VALID/23.76 held=BLAZE_ROD equipped=wpn_vanguard_greatsword",
+    "EQUIPPED_VALID/23.76 held=BLAZE_ROD equipped=wpn_vanguard_greatsword",
+    "UNEQUIPPED/10.0 held=BLAZE_ROD equipped=-",
+    "UNEQUIPPED/10.0 held=BLAZE_ROD equipped=-"
+  ],
+  "profiles": [
+    [
+      "Tài nguyên: HP 346/700 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 34 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    [
+      "Tài nguyên: HP 346/700 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 34 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    [
+      "Tài nguyên: HP 346/700 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 34 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    [
+      "Tài nguyên: HP 346/650 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 25 | INT 10 | VIT 43 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    [
+      "Tài nguyên: HP 346/650 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 25 | INT 10 | VIT 43 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ]
+  ],
+  "rejections": [
+    "Không thể xác nhận trang bị. Kiểm tra chủ sở hữu, lớp, ô và phiên bản vật phẩm.",
+    "Không thể xác nhận trang bị. Kiểm tra chủ sở hữu, lớp, ô và phiên bản vật phẩm."
+  ],
+  "logs": [
+    "[00:07:57 INFO]: [ClassQA] JU PROFILE EQUIPPED_VALID/23.76 held=AIR equipped=wpn_vanguard_greatsword",
+    "[00:08:04 INFO]: [ClassQA] JU PROFILE EQUIPPED_VALID/23.76 held=BLAZE_ROD equipped=wpn_vanguard_greatsword",
+    "\u001b[33;1m[00:08:05 WARN]: [AshenRPG] [Weapon] rejected 597b8668-c570-3381-8404-90fc22d4c220 Class restriction: wpn_arcanist_staff cannot be equipped by class vanguard",
+    "[00:08:07 INFO]: [ClassQA] JU PROFILE EQUIPPED_VALID/23.76 held=BLAZE_ROD equipped=wpn_vanguard_greatsword",
+    "[00:08:10 INFO]: [ClassQA] JU PROFILE UNEQUIPPED/10.0 held=BLAZE_ROD equipped=-",
+    "\u001b[33;1m[00:08:12 WARN]: [AshenRPG] [Weapon] rejected 597b8668-c570-3381-8404-90fc22d4c220 Class restriction: wpn_arcanist_staff cannot be equipped by class vanguard",
+    "[00:08:14 INFO]: [ClassQA] JU PROFILE UNEQUIPPED/10.0 held=BLAZE_ROD equipped=-"
+  ],
+  "craft": {
+    "tx": "bc5448c6-4e41-43c1-9197-de96faa9a927",
+    "payload": "{\"recipeId\":\"recipe_wpn_arcanist_staff\",\"templateId\":\"wpn_arcanist_staff\",\"instanceId\":\"e545e644-a8ec-3540-b6b8-2dcd5b81a6e0\",\"tier\":\"T1\",\"rarity\":\"COMMON\"}",
+    "hash": "b9f175c65e61c8dafc46e6628a55e2353f2f34363626cdc553abe7a319d35717",
+    "state": "DELIVERED"
+  },
+  "stacks": {
+    "e545e644-a8ec-3540-b6b8-2dcd5b81a6e0": [
+      7,
+      "wpn_arcanist_staff",
+      1,
+      110,
+      110,
+      0
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "equipment": [
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "HELMET",
+      "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5",
+      1797264401415
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "CHESTPLATE",
+      "728f3236-cd6a-36a9-9eaf-1959d30bff5d",
+      1797264401417
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "LEGGINGS",
+      "fab95320-98dd-3546-8439-92e733088588",
+      1797264401418
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "BOOTS",
+      "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6",
+      1797264401419
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "RING",
+      "f71b2430-6247-3446-a88c-8f0b4f09a175",
+      1797440328628
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      "AMULET",
+      "c7be8d8e-702f-3f80-a843-8c75f2eb7481",
+      1797440334622
+    ]
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m3_js_rejoin\\server\\plugins\\AshenRPG\\ashen_realms.db": "36E9F832A3CF77734858FFDBB36B1CC6433B9A0B615A7F6019A165596BA1D9F0",
+    ".runtime_sandbox\\m3_ju_staff\\server\\plugins\\AshenRPG\\ashen_realms.db": "24F4F39FD5FF03F468589DCF98C7787A318DDF2CAEC7C48D9694D7C4196F863C",
+    ".runtime_sandbox\\m3_js_rejoin\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "937811A5BF335B2C4C937F903F9491C381F78064B43BB23C1F6A968F7CFAFA98",
+    ".runtime_sandbox\\m3_ju_staff\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "A9F71F59407A23DBCD8B6B60027C9C8DE9D07691A65A754B3C3A73B79B87477D",
+    ".runtime_sandbox\\m3_ju_staff\\console.log": "8C807E1EC40094AF6DEFF1FA22EFFC9A49D2CFCCFCC438B20ACB11A70C21B8C0",
+    ".runtime_sandbox\\m3_ju_staff\\profile_session.py": "1B362AC7CCEF08E6ED0D73DE47FD531ABB164551EBB5AC6320EFFDDCD8C6A21C",
+    ".runtime_sandbox\\m3_ju_staff\\server\\plugins\\ClassQA.jar": "7FD6294F9E6417B2A9416153A151ECACE14C4760235D1421E58B2F5E3EBD0934",
+    ".runtime_sandbox\\m3_ju_staff\\wire\\trace.json": "8805A9F170D0E660272F4CB7AC7B9F88FC2DC22673AF2E3940E90783F9479C6C"
+  },
+  "wireManifest": "cd38c860a2e2b1dc90719e33c2e11833e1b6aeb25f671069a53e72d3b881d24a"
+}
