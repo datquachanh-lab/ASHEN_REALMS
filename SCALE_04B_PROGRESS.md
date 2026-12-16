@@ -10,6 +10,21 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## HD · Quyền xem giá trước khi chọn lớp
+
+**16/12/2026 · PASS trên Paper cho nội dung và quyền khi mở menu.** Một nhân vật Human mới trên localhost hoàn thành bài đánh và né, nhận 150 vàng trong sandbox bật thưởng. Cùng nhân vật mở [menu chọn lớp](review/scale-04b/hd-menu.png) ba lần qua lệnh client. GateQA đọc mô tả ItemStack tại InventoryOpenEvent, tạm thu hồi quyền Thợ Rèn riêng trên nhân vật thử rồi gỡ quyền phủ định trước lần mở cuối.
+
+| Ô | Gợi ý trước khi chọn | Có quyền | Thiếu quyền | Trả quyền |
+|---|---|---|---|---|
+| 10 | Vanguard · Greatsword | Đủ 150 vàng | Ẩn | Khớp |
+| 12 | Arcanist · Staff | Thiếu 10 vàng | Ẩn | Khớp |
+| 14 | Ranger · Longbow | Thiếu 5 vàng | Ẩn | Khớp |
+| 16 | Warden · Tower Mace | Thiếu 15 vàng | Ẩn | Khớp |
+
+[Đối soát](review/scale-04b/hd.json) xác nhận mỗi ô chỉ mất hai dòng rèn khi thiếu quyền. Các dòng văn bản khác khớp sau khi bỏ mã màu. GateQA mô phỏng nhấp chọn tộc, giới tính và Ranger. [Ảnh sau chọn](review/scale-04b/hd-ranger.png) xác nhận Longbow 150/155, Shard 4/3 và Core 2/2. SQLite sau shutdown lưu Ranger đời 1, 150 vàng, 4 Shard, 2 Core. Các hàng và túi đồ cũ giữ nguyên. Client và server thoát mã 0.
+
+**Giới hạn.** Ảnh menu cho thấy bốn biểu tượng. Chưa có ảnh rê chuột để đánh giá 19 dòng mô tả ở từng GUI scale. Chưa thử đổi quyền trong lúc giữ nguyên menu hoặc rèn Longbow. P07 và RELEASE HOLD giữ nguyên.
+
 ## HC · Biết chi phí trước khi chọn lớp
 
 Trong menu chọn lớp, người có quyền dùng Thợ Rèn thấy vũ khí T1 và số vàng đang có so với giá rèn. Ví dụ, Warden thấy «Vàng 150/165 • thiếu 15». Số dư chỉ phản ánh lúc mở menu. Đủ vàng chưa đảm bảo đủ vật liệu. Thợ Rèn vẫn kiểm tra lại khi giao dịch.
