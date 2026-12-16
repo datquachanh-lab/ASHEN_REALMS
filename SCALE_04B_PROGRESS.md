@@ -2,6 +2,10 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## M2.1 và M2.2 · Đối chiếu cuối trên SQLite V4
+
+[Báo cáo và dữ liệu](review/m2-close/README.md) · 8/8 giá trị tài nguyên khớp sau restart. Ma trận 37/38 PASS trong phạm vi mẫu. ADM-03 còn PARTIAL. RELEASE HOLD.
+
 ## JK · Ranger chọn Longbow và xác nhận khi thiếu tài nguyên
 
 [Phiên Paper 232](review/scale-04b/jk/result.json) dùng bản sao IR, Core `e573283`, giao thức 769 trên localhost và từ chối pack. Không mở client đồ họa. Chọn Longbow ô 16 rồi bấm đe ô 40 đúng một lần. Bảng trước và sau, cùng lệnh xem giá, đều báo thiếu 1 Shard, 2 Core và 105 vàng.

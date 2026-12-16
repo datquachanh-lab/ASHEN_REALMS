@@ -1,0 +1,287 @@
+{
+  "inputs": "9eed1d2ad0594ca6402b62a1e05391a5c28506d20095aa8c95215a4d37f898a0",
+  "sha256": "60B5CFE77400FD1873517B58B1D9238E36115B97252E0C096B6FD35853B79B3C",
+  "classes": 485,
+  "xmlCount": 156,
+  "testcases": 1463,
+  "testDistribution": {
+    "appearance": 5,
+    "AshenCommandTest": 7,
+    "AshenRPGTest": 3,
+    "character": 90,
+    "CharacterManagerProgressionTest": 6,
+    "combat": 35,
+    "commands": 3,
+    "crafting": 12,
+    "database": 230,
+    "DatabaseAndRepositoryTest": 5,
+    "gui": 112,
+    "GuiSecurityTest": 3,
+    "hud": 39,
+    "items": 24,
+    "listeners": 290,
+    "Milestone21IntegrationTest": 1,
+    "RaceAndClassModifierTest": 3,
+    "RaceAndClassTest": 4,
+    "ResourceFoundationTest": 4,
+    "ResourcePersistenceStabilityTest": 26,
+    "ResourcePersistenceTest": 12,
+    "ResourcePostPatchSafetyTest": 33,
+    "resources": 18,
+    "ShutdownTimestampTest": 3,
+    "skills": 457,
+    "StatFoundationTest": 6,
+    "stats": 16,
+    "Wp01S4WiringTest": 16
+  },
+  "scenarios": {
+    "cc04": {
+      "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+      "log": "21CE0CCD37DFE0A80BB2559C7DCCB4A7B3A0505B10B8C8A790CFB0FF88857043",
+      "probe": "7EE20892FFECD62049102A62D9A55A94A24C9B32F972C35A0B3CF2002A095EC9",
+      "observerJar": "3C0B7D7A8E0FF5C580BB5C4A22F5C50C17A16E984CC80A8AA6840F714ECDB703",
+      "events": [
+        "CC04 tick=0 ns=332232404026000 ARMED",
+        "CC04 tick=35 ns=332235026956300 LIFE A=Life[session=SessionKey[uuid=597b8668-c570-3381-8404-90fc22d4c220, sessionEpoch=1], generation=1, world=56652f31-5c31-43c8-b545-7327ec7922a8] B=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=2], generation=2, world=56652f31-5c31-43c8-b545-7327ec7922a8] generation=1/2",
+        "CC04 tick=121 ns=332238571547900 BEFORE caster=true online=true current=true mark=0 pool=0 lock=null reader=false imm=false hud=0 mp=90.0 immune=false target=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=2], generation=2, world=56652f31-5c31-43c8-b545-7327ec7922a8]",
+        "CC04 tick=121 ns=332238572912300 INPUT Scale04A shield_bash human=0",
+        "CC04 tick=125 ns=332238808510500 IMPACT human=0 HitReport[impactId=ImpactId[castId=7851e1f8-0996-47d7-833d-8d970a931994, phase=DIRECT_AOE, ordinal=0, targetId=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c], skillId=shield_bash, isBasic=false, sourceId=597b8668-c570-3381-8404-90fc22d4c220, targetKind=PLAYER, element=PHYSICAL, blockedOrFiltered=false, evaded=false, parried=false, crit=false, appliedHp=24.070429687500003, appliedPoise=30.0, staggerResult=StaggerResult[started=true, durationNanos=1000000000, vulnerabilityBonus=0.0, castInterrupted=false, fizzleCostFraction=0.0, fizzleCooldownNanos=0], castInterrupted=false]",
+        "CC04 tick=125 ns=332238817914800 HIT sta=84.0 hp=345.95000000000005 counter=false iframe=false distance=1.95 bHP=201.859140625 bPoise=0.0 bMP=90.0 bStun=true bEffects={control-STUN=Sample[value=1.0, remainingNanos=1172710300]}",
+        "CC04 tick=125 ns=332238819408100 STUN caster=true online=true current=true mark=1168237800 pool=1168237800 lock=Deadline[startedAt=332238788102900, durationNanos=1198155700] reader=true imm=true hud=1168237800 mp=90.0 immune=false target=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=2], generation=2, world=56652f31-5c31-43c8-b545-7327ec7922a8]",
+        "CC04 tick=126 ns=332238832542600 SWAP phase=3 left=1156856700 slot=0 cancelled=true before=85.0 after=85.0 stunned=true iframe=false velocity=0.0,-0.0784000015258789,0.0",
+        "CC04 tick=126 ns=332238833043800 PRE_KICK caster=true online=true current=true mark=1153374500 pool=1153374500 lock=Deadline[startedAt=332238788102900, durationNanos=1198155700] reader=true imm=true hud=1153374500 mp=90.0 immune=false target=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=2], generation=2, world=56652f31-5c31-43c8-b545-7327ec7922a8]",
+        "CC04 tick=126 ns=332238836132100 QUIT_LOW caster=true online=true current=true mark=1150332100 pool=1150332100 lock=Deadline[startedAt=332238788102900, durationNanos=1198155700] reader=true imm=true hud=1150332100 mp=90.0 immune=false target=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=2], generation=2, world=56652f31-5c31-43c8-b545-7327ec7922a8]",
+        "CC04 tick=126 ns=332238842177600 QUIT_MON current=false",
+        "CC04 tick=127 ns=332238885034200 RETIRED left=1104402900 current=false mark=null state=false hud=0",
+        "CC04 tick=128 ns=332238923562700 RETURN left=1062850400 generation=2",
+        "CC04 tick=128 ns=332238923939900 RETURNED caster=true online=true current=true mark=0 pool=0 lock=null reader=false imm=false hud=0 mp=90.0 immune=false target=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=3], generation=3, world=56652f31-5c31-43c8-b545-7327ec7922a8]",
+        "CC04 tick=128 ns=332238926022800 SWAP phase=5 left=1060340500 slot=0 cancelled=true before=85.0 after=60.0 stunned=false iframe=true velocity=1.3471114790620887E-16,0.07159999847412109,-1.1",
+        "CC04 tick=161 ns=332240571947800 FINAL caster=true online=true current=true mark=0 pool=0 lock=null reader=false imm=false hud=0 mp=90.0 immune=false target=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=3], generation=3, world=56652f31-5c31-43c8-b545-7327ec7922a8]",
+        "CC04 tick=161 ns=332240572394300 CC04_COMPLETE swaps=2",
+        "CC04 tick=166 ns=332240815952600 QUIT_LOW caster=false online=true current=true mark=0 pool=0 lock=null reader=false imm=false hud=0 mp=90.0 immune=false target=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=3], generation=3, world=56652f31-5c31-43c8-b545-7327ec7922a8]",
+        "CC04 tick=166 ns=332240816635500 QUIT_MON current=false"
+      ],
+      "driver": "4356D11392C9742A42C523AFA6E3D0DAE9B7D486C0710C442CF2361DBE2C36D9",
+      "pre": {
+        "database": "2CD39DF372691A948576FF4D09CEDCDDFBB769D5824CF857CC96830A24D0748C",
+        "resources": [
+          [
+            "597b8668-c570-3381-8404-90fc22d4c220",
+            345.95000000000005,
+            90.0,
+            102.0,
+            108.996,
+            1797357669635
+          ],
+          [
+            "6d9ecccf-2bb2-3bd6-b969-c24f858bee5c",
+            225.9295703125,
+            90.0,
+            85.0,
+            30.0,
+            1797357679240
+          ]
+        ],
+        "instances": 6,
+        "playerdata": {
+          "floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "1D524FDB10208BDB61357A68A9B8DC1C8BC8E79C45E6E8B14179D68A896F503C",
+          "floor_01_valthera/playerdata/6d9ecccf-2bb2-3bd6-b969-c24f858bee5c.dat": "B8A5AAC6989033206C6A9BD38CA9CCA4D0DB7F575FF364C5B0CBD2736CEAA6ED"
+        }
+      },
+      "post": {
+        "database": "4A94EBF3879AFE6D85D9C668869A31E3D619AD3FE0720E649F319B17CF31B145",
+        "resources": [
+          [
+            "597b8668-c570-3381-8404-90fc22d4c220",
+            345.95000000000005,
+            90.0,
+            84.0,
+            108.996,
+            1797436814074
+          ],
+          [
+            "6d9ecccf-2bb2-3bd6-b969-c24f858bee5c",
+            201.859140625,
+            90.0,
+            60.0,
+            0.0,
+            1797436814121
+          ]
+        ],
+        "instances": 6,
+        "playerdata": {
+          "floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "179FC4E3296BFA20A5CA164EADDE190F06481A09B9B35E7D6DBB228ECDA5046D",
+          "floor_01_valthera/playerdata/6d9ecccf-2bb2-3bd6-b969-c24f858bee5c.dat": "9E88FF1B69FC9A4764CE684BCC1F3D0A6983BE01AD51042841CB5B71E4A02F14"
+        }
+      },
+      "paperExit": 0,
+      "itemRowsUnchanged": true,
+      "sqliteQuickCheck": "ok",
+      "probeLF": "8784a8c2c4ba6f806d8bb283cac5d62c3952744d70b6dc50072241790df65f22"
+    },
+    "adm03": {
+      "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+      "log": "72AA752A3841C1DAB70FD97A8F7CFCF223449A31E40E56B4A9DC48A8C167195A",
+      "probe": "D33CB29D638BDEA0A0EBBF8F0F23BCB74159FCDDAF5F4F79ACE4D5069BEDD158",
+      "observerJar": "94343FC21C61680AA494DF2D127FC12500844A42B446B7723AD0A5560AD0E610",
+      "events": [
+        "ADM03 tick=0 ns=332382428735400 ARMED",
+        "ADM03 tick=28 ns=332384438390700 POOL Scale04B life=Life[session=SessionKey[uuid=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c, sessionEpoch=1], generation=1, world=56652f31-5c31-43c8-b545-7327ec7922a8] character=2 hp=201.859140625 mp=90.0 sta=60.0 poise=0.0",
+        "ADM03 tick=43 ns=332384797858900 POOL Scale04A life=Life[session=SessionKey[uuid=597b8668-c570-3381-8404-90fc22d4c220, sessionEpoch=2], generation=2, world=56652f31-5c31-43c8-b545-7327ec7922a8] character=1 hp=345.95000000000005 mp=90.0 sta=84.0 poise=108.996",
+        "ADM03 tick=122 ns=332388618718600 BEFORE sta=84.0 hp=345.95000000000005 counter=false iframe=false distance=1.9 bHP=201.859140625 bPoise=0.0 bMP=90.0 bStun=false bEffects={}",
+        "ADM03 tick=122 ns=332388620478700 INPUT Scale04A heavy_strike human=0",
+        "ADM03 tick=122 ns=332388638417500 OLD id=75846fdc-a8cb-4d82-a1f1-585fcb1983df state=WINDUP sta=58.0",
+        "ADM03 tick=123 ns=332388730802800 QUIT state=INVALIDATED",
+        "ADM03 tick=129 ns=332389007274900 POOL Scale04A life=Life[session=SessionKey[uuid=597b8668-c570-3381-8404-90fc22d4c220, sessionEpoch=3], generation=3, world=56652f31-5c31-43c8-b545-7327ec7922a8] character=1 hp=345.95000000000005 mp=90.0 sta=84.0 poise=108.996",
+        "ADM03 tick=129 ns=332389009040600 RETURN left=179863600 old=INVALIDATED cooldown=0",
+        "ADM03 tick=139 ns=332389463567300 AFTER_OLD sta=84.0 hp=345.95000000000005 counter=false iframe=false distance=1.9 bHP=201.859140625 bPoise=0.0 bMP=90.0 bStun=false bEffects={}",
+        "ADM03 tick=139 ns=332389463870100 INPUT Scale04A heavy_strike human=0",
+        "ADM03 tick=139 ns=332389464511700 NEW id=006b943b-862c-46c3-b87c-0392e29e1100 state=WINDUP",
+        "ADM03 tick=151 ns=332390097492900 IMPACT human=0 HitReport[impactId=ImpactId[castId=006b943b-862c-46c3-b87c-0392e29e1100, phase=DIRECT_AOE, ordinal=0, targetId=6d9ecccf-2bb2-3bd6-b969-c24f858bee5c], skillId=heavy_strike, isBasic=false, sourceId=597b8668-c570-3381-8404-90fc22d4c220, targetKind=PLAYER, element=PHYSICAL, blockedOrFiltered=false, evaded=false, parried=false, crit=false, appliedHp=39.130770000000005, appliedPoise=0.0, staggerResult=StaggerResult[started=false, durationNanos=0, vulnerabilityBonus=0.0, castInterrupted=false, fizzleCostFraction=0.0, fizzleCooldownNanos=0], castInterrupted=false]",
+        "ADM03 tick=166 ns=332390813200100 AFTER_NEW sta=58.0 hp=345.95000000000005 counter=false iframe=false distance=1.9 bHP=162.728370625 bPoise=0.0 bMP=90.0 bStun=false bEffects={def-down=Sample[value=0.15, remainingNanos=4268693600]}",
+        "ADM03 tick=166 ns=332390813586600 ADM03_COMPLETE old=INVALIDATED new=COMMITTED"
+      ],
+      "driver": "255D0133751E83DEF6E6C4B2EA025E04CEEF35293EA1DD75CCC2EFB9ED28998C",
+      "pre": {
+        "database": "4A94EBF3879AFE6D85D9C668869A31E3D619AD3FE0720E649F319B17CF31B145",
+        "resources": [
+          [
+            "597b8668-c570-3381-8404-90fc22d4c220",
+            345.95000000000005,
+            90.0,
+            84.0,
+            108.996,
+            1797436814074
+          ],
+          [
+            "6d9ecccf-2bb2-3bd6-b969-c24f858bee5c",
+            201.859140625,
+            90.0,
+            60.0,
+            0.0,
+            1797436814121
+          ]
+        ],
+        "instances": 6,
+        "playerdata": {
+          "floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "179FC4E3296BFA20A5CA164EADDE190F06481A09B9B35E7D6DBB228ECDA5046D",
+          "floor_01_valthera/playerdata/6d9ecccf-2bb2-3bd6-b969-c24f858bee5c.dat": "9E88FF1B69FC9A4764CE684BCC1F3D0A6983BE01AD51042841CB5B71E4A02F14"
+        }
+      },
+      "post": {
+        "database": "217A71192C3B3A945CD33471440D68E1882D14585945604DD80A355E4003A4B6",
+        "resources": [
+          [
+            "597b8668-c570-3381-8404-90fc22d4c220",
+            345.95000000000005,
+            90.0,
+            58.0,
+            108.996,
+            1797436964337
+          ],
+          [
+            "6d9ecccf-2bb2-3bd6-b969-c24f858bee5c",
+            162.728370625,
+            90.0,
+            60.0,
+            0.0,
+            1797436964317
+          ]
+        ],
+        "instances": 6,
+        "playerdata": {
+          "floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "86B44EC9D5E4DD93A772CAF75600D8B19BC3AC4691804A5648B08A9103783880",
+          "floor_01_valthera/playerdata/6d9ecccf-2bb2-3bd6-b969-c24f858bee5c.dat": "E920685479C2F4FB85D9F383837EE2D104F304B18E0CF1CC59D5CE3F5E529FB0"
+        }
+      },
+      "paperExit": 0,
+      "itemRowsUnchanged": true,
+      "sqliteQuickCheck": "ok",
+      "probeLF": "9de25ca139c62a5a4775f87bc1c644656d6bc36b0d6bee568a48d45f46892f66"
+    },
+    "hold": {
+      "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+      "log": "B204239BEE6AF86BDE4F4D5A72117328293E3B742ACCF9BA978DFD54D02F3BBA",
+      "probe": "D8C19F9D72B2400C54D46582B1B2CE5AB020CF6B520C66321C8A30338D8D6754",
+      "observerJar": "CEB96CA1B806366AD2CD1953167A2F7E0DC670B044936136D358FA4416E1DCEF",
+      "events": [
+        "DMG05 tick=0 ns=332526890986400 ARMED",
+        "DMG05 tick=266 ns=332540327142200 GOLEM dd7594ce-a52d-407d-8e7b-fe366a50472a",
+        "DMG05 tick=266 ns=332540328136800 GOLEM 5f982c23-c09a-4011-aa59-4d313967b3cb",
+        "DMG05 tick=266 ns=332540329398700 GOLEM c3406a2c-aee4-4854-9368-a300fbda4c8b",
+        "DMG05 tick=266 ns=332540330528200 GOLEM fb852121-1658-4513-8b7d-d929df519705",
+        "DMG05 tick=266 ns=332540336886400 READY hp=[250.0, 250.0, 250.0, 250.0] slot=0",
+        "DMG05 tick=3672 ns=332710650086800 PRE target=0 cause=ENTITY_ATTACK cancelled=false hp=[250.0, 250.0, 250.0, 250.0]",
+        "DMG05 tick=3672 ns=332710725860100 IMPACT human=0 HitReport[impactId=ImpactId[castId=82e42ca9-eb09-4c6c-b5c9-0904ae3a2d78, phase=MELEE, ordinal=0, targetId=dd7594ce-a52d-407d-8e7b-fe366a50472a], skillId=basic_vanguard, isBasic=true, sourceId=597b8668-c570-3381-8404-90fc22d4c220, targetKind=MOB, element=PHYSICAL, blockedOrFiltered=false, evaded=false, parried=false, crit=false, appliedHp=30.001923072000004, appliedPoise=8.0, staggerResult=StaggerResult[started=false, durationNanos=0, vulnerabilityBonus=0.0, castInterrupted=false, fizzleCostFraction=0.0, fizzleCooldownNanos=0], castInterrupted=false]",
+        "DMG05 tick=3672 ns=332710727513000 IMPACT human=0 HitReport[impactId=ImpactId[castId=82e42ca9-eb09-4c6c-b5c9-0904ae3a2d78, phase=MELEE, ordinal=0, targetId=c3406a2c-aee4-4854-9368-a300fbda4c8b], skillId=basic_vanguard, isBasic=true, sourceId=597b8668-c570-3381-8404-90fc22d4c220, targetKind=MOB, element=PHYSICAL, blockedOrFiltered=false, evaded=false, parried=false, crit=false, appliedHp=16.667735040000004, appliedPoise=8.0, staggerResult=StaggerResult[started=false, durationNanos=0, vulnerabilityBonus=0.0, castInterrupted=false, fizzleCostFraction=0.0, fizzleCooldownNanos=0], castInterrupted=false]",
+        "DMG05 tick=3672 ns=332710727918500 IMPACT human=0 HitReport[impactId=ImpactId[castId=82e42ca9-eb09-4c6c-b5c9-0904ae3a2d78, phase=MELEE, ordinal=0, targetId=5f982c23-c09a-4011-aa59-4d313967b3cb], skillId=basic_vanguard, isBasic=true, sourceId=597b8668-c570-3381-8404-90fc22d4c220, targetKind=MOB, element=PHYSICAL, blockedOrFiltered=false, evaded=false, parried=false, crit=false, appliedHp=16.667735040000004, appliedPoise=8.0, staggerResult=StaggerResult[started=false, durationNanos=0, vulnerabilityBonus=0.0, castInterrupted=false, fizzleCostFraction=0.0, fizzleCooldownNanos=0], castInterrupted=false]",
+        "DMG05 tick=3672 ns=332710732941500 POST target=0 cause=ENTITY_ATTACK cancelled=true hp=[219.99807739257812, 233.33226013183594, 233.33226013183594, 250.0]",
+        "DMG05 tick=3672 ns=332710735031900 LIVE receipts={Contact[caster=597b8668-c570-3381-8404-90fc22d4c220, target=c3406a2c-aee4-4854-9368-a300fbda4c8b]=Receipt[owner=com.ashenrealms.rpg.skills.CombatSkillBridge$Ownership@329851ab, key=ImpactId[castId=82e42ca9-eb09-4c6c-b5c9-0904ae3a2d78, phase=MELEE, ordinal=0, targetId=c3406a2c-aee4-4854-9368-a300fbda4c8b], tick=3672], Contact[caster=597b8668-c570-3381-8404-90fc22d4c220, target=dd7594ce-a52d-407d-8e7b-fe366a50472a]=Receipt[owner=com.ashenrealms.rpg.skills.CombatSkillBridge$Ownership@329851ab, key=ImpactId[castId=82e42ca9-eb09-4c6c-b5c9-0904ae3a2d78, phase=MELEE, ordinal=0, targetId=dd7594ce-a52d-407d-8e7b-fe366a50472a], tick=3672], Contact[caster=597b8668-c570-3381-8404-90fc22d4c220, target=5f982c23-c09a-4011-aa59-4d313967b3cb]=Receipt[owner=com.ashenrealms.rpg.skills.CombatSkillBridge$Ownership@329851ab, key=ImpactId[castId=82e42ca9-eb09-4c6c-b5c9-0904ae3a2d78, phase=MELEE, ordinal=0, targetId=5f982c23-c09a-4011-aa59-4d313967b3cb], tick=3672]}",
+        "DMG05 tick=3673 ns=332710739652900 ARM ARM_SWING",
+        "DMG05 tick=3686 ns=332711310870100 AFTER hp=[219.99807739257812, 233.33226013183594, 233.33226013183594, 250.0] receipts={}",
+        "DMG05 tick=3687 ns=332711362543100 NEXT hp=[219.99807739257812, 233.33226013183594, 233.33226013183594, 250.0] receipts={}",
+        "DMG05 tick=3752 ns=332714613202000 FINAL hp=[219.99807739257812, 233.33226013183594, 233.33226013183594, 250.0] count=1",
+        "DMG05 tick=3752 ns=332714622169800 FA_COMPLETE"
+      ],
+      "pre": {
+        "database": "5C652B94BD25C294C85E106C963CDE219EBF2A8AB03BF50A6877C38DC76D19E6",
+        "resources": [
+          [
+            "597b8668-c570-3381-8404-90fc22d4c220",
+            345.95000000000005,
+            90.0,
+            120.0,
+            108.996,
+            1797266581387
+          ],
+          [
+            "6d9ecccf-2bb2-3bd6-b969-c24f858bee5c",
+            250.0,
+            90.0,
+            110.0,
+            65.0,
+            1797151706813
+          ]
+        ],
+        "instances": 6,
+        "playerdata": {
+          "floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "EBF5FE7A31FC35870DE27BDDC9329FC64BB030F676AF194BFBA5FEC81B20C746",
+          "floor_01_valthera/playerdata/6d9ecccf-2bb2-3bd6-b969-c24f858bee5c.dat": "256989B82006192ACEA84B46D589A411BC130B4DD8B0EE35292A58E81F124107"
+        }
+      },
+      "post": {
+        "database": "2D0554C8F007A1AF8E3F86B178E77E93DBA62234E10857ACBB0DD6068C68C522",
+        "resources": [
+          [
+            "597b8668-c570-3381-8404-90fc22d4c220",
+            345.95000000000005,
+            90.0,
+            120.0,
+            108.996,
+            1797266581387
+          ],
+          [
+            "6d9ecccf-2bb2-3bd6-b969-c24f858bee5c",
+            250.0,
+            90.0,
+            110.0,
+            65.0,
+            1797151706813
+          ]
+        ],
+        "instances": 6,
+        "playerdata": {
+          "floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "F830BD8A8CC416D0125E9B762C929D65BB2821199EE04A5C572BEEA105EBD764",
+          "floor_01_valthera/playerdata/6d9ecccf-2bb2-3bd6-b969-c24f858bee5c.dat": "256989B82006192ACEA84B46D589A411BC130B4DD8B0EE35292A58E81F124107"
+        }
+      },
+      "input": "Owner confirmed one sustained press. No direct measurement of OS button duration.",
+      "vanillaClientSha1": "a7e5a6024bfd3cd614625aa05629adf760020304",
+      "clientLog": "5fd984cfc10b18dc47c4f9c7bab74ff6ba0bc119ad36eac874ce1a047ed6efe0",
+      "paperExit": 0,
+      "itemRowsUnchanged": true,
+      "sqliteQuickCheck": "ok",
+      "probeLF": "f6f7194028121d0e44a3c33d03929f6ea77b4c5f14adb7719e268b87212e075e"
+    }
+  }
+}

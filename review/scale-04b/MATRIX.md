@@ -1,6 +1,6 @@
 # 38 ca kỹ năng · Tổng hợp nhiều phiên sandbox
 
-Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết gốc lưu riêng. CC-04 giữ PARTIAL, xem [các lượt DX với hai client](../../SCALE_04B_PROGRESS.md) và [kết quả BI và BM](../../SCALE_04B_REVIEW.md).
+[Đối chiếu M2](../m2-close/README.md) · 37 PASS trong phạm vi mẫu và 1 PARTIAL. Các mã đợt cũ dẫn về hồ sơ lịch sử.
 
 | Ca | Kết quả | Offline | Phạm vi và giới hạn |
 |---|---|---|---|
@@ -8,12 +8,12 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |DMG-02|PASS|—|52–54. Đổi hướng, rời tầm, tiêu ba tầng khi hụt, choáng và mark.|
 |DMG-03|PASS|W|54. Mob DEF 10/30. AC đo PvP hai chiều DEF 57,81/16,8 trong và sau hạn giảm DEF.|
 |DMG-04|PASS|—|30,52. Hai đích phụ cùng cast có tỷ lệ chí mạng/thường 1,5. Không suy phân phối RNG.|
-|DMG-05|PARTIAL|—|52. Click nhanh. BU xác minh tĩnh nhánh bỏ qua sweep khi hủy đòn chính lên golem. [DX EN và EO](../../SCALE_04B_PROGRESS.md) một cast, ba đích. Ba sự kiện quét thử bị hủy. EZ xác nhận hai đòn quét Vanilla tự nhiên và không quét phụ với Vanguard. FA/FB đã thử chuột trái, chưa xác nhận giữ nhiều tick.|
+|DMG-05|PASS|—|52. Click nhanh. BU xác minh tĩnh nhánh bỏ qua sweep khi hủy đòn chính lên golem. [DX EN và EO](../../SCALE_04B_PROGRESS.md) một cast, ba đích. Ba sự kiện quét thử bị hủy. EZ xác nhận hai đòn quét Vanilla tự nhiên và không quét phụ với Vanguard. FA/FB đã thử chuột trái, chưa xác nhận giữ nhiều tick ở hai lượt đó. [HoldQA](../m2-close/README.md) Owner xác nhận giữ nút, 3 receipt khớp 3 đích, HP ổn định 80 tick. Chưa đo thời lượng nút độc lập.|
 |DMG-06|PASS|51|51–52. Thứ tự, giới hạn đích, biên nón. Hoán vị đầy đủ chỉ offline.|
 |CC-01|PASS|AB|EI–EJ, DX. Hai Evoker, một đang niệm SUMMON_VEX, một đứng yên. Ngắt tại sự kiện phát phép và cộng đúng một tầng Resolve. [Giới hạn](../../SCALE_04B_PROGRESS.md).|
 |CC-02|PASS|AB, AM|55 và BD. Boss, break và đích miễn STUN riêng. Poise vẫn có thể vỡ.|
 |CC-03|PASS|56,U,AB|56–57. Một nguồn 1,2 → 0,6 → 1,2 s. Y2 và BN đạt đa nguồn và chặn di chuyển. BZ chặn phát phép khi còn choáng. CA. Choáng ngắn hết trước phát phép, 3 Vex. CB hủy khi hết choáng bằng tín hiệu thử. [DX EK và EL](../../SCALE_04B_PROGRESS.md) đo Bash hai nguồn qua API, ngắt phép sau choáng và 318 cặp di chuyển. [EU](dx/eu.json) đo năm bộ đếm trước, đúng và sau hạn trên Paper. Chưa chứng minh đòn trúng đúng nano giây hết miễn.|
-|CC-04|PARTIAL|U,V,BT|EC nguồn rời vẫn khóa di chuyển và né đến hạn. EE phiên mục tiêu mới sau hạn không kế thừa choáng. EH xác nhận HUD thật. EX kiểm tra offline hai thời hạn chồng nhau khi đổi phiên. Thoát và vào lại cùng giây, né sau hạn. FC qua API thấy READY trước hạn 656 ms, né và di chuyển được. Thiếu phím thật trong hạn PvP.|
+|CC-04|PASS|U,V,BT|EC nguồn rời vẫn khóa di chuyển và né đến hạn. EE phiên mục tiêu mới sau hạn không kế thừa choáng. EH xác nhận HUD thật. EX kiểm tra offline hai thời hạn chồng nhau khi đổi phiên. Thoát và vào lại cùng giây, né sau hạn. FC qua API thấy READY trước hạn 656 ms, né và di chuyển được. [RejoinQA](../m2-close/README.md) xác minh Paper nhận swap trong PvP trước hạn 1.060 ms ở phiên mới, hết khóa và né thành công. Chưa đo phím vật lý trong hạn.|
 |CC-05|PASS|56,U|56. Mob mới cùng vị trí trước hạn cũ. Trùng UUID khác đời chỉ offline.|
 |DEF-01|PASS|W, AJ|B, AH và AI. DR 35%, không shield, target 5,9/6,1 và miễn đẩy solo cấp vận tốc server.|
 |DEF-02|PASS|—|30. Projectile thật, hệ số 0,65.|
@@ -38,7 +38,7 @@ Mã ở hai cột cuối tham chiếu đợt kiểm thử cục bộ. Chi tiết
 |RES-05|PASS|44|48. Hai chiều đổi ô và tick kết thúc.|
 |ADM-01|PASS|X tĩnh|BA. Đủ 7 ô cũ trong LOADING và TICKET, gọi hàm input trên Paper. [DX EP](../../SCALE_04B_PROGRESS.md) chặn 14 lượt qua Bukkit và đo HP đích thật, melee và projectile. ET chặn 19 sự kiện từ bảy lần bấm thật khi LOADING. AI bật, 250 HP, SQLite không đổi tài nguyên. TICKET đo qua API.|
 |ADM-02|PASS|X|BR và BS. 7 ô sau READY, tay phụ trống, đảo nút, ngoài managed và ashen.safe qua sự kiện Paper.|
-|ADM-03|PARTIAL|44, BT, [GY](gy.json)|GY thay phiên giữa hai đòn cùng hạn khi Core đang duyệt tick, không gọi trực tiếp commit. EW thêm 3 ca offline gửi lại token cũ khi vận cùng kỹ năng. 46. Quit trong windup, hoàn STA. EV vào lại trước hạn 140 ms, thấy READY sau hạn 99 ms. [FF](dx/ff.json) phát lại token cũ trên Paper sau hạn 143 ms, chỉ lượt mới gây sát thương. Chưa thấy callback tự nhiên qua epoch.|
+|ADM-03|PARTIAL|44, BT, [GY](gy.json)|GY thay phiên giữa hai đòn cùng hạn khi Core đang duyệt tick, không gọi trực tiếp commit. EW thêm 3 ca offline gửi lại token cũ khi vận cùng kỹ năng. 46. Quit trong windup, hoàn STA. EV vào lại trước hạn 140 ms, thấy READY sau hạn 99 ms. [FF](dx/ff.json) phát lại token cũ trên Paper sau hạn 143 ms, chỉ lượt mới gây sát thương. [CastQA](../m2-close/README.md) READY trước hạn khoảng 180 ms, hoàn 26 STA, chỉ đòn mới gây sát thương. Chưa thấy callback tự nhiên qua epoch.|
 |ADM-04|PASS|AO (CD), EA|AZ, EB từ chối bảy biểu tượng cũ và EB từ chối kiếm sai đời trên Player mô phỏng. [ER](../../SCALE_04B_PROGRESS.md) chặn kiếm và 7 biểu tượng cũ trên người chơi thật. Đòn mới đúng một hit, WP 10. ES xác minh 10 bằng chứng hợp lệ ở đời 1, bị chặn ở cả hai lớp bảo vệ đời 2 trong phép thử API trên Paper. AO đo CD riêng ngoại tuyến.|
 |ADM-05|PASS|—|30. Timeout tự nhiên 201 tick và vào lại, chưa đo liên tục HP.|
 |ADM-06|PASS|AF, BO|BR. Paper cùng phiên, 588 mẫu, trả đồ trên con trỏ và phục hồi một rồi bảy ô. Bảy kỹ năng qua API.|
