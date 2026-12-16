@@ -158,6 +158,34 @@ class BlacksmithGuiIntegrationTest {
                 new CraftingRecipeRegistry(List.of(sword, duplicate))).isEmpty());
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "VANGUARD,Greatsword,150,150,đủ",
+            "ARCANIST,Staff,150,160,thiếu 10",
+            "RANGER,Longbow,150,155,thiếu 5",
+            "WARDEN,Tower Mace,150,165,thiếu 15",
+            "WARDEN,Tower Mace,0,165,thiếu 165",
+            "RANGER,Longbow,180,155,đủ"
+    })
+    void classPreviewShowsOnlyGoldCoverage(PlayerClass role, String weapon, long gold, long price, String outcome) {
+        var lines = BlacksmithGui.classPreview(role, gold, itemRegistry, recipeRegistry);
+        assertEquals(2, lines.size());
+        assertEquals("Rèn Ashen " + weapon + " [T1]",
+                ((net.kyori.adventure.text.TextComponent) lines.getFirst()).content());
+        assertEquals("Vàng " + gold + "/" + price + " • " + outcome,
+                ((net.kyori.adventure.text.TextComponent) lines.getLast()).content());
+        assertEquals(gold < price ? net.kyori.adventure.text.format.NamedTextColor.YELLOW
+                : net.kyori.adventure.text.format.NamedTextColor.WHITE, lines.getLast().color());
+    }
+
+    @Test
+    void classPreviewOmitsUnavailableRecipe() {
+        var recipes = recipeRegistry.getRecipes().values().stream()
+                .filter(r -> !r.templateId().equals("wpn_ranger_longbow")).toList();
+        assertTrue(BlacksmithGui.classPreview(PlayerClass.RANGER, 150, itemRegistry,
+                new CraftingRecipeRegistry(recipes)).isEmpty());
+    }
+
     @AfterEach
     void tearDown() {
         if (db != null) {

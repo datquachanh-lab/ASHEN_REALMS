@@ -256,6 +256,21 @@ public final class BlacksmithGui {
                 .min(java.util.Comparator.comparingLong(CraftingRecipe::goldCost).thenComparing(CraftingRecipe::id));
     }
 
+    // Read-only preview from the current character snapshot. Crafting rechecks all balances.
+    List<Component> classPreview(PlayerClass role, long gold) {
+        return classPreview(role, gold, itemRegistry, recipeRegistry);
+    }
+
+    static List<Component> classPreview(PlayerClass role, long gold, ItemRegistry items,
+                                        CraftingRecipeRegistry recipes) {
+        return starter(role, items, recipes).map(recipe -> List.<Component>of(
+                Component.text("Rèn " + items.requireTemplate(recipe.templateId()).displayName() + " [T1]",
+                        NamedTextColor.AQUA),
+                Component.text(costLine("Vàng", gold, recipe.goldCost()),
+                        gold < recipe.goldCost() ? NamedTextColor.YELLOW : NamedTextColor.WHITE)
+        )).orElseGet(List::of);
+    }
+
     static String equipmentRestriction(ItemTemplate template, PlayerClass role) {
         if (template == null) return "Chưa xác minh lớp sử dụng.";
         if (template.category() == EquipmentCategory.UNIVERSAL) return "Mọi lớp đều dùng được.";

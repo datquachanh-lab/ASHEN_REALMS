@@ -10,6 +10,15 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## HC · Biết chi phí trước khi chọn lớp
+
+Trong menu chọn lớp, người có quyền dùng Thợ Rèn thấy vũ khí T1 và số vàng đang có so với giá rèn. Ví dụ, Warden thấy «Vàng 150/165 • thiếu 15». Số dư chỉ phản ánh lúc mở menu. Đủ vàng chưa đảm bảo đủ vật liệu. Thợ Rèn vẫn kiểm tra lại khi giao dịch.
+
+- **Nguồn vàng.** Trong `src/main`, `CharacterRepository.finishTraining` dùng dấu thưởng theo đời nhân vật để cấp một lần 150 vàng khi bật `valthera-smith-grant`. Mặc định tắt. `CharacterManager.creditGoldAsync` có thể cộng tiền nhưng không tìm thấy lời gọi từ gameplay. Kiểm tra thêm các điểm ghi vàng và cập nhật cache chưa cho thấy đường kiếm tiếp 5–15 vàng trong Core sau thưởng. Phạm vi này không bao gồm plugin ngoài.
+- **Triển khai.** `GuiManager.openClassSelection` lấy số dư đã lưu trong cache và kiểm tra quyền. `ClassSelectionGui.create` thêm hai dòng vào mô tả nếu có gợi ý. `BlacksmithGui.classPreview` dùng cùng bộ lọc công thức và cách tính phần thiếu với lệnh tra giá. Không truy vấn DB mới khi mở menu, không cấp tiền hoặc đổi giá.
+- **[Kiểm chứng](review/scale-04b/hc.json).** Lần biên dịch đầu dừng do kiểu danh sách Adventure. Sau khi chỉ định kiểu Component, 41/41 tập trung và 1.297/1.297 hồi quy đạt. Bảy ca mới kiểm tra bốn lớp, ví rỗng, dư vàng và thiếu công thức. Chưa đo độ dài tooltip hoặc điều kiện ẩn theo quyền trong client. Ảnh HB thuộc bản trước HC.
+- **P07 chờ duyệt.** Đề xuất thử mức 165 vàng cho khoản thưởng tùy chọn ở sandbox riêng nếu muốn cả bốn lớp rèn được ngay. Mức này để lại 15/10/5/0 vàng lần lượt cho Vanguard/Ranger/Arcanist/Warden. Chưa áp dụng, chưa đổi cân bằng.
+
 ## HB · Sau tập luyện, ba lớp đủ nguyên liệu nhưng thiếu vàng
 
 **16/12/2026 · PASS trong phạm vi tra giá.** Trên Paper 1.21.4, cả ba nhân vật Human nam mới đều nhận 150 vàng, 4 Ashen Iron Shard và 2 Mossy Stone Core khi hoàn thành bài tập Valthera. Mỗi công thức dưới đây cần 3 Shard và 2 Core. Kết hợp với HA, lệnh `/ashen blacksmith cost` đã gợi ý đúng vũ khí Tầng 1 cho bốn lớp.

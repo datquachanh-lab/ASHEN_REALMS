@@ -1,5 +1,6 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [HC · Xem giá rèn trước khi chọn lớp](SCALE_04B_PROGRESS.md) · 1.297/1.297 ngoại tuyến · Chờ kiểm tra giao diện trên Paper · RELEASE HOLD
 > [HB · Giá rèn đã kiểm trên Paper cho đủ bốn lớp qua HA và HB](SCALE_04B_PROGRESS.md) · Ba lớp thiếu 5–15 vàng sau tập luyện · RELEASE HOLD
 > [GZ–HA · Tra vũ khí Tầng 1 theo lớp](SCALE_04B_PROGRESS.md) · `/ashen blacksmith cost` · 1.290/1.290 ngoại tuyến · RELEASE HOLD
 > [GY · Heavy Strike khi đổi phiên giữa tick](SCALE_04B_PROGRESS.md) · 1.285/1.285 ngoại tuyến · ADM-03 vẫn PARTIAL · RELEASE HOLD

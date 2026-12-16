@@ -1,0 +1,40 @@
+{
+  "stage": "HC",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 395,
+  "baseline": {
+    "tests": 1290,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "660C503AC3C104AC0DA551060CA5AB880B505A297506D7F17B8BBE4EDA8D6FE4"
+  },
+  "focused": {
+    "tests": 41,
+    "xml": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "6A51CFD0988B1DD733F4DC5A0E65DA8644C701C4925F255F231399562DAC191D"
+  },
+  "regression": {
+    "tests": 1297,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "912F0C79262657D8F3C46383057615229C478572713E8C427B08CF19B7A3481D"
+  },
+  "new_tests": [
+    "classPreviewOmitsUnavailableRecipe",
+    "classPreviewShowsOnlyGoldCoverage(PlayerClass, String, long, long, String)[1]",
+    "classPreviewShowsOnlyGoldCoverage(PlayerClass, String, long, long, String)[2]",
+    "classPreviewShowsOnlyGoldCoverage(PlayerClass, String, long, long, String)[3]",
+    "classPreviewShowsOnlyGoldCoverage(PlayerClass, String, long, long, String)[4]",
+    "classPreviewShowsOnlyGoldCoverage(PlayerClass, String, long, long, String)[5]",
+    "classPreviewShowsOnlyGoldCoverage(PlayerClass, String, long, long, String)[6]"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

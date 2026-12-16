@@ -43,6 +43,10 @@ public final class ClassSelectionGui {
     }
 
     public static Inventory create(NamespacedKey classKey) {
+        return create(classKey, null, 0);
+    }
+
+    static Inventory create(NamespacedKey classKey, BlacksmithGui smith, long gold) {
         AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.CLASS_SELECTION);
         Inventory inventory = Bukkit.createInventory(
                 holder,
@@ -65,6 +69,7 @@ public final class ClassSelectionGui {
             List<Component> lore = new ArrayList<>();
             lore.add(Component.text("Phân loại: " + playerClass.getArchetype(), NamedTextColor.YELLOW));
             lore.add(Component.text("Chỉ số chính: " + String.join(", ", playerClass.getPrimaryStats()), NamedTextColor.GRAY));
+            if (smith != null) lore.addAll(smith.classPreview(playerClass, gold));
             lore.add(Component.empty());
             lore.add(Component.text("Vai trò:", NamedTextColor.GOLD));
             for (String role : playerClass.getRoles()) {
