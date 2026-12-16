@@ -10,6 +10,18 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GJ · Nhân vật mới từ Nexus đến Vanguard
+
+**PASS trong mẫu có mô phỏng thao tác chọn ô.** Paper 1.21.4 build 232, JAR GG tại `ea3aa14`, một client 1.21.4 từ cache trên localhost. GateQA đặt điểm vào Nexus và phát ba sự kiện InventoryClickEvent trên đúng menu đang mở cho Human, Nam và Vanguard. Chưa kiểm chuột thật. Client gửi lệnh, đánh trúng golem đứng yên và né bằng F. Cổng cùng hướng dẫn là tùy chọn của sandbox.
+
+| Mốc | Kết quả |
+|---|---|
+| Trước và sau đòn đánh | Chưa cho chọn lớp tại Nexus. Đến Valthera, [đạt 1/2](review/scale-04b/gj-hit.png) vẫn bị chặn. |
+| Sau khi né | [Mở bốn lớp](review/scale-04b/gj-classes.png). Sau khi chọn Vanguard, lệnh chọn lại và trở lại sân tập bị từ chối trong trạng thái đã thử. |
+| Sau khi thoát | SQLite thêm đúng một hàng mỗi bảng players, player_floors, character_generations và character_resources. Đời 1, nhiệm vụ floor_01_tutorial hoàn thành. HP 250, MP 90, STA 85, Poise 65. Mọi hàng cũ và hai inventory cũ giữ nguyên. Inventory mới lưu 0 stack sau khi dọn thanh kỹ năng tạm. |
+
+[Đối soát GJ và SHA-256](review/scale-04b/gj.json) · Paper và client thoát mã 0. GJ chưa thử restart. Ảnh hồ sơ cục bộ cho thấy HUD chồng dòng tài nguyên sau khi chọn lớp tại 960×600. Cần kiểm lại khả năng đọc khi không còn gợi ý tập luyện. Không thay đổi ma trận 38 ca hoặc quyền phát hành.
+
 ## GG–GI · Từ Nexus đến sân tập Valthera
 
 **Đạt trong mẫu Paper 1.21.4 build 232 trên localhost.** Nhân vật Drakari đời 2 dùng client thật. GateQA tạo Nexus phẳng, đặt nhân vật ở đó và chặn ô phía trên điểm đến. [Lệnh chọn lớp](review/scale-04b/gi-hint.png) chỉ đường. Lần đầu dùng `/ashen valthera` [bị từ chối](review/scale-04b/gi-blocked.png), người chơi vẫn ở Nexus. Sau khi GateQA dỡ vật cản, người chơi gõ lại lệnh. Paper ghi đúng một chuyển thế giới từ Nexus tới Valthera tại (8,5 · −60 · 3,5), client nhận bài tập. [Trình tự và SHA-256](review/scale-04b/gi.json). Hai ảnh F2 ghi bước chỉ dẫn và từ chối. Bằng chứng đến sân tập lấy từ sự kiện chuyển thế giới và log client.
