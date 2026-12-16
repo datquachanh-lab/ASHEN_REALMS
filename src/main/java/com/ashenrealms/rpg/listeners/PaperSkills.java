@@ -315,7 +315,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 recovery.note(sessions.current.get(r.targetId()), PassiveRecovery.Event.TOOK_HIT);
         }
         Cast c=recent.get(r.castId());
-        if(c!=null && r.landed() && !r.parried() && r.appliedHp()>0) cues.impact(c,r.targetId(),this::online);
+        bridge.claimContactCue(r).ifPresent(source -> cues.impact(source,r.targetId(),this::online));
         if(c==null && r.isBasic()) earlyBasic.computeIfAbsent(r.castId(),k->new ArrayList<>()).add(r.impactId());
         if(c!=null && r.isBasic()) bridge.ownership(c).ifPresent(ticket->receipts.put(new Contact(c.life().id(),r.targetId()),
                 new Receipt(ticket,r.impactId(),Bukkit.getCurrentTick())));

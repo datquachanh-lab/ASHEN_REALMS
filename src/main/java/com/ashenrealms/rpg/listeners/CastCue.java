@@ -30,7 +30,7 @@ final class CastCue {
 
     // A cast describes intent. Only an observed positive hit may add the impact glint.
     private final java.util.Map<java.util.UUID, Pulse> active = new java.util.HashMap<>();
-    private record Pulse(Life life, java.util.UUID cast, String id, int start, int length,
+    private record Pulse(Life life, String id, int start, int length,
                          double x, double y, double z, double yaw) {}
 
     static Point frame(String id, int i, double t) {
@@ -78,7 +78,7 @@ final class CastCue {
         if (SkillArt.of(id)==null) return;
         try {
             var at=p.getLocation();
-            Pulse pulse=new Pulse(cast.life(),cast.id(),id,tick,id.startsWith("basic_")?2:8,
+            Pulse pulse=new Pulse(cast.life(),id,tick,id.startsWith("basic_")?2:8,
                     at.getX(),at.getY(),at.getZ(),Math.toRadians(at.getYaw()));
             active.put(p.getUniqueId(),pulse);
             draw(p,pulse,0);
@@ -97,9 +97,8 @@ final class CastCue {
             } catch (RuntimeException e) { warn(e); return true; }
             return age==pulse.length;
         });
-        sparked.keySet().retainAll(active.keySet());
     }
-    void clear() { active.clear(); sparked.clear(); }
+    void clear() { active.clear(); }
 
     private void draw(Player p, Pulse b, int age) {
         double sin=Math.sin(b.yaw),cos=Math.cos(b.yaw);
@@ -113,10 +112,9 @@ final class CastCue {
         }
     }
     void impact(Cast cast, java.util.UUID target, java.util.function.Function<Life,Player> online) {
-        Pulse b=active.get(cast.life().id());
-        if (b==null || !b.cast.equals(cast.id()) || cast.id().equals(sparked.put(b.life.id(),cast.id()))) return;
         try {
-            Player p=online.apply(b.life);
+            if (SkillArt.of(cast.skill().id())==null) return;
+            Player p=online.apply(cast.life());
             if (p==null) return;
             var victim=p.getWorld().getEntity(target);
             if (!(victim instanceof org.bukkit.entity.LivingEntity v) || !p.canSee(v) || v.isInvisible()
@@ -124,7 +122,6 @@ final class CastCue {
             p.spawnParticle(Particle.ELECTRIC_SPARK,v.getLocation().add(0,v.getHeight()*.55,0),5,.14,.16,.14,.04);
         } catch (RuntimeException e) { warn(e); }
     }
-    private final java.util.Map<java.util.UUID,java.util.UUID> sparked=new java.util.HashMap<>();
     private static void warn(RuntimeException e) {
         if (!warned) {
             warned=true;

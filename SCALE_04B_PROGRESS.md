@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HS · Xác nhận trúng đòn
+
+[Đối soát XML và JAR](review/scale-04b/hs.json) · 236/236 tập trung, 1.379/1.379 hồi quy, giữ đủ 1.371 ca HR. 478 class khớp JAR HS. Xác minh lại 588 giá trong bản xem trước. Không đổi pack, cân bằng hay dữ liệu.
+
+PaperSkills.afterHit từng cần lượt dùng chiêu đã đăng ký và CastCue.impact còn hoạt ảnh mở đầu. CombatSkillBridge.claimContactCue nay kiểm báo cáo trừ HP theo lượt dùng chiêu ngay khi nhận kết quả. Cờ giới hạn chớp theo vòng đời Flight, độc lập với xử lý sát thương và quyền hủy đòn Vanilla.
+
+ConfirmedContactTest kiểm đòn tức thời, đạn bay 0,5 giây, Thiên Thạch nhiều mục tiêu kèm sát thương theo thời gian, năm tên và bốn trường hợp báo cáo hết hiệu lực. Dùng đồng hồ và cảnh trong bộ nhớ. Paper và client NOT_RUN. Cần đối chiếu đường nhìn, tàng hình, khoảng cách, hiệu năng và thời điểm người chơi thực thấy chớp. RELEASE HOLD.
+
 ## HR · Sổ kỹ năng theo cấp và AGI
 
 [Tra cứu 588 mẫu](ui/royal/Preview.html) · [Kết quả XML và SHA-256](review/scale-04b/hr.json). 181/181 tập trung, 1.371/1.371 hồi quy, giữ đủ 1.342 ca HQ. 478 class khớp JAR HR. Không thay đổi công thức hoặc pack.

@@ -11,6 +11,12 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## HS · Tín hiệu trúng đòn
+
+Đòn đánh tức thời có thể chạm trước khi bắt đầu vẽ đường hạt. Đạn bay và Thiên Thạch có thể đến sau khi đường hạt đã tắt. Tín hiệu trúng đi theo từng lượt dùng chiêu, độc lập với đường hạt. Năm tên vẫn xử lý năm kết quả sát thương. Chớp chỉ dành cho người ra chiêu.
+
+[8 ca kiểm tra](../../src/test/java/com/ashenrealms/rpg/skills/ConfirmedContactTest.java) xác nhận thời điểm yêu cầu chớp trong bộ nhớ. Hình ảnh trong game chưa kiểm chứng.
+
 ## HR · Chi phí theo cấp
 
 Trong Hiệu ứng, chọn kỹ năng rồi đổi **Cấp mẫu** giữa 1, 17 và 46. Mỗi con số trên dòng chi phí được xuất từ JAR HR bằng JournalSamples.java, dùng cấu hình có trong JAR. Ô 1 thể hiện nhịp đánh theo AGI của nhân vật mẫu không trang bị. Bảng giá gốc vẫn ở dưới để so sánh. Mục Hồ sơ dùng mẫu hình riêng, không liên kết với cấp thử trong Hiệu ứng.
@@ -74,6 +80,6 @@ Chạy python build.py với JDK 21, Tahoma và Times New Roman trên Windows t�
 - AshenRoyal.zip · format 46 · SHA-1 580a7a65ea36d66fed96af22c94152f0db40a7f9
 - ID dùng cho bản này `6573a410-1d05-4b86-872f-42cdb7e29082`. Khi kiểm sandbox, server cần gửi đúng ID và pack tùy chọn. Chỉ bật tiêu đề font sau SUCCESSFULLY_LOADED của phiên đó. Cài ZIP phía client riêng lẻ không bật được tiêu đề. Chưa cấu hình phát pack.
 - Gói đổi khung hotbar chung và chọn biểu tượng cho 27 model theo chuỗi custom_model_data riêng. Cần kiểm xung đột nếu có pack khác thay cùng sprite hoặc model. Không đổi PDC, đồng hồ hồi chiêu, giao dịch hoặc identity.
-- Chờ kiểm trong client về căn nhãn, lớp vẽ trên item, dấu tiếng Việt, màn hình thấp, GUI scale, tương phản hồi chiêu, từ chối pack, ngắt kết nối và chi phí hạt. Chỉ caster thấy hiệu ứng bổ sung. Mỗi lần phát có tối đa 12 hoặc 30 hạt bụi trong 2 hoặc 8 tick. Một chớp tối đa 5 hạt nếu còn hiệu ứng và có báo cáo trúng hợp lệ, nhìn thấy mục tiêu. Đòn đến trễ có thể không có chớp.
+- Chờ kiểm trong client về căn nhãn, lớp vẽ trên item, dấu tiếng Việt, màn hình thấp, GUI scale, tương phản hồi chiêu, từ chối pack, ngắt kết nối và chi phí hạt. Chỉ caster thấy hiệu ứng bổ sung. Mỗi lần phát có tối đa 12 hoặc 30 hạt bụi trong 2 hoặc 8 tick. Mỗi lượt dùng chiêu có tối đa một chớp 5 hạt tại mục tiêu đầu tiên thực sự mất HP. Người dùng phải thấy mục tiêu trong tầm 32 khối, có đường nhìn và mục tiêu không tàng hình. Nếu bỏ qua chớp này, các đợt sau không phát bù.
 
 RELEASE HOLD.

@@ -33,6 +33,7 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     private static final class Flight {
         final Cast cast;
         final CombatClock.Deadline expiry;
+        boolean contactShown;
         final Map<UUID,Pin> targets=new HashMap<>();
         final Map<HitReport.ImpactId,Boolean> ownership=new HashMap<>();
         Flight(Cast cast,CombatClock clock) { this.cast=cast; expiry=clock.deadlineAfter(30_000_000_000L); }
@@ -226,6 +227,20 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
             return castId.equals(impact.castId()) && decisions.getOrDefault(impact,true);
         }
     }
+    /** Cosmetic only. Consume from the live hit observer, including hits published inside start(). */
+    public Optional<Cast> claimContactCue(HitReport report) {
+        if (!report.landed() || report.parried() || !(report.appliedHp()>0)) return Optional.empty();
+        Flight f=flights.get(report.castId());
+        if (f==null || f.contactShown || !f.cast.life().id().equals(report.sourceId())
+                || !f.cast.skill().id().equals(report.skillId())
+                || !Boolean.TRUE.equals(f.ownership.get(report.impactId())) || !usable(f)) return Optional.empty();
+        Pin pin=f.targets.get(report.targetId());
+        if (pin==null || pin.target.kind()!=report.targetKind()
+                || (pin.life!=null && !pin.life.equals(scene.lifeOf(report.targetId())))) return Optional.empty();
+        f.contactShown=true;
+        return Optional.of(f.cast);
+    }
+
     public Optional<Ownership> ownership(Cast cast) {
         Flight f=flights.get(cast.id());
         return usable(f) && f.cast.equals(cast)?Optional.of(new Ownership(f)):Optional.empty();
