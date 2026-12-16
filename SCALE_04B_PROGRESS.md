@@ -2,6 +2,13 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IT · Phạm vi ẩn HUD trên Paper 1.21.4
+
+[117/117 kiểm tra](review/scale-04b/it/result.json) trên đúng Core và plugin IS. [Công cụ QA](review/scale-04b/it/PanelProbe.java) dùng CraftContainer thật và nhân vật trong bộ nhớ. Trạng thái pack được đưa vào bộ theo dõi, không có client hoặc sự kiện tải pack thực.
+
+- Ba pack Compact, Panel, Journal × ba trạng thái chấp nhận, nạp xong, loại bỏ × (sáu loại menu với hai kiểu hiển thị và một lần trở về túi Vanilla). Chỉ bốn tổ hợp yêu cầu ẩn HUD lúc nghỉ, gồm Hồ sơ và Lò Rèn có trang trí với Compact hoặc Panel đã nạp. Khi đóng, cả chín phép kiểm trả về trạng thái bình thường.
+- Công cụ chỉ kiểm tra quyết định của AshenGuiHolder.hasOpenPanel. Việc gửi ActionBar đã kiểm offline ở IS. Chưa có ảnh client IS, chưa xác minh nhịp xóa chữ thực tế. Lỗi lấy khóa Yggdrasil trong mạng offline. Paper dừng mã 0, DB và playerdata giữ nguyên hash. RELEASE HOLD.
+
 ## IS · Ẩn dòng tài nguyên phía sau bảng lớn
 
 [Ảnh IQ](review/scale-04b/iq/client/smith.png) cho thấy chữ HP và Poise thừa ở hai bên Lò Rèn. Với pack Panel hoặc Compact đã nạp và bảng Hồ sơ hoặc Lò Rèn đang che túi, Core dùng cùng quy tắc hiển thị như khi đọc chat. Chỉ xóa dòng tài nguyên lúc nghỉ. Vẫn ưu tiên cảnh báo, trạng thái chiến đấu, khiên, hồi chiêu và hiệu ứng. Khi đóng bảng, HUD lấy dữ liệu mới nhất theo nhịp cập nhật hiện có. Không đổi thanh nhanh Vanilla, hướng dẫn di chuyển hay số dư.
