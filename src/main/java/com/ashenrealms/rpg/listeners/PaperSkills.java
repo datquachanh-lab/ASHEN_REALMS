@@ -171,6 +171,20 @@ public final class PaperSkills implements Listener,AutoCloseable {
         var binding=layout.binding(id,issuances.get(id),profile.race,profile.profession,slot);
         return binding==null?null:new SkillHotbar.Binding(id,slot,binding.skill(),binding.issuance(),profile.generation);
     }
+    void rebind(Player p) {
+        synced.remove(p.getUniqueId());
+        refresh(p);
+    }
+
+    String heldSkill(Player p, ItemStack stack) {
+        var weapons = combat.plugin.getWeapons();
+        if (p.getInventory().getHeldItemSlot()==0 && weapons!=null && weapons.basicReady(p)) {
+            var b=binding(p,profile(combat.data(p)),0);
+            if (b!=null) return b.skill();
+        }
+        return items.skillIdOf(stack);
+    }
+
     private void refresh(Player p) {
         if(!ready(p))return;
         Profile profile=profile(combat.data(p));UUID id=p.getUniqueId();
@@ -179,7 +193,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
         boolean checkCover=panelOpened.remove(id);
         if(!profile.equals(synced.get(id)) && syncing.add(id)) {
             try {
-                if (items.sync(p, plan)) {
+                var weapons = combat.plugin.getWeapons();
+                if (items.sync(p, plan, null, weapons==null ? null : weapons.pinned(p))) {
                     synced.put(id, profile);
                     checkCover=true;
                     train(sessions.current.get(id), ValtheraTraining.Step.INTRO);
@@ -380,7 +395,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
         }
         CharacterData data=combat.data(p);Profile profile=profile(data);
         var b=binding(p,profile,index);
-        boolean matches=items.matches(stack,b);
+        var weapons = combat.plugin.getWeapons();
+        boolean physical=index==0 && weapons!=null && weapons.pinned(p)!=null;
+        boolean matches=physical ? b!=null && b.weapon() && weapons.basicReady(p) : items.matches(stack,b);
         boolean accepted=input.dispatch(Bukkit.getCurrentTick(),index,left,mainHand,b,matches,
                 ()->actor(p,data),bridge,this::track,this::tutorial);
         if (combat.debugTelemetry()) {
@@ -388,7 +405,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                     + " slot=" + index + " left=" + left + " main=" + mainHand
                     + " skill=" + (b != null ? b.skill() : "null") + " matches=" + matches + " accepted=" + accepted);
         }
-        return accepted || marked || left;
+        return accepted || marked || left || physical;
     }
     private void track(Cast c) {
         recent.put(c.id(),c);scene.capture(c);

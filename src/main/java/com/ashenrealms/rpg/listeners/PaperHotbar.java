@@ -226,6 +226,9 @@ final class PaperHotbar {
         return sync(player, bindings, null);
     }
     boolean sync(Player player,List<SkillHotbar.Binding> bindings, WeaponProjection weapon) {
+        return sync(player, bindings, weapon, null);
+    }
+    boolean sync(Player player,List<SkillHotbar.Binding> bindings, WeaponProjection weapon, UUID pinned) {
         if (generation!=null) {
             UUID id=player.getUniqueId();
             long current=generation.applyAsLong(id);
@@ -240,6 +243,9 @@ final class PaperHotbar {
             }
             public ItemStack item(int i) { var s=inv.getItem(i);return s==null || s.getType().isAir()?null:s; }
             public void set(int i,ItemStack s) { inv.setItem(i,s); }
+            public boolean occupiedByWeapon(ItemStack s) {
+                return pinned!=null && PaperAssetResolver.isId(s,pinned);
+            }
             public boolean marked(ItemStack s) { return generated(s); }
             public boolean matches(ItemStack s,SkillHotbar.Binding b) { return PaperHotbar.this.matches(s,b,weapon); }
             public ItemStack icon(SkillHotbar.Binding b) { return create(b,weapon); }

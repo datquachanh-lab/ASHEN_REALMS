@@ -260,6 +260,66 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         return WeaponTooltip.profile(equipment,id,data.generation(),session,active.get(id));
     }
 
+    // Reserving a position never grants a cast. Only a live proof grants basicReady.
+    UUID pinned(Player p) {
+        var saved=equipment.getLoadout(p.getUniqueId()).weapon().orElse(null);
+        if (saved==null || saved.generation()!=core.getCharacterManager().generation(p.getUniqueId())
+                || !p.getUniqueId().equals(saved.ownerUuid())) return null;
+        return PaperAssetResolver.isId(p.getInventory().getItem(0),saved.instanceId()) ? saved.instanceId() : null;
+    }
+
+    boolean basicReady(Player p) {
+        var id=p.getUniqueId();
+        var proof=active.get(id);
+        if (proof==null || proof.slot()!=0 || !proof.id().equals(pinned(p))
+                || pending.containsKey(id) || writing.containsKey(id) || checking.containsKey(id)
+                || held.contains(id) || uncertain.contains(id) || core.getResourceManager().isCustodyPending(id))
+            return false;
+        var weapon=equipment.getEffectiveLoadout(id).weapon().orElse(null);
+        return weapon!=null && !weapon.isBroken() && usable(weapon,epoch(id));
+    }
+
+    static int returnSlot(int from, boolean remove, java.util.function.IntPredicate empty) {
+        if (!WeaponCustody.weaponSlot(from)) return -1;
+        int free=PaperAssetResolver.emptyStorage(empty);
+        return free>=0 ? free : !remove && from!=0 ? from : -1;
+    }
+
+    private record Move(int from, int dest, ItemStack first, ItemStack source, boolean remove) {
+        boolean intact(Player p) {
+            var inv=p.getInventory();
+            return !p.isDead() && p.getItemOnCursor().getType().isAir()
+                    && Objects.equals(first,inv.getItem(0)) && Objects.equals(source,inv.getItem(from))
+                    && (dest<0 || dest==from || inv.getItem(dest)==null);
+        }
+
+        void apply(Player p) {
+            if (!intact(p)) throw new IllegalStateException("Weapon position changed");
+            var inv=p.getInventory();
+            if (remove) {
+                if (from==0) { inv.setItem(dest,first); inv.clear(0); }
+            } else if (from!=0) {
+                if (dest>=0 && dest!=from) inv.setItem(dest,first);
+                inv.setItem(0,source);
+                inv.setItem(from,dest==from ? first : null);
+            }
+        }
+    }
+
+    private Move planMove(Player p, WeaponCustody proof, boolean remove) {
+        var inv=p.getInventory();
+        int from=proof.slot();
+        var first=inv.getItem(0);
+        int dest=-1;
+        if ((remove && from==0) || (!remove && from!=0 && first!=null && !skills.hotbar().generated(first))) {
+            if (from!=0 && (!basicReady(p) || pinned(p)==null))
+                throw new IllegalStateException("Occupied first slot");
+            dest=returnSlot(from,remove,i->inv.getItem(i)==null);
+            if (dest<0) throw new IllegalStateException("Inventory full");
+        }
+        return new Move(from,dest,first==null ? null : first.clone(),inv.getItem(from).clone(),remove);
+    }
+
     public void command(Player p, boolean remove) {
         command(p,remove,EquipmentSlot.WEAPON);
     }
@@ -287,6 +347,10 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 return;
             }
             current(p, life, session);
+            if (remove && pinned(p)!=null && returnSlot(0,true,i->p.getInventory().getItem(i)==null)<0) {
+                p.sendMessage("Hãy để trống một ô trong túi trước khi tháo vũ khí.");
+                return;
+            }
             locked(p, life, session, c -> {
                 var data = current(p, life, session);
                 if (slot.isWearable()) {
@@ -310,7 +374,9 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 var proof = PaperAssetResolver.readUnique(p, index, session, core.getItemRegistry());
                 if (proof == null || !id.equals(proof.owner()) || proof.life() != life)
                     throw new IllegalArgumentException("Cần đúng một vũ khí RPG, không phải biểu tượng kỹ năng.");
+                var move=planMove(p,proof,remove);
                 var item = store.change(c, data, proof, () -> {
+                    if (!move.intact(p)) return null;
                     current(p, life, session);
                     if (!remove && p.getInventory().getHeldItemSlot() != index) return null;
                     return PaperAssetResolver.readUnique(p, index, session, core.getItemRegistry());
@@ -318,12 +384,22 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 committed[0] = true;
                 current(p, life, session);
                 active.remove(id);
+                move.apply(p);
                 if (remove) {
                     equipment.unequip(id, EquipmentSlot.WEAPON);
                     recalc(p, data, session, "unequip");
-                } else activate(p, proof, item, "equip");
+                } else {
+                    var moved=PaperAssetResolver.readUnique(p,0,session,core.getItemRegistry());
+                    if (moved==null || !moved.id().equals(proof.id()) || !moved.matches(item,session,1))
+                        throw new IllegalStateException("Weapon relocation not verified");
+                    activate(p,moved,item,"equip");
+                }
                 return null;
             });
+            if (slot.isWeapon()) {
+                if (!remove) p.getInventory().setHeldItemSlot(0);
+                skills.rebind(p);
+            }
             if (slot.isAccessory()) p.sendMessage("Đã trang bị phụ kiện. Chuyển món ra khỏi ô để tháo.");
             else if (slot.isArmor()) p.sendMessage("Đã xác nhận giáp RPG đang mặc.");
             else p.sendMessage(remove ? "Đã tháo vũ khí RPG." : "Đã trang bị vũ khí RPG.");

@@ -10,12 +10,17 @@ public record WeaponCustody(UUID owner, long life, long epoch, int slot, UUID id
     public static final Set<String> MUTATIONS = Set.of("TIER_UPGRADE", "EQUIP_REPAIR",
             "UNLOCK_SOCKET", "INFUSE_RUNE", "REPAIR_BROKEN_SOCKET");
 
+    /** Hotbar 1 holds the physical weapon. Buttons 2-7 never hold equipment. */
+    public static boolean weaponSlot(int index) {
+        return index == 0 || index >= 7 && index < 36;
+    }
+
     public boolean matches(ItemInstance item, long session, int copies) {
-        return slot >= 7 && slot < 36 && matchesEquipment(item,session,copies);
+        return weaponSlot(slot) && matchesEquipment(item,session,copies);
     }
 
     public boolean matchesEquipment(ItemInstance item, long session, int copies) {
-        return owner != null && id != null && item != null && slot >= 7 && slot < 40 &&
+        return owner != null && id != null && item != null && (slot == 0 || slot >= 7 && slot < 40) &&
                 life > 0 && epoch > 0 && session == epoch && copies == 1 &&
                 item.isOwnedBy(owner) && item.generation() == life && id.equals(item.instanceId()) &&
                 item.templateId().equals(template) && revision == item.revision();

@@ -33,7 +33,7 @@ public final class WeaponTransactions {
     }
 
     public ItemInstance owned(Connection c, WeaponCustody held) throws SQLException {
-        if (held.slot() < 7 || held.slot() >= 36) throw new SQLException("Invalid weapon slot");
+        if (!WeaponCustody.weaponSlot(held.slot())) throw new SQLException("Invalid weapon slot");
         return ownedEquipment(c,held);
     }
 

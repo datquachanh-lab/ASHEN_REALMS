@@ -190,6 +190,7 @@ public final class PaperAssetResolver {
 
     static int locate(Player p, UUID id) {
         if (id == null) return -1;
+        if (isId(p.getInventory().getItem(0), id)) return 0;
         for (int i = 7; i < 36; i++) if (isId(p.getInventory().getItem(i), id)) return i;
         return -1;
     }
@@ -203,11 +204,13 @@ public final class PaperAssetResolver {
     }
 
     static WeaponCustody readUnique(Player p, int slot, long epoch, ItemRegistry registry) {
-        return slot < 7 || slot >= 36 ? null : readEquipment(p,slot,epoch,registry);
+        return !WeaponCustody.weaponSlot(slot) ? null : readEquipment(p,slot,epoch,registry);
     }
 
     static WeaponCustody readEquipment(Player p,int slot,long epoch,ItemRegistry registry) {
-        return slot < 7 ? null : readPhysical(p,slot,epoch,registry);
+        if (slot != 0) return slot < 7 ? null : readPhysical(p,slot,epoch,registry);
+        var live = readPhysical(p,0,epoch,registry);
+        return live != null && registry.requireTemplate(live.template()).slot().isWeapon() ? live : null;
     }
 
     // Pickup can precede skill hotbar installation. Only move a unique physical stack
@@ -221,6 +224,9 @@ public final class PaperAssetResolver {
             var proof=readPhysical(p,i,epoch,registry);
             if (proof==null || !owner.equals(proof.owner()) || generation!=proof.life()
                     || !expected.contains(proof.id())) continue;
+            // A saved physical weapon already occupies its permanent button on rejoin.
+            // Leave it in place for the normal receipt and custody verification below.
+            if (i==0 && registry.requireTemplate(proof.template()).slot().isWeapon()) continue;
             int dest=emptyStorage(slot -> bag.getItem(slot)==null);
             if (dest<0) return;
             bag.setItem(dest,stack);

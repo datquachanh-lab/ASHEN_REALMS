@@ -124,8 +124,8 @@ public final class DeathDurability {
                 throw new IllegalArgumentException("Invalid death target");
             if (target && (!owner.equals(weapon.owner()) || generation != weapon.life() ||
                     epoch != weapon.epoch() || weapon.id() == null || weapon.template() == null ||
-                    weapon.template().isBlank() || weapon.revision() < 0 || weapon.slot() < 7 ||
-                    weapon.slot() >= 36 || durability < 0 || (durability == 0) != (state == State.BROKEN)))
+                    weapon.template().isBlank() || weapon.revision() < 0 || !WeaponCustody.weaponSlot(weapon.slot()) ||
+                    durability < 0 || (durability == 0) != (state == State.BROKEN)))
                 throw new IllegalArgumentException("Invalid custody evidence");
         }
 

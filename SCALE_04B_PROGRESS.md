@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KL · M3 · Ô 1 dùng chung với đòn thường
+
+Cầm vũ khí thật ở ô 8 hoặc 9, dùng `/ashen equip`. Core chuyển món hợp lệ sang ô 1, chọn ô đó và dùng đòn thường của class khi bấm trái. Đổi món bằng cùng lệnh. Tháo bằng `/ashen unequip weapon`. Túi đầy vẫn đổi được nhờ ô vừa trống, nhưng tháo riêng cần chỗ. Người chơi đã trang bị từ phiên bản cũ có thể dùng lại lệnh để ghim món đang ở ô 8 hoặc 9.
+
+[Đổi và restart](review/scale-04b/kl/result.json) · [Túi đầy](review/scale-04b/kl/full.json) · [Rèn và nâng](review/scale-04b/kk/result.json) · [Quy trình](review/scale-04b/kl/README.md)
+
+JAR `80186F8ED86B6A317F8D9EB9C3F74148B3EF254167766817B4786A5BC1B0963B`. Offline 280/280 tập trung, 1484/1484 hồi quy. Paper 232 localhost, giao thức 769, Human Vanguard. Kiếm T3 giữ ô 1 sau restart với Power 23,76. Sau tháo về 10. Giữ 9 ID, revision, chủ và đời. Rèn độc lập Warhammer T1 → T7, 6 thành công, 5 trượt. Chưa kiểm lại bằng client đồ họa trên JAR KL, các class khác, chết và nhặt lại khi ghim. RELEASE HOLD.
+
 ## KJ · M3 · Ngoại hình vũ khí trong Lò Rèn và trên tay
 
 [588 mẫu và hướng dẫn](art/atelier_evolution/README.md) · [Lò Rèn](review/scale-04b/kj/smith.png) · [Búa T7](review/scale-04b/kj/hammer-t7.png) · [Cầm T2](review/scale-04b/kj/held-t2.png) → [Cầm T3](review/scale-04b/kj/held-t3.png) · [Đối soát](review/scale-04b/kj/result.json)
