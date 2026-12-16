@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KB · M3 · RC-14 và RC-19A trên client không pack
+
+[Biên bản](review/scale-04b/kb/result.json) · [Plugin quan sát](review/scale-04b/kb/GuardQA.java) · [Bản vẽ T1](review/scale-04b/kb/recipe.png) · [Túi sau Esc](review/scale-04b/kb/inventory.png)
+
+Đạt Shift-click ô 10 trên Minecraft Java 1.21.4. Paper 232 ghi SHIFT_LEFT, MOVE_TO_OTHER_INVENTORY, DENY tại tick 1235. Computer Use nhấp đúp cùng ô, DOUBLE_CLICK bị chặn với action NOTHING. Khi kéo từ búa ô 8 lên thẻ Chỉ số, Core từ chối PICKUP_ALL ngay tại ô 88. Esc đóng bảng với con trỏ rỗng. RC-14 đạt các thao tác này. Không có InventoryDragEvent với stack trên con trỏ trong mẫu đồ họa. [JP](review/scale-04b/jp/result.json) đo riêng sự kiện kéo bằng fixture và giao thức.
+
+Từ chối Compact để kiểm dự phòng. Lò Rèn dùng lưới Vanilla, hiển thị Greatsword T1, chi phí 150 vàng, 4 Shard và 2 Core. Warhammer T7 hiện đúng 150/150, ba Ruby và sức mạnh 47. RC-19A PARTIAL vì mẫu chưa phủ hết vật liệu và tier. Không bấm rèn. Server dừng mã 0. Chín stack khớp trước và sau, bảy bảng được so sánh không đổi, còn 20.150 vàng. Không mở M4. RELEASE HOLD.
+
 ## KA · M3 · Kiểm chứng giao diện trực tiếp trên Minecraft 1.21.4
 
 [Đối soát dữ liệu](review/scale-04b/ka/result.json) · Paper 232 localhost, Core JS, Panel JZ, pack Compact thực từ localhost. Client Scale04A offline 960 × 600, GUI scale 2. Một lần đăng nhập. Phần này cập nhật kết quả sau JZ.

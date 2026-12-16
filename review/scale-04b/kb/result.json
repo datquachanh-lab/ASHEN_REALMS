@@ -1,0 +1,110 @@
+{
+  "scope": "Paper 232 / Minecraft Java 1.21.4 offline localhost. Compact declined. Owner Shift-click, Computer Use double-click, drag gesture and Escape. No InventoryDragEvent after blocked pickup.",
+  "events": [
+    "KB 1235 CLICK SHIFT_LEFT raw=10 result=DENY action=MOVE_TO_OTHER_INVENTORY",
+    "KB 1910 CLICK LEFT raw=10 result=DENY action=PICKUP_ALL",
+    "KB 1912 CLICK LEFT raw=10 result=DENY action=PICKUP_ALL",
+    "KB 1913 CLICK DOUBLE_CLICK raw=10 result=DENY action=NOTHING",
+    "KB 2100 CLICK LEFT raw=88 result=DENY action=PICKUP_ALL",
+    "KB 2196 CLOSE PLAYER cursor=AIR"
+  ],
+  "stacks": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      7,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "unchangedTables": {
+    "item_instances": 9,
+    "item_tx_ledger": 60,
+    "material_balances": 12,
+    "player_equipment": 7,
+    "pity_state": 6,
+    "durability_death_ledger": 1,
+    "schema_migrations": 4
+  },
+  "gold": 20150,
+  "hashes": {
+    "m3_jw_resume\\server\\plugins\\AshenRPG\\ashen_realms.db": "FD6180A5F8A5D760A7699D5561A1174D9C08071CD0EDAB9ECCFBB25D2C866830",
+    "m3_jw_resume\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "B54B842A886F792AC33D3E5CB80B4EC9923601BFAEAC7FB42DC2C101A68A1322",
+    "m3_kb_guard\\server\\plugins\\AshenRPG\\ashen_realms.db": "A966E3B85A8B3F5053BD3EDDBE770929919C38CE4CD6B0752F129DFE5582CE00",
+    "m3_kb_guard\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "605895179F9009316B2B274E7753F6CF865933A3E3A5F0BC67A94F82BE390601",
+    "m3_kb_guard\\server\\plugins\\AshenRPG.jar": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174",
+    "m3_kb_guard\\server\\plugins\\GuardQA.jar": "A6EB916B0165E27A3C06D2115F127FE4281990CBA2886B5DA1B457988B777A5A",
+    "m3_kb_guard\\server\\paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    "m3_kb_guard\\console.log": "1D4CD4633C5FC9A478D491C4DA7927B509961A0197FB69E2F96D1E72FFD2A18A",
+    "m3_kb_guard\\client.log": "5F89DABDBE5E92E7FD4249E231D4A605813EAFC4AA1FB822B904DD8F8201BE31",
+    "m3_kb_guard\\client\\screenshots\\2026-12-17_00.45.01.png": "55F0481700BAB80BC8C9469AF0D3CCB52298CD6FDC0D52928862F79A7B5D17CF",
+    "m3_kb_guard\\client\\screenshots\\2026-12-17_00.45.24.png": "BDF8522D121F5388E28C1B1809B809464DF9959B696F6CB5FA986ADDEE54EC6C"
+  },
+  "serverExit": 0,
+  "command": "ashen blacksmith"
+}
