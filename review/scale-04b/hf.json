@@ -1,0 +1,407 @@
+{
+  "stage": "HF",
+  "source": "7c5347bfa288fca2cd7b0441e1af89519855b549",
+  "inputs": 396,
+  "classes": 466,
+  "jarSHA256": "14C8CD0B033E6E6A11780BF5B1BED3008163DF5D5F3EBBBDFEB32FA38E1DB776",
+  "manifestSHA256": "EC7BE376F87F20FCA1E6AB89EB5F2B8B9183793038B55658939A37F3AA3FBD76",
+  "remapSHA256": "3A608E82F5739CD0FF3033B6C029AD9935CA719BC1DA9A5CCB204FF73F580884",
+  "paperSHA256": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "gateSHA256": "3D36E54C2C1637ADE63DA5072C683D022B8102410E010BC7FFDBAE43FC19BD45",
+  "paperLogSHA256": "668485D2405AF0ECA1E1C772C7B198354F35A68809582ED3A8D713DACD4782D2",
+  "clientLogSHA256": "69BD1B8C902F741E8A9519288B2FBC3117E01144DBE9DFB458EF3A254E611EAE",
+  "paperExit": 0,
+  "clientExit": 0,
+  "scope": "Paper localhost. GateQA called the real menu factory via reflection with and without smith for each race, 150 gold. Checked 56 ItemStack descriptions against packaged skills. One Seraphim Ranger client, real commands, attack and dodge. Simulated clicks. Three actual menu opens with smith permission on/off/on, 12 class descriptions matched. No tooltip hover or skill cast proof.",
+  "factoryCases": [
+    {
+      "race": "HUMAN",
+      "role": "vanguard",
+      "slot": 10,
+      "skills2to7": [
+        "shield_bash",
+        "heavy_strike",
+        "iron_wall",
+        "counter_stance",
+        "human_resolve",
+        "unbreakable"
+      ]
+    },
+    {
+      "race": "HUMAN",
+      "role": "arcanist",
+      "slot": 12,
+      "skills2to7": [
+        "arcane_bolt",
+        "flame_burst",
+        "frost_nova",
+        "arcane_shield",
+        "human_resolve",
+        "meteor_fall"
+      ]
+    },
+    {
+      "race": "HUMAN",
+      "role": "ranger",
+      "slot": 14,
+      "skills2to7": [
+        "precise_shot",
+        "rapid_volley",
+        "hunter_trap",
+        "shadow_step",
+        "human_resolve",
+        "rain_of_arrows"
+      ]
+    },
+    {
+      "race": "HUMAN",
+      "role": "warden",
+      "slot": 16,
+      "skills2to7": [
+        "healing_light",
+        "sacred_shield",
+        "purifying_wave",
+        "guardian_bond",
+        "human_resolve",
+        "divine_sanctuary"
+      ]
+    },
+    {
+      "race": "HIGH_ELF",
+      "role": "vanguard",
+      "slot": 10,
+      "skills2to7": [
+        "shield_bash",
+        "heavy_strike",
+        "iron_wall",
+        "counter_stance",
+        "elven_focus",
+        "unbreakable"
+      ]
+    },
+    {
+      "race": "HIGH_ELF",
+      "role": "arcanist",
+      "slot": 12,
+      "skills2to7": [
+        "arcane_bolt",
+        "flame_burst",
+        "frost_nova",
+        "arcane_shield",
+        "elven_focus",
+        "meteor_fall"
+      ]
+    },
+    {
+      "race": "HIGH_ELF",
+      "role": "ranger",
+      "slot": 14,
+      "skills2to7": [
+        "precise_shot",
+        "rapid_volley",
+        "hunter_trap",
+        "shadow_step",
+        "elven_focus",
+        "rain_of_arrows"
+      ]
+    },
+    {
+      "race": "HIGH_ELF",
+      "role": "warden",
+      "slot": 16,
+      "skills2to7": [
+        "healing_light",
+        "sacred_shield",
+        "purifying_wave",
+        "guardian_bond",
+        "elven_focus",
+        "divine_sanctuary"
+      ]
+    },
+    {
+      "race": "DWARF",
+      "role": "vanguard",
+      "slot": 10,
+      "skills2to7": [
+        "shield_bash",
+        "heavy_strike",
+        "iron_wall",
+        "counter_stance",
+        "mountain_stance",
+        "unbreakable"
+      ]
+    },
+    {
+      "race": "DWARF",
+      "role": "arcanist",
+      "slot": 12,
+      "skills2to7": [
+        "arcane_bolt",
+        "flame_burst",
+        "frost_nova",
+        "arcane_shield",
+        "mountain_stance",
+        "meteor_fall"
+      ]
+    },
+    {
+      "race": "DWARF",
+      "role": "ranger",
+      "slot": 14,
+      "skills2to7": [
+        "precise_shot",
+        "rapid_volley",
+        "hunter_trap",
+        "shadow_step",
+        "mountain_stance",
+        "rain_of_arrows"
+      ]
+    },
+    {
+      "race": "DWARF",
+      "role": "warden",
+      "slot": 16,
+      "skills2to7": [
+        "healing_light",
+        "sacred_shield",
+        "purifying_wave",
+        "guardian_bond",
+        "mountain_stance",
+        "divine_sanctuary"
+      ]
+    },
+    {
+      "race": "DRAKARI",
+      "role": "vanguard",
+      "slot": 10,
+      "skills2to7": [
+        "shield_bash",
+        "heavy_strike",
+        "iron_wall",
+        "counter_stance",
+        "dragon_roar",
+        "unbreakable"
+      ]
+    },
+    {
+      "race": "DRAKARI",
+      "role": "arcanist",
+      "slot": 12,
+      "skills2to7": [
+        "arcane_bolt",
+        "flame_burst",
+        "frost_nova",
+        "arcane_shield",
+        "dragon_roar",
+        "meteor_fall"
+      ]
+    },
+    {
+      "race": "DRAKARI",
+      "role": "ranger",
+      "slot": 14,
+      "skills2to7": [
+        "precise_shot",
+        "rapid_volley",
+        "hunter_trap",
+        "shadow_step",
+        "dragon_roar",
+        "rain_of_arrows"
+      ]
+    },
+    {
+      "race": "DRAKARI",
+      "role": "warden",
+      "slot": 16,
+      "skills2to7": [
+        "healing_light",
+        "sacred_shield",
+        "purifying_wave",
+        "guardian_bond",
+        "dragon_roar",
+        "divine_sanctuary"
+      ]
+    },
+    {
+      "race": "BEASTFOLK",
+      "role": "vanguard",
+      "slot": 10,
+      "skills2to7": [
+        "shield_bash",
+        "heavy_strike",
+        "iron_wall",
+        "counter_stance",
+        "predator_instinct",
+        "unbreakable"
+      ]
+    },
+    {
+      "race": "BEASTFOLK",
+      "role": "arcanist",
+      "slot": 12,
+      "skills2to7": [
+        "arcane_bolt",
+        "flame_burst",
+        "frost_nova",
+        "arcane_shield",
+        "predator_instinct",
+        "meteor_fall"
+      ]
+    },
+    {
+      "race": "BEASTFOLK",
+      "role": "ranger",
+      "slot": 14,
+      "skills2to7": [
+        "precise_shot",
+        "rapid_volley",
+        "hunter_trap",
+        "shadow_step",
+        "predator_instinct",
+        "rain_of_arrows"
+      ]
+    },
+    {
+      "race": "BEASTFOLK",
+      "role": "warden",
+      "slot": 16,
+      "skills2to7": [
+        "healing_light",
+        "sacred_shield",
+        "purifying_wave",
+        "guardian_bond",
+        "predator_instinct",
+        "divine_sanctuary"
+      ]
+    },
+    {
+      "race": "UMBRAKIN",
+      "role": "vanguard",
+      "slot": 10,
+      "skills2to7": [
+        "shield_bash",
+        "heavy_strike",
+        "iron_wall",
+        "counter_stance",
+        "veil_of_shadow",
+        "unbreakable"
+      ]
+    },
+    {
+      "race": "UMBRAKIN",
+      "role": "arcanist",
+      "slot": 12,
+      "skills2to7": [
+        "arcane_bolt",
+        "flame_burst",
+        "frost_nova",
+        "arcane_shield",
+        "veil_of_shadow",
+        "meteor_fall"
+      ]
+    },
+    {
+      "race": "UMBRAKIN",
+      "role": "ranger",
+      "slot": 14,
+      "skills2to7": [
+        "precise_shot",
+        "rapid_volley",
+        "hunter_trap",
+        "shadow_step",
+        "veil_of_shadow",
+        "rain_of_arrows"
+      ]
+    },
+    {
+      "race": "UMBRAKIN",
+      "role": "warden",
+      "slot": 16,
+      "skills2to7": [
+        "healing_light",
+        "sacred_shield",
+        "purifying_wave",
+        "guardian_bond",
+        "veil_of_shadow",
+        "divine_sanctuary"
+      ]
+    },
+    {
+      "race": "SERAPHIM",
+      "role": "vanguard",
+      "slot": 10,
+      "skills2to7": [
+        "shield_bash",
+        "heavy_strike",
+        "iron_wall",
+        "counter_stance",
+        "celestial_blessing",
+        "unbreakable"
+      ]
+    },
+    {
+      "race": "SERAPHIM",
+      "role": "arcanist",
+      "slot": 12,
+      "skills2to7": [
+        "arcane_bolt",
+        "flame_burst",
+        "frost_nova",
+        "arcane_shield",
+        "celestial_blessing",
+        "meteor_fall"
+      ]
+    },
+    {
+      "race": "SERAPHIM",
+      "role": "ranger",
+      "slot": 14,
+      "skills2to7": [
+        "precise_shot",
+        "rapid_volley",
+        "hunter_trap",
+        "shadow_step",
+        "celestial_blessing",
+        "rain_of_arrows"
+      ]
+    },
+    {
+      "race": "SERAPHIM",
+      "role": "warden",
+      "slot": 16,
+      "skills2to7": [
+        "healing_light",
+        "sacred_shield",
+        "purifying_wave",
+        "guardian_bond",
+        "celestial_blessing",
+        "divine_sanctuary"
+      ]
+    }
+  ],
+  "withPriceLines": 15,
+  "withoutPriceLines": 13,
+  "selected": "Seraphim Ranger",
+  "observedSkillIds": [
+    "basic_ranger",
+    "precise_shot",
+    "rapid_volley",
+    "hunter_trap",
+    "shadow_step",
+    "celestial_blessing",
+    "rain_of_arrows"
+  ],
+  "ownerAndSlotTagsMatched": true,
+  "images": {
+    "hf-menu.png": "150075471CE41823F72A066B985755BA6B5E9DF423BB11D43B196D8A62D32F6E",
+    "hf-seraphim.png": "5F96BEF16670C371B0AE98B4C50B74F48AC4E2120FA6ED1D7E8E8932C1EDEE6C"
+  },
+  "gold": 150,
+  "shard": 4,
+  "core": 2,
+  "oldRowsIntact": true,
+  "oldInventoriesIntact": true,
+  "integrityCheck": "ok",
+  "craft": "NOT_RUN",
+  "release": "HOLD"
+}

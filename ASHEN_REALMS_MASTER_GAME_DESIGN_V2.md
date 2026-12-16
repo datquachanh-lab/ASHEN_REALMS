@@ -89,6 +89,8 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 **[HE · Xem trước thanh kỹ năng](review/scale-04b/he.json).** Menu chọn lớp hiển thị thao tác chuột mặc định, kỹ năng lớp ở ô 2–5, kỹ năng của tộc đã chọn ở ô 6 và tuyệt kỹ ở ô 7. Đối chiếu ngoại tuyến đủ 28 tổ hợp. Chưa kiểm hiệu ứng chiến đấu hoặc khả năng đọc tooltip của từng tổ hợp bằng phép thử này.
 
+**[HF · Kiểm tra trên Paper](review/scale-04b/hf.json).** Đã dựng và đối chiếu nội dung 28 tổ hợp với hai trạng thái giá rèn. Một client thử Seraphim Ranger có đủ bảy ô đúng chủ và kỹ năng. [Ô 6](review/scale-04b/hf-seraphim.png) hiện Celestial Blessing. Các ô 2–7 vẫn dùng chung hình tinh thể, khó phân biệt khi chưa chọn ô. Chưa kiểm trực quan tooltip của 28 tổ hợp.
+
 **[31 định nghĩa](src/main/resources/config/skills.yml)** gồm 4 đòn thường, 20 kỹ năng lớp và 7 kỹ năng tộc. Ô 1 dùng chuột trái. Ô 2–7 dùng chuột phải, ô 6 luôn theo tộc. Ô 8–9 dành cho vật phẩm người chơi.
 
 | Lớp | Ô 2 | Ô 3 | Ô 4 | Ô 5 | Ô 7 |

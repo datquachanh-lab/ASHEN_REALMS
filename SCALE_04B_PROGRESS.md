@@ -10,6 +10,16 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## HF · Kiểm tra menu và thanh kỹ năng trên Paper
+
+**16/12/2026 · PASS trong phạm vi nội dung.** Đóng gói từ 396 đầu vào HE. So sánh 466 lớp trong JAR với lớp đã kiểm thử. [Bằng chứng và mã băm](review/scale-04b/hf.json).
+
+- **Menu dựng trên server.** GateQA gọi trực tiếp phương thức tạo menu bằng reflection trên Paper 1.21.4. Với 7 tộc, mỗi tộc có 4 lớp và hai trạng thái hiển thị giá. Cả 56 mô tả đều khớp ô, mã lớp, tên kỹ năng theo cấu hình trong JAR và giá tại 150 vàng. Có giá 15 dòng, ẩn giá 13 dòng. Đã bỏ màu trước khi so văn bản.
+- **Một client localhost.** Nhân vật thử Seraphim nam đánh và né tại Valthera, nhận 150 vàng cùng 4 Shard và 2 Core. Ba lần mở [menu thật](review/scale-04b/hf-menu.png) qua lệnh với quyền Thợ Rèn bật, tắt rồi khôi phục. Cả 12 mô tả khớp bộ dựng trên server. GateQA mô phỏng nhấp chọn tộc, giới tính và lớp Ranger.
+- **Sau chọn.** Bảy ItemStack khớp vị trí, mã kỹ năng và chủ trong PDC. [Ảnh ô 6](review/scale-04b/hf-seraphim.png) hiện Celestial Blessing. Giá Longbow thiếu 5 vàng. Sau khi thoát, hồ sơ Ranger đời 1 và ví khớp, túi không lưu biểu tượng tạm. SQLite toàn vẹn, dữ liệu cũ và hai túi có sẵn nguyên trạng. Client và Paper đều thoát mã 0.
+
+Chưa kiểm độ dễ đọc khi rê chuột ở các GUI scale hoặc hiệu ứng chiến đấu 28 tổ hợp. Ảnh cho thấy sáu ô 2–7 có cùng hình tinh thể. RELEASE HOLD.
+
 ## HE · Xem trước thanh kỹ năng khi chọn lớp
 
 **16/12/2026 · 28/28 tổ hợp khớp ngoại tuyến.** Menu ghi thao tác chuột mặc định ở ô 1 và 2–7, đánh số bốn kỹ năng lớp, thêm kỹ năng tộc ở ô 6 và giữ tuyệt kỹ ở ô 7. Ví dụ, Ranger Human có Human Resolve giữa Shadow Step và Rain of Arrows. Ranger Seraphim có Celestial Blessing ở cùng vị trí. Mô tả giảm từ 19 xuống 15 dòng khi có giá rèn, còn 13 dòng khi ẩn giá. Giữ vai trò, chỉ số, quyền xem giá và xử lý nhấp chọn.
