@@ -163,6 +163,9 @@ public final class PaperCombat implements AutoCloseable {
     public CombatLife life() { return life; }
     public CombatHits hits() { return damage.pipeline(); }
     public void dispatch(Runnable action) { mailbox.post(action); }
+    public String trainingHint(Player player) {
+        return skills == null ? null : skills.trainingHint(player);
+    }
     public void joined(SessionKey key) { life.enter(key); }
     public com.ashenrealms.rpg.skills.SkillPorts.Life skillJoin(Player p,SessionKey key) {
         return skills==null?null:skills.startLoad(p,key);

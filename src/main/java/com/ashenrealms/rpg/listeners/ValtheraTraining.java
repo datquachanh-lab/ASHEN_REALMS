@@ -25,6 +25,18 @@ final class ValtheraTraining {
                 && !hit.parried() && Double.isFinite(hit.appliedHp()) && hit.appliedHp() > 0;
     }
 
+    // Reading the journal must never allocate an attempt or consume INTRO.
+    String hint(Life life, long generation) {
+        if (life == null || generation <= 0) return null;
+        Attempt attempt = attempts.get(life);
+        if (attempt != null && attempt.generation != generation) return null;
+        if (attempt == null || !attempt.blade && !attempt.dodge)
+            return "Valthera 0/2 • Dùng kiếm ô 1 đánh trúng quái thường và nhấn F để né trước khi chết, đổi thế giới hoặc thoát.";
+        if (!attempt.blade) return "Valthera 1/2 • Đã né. Dùng kiếm ô 1 đánh trúng quái thường.";
+        if (!attempt.dodge) return "Valthera 1/2 • Đã đánh trúng quái. Chọn ô 1 và nhấn F để né.";
+        return "Valthera 2/2 • Chưa xác nhận lưu tiến độ. Chỉ mở lớp sau khi lưu thành công.";
+    }
+
     Result advance(Life life, long generation, Step step) {
         if (generation <= 0) return Result.NONE;
         Attempt attempt = attempts.get(life);

@@ -31,6 +31,34 @@ class ValtheraTrainingTest {
         assertEquals(NONE, training.advance(life, 1, b));
     }
 
+    @ParameterizedTest @ValueSource(booleans = {true, false})
+    void journalDoesNotAdvanceOrConfirmTraining(boolean dodgeFirst) {
+        assertTrue(training.hint(life, 1).contains("0/2"));
+        assertEquals(STARTED, training.advance(life, 1, INTRO));
+        training.advance(life, 1, dodgeFirst ? DODGE : BLADE);
+        String hint = training.hint(life, 1);
+        assertTrue(hint.contains("1/2"));
+        assertTrue(hint.contains(dodgeFirst ? "quái thường" : "nhấn F"));
+        assertEquals(hint, training.hint(life, 1));
+        assertEquals(SUBMIT, training.advance(life, 1, dodgeFirst ? BLADE : DODGE));
+        assertTrue(training.hint(life, 1).contains("Chưa xác nhận"));
+        assertEquals(NONE, training.advance(life, 1, BLADE));
+    }
+
+    @Test void journalIsScopedToGenerationAndLife() {
+        training.advance(life, 1, DODGE);
+        assertNull(training.hint(life, 2));
+        assertNull(training.hint(null, 1));
+        assertNull(training.hint(life, 0));
+        for (Life other : new Life[] {
+                new Life(life.session(), 2, life.world()),
+                new Life(life.session(), 1, UUID.randomUUID()),
+                new Life(new SessionKey(life.id(), 2), 1, life.world())
+        }) assertTrue(training.hint(other, 1).contains("0/2"));
+        training.retire(life);
+        assertTrue(training.hint(life, 1).contains("0/2"));
+    }
+
     @Test void isolatesLifeSessionWorldAndGeneration() {
         assertEquals(NONE, training.advance(life, 0, DODGE));
         assertEquals(NEED_DODGE, training.advance(life, 2, BLADE));

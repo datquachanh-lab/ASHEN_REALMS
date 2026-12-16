@@ -1,0 +1,36 @@
+{
+  "stage": "GC",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 390,
+  "baseline": {
+    "tests": 1250,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "CD12D08A8A5A7E649497D1F4767411C923E0A3BC6307EDDBFBBE098292CDB2B0"
+  },
+  "focused": {
+    "tests": 28,
+    "xml": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "B5BF55888A64393B37A462D38BBB66910136D5939CB26F4B90F61A834D2EDDE6"
+  },
+  "regression": {
+    "tests": 1253,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "329FF53E3958AA3373DA6902A77FB1071048A136FE976BE093C360D68C5CDE6C"
+  },
+  "new_tests": [
+    "journalDoesNotAdvanceOrConfirmTraining(boolean)[1]",
+    "journalDoesNotAdvanceOrConfirmTraining(boolean)[2]",
+    "journalIsScopedToGenerationAndLife"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

@@ -384,6 +384,19 @@ public final class PaperSkills implements Listener,AutoCloseable {
             for(var key:impacts)receipts.put(new Contact(c.life().id(),key.targetId()),new Receipt(ticket,key,Bukkit.getCurrentTick()));
         });
     }
+    String trainingHint(Player p) {
+        if (training == null || !open) return null;
+        CharacterData row = combat.data(p);
+        if (row == null || !CharacterManager.trainingEligible(row, row.generation())) return null;
+        if (!"floor_01_valthera".equals(p.getWorld().getName()))
+            return "Hướng dẫn Tầng 1 • Đến Valthera để tập đánh và né. Dùng /ashen profile để xem tiến độ.";
+        Life life = sessions.current.get(p.getUniqueId());
+        if (!isAdmitted(life) || !resourcesReady(life) || online(life) != p
+                || !combat.managed(p.getWorld()) || combat.safe(p)
+                || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE) return null;
+        return training.hint(life, row.generation());
+    }
+
     private void train(Life life, ValtheraTraining.Step step) {
         if (training == null || !isAdmitted(life) || !resourcesReady(life)) return;
         Player p = online(life);

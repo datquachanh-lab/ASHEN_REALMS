@@ -10,6 +10,12 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GC · Hướng dẫn Valthera theo tiến độ
+
+Khi bật `progression.valthera-training`, người chơi đủ điều kiện có thể xem lại bài tập bằng `/ashen profile` hoặc khi chưa mở được `/ashen class`. Ngoài Valthera có chỉ dẫn đến Tầng 1. Trong vùng tập, 0/2 nhắc cả hai thao tác, 1/2 chỉ nhắc bước còn lại, 2/2 chờ xác nhận lưu. Lệnh xem không ghi tiến độ, không mở khóa lớp, không di chuyển người chơi. Bài tập vẫn mặc định tắt.
+
+**[Ngoại tuyến](review/scale-04b/gc.json)** đạt 28/28 tập trung và 1.253/1.253 hồi quy, 134 XML. Đã đối chiếu 390 đầu vào và giữ đủ 1.250 ca FY. [Ba ca mới](src/test/java/com/ashenrealms/rpg/listeners/ValtheraTrainingTest.java) kiểm hai thứ tự đánh và né, đọc lặp, cách ly đời nhân vật, mạng sống, thế giới và phiên. Chưa kiểm hiển thị GC trên Paper. Cần xem hai lệnh ở 0/2 và 1/2, xác nhận mở lớp chỉ sau khi lưu, rồi kiểm hồ sơ sau đăng nhập lại. FM chỉ chứng minh bài tập gốc. Chưa có tuyến tự đi từ Nexus đến Valthera được xác minh.
+
 ## GB · Iron Wall và hồi MP khi vào lại nhanh
 
 **Đạt trong mẫu Paper 1.21.4 build 232, cùng JVM, hồi thụ động bật trong sandbox.** Hai client từ cache kết nối nối tiếp bằng cùng nhân vật. Plugin QA chọn ô 4 và phát một sự kiện Bukkit `RIGHT_CLICK_AIR`. Có tiêu hao thực qua Core, chưa chứng minh thao tác phím K. Lượt GA trước đó gặp GLFW ở menu và chưa đăng nhập.

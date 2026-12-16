@@ -177,6 +177,12 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
+    private void showTrainingHint(Player player) {
+        if (plugin == null || plugin.getCombat() == null) return;
+        String hint = plugin.getCombat().trainingHint(player);
+        if (hint != null) player.sendMessage(MessageUtils.info(hint));
+    }
+
     private boolean handleProfile(CommandSender sender) {
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MessageUtils.error("Lệnh /ashen profile chỉ dành cho người chơi trong game."));
@@ -203,6 +209,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
 
         CharacterData data = cached.get();
         sendFormattedProfile(player, data);
+        showTrainingHint(player);
         player.sendMessage(MessageUtils.info("Giới tính: " +
                 (data.gender()==null ? "Chưa chọn" : data.gender().label) + " • /ashen gender"));
         return true;
@@ -246,7 +253,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(MessageUtils.warn(SelectionResult.CHARACTER_NOT_LOADED.getMessage()));
             return true;
         }
-        guiManager.openClassSelection(player);
+        if (!guiManager.openClassSelection(player)) showTrainingHint(player);
         return true;
     }
 
