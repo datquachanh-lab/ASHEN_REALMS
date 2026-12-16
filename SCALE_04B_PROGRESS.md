@@ -2,6 +2,18 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IF · Xác nhận giáp đã mặc
+
+**[Offline đạt](review/scale-04b/if.json) · Paper NOT_RUN · RELEASE HOLD**
+
+IE xác minh giao mũ. Khi kiểm mã sau đó, `PaperWeapons.armorIds` chỉ biết giáp đã lưu hoặc có trong loadout. `DeathDurability.armorRow` đòi đúng hàng đã lưu, trong khi `WeaponTransactions.change` trước đây chỉ đăng ký WEAPON. Đây là khoảng trống ở lần mặc đầu. Chưa xác định nguyên nhân client IE ngắt.
+
+Mặc đúng ô rồi dùng `/ashen equip helmet`, `chestplate`, `leggings` hoặc `boots` làm đối số sau equip. Lệnh cũ không có đối số giữ đường vũ khí. Khi xác nhận giáp, Paper đọc ô đang mặc, kiểm phiên, chủ và đời. Repository xác minh biên nhận, lịch sử revision, điều kiện sử dụng và kiểm lại ngay trước commit. Chỉ sau commit và đọc lại đúng món mới cập nhật loadout và tính lại chỉ số. Không cấp đồ, không tự chọn món mới khi vào lại. Không đổi SQLite V4.
+
+- [Kiểm thử SQLite](src/test/java/com/ashenrealms/rpg/database/WornRegistrationTest.java) dùng bằng chứng vật lý tổng hợp cho cả bốn ô. Từ chối sai đời, chủ, revision, thiếu delivery, để trong túi và mất custody trước commit. Xác nhận hai lần vẫn chỉ có một món, một receipt giao. [Phân tích đối số](src/test/java/com/ashenrealms/rpg/commands/ArmorCommandTest.java) chỉ chấp nhận ô giáp.
+- 121/121 tập trung, 1.404/1.404 hồi quy, đối chiếu đủ 1.399 ca ID. Không thay JAR lịch sử. Chưa chứng minh sự kiện thật, chỉ số HP, DEF, VIT hoặc quyền giữ sau reconnect.
+- Đợt Paper tiếp theo dùng bản sao IE, không rèn lại. Đo trước mặc, sau mặc, sau xác nhận hai lần, sau tháo và đăng nhập lại. Kiểm tra đúng instance, revision, ô đang mặc và tiền. Lỗi tooltip IE còn mở.
+
 ## IE · Rèn mũ T1 qua giao diện trên Paper
 
 **Rèn và giao đạt trong mẫu · Tooltip vật thật FAIL · Mặc và cộng chỉ số chưa xác minh · RELEASE HOLD**

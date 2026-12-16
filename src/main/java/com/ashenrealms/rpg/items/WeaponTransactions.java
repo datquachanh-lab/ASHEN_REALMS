@@ -55,19 +55,29 @@ public final class WeaponTransactions {
     }
 
     public ItemInstance eligible(Connection c, WeaponCustody held, CharacterData cached) throws SQLException {
-        ItemInstance item = owned(c, held);
+        return eligible(c,held,cached,EquipmentSlot.WEAPON);
+    }
+
+    private ItemInstance eligible(Connection c, WeaponCustody held, CharacterData cached, EquipmentSlot slot) throws SQLException {
+        ItemInstance item = slot.isArmor() ? ownedEquipment(c,held) : owned(c, held);
         new DeathDurability(db,this,items,ledger).requireHistory(c,held,item);
         CharacterData row = characters.findByUuid(c, held.owner()).orElseThrow(() -> new SQLException("Missing character"));
-        equipment.validateEquip(row, EquipmentSlot.WEAPON, item);
-        equipment.validateEquip(cached, EquipmentSlot.WEAPON, item);
+        equipment.validateEquip(row, slot, item);
+        equipment.validateEquip(cached, slot, item);
         if (row.getPlayerClass() != cached.getPlayerClass() || item.isBroken())
             throw new SQLException("Invalid class or durability");
         return item;
     }
 
     private ItemInstance check(Connection c, CharacterData data, WeaponCustody held,
-                               Supplier<WeaponCustody> live, boolean remove) throws SQLException {
+                               Supplier<WeaponCustody> live, boolean remove, EquipmentSlot slot) throws SQLException {
         if (held == null || !held.equals(live.get())) throw new SQLException("Lost weapon custody");
+        if (slot.isArmor()) {
+            if (remove || held.slot()!=DeathDurability.Armor.index(slot)
+                    || !data.getUuid().equals(held.owner()) || data.generation()!=held.life())
+                throw new SQLException("Invalid worn armor");
+            return eligible(c,held,data,slot);
+        }
         if (remove && !held.id().equals(saved(c, held.owner()))) throw new SQLException("Weapon changed");
         if (remove) {
             var item = owned(c, held);
@@ -79,21 +89,33 @@ public final class WeaponTransactions {
     /** No publication inside the transaction. Caller rechecks session after successful return. */
     public ItemInstance change(Connection c, CharacterData data, WeaponCustody held,
                                Supplier<WeaponCustody> live, boolean remove) throws SQLException {
+        return changeSlot(c,data,held,live,remove,EquipmentSlot.WEAPON);
+    }
+
+    /** Explicitly register an already worn item. No stack movement, repair or receipt creation. */
+    public ItemInstance registerWorn(Connection c, CharacterData data, EquipmentSlot slot, WeaponCustody proof,
+                                     Supplier<WeaponCustody> live) throws SQLException {
+        if (slot==null || !slot.isArmor()) throw new SQLException("Armor slot required");
+        return changeSlot(c,data,proof,live,false,slot);
+    }
+
+    private ItemInstance changeSlot(Connection c, CharacterData data, WeaponCustody held,
+                                    Supplier<WeaponCustody> live, boolean remove, EquipmentSlot slot) throws SQLException {
         if (!c.getAutoCommit()) throw new SQLException("Nested equipment transaction");
-        ItemInstance original = check(c, data, held, live, remove);
+        ItemInstance original = check(c, data, held, live, remove, slot);
         boolean committing = false;
         boolean ended = false;
         c.setAutoCommit(false);
         try {
-            ItemInstance fresh = check(c, data, held, live, remove);
+            ItemInstance fresh = check(c, data, held, live, remove, slot);
             if (!original.equals(fresh)) throw new SQLException("Instance changed");
             var owner = held.owner();
             if (remove) {
                 if (!slots.unequip(c, owner, EquipmentSlot.WEAPON)) throw new SQLException("Missing slot");
-            } else if (!held.id().equals(saved(c, owner))) {
-                slots.equip(c, owner, EquipmentSlot.WEAPON, held.id());
+            } else if (!held.id().equals(slots.findEquippedSlot(c, owner, slot).orElse(null))) {
+                slots.equip(c, owner, slot, held.id());
             }
-            if (!Objects.equals(saved(c, owner), remove ? null : held.id()) || !held.equals(live.get()))
+            if (!Objects.equals(slots.findEquippedSlot(c, owner, slot).orElse(null), remove ? null : held.id()) || !held.equals(live.get()))
                 throw new SQLException("Equipment changed before commit");
             committing = true;
             c.commit();

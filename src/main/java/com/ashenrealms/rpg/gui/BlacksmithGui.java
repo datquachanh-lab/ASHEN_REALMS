@@ -1046,7 +1046,8 @@ public final class BlacksmithGui {
 
     static List<String> selectionHint(boolean empty, boolean rune) {
         if (empty) return List.of("Chưa có trang bị RPG đang dùng.",
-                "Giáp RPG: mặc vào đúng ô.",
+                "Mặc giáp rồi gõ /ashen equip <ô>.",
+                "Ví dụ mũ: /ashen equip helmet.",
                 "Vũ khí RPG: cầm rồi gõ /ashen equip.");
         return rune ? List.of("Chọn trang bị ở trên.", "Chọn rune nếu còn ô trống.")
                 : List.of("Chọn trang bị ở trên.");

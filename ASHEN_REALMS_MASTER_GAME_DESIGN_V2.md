@@ -118,6 +118,8 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 ## 5. Trang bị và Thợ Rèn
 
+**Giáp mới · [IF ngoại tuyến](review/scale-04b/if.json).** Mặc vào đúng ô rồi gõ `/ashen equip helmet` cho mũ. Thay helmet bằng chestplate, leggings hoặc boots cho ba ô còn lại. Lệnh xác nhận đúng món đang mặc. Vũ khí vẫn dùng `/ashen equip`. [IE](review/scale-04b/ie.json) xác nhận giao mũ trên Paper trước thay đổi này. Bonus giáp qua lệnh mới chưa được kiểm chứng trên client.
+
 **Đã duyệt M3-Q02 đến Q07.** Chỉ chế tạo trực tiếp **T1** bằng hai nguyên liệu khác nhau và Gold. Nâng tuần tự T1 → T2 → T3 → T4 → T5 → T6 → T7 bằng đá, vàng, xác suất và Pity. Không còn gameplay +0…+10. Giữ trường cũ để tương thích. Weapon Power thay sát thương nền vũ khí cũ, không cộng hai nguồn. Các trị số [nâng cấp](src/main/resources/config/enhancement.yml) và [công thức](src/main/resources/config/recipes.yml) còn chờ duyệt.
 
 - **Bảy vị trí** theo [EquipmentSlot](src/main/java/com/ashenrealms/rpg/items/EquipmentSlot.java) gồm vũ khí, mũ, giáp thân, quần, giày, nhẫn và dây chuyền. Có loại dùng chung, giới hạn theo lớp và Hybrid. Set Bonus theo 2/4/6 món phù hợp.

@@ -1,5 +1,7 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [IF · Xác nhận giáp đã mặc](SCALE_04B_PROGRESS.md) · [Kết quả offline](review/scale-04b/if.json) · Paper NOT_RUN
+
 > [IE · Rèn và giao mũ T1](SCALE_04B_PROGRESS.md) · [Ảnh giao dịch](review/scale-04b/ie-delivered.png) · [Tooltip còn lộ](review/scale-04b/ie-hover.png)
 
 > [ID · Đối chiếu sáu thẻ Lò rèn](SCALE_04B_PROGRESS.md) · [Hướng dẫn trang bị](review/scale-04b/id-help.png) · [Pack Guide](ui/royal/README.md) · RELEASE HOLD

@@ -254,6 +254,11 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     }
 
     public void command(Player p, boolean remove) {
+        command(p,remove,EquipmentSlot.WEAPON);
+    }
+
+    public void command(Player p, boolean remove, EquipmentSlot slot) {
+        if (slot==null || (!slot.isWeapon() && (remove || !slot.isArmor()))) return;
         if (core.getResourceManager().isCustodyPending(p.getUniqueId())) return;
         UUID id = p.getUniqueId();
         long session = epoch(id), life = core.getCharacterManager().generation(id);
@@ -277,6 +282,23 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             current(p, life, session);
             locked(p, life, session, c -> {
                 var data = current(p, life, session);
+                if (slot.isArmor()) {
+                    int worn=DeathDurability.Armor.index(slot);
+                    java.util.function.Supplier<WeaponCustody> read=() -> {
+                        current(p,life,session);
+                        return PaperAssetResolver.readEquipment(p,worn,session,core.getItemRegistry());
+                    };
+                    var proof=read.get();
+                    if (proof==null || !id.equals(proof.owner()) || proof.life()!=life || proof.epoch()!=session)
+                        throw new IllegalArgumentException("Missing worn armor");
+                    var item=store.registerWorn(c,data,slot,proof,read);
+                    committed[0]=true;
+                    if (!proof.equals(read.get())) throw new SQLException("Armor moved after commit");
+                    equipment.equip(data,slot,item);
+                    armorIds(id).put(slot,item.instanceId());
+                    recalc(p,data,session,"armor equip");
+                    return null;
+                }
                 int index = remove ? PaperAssetResolver.locate(p, store.saved(c, id)) : p.getInventory().getHeldItemSlot();
                 var proof = PaperAssetResolver.readUnique(p, index, session, core.getItemRegistry());
                 if (proof == null || !id.equals(proof.owner()) || proof.life() != life)
@@ -295,10 +317,13 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 } else activate(p, proof, item, "equip");
                 return null;
             });
-            p.sendMessage(remove ? "Đã tháo vũ khí RPG." : "Đã trang bị vũ khí RPG.");
+            if (slot.isArmor()) p.sendMessage("Đã xác nhận giáp RPG đang mặc.");
+            else p.sendMessage(remove ? "Đã tháo vũ khí RPG." : "Đã trang bị vũ khí RPG.");
         } catch (SQLException | RuntimeException ex) {
             if (committed[0] || core.getDatabaseManager().requiresReconciliation()) {
                 uncertain.add(id);
+                if (slot.isArmor() && Bukkit.getPlayer(id)==p && epoch(id)==session
+                        && core.getCharacterManager().generation(id)==life) equipment.unequip(id,slot);
                 suspend(p, "uncertain");
                 core.getCharacterManager().getCached(id).filter(row -> row.generation() == life && epoch(id) == session)
                         .ifPresent(row -> core.getStatManager().recalculate(row, session));
