@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IU · Xem chỉ số trước khi rèn
+
+Bản vẽ và ô đe cùng dùng chỉ số gốc được tính từ mẫu, Tier và độ hiếm của công thức. Sức mạnh vũ khí hiển thị riêng. Chỉ số gốc không dự báo tăng giảm trên nhân vật sau khi đổi món, chưa gồm bộ trang bị và rune. Không đổi giá, quyền sử dụng, công thức hoặc vật phẩm giao.
+
+[32/32 tập trung, 1.415/1.415 hồi quy, 480 lớp](review/scale-04b/iu/result.json). [Paper](review/scale-04b/iu/BlueprintProbe.java) kiểm lore ItemStack của 18 bản vẽ và ô đe trong cả hai chế độ hiển thị. Ví dụ mũ Sentinel VIT +3, DEF +5, giá 100 vàng. Đại kiếm Vanguard sức mạnh 18, STR +6, VIT +3, giá 150 vàng. Core vẫn báo khác lớp khi xem bằng Ranger. Ba tệp người chơi và SQLite giữ nguyên hash. Không đăng nhập, không rèn thật. Chưa kiểm độ vừa màn hình của tooltip hoặc HUD IS trên client. RELEASE HOLD.
+
 ## IT · Phạm vi ẩn HUD trên Paper 1.21.4
 
 [117/117 kiểm tra](review/scale-04b/it/result.json) trên đúng Core và plugin IS. [Công cụ QA](review/scale-04b/it/PanelProbe.java) dùng CraftContainer thật và nhân vật trong bộ nhớ. Trạng thái pack được đưa vào bộ theo dõi, không có client hoặc sự kiện tải pack thực.

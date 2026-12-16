@@ -851,6 +851,36 @@ public final class BlacksmithGui {
                         selected ? NamedTextColor.GREEN : NamedTextColor.AQUA));
     }
 
+    // Base item values only. No loadout, set bonus, rune or player stat prediction.
+    static List<Component> blueprintStats(CraftingRecipe recipe, ItemTemplate template) {
+        if (template == null || !template.templateId().equals(recipe.templateId()) || recipe.tier()!=Tier.T1)
+            return List.of();
+        var lines = new ArrayList<Component>();
+        if (template.slot().isWeapon()) {
+            double power = template.scaledWeaponPower(recipe.tier(), recipe.rarity());
+            lines.add(Component.text("Sức mạnh vũ khí: " + blueprintNumber(power), GOLD_ACCENT));
+        }
+        var stats = new java.util.StringJoiner(" • ");
+        template.scaledStats(recipe.tier(), recipe.rarity()).forEach((type, value) -> {
+            if (value != 0) stats.add(type.name() + " " + (value > 0 ? "+" : "")
+                    + blueprintNumber(value) + (type == StatType.CRIT ? "%" : ""));
+        });
+        if (stats.length() > 0) lines.add(Component.text("Gốc: " + stats, NamedTextColor.AQUA));
+        return List.copyOf(lines);
+    }
+
+    private static String blueprintNumber(double value) {
+        return java.math.BigDecimal.valueOf(value).setScale(2, java.math.RoundingMode.HALF_UP)
+                .stripTrailingZeros().toPlainString().replace('.', ',');
+    }
+
+    static List<Component> blueprintLore(CraftingRecipe recipe, ItemTemplate template, String restriction,
+                                         String first, String second, boolean selected) {
+        var lines = new ArrayList<>(recipeLore(recipe, restriction, first, second, selected));
+        lines.addAll(1, blueprintStats(recipe, template));
+        return List.copyOf(lines);
+    }
+
     private void renderCraftTab(Inventory inv, SessionState state, boolean forge, PlayerClass role) {
         List<CraftingRecipe> recipes = new ArrayList<>(recipeRegistry.getRecipes().values());
         for (int i = 0; i < CONTENT_SLOTS.length && i < recipes.size(); i++) {
@@ -865,7 +895,7 @@ public final class BlacksmithGui {
             inv.setItem(CONTENT_SLOTS[i], ForgeIcon.preview(ForgeIcon.button(mat, forge, r.templateId())
                     .name(Component.text((tpl != null ? tpl.displayName() : r.templateId()) + " [T1]",
                             selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
-                    .lore(recipeLore(r, equipmentRestriction(tpl, role), matAName, matBName, selected))
+                    .lore(blueprintLore(r, tpl, equipmentRestriction(tpl, role), matAName, matBName, selected))
                     .persistentString(actionKey, "recipe:" + r.id())));
         }
         List<Component> actionLore = new ArrayList<>();
@@ -877,6 +907,7 @@ public final class BlacksmithGui {
                 actionLore.add(Component.text("Đã chọn: " + name + " [T1]", NamedTextColor.AQUA));
                 var template = itemRegistry.findTemplate(sel.templateId()).orElse(null);
                 actionLore.add(Component.text(equipmentRestriction(template, role), NamedTextColor.YELLOW));
+                actionLore.addAll(blueprintStats(sel, template));
                 for (String material : List.of(sel.materialAId(), sel.materialBId())) {
                     String label = itemRegistry.findMaterial(material).map(MaterialDefinition::displayName).orElse(material);
                     long amount = material.equals(sel.materialAId()) ? sel.materialAAmount() : sel.materialBAmount();

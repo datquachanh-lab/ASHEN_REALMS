@@ -1,0 +1,50 @@
+{
+  "scope": "Paper ItemStack lore, preview only, no transaction or client",
+  "focus": 32,
+  "regression": 1415,
+  "retained": 1412,
+  "added": [
+    [
+      "com.ashenrealms.rpg.gui.BlueprintStatsTest",
+      "everyRecipePreservesCostsRestrictionAndActionInBothStates"
+    ],
+    [
+      "com.ashenrealms.rpg.gui.BlueprintStatsTest",
+      "baseValuesMatchTheSentinelAndGreatswordExamples"
+    ],
+    [
+      "com.ashenrealms.rpg.gui.BlueprintStatsTest",
+      "critUsesVietnameseDecimalAndRarityScalesPower"
+    ]
+  ],
+  "skipped": 0,
+  "classes": 480,
+  "inputs_sha256": "f643012da6a1c530dd2c3c8164e87c0ed142324bb542598ceae2846e4e838a9e",
+  "hashes": {
+    "BlueprintProbe.java": "F17C07BBC4E9DEDADEFDDD2924A44C0B6C523F2B0B9A36682B7F95594CD951F7",
+    "latest.log": "06F9524BEAABF03CF3089B42C59F437DCD2CDD7BFBABA034CDADB0FAC453F36D",
+    "ashen_realms.db": "9107A022BF481D69B75E48ACB66461541EE1EAC3D33F8D7DCF8A29BB45A05586",
+    "focus.log": "9ADDCF66951A86CE96EE363971F95C57F0DEEB6677DFBA5107214DE977C4192A",
+    "pkg.log": "F09FE135C0551DA52E49089BFE89E83D54C830E6817682807783738219EB294B",
+    "regression.log": "46BF9E48D9F8908BD1A90AC01A5A5551D962B3958731FDD98CEED9F55AEE5E99",
+    "AshenPanelView.jar": "11AE4BB080171A8905206B013625DE16A112254DDB333113E82B6743A5178DE8",
+    "AshenRPG.jar": "FD43B917E2A6591463F857ED172D06A05E1B0B3EDC891057862A49908A0FD762",
+    "BlueprintProbe.jar": "B84253259D87CFD380F3363E4159BBA88262BC975FAEDDDD6DECB2F34510EC7E"
+  },
+  "launcher_sha256": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "unchanged_playerdata": 3,
+  "server_exit": 0,
+  "login_count": 0,
+  "lines": [
+    "[21:22:38] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key",
+    "[21:22:40] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25719",
+    "[21:22:42] [Server thread/INFO]: [BlueprintProbe] IU styled=false [Đã chọn: Ashen Greatsword [T1], Khác lớp của bạn • Dành cho Vanguard, Sức mạnh vũ khí: 18, Gốc: STR +6 • VIT +3, Ashen Iron Shard ×4, Mossy Stone Core ×2, Chi phí: 150 vàng, Nhấn để Rèn ngay!, Chỉ rèn trực tiếp trang bị T1.]",
+    "[21:22:42] [Server thread/INFO]: [BlueprintProbe] IU styled=false [Đã chọn: Ashen Sentinel Helmet [T1], Mọi lớp đều dùng được., Gốc: VIT +3 • DEF +5, Ashen Iron Shard ×2, Mossy Stone Core ×2, Chi phí: 100 vàng, Nhấn để Rèn ngay!, Chỉ rèn trực tiếp trang bị T1.]",
+    "[21:22:42] [Server thread/INFO]: [BlueprintProbe] IU checked=18 styled=false",
+    "[21:22:42] [Server thread/INFO]: [BlueprintProbe] IU styled=true [Đã chọn: Ashen Greatsword [T1], Khác lớp của bạn • Dành cho Vanguard, Sức mạnh vũ khí: 18, Gốc: STR +6 • VIT +3, Ashen Iron Shard ×4, Mossy Stone Core ×2, Chi phí: 150 vàng, Nhấn để Rèn ngay!, Chỉ rèn trực tiếp trang bị T1.]",
+    "[21:22:42] [Server thread/INFO]: [BlueprintProbe] IU styled=true [Đã chọn: Ashen Sentinel Helmet [T1], Mọi lớp đều dùng được., Gốc: VIT +3 • DEF +5, Ashen Iron Shard ×2, Mossy Stone Core ×2, Chi phí: 100 vàng, Nhấn để Rèn ngay!, Chỉ rèn trực tiếp trang bị T1.]",
+    "[21:22:42] [Server thread/INFO]: [BlueprintProbe] IU checked=18 styled=true",
+    "[21:22:42] [Server thread/INFO]: [BlueprintProbe] IU PASS",
+    "[21:22:43] [Server thread/INFO]: Stopping server"
+  ]
+}
