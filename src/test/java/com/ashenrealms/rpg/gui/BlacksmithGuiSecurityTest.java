@@ -13,6 +13,7 @@ import com.ashenrealms.rpg.items.ItemRegistry;
 import com.ashenrealms.rpg.items.Rarity;
 import com.ashenrealms.rpg.items.Tier;
 import com.ashenrealms.rpg.race.Race;
+import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.stats.CharacterStats;
 import com.ashenrealms.rpg.stats.ClassModifierRegistry;
 import com.ashenrealms.rpg.stats.RaceModifierRegistry;
@@ -166,6 +167,48 @@ class BlacksmithGuiSecurityTest {
             assertTrue(lines.get(2).contains("STR +6"));
             assertTrue(lines.get(3).contains("VIT +12"));
         }
+    }
+
+    @Test
+    void sentinelStatsTrackWeaponSwapsAndBrokenAmuletWithoutStacking() {
+        for (var id : java.util.List.of("armor_ashen_helmet", "armor_ashen_chestplate", "armor_ashen_leggings",
+                "armor_ashen_boots", "acc_ashen_ring", "acc_ashen_amulet")) {
+            var t = eqManager.getRegistry().requireTemplate(id);
+            eqManager.equip(character, t.slot(), ItemInstance.createNew(UUID.randomUUID(), playerUuid, t, Rarity.COMMON));
+        }
+        // Independent level-one Human Vanguard expectations for the configured common T1 set.
+        var scales = java.util.Map.of(Tier.T1, 1.00, Tier.T4, 1.52, Tier.T7, 2.35);
+        for (var tier : java.util.List.of(Tier.T1, Tier.T4, Tier.T7)) {
+            assertSentinelStats(0, true);
+            var equipped = sword.withTier(tier);
+            eqManager.equip(character, EquipmentSlot.WEAPON, equipped);
+            assertSentinelStats(scales.get(tier), true);
+            BlacksmithGui.compareTier(character, equipped, eqManager, statManager);
+            assertSentinelStats(scales.get(tier), true);
+            eqManager.unequip(playerUuid, EquipmentSlot.WEAPON);
+        }
+        var amulet = eqManager.getLoadout(playerUuid).get(EquipmentSlot.AMULET).orElseThrow();
+        eqManager.syncUpdatedItemInLoadout(playerUuid, amulet.withDurability(amulet.durability().withDamage(100)));
+        assertSentinelStats(0, false);
+        eqManager.syncUpdatedItemInLoadout(playerUuid, amulet);
+        assertSentinelStats(0, true);
+    }
+
+    private void assertSentinelStats(double weaponScale, boolean amulet) {
+        var stats = statManager.calculateSnapshotOnly(character);
+        double vit = (25 + (amulet ? 12 : 0) + 3 * weaponScale) * 1.15;
+        double def = 47 * 1.23;
+        assertEquals((22 + 6 * weaponScale) * 1.12, stats.getFinal(StatType.STR), 1e-6);
+        assertEquals(vit, stats.getFinal(StatType.VIT), 1e-6);
+        assertEquals(def, stats.getFinal(StatType.DEF), 1e-6);
+        assertEquals((amulet ? 20 : 16) * 1.03, stats.getFinal(StatType.RES), 1e-6);
+        assertEquals((amulet ? 12.5 : 7.5) * 1.03, stats.getFinal(StatType.CRIT), 1e-6);
+        assertEquals((165 + 10 * vit) * 1.10, stats.getMaxResource(ResourceType.HP), 1e-6);
+        assertEquals(amulet ? 102 : 90, stats.getMaxResource(ResourceType.MP), 1e-6);
+        assertEquals(126, stats.getMaxResource(ResourceType.STA), 1e-6);
+        assertEquals((65 + 1.5 * def) * 1.20, stats.getMaxResource(ResourceType.POISE), 1e-6);
+        var lines = BlacksmithGui.setPreview(character, eqManager);
+        assertTrue(lines.get(3).startsWith(amulet ? "6 món đang dùng" : "6 món chưa đủ"));
     }
 
     @Test

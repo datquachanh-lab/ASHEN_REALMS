@@ -6,6 +6,23 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## JR · M3 · RC-16 và RC-23 · Đối chiếu thưởng bộ Sentinel
+
+[Hồ sơ Paper và phép tính](review/scale-04b/jr/result.json) · [Kết quả offline](review/scale-04b/jr/offline.json). JAR JQ giữ nguyên. Không thay mã chính, công thức hoặc SQLite V4.
+
+Paper 232 localhost, client giao thức 769. Human Vanguard cấp 1, Đại kiếm T3, giáp T1 thường. Tháo mũ, giáp ngực, quần rồi mặc lại theo thứ tự ngược. Cả 42 giá trị làm tròn từ 7 lần chạy `/ashen profile` khớp tính độc lập. Các mốc lặp lại có cùng số liệu.
+
+| Món đang mặc | STR | VIT | AGI | DEF | CRIT | RES |
+|---|---:|---:|---:|---:|---:|---:|
+| Giày | 23 | 20 | 14 | 22 | 5% | 10 |
+| Thêm quần | 23 | 24 | 16 | 41 | 5% | 10 |
+| Thêm giáp ngực | 23 | 30 | 16 | 52 | 5% | 10 |
+| Thêm mũ | 30 | 33 | 16 | 58 | 5% | 16 |
+
+Sau shutdown mã 0, sáu stack giữ đúng ô, instance, chủ, đời, độ bền và revision. Không có giao dịch mới. Offline đạt 156/156 tập trung và 1.468/1.468 hồi quy. Ca mới đo năm chỉ số và bốn trần tài nguyên khi đổi kiếm T1/T4/T7 trên bộ sáu món, xem trước, tháo kiếm và thử dây chuyền hỏng rồi nguyên vẹn.
+
+RC-16 và RC-23 PARTIAL. Mốc 6 mới xác minh trong Core. Paper chưa hỗ trợ đăng ký nhẫn và dây chuyền, chưa có phép đo trên client đồ họa với bộ sáu món.
+
 ## JQ · M3 · RC-13 · Thưởng bộ trong Xem chỉ số
 
 [Bảng chỉ số Paper và kết quả kiểm thử](review/scale-04b/jq/result.json). Thưởng hiện hành lấy từ trang bị có hiệu lực, loại món hỏng, sai chủ hoặc sai đời. Mỗi dòng ghi riêng phần cộng thêm của mốc đó. Không sửa cân bằng.

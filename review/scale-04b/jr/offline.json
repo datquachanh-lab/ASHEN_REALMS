@@ -1,0 +1,19 @@
+{
+  "scope": "Synthetic Core only, no Paper accessory registration. Main sources identical to JQ.",
+  "inputs": "66584288b28c15e2acb1024337211831096351a431c16fac0f4e691cda1fcf70",
+  "focused": 156,
+  "regression": 1468,
+  "retained": 1467,
+  "new": [
+    [
+      "com.ashenrealms.rpg.gui.BlacksmithGuiSecurityTest",
+      "sentinelStatsTrackWeaponSwapsAndBrokenAmuletWithoutStacking"
+    ]
+  ],
+  "artifacts": {
+    ".runtime_sandbox\\jr_setstats\\focus.log": "C758031EB99D396F81802D02B702D24AE71E0891E5BCD11C0E604D03FAB0BE73",
+    ".runtime_sandbox\\jr_setstats\\regression.log": "5B13D63398CFE4B98F07E3177DFD9BCF399008A9E424FE179F3830D2CC5F487B",
+    ".runtime_sandbox\\jq_sentinel\\target\\AshenRPG.jar": "F326B5CAF53270B2CF1483351D93BDCD8885C1E56F2CE32E666C5A142CB84278",
+    ".runtime_sandbox\\jr_setstats\\target\\surefire-reports\\TEST-com.ashenrealms.rpg.gui.BlacksmithGuiSecurityTest.xml": "53A6D4EFA3960C5A6D6B65D4765D4BEE652AFA35EF64B372ACE8812F123DEC30"
+  }
+}
