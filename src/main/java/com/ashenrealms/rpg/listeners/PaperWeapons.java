@@ -196,7 +196,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             var label = new EquipmentLabel(stack.getData(DataComponentTypes.CUSTOM_NAME),
                     lore == null ? List.of() : lore.lines());
             var template = core.getItemRegistry().requireTemplate(live.template());
-            (template.slot().isArmor() ? WeaponTooltip.refreshArmor(label,template,item,live,session,core.getItemRegistry())
+            (template.slot().isWearable() ? WeaponTooltip.refreshArmor(label,template,item,live,session,core.getItemRegistry())
                     : WeaponTooltip.refresh(label,template,item,live,session,core.getItemRegistry())).ifPresent(next -> {
                 if (!Objects.equals(next.name(),label.name()))
                     stack.setData(DataComponentTypes.CUSTOM_NAME,next.name());
@@ -220,8 +220,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             try {
                 var w = PaperAssetResolver.readUnique(p,slot,session,core.getItemRegistry());
                 if (w == null || !id.equals(w.owner()) || w.life()!=life || w.id().equals(equipped)) continue;
-                var type = core.getItemRegistry().requireTemplate(w.template()).slot();
-                if (type.isWeapon() || type.isArmor()) candidates.add(w);
+                candidates.add(w);
             } catch (RuntimeException malformed) {
                 core.getLogger().warning("[Weapon] invalid label candidate in slot " + slot);
             }
@@ -264,7 +263,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     }
 
     public void command(Player p, boolean remove, EquipmentSlot slot) {
-        if (slot==null || (!slot.isWeapon() && (remove || !slot.isArmor()))) return;
+        if (slot==null || (!slot.isWeapon() && (remove || !slot.isWearable()))) return;
         if (core.getResourceManager().isCustodyPending(p.getUniqueId())) return;
         UUID id = p.getUniqueId();
         long session = epoch(id), life = core.getCharacterManager().generation(id);
@@ -288,7 +287,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             current(p, life, session);
             locked(p, life, session, c -> {
                 var data = current(p, life, session);
-                if (slot.isArmor()) {
+                if (slot.isWearable()) {
                     int worn=DeathDurability.Armor.index(slot);
                     java.util.function.Supplier<WeaponCustody> read=() -> {
                         current(p,life,session);
@@ -323,12 +322,13 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 } else activate(p, proof, item, "equip");
                 return null;
             });
-            if (slot.isArmor()) p.sendMessage("Đã xác nhận giáp RPG đang mặc.");
+            if (slot.isAccessory()) p.sendMessage("Đã trang bị phụ kiện. Chuyển món ra khỏi ô để tháo.");
+            else if (slot.isArmor()) p.sendMessage("Đã xác nhận giáp RPG đang mặc.");
             else p.sendMessage(remove ? "Đã tháo vũ khí RPG." : "Đã trang bị vũ khí RPG.");
         } catch (SQLException | RuntimeException ex) {
             if (committed[0] || core.getDatabaseManager().requiresReconciliation()) {
                 uncertain.add(id);
-                if (slot.isArmor() && Bukkit.getPlayer(id)==p && epoch(id)==session
+                if (slot.isWearable() && Bukkit.getPlayer(id)==p && epoch(id)==session
                         && core.getCharacterManager().generation(id)==life) equipment.unequip(id,slot);
                 suspend(p, "uncertain");
                 core.getCharacterManager().getCached(id).filter(row -> row.generation() == life && epoch(id) == session)
@@ -406,14 +406,14 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         for (var e:equipment.getLoadout(id).slots().entrySet()) {
             var slot=e.getKey();
             var item=e.getValue();
-            if (!slot.isArmor() || !request.startsWith(item.instanceId()+"/")) continue;
+            if (!slot.isWearable() || !request.startsWith(item.instanceId()+"/")) continue;
             if (pending.containsKey(id) || checking.containsKey(id) || writing.containsKey(id)
                     || held.contains(id) || uncertain.contains(id) || core.getResourceManager().isCustodyPending(id))
                 throw new IllegalStateException("Trang bị đang chờ đối soát.");
             var character=current(p,op.generation(),op.epoch());
             var live=PaperAssetResolver.readEquipment(p,DeathDurability.Armor.index(slot),op.epoch(),core.getItemRegistry());
             if (live==null || !live.matchesEquipment(item,op.epoch(),1) || !id.equals(live.owner())
-                    || live.life()!=op.generation()) throw new IllegalStateException("Cần xác minh lại giáp.");
+                    || live.life()!=op.generation()) throw new IllegalStateException("Cần xác minh lại trang bị.");
             var change=new WeaponCustody.Change(op.tx(),action,request,live);
             DeathDurability.ArmorTicket ticket;
             try {
@@ -605,10 +605,15 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         pending.computeIfPresent(id, (u,v) -> v.op().epoch() == session ? null : v);
     }
 
+    private boolean accessoryInFlight(Player p) {
+        var operation = pending.get(p.getUniqueId());
+        return operation != null && operation.armor() != null && operation.armor().slot().isAccessory();
+    }
+
     @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
     public void click(InventoryClickEvent e) {
         if (!(e.getWhoClicked() instanceof Player p)) return;
-        if (changingArmor(p) && (e.getSlotType()==InventoryType.SlotType.ARMOR
+        if (changingArmor(p) && (accessoryInFlight(p) || e.getSlotType()==InventoryType.SlotType.ARMOR
                 || e.isShiftClick() || e.getClick()==ClickType.CREATIVE)) {
             e.setCancelled(true);
             return;
@@ -623,8 +628,8 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
     public void drag(InventoryDragEvent e) {
         if (!(e.getWhoClicked() instanceof Player p)) return;
-        if (changingArmor(p) && e.getRawSlots().stream().anyMatch(i ->
-                e.getView().getSlotType(i)==InventoryType.SlotType.ARMOR)) {
+        if (changingArmor(p) && (accessoryInFlight(p) || e.getRawSlots().stream().anyMatch(i ->
+                e.getView().getSlotType(i)==InventoryType.SlotType.ARMOR))) {
             e.setCancelled(true);
             return;
         }
@@ -664,7 +669,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     private Map<EquipmentSlot,UUID> armorIds(UUID owner) {
         var slots = armorSlots.computeIfAbsent(owner,k -> new EnumMap<>(EquipmentSlot.class));
         equipment.getLoadout(owner).slots().forEach((slot,item) -> {
-            if (slot.isArmor()) slots.put(slot,item.instanceId());
+            if (slot.isWearable()) slots.put(slot,item.instanceId());
         });
         return slots;
     }
@@ -679,7 +684,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 && operation.op().epoch()==session)
             saved.putIfAbsent(operation.armor().slot(),operation.armor().original());
         for (var e : saved.entrySet()) {
-            if (!e.getKey().isArmor()) continue;
+            if (!e.getKey().isWearable()) continue;
             try {
                 var live = PaperAssetResolver.readEquipment(p,DeathDurability.Armor.index(e.getKey()),
                         session,core.getItemRegistry());
@@ -724,7 +729,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     }
 
     static boolean needsCustody(EquipmentLoadout loadout) {
-        return loadout.weapon().isPresent() || loadout.slots().keySet().stream().anyMatch(EquipmentSlot::isArmor);
+        return loadout.weapon().isPresent() || loadout.slots().keySet().stream().anyMatch(EquipmentSlot::isWearable);
     }
 
     private boolean reconcileArmor(Player p,long life,long session,boolean joining) {
@@ -1088,7 +1093,9 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     @EventHandler(priority=EventPriority.MONITOR)
     public void changed(PlayerInventorySlotChangeEvent e) {
         var p = e.getPlayer();
-        if (e.getSlot()>=36 && e.getSlot()<40 && !p.isDead()
+        if ((e.getSlot()>=36 && e.getSlot()<40
+                || e.getSlot()==DeathDurability.Armor.index(EquipmentSlot.RING)
+                || e.getSlot()==DeathDurability.Armor.index(EquipmentSlot.AMULET)) && !p.isDead()
                 && !core.getResourceManager().isCustodyPending(p.getUniqueId())
                 && !armorIds(p.getUniqueId()).isEmpty()) afterInventory(p);
         var b = bound(p);

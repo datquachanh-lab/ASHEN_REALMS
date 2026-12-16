@@ -85,7 +85,7 @@ public final class WeaponTransactions {
     }
 
     private ItemInstance eligible(Connection c, WeaponCustody held, CharacterData cached, EquipmentSlot slot) throws SQLException {
-        ItemInstance item = slot.isArmor() ? ownedEquipment(c,held) : owned(c, held);
+        ItemInstance item = slot.isWearable() ? ownedEquipment(c,held) : owned(c, held);
         new DeathDurability(db,this,items,ledger).requireHistory(c,held,item);
         CharacterData row = characters.findByUuid(c, held.owner()).orElseThrow(() -> new SQLException("Missing character"));
         equipment.validateEquip(row, slot, item);
@@ -98,7 +98,7 @@ public final class WeaponTransactions {
     private ItemInstance check(Connection c, CharacterData data, WeaponCustody held,
                                Supplier<WeaponCustody> live, boolean remove, EquipmentSlot slot) throws SQLException {
         if (held == null || !held.equals(live.get())) throw new SQLException("Lost weapon custody");
-        if (slot.isArmor()) {
+        if (slot.isWearable()) {
             if (remove || held.slot()!=DeathDurability.Armor.index(slot)
                     || !data.getUuid().equals(held.owner()) || data.generation()!=held.life())
                 throw new SQLException("Invalid worn armor");
@@ -121,7 +121,7 @@ public final class WeaponTransactions {
     /** Explicitly register an already worn item. No stack movement, repair or receipt creation. */
     public ItemInstance registerWorn(Connection c, CharacterData data, EquipmentSlot slot, WeaponCustody proof,
                                      Supplier<WeaponCustody> live) throws SQLException {
-        if (slot==null || !slot.isArmor()) throw new SQLException("Armor slot required");
+        if (slot==null || !slot.isWearable()) throw new SQLException("Armor slot required");
         return changeSlot(c,data,proof,live,false,slot);
     }
 

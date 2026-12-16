@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Live armor proof on synthetic SQLite. No Paper or inventory writes. */
 class ArmorDeathOrderTest {
     static java.util.stream.Stream<Arguments> orders() {
-        return Arrays.stream(EquipmentSlot.values()).filter(EquipmentSlot::isArmor)
+        return Arrays.stream(EquipmentSlot.values()).filter(EquipmentSlot::isWearable)
                 .flatMap(slot->java.util.stream.Stream.of(Arguments.of(slot,true),Arguments.of(slot,false)));
     }
     @ParameterizedTest
@@ -38,7 +38,7 @@ class ArmorDeathOrderTest {
             var slots=new EquipmentRepository();
             var weapons=new WeaponTransactions(gear,slots,f.items,f.ledger,f.players,f.db);
             var deaths=new DeathDurability(f.db,weapons,f.items,f.ledger);
-            String name="armor_ashen_"+slot.name().toLowerCase(Locale.ROOT);
+            String name=(slot.isAccessory() ? "acc_ashen_" : "armor_ashen_")+slot.name().toLowerCase(Locale.ROOT);
             var item=ItemInstance.createNew(UUID.randomUUID(),f.u,registry.requireTemplate(name),Rarity.COMMON).issuedFor(1);
             UUID id=item.instanceId();
             var live=new WeaponCustody(f.u,1,session,DeathDurability.Armor.index(slot),id,name,0);

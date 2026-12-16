@@ -1,10 +1,27 @@
 # ASHEN REALMS · Báo cáo tiến độ SCALE-04B
 
-**16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
+**17/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
 ## Mốc dừng Owner · Trước M4
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
+
+## JS · M3 · Nhẫn, dây chuyền và bộ Sentinel 6/6
+
+[Biên nhận, hồ sơ, số dư, hash, kết quả offline](review/scale-04b/js/result.json) · [Công cụ cấp nguyên liệu trên bản sao](review/scale-04b/js/SentinelQA.java). Kết quả này thay giới hạn phụ kiện trong JB, JQ và JR cho bản JS. SQLite V4, Paper 232, client giao thức 769 trên localhost. RELEASE HOLD.
+
+**Cách sử dụng** Đếm từ trái sang phải ở hàng ngay phía trên hotbar. Đặt nhẫn ở ô 8 rồi dùng `/ashen equip ring`. Đặt dây chuyền ở ô 9 rồi dùng `/ashen equip amulet`. Tôi chọn hai ô kho 34 và 35 do Vanilla không có ô trang sức riêng. Chuyển món ra ngoài để tháo. Đặt lại đúng instance đã đăng ký sẽ kích hoạt lại sau đối soát. Vật phẩm khác vẫn có thể dùng hai ô này.
+
+| Mẫu Human Vanguard cấp 1, kiếm T3 | STR | VIT | DEF | CRIT | RES |
+|---|---:|---:|---:|---:|---:|
+| Giáp 4/6 | 30 | 33 | 58 | 5% | 16 |
+| Thêm nhẫn 5/6 | 34 | 33 | 58 | 8% | 16 |
+| Đủ bộ 6/6 | 34 | 47 | 58 | 13% | 21 |
+
+- Lượt cấp tài nguyên dừng trước rèn do kiểm cache ngay sau khi cộng vàng. Xác nhận sau shutdown có 250 vàng và 2 đơn vị mỗi nguyên liệu tầng 04–07. Không cấp lại. Bỏ công cụ QA trên các bản sao tiếp theo. Rèn qua menu hai lần, 120 và 130 vàng, mỗi món một receipt DELIVERED. Không còn số dư fixture.
+- RC-16 đạt trong mẫu giao thức Paper cùng JR. Tháo rồi đặt lại dây chuyền trả đúng hai hàng cuối. Sao chép sau shutdown sạch, khởi động lại cùng JAR. Hồ sơ 6/6 khớp trước thoát, HP 346/700, Weapon Power 23,76. Lò Rèn hiện bảy món và cả ba mốc thưởng. Tám instance vật lý khớp, gồm hai kiếm cũ. Không thêm giao dịch khi đăng ký, chuyển ô hay vào lại.
+- 179/179 tập trung, 1.476/1.476 hồi quy. Bổ sung 8 biến thể về mở phiên, khôi phục revision và thứ tự nâng cấp với hao mòn khi chết. Lượt đầu có hai lỗi kiểm thử do giả định mọi món mặc đều ngoài túi. Giữ kiểm tra giáp, xác minh riêng phụ kiện không được dùng làm vũ khí. Ba ca đổi tên theo lệnh mới.
+- Chưa kiểm giao diện thực bằng client đồ họa, rơi và nhặt lại phụ kiện khi chết trên Paper hay RC-23 đủ T1/T4/T7 trong game. Không kết luận hoàn thành toàn bộ M3.
 
 ## JR · M3 · RC-16 và RC-23 · Đối chiếu thưởng bộ Sentinel
 

@@ -246,11 +246,16 @@ class WeaponTooltipTest {
         assertEquals(4, checked);
     }
 
-    @Test void accessoriesDoNotPromiseAnEquipCommand() {
+    @Test void accessoriesIdentifyPhysicalSlotAndEquipCommand() {
         for (var id : List.of("acc_ashen_ring", "acc_ashen_amulet")) {
             var template = registry.requireTemplate(id);
-            assertTrue(BlacksmithGui.equipmentRestriction(template,null).contains("Chưa hỗ trợ"));
-            assertTrue(BlacksmithGui.equipHint(template.slot()).isEmpty());
+            int column = id.endsWith("ring") ? 8 : 9;
+            String command = "/ashen equip " + (column == 8 ? "ring" : "amulet");
+            assertTrue(BlacksmithGui.equipmentRestriction(template,null).contains("ô " + column));
+            var plain = PlainTextComponentSerializer.plainText();
+            assertTrue(plain.serialize(BlacksmithGui.equipHint(template.slot()).orElseThrow()).endsWith(command));
+            var lore = WeaponTooltip.crafted(template,Rarity.COMMON).lore();
+            assertTrue(lore.stream().map(plain::serialize).anyMatch(l -> l.contains("ô " + column) && l.endsWith(command)));
         }
     }
 

@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Live armor proof on synthetic SQLite. No Paper or inventory writes. */
 class ArmorResumeTest {
     @ParameterizedTest
-    @EnumSource(value=EquipmentSlot.class,names={"HELMET","CHESTPLATE","LEGGINGS","BOOTS"})
+    @EnumSource(value=EquipmentSlot.class,names={"HELMET","CHESTPLATE","LEGGINGS","BOOTS","RING","AMULET"})
     void restartAfterCommitBeforeArmorCas(EquipmentSlot slot,@TempDir Path dir) throws Exception {
         var f=new GenerationIdentityTest();
         f.dir=dir;
@@ -34,7 +34,7 @@ class ArmorResumeTest {
             var slots=new EquipmentRepository();
             var weapons=new WeaponTransactions(gear,slots,f.items,f.ledger,f.players,f.db);
             var deaths=new DeathDurability(f.db,weapons,f.items,f.ledger);
-            String name="armor_ashen_"+slot.name().toLowerCase(Locale.ROOT);
+            String name=(slot.isAccessory() ? "acc_ashen_" : "armor_ashen_")+slot.name().toLowerCase(Locale.ROOT);
             var item=ItemInstance.createNew(UUID.randomUUID(),f.u,registry.requireTemplate(name),Rarity.COMMON).issuedFor(1);
             UUID id=item.instanceId();
             var live=new WeaponCustody(f.u,1,session,DeathDurability.Armor.index(slot),id,name,0);
@@ -45,7 +45,18 @@ class ArmorResumeTest {
                 assertTrue(f.ledger.recordPendingDelivery(c,issued,f.u,"CRAFT_T1",DualMaterialCraftingEngine.craftPayload(recipe,item),recipe));
                 assertTrue(f.ledger.attempt(c,f.ledger.findByTxId(c,issued).orElseThrow(),null,"delivery",false));
                 assertTrue(f.ledger.attempt(c,f.ledger.findByTxId(c,issued).orElseThrow(),"delivery",null,true));
-                slots.equip(c,f.u,slot,id);
+                if (slot.isAccessory()) {
+                    assertEquals(slot==EquipmentSlot.RING ? 34 : 35, live.slot());
+                    var moved = new WeaponCustody(f.u,1,session,9,id,name,0);
+                    assertThrows(SQLException.class,()->weapons.registerWorn(c,data,slot,moved,()->moved));
+                    assertThrows(SQLException.class,()->weapons.registerWorn(c,data,slot,live,()->moved));
+                    assertTrue(slots.findEquippedSlot(c,f.u,slot).isEmpty());
+                }
+                return null;
+            }).join();
+            f.db.forGeneration(f.u,1,c->{
+                assertEquals(item,weapons.registerWorn(c,data,slot,live,()->live));
+                assertEquals(id,slots.findEquippedSlot(c,f.u,slot).orElseThrow());
                 assertFalse(deaths.armorPlan(c,slot,live).advance());
                 f.wallet.credit(c,f.u,stone,rule.stoneCost());
                 f.players.creditGold(c,f.u,rule.goldCost(),1234).orElseThrow();
@@ -69,6 +80,7 @@ class ArmorResumeTest {
                 return null;
             }).join();
             f.restart();
+            var profile=f.row();
             var reloaded=new EquipmentManager(registry);
             reloaded.bindGeneration(f.db::generation);
             var store=new WeaponTransactions(reloaded,slots,f.items,f.ledger,f.players,f.db);
@@ -106,7 +118,14 @@ class ArmorResumeTest {
                 resumed.recheckWornJoin(c,slot,after,epoch,1,plan);
                 assertFalse(resumed.wornJoinPlan(c,slot,after,epoch,1).advance());
                 assertEquals(target,f.items.findById(c,id).orElseThrow());
-                assertFalse(after.matches(target,epoch,1));
+                // matches checks storage and identity, not template category. Accessories use storage 34/35.
+                if (slot.isAccessory()) {
+                    assertTrue(after.matches(target,epoch,1));
+                    assertThrows(IllegalArgumentException.class,()->reloaded.validateEquip(profile,EquipmentSlot.WEAPON,target));
+                    assertNull(store.saved(c,f.u));
+                } else {
+                    assertFalse(after.matches(target,epoch,1));
+                }
                 // Corrupt only the synthetic ledger inside a rolled-back test transaction.
                 c.setAutoCommit(false);
                 try(var q=c.prepareStatement("UPDATE item_tx_ledger SET payload_hash='invalid' WHERE tx_id=?")){
@@ -120,7 +139,6 @@ class ArmorResumeTest {
             }).join();
             assertTrue(resources.isCustodyPending(f.u));
             assertFalse(resources.hasActiveEntry(f.u));
-            var profile=f.row();
             reloaded.equip(profile,slot,target);
             assertTrue(reloaded.getLoadout(f.u).weapon().isEmpty());
             var stats=new com.ashenrealms.rpg.stats.StatManager(null,null,null);

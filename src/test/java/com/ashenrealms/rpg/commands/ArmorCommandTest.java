@@ -5,10 +5,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ArmorCommandTest {
-    @Test void acceptsOnlyArmorSlots() {
+    @Test void acceptsOnlyWearableSlots() {
         for (var slot : EquipmentSlot.values())
-            assertEquals(slot.isArmor() ? slot : null, AshenCommand.armorSlot(slot.name()));
-        assertEquals(EquipmentSlot.HELMET, AshenCommand.armorSlot("helmet"));
-        assertNull(AshenCommand.armorSlot("unknown"));
+            assertEquals(slot.isArmor() || slot.isAccessory() ? slot : null, AshenCommand.wearableSlot(slot.name()));
+        assertEquals(EquipmentSlot.HELMET, AshenCommand.wearableSlot("helmet"));
+        assertNull(AshenCommand.wearableSlot("unknown"));
     }
 }

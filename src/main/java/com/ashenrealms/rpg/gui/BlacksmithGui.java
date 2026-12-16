@@ -304,7 +304,7 @@ public final class BlacksmithGui {
 
     static String equipmentRestriction(ItemTemplate template, PlayerClass role) {
         if (template == null) return "Chưa xác minh lớp sử dụng.";
-        if (template.slot().isAccessory()) return "Chưa hỗ trợ lệnh trang bị phụ kiện.";
+        if (template.slot().isAccessory()) return WeaponTooltip.accessoryPosition(template.slot());
         if (template.category() == EquipmentCategory.UNIVERSAL) return "Mọi lớp đều dùng được.";
         String names = template.allowedClasses().stream().sorted()
                 .map(id -> PlayerClass.fromId(id).map(PlayerClass::getDisplayName).orElse(id))
@@ -761,9 +761,7 @@ public final class BlacksmithGui {
             var rarity = Rarity.fromKey(extractJsonField(json,"rarity"));
             if (scoped && rarity.isEmpty()) return DeliveryResult.UNKNOWN;
             var grade = rarity.orElse(Rarity.COMMON);
-            var label = template.slot().isWeapon() || template.slot().isArmor()
-                    ? WeaponTooltip.crafted(template, grade)
-                    : EquipmentLabel.of(template,Tier.T1,grade);
+            var label = WeaponTooltip.crafted(template, grade);
             meta.displayName(label.name());
             meta.lore(label.lore());
             // Keep the material's default item model for viewers without the optional pack.
@@ -1285,10 +1283,9 @@ public final class BlacksmithGui {
             case LEGGINGS -> "Mặc quần giáp";
             case BOOTS -> "Mang giày";
             case WEAPON -> "Cầm vũ khí";
-            default -> null;
+            case RING, AMULET -> "Đặt " + WeaponTooltip.accessoryPosition(slot);
         };
-        if (step == null) return Optional.empty();
-        String command = slot.isArmor() ? "/ashen equip " + slot.name().toLowerCase(java.util.Locale.ROOT) : "/ashen equip";
+        String command = slot.isWearable() ? "/ashen equip " + slot.name().toLowerCase(java.util.Locale.ROOT) : "/ashen equip";
         return Optional.of(Component.text(step + " rồi nhập ", NamedTextColor.GRAY)
                 .append(Component.text(command, NamedTextColor.GOLD)
                         .clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand(command))
@@ -1302,6 +1299,8 @@ public final class BlacksmithGui {
                 "Áo • /ashen equip chestplate",
                 "Quần • /ashen equip leggings",
                 "Giày • /ashen equip boots",
+                WeaponTooltip.accessoryPosition(EquipmentSlot.RING) + " • /ashen equip ring",
+                WeaponTooltip.accessoryPosition(EquipmentSlot.AMULET) + " • /ashen equip amulet",
                 "Cầm vũ khí • /ashen equip");
         return rune ? List.of("Chọn trang bị ở trên.", "Chọn rune nếu còn ô trống.")
                 : List.of("Chọn trang bị ở trên.");
@@ -1354,7 +1353,7 @@ public final class BlacksmithGui {
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
                             selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))
-                    .lore(tpl != null && !tpl.slot().isAccessory() ? forgeLore(tpl, item, itemRegistry, state.activeTab(), selected, enhancementConfig) : List.of(
+                    .lore(tpl != null ? forgeLore(tpl, item, itemRegistry, state.activeTab(), selected, enhancementConfig) : List.of(
                             Component.text("Slot: " + entry.getKey().name(), NamedTextColor.GRAY),
                             Component.text("Độ bền: " + item.durability().current() + "/" + item.durability().max(), NamedTextColor.WHITE),
                             Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"

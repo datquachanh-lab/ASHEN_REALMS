@@ -9,14 +9,10 @@ import com.ashenrealms.rpg.crafting.TransactionCoordinator;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ForgeEquipHintTest {
-    @Test void suggestionNeverExecutesOrOffersAccessories() {
+    @Test void suggestionNeverExecutesForAnyOfSevenSlots() {
         var guide = BlacksmithGui.selectionHint(true, false);
         for (var slot : EquipmentSlot.values()) {
             var hint = BlacksmithGui.equipHint(slot);
-            if (slot.isAccessory()) {
-                assertTrue(hint.isEmpty());
-                continue;
-            }
             var text = hint.orElseThrow();
             var button = text.children().getFirst();
             var command = PlainTextComponentSerializer.plainText().serialize(button);

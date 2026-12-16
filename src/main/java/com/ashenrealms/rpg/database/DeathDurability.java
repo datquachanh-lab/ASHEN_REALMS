@@ -44,7 +44,7 @@ public final class DeathDurability {
 
     public record Armor(EquipmentSlot slot, WeaponCustody proof, int durability) {
         public Armor {
-            if (!slot.isArmor() || proof.id()==null || proof.template()==null || proof.template().isBlank()
+            if (!slot.isWearable() || proof.id()==null || proof.template()==null || proof.template().isBlank()
                     || proof.slot()!=index(slot) || proof.revision()<0 || durability<0)
                 throw new IllegalArgumentException("Invalid armor evidence");
         }
@@ -54,7 +54,11 @@ public final class DeathDurability {
                 case CHESTPLATE -> 38;
                 case LEGGINGS -> 37;
                 case BOOTS -> 36;
-                default -> throw new IllegalArgumentException("Not armor");
+                // Last two cells of the bottom storage row above the hotbar.
+                // Never reserve them or move a stack here to grant a bonus.
+                case RING -> 34;
+                case AMULET -> 35;
+                default -> throw new IllegalArgumentException("Not wearable");
             };
         }
     }
@@ -318,7 +322,7 @@ public final class DeathDurability {
     }
 
     private ItemInstance armorRow(Connection c, EquipmentSlot slot, WeaponCustody proof) throws SQLException {
-        check(slot.isArmor() && (proof.slot()==Armor.index(slot) || proof.slot()>=7 && proof.slot()<36)
+        check(slot.isWearable() && (proof.slot()==Armor.index(slot) || proof.slot()>=7 && proof.slot()<36)
                 && weapons.registry().requireTemplate(proof.template()).slot()==slot
                 && new EquipmentRepository().findEquippedSlot(c,proof.owner(),slot).filter(proof.id()::equals).isPresent(),
                 "Armor slot changed");
@@ -343,7 +347,7 @@ public final class DeathDurability {
 
     public ArmorTicket captureArmor(Connection c, EquipmentSlot slot, WeaponCustody.Change change,
                                     WeaponCustody live, long epoch, int copies) throws SQLException {
-        check(slot!=null && slot.isArmor() && live!=null && live.slot()==Armor.index(slot)
+        check(slot!=null && slot.isWearable() && live!=null && live.slot()==Armor.index(slot)
                 && change!=null && live.equals(change.before()) && change.tx()!=null
                 && change.action()!=null && change.validRequest() && live.revision()>=0
                 && live.revision()<Integer.MAX_VALUE && copies==1 && live.epoch()==epoch,
@@ -391,7 +395,7 @@ public final class DeathDurability {
 
     /** Only admission of an already worn piece may bridge a standalone committed upgrade. */
     public Plan wornJoinPlan(Connection c,EquipmentSlot slot,WeaponCustody live,long epoch,int copies) throws SQLException {
-        check(slot!=null && slot.isArmor() && live!=null && live.slot()==Armor.index(slot)
+        check(slot!=null && slot.isWearable() && live!=null && live.slot()==Armor.index(slot)
                 && copies==1 && epoch>0 && epoch==live.epoch() && live.revision()>=0,
                 "Unverified worn armor admission");
         return armorPlan(c,slot,live,true);
@@ -716,7 +720,7 @@ public final class DeathDurability {
             check(change.provesTransition(last,item), "Invalid standalone transition");
         } else {
             // The canonical replay above pins the exact instance, request, result and revision.
-            check(wornSlot.isArmor() && live.slot()==Armor.index(wornSlot)
+            check(wornSlot.isWearable() && live.slot()==Armor.index(wornSlot)
                     && weapons.registry().requireTemplate(item.templateId()).slot()==wornSlot
                     && change.validRequest() && live.revision()>=0 && (long)live.revision()+1==item.revision()
                     && at(live,item.revision()).matchesEquipment(item,live.epoch(),1),

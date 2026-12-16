@@ -40,7 +40,7 @@ public record EquipmentLabel(Component name, List<Component> lore) {
     }
 
     static boolean matchesArmor(ItemTemplate template, ItemInstance item, WeaponCustody live, long epoch) {
-        return template.slot().isArmor() && live.matchesEquipment(item,epoch,1)
+        return template.slot().isWearable() && live.matchesEquipment(item,epoch,1)
                 && template.templateId().equals(item.templateId())
                 && (live.slot()<36 || live.slot()==com.ashenrealms.rpg.database.DeathDurability.Armor.index(template.slot()));
     }

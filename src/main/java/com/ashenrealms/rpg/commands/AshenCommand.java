@@ -42,9 +42,9 @@ import java.util.logging.Level;
  * Handles {@code /ashen} subcommands: {@code profile}, {@code race}, {@code class}, and {@code admin}.
  */
 public final class AshenCommand implements CommandExecutor, TabCompleter {
-    static com.ashenrealms.rpg.items.EquipmentSlot armorSlot(String value) {
+    static com.ashenrealms.rpg.items.EquipmentSlot wearableSlot(String value) {
         for (var slot : com.ashenrealms.rpg.items.EquipmentSlot.values())
-            if (slot.isArmor() && slot.name().equalsIgnoreCase(value)) return slot;
+            if (slot.isWearable() && slot.name().equalsIgnoreCase(value)) return slot;
         return null;
     }
 
@@ -143,10 +143,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 boolean remove = sub.equals("unequip");
                 if (!(sender instanceof Player p) || !sender.hasPermission(PERM_PROFILE)) {
                     sender.sendMessage(MessageUtils.warn("Cần quyền truy cập hồ sơ nhân vật."));
-                } else if (!remove && args.length==2 && armorSlot(args[1])!=null) {
-                    plugin.getWeapons().command(p,false,armorSlot(args[1]));
+                } else if (!remove && args.length==2 && wearableSlot(args[1])!=null) {
+                    plugin.getWeapons().command(p,false,wearableSlot(args[1]));
                 } else if (remove ? args.length != 2 || !args[1].equalsIgnoreCase("weapon") : args.length != 1) {
-                    sender.sendMessage(MessageUtils.info("/ashen equip [helmet|chestplate|leggings|boots] | /ashen unequip weapon"));
+                    sender.sendMessage(MessageUtils.info("/ashen equip [helmet|chestplate|leggings|boots|ring|amulet] | /ashen unequip weapon"));
                 } else {
                     plugin.getWeapons().command(p, remove);
                 }
@@ -692,7 +692,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         if (args.length == 2 && args[0].equalsIgnoreCase("profile") && sender.hasPermission(PERM_PROFILE))
             return filterPrefix(List.of("gui"), args[1]);
         if (args.length == 2 && args[0].equalsIgnoreCase("equip") && sender.hasPermission(PERM_PROFILE))
-            return filterPrefix(List.of("helmet","chestplate","leggings","boots"), args[1]);
+            return filterPrefix(List.of("helmet","chestplate","leggings","boots","ring","amulet"), args[1]);
         if (args.length == 2 && args[0].equalsIgnoreCase("unequip"))
             return filterPrefix(List.of("weapon"), args[1]);
 

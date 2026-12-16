@@ -141,9 +141,18 @@ public final class WeaponTooltip {
         };
     }
 
+    static String accessoryPosition(EquipmentSlot slot) {
+        return switch (slot) {
+            case RING -> "Nhẫn ở ô 8 hàng ngay trên hotbar";
+            case AMULET -> "Dây chuyền ở ô 9 hàng ngay trên hotbar";
+            default -> throw new IllegalArgumentException("Not an accessory");
+        };
+    }
+
     private static Component instruction(EquipmentSlot slot) {
         if (slot.isWeapon()) return FOOT;
-        if (slot.isAccessory()) throw new IllegalArgumentException("Accessory has no Paper equip command");
+        if (slot.isAccessory()) return line(accessoryPosition(slot) + " • /ashen equip "
+                + slot.name().toLowerCase(Locale.ROOT), NamedTextColor.GRAY);
         return line("Mặc rồi dùng /ashen equip " + slot.name().toLowerCase(Locale.ROOT), NamedTextColor.GRAY);
     }
 
