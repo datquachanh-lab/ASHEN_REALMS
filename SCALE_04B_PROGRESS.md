@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## JY · M3 · RC-20 và RC-21 · Túi đầy, giao sau đăng nhập và lưu lại
+
+[Bằng chứng ba phiên](review/scale-04b/jy/result.json) · [BagQA chỉ trong phiên rèn](review/scale-04b/jy/BagQA.java). Paper 232, giao thức 769, cùng JAR JS. Ba lần shutdown sạch. Không dùng lệnh giao búa, không sửa SQLite, không rèn lại.
+
+1. Đã cấp 180 vàng và nguyên liệu tầng 2/4 với số lượng 4/2 qua Core trên bản sao. Lấp 25 ô trống bằng đá. Cả 36 ô đều có đồ. Một lần rèn tạo giao dịch 76cd2884-d6d0-4bf6-94ac-4ec10ef89651, COMMITTED_PENDING_DELIVERY. Còn 0 vàng, 0/0 nguyên liệu. Tám instance cũ vẫn nguyên, chưa có búa trong playerdata.
+2. Sau restart chỉ AshenRPG, lần đầu quan sát menu có đúng một búa tại ô 1, sáu biểu tượng kỹ năng và đủ 25 đá. Dọn đúng một đá bằng console. Búa chuyển sang ô 8 và thanh kỹ năng phục hồi đủ bảy ô. Khi thoát, cùng giao dịch đã DELIVERED, không có reservation treo.
+3. Sau restart tiếp, một búa T1 tại ô 8, revision 0, 150/150. Cả chín instance khớp giữa hai lần lưu cuối, hai kiếm cũ còn nguyên. Ledger, vật liệu, số dư không đổi. Đạt trong mẫu restart sạch, chưa đo cửa sổ crash giữa giao và ACK, chưa xác nhận giao diện bằng mắt. RELEASE HOLD.
+
 ## JX và JW · M3 · RC-09, RC-10, RC-13 và RC-18
 
 Hai bản sao độc lập từ JV, cùng JAR JS, chỉ AshenRPG. Các phép đo dùng giao thức 769 trên Paper 232. Không cộng gộp số dư hai nhánh.
