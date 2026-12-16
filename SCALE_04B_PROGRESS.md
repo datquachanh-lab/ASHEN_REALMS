@@ -6,6 +6,17 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KS · M3 · Nguồn nguyên liệu, đá nâng cấp và phiên kiểm Foundry
+
+[Sổ tay bảy tầng](design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/floor_crafting/README.md) · [Bảng tính HTML dùng offline](design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/floor_crafting/index.html) · [Đối chiếu sau shutdown](review/scale-04b/ks/result.json)
+
+- **Thiết kế M3** gồm 14 nguyên liệu thô, 2 nguồn quái thường mỗi tầng, tinh anh, Boss và lượt nhận đá riêng. Đề xuất tầng 7 rơi đá T6 cho bước T6 → T7. Chờ duyệt tỷ lệ, tên quái và cách cấp vào ví. Chưa triển khai loot M4 hoặc thay đổi cân bằng.
+- **Offline** đã kiểm phép tính 7 tầng × 18 công thức, gồm bốn trạng thái số dư cho mỗi cặp. Chưa kiểm hiển thị HTML trên trình duyệt.
+- **Paper 1.21.4 · localhost · PARTIAL**. Một client vào bản sao KP ở cổng 25719. Server trả HTTP 200 cho pack Foundry, byte cache khớp ZIP. Client ghi nhận nạp lại tài nguyên. Computer Use ngắt kết nối. Owner hoãn kiểm giao diện. Chưa có F2 hoặc xác nhận hiển thị túi, mẫu rèn và Ghép đá T6. RC-19B vẫn mở.
+- **Sau dừng sạch** mã 0, SQLite quick_check đạt. So từng hàng bảy bảng trong result.json với nguồn KP, gồm 9 instance và 74 dòng giao dịch. Chín stack đơn trong playerdata giữ đúng ID, ô, tier, độ bền, revision, material và model. PDC khớp owner, generation 1, template và revision trong DB. Không phát sinh giao dịch. SHA-256 log, DB và playerdata được lưu riêng. Chưa xác nhận đóng cửa sổ client.
+
+**Mốc dừng trước M4 · RELEASE HOLD.**
+
 ## KR · M3 · Nguyên liệu và đá trong Lò Rèn
 
 [Ảnh duyệt](ui/royal/smith_supplies.png) · [Hướng dẫn](review/scale-04b/kr/README.md) · [Đối chiếu JAR và pack](review/scale-04b/kr/archive.json) · [Kiểm thử](review/scale-04b/kr/tests.json)
