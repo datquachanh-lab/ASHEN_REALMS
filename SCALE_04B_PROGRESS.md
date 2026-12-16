@@ -2,6 +2,13 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IQ · Hồ sơ và Lò Rèn trên Minecraft 1.21.4 · PARTIAL
+
+- [Paper cô lập](review/scale-04b/iq/result.json) kiểm tra Core IP với plugin Panel. Cả hai chế độ giữ 5 lệnh hướng dẫn và 18 công thức. Ô 88 ẩn tooltip khi dùng bảng trang trí và khôi phục sau đó. Phép đo dùng container thử, không đăng nhập. Yggdrasil không truy cập được trong môi trường offline.
+- [Client thật](review/scale-04b/iq/client/result.json) trên localhost, 960×600. [Hồ sơ](review/scale-04b/iq/client/before.png) và [Lò Rèn](review/scale-04b/iq/client/smith.png) không hiện lưới túi hoặc trang sách. Trỏ vùng ô 8 không bật tooltip mũ. [Công thức](review/scale-04b/iq/client/recipe.png) vẫn hiện giá và nguyên liệu. HUD phía sau còn mờ, hướng dẫn di chuyển Vanilla che một phần góc phải.
+- [Đội mũ](review/scale-04b/iq/client/helmet.png) rồi dùng `/ashen equip helmet`. [Kết quả](review/scale-04b/iq/client/after.png) DEF 10 → 15, VIT 10 → 13, HP 238/238 → 238/266, Poise 59/59 → 59/65. SQLite giữ nguyên instance, đời 1, revision 0 và 120/120. Playerdata có một ID tương ứng, ô 7 → 103 theo NBT. Không rèn hoặc cấp lại.
+- Client thoát lỗi glfw.dll+0x101ab ở menu sau Disconnect. Paper dừng mã 0. Kết nối lại, kiểm cộng trùng sau đăng nhập và tháo mũ NOT_RUN. Chưa kiểm giao dịch mới hoặc gợi ý sau giao chậm trên client. RELEASE HOLD.
+
 ## IP · Gợi ý sau giao chậm
 
 **[24/24 tập trung, 1.411/1.411 hồi quy](review/scale-04b/ip.json) · Paper và client IP NOT_RUN · RELEASE HOLD**

@@ -2,6 +2,8 @@
 
 > [IJ · Hồ sơ tên dài](SCALE_04B_PROGRESS.md) · [Ảnh offline](review/scale-04b/ij-name.png) · [Compact](ui/royal/README.md) · RELEASE HOLD
 
+> [IQ · Hồ sơ, Lò Rèn và mũ T1 trên Minecraft](SCALE_04B_PROGRESS.md) · [Ảnh và bằng chứng](review/scale-04b/iq/client/) · PARTIAL · RELEASE HOLD
+
 > [II · Kiểm tra 90 ô trên Paper](SCALE_04B_PROGRESS.md) · [Bằng chứng](review/scale-04b/ii/result.json) · Client NOT_RUN · RELEASE HOLD
 
 > [IH · Mũ Sentinel và tooltip](SCALE_04B_PROGRESS.md) · [Plugin thử riêng](ui/royal/panel-view/) · Client PARTIAL · RELEASE HOLD

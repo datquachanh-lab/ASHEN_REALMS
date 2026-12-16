@@ -1,0 +1,76 @@
+{
+  "sha256": {
+    "AshenPanelView.jar": "07434A53013DE9327C6851741606CDCD779CF91F6CD723D95B058F20EDFDD60A",
+    "AshenRPG.jar": "7345C0249C1E830483A8B50FA05E0AA7088594EBE3FEB6DBB59938325E4A2B2E",
+    "latest.log": "EE751A138768B9B5F840600C278991E1B1465540BB11083B5396670AA69755C0",
+    "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b.dat": "8DCC454244E177363B3EC1F41B29FEF16A1E706A3EBE226AB9D6117A2A3CBC92",
+    "ashen_realms.db": "D42F67D3F85B71EAD9F6C40A1F5AF59AF32269655CD8F4866DA2F1DE9C077BC4",
+    "AshenRoyalCompact.zip": "CB51DE561A91254AFB129B601A3B88E585650483966AE9D275164598CE3319F6",
+    "after.png": "70B219A3A02FD873D6D5B50AA53C8CBB3CE176469617907DAF642298F20AC30F",
+    "before.png": "1BE1F60FC15AAC20F7013194D9D840C2F07F2080F23312B70AFE73F12C82EF4B",
+    "helmet.png": "3705C03C9ABC9AFD847A5915ABDF333032DEA1A47039ECCDE83A960D89E090E9",
+    "recipe.png": "1ECEBF4A19EEB66001942878CB1B2B5E26B8B099A0F4F3BF6FBF17A3E903E815",
+    "smith.png": "633D38D0A4E8A662968EBDC91DBC2576F38DCE0A6CE0AE4D5DDA648BD470B9A9"
+  },
+  "before": [
+    [
+      [
+        "ec4a0d69-4628-3455-9cc7-d58fe645c31c",
+        "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b",
+        "armor_ashen_helmet",
+        "COMMON",
+        0,
+        0,
+        0,
+        "[]",
+        1,
+        120,
+        120,
+        0,
+        1
+      ]
+    ],
+    []
+  ],
+  "after": [
+    [
+      [
+        "ec4a0d69-4628-3455-9cc7-d58fe645c31c",
+        "cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b",
+        "armor_ashen_helmet",
+        "COMMON",
+        0,
+        0,
+        0,
+        "[]",
+        1,
+        120,
+        120,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        "HELMET",
+        "ec4a0d69-4628-3455-9cc7-d58fe645c31c"
+      ]
+    ]
+  ],
+  "nbt_slots": [
+    7,
+    103
+  ],
+  "instance_occurrences_per_save": 1,
+  "server_exit": 0,
+  "client": "glfw.dll+0x101ab after disconnect, reconnect and removal NOT_RUN",
+  "lines": [
+    "[20:54:00] [Server thread/INFO]: QARanger issued server command: /ashen profile gui",
+    "[20:54:08] [Server thread/INFO]: QARanger issued server command: /ashen blacksmith",
+    "[20:54:54] [Server thread/INFO]: QARanger issued server command: /ashen equip helmet",
+    "[20:54:54] [Server thread/INFO]: [AshenRPG] [Weapon] armor equip owner=cd7ef48f-5ce2-3d2a-ac2a-8f64e2f3c29b generation=1 epoch=1 STR=10.0 VIT=13.0 bridge=UNEQUIPPED/10.0 active=null",
+    "[20:55:01] [Server thread/INFO]: QARanger issued server command: /ashen profile gui",
+    "[20:55:15] [Server thread/INFO]: QARanger left the game",
+    "[20:55:45] [Server thread/INFO]: Stopping server"
+  ]
+}
