@@ -10,6 +10,16 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## HG–HH · Phân biệt sáu ô kỹ năng khi không cài pack
+
+**16/12/2026 · [Trước](review/scale-04b/hf-seraphim.png) · [Sau](review/scale-04b/hh-ready.png) · [Đang hồi](review/scale-04b/hh-cast.png) · [Hết hồi](review/scale-04b/hh-recovered.png)**
+
+- `PaperHotbar.create` đặt item model Vanilla riêng cho ô 2–7 và thêm số ô vào tên. Giữ nguyên vật phẩm nền, PDC, quy tắc xác thực, nhóm hồi chiêu, ô 1 và vật phẩm thật. Kỹ năng lạ dùng lại hình tinh thể. Không thay đổi cân bằng, schema hoặc pack.
+- [HG ngoại tuyến](review/scale-04b/hg.json) đạt 96/96 tập trung, 1.329/1.329 hồi quy, không bỏ qua ca nào. Đối chiếu 27 đường dẫn định nghĩa, model và chữ ký PNG trong cache 1.21.4. Kiểm tra mỗi tổ hợp trong 28 tổ hợp có sáu biểu tượng khác nhau.
+- [HH trên Paper](review/scale-04b/hh.json) đối chiếu 466 lớp Java. GateQA gọi trực tiếp bộ tạo ItemStack và kiểm tra nhận dạng trên 31 mẫu tách khỏi túi người chơi. Bốn đòn thường không gán model mới. 27 kỹ năng còn lại khớp model, tên, số ô và nhóm hồi chiêu.
+- **Một nhân vật thật trong sandbox.** GateQA mô phỏng chọn tộc, giới tính và lớp. Client từ cache thực hiện bài tập rồi chọn ô 6 và bấm K, phím dùng vật phẩm trong cấu hình thử. Bảy ô khớp chủ và mã kỹ năng. Với Celestial Blessing, MP từ 90 xuống 75, khiên +19 và ảnh F2 ghi còn 29,7 giây hồi. Sau đó lớp phủ hồi chiêu biến mất. Khi thoát, SQLite lưu 75 MP, không lưu biểu tượng tạm trong túi. Dữ liệu cũ nguyên trạng, client và Paper thoát mã 0.
+- **Giới hạn.** Chưa kiểm trực quan mọi tổ hợp hoặc thi triển cả 27 kỹ năng trên bản này. Biểu tượng Vanilla chưa phải mỹ thuật cuối. RELEASE HOLD.
+
 ## HF · Kiểm tra menu và thanh kỹ năng trên Paper
 
 **16/12/2026 · PASS trong phạm vi nội dung.** Đóng gói từ 396 đầu vào HE. So sánh 466 lớp trong JAR với lớp đã kiểm thử. [Bằng chứng và mã băm](review/scale-04b/hf.json).

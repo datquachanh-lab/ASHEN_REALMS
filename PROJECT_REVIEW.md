@@ -1,5 +1,6 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [HG–HH · 27 biểu tượng kỹ năng Vanilla](SCALE_04B_PROGRESS.md) · 1.329/1.329 ngoại tuyến · [Seraphim Ranger trong Minecraft](review/scale-04b/hh-ready.png) · RELEASE HOLD
 > [HF · Menu trên Paper và thanh kỹ năng Seraphim Ranger](SCALE_04B_PROGRESS.md) · 56 mô tả ItemStack · 1 nhân vật thật trong sandbox · RELEASE HOLD
 > [HE · Thanh kỹ năng theo tộc và lớp](SCALE_04B_PROGRESS.md) · 28 tổ hợp đối chiếu ngoại tuyến · 1.326/1.326 kiểm thử · RELEASE HOLD
 > [HC–HD · Xem giá rèn trước khi chọn lớp](SCALE_04B_PROGRESS.md) · 1.297/1.297 ngoại tuyến · Đã kiểm tra 4 lớp và quyền Thợ Rèn trên Paper · RELEASE HOLD
