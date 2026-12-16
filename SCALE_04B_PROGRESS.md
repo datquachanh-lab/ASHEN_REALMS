@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IP · Gợi ý sau giao chậm
+
+**[24/24 tập trung, 1.411/1.411 hồi quy](review/scale-04b/ip.json) · Paper và client IP NOT_RUN · RELEASE HOLD**
+
+Khi mở Lò Rèn hoặc đăng nhập, nhánh đối soát chỉ gợi ý cho mẫu T1 có callback xác minh vật phẩm và mã giao dịch nằm trong danh sách đã xác nhận của cùng lượt. Kiểm chủ, đời, mã giữ giao, toàn vẹn payload và phiên hiện tại. Gộp gợi ý trùng mẫu. Người chơi vẫn tự mặc hoặc cầm và gửi lệnh. Không đổi cơ chế giao, số dư, xác suất hoặc schema. Giữ nguyên future mà luồng đăng nhập chờ.
+
+Ba kiểm tra mới dùng dữ liệu giả lập để kiểm bộ lọc. Chưa xác minh thứ tự hiện tin nhắn khi đăng nhập, click trong chat hoặc giao thật lúc túi đầy. Nếu đợt đối soát kết thúc bằng lỗi, không hiển thị gợi ý của đợt đó. Không gửi lại hoặc cấp đồ để bù. JAR offline khớp 480 lớp. Không dùng kết quả IJ thay bằng chứng IP.
+
 ## IO · Gợi ý trang bị sau rèn
 
 **[22/22 tập trung, 1.408/1.408 hồi quy](review/scale-04b/io.json) · Paper và client IO NOT_RUN · RELEASE HOLD**

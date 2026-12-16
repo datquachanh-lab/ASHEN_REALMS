@@ -618,12 +618,49 @@ public final class BlacksmithGui {
         if (player == null || !player.isOnline()) {
             return java.util.concurrent.CompletableFuture.completedFuture(java.util.List.of());
         }
-        long epoch=characterManager.sessions().currentEpoch(player.getUniqueId());
-        return coordinator.reconcilePendingDeliveries(
-                player.getUniqueId(),
+        UUID id=player.getUniqueId();
+        long epoch=characterManager.sessions().currentEpoch(id);
+        long life=characterManager.generation(id);
+        // The delivery callback and its acknowledgement are separate. Observe the completed
+        // batch without making notification success part of admission or delivery.
+        List<ItemTransactionLedger.TxRecord> verified = new ArrayList<>();
+        var batch = coordinator.reconcilePendingDeliveries(
+                id,
                 instanceId -> hasInstanceInInventory(player, instanceId.toString()),
-                (owner, record) -> deliverCraftedItem(player, record, epoch)
+                (owner, record) -> {
+                    boolean given=deliverCraftedItem(player, record, epoch);
+                    if (given) verified.add(record);
+                    return given;
+                }
         );
+        batch.thenAccept(ids -> {
+            if (verified.isEmpty() || ids.isEmpty() || !plugin.isEnabled()) return;
+            var templates=confirmedCrafts(id,life,verified,ids);
+            if (templates.isEmpty()) return;
+            plugin.getServer().getScheduler().runTask(plugin, () -> {
+                if (!plugin.isEnabled() || !player.isOnline() || Bukkit.getPlayer(id)!=player
+                        || !characterManager.sessions().isCurrent(id,epoch)
+                        || characterManager.generation(id)!=life
+                        || !player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)) return;
+                for (String key : templates) itemRegistry.findTemplate(key).ifPresent(template ->
+                        equipHint(template.slot()).ifPresent(hint -> player.sendMessage(
+                                Component.text("Thợ Rèn • " + template.displayName() + " [T1] ", GOLD_ACCENT)
+                                        .append(hint))));
+            });
+        });
+        return batch;
+    }
+
+    static List<String> confirmedCrafts(UUID owner, long life, List<ItemTransactionLedger.TxRecord> verified,
+                                        List<UUID> acknowledged) {
+        if (life <= 0) return List.of();
+        var ids=Set.copyOf(acknowledged);
+        return verified.stream().filter(tx -> ids.contains(tx.txId()) && owner.equals(tx.ownerUuid())
+                && tx.generation()==life && tx.attempt()!=null && !tx.attempt().isBlank()
+                && tx.state()==ItemTransactionLedger.TxState.COMMITTED_PENDING_DELIVERY
+                && DualMaterialCraftingEngine.ACTION_CRAFT_T1.equals(tx.action()) && tx.intact())
+                .map(tx -> extractJsonField(tx.payloadJson(),"templateId"))
+                .filter(Objects::nonNull).distinct().toList();
     }
 
     private boolean deliverCraftedItem(Player player, ItemTransactionLedger.TxRecord record,long epoch) {
