@@ -285,4 +285,37 @@ class WeaponTooltipTest {
         gear.bindWeaponGate((candidate,session)->false);
         assertTrue(WeaponTooltip.profile(gear,owner,1,2,live).isEmpty());
     }
+
+    private List<String> preview(ItemInstance item, BlacksmithGui.Tab tab, boolean selected) throws Exception {
+        var config = CraftingConfigLoader.loadEnhancement(dir.resolve("enhancement.yml"));
+        return BlacksmithGui.forgeLore(registry.requireTemplate(item.templateId()), item, registry, tab,
+                selected, config).stream().map(PlainTextComponentSerializer.plainText()::serialize).toList();
+    }
+
+    @Test void repairHoverQuotesActualMissingPointsAndKeepsBrokenWarning() throws Exception {
+        var t = registry.requireTemplate("armor_ashen_boots");
+        var boots = ItemInstance.createNew(UUID.randomUUID(), owner, t, Rarity.COMMON).issuedFor(1);
+        var repair = BlacksmithGui.Tab.REPAIR;
+        var broken = preview(boots.withDurability(new DurabilityState(0,110)), repair, true);
+        assertTrue(broken.contains("Đã hỏng • Cần sửa tại Lò Rèn"));
+        assertTrue(broken.contains("Chi phí sửa: 230 vàng"));
+        assertEquals("Đang chọn", broken.getLast());
+        var worn = preview(boots.withDurability(new DurabilityState(90,110)), repair, false);
+        assertTrue(worn.contains("Chi phí sửa: 50 vàng"));
+        assertEquals("Nhấn để chọn", worn.getLast());
+        var full = preview(boots, repair, true);
+        assertEquals("Độ bền đã đầy.", full.getLast());
+        assertFalse(full.stream().anyMatch(s -> s.contains("vàng") || s.contains("/ashen equip")));
+        assertTrue(text(WeaponTooltip.of(t, boots)).getLast().contains("/ashen equip boots"));
+    }
+
+    @Test void forgeCardsDoNotAskToEquipTheRegisteredWeapon() throws Exception {
+        for (var tab : List.of(BlacksmithGui.Tab.STAT_PREVIEW, BlacksmithGui.Tab.TIER_UPGRADE,
+                BlacksmithGui.Tab.RUNE_INFUSION)) {
+            var menu = preview(fresh, tab, false);
+            assertEquals("Nhấn để chọn", menu.getLast());
+            assertEquals(text(WeaponTooltip.of(sword, fresh)).subList(0,menu.size()-1), menu.subList(0,menu.size()-1));
+            assertEquals("Đang chọn", preview(fresh, tab, true).getLast());
+        }
+    }
 }

@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JN · M3 · Giá sửa ngay trên thẻ trang bị trong Lò Rèn
+
+[Kiểm thử và nội dung menu](review/scale-04b/jn.json) · Đạt 153/153 tập trung, 1.465/1.465 hồi quy, giữ 1.463 ca cũ. Khớp 485 lớp với JAR. Thẻ vũ khí và giáp trong Lò Rèn hiện trạng thái chọn thay cho lệnh mặc lại. Giữ nguyên cảnh báo đồ hỏng và hướng dẫn trên vật phẩm thật. Giá lấy từ cấu hình hiện hành.
+
+Bản sao m22_cc04, chỉ AshenRPG, Paper 232 localhost, không pack. Cả năm thẻ có giá. Chọn giày ô 14, thẻ và nút sửa đều báo 50 vàng cho 90/110, chỉ giày đổi sang “Đang chọn”. Không bấm trả tiền. Đối chiếu sau thoát, không có giao dịch mới, sáu PDC khớp SQLite và vị trí giữ nguyên. Không chấm hiển thị trực quan từ dữ liệu giao thức. JM kiểm nhánh trả tiền trên JAR trước. RELEASE HOLD.
+
 ## JM · M3 · RC-07 sửa giày hỏng và đăng nhập lại
 
 [Biên nhận và đối soát](review/scale-04b/jm/result.json) · PASS trong mẫu Paper 232, giao thức 769 không có đồ họa. [Công cụ QA](review/scale-04b/jm/RepairQA.java) trên bản sao m22_cc04 tạo chín lần chết bằng API Paper với keepInventory, tự hồi sinh và kiểm từng bước xuống 0/110. 45 biên nhận hao mòn từng món khớp 9 lần chết. Chỉ cấp 230 vàng một lần qua CharacterManager.creditGoldAsync cho A đời 1. Cấu hình hiện hành dùng 10 + 110 × 2, chưa phê duyệt cân bằng kinh tế.

@@ -1280,6 +1280,25 @@ public final class BlacksmithGui {
         return selectionHint(equipmentManager.getLoadout(uuid).isEmpty(), rune);
     }
 
+    /** Menu-only footer. The physical item retains its equip instructions and custody metadata. */
+    static List<Component> forgeLore(ItemTemplate template, ItemInstance item, ItemRegistry registry,
+                                     Tab tab, boolean selected, EnhancementConfig config) {
+        var lines = new ArrayList<>(WeaponTooltip.of(template, item, registry).lore());
+        if (!item.isBroken()) lines.removeLast();
+        if (tab == Tab.REPAIR) {
+            var wear = item.durability();
+            if (wear.isFull()) {
+                lines.add(Component.text("Độ bền đã đầy.", NamedTextColor.GREEN));
+                return List.copyOf(lines);
+            }
+            long cost = config.getRepair().calculateCost(wear.max() - wear.current());
+            lines.add(Component.text("Chi phí sửa: " + cost + " vàng", NamedTextColor.GOLD));
+        }
+        lines.add(Component.text(selected ? "Đang chọn" : "Nhấn để chọn",
+                selected ? NamedTextColor.GREEN : NamedTextColor.GRAY));
+        return List.copyOf(lines);
+    }
+
     private void renderEquippedItems(Inventory inv, UUID uuid, SessionState state, boolean forge) {
         Map<EquipmentSlot, ItemInstance> slots = equipmentManager.getLoadout(uuid).slots();
         ItemInstance chosen = state.resolve(uuid, slots);
@@ -1304,7 +1323,7 @@ public final class BlacksmithGui {
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
                             selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))
-                    .lore(tpl != null && !tpl.slot().isAccessory() ? WeaponTooltip.of(tpl,item,itemRegistry).lore() : List.of(
+                    .lore(tpl != null && !tpl.slot().isAccessory() ? forgeLore(tpl, item, itemRegistry, state.activeTab(), selected, enhancementConfig) : List.of(
                             Component.text("Slot: " + entry.getKey().name(), NamedTextColor.GRAY),
                             Component.text("Độ bền: " + item.durability().current() + "/" + item.durability().max(), NamedTextColor.WHITE),
                             Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"
