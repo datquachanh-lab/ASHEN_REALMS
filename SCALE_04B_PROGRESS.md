@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JC · Đối chiếu biên nhận rèn trước giao
+
+[Kết quả SQLite và mã băm](review/scale-04b/jc.json) · [Kiểm thử](src/test/java/com/ashenrealms/rpg/database/GenerationIdentityTest.java)
+
+Lò Rèn kiểm bản ghi CRAFT_T1 với nội dung biên nhận chuẩn và instance T1 mới trước khi giữ lượt giao và trước ACK. Áp dụng cho rèn và nhận lại. Món phải đúng chủ, đời, mẫu, revision, độ hiếm, độ bền đầy theo mẫu, chưa mở ô và chưa khảm. Không tính lại giá bằng công thức hiện tại. Nếu thông tin sai ngay từ đầu, giữ pending để đối soát. Nếu mẫu thay đổi độ bền tối đa giữa lúc trả tiền và nhận đồ, cũng giữ pending. Giao dịch đã giao không cấp lại. Không thay schema hoặc sửa lịch sử.
+
+Offline 93/93 tập trung, 1.428/1.428 hồi quy. Bảy mẫu checksum hợp lệ nhưng sai độ hiếm, bậc, mã công thức, trùng hoặc thiếu trường, hao độ bền hoặc mở ô đều không gọi giao sau khi mở lại DB. Ca công thức Greatsword T1 có một instance, trừ phí một lần và ACK một lần sau khi callback báo chưa giao. Callback thử không chứng minh inventory Paper. Đọc hai bản sao IX/JB cho thấy 9 biên nhận đã giao thuộc 7 instance có đúng định dạng. Không phát lại giao dịch. Paper và client chưa chạy với thay đổi JC. RELEASE HOLD.
+
 ## JB · Bảng giáp và giới hạn phụ kiện
 
 [Đối chiếu mũ QARanger](review/scale-04b/jb/result.json) · [Mã kiểm tra](review/scale-04b/jb/ArmorProbe.java)

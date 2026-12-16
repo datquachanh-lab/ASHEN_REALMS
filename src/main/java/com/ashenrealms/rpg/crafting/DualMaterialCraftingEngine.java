@@ -1,5 +1,6 @@
 package com.ashenrealms.rpg.crafting;
 
+import com.ashenrealms.rpg.database.ItemTransactionLedger.TxRecord;
 import com.ashenrealms.rpg.items.ItemInstance;
 import com.ashenrealms.rpg.items.ItemRegistry;
 import com.ashenrealms.rpg.items.ItemTemplate;
@@ -116,7 +117,29 @@ public final class DualMaterialCraftingEngine {
 
             String payload = craftPayload(recipe.id(), crafted);
             return new TransactionCoordinator.WorkResult(payload, newGold.get(), crafted);
-        }, deliveryCallback);
+        }, deliveryCallback == null ? null : verifiedDelivery(deliveryCallback));
+    }
+
+    /**
+     * The Paper recipient builds a pristine T1 stack from a committed receipt. Compare the complete
+     * receipt and persisted instance, without re-pricing a past transaction using today's recipe.
+     */
+    public TransactionCoordinator.DeliveryCallback verifiedDelivery(TransactionCoordinator.DeliveryCallback recipient) {
+        Objects.requireNonNull(recipient);
+        return new TransactionCoordinator.DeliveryCallback() {
+            @Override public boolean accepts(TxRecord tx, ItemInstance item) {
+                var template = itemRegistry.findTemplate(item.templateId()).orElse(null);
+                if (template == null || tx.requestKey() == null || tx.requestKey().isBlank()
+                        || !tx.payloadJson().equals(craftPayload(tx.requestKey(), item))) return false;
+                var expected = ItemInstance.createNew(item.instanceId(), tx.ownerUuid(), template, item.rarity())
+                        .issuedFor(tx.generation());
+                return expected.equals(item) && recipient.accepts(tx, item);
+            }
+
+            @Override public boolean tryDeliver(UUID owner, TxRecord tx) {
+                return recipient.tryDeliver(owner, tx);
+            }
+        };
     }
 
     /** Canonical V4 issuance bytes, shared by the writer and the proof reader. */

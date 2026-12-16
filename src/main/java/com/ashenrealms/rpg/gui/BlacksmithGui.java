@@ -629,11 +629,11 @@ public final class BlacksmithGui {
         var batch = coordinator.reconcilePendingDeliveries(
                 id,
                 instanceId -> hasInstanceInInventory(player, instanceId.toString()),
-                (owner, record) -> {
+                craftingEngine.verifiedDelivery((owner, record) -> {
                     boolean given=deliverCraftedItem(player, record, epoch);
                     if (given) verified.add(record);
                     return given;
-                }
+                })
         );
         batch.thenAccept(ids -> {
             if (verified.isEmpty() || ids.isEmpty() || !plugin.isEnabled()) return;
@@ -743,9 +743,12 @@ public final class BlacksmithGui {
         ItemStack stack = new ItemStack(mat);
         ItemMeta meta = stack.getItemMeta();
         if (template != null) {
+            var rarity = Rarity.fromKey(extractJsonField(json,"rarity"));
+            if (scoped && rarity.isEmpty()) return DeliveryResult.UNKNOWN;
+            var grade = rarity.orElse(Rarity.COMMON);
             var label = template.slot().isWeapon() || template.slot().isArmor()
-                    ? WeaponTooltip.crafted(template, Rarity.fromKey(Objects.toString(extractJsonField(json,"rarity"),"COMMON")).orElse(Rarity.COMMON))
-                    : EquipmentLabel.of(template,Tier.T1,Rarity.COMMON);
+                    ? WeaponTooltip.crafted(template, grade)
+                    : EquipmentLabel.of(template,Tier.T1,grade);
             meta.displayName(label.name());
             meta.lore(label.lore());
             // Keep the material's default item model for viewers without the optional pack.
