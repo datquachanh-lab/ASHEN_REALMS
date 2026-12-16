@@ -1,0 +1,53 @@
+{
+  "scope": "Paper ItemStack serialization with synthetic custody, no client, no delivery or login",
+  "first_focus": "Test fixture failed at issuedFor(2) before assertion. Corrected proof generation only.",
+  "first_log": "A88BFDF0D6DCE8048227AC456109B341FB7D1716337B340521F3AF939AE1C5F1",
+  "focus": 44,
+  "regression": 1419,
+  "retained": 1415,
+  "added": [
+    [
+      "com.ashenrealms.rpg.gui.WeaponTooltipTest",
+      "proofAndCustomLoreAreRespected"
+    ],
+    [
+      "com.ashenrealms.rpg.gui.WeaponTooltipTest",
+      "allWeaponLinesHaveMatchingT1CardsAndBasePower"
+    ],
+    [
+      "com.ashenrealms.rpg.gui.WeaponTooltipTest",
+      "oldRevisionZeroAndTierChangesReplaceOnlyTheKnownBlock"
+    ],
+    [
+      "com.ashenrealms.rpg.gui.WeaponTooltipTest",
+      "brokenThenRepairedAndSocketChangesDoNotInventTier"
+    ]
+  ],
+  "skipped": 0,
+  "classes": 481,
+  "inputs_sha256": "9a45353cbb6b57a2fb537b8f32a4c69838528b5b1c0f77496ebfafd398491135",
+  "hashes": {
+    "TooltipProbe.java": "673904D5FE7DFF45734BC4C060E8652E23FAACFBD40613D012BED8AE5D8419F5",
+    "latest.log": "6E83941F5734D1BCFF0335165BB63567252358B212E1B17F907763D41ED90382",
+    "ashen_realms.db": "9107A022BF481D69B75E48ACB66461541EE1EAC3D33F8D7DCF8A29BB45A05586",
+    "focus.log": "84B7602B2EEC6B8D5C5A8313E443814EF890282CD6AEDE6E48BCD1CB6A7ACF90",
+    "pkg.log": "32D83C093693995EB521D914E88097A6D34683D59F650505F039751592D946E5",
+    "regression.log": "830386AEEC159097960CBB6EC5D1E9C842DD975E95007507BB387CFCF258B44F",
+    "AshenPanelView.jar": "D457FCE889E8A60C174DB45DB25AD1CFC254CE7D28AFEC2B0C54228030EFAC97",
+    "AshenRPG.jar": "5E0C9F030707B02DDCC3DA2F7C73211F191C8EB44628BA25883D228E8EBD07E2",
+    "TooltipProbe.jar": "C4059C9187CE11E8DE637C1AA526B7A997D1936713B724F5FB73F6722BFD1F97"
+  },
+  "launcher_sha256": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "unchanged_playerdata": 3,
+  "server_exit": 0,
+  "login_count": 0,
+  "lines": [
+    "[21:29:16] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key",
+    "[21:29:19] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25719",
+    "[21:29:22] [Server thread/INFO]: [TooltipProbe] IW [Tier: T1 | Rarity: COMMON, ◆ Greatsword • Dành cho Vanguard, Sức mạnh vũ khí: 18, Gốc: STR +6 • VIT +3, Độ bền RPG: 140/140, Rune: 0/0 • Ô hỏng: 0, Cầm tay chính • /ashen equip]",
+    "[21:29:22] [Server thread/INFO]: [TooltipProbe] IW [Tier: T2 | Rarity: COMMON, ◆ Greatsword • Dành cho Vanguard, Sức mạnh vũ khí: 20,7, Gốc: STR +6,9 • VIT +3,45, Độ bền RPG: 140/140, Rune: 0/0 • Ô hỏng: 0, Cầm tay chính • /ashen equip]",
+    "[21:29:22] [Server thread/INFO]: [TooltipProbe] IW [Tier: T3 | Rarity: COMMON, ◆ Greatsword • Dành cho Vanguard, Sức mạnh vũ khí: 23,76, Gốc: STR +7,92 • VIT +3,96, Độ bền RPG: 140/140, Rune: 0/0 • Ô hỏng: 0, Cầm tay chính • /ashen equip]",
+    "[21:29:22] [Server thread/INFO]: [TooltipProbe] IW PASS count=84",
+    "[21:29:23] [Server thread/INFO]: Stopping server"
+  ]
+}

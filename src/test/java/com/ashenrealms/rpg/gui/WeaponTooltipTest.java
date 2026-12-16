@@ -1,0 +1,86 @@
+package com.ashenrealms.rpg.gui;
+
+import com.ashenrealms.rpg.items.*;
+import com.ashenrealms.rpg.crafting.CraftingConfigLoader;
+import java.nio.file.Path;
+import java.util.*;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class WeaponTooltipTest {
+    private final Path dir=Path.of("src/main/resources/config");
+    private final ItemRegistry registry=ItemConfigLoader.loadFromPaths(dir.resolve("items.yml"),dir.resolve("runes.yml"));
+    private final ItemTemplate sword=registry.requireTemplate("wpn_vanguard_greatsword");
+    private final UUID owner=UUID.randomUUID();
+    private final ItemInstance fresh=ItemInstance.createNew(UUID.randomUUID(),owner,sword,Rarity.COMMON).issuedFor(1);
+    WeaponTooltipTest() throws Exception {}
+
+    private static WeaponCustody proof(ItemInstance item) {
+        return new WeaponCustody(item.ownerUuid(),1,2,7,item.instanceId(),item.templateId(),item.revision());
+    }
+
+    private static List<String> text(EquipmentLabel label) {
+        return label.lore().stream().map(PlainTextComponentSerializer.plainText()::serialize).toList();
+    }
+
+    @Test void allWeaponLinesHaveMatchingT1CardsAndBasePower() throws Exception {
+        var types=EnumSet.noneOf(WeaponType.class);
+        for (var recipe: CraftingConfigLoader.loadRecipes(dir.resolve("recipes.yml")).getRecipes().values()) {
+            var t=registry.requireTemplate(recipe.templateId());
+            if (!t.slot().isWeapon()) continue;
+            types.add(t.weaponType());
+            var item=ItemInstance.createNew(UUID.randomUUID(),owner,t,recipe.rarity()).issuedFor(1);
+            var card=WeaponTooltip.crafted(t,recipe.rarity());
+            assertEquals(card,WeaponTooltip.of(t,item));
+            assertTrue(text(card).get(1).contains(t.weaponType().getDisplayName()));
+            assertTrue(text(card).get(2).startsWith("Sức mạnh vũ khí: "));
+            assertTrue(text(card).get(3).startsWith("Gốc: "));
+            assertTrue(text(card).getLast().contains("/ashen equip"));
+            assertTrue(WeaponTooltip.refresh(card,t,item,proof(item),2).isEmpty());
+        }
+        assertEquals(EnumSet.allOf(WeaponType.class),types);
+    }
+
+    @Test void oldRevisionZeroAndTierChangesReplaceOnlyTheKnownBlock() {
+        var legacy=EquipmentLabel.of(sword,Tier.T1,Rarity.COMMON);
+        var notes=new ArrayList<>(legacy.lore());
+        notes.add(Component.text("Kỷ vật"));
+        var old=new EquipmentLabel(Component.text("Sol"),notes);
+        var first=WeaponTooltip.refresh(old,sword,fresh,proof(fresh),2).orElseThrow();
+        assertTrue(text(first).contains("Sức mạnh vũ khí: 18"));
+        var up=fresh.withTier(Tier.T3).withRevision(3).withDurability(fresh.durability().withDamage(10));
+        var after=WeaponTooltip.refresh(first,sword,up,proof(up),2).orElseThrow();
+        assertEquals(old.name(),after.name());
+        assertEquals("Kỷ vật",text(after).getLast());
+        assertTrue(text(after).contains("Sức mạnh vũ khí: 23,76"));
+        assertTrue(text(after).contains("Gốc: STR +7,92 • VIT +3,96"));
+        assertTrue(text(after).contains("Độ bền RPG: 130/140"));
+        assertEquals(first.lore().size(),after.lore().size());
+        assertTrue(WeaponTooltip.refresh(after,sword,up,proof(up),2).isEmpty());
+    }
+
+    @Test void brokenThenRepairedAndSocketChangesDoNotInventTier() {
+        var old=WeaponTooltip.of(sword,fresh);
+        var broken=fresh.withDurability(fresh.durability().withDamage(140)).withNextRevision();
+        var damaged=WeaponTooltip.refresh(old,sword,broken,proof(broken),2).orElseThrow();
+        assertTrue(text(damaged).getLast().contains("Đã hỏng"));
+        var repaired=fresh.withSockets(new SocketState(1,1,List.of("rune"))).withRevision(2);
+        var restored=WeaponTooltip.refresh(damaged,sword,repaired,proof(repaired),2).orElseThrow();
+        assertTrue(text(restored).contains("Rune: 1/1 • Ô hỏng: 1"));
+        assertTrue(text(restored).contains("Độ bền RPG: 140/140"));
+        assertEquals(text(old).getFirst(),text(restored).getFirst());
+    }
+
+    @Test void proofAndCustomLoreAreRespected() {
+        var old=EquipmentLabel.of(sword,Tier.T1,Rarity.COMMON);
+        var live=proof(fresh);
+        assertTrue(WeaponTooltip.refresh(old,sword,fresh,live,3).isEmpty());
+        assertTrue(WeaponTooltip.refresh(old,sword,fresh,new WeaponCustody(owner,2,2,7,fresh.instanceId(),sword.templateId(),0),2).isEmpty());
+        assertTrue(WeaponTooltip.refresh(old,sword,fresh.withNextRevision(),live,2).isEmpty());
+        assertTrue(WeaponTooltip.refresh(old,sword,fresh.withOwner(UUID.randomUUID()),live,2).isEmpty());
+        var custom=new EquipmentLabel(old.name(),List.of(Component.text("Tự đặt")));
+        assertTrue(WeaponTooltip.refresh(custom,sword,fresh,live,2).isEmpty());
+    }
+}

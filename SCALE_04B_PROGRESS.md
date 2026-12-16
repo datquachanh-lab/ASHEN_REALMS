@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IW · Bảng chỉ số khi trỏ vào vũ khí
+
+[So sánh T1–T3 trong HTML](review/scale-04b/iw/preview.html) dùng nội dung từ Paper. Vũ khí rèn mới, món đang dùng ở Lò Rèn và vũ khí cũ đủ bằng chứng có loại, lớp, bậc, độ hiếm, sức mạnh, chỉ số gốc, độ bền RPG, số rune trên ô đã mở, ô hỏng và lệnh trang bị hoặc cảnh báo hỏng. Xem trong túi hoặc thanh nhanh khi mở túi. Không cần font riêng. Không cộng rune hay bộ vào chỉ số gốc. Nhãn là dữ liệu hiển thị tại lần xác minh gần nhất.
+
+Khi vào lại, kiểm cả vũ khí revision 0 trong ô 7–35 theo NBT. Dùng đối soát sẵn có, không ghi DB để cập nhật chữ. Nhãn cũ hai dòng đúng mẫu được thay, giữ tên riêng và phần ghi chú thêm. Không thay quyền sở hữu, công thức, PDC hay giao dịch. Lore riêng không đúng mẫu không được tự ghép bảng.
+
+[44/44 tập trung, 1.419/1.419 hồi quy](review/scale-04b/iw/result.json) sau khi sửa fixture sai đời. [Paper](review/scale-04b/iw/TooltipProbe.java) kiểm 12 dòng × 7 bậc Common bằng ItemStack trong bộ nhớ, lưu và đọc lại, không thêm dòng trùng khi làm mới. Chưa thử giao thật, đăng nhập với vũ khí cũ hoặc ảnh tooltip trong client IW. RELEASE HOLD.
+
 ## IU · Xem chỉ số trước khi rèn
 
 Bản vẽ và ô đe cùng dùng chỉ số gốc được tính từ mẫu, Tier và độ hiếm của công thức. Sức mạnh vũ khí hiển thị riêng. Chỉ số gốc không dự báo tăng giảm trên nhân vật sau khi đổi món, chưa gồm bộ trang bị và rune. Không đổi giá, quyền sử dụng, công thức hoặc vật phẩm giao.

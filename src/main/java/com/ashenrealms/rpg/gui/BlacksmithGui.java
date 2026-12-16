@@ -741,7 +741,9 @@ public final class BlacksmithGui {
         ItemStack stack = new ItemStack(mat);
         ItemMeta meta = stack.getItemMeta();
         if (template != null) {
-            var label = EquipmentLabel.of(template,Tier.T1,Rarity.COMMON);
+            var label = template.slot().isWeapon()
+                    ? WeaponTooltip.crafted(template, Rarity.fromKey(Objects.toString(extractJsonField(json,"rarity"),"COMMON")).orElse(Rarity.COMMON))
+                    : EquipmentLabel.of(template,Tier.T1,Rarity.COMMON);
             meta.displayName(label.name());
             meta.lore(label.lore());
             // Keep the material's default item model for viewers without the optional pack.
@@ -855,23 +857,7 @@ public final class BlacksmithGui {
     static List<Component> blueprintStats(CraftingRecipe recipe, ItemTemplate template) {
         if (template == null || !template.templateId().equals(recipe.templateId()) || recipe.tier()!=Tier.T1)
             return List.of();
-        var lines = new ArrayList<Component>();
-        if (template.slot().isWeapon()) {
-            double power = template.scaledWeaponPower(recipe.tier(), recipe.rarity());
-            lines.add(Component.text("Sức mạnh vũ khí: " + blueprintNumber(power), GOLD_ACCENT));
-        }
-        var stats = new java.util.StringJoiner(" • ");
-        template.scaledStats(recipe.tier(), recipe.rarity()).forEach((type, value) -> {
-            if (value != 0) stats.add(type.name() + " " + (value > 0 ? "+" : "")
-                    + blueprintNumber(value) + (type == StatType.CRIT ? "%" : ""));
-        });
-        if (stats.length() > 0) lines.add(Component.text("Gốc: " + stats, NamedTextColor.AQUA));
-        return List.copyOf(lines);
-    }
-
-    private static String blueprintNumber(double value) {
-        return java.math.BigDecimal.valueOf(value).setScale(2, java.math.RoundingMode.HALF_UP)
-                .stripTrailingZeros().toPlainString().replace('.', ',');
+        return WeaponTooltip.baseStats(template, recipe.tier(), recipe.rarity());
     }
 
     static List<Component> blueprintLore(CraftingRecipe recipe, ItemTemplate template, String restriction,
@@ -1176,7 +1162,7 @@ public final class BlacksmithGui {
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
                             selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))
-                    .lore(List.of(
+                    .lore(tpl != null && tpl.slot().isWeapon() ? WeaponTooltip.of(tpl,item).lore() : List.of(
                             Component.text("Slot: " + entry.getKey().name(), NamedTextColor.GRAY),
                             Component.text("Độ bền: " + item.durability().current() + "/" + item.durability().max(), NamedTextColor.WHITE),
                             Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"

@@ -1,0 +1,105 @@
+package com.ashenrealms.rpg.gui;
+
+import com.ashenrealms.rpg.items.*;
+import com.ashenrealms.rpg.stats.StatType;
+import java.util.*;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+
+/** Display only. No stat calculation, ownership or combat decisions are based on lore. */
+public final class WeaponTooltip {
+    private WeaponTooltip() {}
+
+    static List<Component> baseStats(ItemTemplate template, Tier tier, Rarity rarity) {
+        var lines = new ArrayList<Component>();
+        if (template.slot().isWeapon()) {
+            double power = template.scaledWeaponPower(tier, rarity);
+            lines.add(Component.text("Sức mạnh vũ khí: " + number(power), EquipmentLabel.GOLD));
+        }
+        var stats = new java.util.StringJoiner(" • ");
+        template.scaledStats(tier, rarity).forEach((type, value) -> {
+            if (value != 0) stats.add(type.name() + " " + (value > 0 ? "+" : "")
+                    + number(value) + (type == StatType.CRIT ? "%" : ""));
+        });
+        if (stats.length() > 0) lines.add(Component.text("Gốc: " + stats, NamedTextColor.AQUA));
+        return List.copyOf(lines);
+    }
+
+    private static String number(double value) {
+        return java.math.BigDecimal.valueOf(value).setScale(2, java.math.RoundingMode.HALF_UP)
+                .stripTrailingZeros().toPlainString().replace('.', ',');
+    }
+
+    private static Component line(String text, TextColor color) {
+        return Component.text(text, color).decoration(TextDecoration.ITALIC, false);
+    }
+
+    private static final Component FOOT = line("Cầm tay chính • /ashen equip", NamedTextColor.GRAY);
+    private static final Component BROKEN = line("Đã hỏng • Cần sửa tại Lò Rèn", NamedTextColor.RED);
+
+    static EquipmentLabel crafted(ItemTemplate t, Rarity rarity) {
+        return card(t, Tier.T1, rarity, DurabilityState.full(t.baseMaxDurability()), SocketState.EMPTY);
+    }
+
+    static EquipmentLabel of(ItemTemplate t, ItemInstance item) {
+        if (!t.templateId().equals(item.templateId())) throw new IllegalArgumentException("Wrong template");
+        return card(t, item.tier(), item.rarity(), item.durability(), item.sockets());
+    }
+
+    private static EquipmentLabel card(ItemTemplate t, Tier tier, Rarity rarity, DurabilityState wear, SocketState sockets) {
+        if (!t.slot().isWeapon()) throw new IllegalArgumentException("Weapon required");
+        var basic = EquipmentLabel.of(t, tier, rarity);
+        var lines = new ArrayList<Component>();
+        lines.add(basic.lore().getFirst());
+        lines.add(line("◆ " + t.weaponType().getDisplayName() + " • " +
+                BlacksmithGui.equipmentRestriction(t, null), TextColor.color(0xF4CE88)));
+        for (var stat : baseStats(t, tier, rarity))
+            lines.add(stat.decoration(TextDecoration.ITALIC, false));
+        lines.add(line("Độ bền RPG: " + wear.current() + "/" + wear.max(),
+                wear.isBroken() ? NamedTextColor.RED : NamedTextColor.WHITE));
+        lines.add(line("Rune: " + sockets.socketedRunes().size() + "/" + sockets.unlockedSockets()
+                + " • Ô hỏng: " + sockets.brokenSockets(), NamedTextColor.LIGHT_PURPLE));
+        lines.add(wear.isBroken() ? BROKEN : FOOT);
+        return new EquipmentLabel(basic.name(), List.copyOf(lines));
+    }
+
+    // Only the original two lines or a complete Core card may be replaced. Keep extra lore verbatim.
+    private static int prefix(List<Component> lore, ItemTemplate t, Rarity rarity) {
+        if (lore.size() < 2) return 0;
+        for (Tier tier : Tier.values()) {
+            var legacy = EquipmentLabel.of(t, tier, rarity).lore();
+            if (!legacy.getFirst().equals(lore.getFirst())) continue;
+            if (legacy.get(1).equals(lore.get(1))) return 2;
+            var fixed = card(t, tier, rarity, DurabilityState.full(t.baseMaxDurability()), SocketState.EMPTY).lore();
+            int n = fixed.size();
+            if (lore.size() < n || !lore.subList(0,n-3).equals(fixed.subList(0,n-3))) return 0;
+            boolean broken = BROKEN.equals(lore.get(n-1));
+            if (!broken && !FOOT.equals(lore.get(n-1))) return 0;
+            if (!(lore.get(n-3) instanceof TextComponent hp) || !hp.content().matches("Độ bền RPG: [0-9]+/[0-9]+")
+                    || !hp.equals(line(hp.content(), broken ? NamedTextColor.RED : NamedTextColor.WHITE))) return 0;
+            if (!(lore.get(n-2) instanceof TextComponent rune) || !rune.content().matches("Rune: [0-9]+/[0-9]+ • Ô hỏng: [0-9]+")
+                    || !rune.equals(line(rune.content(), NamedTextColor.LIGHT_PURPLE))) return 0;
+            return n;
+        }
+        return 0;
+    }
+
+    public static Optional<EquipmentLabel> refresh(EquipmentLabel old, ItemTemplate t, ItemInstance item,
+                                                    WeaponCustody live, long epoch) {
+        if (!t.slot().isWeapon() || !live.matches(item,epoch,1) || !t.templateId().equals(item.templateId()))
+            return Optional.empty();
+        var updated = old.update(t,item,live,epoch);
+        var target = of(t,item);
+        if (old.lore().equals(target.lore())) return updated;
+        int count = prefix(old.lore(),t,item.rarity());
+        if (count == 0) return updated;
+        var lines = new ArrayList<>(target.lore());
+        lines.addAll(old.lore().subList(count,old.lore().size()));
+        if (lines.size() > 256) return updated;
+        var result = new EquipmentLabel(updated.orElse(old).name(),List.copyOf(lines));
+        return result.equals(old) ? Optional.empty() : Optional.of(result);
+    }
+}

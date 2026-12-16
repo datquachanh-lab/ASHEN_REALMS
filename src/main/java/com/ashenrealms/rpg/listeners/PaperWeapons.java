@@ -9,6 +9,7 @@ import com.ashenrealms.rpg.database.*;
 import com.ashenrealms.rpg.crafting.TransactionCoordinator.Operation;
 import com.ashenrealms.rpg.items.*;
 import com.ashenrealms.rpg.gui.EquipmentLabel;
+import com.ashenrealms.rpg.gui.WeaponTooltip;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ItemLore;
 import com.ashenrealms.rpg.skills.WeaponPowerBridge;
@@ -196,7 +197,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                     lore == null ? List.of() : lore.lines());
             var template = core.getItemRegistry().requireTemplate(live.template());
             (template.slot().isArmor() ? label.updateArmor(template,item,live,session)
-                    : label.update(template,item,live,session)).ifPresent(next -> {
+                    : WeaponTooltip.refresh(label,template,item,live,session)).ifPresent(next -> {
                 if (!Objects.equals(next.name(),label.name()))
                     stack.setData(DataComponentTypes.CUSTOM_NAME,next.name());
                 if (!next.lore().equals(label.lore()))
@@ -218,7 +219,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         for (int slot=7; slot<36; slot++) {
             try {
                 var w = PaperAssetResolver.readUnique(p,slot,session,core.getItemRegistry());
-                if (w != null && id.equals(w.owner()) && w.life()==life && w.revision()>0
+                if (w != null && id.equals(w.owner()) && w.life()==life
                         && !w.id().equals(equipped) && core.getItemRegistry().requireTemplate(w.template()).slot().isWeapon())
                     candidates.add(w);
             } catch (RuntimeException malformed) {
