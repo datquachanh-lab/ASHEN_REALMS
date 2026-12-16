@@ -1,0 +1,207 @@
+# ASHEN REALMS: THE ETERNAL TOWER
+## Thiết kế gameplay tổng hợp V2
+
+**16/12/2026 · Minecraft Java 1.21.4 · Paper 232 · Java 21 · SQLite V4 · RELEASE HOLD**
+
+**Lời hứa với người chơi.** Từ Nexus, người chơi xây dựng một nhân vật bằng lựa chọn tộc, lớp chiến đấu và trang bị. Mỗi tầng của tháp đặt ra một thử thách mới. Các Thánh Tích thu được trên đường đi dẫn đến quyết định chung về số phận Elarion.
+
+**Đọc nhanh.** [Hành trình đầu game](#1-hành-trình-đầu-game) · [Bảy tầng](#2-elarion-và-bảy-tầng) · [Nhân vật](#3-nhân-vật) · [Chiến đấu](#4-chiến-đấu) · [Thợ Rèn](#5-trang-bị-và-thợ-rèn) · [Quyết định còn mở](#9-quyết-định-còn-mở)
+
+V2 tổng hợp bản cập nhật của Đạt ngày 16/12 với [Blueprint lịch sử](MASTER_BLUEPRINT.md), [quyết định M3](design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/M3_06_OWNER_DECISION_REGISTER.md), [kiến trúc Vanilla-first](design_workspace/M3_VANILLA_FIRST_RESET/04_VANILLA_FIRST_ARCHITECTURE.md) và nhánh `codex/scale-04b-review` tại `6c110c0` cùng lần đăng nhập lại GQ. Khi có khác biệt, quyết định Owner mới hơn chi phối thiết kế. Cấu hình cho biết giá trị hiện có. Mỗi kết quả QA chỉ áp dụng cho mẫu đã đo.
+
+| Nhãn | Cách hiểu |
+|---|---|
+| **Đã duyệt** | Owner đã chọn quy tắc hoặc hướng kiến trúc. |
+| **Đã triển khai** | Có đường xử lý trong Core. Nếu chỉ có dữ liệu, ghi **Cấu hình**. |
+| **Đã kiểm thử** | Có kết quả ngoại tuyến hoặc Paper nêu rõ phạm vi. **Một phần** nếu còn thiếu bằng chứng. |
+| **Chờ Owner** | Chưa khóa quy tắc, thông số, hình ảnh hoặc quyền phát hành. |
+| **Kế hoạch** | Chưa mở triển khai hoặc chưa xác nhận chức năng chơi được. |
+
+## 1. Hành trình đầu game
+
+| Bước | Người chơi làm gì | Kết quả và mức bằng chứng |
+|---|---|---|
+| 1 | Vào Nexus, chọn tộc và giới tính | **Đã triển khai.** Người mới có thể dùng menu. Khi chưa xác nhận giới tính, Core giữ giá trị trống. |
+| 2 | Xem `/ashen profile`, thử `/ashen class` | **Đã kiểm thử Paper.** Chưa hoàn thành hướng dẫn thì chưa được chọn lớp. |
+| 3 | Từ Nexus dùng `/ashen valthera` | **Đã kiểm thử trong sandbox.** Cần bật hướng dẫn và cổng, đã mở Tầng 1, hai thế giới đã nạp, điểm đến an toàn. Đích bị lấp thì từ chối. |
+| 4 | Đánh trúng quái bằng kiếm ô 1 và né bằng F | **Đã kiểm thử Paper.** Làm đủ hai bước trong cùng lượt sống, thế giới và phiên. Khi mới đạt 1/2, hệ thống nhắc bước còn thiếu. |
+| 5 | Chọn lớp, xem giá tại `/ashen blacksmith cost wpn_vanguard_greatsword` | **Đã kiểm thử Paper.** Tab gợi ý mã trang bị. Giá xem trước không giữ chỗ hay trừ tài nguyên. |
+| 6 | Mở `/ashen blacksmith`, chọn công thức, xác nhận rèn. Chọn ô chứa kiếm rồi dùng `/ashen equip` | **Đã kiểm thử trong mẫu Human nam Vanguard.** Cầm kiếm và kích hoạt trang bị RPG là hai thao tác riêng. Tháo bằng `/ashen unequip weapon`. |
+| 7 | Làm nhiệm vụ, đánh Boss, lấy Ấn Tầng, mở cõi tiếp theo | **Kế hoạch M4–M5.** Nguồn nguyên liệu lặp lại và điều kiện tiến tầng còn cần nghiệm thu. |
+
+**Mẫu đã chơi.** [GO](review/scale-04b/go.json) ghi nhận 61/61 ca tập trung và 1.272/1.272 ca hồi quy. [GP](review/scale-04b/gp.json) bắt đầu từ số dư 0. Tùy chọn thử `progression.valthera-smith-grant` cho [150 vàng, 4 Ashen Iron Shard và 2 Mossy Stone Core](review/scale-04b/gp-ready.png) sau khi tập luyện. Nhân vật rèn một lần, [trang bị kiếm ở ô 8](review/scale-04b/gp-equipped.png), số dư trở về 0. Cổng, hướng dẫn và thưởng **mặc định tắt**. Mức thưởng chờ Owner, không dùng làm bảng rơi đồ.
+
+GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên menu thật. Client thực hiện lệnh, đánh golem đứng yên, né và chọn ô 8. Chưa xác minh toàn bộ bằng thao tác chuột thủ công. [GQ](review/scale-04b/gq.json) nạp lại bản sao cùng JAR, chỉ có AshenRPG. Sau khi phiên sẵn sàng, một kiếm đúng ID có Weapon Power 18, STR +6 và VIT +3 mỗi hiệu ứng xuất hiện một lần. Không phát sinh cấp lại. Màu tên đổi cách viết `#d4af37` thành `#D4AF37`, cùng giá trị RGB. GQ chưa thử tháo và trang bị lại.
+
+## 2. Elarion và bảy tầng
+
+**Thiết kế gốc · Kế hoạch nội dung.** Bảy vị thần Aetherion, Solarius, Sylphara, Ignar, Noctyra, Thalor và Elysara khai sinh Elarion. Aetherion muốn hủy diệt thế giới để tái tạo nó. Sáu vị thần còn lại phong ấn Aetherion trong The Eternal Tower. Khi phong ấn suy yếu, The Chosen mang Divine Mark đi tìm bảy Thánh Tích.
+
+| Tầng | Cõi | Tộc gắn với cõi | Cấp | Boss gác tầng | Thánh Tích |
+|---|---|---|---|---|---|
+| 1 | Valthera | Human | 1–8 | The Fallen Guardian | Solar Heart |
+| 2 | Sylvaris | High Elf | 9–16 | Ancient Forest Warden | Verdant Seed |
+| 3 | Khaz Drumm | Dwarf | 17–23 | The Iron Colossus | Tidal Crown |
+| 4 | Drak’Thar | Drakari | 24–30 | Crimson Dragon Lord | Ember Core |
+| 5 | Fenrir | Beastfolk | 31–37 | Ancient Beast King | Soul Prism |
+| 6 | Noctharis | Umbrakin | 38–45 | The Veiled Prophet | Moon Fragment |
+| 7 | Aurelion | Seraphim | 46–50+ | Celestial Sentinel | Celestial Sigil |
+
+**The Nexus** là trung tâm an toàn, dự kiến có giao dịch và hoạt động cộng đồng. Để mở vĩnh viễn tầng kế tiếp, từng nhân vật phải đủ cấp, hoàn tất chính tuyến, đánh bại Boss và có Floor Seal hợp lệ. Ấn Tầng kiểm soát quyền đi tiếp. Thánh Tích phục vụ Divine Mark và cốt truyện. **The Eternal Nexus** là điểm cuối sau Tầng 7 với trận Aetherion ba giai đoạn và bốn kết cục cấp server. Chưa chốt điều kiện phân nhánh trong V2.
+
+## 3. Nhân vật
+
+**Đã duyệt và triển khai ở Core.** UUID gameplay giữ nguyên. SQLite quản lý tộc, giới tính và lớp. Đời nhân vật phân biệt các lần tạo lại cùng UUID. Dữ liệu ngoại hình chỉ đọc trạng thái đã xác nhận. Không tự nhập giới tính từ PDC cũ hay kế thừa tài sản đời trước. Có 7 tộc × 4 lớp = 28 tổ hợp theo thiết kế. Hai ngoại hình mỗi tộc tạo 14 mẫu, không nhân số lớp chiến đấu.
+
+| Tộc | Nội tại theo thiết kế | Kỹ năng ô 6 |
+|---|---|---|
+| Human | DEF, CRIT, RES +3% | Human Resolve |
+| High Elf | MP tối đa +5%, HP tối đa −2% | Elven Focus |
+| Dwarf | DEF +5%, tốc chạy giảm nhẹ | Mountain Stance |
+| Drakari | Sát thương lửa +4%, kháng băng −3% | Dragon Roar |
+| Beastfolk | Tốc chạy +4%, DEF −2% | Predator Instinct |
+| Umbrakin | Né tốn 22,5 STA, nhận hồi máu chủ động −3% | Veil of Shadow |
+| Seraphim | RES +4%, hệ số sát thương chí mạng 1,47 so với 1,50 | Celestial Blessing |
+
+**Cấu hình và mã.** [races.yml](src/main/resources/config/races.yml) có cả ghi chú hiệu ứng. [RaceModifierResolver](src/main/java/com/ashenrealms/rpg/skills/RaceModifierResolver.java) thể hiện các hệ số chiến đấu. Seraphim giảm 0,03 điểm hệ số. Không suy thành giảm tương đối 3% trên mọi sát thương. Chưa chứng nhận từng hiệu ứng cho đủ 28 tổ hợp.
+
+| Lớp | Vai trò và ưu tiên | Ba dòng vũ khí |
+|---|---|---|
+| Vanguard | Chống chịu, phản đòn, cận chiến · STR, VIT, DEF | Greatsword, Longsword, Warhammer |
+| Arcanist | Sát thương phép, khống chế diện rộng · INT, WIS | Staff, Grimoire, Wand |
+| Ranger | Bắn xa, bẫy, cơ động · DEX, AGI, CRIT | Longbow, Crossbow, Twin Daggers |
+| Warden | Hồi phục, khiên, thanh tẩy · WIS, VIT, RES | Tower Mace, Halberd, Runic Blade |
+
+**Đã duyệt M3-Q06 · Cấu hình.** [classes.yml](src/main/resources/config/classes.yml) và [items.yml](src/main/resources/config/items.yml) tách hiệu ứng lớp và điều kiện dùng trang bị.
+
+## 4. Chiến đấu
+
+**Đã triển khai · [stats.yml](src/main/resources/config/stats.yml).** STR, INT, VIT, AGI, DEX, WIS, DEF và RES có nền 10, CRIT có nền 5. Tăng trưởng thường 2 mỗi cấp, riêng CRIT 0,10. STR, INT và DEX phục vụ sát thương theo đòn. AGI chi phối cơ động, VIT sinh lực, WIS năng lượng, DEF phòng thủ vật lý, RES kháng phép, CRIT chí mạng.
+
+| Tài nguyên | Nền | Đóng góp từ chỉ số | Vai trò |
+|---|---:|---|---|
+| HP | 150 | VIT × 10 | Sinh lực |
+| MP | 50 | WIS × 4 | Năng lượng phép |
+| STA | 100 | AGI × 1 | Thể lực |
+| Poise | 50 | DEF × 1,5 | Chống gián đoạn |
+
+Đây là giá trị nền trước các bổ trợ. `CLAMP_CURRENT` giữ lượng hiện tại khi trần tăng, chỉ hạ lượng vượt trần đã xác nhận. Trong lúc chờ xác minh quyền giữ trang bị, Core phải khóa hành động phụ thuộc và tránh ghi HP theo trần tạm.
+
+**[31 định nghĩa](src/main/resources/config/skills.yml)** gồm 4 đòn thường, 20 kỹ năng lớp và 7 kỹ năng tộc. Ô 1 dùng chuột trái. Ô 2–7 dùng chuột phải, ô 6 luôn theo tộc. Ô 8–9 dành cho vật phẩm người chơi.
+
+| Lớp | Ô 2 | Ô 3 | Ô 4 | Ô 5 | Ô 7 |
+|---|---|---|---|---|---|
+| Vanguard | Shield Bash | Heavy Strike | Iron Wall | Counter Stance | Unbreakable |
+| Arcanist | Arcane Bolt | Flame Burst | Frost Nova | Arcane Shield | Meteor Fall |
+| Ranger | Precise Shot | Rapid Volley | Hunter Trap | Shadow Step | Rain of Arrows |
+| Warden | Healing Light | Sacred Shield | Purifying Wave | Guardian Bond | Divine Sanctuary |
+
+**Né chủ động, đã triển khai.** Trong thế giới chiến đấu hợp lệ với thanh chiến đấu, nhấn F hoặc hai lần Shift trong 300 ms. [CombatLife](src/main/java/com/ashenrealms/rpg/combat/CombatLife.java) dùng 25 STA, riêng Umbrakin 22,5. Hồi chiêu tính bằng giây theo `max(1.10, 1.20 × (1 − 0.18 × AGI / (AGI + 180)))`. Miễn sát thương 0,4 giây. Loại bỏ né ngẫu nhiên của Umbrakin. Kỹ năng di chuyển riêng có thông số riêng.
+
+**Tử trận.** [XpProgression](src/main/java/com/ashenrealms/rpg/character/XpProgression.java) lấy phần nguyên của 10% XP trong cấp nếu không được miễn, không tụt cấp. Core quản lý hao mòn RPG. Cần đối chiếu từng instance, chủ, đời, revision và biên nhận trước khi phục hồi bonus. Sanctuary thuộc kế hoạch thế giới. Chưa chứng nhận mọi tình huống crash, mất kết nối hoặc lưu vật rơi.
+
+## 5. Trang bị và Thợ Rèn
+
+**Đã duyệt M3-Q02 đến Q07.** Chỉ chế tạo trực tiếp **T1** bằng hai nguyên liệu khác nhau và Gold. Nâng tuần tự T1 → T2 → T3 → T4 → T5 → T6 → T7 bằng đá, vàng, xác suất và Pity. Không còn gameplay +0…+10. Giữ trường cũ để tương thích. Weapon Power thay sát thương nền vũ khí cũ, không cộng hai nguồn. Các trị số [nâng cấp](src/main/resources/config/enhancement.yml) và [công thức](src/main/resources/config/recipes.yml) còn chờ duyệt.
+
+- **Bảy vị trí** theo [EquipmentSlot](src/main/java/com/ashenrealms/rpg/items/EquipmentSlot.java) gồm vũ khí, mũ, giáp thân, quần, giày, nhẫn và dây chuyền. Có loại dùng chung, giới hạn theo lớp và Hybrid. Set Bonus theo 2/4/6 món phù hợp.
+- **Độ hiếm** độc lập với Tier. [Rarity](src/main/java/com/ashenrealms/rpg/items/Rarity.java) dùng Common 1,00×, Uncommon 1,08×, Rare 1,18×, Epic 1,32×, Legendary 1,50× và Mythic 1,75×. Đây là hệ số trong mã, chưa chốt cân bằng P05.
+- **Quyền sở hữu.** Vật phẩm RPG gắn với đời nhân vật. Khi nhặt lại, cần khớp stack vật lý với hồ sơ instance và lịch sử thay đổi trước khi bật hiệu lực. Thiếu stack đã giao không dẫn đến tự cấp lại. Giao dịch chưa rõ kết quả phải đối soát. Không hứa giao đúng một lần xuyên SQLite và inventory Paper.
+
+| Tab [BlacksmithGui](src/main/java/com/ashenrealms/rpg/gui/BlacksmithGui.java) | Hành vi | Bằng chứng |
+|---|---|---|
+| CRAFT_T1 | A + B + vàng, tạo instance T1 | Đã kiểm thử GP với Greatsword |
+| TIER_UPGRADE | Nâng một bậc, theo dõi Pity | Đã kiểm thử mẫu T2 → T3. Nhánh thất bại có commit mới đạt ngoại tuyến ở RT-11 |
+| REPAIR | Phục hồi độ bền theo chi phí | Đã triển khai, P07 chờ duyệt |
+| RUNE_INFUSION | Mở, khảm hoặc sửa ô hỏng | Đã triển khai, P05/P07 chờ duyệt |
+| STONE_FUSION | Ghép đá 5:1 | Đã duyệt nguyên tắc, điều kiện mở chờ duyệt |
+| STAT_PREVIEW | Dự tính thay đổi chỉ số, không tiêu hao hoặc đổi trang bị | Có mã xem trước, cần xác minh phạm vi từng loại |
+
+### Khả năng rèn vũ khí đầu tiên theo lớp
+
+**Đối chiếu tĩnh · Chờ Owner P07.** Với số dư đầu 0 và thưởng thử GO, chỉ 4/12 công thức vũ khí dùng cả hai nguyên liệu thuộc Valthera. Tám công thức khác cần ít nhất một nguyên liệu được cấu hình ở tầng cao hơn. T1 là cấp trang bị, không đảm bảo mọi công thức đều làm được ở Tầng 1.
+
+| Lớp | Vũ khí | Shard / Core cần | Vàng cần | Còn thiếu sau thưởng |
+|---|---|---:|---:|---:|
+| Vanguard | Greatsword | 4 / 2 | 150 | 0, đã thử GP |
+| Arcanist | Staff | 3 / 2 | 160 | 10 vàng |
+| Ranger | Longbow | 3 / 2 | 155 | 5 vàng |
+| Warden | Tower Mace | 3 / 2 | 165 | 15 vàng |
+
+Nếu mục tiêu là cả bốn lớp đều có thể rèn ngay, cần quyết định cách bù phần thiếu. Nếu muốn người chơi phải kiếm thêm, cần chứng minh có nguồn vàng tiếp cận được trước khi chặn tiến trình. Khoản thưởng hiện đến **trước** lúc chọn lớp, nên không thể dựa vào lớp tương lai để tính số dư ở bước đó.
+
+**Rune · Chờ Owner.** Ô khảm có thể bị khóa, trống, đã khảm hoặc hỏng. Bảng giữ cả đề xuất ngày 16/12 và [runes.yml hiện tại](src/main/resources/config/runes.yml). Chưa thay đổi chỉ số.
+
+| Rune | Bản cập nhật gameplay | Cấu hình hiện tại |
+|---|---|---|
+| Ruby | STR | STR +4 |
+| Sapphire | INT | INT +4 |
+| Emerald | HP | VIT +4, ảnh hưởng HP gián tiếp |
+| Topaz | AGI / DEX | AGI +4, DEX +2 |
+| Amethyst | CRIT | WIS +4, RES +2 |
+| Diamond | DEF / RES | DEF +4, CRIT +1,5 |
+
+## 6. Boss, kinh tế và chống farm
+
+**Kế hoạch M4 · Chưa mở.** Một người hoặc Party tối đa năm người dùng Challenge Key vào khu vực riêng. Theo Blueprint, với N người, hệ số HP là `1 + 0,65 × (N − 1)`, hệ số sát thương là `1 + 0,15 × (N − 1)`. Mẫu ba người cho 2,30× HP và 1,30× sát thương. AoE từ ba người và quái hỗ trợ thuộc thiết kế. Cần chốt điều kiện triệu hồi, cách tính người hợp lệ và xử lý rời trận.
+
+**Loot cá nhân.** Kiểm trận hợp lệ, đóng góp sát thương tối thiểu và điều kiện nhiệm vụ cho từng người. Floor Seal yêu cầu hoàn tất chính tuyến. Gold phục vụ rèn, sửa, nâng cấp và giao dịch. Hai nguyên liệu của Greatsword T1 đều thuộc Valthera. Hậu tố `02` của Mossy Stone Core là mã nguyên liệu, không phải Tầng 2. Chưa mở nguồn rơi đá hay vòng farm dài hạn.
+
+| Chênh lệch cấp người chơi trừ cấp quái | Hệ số dự kiến |
+|---|---:|
+| > 10 | 5% |
+| 6 đến 10 | 25% |
+| 1 đến 5 | 70% |
+| 0 | 100% |
+| −10 đến −5 | 110% |
+
+Đây là hệ số nhân loot. Blueprint còn nêu 100% cho mọi chênh lệch ≤ 0, chồng với dải 110%. **P08** cần chốt thứ tự ưu tiên và các khoảng âm còn lại trước khi triển khai. Không suy ra tỷ lệ rơi tuyệt đối.
+
+## 7. Xã hội và giao diện
+
+**Kế hoạch M5–M6.** Quest chính tuyến và theo tộc, Sanctuary an toàn, Party tối đa 5 người với XP và HUD nhóm, Guild có chat và kho chung. Dự kiến trao đổi trực tiếp qua `/trade` và đấu giá tại Nexus qua `/ah`. Chưa công bố hai lệnh này khả dụng.
+
+| Phe phái | Động cơ |
+|---|---|
+| The Dawn Covenant | Bảo vệ phong ấn và trật tự |
+| The Arcane Conclave | Nghiên cứu năng lượng Aetherion |
+| The Dragon Throne | Khôi phục quyền lực Long tộc |
+| The Veiled Order | Tìm sự thật bị thần linh che giấu |
+| The Verdant Circle | Giữ cân bằng tự nhiên |
+| The Ashen Choir | Giải phóng Aetherion |
+
+**Đã duyệt Vanilla-first.** Client không bắt buộc modpack hay launcher riêng. Resource Pack tùy chọn. Khi từ chối hoặc tải lỗi, người chơi vẫn cần đọc được thông tin và dùng vật phẩm, GUI, kỹ năng. Core quyết định mọi thay đổi nhân vật. Animation chỉ thể hiện kết quả đã xác nhận, cần xử lý ưu tiên và kết thúc khi đổi trạng thái, chết, đổi thế giới hoặc thoát. Chưa chốt máy trạng thái animation chi tiết.
+
+| Hạng mục | Hiện trạng và ranh giới |
+|---|---|
+| Ngoại hình | [14 nguồn V5](asset_workspace/characters_14_v5/Manifest.json) đã duyệt theo hồ sơ mới hơn. [28 texture R4](src/main/resources/r4) cho hai dáng tay. Duyệt nguồn không xác nhận gán skin động cho 100 người. |
+| HUD và hồ sơ | [GL](review/scale-04b/gl.json) kiểm khả năng đọc ở 960×600 ngoài giao chiến. Mục tiêu vẫn là hồ sơ giấy cổ, portrait trái, thông tin trên, hướng dẫn, bốn thanh và hai bảng chỉ số. Chưa đồng nhất chat với GUI master. |
+| Mỹ thuật | ASHEN_ART_MASTER_001 ưu tiên hơn khung tím cũ. Mực nâu `#49352D`, vàng cổ `#D4AF37`. Bronze `#B08D57` chỉ minh họa. Giữ bảng màu trang bị riêng. 31 icon, model theo Tier, tooltip đầy đủ và GUI thiết bị cần duyệt độc lập. |
+| Thử nghiệm cũ | [Hồ sơ R5 và R4](PROJECT_REVIEW.md) ghi nhận BetterModel Player Disguise thuộc kiến trúc cũ, P0-01 PARTIAL, S5 HOLD. Chưa tích hợp Split01. Chỉ dẫn Human Male pilot và cấm sản xuất thêm 13 mẫu trong bản gửi thuộc mốc trước V5. Chưa mở lại camera hay sản xuất asset. |
+
+## 8. Tiến độ và điều kiện nghiệm thu
+
+| Mốc | Trạng thái | Phạm vi còn lại |
+|---|---|---|
+| M1 · Foundation | Đã triển khai, đã kiểm thử mẫu | Tài khoản online, chuyển dữ liệu thật và tải production chưa duyệt |
+| M2.1 · Stat, Resource | Đã triển khai, đã kiểm thử mẫu | Chưa bao phủ mọi tổ hợp tộc, lớp, trang bị |
+| M2.2 · Combat, Skill | Một phần | [Ma trận Vanguard](review/scale-04b/MATRIX.md) 35 PASS và 3 PARTIAL qua nhiều phiên bản. DMG-05 giữ chuột nhiều tick, CC-04 né thật trước hạn choáng cũ, ADM-03 callback tự nhiên qua phiên |
+| M3 · Items, Blacksmith | Đang nghiệm thu | SCALE-04A được chấp nhận tại sandbox với ngoại lệ. RT-11 PAPER NOT_RUN cho thất bại có commit, INT-02 PARTIAL, INT-05/08/09/10 PAPER NOT_RUN tại mốc 04A. Không quy đổi sang chứng nhận toàn bộ 04B |
+| M3 UX | Một phần | R4 có mẫu hai client localhost. Cần chứng minh identity, fallback nhiều viewer và tải. Giữ tùy chọn tắt hiển thị |
+| M4 · Boss, Loot | Kế hoạch | Challenge Key, scaling, điều kiện loot cá nhân, P08 |
+| M5 · Eternal Tower | Kế hoạch | Nhiệm vụ, mở tầng, Thánh Tích, Sanctuary, endgame |
+| M6 · Social, Economy | Kế hoạch | Party, Guild, giao dịch, đấu giá, phe phái |
+
+Năm nhóm quản lý đề xuất gồm Core RPG, trang bị và kinh tế, mỹ thuật và trải nghiệm, PvE và thế giới, xã hội và endgame. Chúng không đổi thứ tự milestone. [Báo cáo tiến độ](SCALE_04B_PROGRESS.md) ghi phạm vi từng lượt. Không dùng tỷ lệ test hoặc số model làm phần trăm hoàn thành dự án.
+
+## 9. Quyết định còn mở
+
+| Quyết định | Cần chốt | Trước khi chốt |
+|---|---|---|
+| P05 | Hệ số Tier, ngưỡng cân bằng, Rune và Set Bonus. Đặc biệt ba dòng khác biệt trong bảng Rune | Giữ cấu hình hiện có |
+| P06 | Sáu bước nâng Tier, loại đá, số lượng, vàng, xác suất, hậu quả thất bại và Pity | Không dùng tỷ lệ sandbox làm cam kết |
+| P07 | Công thức A+B, giới hạn độ hiếm, Repair, socket và Fusion. Xem xét riêng khoản thưởng tập luyện GO | Giữ thưởng mặc định tắt |
+| P08 | Nguồn nguyên liệu, đá, loot, đóng góp và chống farm | Chờ mở M4 |
+| Phát hành | Phạm vi xác thực, kiểm tải phân tán và tập trung, phục hồi sự cố và vận hành | RELEASE HOLD. Không triển khai production, không migration dữ liệu thật |
+
+**Ưu tiên tiếp theo trong M3.** Kiểm tra trực tiếp hành trình rèn của ba lớp còn lại sau khi chốt nguồn vàng Tầng 1. Xác minh thao tác GUI thực và các ca combat còn thiếu. Giữ riêng [các blocker lịch sử](design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/M3_ACTIVE_BLOCKERS.md) và bằng chứng hiện hành. Bản tổng hợp này không cấp quyền mở milestone mới.
