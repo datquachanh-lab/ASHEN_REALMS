@@ -157,7 +157,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 yield true;
             }
             case "class" -> handleClass(sender);
-            case "blacksmith" -> handleBlacksmith(sender);
+            case "blacksmith" -> handleBlacksmith(sender, args);
             case "admin" -> handleAdmin(sender, Arrays.copyOfRange(args, 1, args.length));
             default -> {
                 sendUsage(sender);
@@ -166,7 +166,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         };
     }
 
-    private boolean handleBlacksmith(CommandSender sender) {
+    private boolean handleBlacksmith(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
             sender.sendMessage(MessageUtils.error("Lệnh /ashen blacksmith chỉ dành cho người chơi trong game."));
             return true;
@@ -180,7 +180,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(MessageUtils.error("Hệ thống Thợ Rèn chưa sẵn sàng."));
             return true;
         }
-        gui.open(player);
+        if (args.length == 1) gui.open(player);
+        else if (args.length == 3 && args[1].equalsIgnoreCase("cost"))
+            gui.showCost(player, args[2].toLowerCase(Locale.ROOT));
+        else player.sendMessage(MessageUtils.info("/ashen blacksmith cost <mã trang bị> • Nhấn Tab để xem danh sách."));
         return true;
     }
 
@@ -637,6 +640,14 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 options.add("admin");
             }
             return filterPrefix(options, args[0]);
+        }
+
+        if (args.length >= 2 && args[0].equalsIgnoreCase("blacksmith")
+                && sender instanceof Player && sender.hasPermission(PERM_BLACKSMITH)) {
+            if (args.length == 2) return filterPrefix(List.of("cost"), args[1]);
+            var smith = blacksmithGui != null ? blacksmithGui : plugin == null ? null : plugin.getBlacksmithGui();
+            if (args.length == 3 && args[1].equalsIgnoreCase("cost") && smith != null)
+                return filterPrefix(smith.templateIds(), args[2]);
         }
 
         if (args.length == 2 && args[0].equalsIgnoreCase("unequip"))

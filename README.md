@@ -1,4 +1,4 @@
-> [GK–GL · Đã sửa HUD che hồ sơ Vanguard](SCALE_04B_PROGRESS.md) · 1.262/1.262 ngoại tuyến · Paper 1.21.4 ở 960×600 · RELEASE HOLD
+> [GM–GN · Tra cứu chi phí rèn T1 và phần còn thiếu](SCALE_04B_PROGRESS.md) · 1.265/1.265 ngoại tuyến · Đã kiểm tra trên Paper localhost · RELEASE HOLD
 > [GB · Iron Wall sau khi vào lại](SCALE_04B_PROGRESS.md) · Giữ 68/90 MP và hồi chiêu theo mốc cũ · 2 ảnh F2 · RELEASE HOLD
 > [FY và FZ · Vào lại nhanh](SCALE_04B_PROGRESS.md) · 1.250/1.250 ngoại tuyến · Đã sửa lỗi hồi sớm trong mẫu Paper sau trúng đòn · RELEASE HOLD
 > [FU · Đổi giáp và đăng nhập lại](SCALE_04B_PROGRESS.md) · 1.242/1.242 ngoại tuyến · Paper đạt trong mẫu hai phiên cách nhau 19,123 giây

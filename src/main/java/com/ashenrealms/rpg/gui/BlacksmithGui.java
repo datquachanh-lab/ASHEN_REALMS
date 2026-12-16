@@ -13,6 +13,7 @@ import com.ashenrealms.rpg.crafting.StoneFusionEngine;
 import com.ashenrealms.rpg.crafting.TierUpgradeEngine;
 import com.ashenrealms.rpg.crafting.TransactionCoordinator;
 import com.ashenrealms.rpg.crafting.TransactionCoordinator.DeliveryResult;
+import com.ashenrealms.rpg.database.CraftingBalances;
 import com.ashenrealms.rpg.database.ItemTransactionLedger;
 import com.ashenrealms.rpg.items.EquipmentManager;
 import com.ashenrealms.rpg.items.EquipmentSlot;
@@ -147,6 +148,7 @@ public final class BlacksmithGui {
     private final NamespacedKey itemInstanceKey;
     private final NamespacedKey itemTemplateKey;
     private final NamespacedKey itemRevisionKey;
+    private final Map<UUID, Object> costRequests = new ConcurrentHashMap<>();
     private final Map<UUID, SessionState> sessions = new ConcurrentHashMap<>();
     private final Set<UUID> suppressingClose = ConcurrentHashMap.newKeySet();
 
@@ -205,6 +207,61 @@ public final class BlacksmithGui {
         return CONTENT_SLOTS.length;
     }
 
+    public List<String> templateIds() {
+        return recipeRegistry.getRecipes().values().stream().map(CraftingRecipe::templateId).distinct().sorted().toList();
+    }
+
+    static String costLine(String name, long available, long needed) {
+        return name + " " + available + "/" + needed
+                + (available < needed ? " • thiếu " + (needed - available) : " • đủ");
+    }
+
+    /** Does not open the smith or reconcile pending deliveries. */
+    public void showCost(Player player, String templateId) {
+        var recipe = recipeRegistry.findByTemplateId(templateId).orElse(null);
+        if (recipe == null) {
+            player.sendMessage(MessageUtils.warn("Không có công thức T1 này. Nhấn Tab để xem danh sách."));
+            return;
+        }
+        UUID id = player.getUniqueId();
+        long generation = characterManager.generation(id);
+        long epoch = characterManager.sessions().currentEpoch(id);
+        if (generation <= 0 || characterManager.isLoading(id)
+                || !characterManager.sessions().isCurrent(id, epoch)
+                || characterManager.getCached(id).filter(c -> c.generation() == generation).isEmpty()) {
+            player.sendMessage(MessageUtils.warn("Hồ sơ chưa sẵn sàng."));
+            return;
+        }
+        Object token = new Object();
+        if (costRequests.putIfAbsent(id, token) != null) {
+            player.sendMessage(MessageUtils.info("Đang kiểm tra nguyên liệu."));
+            return;
+        }
+        plugin.getDatabaseManager().supplyAsync(db -> CraftingBalances.read(db, id, generation, recipe))
+                .whenComplete((balances, error) -> {
+                    if (!plugin.isEnabled()) return;
+                    plugin.getServer().getScheduler().runTask(plugin, () -> {
+                        if (!costRequests.remove(id, token) || !player.isOnline()
+                                || !characterManager.sessions().isCurrent(id, epoch)
+                                || characterManager.generation(id) != generation || characterManager.isLoading(id)) return;
+                        if (error != null || balances.isEmpty()) {
+                            player.sendMessage(MessageUtils.warn("Chưa xác minh được số dư."));
+                            return;
+                        }
+                        var balance = balances.get();
+                        if (plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
+                        String name = itemRegistry.findTemplate(templateId).map(ItemTemplate::displayName).orElse(templateId);
+                        String a = itemRegistry.findMaterial(recipe.materialAId()).map(MaterialDefinition::displayName).orElse(recipe.materialAId());
+                        String b = itemRegistry.findMaterial(recipe.materialBId()).map(MaterialDefinition::displayName).orElse(recipe.materialBId());
+                        player.sendMessage(MessageUtils.info(name + " [T1] • Đang có / cần"));
+                        player.sendMessage(costLine("Vàng", balance.gold(), recipe.goldCost()));
+                        player.sendMessage(costLine(a, balance.first(), recipe.materialAAmount()));
+                        player.sendMessage(costLine(b, balance.second(), recipe.materialBAmount()));
+                        player.sendMessage("Thợ Rèn sẽ kiểm tra lại khi rèn.");
+                    });
+                });
+    }
+
     public boolean open(Player player) {
         UUID uuid = player.getUniqueId();
         if (characterManager.isLoading(uuid)) {
@@ -228,6 +285,7 @@ public final class BlacksmithGui {
 
     public void onQuit(UUID uuid) {
         if (uuid != null) {
+            costRequests.remove(uuid);
             suppressingClose.remove(uuid);
             sessions.remove(uuid);
         }
@@ -633,6 +691,7 @@ public final class BlacksmithGui {
                     .lore(List.of(
                             Component.text("Nguyên liệu A: " + matAName + " x" + r.materialAAmount(), NamedTextColor.GRAY),
                             Component.text("Nguyên liệu B: " + matBName + " x" + r.materialBAmount(), NamedTextColor.GRAY),
+                            Component.text("/ashen blacksmith cost " + r.templateId(), NamedTextColor.AQUA),
                             Component.text("Gold: " + r.goldCost(), NamedTextColor.GOLD),
                             Component.text(selected ? ">> Đang chọn (Nhấn Cái Đe để rèn) <<" : "Nhấn để chọn công thức",
                                     selected ? NamedTextColor.GREEN : NamedTextColor.DARK_GRAY)

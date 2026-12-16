@@ -10,6 +10,14 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GM–GN · Xem số nguyên liệu còn thiếu trước khi rèn
+
+Dùng `/ashen blacksmith cost wpn_vanguard_greatsword` hoặc nhập `/ashen blacksmith cost ` rồi nhấn Tab. Người chơi có quyền Thợ Rèn xem được số đang có, số cần và phần thiếu. Lệnh đọc vàng và hai số dư cùng lúc theo UUID và đời nhân vật. Kết quả chỉ có giá trị tại thời điểm đọc. Việc chi tiêu vẫn do giao dịch rèn kiểm tra. Mở GUI như cũ bằng `/ashen blacksmith`.
+
+- [GM ngoại tuyến](review/scale-04b/gm.json) đạt 22/22 tập trung và 1.265/1.265 hồi quy. Đã kiểm ví trống, số dư một phần, tài sản thuộc người khác, sai đời, yêu cầu lặp, đủ và dư. 394 đầu vào khớp, 463 lớp khớp JAR.
+- [GN trên Paper 232](review/scale-04b/gn.json) dùng bản sao GJ, đúng một client 1.21.4 từ cache. Tab hoàn thành mã từ `wpn_vanguard_gr`. [Cả hai lần tra cứu](review/scale-04b/gn-cost.png) đều báo thiếu 150 vàng, 4 Ashen Iron Shard, 2 Mossy Stone Core. Mã không tồn tại bị từ chối giữa hai lần. Các bảng SQLite chỉ đổi players.updated_at của người thử, ba inventory giữ nguyên, client và server thoát mã 0.
+- Chưa kiểm thao tác rê chuột đọc lệnh trên biểu tượng công thức. Giá trong recipes.yml vẫn là đề xuất. Chưa xác minh đường kiếm đủ cả hai nguyên liệu và vàng bằng gameplay từ nhân vật mới. GN không cấp tài nguyên, không rèn và không thay đổi tỷ lệ rơi. RELEASE HOLD.
+
 ## GK–GL · Hồ sơ sau khi chọn lớp
 
 **Đã khắc phục chồng chữ trong mẫu GJ ở 960×600.** Trước đây việc nhường chỗ cho chat phụ thuộc vào gợi ý hướng dẫn. Nhân vật đã chọn lớp không còn gợi ý. Nay lệnh `/ashen profile` có dữ liệu mở khoảng đọc riêng 10 giây cho đúng phiên và thế giới. Cảnh báo, trạng thái chiến đấu và hiệu ứng đang hoạt động vẫn được ưu tiên.
