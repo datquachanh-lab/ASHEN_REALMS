@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KD · M3 · Kiểm tra Ghép đá và Rune trong Minecraft
+
+[Biên bản và SHA-256](review/scale-04b/kd/result.json) · [Chọn T6](review/scale-04b/kd/tier.png) · [Giá ghép](review/scale-04b/kd/price.png) · [Búa T7](review/scale-04b/kd/weapon.png) · [Rune](review/scale-04b/kd/rune.png)
+
+Paper 232 và client Java 1.21.4 trên localhost, JAR KC, Compact, 960×600, GUI scale 2. Sáu hình đá phân biệt được. Mặc định chọn 5 T1 → 1 T2. Đổi sang T6, tooltip xác nhận 5 T6 → 1 T7 với 100 vàng. Tab Rune hiện sáu biểu tượng, búa T7 có 3/3 Ruby, Aegis Diamond báo hết ô. Không xác nhận ghép hay khảm. Shift-click được đo riêng ở KB, không tính lại trên KC.
+
+Sau khi đóng client và Paper (mã 0), SQLite quick_check đạt. So với bản nguồn JW, bảy bảng không đổi, 20.150 vàng và chín stack trong playerdata khớp ô, instance, chủ, đời và revision. Phạm vi RC-19A là các ảnh trên. Chưa duyệt mỹ thuật 3D. RELEASE HOLD.
+
 ## KC · M3 · Biểu tượng đá trong Lò Rèn
 
 [Đối chiếu cấu hình và gói tin](review/scale-04b/kc/result.json) · [Tra ID bằng registry Paper](review/scale-04b/kc/StoneIds.java).
