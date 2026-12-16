@@ -196,8 +196,8 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             var label = new EquipmentLabel(stack.getData(DataComponentTypes.CUSTOM_NAME),
                     lore == null ? List.of() : lore.lines());
             var template = core.getItemRegistry().requireTemplate(live.template());
-            if (template.slot().isWeapon() && row.hasRace() && live.matches(item, session, 1))
-                com.ashenrealms.rpg.gui.WeaponArt.apply(stack, row.getRace(), item.templateId(), item.tier());
+            if (row.hasRace() && live.matchesEquipment(item, session, 1))
+                com.ashenrealms.rpg.gui.WeaponArt.apply(stack, row.getRace(), row.getPlayerClass(), item.templateId(), item.tier());
             (template.slot().isWearable() ? WeaponTooltip.refreshArmor(label,template,item,live,session,core.getItemRegistry())
                     : WeaponTooltip.refresh(label,template,item,live,session,core.getItemRegistry())).ifPresent(next -> {
                 if (!Objects.equals(next.name(),label.name()))

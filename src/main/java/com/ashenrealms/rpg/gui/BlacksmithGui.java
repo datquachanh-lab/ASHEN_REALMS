@@ -775,7 +775,7 @@ public final class BlacksmithGui {
         pdc.set(itemTemplateKey, PersistentDataType.STRING, templateId);
         pdc.set(itemRevisionKey, PersistentDataType.INTEGER, 0);
         stack.setItemMeta(meta);
-        if (scoped && template.slot().isWeapon())
+        if (scoped && (template.slot().isWeapon() || template.slot().isWearable()))
             decorate(stack, record.ownerUuid(), record.generation(), templateId, Tier.T1);
         Map<Integer, ItemStack> leftover = player.getInventory().addItem(stack);
         boolean ok = leftover.isEmpty();
@@ -910,7 +910,7 @@ public final class BlacksmithGui {
         try {
             if (generation > 0) characterManager.getCached(owner)
                     .filter(row -> row.generation() == generation && row.hasRace())
-                    .ifPresent(row -> WeaponArt.apply(icon, row.getRace(), template, tier));
+                    .ifPresent(row -> WeaponArt.apply(icon, row.getRace(), row.getPlayerClass(), template, tier));
         } catch (RuntimeException ex) {
             plugin.getLogger().warning("[Atelier] visual deferred for " + template + " " + ex);
         }

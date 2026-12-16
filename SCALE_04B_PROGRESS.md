@@ -6,6 +6,12 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KP · M3 · Sentinel trong Lò Rèn và túi đồ
+
+[Phạm vi và hướng dẫn](review/scale-04b/kp/README.md) · [Thử nghiệm offline](review/scale-04b/kp/tests.json) · [Đăng nhập](review/scale-04b/kp/result.json) · [Nâng bậc](review/scale-04b/kp/upgrade.json) · [Pack tùy chọn](ui/royal/AshenRoyalSentinel.zip)
+
+Đã tích hợp 1.176 biến thể trang bị cùng 588 mẫu vũ khí qua pack riêng, giữ Atelier cũ. Offline 181/181 tập trung và 1.488/1.488 hồi quy. Paper 232 localhost, Human Vanguard. Sáu thẻ Lò Rèn khớp sáu món T1. Mũ, nhẫn và dây chuyền lên T2 qua ba giao dịch. Chín instance nguyên vẹn. Kiểm chứng giao thức từ chối pack, chưa nghiệm thu hiển thị trên client nhận Sentinel hay giáp khi mặc. RC-19B còn mở. RELEASE HOLD.
+
 ## KM–KO · M3 · Ô 1 sau khi chết và thư viện Sentinel
 
 - KM · Đã sửa trường hợp nhặt lại vũ khí rơi sau khi chết, bonus trở lại nhưng kiếm nằm ngoài ô 1. PaperWeapons chỉ di chuyển stack đang giữ sau khi xác minh receipt, revision và custody. Giữ nguyên nếu ô 1 có đồ thật hoặc con trỏ bận. Offline 281/281 tập trung và 1.485/1.485 hồi quy. [Rơi rồi nhặt](review/scale-04b/km/m3_km_return.json) · [Giữ đồ](review/scale-04b/km/m3_km_hold.json). Paper 232, chết do công cụ đặt HP về 0, đủ 9 instance, 7 món đang trang bị mỗi món −10 độ bền và +1 revision, 2 món cất giữ nguyên. Kiếm về ô 1 trong cả hai mẫu.

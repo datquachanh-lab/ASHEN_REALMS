@@ -37,6 +37,11 @@ public final class RoyalUi implements Listener {
 
     // Panel and Fit share the same glyph contract, but not the same archive.
     record Archive(UUID id, String url, String sha1) {}
+    static final String SENTINEL_SHA1 = "3710097ef7e63ca778a5396db641de79de9e954c";
+    static Archive sentinel(String url, Archive fallback) {
+        return url == null || url.isBlank() ? fallback : new Archive(COMPACT_PACK,url,SENTINEL_SHA1);
+    }
+
     static final String ATELIER_SHA1 = "8ff4d943d24ea680bf4c6d6cdbe8919df9fcd555";
     static Archive atelier(String url, Archive fallback) {
         return url == null || url.isBlank() ? fallback : new Archive(COMPACT_PACK, url, ATELIER_SHA1);
@@ -59,8 +64,8 @@ public final class RoyalUi implements Listener {
     public record Offers(org.bukkit.plugin.java.JavaPlugin plugin) implements Listener {
         @EventHandler public void join(PlayerJoinEvent event) {
             var cfg=plugin.getConfig();
-            var pack=atelier(cfg.getString("royal-ui.atelier-url"),archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
-                    cfg.getString("royal-ui.journal-url")));
+            var pack=sentinel(cfg.getString("royal-ui.sentinel-url"),atelier(cfg.getString("royal-ui.atelier-url"),archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
+                    cfg.getString("royal-ui.journal-url"))));
             if (!offer(pack.url(),plugin.getServer().getServerResourcePack()!=null,cfg.getBoolean("r4-local.enabled"))) return;
             Player p=event.getPlayer();
             plugin.getServer().getScheduler().runTask(plugin,()->{
