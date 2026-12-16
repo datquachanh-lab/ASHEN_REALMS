@@ -2,6 +2,18 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## Mốc dừng Owner · Trước M4
+
+Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
+
+## JO · M3 · Khảm Ruby, đăng nhập lại và ghép đá
+
+[Menu, giao dịch và dữ liệu hai lượt](review/scale-04b/jo/result.json) · Paper 232, JAR JN, protocol 769 localhost, không có đồ họa. Bản sao dữ liệu, chỉ cấp tài nguyên thử qua API nghiệp vụ. Không sửa SQL, RNG hay PDC.
+
+- RC-09 đạt nhánh thành công. [RubyQA](review/scale-04b/jo/RubyQA.java) cấp 550 vàng. Thao tác menu mở ô 250 vàng và khảm Crimson Ruby 300 vàng một lần với xác suất 75%. PDC và SQLite 5 → 6 → 7. Đại kiếm T3 giữ 110/140, Weapon Power 23,76. Một Ruby gốc STR +4, STR cuối 30,1504 → 34,6304. Sau restart không cộng trùng. Nhánh thất bại và RC-10 sửa ô hỏng chưa kiểm trên Paper.
+- RC-11 đạt T1 → T2. [FusionQA](review/scale-04b/jo/FusionQA.java) cấp 5 đá T1 và 100 vàng. Một lần xác nhận, còn 0 đá T1, 1 đá T2 và 0 vàng. Không đổi hàng trang bị. Ledger 25 → 27 → 28, đủ ba checksum và đúng đời 1.
+- RC-12 đạt phần hiển thị lựa chọn qua giao thức. Sáu cấp nguồn T1–T6, không có T7 để chọn. Không giả lập thao tác T7. Cả hai phiên tắt sạch, SQLite quick_check đạt. Không suy từ dữ liệu giao thức sang nghiệm thu trực quan.
+
 ## JN · M3 · Giá sửa ngay trên thẻ trang bị trong Lò Rèn
 
 [Kiểm thử và nội dung menu](review/scale-04b/jn.json) · Đạt 153/153 tập trung, 1.465/1.465 hồi quy, giữ 1.463 ca cũ. Khớp 485 lớp với JAR. Thẻ vũ khí và giáp trong Lò Rèn hiện trạng thái chọn thay cho lệnh mặc lại. Giữ nguyên cảnh báo đồ hỏng và hướng dẫn trên vật phẩm thật. Giá lấy từ cấu hình hiện hành.
