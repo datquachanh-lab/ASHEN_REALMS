@@ -1,0 +1,102 @@
+{
+  "core": "2A3BE49ED2BA09B6B13A2F43D5DAE3B493A41EE5B6768F5125940950FBA0B0CD",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "log": "B8EA202EBCDC65D878CDBDA3F748A90202D768C393B37DE0BE50E300A1FA13E3",
+  "before": "2E54AB2BC9815FE85E08133D8685880FA969B649575ADD9B607A92EDF38876EA",
+  "after": "F34DDACAB15CAF598836975A162DFA960BFB35FBAE53B18DE2E0A0A93B2FD86A",
+  "sessions": [
+    {
+      "name": "KNRanger",
+      "dispatch": "[02:36:06 INFO]: [AshenRPG] [SkillDebug] dispatch player=KNRanger slot=0 left=true main=true skill=basic_ranger matches=true accepted=true",
+      "bridge": "[02:36:04 INFO]: [AshenRPG] [Weapon] equip owner=80cb1e48-aa69-3e56-8ae9-26884d7f71ea generation=1 epoch=1 STR=10.0 VIT=10.0 bridge=EQUIPPED_VALID/16.0 active=WeaponCustody[owner=80cb1e48-aa69-3e56-8ae9-26884d7f71ea, life=1, epoch=1, slot=0, id=ca11d4ea-e8e3-3ab4-8caf-8a43f0c401c3, template=wpn_ranger_longbow, revision=0]",
+      "model": [
+        "ashen:atelier/seraphim_ranger_longbow_t1"
+      ],
+      "receipt": [
+        "112063c3-9288-4ad4-8e08-02a8e694c0fe",
+        "80cb1e48-aa69-3e56-8ae9-26884d7f71ea",
+        "CRAFT_T1",
+        "{\"recipeId\":\"recipe_wpn_ranger_longbow\",\"templateId\":\"wpn_ranger_longbow\",\"instanceId\":\"ca11d4ea-e8e3-3ab4-8caf-8a43f0c401c3\",\"tier\":\"T1\",\"rarity\":\"COMMON\"}",
+        "00386cb6d4523c23a09b25015f575efd596298a76bf5caa0be3c299387f1fb91",
+        "DELIVERED",
+        1797449760371,
+        1797449760410,
+        1,
+        null,
+        "recipe_wpn_ranger_longbow"
+      ],
+      "player": "BB4A2039A00FE6A427442174C550C20AAE6924CCC74D5177AC24367322BE4CB4",
+      "slot": 0,
+      "components": {
+        "ashenrpg:item_template_id": "wpn_ranger_longbow",
+        "ashenrpg:item_instance_id": "ca11d4ea-e8e3-3ab4-8caf-8a43f0c401c3",
+        "ashenrpg:character_generation": 1,
+        "ashenrpg:item_owner": "80cb1e48-aa69-3e56-8ae9-26884d7f71ea",
+        "ashenrpg:item_revision": 0
+      },
+      "trace": "B2F696806B6169B860583A6F30AC902EB59240E7FB15FD3153D8F6263AE5EA52"
+    },
+    {
+      "name": "KNArcanist",
+      "dispatch": "[02:36:19 INFO]: [AshenRPG] [SkillDebug] dispatch player=KNArcanist slot=0 left=true main=true skill=basic_arcanist matches=true accepted=true",
+      "bridge": "[02:36:17 INFO]: [AshenRPG] [Weapon] equip owner=f1104154-efa9-3f22-9742-c03fa0b605a3 generation=1 epoch=2 STR=10.0 VIT=10.0 bridge=EQUIPPED_VALID/16.0 active=WeaponCustody[owner=f1104154-efa9-3f22-9742-c03fa0b605a3, life=1, epoch=2, slot=0, id=134c3e37-8e45-39fa-8aec-508bd112ecfc, template=wpn_arcanist_staff, revision=0]",
+      "model": [
+        "ashen:atelier/high_elf_arcanist_staff_t1"
+      ],
+      "receipt": [
+        "1040acd7-d639-4a25-8201-79e0bd7e6dfb",
+        "f1104154-efa9-3f22-9742-c03fa0b605a3",
+        "CRAFT_T1",
+        "{\"recipeId\":\"recipe_wpn_arcanist_staff\",\"templateId\":\"wpn_arcanist_staff\",\"instanceId\":\"134c3e37-8e45-39fa-8aec-508bd112ecfc\",\"tier\":\"T1\",\"rarity\":\"COMMON\"}",
+        "0a56c999d97699bda6d7c243e1bbaae33b456a9a7cc1a680ced5c41c62c877a8",
+        "DELIVERED",
+        1797449774770,
+        1797449774811,
+        1,
+        null,
+        "recipe_wpn_arcanist_staff"
+      ],
+      "player": "B85B15F1BF984D92A23CB7FDBAC98825EB2FB271F39CD0DEEDDA9D7CC8ED9FFD",
+      "slot": 0,
+      "components": {
+        "ashenrpg:item_template_id": "wpn_arcanist_staff",
+        "ashenrpg:item_instance_id": "134c3e37-8e45-39fa-8aec-508bd112ecfc",
+        "ashenrpg:character_generation": 1,
+        "ashenrpg:item_owner": "f1104154-efa9-3f22-9742-c03fa0b605a3",
+        "ashenrpg:item_revision": 0
+      },
+      "trace": "0C178BC3CC92E8399349CA22BB59E74DE595D42C4247C7A02E3B01673DA5FCD2"
+    },
+    {
+      "name": "KNWarden",
+      "dispatch": "[02:36:33 INFO]: [AshenRPG] [SkillDebug] dispatch player=KNWarden slot=0 left=true main=true skill=basic_warden matches=true accepted=true",
+      "bridge": "[02:36:31 INFO]: [AshenRPG] [Weapon] equip owner=e0d1f0d6-b60c-3cce-8c69-0ecc3dc49a3f generation=1 epoch=3 STR=10.0 VIT=19.040000000000003 bridge=EQUIPPED_VALID/15.0 active=WeaponCustody[owner=e0d1f0d6-b60c-3cce-8c69-0ecc3dc49a3f, life=1, epoch=3, slot=0, id=dcf0655b-1476-3d76-ac50-3f7734b51217, template=wpn_warden_tower_mace, revision=0]",
+      "model": [
+        "ashen:atelier/drakari_warden_tower_mace_t1"
+      ],
+      "receipt": [
+        "ba2f14c7-ff71-4399-a36c-226664f8d489",
+        "e0d1f0d6-b60c-3cce-8c69-0ecc3dc49a3f",
+        "CRAFT_T1",
+        "{\"recipeId\":\"recipe_wpn_warden_tower_mace\",\"templateId\":\"wpn_warden_tower_mace\",\"instanceId\":\"dcf0655b-1476-3d76-ac50-3f7734b51217\",\"tier\":\"T1\",\"rarity\":\"COMMON\"}",
+        "91bc61553f2bd39f0c8698ba5db548b906dce52b95d7aee20f691ec8decfe0f2",
+        "DELIVERED",
+        1797449788809,
+        1797449788864,
+        1,
+        null,
+        "recipe_wpn_warden_tower_mace"
+      ],
+      "player": "1DAC5C9CCCD0337964C22EF1F1BA4CBECC224B17F84926AA4528082D98BE2BFF",
+      "slot": 0,
+      "components": {
+        "ashenrpg:item_template_id": "wpn_warden_tower_mace",
+        "ashenrpg:item_instance_id": "dcf0655b-1476-3d76-ac50-3f7734b51217",
+        "ashenrpg:character_generation": 1,
+        "ashenrpg:item_owner": "e0d1f0d6-b60c-3cce-8c69-0ecc3dc49a3f",
+        "ashenrpg:item_revision": 0
+      },
+      "trace": "717C6A411E149AC632052F81A6A3F3E2CD5E3E0CAE581AA9F80E56D4A03C1973"
+    }
+  ]
+}

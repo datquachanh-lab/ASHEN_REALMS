@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KM–KO · M3 · Ô 1 sau khi chết và thư viện Sentinel
+
+- KM · Đã sửa trường hợp nhặt lại vũ khí rơi sau khi chết, bonus trở lại nhưng kiếm nằm ngoài ô 1. PaperWeapons chỉ di chuyển stack đang giữ sau khi xác minh receipt, revision và custody. Giữ nguyên nếu ô 1 có đồ thật hoặc con trỏ bận. Offline 281/281 tập trung và 1.485/1.485 hồi quy. [Rơi rồi nhặt](review/scale-04b/km/m3_km_return.json) · [Giữ đồ](review/scale-04b/km/m3_km_hold.json). Paper 232, chết do công cụ đặt HP về 0, đủ 9 instance, 7 món đang trang bị mỗi món −10 độ bền và +1 revision, 2 món cất giữ nguyên. Kiếm về ô 1 trong cả hai mẫu.
+- KN · [Paper và playerdata](review/scale-04b/kn/result.json). Lượt đầu dừng ở bảng giới tính trước khi rèn. Trên bản sao đã dừng, bỏ plugin cấp fixture, dùng client giao thức localhost từ chối pack. Seraphim Ranger, High Elf Arcanist và Drakari Warden mỗi người rèn một món T1, cầm ô 8, dùng `/ashen equip`, xác minh đúng ID ở ô 1 và Core nhận đòn thường tương ứng. Chưa đo sát thương đích hay xem đồ họa của ba mẫu. Vanguard có bằng chứng riêng ở KL. Paper báo không lấy được khóa Yggdrasil trong sandbox offline. Không kiểm chứng xác thực online.
+- KO · [Giáp và phụ kiện Sentinel](art/atelier_sentinel/README.md). 28 bộ × 7 bậc × 6 món. Đã kiểm tĩnh và xem ảnh mẫu. Chờ duyệt mỹ thuật. Chưa tích hợp trang bị mới vào client, chưa đánh giá hiệu năng.
+
+SQLite V4 và RELEASE HOLD giữ nguyên. Chưa mở M4.
+
 ## KL · M3 · Ô 1 dùng chung với đòn thường
 
 Cầm vũ khí thật ở ô 8 hoặc 9, dùng `/ashen equip`. Core chuyển món hợp lệ sang ô 1, chọn ô đó và dùng đòn thường của class khi bấm trái. Đổi món bằng cùng lệnh. Tháo bằng `/ashen unequip weapon`. Túi đầy vẫn đổi được nhờ ô vừa trống, nhưng tháo riêng cần chỗ. Người chơi đã trang bị từ phiên bản cũ có thể dùng lại lệnh để ghim món đang ở ô 8 hoặc 9.

@@ -285,6 +285,28 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         return free>=0 ? free : !remove && from!=0 ? from : -1;
     }
 
+    static boolean restoreButton(int slot, DeathDurability.Plan prior, boolean available) {
+        return available && slot!=0 && WeaponCustody.weaponSlot(slot) && prior!=null
+                && prior.claim()!=null && prior.upgrade()==null && prior.advance();
+    }
+
+    // Death drops can be collected into any empty storage cell. Relocate only after
+    // the second receipt read and PDC verification. Never displace a real stack.
+    private WeaponCustody recoveredButton(Player p, WeaponCustody live, DeathDurability.Plan prior) {
+        var inv=p.getInventory();
+        var first=inv.getItem(0);
+        if (!restoreButton(live.slot(),prior,first==null || skills.hotbar().generated(first))
+                || !p.getItemOnCursor().getType().isAir()) return live;
+        if (!live.equals(prior.after()) || !retained(p,live))
+            throw new IllegalStateException("Recovery custody changed");
+        var move=planMove(p,live,false);
+        move.apply(p);
+        var next=PaperAssetResolver.readUnique(p,0,live.epoch(),core.getItemRegistry());
+        if (next==null || !next.matches(prior.target(),live.epoch(),1))
+            throw new IllegalStateException("Recovery button changed");
+        return next;
+    }
+
     private record Move(int from, int dest, ItemStack first, ItemStack source, boolean remove) {
         boolean intact(Player p) {
             var inv=p.getInventory();
@@ -1138,7 +1160,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 if (item.isBroken()) {
                     recalc(p,data,live.epoch(),"broken");
                     refreshLabel(p,live,item);
-                } else activate(p,live,item,"verified saved weapon");
+                } else activate(p,recoveredButton(p,live,prior),item,"verified saved weapon");
                 held.remove(id);
                 if (join != null) {
                     waiting.remove(id,join);
