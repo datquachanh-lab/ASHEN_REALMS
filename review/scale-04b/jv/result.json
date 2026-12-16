@@ -1,0 +1,463 @@
+{
+  "scope": "RC-04/05/06/23 protocol 769, Paper 232, natural Warhammer progression, no graphics. Test fixture only.",
+  "exit": 0,
+  "core": "B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174",
+  "paper": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+  "funding": {
+    "gold": 111280,
+    "mat_floor_02": 4,
+    "mat_floor_04": 2,
+    "stone_tiers": [
+      8,
+      15,
+      24,
+      35,
+      54,
+      88
+    ]
+  },
+  "craft": [
+    "8243f95e-cdf7-44bf-801f-99610c4fddec",
+    "597b8668-c570-3381-8404-90fc22d4c220",
+    "CRAFT_T1",
+    "{\"recipeId\":\"recipe_wpn_vanguard_warhammer\",\"templateId\":\"wpn_vanguard_warhammer\",\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"tier\":\"T1\",\"rarity\":\"COMMON\"}",
+    "dafe038be3e93f1f6fc4426c5332f1ce23ee3e8cee657a790f390631cee63826",
+    "DELIVERED",
+    1797441087858,
+    1797441087899,
+    1,
+    null,
+    "recipe_wpn_vanguard_warhammer"
+  ],
+  "instance": "f14d5c3f-f6a9-303c-9487-1615e8275203",
+  "owner": "597b8668-c570-3381-8404-90fc22d4c220",
+  "generation": 1,
+  "upgrades": [
+    {
+      "tx": "5d270055-5e05-4742-bcae-e2603af3f5f8",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":true,\"pityTriggered\":false,\"tierBefore\":\"T1\",\"tierAfter\":\"T2\",\"pityCount\":0,\"revision\":1}",
+      "sha256": "8f192991389a4003788f00a7cfc3e3c21444e38c72b023cbc61c370b0eac85cb",
+      "goldAfter": 110900
+    },
+    {
+      "tx": "ac4b39af-8c6f-420a-93a6-de351bcde6a8",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":true,\"pityTriggered\":false,\"tierBefore\":\"T2\",\"tierAfter\":\"T3\",\"pityCount\":0,\"revision\":2}",
+      "sha256": "b42b16dd19fe73a66d50f0c77557ca31e32ecd79e591e715f78d7bbd31f519cc",
+      "goldAfter": 110500
+    },
+    {
+      "tx": "5c7e5f1f-b70b-4a10-a605-66eef20b1a78",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T3\",\"tierAfter\":\"T3\",\"pityCount\":1,\"revision\":3}",
+      "sha256": "ca9dc6cafb9fdbcff59fbe617c510a6167e4181148a510d242b445f38da3614a",
+      "goldAfter": 109700
+    },
+    {
+      "tx": "a478194a-f74f-4f8d-a545-47d958b27a1f",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T3\",\"tierAfter\":\"T3\",\"pityCount\":2,\"revision\":4}",
+      "sha256": "2ac61749a78cb415137bd908ec1f5861fae1a2ac6e55ed3e54a36c74e4c70060",
+      "goldAfter": 108900
+    },
+    {
+      "tx": "0e060203-ee10-496f-acd5-ed211dd1fc1d",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":true,\"pityTriggered\":false,\"tierBefore\":\"T3\",\"tierAfter\":\"T4\",\"pityCount\":0,\"revision\":5}",
+      "sha256": "75ba706d0ad65d550a2101efebd498053117ad210c9518f24a6b836eb3be9a3b",
+      "goldAfter": 108100
+    },
+    {
+      "tx": "b954f0c9-3eaa-40a0-8c14-edeb88a9e4f7",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T4\",\"tierAfter\":\"T4\",\"pityCount\":1,\"revision\":6}",
+      "sha256": "2bb0f1d9db847cc2e134b7842e7160ef87ad94242b3a04cb0fb686b22253f235",
+      "goldAfter": 106600
+    },
+    {
+      "tx": "cb277883-907a-4b5f-ac20-ebb0aa5abb9f",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T4\",\"tierAfter\":\"T4\",\"pityCount\":2,\"revision\":7}",
+      "sha256": "d96ca19579c40b3ae2f64bec4a7934b9792c6fa071e38b0f5bc7e39cfff649ac",
+      "goldAfter": 105100
+    },
+    {
+      "tx": "5bbeeb5d-b9c4-44e1-9a9e-ac6129cd8301",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":true,\"pityTriggered\":false,\"tierBefore\":\"T4\",\"tierAfter\":\"T5\",\"pityCount\":0,\"revision\":8}",
+      "sha256": "87d2bcc42868b6405d02cd02157bf8aff3b7df79c7a25bfb17d5c8bc769470ca",
+      "goldAfter": 103600
+    },
+    {
+      "tx": "62e7f226-c073-4469-be51-c9271d10fe72",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T5\",\"tierAfter\":\"T5\",\"pityCount\":1,\"revision\":9}",
+      "sha256": "95ea4fb83d11d1d4a7758e65a7ad73346a7b45565b89bc2e23c889003499f464",
+      "goldAfter": 100600
+    },
+    {
+      "tx": "d50e0c14-ff5f-40e4-9ff1-5c21ddc2810b",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T5\",\"tierAfter\":\"T5\",\"pityCount\":2,\"revision\":10}",
+      "sha256": "1b3d6c8bf7dea35a450b6281b92a3b5b1b0e9c53f8e2f932d4c7fb34e9104c4a",
+      "goldAfter": 97600
+    },
+    {
+      "tx": "6df1df06-9be6-47cf-a3c7-ef3113a76e5b",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T5\",\"tierAfter\":\"T5\",\"pityCount\":3,\"revision\":11}",
+      "sha256": "4617e0a978ab47c524945a59a29403894035a6c8aee88c2c760e623a26503bb0",
+      "goldAfter": 94600
+    },
+    {
+      "tx": "4e4f13b2-1229-43be-886b-37f3edbc41f3",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T5\",\"tierAfter\":\"T5\",\"pityCount\":4,\"revision\":12}",
+      "sha256": "95368364b97fa233984c50c4140137a80c8b299c518566f7280c4a826cea926c",
+      "goldAfter": 91600
+    },
+    {
+      "tx": "58fcadea-0866-46f8-9e8d-41254189901d",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":true,\"pityTriggered\":false,\"tierBefore\":\"T5\",\"tierAfter\":\"T6\",\"pityCount\":0,\"revision\":13}",
+      "sha256": "99664634dca372c4d236c877020776c1ac82b3e196eed68a7ae2590d4de50904",
+      "goldAfter": 88600
+    },
+    {
+      "tx": "109dc5dc-60d3-44e1-b0ce-b61e858d8210",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":1,\"revision\":14}",
+      "sha256": "43a87bc30237e2d01fa3cda364706a127fb3637762ab61e5050202120e04fba2",
+      "goldAfter": 82600
+    },
+    {
+      "tx": "345cef96-3168-4410-bb5c-9bdc608c5385",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":2,\"revision\":15}",
+      "sha256": "6f50e168cc4ba22fc224b0aec897c8cad505e37a51771a41a30f8c47808de8cf",
+      "goldAfter": 76600
+    },
+    {
+      "tx": "aa8e56be-8a54-4cc2-9ce2-090607000711",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":3,\"revision\":16}",
+      "sha256": "033ae92350591df6569c27d3002da57aba5de349b4eed60aa9be455643042ac5",
+      "goldAfter": 70600
+    },
+    {
+      "tx": "3163ef18-e11c-40dd-9f39-0006efcdf263",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":4,\"revision\":17}",
+      "sha256": "2481abf18c07ef20b815ac893668b93cb3de6994295119430a5f57b48ae88a89",
+      "goldAfter": 64600
+    },
+    {
+      "tx": "237611ac-16fe-4d6a-8798-70d730ed36f8",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":5,\"revision\":18}",
+      "sha256": "0a0457a802c60309d3e75507c85972f095bff9906d92726e441711f2d2af32a3",
+      "goldAfter": 58600
+    },
+    {
+      "tx": "c11c74a6-b344-4232-8866-b495a316ebaf",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":6,\"revision\":19}",
+      "sha256": "db175a12c67987683c200acbf827a2c34aac4b611215bed88113ddb2faf1a8f2",
+      "goldAfter": 52600
+    },
+    {
+      "tx": "ddc5a97f-9b46-4474-ab0c-13c5236e26ec",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":7,\"revision\":20}",
+      "sha256": "9bb77c09f24d9633398d69139504971c0164c8861075ac7125cac071453000a0",
+      "goldAfter": 46600
+    },
+    {
+      "tx": "cc5e054e-4076-4807-a82b-2c7ded813081",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":8,\"revision\":21}",
+      "sha256": "16675cf294857e5f426ae6c0a4a98fb0bd244014ab0342e90fdd7f18644ce51a",
+      "goldAfter": 40600
+    },
+    {
+      "tx": "5f064691-efd8-4ec2-9e7b-3eaf8f5924c0",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":9,\"revision\":22}",
+      "sha256": "bc666fd93394080c99dc342a073058bff49fa8d6484036c7bc89e2fc9d81e172",
+      "goldAfter": 34600
+    },
+    {
+      "tx": "4241d471-0f44-4db2-8619-7a7272d81281",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":false,\"pityTriggered\":false,\"tierBefore\":\"T6\",\"tierAfter\":\"T6\",\"pityCount\":10,\"revision\":23}",
+      "sha256": "569f7edf575705ae26d9b73f7720681ee9b953bdab23d944d74322ea6c4caafc",
+      "goldAfter": 28600
+    },
+    {
+      "tx": "59c23f5d-eaa7-432c-80ce-55d4a9ec4e39",
+      "payload": "{\"instanceId\":\"f14d5c3f-f6a9-303c-9487-1615e8275203\",\"succeeded\":true,\"pityTriggered\":true,\"tierBefore\":\"T6\",\"tierAfter\":\"T7\",\"pityCount\":0,\"revision\":24}",
+      "sha256": "6bf0162b9e1f66a99f8cfb495f64098af724d801346d0005378168577321f531",
+      "goldAfter": 22600
+    }
+  ],
+  "live": [
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 0 Ashen Warhammer [T1] Tier: T1 | Rarity: COMMON EQUIPPED_VALID/20.0",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 1 Ashen Warhammer [T2] Tier: T2 | Rarity: COMMON EQUIPPED_VALID/23.0",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 2 Ashen Warhammer [T3] Tier: T3 | Rarity: COMMON EQUIPPED_VALID/26.400000000000002",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 3 Ashen Warhammer [T3] Tier: T3 | Rarity: COMMON EQUIPPED_VALID/26.400000000000002",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 4 Ashen Warhammer [T3] Tier: T3 | Rarity: COMMON EQUIPPED_VALID/26.400000000000002",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 5 Ashen Warhammer [T4] Tier: T4 | Rarity: COMMON EQUIPPED_VALID/30.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 6 Ashen Warhammer [T4] Tier: T4 | Rarity: COMMON EQUIPPED_VALID/30.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 7 Ashen Warhammer [T4] Tier: T4 | Rarity: COMMON EQUIPPED_VALID/30.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 8 Ashen Warhammer [T5] Tier: T5 | Rarity: COMMON EQUIPPED_VALID/35.0",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 9 Ashen Warhammer [T5] Tier: T5 | Rarity: COMMON EQUIPPED_VALID/35.0",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 10 Ashen Warhammer [T5] Tier: T5 | Rarity: COMMON EQUIPPED_VALID/35.0",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 11 Ashen Warhammer [T5] Tier: T5 | Rarity: COMMON EQUIPPED_VALID/35.0",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 12 Ashen Warhammer [T5] Tier: T5 | Rarity: COMMON EQUIPPED_VALID/35.0",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 13 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 14 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 15 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 16 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 17 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 18 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 19 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 20 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 21 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 22 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 23 Ashen Warhammer [T6] Tier: T6 | Rarity: COMMON EQUIPPED_VALID/40.4",
+    "f14d5c3f-f6a9-303c-9487-1615e8275203 24 Ashen Warhammer [T7] Tier: T7 | Rarity: COMMON EQUIPPED_VALID/47.0"
+  ],
+  "profiles": {
+    "pBare1": [
+      "Tài nguyên: HP 346/650 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 25 | INT 10 | VIT 43 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    "pTier1": [
+      "Tài nguyên: HP 346/700 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 30 | INT 10 | VIT 47 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    "pTier4": [
+      "Tài nguyên: HP 346/726 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 33 | INT 10 | VIT 50 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    "pBare4": [
+      "Tài nguyên: HP 346/650 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 25 | INT 10 | VIT 43 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    "pAgain4": [
+      "Tài nguyên: HP 346/726 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 33 | INT 10 | VIT 50 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    "pTier7": [
+      "Tài nguyên: HP 346/768 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 38 | INT 10 | VIT 53 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    "pBare7": [
+      "Tài nguyên: HP 346/650 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 25 | INT 10 | VIT 43 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    "pAgain7": [
+      "Tài nguyên: HP 346/768 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 38 | INT 10 | VIT 53 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ],
+    "pEnd": [
+      "Tài nguyên: HP 346/768 | MP 90/102 | STA 84/126 | Poise 109/182",
+      "Chỉ số cơ bản: STR 38 | INT 10 | VIT 53 | AGI 16 | DEX 10",
+      "Phòng thủ & Chí mạng: WIS 13 | DEF 58 | CRIT 13% | RES 21"
+    ]
+  },
+  "views": {
+    "Ashen Warhammer [T1]": [
+      [
+        "Tier: T1 | Rarity: COMMON",
+        "◆ Warhammer • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 20",
+        "Gốc: STR +5 • VIT +4",
+        "Độ bền RPG: 150/150",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Đang chọn"
+      ],
+      [
+        "Ashen Warhammer • T1 → T2 nếu thành công",
+        "Sức mạnh vũ khí  20.00 → 23.00",
+        "STR  30.24 → 31.08",
+        "VIT  47.15 → 47.84",
+        "HP tối đa  700.15 → 707.74",
+        "Ashen Sentinel Set • 6/6",
+        "2 món đang dùng • VIT +4  DEF +8",
+        "4 món đang dùng • STR +6  RES +6",
+        "6 món đang dùng • VIT +12  CRIT +5",
+        "Nhấn để đọc trong chat"
+      ]
+    ],
+    "Ashen Warhammer [T4]": [
+      [
+        "Tier: T4 | Rarity: COMMON",
+        "◆ Warhammer • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 30,4",
+        "Gốc: STR +7,6 • VIT +6,08",
+        "Độ bền RPG: 150/150",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Đang chọn"
+      ],
+      [
+        "Ashen Warhammer • T4 → T5 nếu thành công",
+        "Sức mạnh vũ khí  30.40 → 35.00",
+        "STR  33.15 → 34.44",
+        "VIT  49.54 → 50.60",
+        "HP tối đa  726.46 → 738.10",
+        "Ashen Sentinel Set • 6/6",
+        "2 món đang dùng • VIT +4  DEF +8",
+        "4 món đang dùng • STR +6  RES +6",
+        "6 món đang dùng • VIT +12  CRIT +5",
+        "Nhấn để đọc trong chat"
+      ]
+    ],
+    "Ashen Warhammer [T7]": [
+      [
+        "Tier: T7 | Rarity: COMMON",
+        "◆ Warhammer • Dành cho Vanguard",
+        "Sức mạnh vũ khí: 47",
+        "Gốc: STR +11,75 • VIT +9,4",
+        "Độ bền RPG: 150/150",
+        "Rune: 0/0 • Ô hỏng: 0",
+        "Đang chọn"
+      ],
+      [
+        "Đã đạt bậc tối đa T7.",
+        "Ashen Sentinel Set • 6/6",
+        "2 món đang dùng • VIT +4  DEF +8",
+        "4 món đang dùng • STR +6  RES +6",
+        "6 món đang dùng • VIT +12  CRIT +5",
+        "Nhấn để đọc trong chat"
+      ]
+    ]
+  },
+  "cap": [
+    "[AshenRPG] Trang bị đã đạt MAX TIER (T7)."
+  ],
+  "finalGold": 22600,
+  "stones": [
+    6,
+    12,
+    12,
+    20,
+    24,
+    0
+  ],
+  "pity": [
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      1,
+      2,
+      0,
+      1797441101204
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      1,
+      3,
+      0,
+      1797441103450
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      1,
+      4,
+      0,
+      1797441110648
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      1,
+      5,
+      0,
+      1797441130698
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      1,
+      6,
+      0,
+      1797441142698
+    ],
+    [
+      "597b8668-c570-3381-8404-90fc22d4c220",
+      1,
+      7,
+      0,
+      1797441167948
+    ]
+  ],
+  "stacks": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      7,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      24
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "hashes": {
+    ".runtime_sandbox\\m3_js_rejoin\\server\\plugins\\AshenRPG\\ashen_realms.db": "36E9F832A3CF77734858FFDBB36B1CC6433B9A0B615A7F6019A165596BA1D9F0",
+    ".runtime_sandbox\\m3_js_rejoin\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "937811A5BF335B2C4C937F903F9491C381F78064B43BB23C1F6A968F7CFAFA98",
+    ".runtime_sandbox\\m3_jv_tiers\\server\\plugins\\AshenRPG\\ashen_realms.db": "8920AF426763FC66AE3012346017B2D7E1CDCAD50A90604D6F709144D1EF37AE",
+    ".runtime_sandbox\\m3_jv_tiers\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "C09D5D777396094B81F5E0C4872626AE30D61635358DC15F16BE89D420344FD9",
+    ".runtime_sandbox\\m3_jv_tiers\\server\\plugins\\TierQA.jar": "BB98455ED9528855E59DD6B0B469A46490E4723388FCE1B775C4B1D114B08E1A",
+    ".runtime_sandbox\\m3_jv_tiers\\console.log": "EA2AFB9631ED84D703674B3954238FA7422852007E75349ACC2FD6BF5C93C865",
+    ".runtime_sandbox\\m3_jv_tiers\\profile_session.py": "9873D7D4CC2FA43C01144E9A4B0AEE4CC8641033B05B9BADEBB72D927931CDA6",
+    ".runtime_sandbox\\m3_jv_tiers\\wire\\trace.json": "E1D00AA944C1B0874A0A7B9E1716593711E87444DA91E35CF23DABEA83C07525"
+  },
+  "wireManifest": "243d3978382b8fb4dedf6c6b0830c5d1c65175b8b95328f01d4eac0d6c4eabc3"
+}

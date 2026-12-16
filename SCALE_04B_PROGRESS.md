@@ -6,6 +6,21 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## JX và JW · M3 · RC-09, RC-10, RC-13 và RC-18
+
+Hai bản sao độc lập từ JV, cùng JAR JS, chỉ AshenRPG. Các phép đo dùng giao thức 769 trên Paper 232. Không cộng gộp số dư hai nhánh.
+
+- [JX · Ba lựa chọn](review/scale-04b/jx/result.json). Mỗi loại thử một lần. Ruby trượt, sửa ô rồi khảm Emerald và Diamond thành công. Vàng 22.600 → 20.700, revision 24 → 30. Hai lần mở ô, ba lần khảm và một lần sửa. Menu ghi VIT +4, DEF +4 và CRIT +1,5%. Hồ sơ cuối STR 38, VIT 58, DEF 63, CRIT 14%. Ruby thất bại không cộng STR.
+- [JW · Giới hạn ô và restart](review/scale-04b/jw/result.json). Công cụ thử dùng chung biến cho chỉ số rune và kích thước gói nén nên cả bốn lần chọn đều là Ruby. Lần đầu trượt, ô hỏng được sửa với 500 vàng, ba lần sau thành công. Công cụ dừng ở cảnh báo hết ô trước khi bấm thêm. Paper thoát sạch. Đã tách hai biến cho JX.
+- JW có 8 giao dịch, 22.600 → 20.150 vàng, revision 24 → 32. Sau restart không thêm giao dịch. Cả 9 stack khớp SQLite và playerdata về instance, chủ, đời và revision. STR hiển thị 38 → 51. Xem chỉ số hiện Warhammer T7 COMMON 150/150, 3/3 Ruby mỗi viên STR +4, không ô hỏng, bộ Sentinel 6/6 và thưởng 2/4/6.
+- Đã đối chiếu checksum, request key, số dư và PDC lưu cuối phiên. RC-10 dùng Warhammer hỏng ô tự nhiên. RC-13 xác minh nội dung gói tin, còn thiếu đánh giá trực quan trên client. Không suy ra khả năng phục hồi sau crash.
+
+## JV · M3 · RC-04, RC-05, RC-06 và RC-23
+
+[Chuỗi giao dịch và hồ sơ](review/scale-04b/jv/result.json) · [TierQA](review/scale-04b/jv/TierQA.java). Paper 232, JAR JS, thao tác menu bằng giao thức 769. QA cấp tài nguyên qua Core trên bản sao, chọn ô cầm sau khi rèn và đọc Weapon Power. Giữ RNG tự nhiên.
+
+Rèn Warhammer T1 với 180 vàng và 4/2 nguyên liệu tầng 2/4. Tổng 24 lần nâng, 6 thành công và 18 thất bại có commit. T6 trượt 10 lần rồi lên T7 ở lần bảo đảm tiếp theo. Đây là mẫu RC-05 ở T6, không thay thế fixture T2/T3 hay sửa kết luận RT-11 của JAR 04A.12. T7 chặn nâng thêm, còn 22.600 vàng, revision 24, độ bền 150/150. Weapon Power ở T1, T4, T7 lần lượt 20, 30,4 và 47. Đã đối chiếu hồ sơ khi có và khi tháo vũ khí cùng bộ Sentinel. RELEASE HOLD.
+
 ## JU · M3 · RC-15 · Vanguard cầm gậy Arcanist
 
 [Đối chiếu trước và sau](review/scale-04b/ju/result.json) · [ClassQA](review/scale-04b/ju/ClassQA.java). Bản sao độc lập JS, Paper 232 và protocol 769. Cấp đúng 160 vàng, 3 nguyên liệu tầng 1 và 2 nguyên liệu tầng 2 qua API Core. Rèn Ashen Staff T1 qua menu một lần. Công cụ QA chuyển ô đang cầm sang ô 8 khi gậy tới và đọc kết quả bridge hiện hành bằng reflection. Không viết ô trang bị hoặc sửa PDC.
