@@ -54,7 +54,8 @@ final class PlayerJournal {
         return max <= 0 ? 0 : (int)Math.round(Math.clamp(current / max, 0, 1) * 16);
     }
 
-    static void profile(Player player, CharacterData d, CharacterStats stats, ResourceSnapshot pool) {
+    static void profile(Player player, CharacterData d, CharacterStats stats, ResourceSnapshot pool,
+                        Optional<EquipmentLabel> weapon) {
         Component title = RoyalUi.ready(player) ? RoyalUi.profile(d,stats,pool,RoyalUi.compact(player)) : null;
         Inventory inv = page(AshenGuiHolder.GuiType.PROFILE, "Hồ sơ nhân vật", RoyalUi.profileTitle(title, RoyalUi.panel(player)));
         if (title != null) { player.openInventory(inv); return; }
@@ -81,8 +82,14 @@ final class PlayerJournal {
         }
         stats(inv, 38, IRON_SWORD, "Chỉ số cơ bản", stats, StatType.STR, StatType.INT, StatType.VIT, StatType.AGI, StatType.DEX);
         stats(inv, 42, SHIELD, "Phòng thủ & chí mạng", stats, StatType.WIS, StatType.DEF, StatType.CRIT, StatType.RES);
+        weapon.ifPresent(label -> inv.setItem(40, profileWeaponIcon(label)));
         card(inv, 49, CLOCK, "Ảnh chụp chỉ số", "Mở lại để cập nhật", "/ashen profile gui");
         player.openInventory(inv);
+    }
+
+    static org.bukkit.inventory.ItemStack profileWeaponIcon(EquipmentLabel label) {
+        return ItemBuilder.of(PAPER).icon(org.bukkit.NamespacedKey.minecraft("spyglass"))
+                .name(label.name()).lore(label.lore()).hideFlags().build();
     }
 
     private static void stats(Inventory inv, int slot, Material icon, String title, CharacterStats stats, StatType... types) {

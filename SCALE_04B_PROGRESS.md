@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JI · Xem vũ khí đang trang bị từ hồ sơ cá nhân
+
+Gõ `/ashen profile`, mở chat và rê chuột lên tên vũ khí để xem chỉ số tại lúc mở hồ sơ. Lệnh không gắn thao tác khi nhấp. Nếu dùng giao diện cơ bản `/ashen profile gui`, rê lên ống nhòm giữa hai ô chỉ số. Bảng chân dung lớn giữ bố cục cũ. Dùng lại lệnh để lấy trạng thái mới.
+
+- Chỉ hiện khi có bằng chứng vũ khí trong phiên, đúng chủ, đời và revision. Không lấy chỉ số từ vật phẩm đang cầm hoặc dự báo nâng bậc. Không thêm dòng này vào hồ sơ quản trị.
+- [Dữ liệu kiểm tra](review/scale-04b/ji/result.json) · [Bộ đo](review/scale-04b/ji/ProfileProbe.java). Offline 151/151 và hồi quy 1.463/1.463. Paper đọc bản sao IX. T2 có sức mạnh 20,7 và độ bền 140/140. T3 có sức mạnh 23,76 và độ bền 130/140. Ô xem không mang PDC, không xuất hiện trước khi trang bị hoặc sau khi tháo trong phép thử.
+- Kiểm dữ liệu ItemStack và nội dung chat trên Paper với bộ trang bị tách riêng, mô phỏng bước xác nhận quyền giữ. Chưa kiểm người chơi đăng nhập, lệnh thật hay hình ảnh trên client. RELEASE HOLD.
+
 ## JH · Gợi ý bản vẽ theo lớp trong Lò Rèn
 
 Khi chưa chọn món, bản vẽ vũ khí Tầng 1 phù hợp với lớp phát sáng và có dấu ★ trên bảng chỉ số. Rê lên đe để xem tên và giá gợi ý. Khi chọn món khác, ánh sáng chuyển theo lựa chọn. Gợi ý không tự chọn, không giữ chỗ, không trừ phí. Nhân vật chưa chọn lớp không có gợi ý. Mỗi nguyên liệu ghi tầng theo cấu hình, chưa xác nhận quái nào rơi nguyên liệu.

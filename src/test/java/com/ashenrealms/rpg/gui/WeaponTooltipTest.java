@@ -253,4 +253,36 @@ class WeaponTooltipTest {
             assertTrue(BlacksmithGui.equipHint(template.slot()).isEmpty());
         }
     }
+
+    @Test void profileUsesCurrentAttackProofAndOnlyShowsText() {
+        var gear = new EquipmentManager(registry);
+        var player = com.ashenrealms.rpg.character.CharacterData.createNew(owner,"QA",
+                com.ashenrealms.rpg.race.Race.HUMAN,1,123).withIdentity(1,null);
+        gear.bindGeneration(uuid -> 1L);
+        player.setPlayerClass(com.ashenrealms.rpg.classes.PlayerClass.VANGUARD);
+        var item = fresh.withTier(Tier.T3).withRevision(3).withDurability(fresh.durability().withDamage(10));
+        var live = proof(item);
+        gear.bindWeaponGate((candidate,session)->session==2 && live.matches(candidate,session,1));
+        assertTrue(WeaponTooltip.profile(gear,owner,1,2,live).isEmpty());
+        gear.equip(player,EquipmentSlot.WEAPON,item);
+        var label = WeaponTooltip.profile(gear,owner,1,2,live).orElseThrow();
+        var lines = text(label);
+        assertTrue(lines.contains("Sức mạnh vũ khí: 23,76"));
+        assertTrue(lines.contains("Độ bền RPG: 130/140"));
+        assertTrue(lines.getLast().startsWith("Đang trang bị"));
+        var chat = WeaponTooltip.profileLine(label);
+        assertNull(chat.clickEvent());
+        assertEquals(net.kyori.adventure.text.event.HoverEvent.Action.SHOW_TEXT,chat.hoverEvent().action());
+        var tip = PlainTextComponentSerializer.plainText().serialize((Component)chat.hoverEvent().value());
+        assertEquals("Ashen Greatsword [T3]\n"+String.join("\n",lines),tip);
+        assertFalse(tip.contains(item.instanceId().toString()));
+        assertFalse(tip.contains("/ashen equip"));
+        assertTrue(WeaponTooltip.profile(gear,owner,1,2,null).isEmpty());
+        assertTrue(WeaponTooltip.profile(gear,UUID.randomUUID(),1,2,live).isEmpty());
+        assertTrue(WeaponTooltip.profile(gear,owner,2,2,live).isEmpty());
+        assertTrue(WeaponTooltip.profile(gear,owner,1,3,live).isEmpty());
+        assertTrue(WeaponTooltip.profile(gear,owner,1,2,proof(fresh)).isEmpty());
+        gear.bindWeaponGate((candidate,session)->false);
+        assertTrue(WeaponTooltip.profile(gear,owner,1,2,live).isEmpty());
+    }
 }

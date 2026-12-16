@@ -1,0 +1,30 @@
+{
+  "parent": "114ec28",
+  "scope": "Paper build 232, copied IX NBT and immutable SQLite, isolated in-memory loadout with simulated admission gate. No online player, no command dispatch.",
+  "inputs": "9eed1d2ad0594ca6402b62a1e05391a5c28506d20095aa8c95215a4d37f898a0",
+  "classes": 485,
+  "focus": 151,
+  "regression": 1463,
+  "retained": 1462,
+  "sha256": {
+    "ProfileProbe.java": "59A30F6D73AD6FD3FF6C85275E17882B461AD596192E1838F6C594FCD77E0E8F",
+    "AshenRPG.jar": "60B5CFE77400FD1873517B58B1D9238E36115B97252E0C096B6FD35853B79B3C",
+    "latest.log": "63BA1D56BA4FFCB566D4C946ABEF7C8C97954598C94FEE071AD7AE0AF2236BC7",
+    "package.log": "6BBD16A991D21E791DE002AC09244FE6032B6ED70D71509EAB197A7319D407FE",
+    "focus.log": "55DAC2B9F89B8C317396F30E062BAEB12B0431FAB31D8A7C7C5E5FA67C43CBB4",
+    "regression.log": "A3B846470F5F22472DC9622D3AA7FD6762989E939D6B7FB23126CE8B12C46504",
+    "ProfileProbe.jar": "7F1F4C4E4E68B3BCDBA0776C122393CBA3697826D242C78FE4F02BADCF326687",
+    "paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    "saved.dat": "4386CBC50C27F1C77AAD455AB34790921B364D2B2ED88A3488F22304A6142C6F",
+    "saved.db": "E59EFDEE6A283B944173C7226D976A2B43317AB9A185DB86FBC02A691B26CAF9"
+  },
+  "sandbox_db_and_playerdata_unchanged": true,
+  "events": [
+    "[22:47:09] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:25719",
+    "[22:47:12] [Server thread/INFO]: [ProfileProbe] JI slot=7 rev=1 Ashen Greatsword [T2]|Tier: T2 | Rarity: COMMON|◆ Greatsword • Dành cho Vanguard|Sức mạnh vũ khí: 20,7|Gốc: STR +6,9 • VIT +3,45|Độ bền RPG: 140/140|Rune: 0/0 • Ô hỏng: 0|Đang trang bị • Khi mở hồ sơ",
+    "[22:47:12] [Server thread/INFO]: [ProfileProbe] JI slot=8 rev=3 Ashen Greatsword [T3]|Tier: T3 | Rarity: COMMON|◆ Greatsword • Dành cho Vanguard|Sức mạnh vũ khí: 23,76|Gốc: STR +7,92 • VIT +3,96|Độ bền RPG: 130/140|Rune: 0/0 • Ô hỏng: 0|Đang trang bị • Khi mở hồ sơ",
+    "[22:47:12] [Server thread/INFO]: [ProfileProbe] JI PASS"
+  ],
+  "client_hover": "NOT_RUN",
+  "notes": "Local DNS only. Show text and serialized neutral card, no item PDC. Empty before equip and after removal. No proof of GUI layout in client."
+}

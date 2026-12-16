@@ -96,6 +96,29 @@ public final class WeaponTooltip {
         return new EquipmentLabel(base.name(), List.copyOf(lines));
     }
 
+    /** Read-only snapshot for the player's own profile. Never use a hypothetical loadout. */
+    public static Optional<EquipmentLabel> profile(EquipmentManager gear, UUID owner, long life, long epoch,
+                                                   WeaponCustody proof) {
+        if (proof == null || epoch <= 0 || life <= 0 || !owner.equals(proof.owner())
+                || proof.life()!=life || proof.epoch()!=epoch) return Optional.empty();
+        var item = gear.forAttack(owner,epoch).weapon().orElse(null);
+        if (item == null || item.isBroken() || !proof.matches(item,epoch,1)) return Optional.empty();
+        var template = gear.getRegistry().findTemplate(item.templateId()).orElse(null);
+        if (template == null || !template.slot().isWeapon()) return Optional.empty();
+        var base = of(template,item,gear.getRegistry());
+        var lines = new ArrayList<>(base.lore());
+        lines.set(lines.size()-1,line("Đang trang bị • Khi mở hồ sơ",NamedTextColor.GREEN));
+        return Optional.of(new EquipmentLabel(base.name(),List.copyOf(lines)));
+    }
+
+    public static Component profileLine(EquipmentLabel weapon) {
+        Component tip = Component.join(net.kyori.adventure.text.JoinConfiguration.newlines(),weapon.lore());
+        return Component.text("Vũ khí • ",NamedTextColor.GRAY)
+                .append(weapon.name()).append(Component.text("  [Xem chỉ số]",NamedTextColor.AQUA))
+                .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(
+                        weapon.name().appendNewline().append(tip)));
+    }
+
     static String runeValues(EquipmentStatProvider.RuneBonus rune) {
         var values = new StringJoiner(" • ");
         for (var type : rune.definition().statBonuses().keySet()) {

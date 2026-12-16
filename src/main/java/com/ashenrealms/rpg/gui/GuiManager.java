@@ -64,7 +64,8 @@ public final class GuiManager {
             player.sendMessage("Chỉ số chưa sẵn sàng.");
             return;
         }
-        PlayerJournal.profile(player, data, stats, pool);
+        PlayerJournal.profile(player, data, stats, pool, plugin.getWeapons() == null
+                ? java.util.Optional.empty() : plugin.getWeapons().profileWeapon(player, data));
     }
 
     private final AshenRPG plugin;

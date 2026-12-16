@@ -247,6 +247,18 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 || core.getTransactionCoordinator().isPlayerBusy(id);
     }
 
+    public Optional<EquipmentLabel> profileWeapon(Player player, CharacterData data) {
+        UUID id = player.getUniqueId();
+        if (!Bukkit.isPrimaryThread() || !id.equals(data.getUuid()) || Bukkit.getPlayer(id)!=player
+                || core.getResourceManager().isCustodyPending(id) || held.contains(id) || uncertain.contains(id)
+                || checking.containsKey(id) || pending.containsKey(id) || writing.containsKey(id)
+                || core.getTransactionCoordinator().isPlayerBusy(id)) return Optional.empty();
+        long session = epoch(id);
+        var stats = core.getStatManager().getStats(id).orElse(null);
+        if (stats == null || !core.getStatManager().isSnapshotForSession(id,session,stats)) return Optional.empty();
+        return WeaponTooltip.profile(equipment,id,data.generation(),session,active.get(id));
+    }
+
     public void command(Player p, boolean remove) {
         command(p,remove,EquipmentSlot.WEAPON);
     }

@@ -237,6 +237,9 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         }
         if (plugin != null && plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
         sendFormattedProfile(player, data);
+        if (plugin != null && plugin.getWeapons() != null)
+            plugin.getWeapons().profileWeapon(player,data)
+                    .map(com.ashenrealms.rpg.gui.WeaponTooltip::profileLine).ifPresent(player::sendMessage);
         showTrainingHint(player);
         player.sendMessage(MessageUtils.info("Giới tính: " +
                 (data.gender()==null ? "Chưa chọn" : data.gender().label) + " • /ashen gender"));
