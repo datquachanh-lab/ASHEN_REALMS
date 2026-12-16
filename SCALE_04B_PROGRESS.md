@@ -6,7 +6,7 @@
 
 Bảng trong túi và Lò Rèn dùng chung cách đọc cấp và hệ số hiếm với EquipmentStatProvider. Từng dòng ghi ô, loại, cấp và phần cộng riêng. Ví dụ với vũ khí Rare, Ruby cấp 2 cho STR +9,44 và Diamond cấp 1 cho DEF +4,72 cùng CRIT +1,77%. Đây là dữ liệu thử tổng hợp, không phải rune trên hai kiếm IX. Rune chưa biết chỉ hiện “Chưa xác định”. Món hỏng vẫn ghi số ô và cảnh báo, ẩn dòng cộng thêm.
 
-Offline đạt 44/44 tập trung và 1.420/1.420 hồi quy, 0 bỏ qua. Đối chiếu XML giữ đủ 1.419 ca IW. Ca mới WeaponTooltipTest.socketDetailsFollowLevelRarityAndDurabilityWithoutCountingTwice kiểm thay rune, sai revision, hỏng, sửa, tên và ghi chú riêng. Phạm vi IY chưa kiểm Paper hoặc client. RELEASE HOLD.
+Offline đạt 44/44 tập trung và 1.420/1.420 hồi quy, 0 bỏ qua. Đối chiếu XML giữ đủ 1.419 ca IW. Ca mới WeaponTooltipTest.socketDetailsFollowLevelRarityAndDurabilityWithoutCountingTwice kiểm thay rune, sai revision, hỏng, sửa, tên và ghi chú riêng. RELEASE HOLD.
 
 ## IX · Hai đại kiếm đã lưu
 
@@ -20,6 +20,10 @@ Paper 1.21.4 đã đọc bản sao playerdata và SQLite chỉ đọc của SCAL
 | 9 | T3 | 3 | 23,76 | +7,92 | +3,96 | 130/140 |
 
 Hai tệp sao chép vẫn khớp SHA-256 với nguồn sau khi dừng. Không đăng nhập, không cấp vật phẩm. Chưa kiểm tra sự kiện đăng nhập cập nhật nhãn hay ảnh rê chuột trên client. RELEASE HOLD.
+
+[Xem 7 trạng thái](review/scale-04b/iy/preview.html) · [Bằng chứng Paper và SHA-256](review/scale-04b/iy/result.json) · [Mã kiểm tra](review/scale-04b/iy/RuneProbe.java)
+
+Paper 1.21.4 đạt 504/504 lượt ghi và đọc lại ItemStack trong bộ nhớ với JAR từ commit `0c56cbf` (12 mẫu × 6 độ hiếm × 7 trạng thái tổng hợp). Đã kiểm giữ ghi chú và khóa PDC thử, từ chối epoch cũ và không cập nhật thêm sau đọc lại. Trên đại kiếm Rare, nội dung sau sửa khớp trước hỏng, sau bỏ hết rune khớp khi chưa khảm. SHA-256 DB và playerdata sandbox giữ nguyên. Chưa đăng nhập, chưa khảm qua GUI, chưa kiểm rê chuột trên client.
 
 ## IW · Bảng chỉ số khi trỏ vào vũ khí
 
