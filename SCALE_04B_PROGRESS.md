@@ -2,6 +2,22 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IG · Chỉ số mũ Sentinel trên bản sao IE
+
+**Đạt trong phép đo offline · Paper và client NOT_RUN · RELEASE HOLD** · [Chương trình kiểm tra](review/scale-04b/ig/ArmorProbe.java) · [Số đo và hash](review/scale-04b/ig/result.json)
+
+Dùng JAR IF, cấu hình IE và bản sao SQLite V4 sau tắt sạch. Tệp playerdata có một mũ ở ô 8, đúng instance của IE. Chương trình dùng chủ, đời, mã vật phẩm và revision lấy từ PDC đã lưu. Vị trí đang mặc là giả định đầu vào. Không sửa playerdata. Đọc lại DB bằng một DatabaseManager mới và kiểm wornJoinPlan với epoch mới, không cần CAS.
+
+| Trạng thái ở cả hai lượt | VIT | DEF | HP hiện tại | Trần HP |
+|---|---:|---:|---:|---:|
+| Đang mặc theo đầu vào | 13 | 15 | 237,5 | 266 |
+| Xác nhận lặp | 13 | 15 | 237,5 | 266 |
+| Bỏ hiệu lực trong RAM | 10 | 10 | 237,5 | 237,5 |
+
+So sánh với IE, bản sao chỉ thêm một hàng HELMET trong player_equipment. Tất cả 15 bảng khác khớp từng hàng. Việc bỏ hiệu lực trong RAM không xóa liên kết đã lưu. Lần hai giả định mũ vẫn đang đội. Chưa kiểm đường sự kiện Paper, tháo vật lý, đăng nhập thật hoặc crash.
+
+Để tái lập chỉ dùng thư mục thử mới chứa bản sao DB đã đóng tên `fixture.db` và thư mục config IE. Biên dịch ArmorProbe với Java 21, JAR IF đứng trước các dependency trong classpath Surefire, không đưa target/classes vào. Truyền lần lượt UUID thử, instance, template, revision và generation từ PDC. Công cụ ghi liên kết trang bị vào bản sao. Không chạy với DB gốc hoặc production.
+
 ## IF · Xác nhận giáp đã mặc
 
 **[Offline đạt](review/scale-04b/if.json) · Paper NOT_RUN · RELEASE HOLD**
