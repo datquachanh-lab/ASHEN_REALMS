@@ -2,6 +2,15 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JJ · Hồ sơ và Lò Rèn khi từ chối pack trong phiên đăng nhập Paper
+
+Một phiên Scale04A trên bản sao IR qua giao thức 769, localhost, Paper 232, Core `e573283`. Kết nối thử không có giao diện đồ họa. Đã gửi từ chối Compact, nhận dữ liệu từ ba lệnh thật và đóng hai menu. Không phát sự kiện thay cho lệnh, không giao dịch.
+
+- `/ashen profile` gửi show_text khớp ô 40 của `/ashen profile gui`. Ống nhòm xem T3 không có PDC. Sức mạnh 23,76 khớp sau xác minh, STR +7,92 và VIT +3,96. Bản sao này có revision 5, độ bền 110/140, khác mẫu IX.
+- `/ashen blacksmith` gợi ý Greatsword T1 tại ô 10 với đúng mã công thức. Không có model ashen trong hai bảng. Hai kiếm thật ở ô 9 và 12 của playerdata, mỗi mã một bản. Cả sáu món giữ nguyên vị trí và PDC sau thoát.
+- Đối chiếu 7 instance, 26 giao dịch, trang bị, số dư, tài nguyên và đời nhân vật. Chỉ thời điểm cập nhật hồ sơ thay đổi trong các bảng đã so. Paper thoát mã 0. Lỗi lấy khóa công khai do DNS chỉ cho localhost. Không kiểm xác thực online.
+- [Kết quả và hash](review/scale-04b/jj/result.json) · [Giải mã bản ghi](review/scale-04b/jj/decode.py). Bản ghi thô giữ trong sandbox. Chưa xác minh rê chuột, bố cục, thao tác nhấp hoặc pack được chấp nhận. RELEASE HOLD.
+
 ## JI · Xem vũ khí đang trang bị từ hồ sơ cá nhân
 
 Gõ `/ashen profile`, mở chat và rê chuột lên tên vũ khí để xem chỉ số tại lúc mở hồ sơ. Lệnh không gắn thao tác khi nhấp. Nếu dùng giao diện cơ bản `/ashen profile gui`, rê lên ống nhòm giữa hai ô chỉ số. Bảng chân dung lớn giữ bố cục cũ. Dùng lại lệnh để lấy trạng thái mới.

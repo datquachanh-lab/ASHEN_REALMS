@@ -1,0 +1,126 @@
+{
+  "commit": "e573283",
+  "scope": "Paper 1.21.4 build 232 + real loopback login Scale04A, offline test protocol 769; no graphical client, no Mojang auth, no GUI clicks. Resource pack declined. Source IR snapshot.",
+  "hashes": {
+    "AshenRPG.jar": "60B5CFE77400FD1873517B58B1D9238E36115B97252E0C096B6FD35853B79B3C",
+    "paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    "AshenPanelView.jar": "07434A53013DE9327C6851741606CDCD779CF91F6CD723D95B058F20EDFDD60A",
+    "profile_session.py": "451B99C6BC5222422984D359D5D76C0D2B2B4F4BA8FA24EDF50F67CB29866AE9",
+    "latest.log": "C43787C76535CBE1D4383B61E86AD2018F5C78226F023C3B0C5282A8EB8F52C9",
+    "decode.py": "3DBF0243F8C6C814F755EC15FBE4CC890AB3D3EBA7DDFFB653263AC2C5F6C190",
+    "000-declined.bin": "11CDBF8C5BC54E5A668FA5C9575A2A4FD121D73549309F545FAE4E7BA15DA4AA",
+    "001-chat.bin": "0EE9BBD4D22F84EAF9A9B4F9A175A15099817EFAD9E41561398A4611E3AA43BA",
+    "002-chat.bin": "9FDDD9E4DBCF00480578C309518D97E0A7C314B1B36FD00ECD61EFF47FF318D6",
+    "003-chat.bin": "AFA1AD13A621BBA5F4FECB5DCEADB64C9D8F0493D46A735AF5FDE04008B9BC5A",
+    "004-chat.bin": "B48BE818FA3F58A2676CAA8B01310F7BBC104054A53499CE185CAB6CE6E3831D",
+    "005-chat.bin": "07D5897676BED4F12B986AE4CA3A36B81907E8C8E3BD7FF9C730F0B7F4B27B76",
+    "006-chat.bin": "4E7919D84408AB240B1F76B389F97A215B0B5A69D9DD48765B1A44ABA5D37900",
+    "007-chat.bin": "F9D9FBFF97BAB7F250C7C43F0DA60456F8E1B0E06589E34BF7B73449D1B3D964",
+    "008-chat.bin": "8F17FFC6ECE076F9841E3676377B9564B1BA724CFE8ABF77326649F3EFC56CE2",
+    "009-chat.bin": "DC4F3F776FE06CD4665440388A0369289D0B2C09BB89C9A485172B8DE9D4AE20",
+    "010-chat.bin": "C678128E27F4D66D69CFF312C326E07AF500C1D225EAED696BC8DD0D46F93FF1",
+    "011-chat.bin": "69FAEC3088641D5A279535DFC79E20E5066BDB408EC63A774DFA625FE0D07C06",
+    "012-chat.bin": "318EED29AB1B385105931C632426355F667B8308B6606208BC37342A0F7D9AF0",
+    "013-chat.bin": "95683549F15C809E5D2B94C01261B974FA7D3C718DCA94D65945C92245080D7E",
+    "014-open.bin": "A9182F8DC358EAFE9DD8A76DD980C5EF44353C42D17B106EBADD3989B54D1507",
+    "015-items.bin": "8B823E903ADB784B4C6CB9B4BBB21F44F8A318167AF6295532C8B6BDA43270E2",
+    "016-open.bin": "27D89BA61F55AF070EE6EC0964A1C0D5C030962035B697C5C6DD982BD1F53F14",
+    "017-items.bin": "819915A69C5697CF650C278DCFEEF147FC7B48F8436FA0CF7489D15925BDCC4F",
+    "trace.json": "FF6344D05744C732AB1D12AF43607C9210133DAEE27F15DF9D2EF923046FF528"
+  },
+  "before": {
+    "ashen_realms.db": "E6609ABE3FF893F7FEFFA97E00B72DC2BF1339DBB6BEAF98E54553038BF5D221",
+    "597b8668-c570-3381-8404-90fc22d4c220.dat": "A4F4178995C11299FE2F90FE018C0AC4F810214034223E033E3BDB520C112A8B"
+  },
+  "after": {
+    "ashen_realms.db": "8ECCBE4F42CEE7F1C68AF5D94C288D7C4A0D1AAA2EBDE223502CBD4FD7D2E210",
+    "597b8668-c570-3381-8404-90fc22d4c220.dat": "FAC71D566BFB6FD7E766473F94CD70C859D4552FF7ECB9797C149065C54A4901"
+  },
+  "rows_compared": {
+    "schema_migrations": 4,
+    "item_instances": 7,
+    "player_equipment": 6,
+    "item_tx_ledger": 26,
+    "material_balances": 6,
+    "pity_state": 2,
+    "durability_death_ledger": 1,
+    "character_generations": 3,
+    "character_resources": 3,
+    "players": 3
+  },
+  "exception": "players.updated_at changed on logout. Offline DNS prevented Yggdrasil public key fetch.",
+  "events": [
+    "[AshenRPG] [Weapon] post-admission bridge=EQUIPPED_VALID/23.76 active=WeaponCustody[owner=597b8668-c570-3381-8404-90fc22d4c220, life=1, epoch=1, slot=9, id=ec2f42b0-501a-37a1-b133-1a2f3d568276, template=wpn_vanguard_greatsword, revision=5] STR=30.150400000000005 VIT=33.303999999999995 modifiers=[equip:slot:WEAPON:ec2f42b0-501a-37a1-b133-1a2f3d568276:str=7.92, equip:slot:WEAPON:ec2f42b0-501a-37a1-b133-1a2f3d568276:vit=3.96] HP=345.95000000000005/547.844",
+    "Scale04A issued server command: /ashen profile",
+    "Scale04A issued server command: /ashen profile gui",
+    "Scale04A issued server command: /ashen blacksmith",
+    "All I/O tasks to complete"
+  ],
+  "gear_slots_pdc_unchanged": [
+    9,
+    12,
+    100,
+    101,
+    102,
+    103
+  ],
+  "observed": {
+    "chat": [
+      "Ashen Greatsword [T3]",
+      "Tier: T3 | Rarity: COMMON",
+      "◆ Greatsword • Dành cho Vanguard",
+      "Sức mạnh vũ khí: 23,76",
+      "Gốc: STR +7,92 • VIT +3,96",
+      "Độ bền RPG: 110/140",
+      "Rune: 0/0 • Ô hỏng: 0",
+      "Đang trang bị • Khi mở hồ sơ"
+    ],
+    "profile_slot": 40,
+    "profile_model": "minecraft:spyglass",
+    "profile_has_pdc": false,
+    "forge_slot": 10,
+    "forge_lore": [
+      "★ Gợi ý Tầng 1 • Vanguard",
+      "Dành cho Vanguard",
+      "Sức mạnh vũ khí: 18",
+      "Gốc: STR +6 • VIT +3",
+      "Ashen Iron Shard (Tầng 1) ×4",
+      "Mossy Stone Core (Tầng 1) ×2",
+      "Chi phí: 150 vàng",
+      "Nhấn để chọn bản vẽ"
+    ],
+    "swords": [
+      {
+        "slot": 54,
+        "id": "ec2f42b0-501a-37a1-b133-1a2f3d568276",
+        "revision": 5,
+        "name": "Ashen Greatsword [T3]",
+        "lore": [
+          "Tier: T3 | Rarity: COMMON",
+          "◆ Greatsword • Dành cho Vanguard",
+          "Sức mạnh vũ khí: 23,76",
+          "Gốc: STR +7,92 • VIT +3,96",
+          "Độ bền RPG: 110/140",
+          "Rune: 0/0 • Ô hỏng: 0",
+          "Cầm tay chính • /ashen equip"
+        ]
+      },
+      {
+        "slot": 57,
+        "id": "72455148-1f85-3d30-a6e3-7d571b9e2e7f",
+        "revision": 1,
+        "name": "Ashen Greatsword [T2]",
+        "lore": [
+          "Tier: T2 | Rarity: COMMON",
+          "◆ Greatsword • Dành cho Vanguard",
+          "Sức mạnh vũ khí: 20,7",
+          "Gốc: STR +6,9 • VIT +3,45",
+          "Độ bền RPG: 140/140",
+          "Rune: 0/0 • Ô hỏng: 0",
+          "Cầm tay chính • /ashen equip"
+        ]
+      }
+    ]
+  },
+  "client_visual": "NOT_RUN"
+}
