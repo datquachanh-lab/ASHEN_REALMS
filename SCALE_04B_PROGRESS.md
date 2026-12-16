@@ -10,9 +10,26 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## FU · Đổi giáp ngực và đăng nhập lại trên Paper
+
+**Đạt trong mẫu đo.** Một server Paper 1.21.4 build 232, hai lượt vào nối tiếp từ cache 1.21.4 trên localhost. JAR FT từ `f605737` khớp 458 lớp của bản hồi quy. Bật hồi thụ động riêng cho bản sao. Cùng bộ đo với FS.
+
+| Tick | Thao tác | HP hiện tại / trần | Poise hiện tại / trần |
+|---|---|---|---|
+| 590 | Trước tháo | 547,844 / 547,844 | 182,058 / 182,058 |
+| 591 | [Tháo giáp T1](review/scale-04b/fu-off.png) | 484,594 / 484,594 | 162,132 / 162,132 |
+| 1.003 | [Mặc lại](review/scale-04b/fu-on.png) | 484,594 / 547,844 | 162,132 / 182,058 |
+| 1.004 | Nhịp hồi tiếp theo | 485,113 / 547,844 | 163,568 / 182,058 |
+
+Ảnh F2 minh họa vị trí giáp sau thao tác. Số đo lấy từ [1.432 mẫu Core](review/scale-04b/fu.tsv). Iron Wall tiêu 22 MP. Khi ngắt ở cuối phiên 1, mẫu 1.396 còn cờ giao tranh và 68 MP. Sau khoảng cách 19,123 giây giữa hai mẫu, lần hồi đầu phiên 2 cộng 0,00664038 lên 68,00664038. Tổng hồi đúng 22 lên 90. Chưa đo lần vào lại trước khi cờ 6 giây hết hạn hoặc ép phiên cũ trên Paper.
+
+Sau khi đóng sạch, SQLite V4 kiểm tra toàn vẹn đạt. Sáu instance, năm liên kết trang bị, 25 giao dịch và Inventory của hai playerdata khớp bản gốc. Chỉ thay giá trị tài nguyên hồi và thời gian cập nhật. Không thử production.
+
+Chạy `python -B review/scale-04b/verify_fu.py` từ thư mục gốc để đối chiếu [hash ảnh và TSV](review/scale-04b/fu.json), các khoảng tick, trần, số dư và lần hồi. Công cụ không đọc DB, log hoặc playerdata riêng.
+
 ## FT · Hồi tài nguyên khi đổi trần và đăng nhập lại
 
-**Đạt ngoại tuyến, chưa chạy Paper cho FT.** [Kết quả và SHA-256](review/scale-04b/ft.json) · [Bốn ca bổ sung](src/test/java/com/ashenrealms/rpg/listeners/RecoveryPulsesTest.java). Cùng bộ 10 ca của lớp này trên mã FR có hai lỗi. Sau sửa đạt 57/57 tập trung và 1.242/1.242 hồi quy, đủ 1.238 ca FR, không bỏ qua. Đã so 390 đầu vào và 134 tệp XML hồi quy.
+**Đạt ngoại tuyến. Kết quả Paper ở FU.** [Kết quả và SHA-256](review/scale-04b/ft.json) · [Bốn ca bổ sung](src/test/java/com/ashenrealms/rpg/listeners/RecoveryPulsesTest.java). Cùng bộ 10 ca của lớp này trên mã FR có hai lỗi. Sau sửa đạt 57/57 tập trung và 1.242/1.242 hồi quy, đủ 1.238 ca FR, không bỏ qua. Đã so 390 đầu vào và 134 tệp XML hồi quy.
 
 | Ca | Bằng chứng |
 |---|---|
