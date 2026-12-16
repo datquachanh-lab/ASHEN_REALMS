@@ -106,17 +106,34 @@ public final class BlacksmithGui {
         private long epoch;
         private Tab activeTab = Tab.CRAFT_T1;
         private String selectedRecipeId;
-        private UUID selectedItemId;
+        private String selectedToken;
         private String selectedRuneId;
         private Tier selectedFusionSourceTier = Tier.T1;
         private String feedback;
 
         public Tab activeTab() { return activeTab; }
-        public void setActiveTab(Tab tab) { this.activeTab = Objects.requireNonNull(tab); }
+        public void setActiveTab(Tab tab) { selectedToken = null; this.activeTab = Objects.requireNonNull(tab); }
         public String selectedRecipeId() { return selectedRecipeId; }
         public void setSelectedRecipeId(String id) { this.selectedRecipeId = id; }
-        public UUID selectedItemId() { return selectedItemId; }
-        public void setSelectedItemId(UUID id) { this.selectedItemId = id; }
+        static String token(ItemInstance item) {
+            return "item:" + item.instanceId() + ":" + item.revision() + ":" + item.generation();
+        }
+
+        ItemInstance resolve(UUID owner, Map<EquipmentSlot, ItemInstance> slots) {
+            if (selectedToken == null) return null;
+            ItemInstance match = null;
+            for (ItemInstance item : slots.values()) {
+                if (!selectedToken.equals(token(item))) continue;
+                if (match != null || !item.isOwnedBy(owner) || item.generation() != generation) {
+                    selectedToken = null;
+                    return null;
+                }
+                match = item;
+            }
+            if (match == null) selectedToken = null;
+            return match;
+        }
+
         public String selectedRuneId() { return selectedRuneId; }
         public void setSelectedRuneId(String id) { this.selectedRuneId = id; }
         public Tier selectedFusionSourceTier() { return selectedFusionSourceTier; }
@@ -269,6 +286,7 @@ public final class BlacksmithGui {
             return false;
         }
         SessionState state = sessions.computeIfAbsent(uuid, k -> new SessionState());
+        state.selectedToken = null;
         state.generation=characterManager.generation(uuid);
         state.epoch=characterManager.sessions().currentEpoch(uuid);
         reconcilePendingDeliveriesForPlayer(player);
@@ -354,11 +372,11 @@ public final class BlacksmithGui {
         }
     }
 
-    private void applyContentSelection(SessionState state, String selection) {
+    static void applyContentSelection(SessionState state, String selection) {
         if (selection.startsWith("recipe:")) {
             state.setSelectedRecipeId(selection.substring("recipe:".length()));
         } else if (selection.startsWith("item:")) {
-            state.setSelectedItemId(UUID.fromString(selection.substring("item:".length())));
+            state.selectedToken = selection;
         } else if (selection.startsWith("rune:")) {
             state.setSelectedRuneId(selection.substring("rune:".length()));
         } else if (selection.startsWith("fusion:")) {
@@ -456,8 +474,7 @@ public final class BlacksmithGui {
                         .whenComplete((outcome, err) -> onTxComplete(player, state, "STONE_FUSION", src.name(), outcome, err));
             }
             case STAT_PREVIEW -> {
-                state.setFeedback("Stat Preview chỉ xem trước, không thay đổi dữ liệu.");
-                player.sendMessage(MessageUtils.info(state.feedback()));
+                for (String line : previewLines(uuid, state)) player.sendMessage(MessageUtils.info(line));
                 refreshView(player, state);
             }
         }
@@ -840,24 +857,52 @@ public final class BlacksmithGui {
                 .build());
     }
 
+    private List<String> previewLines(UUID uuid, SessionState state) {
+        ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
+        if (selected == null) return List.of("Chọn trang bị để xem trước chỉ số.");
+        return compareTier(characterManager.getCached(uuid).orElse(null), selected, equipmentManager, statManager);
+    }
+
+    static List<String> compareTier(CharacterData character, ItemInstance item, EquipmentManager equipment, StatManager stats) {
+        if (character == null || stats == null || item.isBroken()) return List.of("Trang bị chưa sẵn sàng.");
+        var current = equipment.getEffectiveLoadout(character.getUuid());
+        var template = equipment.getRegistry().findTemplate(item.templateId()).orElse(null);
+        if (template == null || !current.get(template.slot()).filter(item::equals).isPresent())
+            return List.of("Trang bị chưa có hiệu lực. Hãy chọn lại.");
+        if (item.tier() == Tier.T7) return List.of("Đã đạt bậc tối đa T7.");
+        ItemInstance next = item.withTier(item.tier().next().orElseThrow());
+        try {
+            equipment.validateEquip(character, template.slot(), next);
+        } catch (IllegalArgumentException unavailable) {
+            return List.of("Chưa đủ điều kiện sử dụng bậc tiếp theo.");
+        }
+        CharacterStats a = equipment.previewWithLoadout(character, current, stats);
+        CharacterStats b = equipment.previewWithLoadout(character, current.withEquipped(template.slot(), next), stats);
+        List<String> lines = new ArrayList<>();
+        lines.add(template.displayName() + " • " + item.tier() + " → " + next.tier() + " nếu thành công");
+        if (template.slot() == EquipmentSlot.WEAPON)
+            delta(lines, "Sức mạnh vũ khí", template.scaledWeaponPower(item.tier(), item.rarity()),
+                    template.scaledWeaponPower(next.tier(), next.rarity()));
+        for (StatType type : StatType.values()) delta(lines, type.name(), a.getFinal(type), b.getFinal(type));
+        for (ResourceType type : ResourceType.values())
+            delta(lines, type.name() + " tối đa", a.getMaxResource(type), b.getMaxResource(type));
+        if (lines.size() == 1) lines.add("Không đổi chỉ số ở độ chính xác hiển thị.");
+        return List.copyOf(lines);
+    }
+
+    private static void delta(List<String> lines, String label, double current, double next) {
+        String a = String.format(java.util.Locale.ROOT, "%.2f", current);
+        String b = String.format(java.util.Locale.ROOT, "%.2f", next);
+        if (!a.equals(b)) lines.add(label + "  " + a + " → " + b);
+    }
+
     private void renderStatPreviewTab(Inventory inv, UUID uuid, SessionState state) {
         renderEquippedItems(inv, uuid, state);
         List<Component> lore = new ArrayList<>();
-        Optional<CharacterData> charOpt = characterManager.getCached(uuid);
-        ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
-        if (charOpt.isPresent() && statManager != null && selected != null) {
-            ItemTemplate tpl = itemRegistry.findTemplate(selected.templateId()).orElse(null);
-            if (tpl != null && selected.tier() != Tier.T7) {
-                ItemInstance nextTierItem = selected.withTier(selected.tier().next().orElse(Tier.T7));
-                CharacterStats preview = equipmentManager.previewEquip(charOpt.get(), tpl.slot(), nextTierItem, statManager);
-                lore.add(Component.text("Preview " + nextTierItem.tier().name() + ": HP=" + Math.round(preview.getMaxResource(ResourceType.HP))
-                        + " DEF=" + Math.round(preview.getFinal(StatType.DEF)), NamedTextColor.GREEN));
-            }
-        } else {
-            lore.add(Component.text("Chọn trang bị để xem trước chỉ số", NamedTextColor.GRAY));
-        }
+        for (String line : previewLines(uuid, state)) lore.add(Component.text(line, NamedTextColor.AQUA));
+        lore.add(Component.text("Nhấn để đọc trong chat", NamedTextColor.GRAY));
         inv.setItem(ACTION_SLOT, ItemBuilder.of(Material.SPYGLASS)
-                .name(Component.text("Xem Trước Chỉ Số (Non-Mutating)", GOLD_ACCENT, TextDecoration.BOLD))
+                .name(Component.text("Xem trước chỉ số", GOLD_ACCENT, TextDecoration.BOLD))
                 .lore(lore)
                 .hideFlags()
                 .build());
@@ -865,6 +910,7 @@ public final class BlacksmithGui {
 
     private void renderEquippedItems(Inventory inv, UUID uuid, SessionState state) {
         Map<EquipmentSlot, ItemInstance> slots = equipmentManager.getLoadout(uuid).slots();
+        ItemInstance chosen = state.resolve(uuid, slots);
         int idx = 0;
         for (Map.Entry<EquipmentSlot, ItemInstance> entry : slots.entrySet()) {
             if (idx >= 7) {
@@ -873,7 +919,7 @@ public final class BlacksmithGui {
             ItemInstance item = entry.getValue();
             ItemTemplate tpl = itemRegistry.findTemplate(item.templateId()).orElse(null);
             Material mat = tpl != null ? PaperAssetResolver.resolveMaterial(tpl.asset(), Material.IRON_CHESTPLATE) : Material.IRON_CHESTPLATE;
-            boolean selected = item.instanceId().equals(state.selectedItemId());
+            boolean selected = item.equals(chosen);
             inv.setItem(CONTENT_SLOTS[idx++], ItemBuilder.of(mat)
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
@@ -884,7 +930,7 @@ public final class BlacksmithGui {
                             Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"
                                     + item.sockets().unlockedSockets() + " (Broken: " + item.sockets().brokenSockets() + ")", NamedTextColor.YELLOW)
                     ))
-                    .persistentString(actionKey, "item:" + item.instanceId())
+                    .persistentString(actionKey, SessionState.token(item))
                     .hideFlags()
                     .build());
         }
@@ -892,14 +938,7 @@ public final class BlacksmithGui {
 
     private ItemInstance resolveSelectedEquippedItem(UUID uuid, SessionState state) {
         Map<EquipmentSlot, ItemInstance> slots = equipmentManager.getLoadout(uuid).slots();
-        if (state.selectedItemId() != null) {
-            for (ItemInstance item : slots.values()) {
-                if (item.instanceId().equals(state.selectedItemId())) {
-                    return item;
-                }
-            }
-        }
-        return slots.values().stream().findFirst().orElse(null);
+        return state.resolve(uuid, slots);
     }
 
     private static String extractJsonField(String json, String field) {

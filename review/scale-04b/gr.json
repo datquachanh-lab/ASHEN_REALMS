@@ -1,0 +1,39 @@
+{
+  "stage": "GR",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 394,
+  "baseline": {
+    "tests": 1272,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "8F33FC399EFBEBBA0F9CB1AC159F620307F8F3574078046150CB088B2EFE5B59"
+  },
+  "focused": {
+    "tests": 22,
+    "xml": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "1217D30A56C039541E4040CEB032E7651F700C91651A3B3A2F981E2B967002AF"
+  },
+  "regression": {
+    "tests": 1278,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "BC127962D927D634773D9BC0CF11FE83CF989B605F36E780CF6E5AC6588D495B"
+  },
+  "new_tests": [
+    "checksOwnerAndGenerationEvenWithMatchingToken",
+    "disabledWeaponDoesNotLeakIntoArmorPreview",
+    "maxTierHasNoFictitiousUpgrade",
+    "neverSelectsFirstOrParsesMalformedAction",
+    "revisionOrTabChangeInvalidatesSelection",
+    "weaponDeltaMatchesRealReplacementAndPreservesCache"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}
