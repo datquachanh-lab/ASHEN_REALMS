@@ -10,11 +10,24 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GD · Valthera trên Paper sau khi bổ sung hướng dẫn
+
+**Chức năng đạt trong mẫu. Khả năng đọc còn PARTIAL ở 960×600.** [Bằng chứng và SHA-256](review/scale-04b/gd.json) cho GC `33a5271`, 390 đầu vào và 460 lớp khớp hồi quy. Paper 232, client 1.21.4 từ cache, localhost offline, chỉ AshenRPG, bật bài tập riêng. Console đặt vị trí và tạo golem đứng yên. Người chơi thử Drakari đời 2 thao tác qua Computer Use, không đặt cờ hoàn thành bằng lệnh.
+
+| Trạng thái | Quan sát |
+|---|---|
+| [Trước khi đánh](review/scale-04b/gd-zero.png) | Cả hai lệnh hiện 0/2, menu khóa. Thanh tài nguyên đè lên hướng dẫn trong hồ sơ. |
+| [Đánh bằng J ở ô 1](review/scale-04b/gd-one.png) | Golem còn 87,5 HP. Cả hai lệnh hiện 1/2 và nhắc né. Menu khóa, một phần thông báo bị che. |
+| [Né bằng F](review/scale-04b/gd-menu.png) | STA 110 → 85, client nhận thông báo hoàn thành rồi mở được menu bốn lớp. Chưa chọn lớp, chưa quan sát khoảng chờ commit 2/2. |
+| [Khởi động lại và vào lại](review/scale-04b/gd-restart.png) | Hồ sơ báo đã hoàn thành, không còn chỉ dẫn 0/2 hay 1/2. Menu mở lại, STA vẫn 85. |
+
+Hai lần dừng sạch, Paper và client đều thoát mã 0. SQLite toàn vẹn, một mục `floor_01_tutorial`, 6 instance, 5 liên kết, 25 giao dịch và Inventory NBT của hai hồ sơ khớp ban đầu. Golem không bị giết để tránh sinh chiến lợi phẩm. Lỗi lấy khóa công khai Yggdrasil trong môi trường chặn mạng, chưa kiểm xác thực online. Chưa nghiệm thu đường đến Valthera từ Nexus. RELEASE HOLD.
+
 ## GC · Hướng dẫn Valthera theo tiến độ
 
 Khi bật `progression.valthera-training`, người chơi đủ điều kiện có thể xem lại bài tập bằng `/ashen profile` hoặc khi chưa mở được `/ashen class`. Ngoài Valthera có chỉ dẫn đến Tầng 1. Trong vùng tập, 0/2 nhắc cả hai thao tác, 1/2 chỉ nhắc bước còn lại, 2/2 chờ xác nhận lưu. Lệnh xem không ghi tiến độ, không mở khóa lớp, không di chuyển người chơi. Bài tập vẫn mặc định tắt.
 
-**[Ngoại tuyến](review/scale-04b/gc.json)** đạt 28/28 tập trung và 1.253/1.253 hồi quy, 134 XML. Đã đối chiếu 390 đầu vào và giữ đủ 1.250 ca FY. [Ba ca mới](src/test/java/com/ashenrealms/rpg/listeners/ValtheraTrainingTest.java) kiểm hai thứ tự đánh và né, đọc lặp, cách ly đời nhân vật, mạng sống, thế giới và phiên. Chưa kiểm hiển thị GC trên Paper. Cần xem hai lệnh ở 0/2 và 1/2, xác nhận mở lớp chỉ sau khi lưu, rồi kiểm hồ sơ sau đăng nhập lại. FM chỉ chứng minh bài tập gốc. Chưa có tuyến tự đi từ Nexus đến Valthera được xác minh.
+**[Ngoại tuyến](review/scale-04b/gc.json)** đạt 28/28 tập trung và 1.253/1.253 hồi quy, 134 XML. Đã đối chiếu 390 đầu vào và giữ đủ 1.250 ca FY. [Ba ca mới](src/test/java/com/ashenrealms/rpg/listeners/ValtheraTrainingTest.java) kiểm hai thứ tự đánh và né, đọc lặp, cách ly đời nhân vật, mạng sống, thế giới và phiên. Ở mốc GC chưa kiểm Paper. GD bên trên đã xem hai lệnh ở 0/2 và 1/2, quan sát mở menu sau thông báo lưu và kiểm hồ sơ sau đăng nhập lại. FM chỉ chứng minh bài tập gốc. Chưa có tuyến tự đi từ Nexus đến Valthera được xác minh.
 
 ## GB · Iron Wall và hồi MP khi vào lại nhanh
 
