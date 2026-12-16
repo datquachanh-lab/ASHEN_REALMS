@@ -74,6 +74,33 @@ public final class CharacterRepository {
             WHERE uuid = ?
             """;
 
+    /** A read-only first-floor check. Reject malformed or ambiguous legacy progress. */
+    public boolean hasValtheraAccess(Connection connection, UUID id) throws SQLException {
+        try (PreparedStatement q = connection.prepareStatement(
+                "SELECT unlocked_floors FROM player_floors WHERE uuid = ?")) {
+            q.setString(1, id.toString());
+            try (ResultSet rows = q.executeQuery()) {
+                if (!rows.next()) return false;
+                String raw = rows.getString(1);
+                if (raw == null || rows.next()) return false;
+                try (JsonReader reader = new JsonReader(new StringReader(raw))) {
+                    reader.setStrictness(Strictness.STRICT);
+                    reader.beginArray();
+                    var floors = new java.util.HashSet<String>();
+                    while (reader.hasNext()) {
+                        if (reader.peek() != JsonToken.NUMBER) return false;
+                        String floor = reader.nextString();
+                        if (!floor.matches("[1-7]") || !floors.add(floor)) return false;
+                    }
+                    reader.endArray();
+                    return reader.peek() == JsonToken.END_DOCUMENT && floors.contains("1");
+                } catch (IOException | IllegalStateException invalid) {
+                    return false;
+                }
+            }
+        }
+    }
+
     public Optional<CharacterData> findByUuid(Connection connection, UUID uuid) throws SQLException {
         try (PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection)
                 ? "SELECT p.*,g.generation_id FROM players p LEFT JOIN character_generations g ON p.uuid=g.uuid WHERE p.uuid=?"

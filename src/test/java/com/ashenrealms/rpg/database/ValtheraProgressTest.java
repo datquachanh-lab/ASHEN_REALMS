@@ -20,6 +20,34 @@ class ValtheraProgressTest {
         f.manager.loadPlayer(f.u, "QA", epoch).join();
     }
 
+    @Test void entryOnlyReadsUnlockedProgressForTheAdmittedGeneration() {
+        assertTrue(f.manager.mayEnterTraining(f.u, 1, epoch).join());
+        assertFalse(f.manager.mayEnterTraining(f.u, 2, epoch).join());
+        assertFalse(f.manager.mayEnterTraining(f.u, 1, epoch + 1).join());
+        assertFalse(f.row().isTutorialCompleted());
+        assertTrue(f.manager.completeValtheraTraining(f.u, 1, epoch).join());
+        assertFalse(f.manager.mayEnterTraining(f.u, 1, epoch).join());
+    }
+
+    @Test void missingOrMalformedUnlockNeverGrantsTravel() {
+        for (String value : new String[]{"[]", "[2]", "[11]", "[1,1]", "[1,0]", "[1.0]",
+                "[1,null]", "[1] true", "[1,]", "[\"1\"]", "broken"}) {
+            f.db.forCharacter(f.u, c -> {
+                try (var q = c.prepareStatement("UPDATE player_floors SET unlocked_floors=? WHERE uuid=?")) {
+                    q.setString(1, value);
+                    q.setString(2, f.u.toString());
+                    return q.executeUpdate();
+                }
+            }).join();
+            assertFalse(f.manager.mayEnterTraining(f.u, 1, epoch).join(), value);
+        }
+        f.db.forCharacter(f.u, c -> {
+            try (var q = c.createStatement()) { return q.executeUpdate("DELETE FROM player_floors"); }
+        }).join();
+        assertFalse(f.manager.mayEnterTraining(f.u, 1, epoch).join());
+        assertFalse(f.row().isTutorialCompleted());
+    }
+
     @AfterEach void close() { f.close(); }
 
     @Test void activeGenerationAndOneCompletionAcrossRestart() throws Exception {

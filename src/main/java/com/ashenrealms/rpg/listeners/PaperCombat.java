@@ -163,6 +163,21 @@ public final class PaperCombat implements AutoCloseable {
     public CombatLife life() { return life; }
     public CombatHits hits() { return damage.pipeline(); }
     public void dispatch(Runnable action) { mailbox.post(action); }
+    public boolean trainingGateEnabled() {
+        return skills != null && plugin.getConfig().getBoolean("progression.valthera-training", false)
+                && plugin.getConfig().getBoolean("progression.nexus-training-gate", false);
+    }
+
+    public void enterTraining(Player player) {
+        if (trainingGateEnabled()) skills.enterTraining(player);
+    }
+
+    Location trainingSpawn() {
+        Location spawn = floorSpawn(config.getConfigurationSection("valthera-training-spawn"),
+                name -> plugin.getServer().getWorld(name));
+        return spawn != null && managed(spawn.getWorld()) && TrainingGate.safeLanding(spawn) ? spawn : null;
+    }
+
     public String trainingHint(Player player) {
         return skills == null ? null : skills.trainingHint(player);
     }

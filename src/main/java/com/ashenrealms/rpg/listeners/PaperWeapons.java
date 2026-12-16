@@ -247,6 +247,12 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         });
     }
 
+    boolean travelBlocked(UUID id) {
+        return held.contains(id) || writing.containsKey(id) || checking.containsKey(id)
+                || pending.containsKey(id) || uncertain.contains(id)
+                || core.getTransactionCoordinator().isPlayerBusy(id);
+    }
+
     public void command(Player p, boolean remove) {
         if (core.getResourceManager().isCustodyPending(p.getUniqueId())) return;
         UUID id = p.getUniqueId();

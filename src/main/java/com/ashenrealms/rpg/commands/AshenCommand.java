@@ -141,6 +141,13 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 }
                 yield true;
             }
+            case "valthera" -> {
+                if (args.length != 1 || !(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                        || plugin == null || plugin.getCombat() == null || !plugin.getCombat().trainingGateEnabled()) {
+                    sender.sendMessage(MessageUtils.warn("Không thể dùng cổng hướng dẫn Valthera."));
+                } else plugin.getCombat().enterTraining(p);
+                yield true;
+            }
             case "profile" -> handleProfile(sender);
             case "race" -> handleRace(sender);
             case "gender" -> {
@@ -622,6 +629,8 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     ) {
         if (args.length == 1) {
             List<String> options = new ArrayList<>(List.of("profile", "race", "class", "blacksmith", "equip", "unequip"));
+            if (plugin != null && plugin.getCombat() != null && plugin.getCombat().trainingGateEnabled()
+                    && sender.hasPermission(PERM_PROFILE)) options.add("valthera");
             if (sender.hasPermission(PERM_RACE)) options.add("gender");
             if (sender.hasPermission(PERM_ADMIN)) {
                 options.add("admin");

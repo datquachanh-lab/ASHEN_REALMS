@@ -1,0 +1,38 @@
+{
+  "stage": "GG",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 392,
+  "baseline": {
+    "tests": 1256,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "D9A3555E113F0CA005B4735D6D902411A7FC8FBF03A69A1065A42A86FFADC08F"
+  },
+  "focused": {
+    "tests": 36,
+    "xml": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "A41E400139A0E869713E84F17526BE837528768D49B37E5C2A675B6A84C3C38E"
+  },
+  "regression": {
+    "tests": 1261,
+    "xml": 135,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "0BFB1AEB1EFBF7ED1C2A3D2EC89C4C6F982370A2A7FED7FFAB6A273C80D0CA9F"
+  },
+  "new_tests": [
+    "entryOnlyReadsUnlockedProgressForTheAdmittedGeneration",
+    "missingOrMalformedUnlockNeverGrantsTravel",
+    "oldLifeCannotRetireNewSession",
+    "singleRequestNoDuplicateOrStaleCompletion",
+    "timeoutAndRetirementRevokeTicketsEvenWithSameTimestamp"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

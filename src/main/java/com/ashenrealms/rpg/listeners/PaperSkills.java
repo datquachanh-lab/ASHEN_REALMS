@@ -27,6 +27,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final StatConfig stats;
     private final ClassModifierRegistry classes;
     private final SkillCatalog catalog;
+    private final TrainingGate gate = new TrainingGate();
     private final ValtheraTraining training;
     private final RecoveryPulses recovery;
     private final SkillLives sessions=new SkillLives();
@@ -384,6 +385,53 @@ public final class PaperSkills implements Listener,AutoCloseable {
             for(var key:impacts)receipts.put(new Contact(c.life().id(),key.targetId()),new Receipt(ticket,key,Bukkit.getCurrentTick()));
         });
     }
+    private boolean canDepart(Player p, Life life, long generation) {
+        if (training == null || !combat.trainingGateEnabled() || !isAdmitted(life)
+                || !resourcesReady(life) || online(life) != p || !p.hasPermission("ashenrpg.profile")
+                || !p.getWorld().getName().equals("world_nexus") || p.isInsideVehicle()
+                || !p.getPassengers().isEmpty() || p.isGliding() || p.isFlying() || p.isSleeping()
+                || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE
+                || !CharacterManager.trainingEligible(combat.data(p), generation)
+                || combat.plugin.getWeapons() == null || combat.plugin.getWeapons().travelBlocked(life.id())
+                || combat.life.castLocked(life.session()) || immobilized(life.id())) return false;
+        var status = combat.life.peekStatus(life.session(), combat.life.clock.monotonicNanos());
+        return status.alive() && !status.deathPending() && status.combatTagRemainingNanos() == 0
+                && status.rootRemainingNanos() == 0 && status.stunRemainingNanos() == 0;
+    }
+
+    void enterTraining(Player p) {
+        Life life = sessions.current.get(p.getUniqueId());
+        CharacterData row = combat.data(p);
+        long generation = row == null ? 0 : row.generation();
+        if (!canDepart(p, life, generation)) {
+            p.sendMessage("Cổng chỉ dành cho nhân vật sẵn sàng tại Nexus, chưa hoàn thành hướng dẫn Tầng 1.");
+            return;
+        }
+        var request = gate.begin(life, generation, combat.life.clock.monotonicNanos());
+        if (request == null) {
+            p.sendMessage("Đang kiểm tra quyền vào Valthera.");
+            return;
+        }
+        combat.plugin.getCharacterManager().mayEnterTraining(life.id(), generation, life.session().sessionEpoch())
+                .whenComplete((allowed, error) -> sessions.post(combat.mailbox, life, () -> {
+                    if (!gate.finish(request, combat.life.clock.monotonicNanos())) return;
+                    Player current = online(life);
+                    if (current == null) return;
+                    if (error != null || !Boolean.TRUE.equals(allowed) || !canDepart(current, life, generation)) {
+                        current.sendMessage("Chưa xác minh được quyền vào Valthera. Bạn vẫn ở Nexus.");
+                        return;
+                    }
+                    Location target = combat.trainingSpawn();
+                    if (target == null) {
+                        current.sendMessage("Điểm đến Valthera chưa sẵn sàng. Hãy báo quản trị viên.");
+                        return;
+                    }
+                    if (!current.teleport(target, PlayerTeleportEvent.TeleportCause.PLUGIN)) {
+                        current.sendMessage("Dịch chuyển đã bị hủy.");
+                    }
+                }));
+    }
+
     private void readingTraining(Life life) {
         var hud = combat.hud;
         if (hud != null) hud.actionBar().readingChat(life);
@@ -397,6 +445,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
         boolean ready = isAdmitted(life) && resourcesReady(life) && online(life) == p;
         if (!"floor_01_valthera".equals(p.getWorld().getName())) {
             if (ready) readingTraining(life);
+            if (ready && combat.trainingGateEnabled() && p.getWorld().getName().equals("world_nexus"))
+                return "Từ Nexus, gõ /ashen valthera để đến sân tập Tầng 1.";
             return "Hướng dẫn Tầng 1 • Đến Valthera để tập đánh và né. Dùng /ashen profile để xem tiến độ.";
         }
         if (!ready || !combat.managed(p.getWorld()) || combat.safe(p)
@@ -531,6 +581,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(combat.hud!=null) combat.hud.onLifeRetired(l);
         bridge.clearSession(l);sessions.retire(l,worldChange);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
         recent.values().removeIf(c->c.life().equals(l));receipts.keySet().removeIf(k->k.caster.equals(l.id()) || k.target.equals(l.id()));
+        gate.retire(l);
         if (training != null) training.retire(l);
         if (recovery != null) recovery.retire(l);
         tutorialCd.remove(l.id());

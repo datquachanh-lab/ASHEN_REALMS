@@ -298,6 +298,14 @@ public final class CharacterManager {
         });
     }
 
+    public CompletableFuture<Boolean> mayEnterTraining(UUID id, long generation, long epoch) {
+        if (!sessions.isCurrent(id, epoch) || !trainingEligible(cache.get(id), generation))
+            return CompletableFuture.completedFuture(false);
+        return databaseManager.forGeneration(id, generation, conn ->
+                trainingEligible(repository.findByUuid(conn, id).orElse(null), generation)
+                && repository.hasValtheraAccess(conn, id) && sessions.isCurrent(id, epoch));
+    }
+
     /** Only the server-side training observer submits a completed pair of actions. */
     public CompletableFuture<Boolean> completeValtheraTraining(UUID id, long generation, long epoch) {
         if (generation <= 0 || !sessions.isCurrent(id, epoch) || !trainingEligible(cache.get(id), generation))

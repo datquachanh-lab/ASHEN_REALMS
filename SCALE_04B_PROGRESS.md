@@ -10,6 +10,25 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GG–GI · Từ Nexus đến sân tập Valthera
+
+**Đạt trong mẫu Paper 1.21.4 build 232 trên localhost.** Nhân vật Drakari đời 2 dùng client thật. GateQA tạo Nexus phẳng, đặt nhân vật ở đó và chặn ô phía trên điểm đến. [Lệnh chọn lớp](review/scale-04b/gi-hint.png) chỉ đường. Lần đầu dùng `/ashen valthera` [bị từ chối](review/scale-04b/gi-blocked.png), người chơi vẫn ở Nexus. Sau khi GateQA dỡ vật cản, người chơi gõ lại lệnh. Paper ghi đúng một chuyển thế giới từ Nexus tới Valthera tại (8,5 · −60 · 3,5), client nhận bài tập. [Trình tự và SHA-256](review/scale-04b/gi.json). Hai ảnh F2 ghi bước chỉ dẫn và từ chối. Bằng chứng đến sân tập lấy từ sự kiện chuyển thế giới và log client.
+
+- [GG ngoại tuyến](review/scale-04b/gg.json) đạt 36/36 tập trung, 1.261/1.261 hồi quy, 135 XML, giữ đủ 1.256 ca trước. Đối chiếu 392 đầu vào và 462 lớp. GH dừng trước login do thiếu layers của thế giới thử. Sau khi sửa cấu hình tạo thế giới trong công cụ QA, GI chạy riêng cùng JAR Core.
+- Hai lượt Paper và một client thoát mã 0. SQLite V4 toàn vẹn, chỉ thay đổi `players.updated_at`. Inventory NBT hai nhân vật, sáu instance, năm liên kết và 25 giao dịch khớp trước/sau. Lỗi lấy khóa Yggdrasil khi cô lập mạng. Không kiểm xác thực online.
+- [Cổng thử](src/main/java/com/ashenrealms/rpg/listeners/TrainingGate.java) chỉ phục vụ Tầng 1 đã mở. Đọc hồ sơ và quyền theo đời nhân vật, kiểm lại phiên, quyền, trạng thái chiến đấu và trang bị trước khi đi. Không cấp tầng hay hoàn thành nhiệm vụ. Yêu cầu cũ hết hạn sau 5 giây. Không có đích dự phòng.
+- **Mặc định tắt.** Sandbox bật cả `progression.valthera-training` và `progression.nexus-training-gate`. Cần hai world đã nạp, chunk đích đang nạp và vị trí dành riêng trong `combat.yml` như dưới đây. Tọa độ là ví dụ thử. Đặt lodestone dưới chân và chừa hai ô AIR trong biên. Không đổi điểm hồi sinh.
+
+```yaml
+valthera-training-spawn:
+  world: floor_01_valthera
+  x: 8.5
+  y: -60
+  z: 3.5
+```
+
+GI dùng dịch chuyển Paper giữa hai world đã nạp. Chưa kiểm Multiverse-Core, GUI Tháp, mở tầng cao hơn, lần đăng nhập đầu ở Nexus hoặc toàn tuyến tạo nhân vật đến chọn lớp. GateQA chỉ dùng trong sandbox. RELEASE HOLD.
+
 ## GE và GF · Đọc hướng dẫn Valthera ở 960×600
 
 **Đạt trong mẫu có hướng dẫn mới, ngoài giao tranh.** GD cho thấy thanh tài nguyên xuất hiện cùng vị trí với các dòng chat. Khi bật bài tập, [PaperSkills](src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java) báo cho [ActionBarPublisher](src/main/java/com/ashenrealms/rpg/listeners/ActionBarPublisher.java) nhường chỗ cho hướng dẫn trong 10 giây theo từng mạng sống. Chỉ xóa phần hiển thị thuần tài nguyên một lần. Cảnh báo, khiên, trạng thái giao tranh, kỹ năng và hiệu ứng vẫn ưu tiên. HUD lấy số liệu mới khi hiện lại. Không thay đổi các chỉ số hoặc thanh tim Vanilla.
@@ -35,7 +54,7 @@ Giới hạn gồm các dòng chat cũ khi mở lại lịch sử sau 10 giây, 
 | [Né bằng F](review/scale-04b/gd-menu.png) | STA 110 → 85, client nhận thông báo hoàn thành rồi mở được menu bốn lớp. Chưa chọn lớp, chưa quan sát khoảng chờ commit 2/2. |
 | [Khởi động lại và vào lại](review/scale-04b/gd-restart.png) | Hồ sơ báo đã hoàn thành, không còn chỉ dẫn 0/2 hay 1/2. Menu mở lại, STA vẫn 85. |
 
-Hai lần dừng sạch, Paper và client đều thoát mã 0. SQLite toàn vẹn, một mục `floor_01_tutorial`, 6 instance, 5 liên kết, 25 giao dịch và Inventory NBT của hai hồ sơ khớp ban đầu. Golem không bị giết để tránh sinh chiến lợi phẩm. Lỗi lấy khóa công khai Yggdrasil trong môi trường chặn mạng, chưa kiểm xác thực online. Chưa nghiệm thu đường đến Valthera từ Nexus. RELEASE HOLD.
+Hai lần dừng sạch, Paper và client đều thoát mã 0. SQLite toàn vẹn, một mục `floor_01_tutorial`, 6 instance, 5 liên kết, 25 giao dịch và Inventory NBT của hai hồ sơ khớp ban đầu. Golem không bị giết để tránh sinh chiến lợi phẩm. Lỗi lấy khóa công khai Yggdrasil trong môi trường chặn mạng, chưa kiểm xác thực online. Ở mốc GD chưa nghiệm thu đường đến Valthera từ Nexus. GI bổ sung mẫu lệnh thử. RELEASE HOLD.
 
 ## GC · Hướng dẫn Valthera theo tiến độ
 
