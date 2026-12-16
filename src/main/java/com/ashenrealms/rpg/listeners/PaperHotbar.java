@@ -126,6 +126,14 @@ final class PaperHotbar {
         return !data.has(itemInstanceId) && !data.has(itemTemplateId) && !data.has(itemRevision);
     }
     // Cosmetic only. Do not use these keys to validate a binding or resolve a cast.
+    boolean tooltipTarget(ItemStack stack, SkillHotbar.Binding b, UUID player, UUID issuance, int index) {
+        return currentIcon(b, player, issuance, index) && generated(stack) && matches(stack,b);
+    }
+    static boolean currentIcon(SkillHotbar.Binding b, UUID player, UUID issuance, int index) {
+        return b!=null && index>=0 && index<7 && b.index()==index && b.generation()>0
+                && issuance!=null && issuance.equals(b.issuance()) && player.equals(b.owner());
+    }
+
     static NamespacedKey skillModel(SkillHotbar.Binding binding) {
         if (binding.weapon()) return null;
         return com.ashenrealms.rpg.gui.SkillArt.model(binding.skill());

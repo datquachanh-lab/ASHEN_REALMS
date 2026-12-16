@@ -1,6 +1,8 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
-> [HZ · Bảng lớn 960 × 480](SCALE_04B_PROGRESS.md) · [Lỗi tooltip còn mở](review/scale-04b/hz-smith-hover.png) · RELEASE HOLD
+> [IA · Hồ sơ và Lò rèn trên Minecraft](SCALE_04B_PROGRESS.md) · [Hồ sơ](review/scale-04b/ia-profile.png) · [Lò rèn](review/scale-04b/ia-smith.png) · RELEASE HOLD
+
+> [Lịch sử HZ · Bảng lớn 960 × 480](SCALE_04B_PROGRESS.md) · [Lỗi tooltip trước IA](review/scale-04b/hz-smith-hover.png) · RELEASE HOLD
 
 > [HY · Hồ sơ và Lò Rèn không hiện lưới túi](SCALE_04B_PROGRESS.md) · [Hồ sơ](review/scale-04b/hy-profile.png) · [Lò Rèn](review/scale-04b/hy-smith.png) · RELEASE HOLD
 

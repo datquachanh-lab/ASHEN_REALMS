@@ -32,7 +32,7 @@ final class PlayerJournal {
     }
 
     private static Inventory page(AshenGuiHolder.GuiType type, String name, Component title) {
-        var holder = new AshenGuiHolder(type);
+        var holder = new AshenGuiHolder(type, title != null);
         Inventory inv = Bukkit.createInventory(holder, 54, title != null ? title : Component.text(name, INK, TextDecoration.BOLD));
         holder.setInventory(inv);
         if (title == null) frame(inv);

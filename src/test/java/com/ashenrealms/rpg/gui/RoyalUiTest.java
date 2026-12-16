@@ -4,6 +4,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RoyalUiTest {
+    @Test void onlyStyledCoveredViewsCanMuteIcons() {
+        for (var type:AshenGuiHolder.GuiType.values()) {
+            assertFalse(AshenGuiHolder.coversInventory(type,false,true));
+            assertFalse(AshenGuiHolder.coversInventory(type,true,false));
+            assertEquals(type==AshenGuiHolder.GuiType.BLACKSMITH || type==AshenGuiHolder.GuiType.PROFILE,
+                    AshenGuiHolder.coversInventory(type,true,true));
+        }
+    }
+
     @Test void fitPreservesThePanelProtocolWithoutSubstitutingArchiveHashes() {
         var a=RoyalUi.archive("fit","panel","journal");
         var b=RoyalUi.archive(null,"panel","journal");

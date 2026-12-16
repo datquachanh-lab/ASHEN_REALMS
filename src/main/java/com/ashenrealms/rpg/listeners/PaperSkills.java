@@ -39,6 +39,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final SkillInventoryListener inventory;
     private final NamespacedKey speedKey;
     private final Map<UUID,UUID> issuances=new HashMap<>();
+    // Mark only temporary icons whose tooltips we hid. No ItemStack snapshot or slot restore.
+    private final Map<UUID,SkillHotbar.Binding[]> coveredIcons=new HashMap<>();
+    private final Set<UUID> panelOpened=new HashSet<>();
     private final Map<UUID,Profile> synced=new HashMap<>();
     private final Set<UUID> awaitingWorldLoad=new HashSet<>();
     private final Set<UUID> admitted=new HashSet<>(),syncing=new HashSet<>(),publishingMob=new HashSet<>();
@@ -173,13 +176,19 @@ public final class PaperSkills implements Listener,AutoCloseable {
         Profile profile=profile(combat.data(p));UUID id=p.getUniqueId();
         List<SkillHotbar.Binding> plan=new ArrayList<>(7);
         for(int i=0;i<7;i++)plan.add(binding(p,profile,i));
+        boolean checkCover=panelOpened.remove(id);
         if(!profile.equals(synced.get(id)) && syncing.add(id)) {
             try {
                 if (items.sync(p, plan)) {
                     synced.put(id, profile);
+                    checkCover=true;
                     train(sessions.current.get(id), ValtheraTraining.Step.INTRO);
                 }
             } finally { syncing.remove(id); }
+        }
+        if(checkCover && p.getOpenInventory().getTopInventory().getHolder()
+                instanceof com.ashenrealms.rpg.gui.AshenGuiHolder holder && holder.coversInventory(p)) {
+            applyCover(p,plan);
         }
         syncSlotCooldowns(p,plan);
         speed(p,profile.race==null?"":profile.race,TargetKind.PLAYER,Math.max(combat.life.slowRatio(combat.key(p)),
@@ -553,7 +562,38 @@ public final class PaperSkills implements Listener,AutoCloseable {
         // Vanilla quick-move can fill an empty reserved slot while a race/class choice is pending.
         if(e.isShiftClick())synced.remove(e.getWhoClicked().getUniqueId());
     }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void inventoryOpened(org.bukkit.event.inventory.InventoryOpenEvent event) {
+        if (event.getPlayer() instanceof Player player && event.getInventory().getHolder()
+                instanceof com.ashenrealms.rpg.gui.AshenGuiHolder holder && holder.coversInventory(player))
+            panelOpened.add(player.getUniqueId());
+    }
+    private void applyCover(Player player,List<SkillHotbar.Binding> plan) {
+        UUID id=player.getUniqueId();
+        var hide=io.papermc.paper.datacomponent.DataComponentTypes.HIDE_TOOLTIP;
+        for(int slot=0;slot<7;slot++) {
+            ItemStack stack=player.getInventory().getItem(slot);
+            var binding=plan.get(slot);
+            if (!items.tooltipTarget(stack,binding,id,issuances.get(id),slot) || stack.hasData(hide)) continue;
+            stack.setData(hide);
+            coveredIcons.computeIfAbsent(id,ignored -> new SkillHotbar.Binding[7])[slot]=binding;
+        }
+    }
+    private void releaseCover(Player player) {
+        UUID id=player.getUniqueId();
+        panelOpened.remove(id);
+        var hidden=coveredIcons.remove(id);
+        if (hidden==null) return;
+        var hide=io.papermc.paper.datacomponent.DataComponentTypes.HIDE_TOOLTIP;
+        for(int slot=0;slot<hidden.length;slot++) {
+            if (hidden[slot]==null) continue;
+            ItemStack stack=player.getInventory().getItem(slot);
+            if (items.tooltipTarget(stack,hidden[slot],id,issuances.get(id),slot) && stack.hasData(hide))
+                stack.unsetData(hide);
+        }
+    }
     @EventHandler(priority=EventPriority.MONITOR) public void inventoryClosed(org.bukkit.event.inventory.InventoryCloseEvent e) {
+        if (e.getPlayer() instanceof Player player) releaseCover(player);
         synced.remove(e.getPlayer().getUniqueId());
     }
     @EventHandler(priority=EventPriority.MONITOR) public void world(PlayerChangedWorldEvent e) {
@@ -589,6 +629,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private void retire(Life l,boolean worldChange) {
         if (worldChange && recovery != null) recovery.suspend(l, combat.life.clock.monotonicNanos());
         if(combat.hud!=null) combat.hud.onLifeRetired(l);
+        panelOpened.remove(l.id());
+        coveredIcons.remove(l.id());
         bridge.clearSession(l);sessions.retire(l,worldChange);scene.retire(l);admitted.remove(l.id());awaitingWorldLoad.remove(l.id());synced.remove(l.id());issuances.remove(l.id());
         recent.values().removeIf(c->c.life().equals(l));receipts.keySet().removeIf(k->k.caster.equals(l.id()) || k.target.equals(l.id()));
         gate.retire(l);
@@ -598,6 +640,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
     }
     @Override public void close() {
+        panelOpened.clear();coveredIcons.clear();
         cues.clear();open=false;combat.skills=null;scene.summons.clear();
         release(bridge::close);
         if(timer!=null)release(timer::cancel);

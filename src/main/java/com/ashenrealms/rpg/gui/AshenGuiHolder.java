@@ -1,5 +1,6 @@
 package com.ashenrealms.rpg.gui;
 
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.jetbrains.annotations.NotNull;
@@ -28,6 +29,14 @@ public final class AshenGuiHolder implements InventoryHolder {
     AshenGuiHolder(GuiType guiType, boolean styled) {
         this.guiType = guiType;
         this.styled = styled;
+    }
+
+    public boolean coversInventory(Player player) {
+        return coversInventory(guiType, styled, RoyalUi.panel(player));
+    }
+
+    static boolean coversInventory(GuiType type, boolean styled, boolean panel) {
+        return styled && panel && (type == GuiType.PROFILE || type == GuiType.BLACKSMITH);
     }
 
     boolean styled() { return styled; }

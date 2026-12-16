@@ -2,6 +2,16 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IA · Bảng lớn và mô tả kỹ năng
+
+**Đạt trong mẫu Ranger · RELEASE HOLD** · [Hash và kết quả](review/scale-04b/ia.json)
+
+Minecraft 1.21.4, Paper localhost, 960 × 501, GUI scale 2, pack Fit. Khi rê vào vị trí ô 2 (371,455 trong cửa sổ), Precise Shot không còn che [Hồ sơ](review/scale-04b/ia-profile.png) hoặc [Lò rèn](review/scale-04b/ia-smith.png). [Bản vẽ kiếm](review/scale-04b/ia-recipe.png) vẫn có mô tả. Đóng bảng, nhấn E và rê ô 2 thấy [Precise Shot trở lại](review/scale-04b/ia-inventory.png). Ảnh F2 không ghi con trỏ.
+
+- Offline đạt 83/83 và 1.394/1.394, gồm đủ 1.386 ca cũ. Đối chiếu 480 class với JAR.
+- Paper dừng mã 0. SQLite integrity_check ok, tất cả 6 hàng instance và 25 hàng giao dịch giữ nguyên. Không thực hiện rèn.
+- Giới hạn còn lại gồm tooltip vật phẩm thật bên dưới bảng, thời điểm trước lần refresh đầu và các client có shader khác. Chưa kiểm lại cửa sổ 960 × 480 sau sửa. Chưa triển khai production.
+
 ## HZ · Kiểm tra bảng lớn ở 960 × 480
 
 **PARTIAL · RELEASE HOLD** · [Bằng chứng](review/scale-04b/hz.json) · [Pack Fit](ui/royal/README.md)

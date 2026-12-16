@@ -45,6 +45,20 @@ class HotbarCleanupTest {
         bar.stamp(data,binding(1));tags.remove(key(field));
         assertFalse(bar.disposable(data));
     }
+    @ParameterizedTest @ValueSource(ints={0,1,2,3,4,5,6})
+    void onlyThisSessionsIconAtItsBoundPositionCanChangeTooltip(int slot) {
+        var basic=binding(slot);
+        var b=new SkillHotbar.Binding(basic.owner(),slot,basic.skill(),basic.issuance(),1);
+        assertTrue(PaperHotbar.currentIcon(b,b.owner(),b.issuance(),slot));
+        assertFalse(PaperHotbar.currentIcon(b,UUID.randomUUID(),b.issuance(),slot));
+        assertFalse(PaperHotbar.currentIcon(b,b.owner(),UUID.randomUUID(),slot));
+        assertFalse(PaperHotbar.currentIcon(b,b.owner(),b.issuance(),slot+1));
+        assertFalse(PaperHotbar.currentIcon(basic,b.owner(),b.issuance(),slot));
+        assertFalse(PaperHotbar.currentIcon(null,b.owner(),b.issuance(),slot));
+        assertFalse(PaperHotbar.currentIcon(b,b.owner(),null,slot));
+        assertFalse(bar.tooltipTarget(null,b,b.owner(),b.issuance(),slot));
+    }
+
     @Test void protectionAloneNeverGrantsCleanup(){
         tags.put(key("protected"),(byte)1);
         assertFalse(bar.disposable(data));
