@@ -6,6 +6,18 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KG · M3 · Atelier 01 · Vũ khí theo tộc và class
+
+[Ảnh so sánh](art/atelier_t1/preview/all.png) · [Bảy bảng và bốn góc xem mỗi tộc](art/atelier_t1/README.md) · [ZIP nguồn](art/Ashen_Atelier_T1_01.zip)
+
+Bản T1 chờ duyệt. 7 tộc × 4 class × 3 loại. 84 JSON model có UV và texture riêng. Đã kiểm 84 mã và tham chiếu trong ZIP, 84 hình chiếu khác nhau, 77 vật liền khối và 7 cặp song đao. SHA-256 ZIP 683dae24e5cb39b6eea5249cc8f4363a37dbe056c1735b41697eee916c192464. Chưa tích hợp. Đây là 84 ngoại hình của 12 loại, không thêm 84 bộ chỉ số.
+
+## KF · RC-19B · Đối chiếu tài sản
+
+[Kiểm tra tĩnh](review/scale-04b/kf/inventory.py) · [Kết quả](review/scale-04b/kf/result.json)
+
+Đối chiếu JAR KC với pack Compact của KD và cấu hình. Có 24 icon smith cho trang bị và rune, tất cả dùng minecraft:item/generated. Không có định nghĩa trùng trực tiếp 45 model-key hay lớp giáp Sentinel. Không có khóa nào trong 84 đường dẫn suy theo ví dụ hợp đồng cũ. Kiểm riêng 63 định nghĩa Human trong prototype_pack, 59 có elements, 4 dùng handheld. Không suy ra mapping theo tên. Ba ID Drive trong hợp đồng trả 404 với kết nối hiện tại, chưa xác nhận quyền truy cập hoặc nội dung. Chưa kết luận tệp bị xóa. RC-19B còn mở, custom worn armor HOLD. Chưa vào M4.
+
 ## KE · M3 · RC-19A · 45 biểu tượng Vanilla
 
 [Ảnh F2](review/scale-04b/ke/vanilla.png) · [Đối chiếu từng ô](review/scale-04b/ke/result.json) · [Bảng thử riêng](review/scale-04b/ke/GalleryQA.java) · [Metadata JV](review/scale-04b/jv/result.json)
