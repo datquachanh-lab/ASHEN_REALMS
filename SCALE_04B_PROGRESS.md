@@ -2,6 +2,12 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HP · Đối chiếu giao diện offline
+
+[HTML độc lập](ui/royal/Preview.html) · [14 chân dung](ui/royal/draw/demo-layout-portraits.png) · [Công cụ đối chiếu](ui/royal/LayoutProbe.java)
+
+Dùng đúng JAR HP và AshenRoyal.zip. 70 hồ sơ ghép trùng ảnh dựng từ chuỗi tiêu đề trong Java2D, 5 mặt nạ để trống ô thao tác. Kiểm logic đổi trang trong DOM mô phỏng. Không đổi mã plugin hay ZIP. Chưa kiểm trên client, RELEASE HOLD.
+
 ## HP · Giao diện Hoàng Gia và chuyển động kỹ năng
 
 [Thiết kế và giới hạn](ui/royal/README.md) · [Xem thử](ui/royal/Preview.html) · [Đối chiếu XML](review/scale-04b/hp.json)

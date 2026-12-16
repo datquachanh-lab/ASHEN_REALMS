@@ -11,6 +11,25 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## Đối chiếu bố cục từ gói HP
+
+Bản HTML chứa sẵn hình và dữ liệu. Mở tệp trực tiếp rồi chọn Hồ sơ, Sổ kỹ năng, Lò rèn hoặc Hiệu ứng. Các thẻ Lò rèn chỉ minh họa vị trí. Hình bên dưới ghép từ chuỗi tiêu đề do chính JAR HP tạo với dữ liệu tổng hợp.
+
+![Bảy cặp chân dung V5](draw/demo-layout-portraits.png)
+
+[Human nam, Vanguard](draw/demo-layout-profile0.png) · [Human nữ, chưa chọn lớp](draw/demo-layout-profile9.png)
+
+LayoutProbe.java chạy độc lập với JDK 21. Đưa JAR HP và các thư viện trên classpath hồi quy vào biến CP, thêm thư mục hiện hành trước CP lúc chạy. Từ thư mục ui/royal trong PowerShell, dùng thư mục tạm mới cho lớp và ảnh.
+
+```powershell
+$out = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $out
+javac -proc:none -d $out -cp $env:CP LayoutProbe.java
+java "-Djava.awt.headless=true" -cp "$out;$env:CP" com.ashenrealms.rpg.gui.LayoutProbe AshenRoyal.zip $out
+```
+
+Đã kiểm tra 2.144 mã glyph và khoảng dịch, 5 mặt nạ ô thao tác, 70 hồ sơ (7 tộc × 2 giới tính × 5 trạng thái lớp), 14 lần chuyển về GUI cơ bản khi tên dài 16 ký tự. Ảnh ghép theo lớp trùng từng pixel với ảnh dựng trực tiếp trong phép thử Java2D. Chỉ số dùng chung là dữ liệu minh họa. Node kiểm logic chọn 224 trạng thái trang và 392 lựa chọn kỹ năng với DOM mô phỏng. Chưa kiểm z-order, GUI scale hoặc shader trên Minecraft.
+
 ## Gói tùy chọn cho Java 1.21.4
 
 Chạy python build.py với JDK 21, Tahoma và Times New Roman trên Windows từ checkout có đủ 14 ảnh V5. ForgeArt.java dựng sprite, glyph và các khung từ panel.png và atlas.png. Hai nguồn mỹ thuật này được tạo mới với ImageGen. Preview.html chứa mẫu quỹ đạo đã trích riêng từ JAR HP. Sau khi đổi kỹ năng cần lấy mẫu lại.
