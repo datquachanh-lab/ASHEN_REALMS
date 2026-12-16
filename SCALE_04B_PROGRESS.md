@@ -6,6 +6,29 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## M3 · Đối chiếu nghiệm thu trước phiên đồ họa
+
+[Checklist gốc](design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/M3_REAL_CLIENT_ACCEPTANCE_CHECKLIST.md) · [M2.1 và M2.2 đã đóng với ADM-03 PARTIAL](review/m2-close/README.md). M3 đang thực hiện. M4 chưa mở.
+
+Bảng này ghi hành vi quan sát được trên từng bản. Phiên Paper dùng giao thức 769 kiểm được nội dung menu và giao dịch. Chỉ các ảnh chụp trong ứng dụng Minecraft mới xác nhận bố cục thực. Các mốc trước JS là bằng chứng lịch sử của đúng JAR ghi trong từng biên bản.
+
+| RC | Kết quả đã kiểm | Giới hạn |
+|---|---|---|
+| 01–03 | [Mở Lò Rèn không pack](review/scale-04b/jj/result.json), [rèn Warhammer](review/scale-04b/jv/result.json), [Longbow thiếu tài nguyên](review/scale-04b/jk/result.json) | Mẫu nhân vật và công thức khác kịch bản Greatsword gốc |
+| 04–06 | [T1 đến T7, bảo đảm sau chuỗi trượt và chặn vượt trần](review/scale-04b/jv/result.json) | Pity T6, chưa lặp fixture seed T2/T3 |
+| 07–08 | [Giày hỏng](review/scale-04b/jm/result.json), [mũ đầy độ bền](review/scale-04b/jl.json) | Mẫu trang bị khác checklist |
+| 09–10 | [Khảm, hỏng ô, sửa và lưu](review/scale-04b/jw/result.json), [ba loại rune](review/scale-04b/jx/result.json) | Warhammer, chưa đo trực quan |
+| 11–12 | [Ghép đá 5:1 và giới hạn nguồn T6](review/scale-04b/jo/result.json) | Không có nút T7, không gửi yêu cầu giả |
+| 13 | [T7, ba Ruby và Sentinel 6/6](review/scale-04b/jw/result.json) | Cần đọc tooltip trên màn hình |
+| 14 | [Chặn chuyển đồ](review/scale-04b/jp/result.json) | PARTIAL, thiếu chuột thật và Esc |
+| 15–16 | [Khác lớp](review/scale-04b/ju/result.json), [thưởng 2/4](review/scale-04b/jr/result.json), [6/6](review/scale-04b/js/result.json) | Chỉ trong các mẫu đã đo |
+| 17–18, 22 | [Chết và rơi đồ](review/scale-04b/jt/m3_jt_drop.json), [giữ đồ](review/scale-04b/jt/m3_jt_keep.json), [restart](review/scale-04b/jt/restart.json) | Core trừ 10 điểm mỗi món, khác 10% ghi ở checklist. Không đổi cân bằng |
+| 19A–B | [Ảnh cũ sau đăng nhập](review/scale-04b/ir/rejoin.png), [menu khi từ chối pack](review/scale-04b/jj/result.json) | 19A PARTIAL. 19B chưa nghiệm thu 3D. Không tự tích hợp model |
+| 20–21 | [Chờ giao, restart, giao và restart lại](review/scale-04b/jy/result.json) | Shutdown sạch, chưa kết luận cho crash |
+| 23 | [Hồ sơ trước và sau thay vũ khí](review/scale-04b/jv/result.json) | Đo dữ liệu trả về từ server |
+
+**Phiên đồ họa tiếp theo** dùng bản sao sau restart JW, Warhammer T7 ba Ruby, chín instance, không rèn lại. Đối chiếu Hồ sơ, thanh kỹ năng, Lò Rèn, tooltip vũ khí và ba mốc thưởng. Kiểm thao tác kéo, Shift, nhấp đúp, Esc trên bản sao, đếm lại vật phẩm sau thoát. Computer Use mất kết nối trước khi mở client. Phiên mới NOT_RUN. Kiểm tra đồ họa không tự cấp phép cho 3D hoặc phát hành.
+
 ## JY · M3 · RC-20 và RC-21 · Túi đầy, giao sau đăng nhập và lưu lại
 
 [Bằng chứng ba phiên](review/scale-04b/jy/result.json) · [BagQA chỉ trong phiên rèn](review/scale-04b/jy/BagQA.java). Paper 232, giao thức 769, cùng JAR JS. Ba lần shutdown sạch. Không dùng lệnh giao búa, không sửa SQLite, không rèn lại.
