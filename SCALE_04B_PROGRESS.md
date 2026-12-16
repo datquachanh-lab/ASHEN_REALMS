@@ -10,6 +10,22 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GR–GU · Xem trước khi nâng cấp
+
+Trong `/ashen blacksmith`, mở ống nhòm ở hàng trên, chọn món đang trang bị rồi nhấn ống nhòm phía dưới để đọc trong chat. Dòng bên phải là dự báo **nếu nâng cấp thành công**. Không cần đủ vàng để xem.
+
+| Greatsword | T1 hiện tại | T2 dự báo |
+|---|---:|---:|
+| Sức mạnh vũ khí | 18,00 | 20,70 |
+| STR | 21,28 | 22,29 |
+| VIT | 18,40 | 18,92 |
+| HP tối đa | 383,90 | 389,59 |
+
+- [GR](review/scale-04b/gr.json) kiểm 22 ca tập trung và 1.278 ca hồi quy, giữ đủ 1.272 ca trước. Sáu ca mới kiểm lựa chọn, chủ sở hữu, đời, revision, thay món, kiếm tạm mất hiệu lực và T7. Dự báo dùng bộ trang bị có hiệu lực. Nâng cấp, sửa và khảm Rune cũng yêu cầu chọn đúng món, không lấy món đầu thay thế.
+- [GS](review/scale-04b/gs.json) phát hiện [thanh tài nguyên che một phần dự báo](review/scale-04b/gs-overlap.png). [GT](review/scale-04b/gt.json) dùng lại khoảng đọc hồ sơ 10 giây cho thanh trạng thái lúc nghỉ. [Thanh tài nguyên hiện lại](review/scale-04b/gu-hud.png) sau khi đọc. 20 ca tập trung và 1.278 ca hồi quy đều đạt.
+- [GU](review/scale-04b/gu.json) kiểm lại [chat trong Minecraft 1.21.4](review/scale-04b/gu-preview.png) ở 960×600 trên Paper 232 localhost. Hai lần dùng hai bản sao riêng từ GP, một client thật mỗi lần. GateQA phát sự kiện chọn ô 5, 10 và 40 trên GUI thật. Chưa kiểm thao tác chuột thủ công hoặc mọi tỷ lệ giao diện.
+- Không thực hiện nâng cấp. Dữ liệu SQLite đối chiếu chỉ đổi thời gian cập nhật của người vào lại. Kiếm T1 giữ cùng instance và revision 0, chỉ đổi cách viết hoa mã màu tên. Chưa xác minh mọi loại giáp trên Paper. P05–P07 và RELEASE HOLD giữ nguyên.
+
 ## GO–GP · Từ nhân vật mới đến Greatsword T1
 
 **Đã kiểm một hành trình trong sandbox.** Đề xuất thử nghiệm `progression.valthera-smith-grant` mặc định tắt. Khi bật cùng hướng dẫn Valthera, Core ghi 150 vàng, 4 Ashen Iron Shard, 2 Mossy Stone Core và dấu thưởng theo đời nhân vật trong cùng giao dịch SQLite V4 với hoàn thành hướng dẫn. Mức thử lấy theo một công thức hiện tại, chưa chốt cân bằng. Không có cấp bù tự động cho người đã hoàn thành. Lệnh quản trị đổi cờ không trả thưởng.

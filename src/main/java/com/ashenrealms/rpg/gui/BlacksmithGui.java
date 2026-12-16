@@ -474,6 +474,7 @@ public final class BlacksmithGui {
                         .whenComplete((outcome, err) -> onTxComplete(player, state, "STONE_FUSION", src.name(), outcome, err));
             }
             case STAT_PREVIEW -> {
+                if (plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
                 for (String line : previewLines(uuid, state)) player.sendMessage(MessageUtils.info(line));
                 refreshView(player, state);
             }

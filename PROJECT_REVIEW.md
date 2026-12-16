@@ -1,5 +1,6 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [GR–GU · Xem trước chỉ số tại Thợ Rèn](SCALE_04B_PROGRESS.md) · 1.278/1.278 ngoại tuyến · [Ảnh Minecraft](review/scale-04b/gu-preview.png) · RELEASE HOLD
 > [GO–GP · Nhân vật mới tập luyện, rèn và trang bị Greatsword T1](SCALE_04B_PROGRESS.md) · 1.272/1.272 ngoại tuyến · Thưởng sandbox mặc định tắt · RELEASE HOLD
 > [GB · Iron Wall sau khi vào lại](SCALE_04B_PROGRESS.md) · Giữ 68/90 MP và hồi chiêu theo mốc cũ · 2 ảnh F2 · RELEASE HOLD
 > [FY và FZ · Vào lại nhanh](SCALE_04B_PROGRESS.md) · 1.250/1.250 ngoại tuyến · Đã sửa lỗi hồi sớm trong mẫu Paper sau trúng đòn · RELEASE HOLD

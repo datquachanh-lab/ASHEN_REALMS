@@ -115,7 +115,7 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 | REPAIR | Phục hồi độ bền theo chi phí | Đã triển khai, P07 chờ duyệt |
 | RUNE_INFUSION | Mở, khảm hoặc sửa ô hỏng | Đã triển khai, P05/P07 chờ duyệt |
 | STONE_FUSION | Ghép đá 5:1 | Đã duyệt nguyên tắc, điều kiện mở chờ duyệt |
-| STAT_PREVIEW | Dự tính thay đổi chỉ số, không tiêu hao hoặc đổi trang bị | Có mã xem trước, cần xác minh phạm vi từng loại |
+| STAT_PREVIEW | Dự tính thay đổi chỉ số, không tiêu hao hoặc đổi trang bị | [Đã kiểm Paper với Greatsword T1 → T2](review/scale-04b/gu-preview.png). Giáp ngực đã kiểm ngoại tuyến, các loại khác chưa đủ bằng chứng |
 
 ### Khả năng rèn vũ khí đầu tiên theo lớp
 
