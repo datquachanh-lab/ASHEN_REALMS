@@ -384,17 +384,26 @@ public final class PaperSkills implements Listener,AutoCloseable {
             for(var key:impacts)receipts.put(new Contact(c.life().id(),key.targetId()),new Receipt(ticket,key,Bukkit.getCurrentTick()));
         });
     }
+    private void readingTraining(Life life) {
+        var hud = combat.hud;
+        if (hud != null) hud.actionBar().readingChat(life);
+    }
+
     String trainingHint(Player p) {
         if (training == null || !open) return null;
         CharacterData row = combat.data(p);
         if (row == null || !CharacterManager.trainingEligible(row, row.generation())) return null;
-        if (!"floor_01_valthera".equals(p.getWorld().getName()))
-            return "Hướng dẫn Tầng 1 • Đến Valthera để tập đánh và né. Dùng /ashen profile để xem tiến độ.";
         Life life = sessions.current.get(p.getUniqueId());
-        if (!isAdmitted(life) || !resourcesReady(life) || online(life) != p
-                || !combat.managed(p.getWorld()) || combat.safe(p)
+        boolean ready = isAdmitted(life) && resourcesReady(life) && online(life) == p;
+        if (!"floor_01_valthera".equals(p.getWorld().getName())) {
+            if (ready) readingTraining(life);
+            return "Hướng dẫn Tầng 1 • Đến Valthera để tập đánh và né. Dùng /ashen profile để xem tiến độ.";
+        }
+        if (!ready || !combat.managed(p.getWorld()) || combat.safe(p)
                 || p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE) return null;
-        return training.hint(life, row.generation());
+        String hint = training.hint(life, row.generation());
+        if (hint != null) readingTraining(life);
+        return hint;
     }
 
     private void train(Life life, ValtheraTraining.Step step) {
@@ -406,7 +415,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
         CharacterData row = combat.data(p);
         if (row == null || !CharacterManager.trainingEligible(row, row.generation())) return;
         long generation = row.generation();
-        switch (training.advance(life, generation, step)) {
+        var result = training.advance(life, generation, step);
+        if (result != ValtheraTraining.Result.NONE) readingTraining(life);
+        switch (result) {
             case STARTED -> p.sendMessage("Valthera • Dùng kiếm ô 1 đánh trúng quái và nhấn F để né. Hoàn thành cả hai trước khi chết, đổi thế giới hoặc thoát.");
             case NEED_BLADE -> p.sendMessage("Đã né thành công. Dùng kiếm ô 1 đánh trúng quái.");
             case NEED_DODGE -> p.sendMessage("Đã đánh trúng quái. Chọn ô 1 và nhấn F để né.");
@@ -420,6 +431,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                             if (current == null || !isAdmitted(life)) return;
                             CharacterData latest = combat.data(current);
                             if (latest == null || latest.generation() != generation) return;
+                            readingTraining(life);
                             if (Boolean.TRUE.equals(ok) && latest.isTutorialCompleted()) {
                                 current.sendMessage("Đã hoàn thành hướng dẫn Valthera. Gõ /ashen class để xem các lớp nhân vật.");
                             } else {

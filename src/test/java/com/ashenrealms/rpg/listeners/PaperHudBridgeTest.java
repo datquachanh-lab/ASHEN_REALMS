@@ -190,6 +190,68 @@ class PaperHudBridgeTest extends PaperBridgeHarness {
     }
 
     @Test
+    void readingClearsOnceThenRestoresLatestPoolsAtDeadline() {
+        var now = new AtomicLong();
+        var bar = new ActionBarPublisher(new CombatClock(now::get));
+        var spy = new PlayerSpy(caster.id(), caster.world(), "floor_01_valthera");
+        var player = spy.playerProxy();
+        var collector = new HudSnapshotCollector(pools, combatLife, skills);
+        var initial = collector.collect(caster, true, "", 0, 0).orElseThrow();
+        bar.admit(caster);
+        bar.publish(player, caster, initial, 0);
+        bar.readingChat(caster);
+        assertFalse(bar.publish(player, caster, initial, 0).shouldSend());
+        now.set(200_000_000L);
+        assertTrue(bar.publish(player, caster, initial, 4).shouldSend());
+        assertEquals("", spy.actionBars.getLast());
+        now.set(9_999_999_999L);
+        assertFalse(bar.publish(player, caster, initial, 199).shouldSend());
+        pools.consume(caster.id(), ResourceType.MP, 5);
+        var latest = collector.collect(caster, true, "", 0, 0).orElseThrow();
+        now.incrementAndGet();
+        bar.publish(player, caster, latest, 200);
+        assertEquals(com.ashenrealms.rpg.hud.ActionBarFormatter.format(latest).text(), spy.actionBars.getLast());
+        assertEquals(3, spy.actionBars.size());
+    }
+
+    @Test
+    void readingYieldsToAlertsShieldsAndCombat() {
+        var now = new AtomicLong();
+        var bar = new ActionBarPublisher(new CombatClock(now::get));
+        var spy = new PlayerSpy(caster.id(), caster.world(), "floor_01_valthera");
+        var player = spy.playerProxy();
+        var collector = new HudSnapshotCollector(pools, combatLife, skills);
+        bar.admit(caster);
+        bar.readingChat(caster);
+        bar.offerAlert(caster, new HudThrottlePolicy.Alert(3, "BOSS", 300_000_000L));
+        bar.publish(player, caster, collector.collect(caster, true, "", 0, 0).orElseThrow(), 0);
+        assertEquals("BOSS", spy.actionBars.getLast());
+        now.set(400_000_000L);
+        combatLife.grantShield(caster.session(), new ShieldGrant("ward", 5, 10_000_000_000L));
+        bar.publish(player, caster, collector.collect(caster, true, "", 0, 0).orElseThrow(), 8);
+        assertTrue(spy.actionBars.getLast().contains("(+5)"));
+        now.set(600_000_000L);
+        combatLife.tag(caster.session());
+        bar.publish(player, caster, collector.collect(caster, true, "", 0, 0).orElseThrow(), 12);
+        assertTrue(spy.actionBars.getLast().contains("COMBAT"));
+    }
+
+    @Test
+    void readingWindowDoesNotSurviveRetirementOrCrossSessions() {
+        var bar = new ActionBarPublisher(new CombatClock(() -> 0L));
+        var spy = new PlayerSpy(caster.id(), caster.world(), "floor_01_valthera");
+        var snapshot = new HudSnapshotCollector(pools, combatLife, skills)
+                .collect(caster, true, "", 0, 0).orElseThrow();
+        bar.admit(caster);
+        bar.readingChat(caster);
+        bar.retire(caster);
+        bar.admit(caster);
+        bar.readingChat(new Life(new SessionKey(caster.id(), caster.session().sessionEpoch()+1), 1, caster.world()));
+        bar.publish(spy.playerProxy(), caster, snapshot, 1);
+        assertTrue(spy.actionBars.getLast().startsWith("HP "));
+    }
+
+    @Test
     void actionBarPublisherAvoidsComponentAllocationsWhenUnchangedOrThrottled() {
         var nowNanos = new AtomicLong(0L);
         CombatClock fakeClock = new CombatClock(nowNanos::get);

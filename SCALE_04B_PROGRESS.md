@@ -10,6 +10,20 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GE và GF · Đọc hướng dẫn Valthera ở 960×600
+
+**Đạt trong mẫu có hướng dẫn mới, ngoài giao tranh.** GD cho thấy thanh tài nguyên xuất hiện cùng vị trí với các dòng chat. Khi bật bài tập, [PaperSkills](src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java) báo cho [ActionBarPublisher](src/main/java/com/ashenrealms/rpg/listeners/ActionBarPublisher.java) nhường chỗ cho hướng dẫn trong 10 giây theo từng mạng sống. Chỉ xóa phần hiển thị thuần tài nguyên một lần. Cảnh báo, khiên, trạng thái giao tranh, kỹ năng và hiệu ứng vẫn ưu tiên. HUD lấy số liệu mới khi hiện lại. Không thay đổi các chỉ số hoặc thanh tim Vanilla.
+
+| Kiểm tra | Trước | Sau |
+|---|---|---|
+| Hồ sơ 0/2 | [GD](review/scale-04b/gd-zero.png) | [GF](review/scale-04b/gf-zero.png) |
+| Chọn lớp 1/2 | [GD](review/scale-04b/gd-one.png) | [GF](review/scale-04b/gf-one.png) |
+| Trước và sau né | [STA 110](review/scale-04b/gf-restored.png) | [Đã hoàn thành](review/scale-04b/gf-done.png) · [STA 85](review/scale-04b/gf-sta.png) |
+
+[GE ngoại tuyến](review/scale-04b/ge.json) đạt 48/48 tập trung, 1.256/1.256 hồi quy, đủ 1.253 ca GC. Ba ca thêm kiểm thời hạn, ưu tiên và tách phiên. [GF Paper](review/scale-04b/gf.json) dùng JAR khớp 460 lớp, 390 đầu vào và cùng cấu hình GD. Nhân vật thử đánh golem bằng J rồi né bằng F. Quan sát trực tiếp IFRAME trong lúc né. Sau đó SQLite giữ đúng một mục hướng dẫn. Sáu instance, năm liên kết, 25 giao dịch và Inventory NBT của hai nhân vật không đổi. Paper và client thoát mã 0.
+
+Giới hạn gồm các dòng chat cũ khi mở lại lịch sử sau 10 giây, thông báo khác, HUD ưu tiên lúc giao tranh và các GUI scale chưa kiểm. Chưa kiểm restart bản GE. Bài tập vẫn mặc định tắt. RELEASE HOLD.
+
 ## GD · Valthera trên Paper sau khi bổ sung hướng dẫn
 
 **Chức năng đạt trong mẫu. Khả năng đọc còn PARTIAL ở 960×600.** [Bằng chứng và SHA-256](review/scale-04b/gd.json) cho GC `33a5271`, 390 đầu vào và 460 lớp khớp hồi quy. Paper 232, client 1.21.4 từ cache, localhost offline, chỉ AshenRPG, bật bài tập riêng. Console đặt vị trí và tạo golem đứng yên. Người chơi thử Drakari đời 2 thao tác qua Computer Use, không đặt cờ hoàn thành bằng lệnh.

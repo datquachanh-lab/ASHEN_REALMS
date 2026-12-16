@@ -1,0 +1,36 @@
+{
+  "stage": "GE",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 390,
+  "baseline": {
+    "tests": 1253,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "329FF53E3958AA3373DA6902A77FB1071048A136FE976BE093C360D68C5CDE6C"
+  },
+  "focused": {
+    "tests": 48,
+    "xml": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "2F3A567648EF49AA54A84588253986D0BEBA60C131350D52EE6EDEFE515A9188"
+  },
+  "regression": {
+    "tests": 1256,
+    "xml": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "D9A3555E113F0CA005B4735D6D902411A7FC8FBF03A69A1065A42A86FFADC08F"
+  },
+  "new_tests": [
+    "readingClearsOnceThenRestoresLatestPoolsAtDeadline",
+    "readingWindowDoesNotSurviveRetirementOrCrossSessions",
+    "readingYieldsToAlertsShieldsAndCombat"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

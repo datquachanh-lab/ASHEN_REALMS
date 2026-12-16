@@ -34,6 +34,8 @@ public final class ActionBarPublisher implements AutoCloseable {
     private static final class Entry {
         final Life owner;
         final HudThrottlePolicy policy;
+        boolean reading;
+        long readUntil;
 
         Entry(Life owner, CombatClock clock) {
             this.owner = owner;
@@ -78,6 +80,15 @@ public final class ActionBarPublisher implements AutoCloseable {
         }
     }
 
+    /** One Vanilla chat fade interval. Retirement discards the deadline with its life. */
+    void readingChat(Life life) {
+        if (!open || life == null) return;
+        Entry entry = entries.get(life.id());
+        if (entry == null || !entry.owner.equals(life)) return;
+        entry.reading = true;
+        entry.readUntil = clock.monotonicNanos() + 10_000_000_000L;
+    }
+
     public void offerAlert(Life life, HudThrottlePolicy.Alert alert) {
         if (!open || life == null || alert == null) return;
         Entry entry = entries.get(life.id());
@@ -104,7 +115,8 @@ public final class ActionBarPublisher implements AutoCloseable {
             return new ActionBarDecision(false, "", ActionBarDecision.Reason.SKIPPED_UNAVAILABLE);
         }
 
-        HudRenderedKey key = ActionBarFormatter.format(snapshot);
+        if (entry.reading && entry.readUntil - clock.monotonicNanos() <= 0) entry.reading = false;
+        HudRenderedKey key = ActionBarFormatter.format(snapshot, entry.reading);
         ActionBarDecision decision = entry.policy.evaluate(life, tick, key);
         if (!decision.shouldSend()) {
             if (decision.reason() == ActionBarDecision.Reason.SKIPPED_UNCHANGED) {
