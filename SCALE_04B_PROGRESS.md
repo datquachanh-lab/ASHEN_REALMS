@@ -6,6 +6,15 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KA · M3 · Kiểm chứng giao diện trực tiếp trên Minecraft 1.21.4
+
+[Đối soát dữ liệu](review/scale-04b/ka/result.json) · Paper 232 localhost, Core JS, Panel JZ, pack Compact thực từ localhost. Client Scale04A offline 960 × 600, GUI scale 2. Một lần đăng nhập. Phần này cập nhật kết quả sau JZ.
+
+- [Hồ sơ](review/scale-04b/ka/profile.png) và [Lò Rèn](review/scale-04b/ka/forge.png) hiện bảng lớn. Không còn lưới Inventory phía dưới hoặc dòng tài nguyên xuyên qua hai bên khi đứng yên. Thanh nhanh Vanilla vẫn mờ ở đáy. Không thấy tooltip búa trong vùng bị che. Chưa đo khung hình đầu.
+- RC-13 PASS trong mẫu. [Warhammer](review/scale-04b/ka/warhammer.png) T7 COMMON, 150/150, ba Ruby STR +4, không ô hỏng, sức mạnh 47 khớp bridge sau admission. [Sentinel](review/scale-04b/ka/sentinel.png) hiện đủ 6/6 và ba mốc thưởng.
+- RC-14 PARTIAL. Thử nhấp đúp và kéo từ thẻ búa sang ô trống, đóng bằng Esc. [Trước](review/scale-04b/ka/inventory.png) và [sau](review/scale-04b/ka/restored.png) đều thấy tooltip ô 8. Chưa xác minh Shift-click thật hoặc sự kiện kéo có stack trên con trỏ. Không suy từ ảnh này sang nghiệm thu model 3D.
+- Paper dừng mã 0. SQLite quick_check đạt. Chín instance khớp playerdata trước và sau về vị trí, số lượng, chủ, đời và revision. Bảy bảng trong biên bản giữ nguyên, vàng 20.150. Không phát sinh giao dịch. RELEASE HOLD.
+
 ## JZ · Hồ sơ và Lò Rèn với Warhammer T7 · PARTIAL
 
 Đã đối chiếu 485 lớp JAR JS với thư mục biên dịch, SHA-256 Core `B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174`. [QA Panel](ui/royal/panel-view/README.md) đọc bản lưu JW có chín món. 9 × 36 × 3 = 972 phép kiểm bản sao ở các vị trí trong túi với ba cỡ menu. Kiểm hai biên ngoài và giữ metadata nguồn. Không thay logic Core hay Panel.
@@ -14,7 +23,7 @@
 - [Từ chối Compact](review/scale-04b/jz/declined.json). Không thấy cờ ẩn tooltip trong ba bảng. Cả hai phiên thoát sạch. Đối chiếu chín instance, chủ, đời và revision, ledger, số dư vật liệu và trang bị sau lưu. Không rèn hoặc cấp thêm.
 - Giao thức 769 gửi trạng thái pack để đo phản hồi server. Không tải pack hoặc chạy client đồ họa. Còn phải đo lúc chuyển cảnh, tooltip trên ô 8, khả năng nhìn thấy túi và tương tác thực. Computer Use và Node REPL cùng báo Transport closed. M3 đang mở, chưa vào M4. RELEASE HOLD.
 
-## M3 · Đối chiếu nghiệm thu trước phiên đồ họa
+## M3 · Đối chiếu lịch sử trước phiên đồ họa KA
 
 [Checklist gốc](design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/M3_REAL_CLIENT_ACCEPTANCE_CHECKLIST.md) · [M2.1 và M2.2 đã đóng với ADM-03 PARTIAL](review/m2-close/README.md). M3 đang thực hiện. M4 chưa mở.
 
