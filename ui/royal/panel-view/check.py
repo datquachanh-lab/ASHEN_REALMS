@@ -16,7 +16,10 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest().upper()
 
 if sha(paper) != "9CD431F4B77D66A3BD565C01720DAE617843684A363C4D9AD2EAB590F8450819" or \
-        sha(core) != "DD7417A5519B199A682C0CF6544EA8D1A9130B897983452AE6B70F544C922D89":
+        sha(core) not in {
+            "DD7417A5519B199A682C0CF6544EA8D1A9130B897983452AE6B70F544C922D89",
+            "E1D481EF813CA51832AA4F89D99D52CB6155109789B5BF8092DD3E6936D3AD1B",
+        }:
     raise SystemExit("Unexpected Paper or AshenRPG JAR")
 out.mkdir(parents=True, exist_ok=False)
 cp = os.pathsep.join(map(str, [paper, core, *sorted((server / "libraries").rglob("*.jar"))]))

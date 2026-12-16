@@ -17,7 +17,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 /** Headless, pack-driven layout probe. Does not emulate client sorting or shaders. */
 public class LayoutProbe {
-    record Glyph(BufferedImage tile,int offset,int advance) {}
+    record Glyph(BufferedImage tile,int offset,float advance) {}
     final Map<Character,Glyph> glyphs=new HashMap<>();
     void add(char c,Glyph g) {
         if(glyphs.put(c,g)!=null) throw new AssertionError("duplicate "+(int)c);
@@ -29,7 +29,7 @@ public class LayoutProbe {
             var def=val.getAsJsonObject();
             if(def.has("advances")){
                 for(var pair:def.getAsJsonObject("advances").entrySet())
-                    add(pair.getKey().charAt(0),new Glyph(null,0,pair.getValue().getAsInt()));
+                    add(pair.getKey().charAt(0),new Glyph(null,0,pair.getValue().getAsFloat()));
                 continue;
             }
             String file=def.get("file").getAsString().replace("ashen:","assets/ashen/textures/");
@@ -59,13 +59,14 @@ public class LayoutProbe {
         if(!"ashen:royal".equals(title.font().asString()))throw new AssertionError();
         var result=new BufferedImage(896,height*4,BufferedImage.TYPE_INT_ARGB);
         var g=result.createGraphics();
-        int x=32;
+        float x=32;
         for(char ch:((TextComponent)title).content().toCharArray()){
             Glyph f=Objects.requireNonNull(glyphs.get(ch),"undefined "+(int)ch);
             if(f.tile!=null){
                 if(x<0 || f.offset<0 || x*4+f.tile.getWidth()>896 || f.offset*4+f.tile.getHeight()>height*4)
                     throw new AssertionError("clipped "+(int)ch);
-                g.drawImage(f.tile,x*4,f.offset*4,null);
+                if (x*4 != Math.round(x*4)) throw new AssertionError("fractional atlas pixel");
+                g.drawImage(f.tile,Math.round(x*4),f.offset*4,null);
             }
             x+=f.advance;
         }
@@ -140,6 +141,8 @@ public class LayoutProbe {
             ImageIO.write(forge,"png",out.resolve("desk.png").toFile());
             verifyPanel(forge,probe.render(RoyalUi.page(5),156));
         }
+        boolean compact=probe.glyphs.containsKey((char)0xe390);
+        int longer=0;
         var sheet=new BufferedImage(7*176,520,BufferedImage.TYPE_INT_RGB);
         var g=sheet.createGraphics();
         UUID uuid=new UUID(9,7);
@@ -157,6 +160,19 @@ public class LayoutProbe {
                 d.setPlayerClass(i==4?null:PlayerClass.values()[i]);
                 d.setTutorialCompleted(true);
                 var img=probe.render(RoyalUi.profile(d,stats,pool),156);
+                if (compact) {
+                    for (String name:List.of("LongUsername123","Aren_LongName123","WWWWWWWWWWWWWWWW")) {
+                        d.setUsername(name);
+                        var extended=probe.render(RoyalUi.profile(d,stats,pool,true),156);
+                        for (int y=0;y<624;y++) for (int x=0;x<896;x++) {
+                            if (x>=340 && x<564 && y>=88 && y<116) continue;
+                            if (extended.getRGB(x,y)!=img.getRGB(x,y)) throw new AssertionError("name overflow "+n);
+                        }
+                        if (n==0) ImageIO.write(extended,"png",out.resolve(name+".png").toFile());
+                        longer++;
+                    }
+                    d.setUsername("Aren_Tower");
+                }
                 if(n==0)base=img;
                 if(n<5){
                     roles[i]=img.getSubimage(352,172,248,36);
@@ -183,6 +199,8 @@ public class LayoutProbe {
             if(RoyalUi.profile(d,stats,pool)!=null)throw new AssertionError("overflow fallback");
         }
         g.dispose(); ImageIO.write(sheet,"png",out.resolve("portraits.png").toFile());
+        if (compact && longer!=210) throw new AssertionError(longer);
+        System.out.println(longer+" compact layouts");
         System.out.println(probe.glyphs.size()+" glyphs, "+n+" profiles, 5 menu masks, 14 long names");
     }
 }

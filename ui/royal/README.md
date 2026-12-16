@@ -11,6 +11,12 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## IJ · Hồ sơ tên dài
+
+[Compact](AshenRoyalCompact.zip) kế thừa Guide, thêm U+E390 với advance −0,5. Dùng JAR IJ và cấu hình tùy chọn `royal-ui.compact-url` trỏ đến ZIP trong sandbox, ưu tiên trước guide-url. SHA-1 `a087d3885561d10c9deecade50824850d969a849`. Bỏ khóa này để quay về lựa chọn trước ở phiên sau. Không ghi đè Guide.
+
+Để dựng lại, chép build_compact.py và AshenRoyalGuide.zip vào thư mục mới rồi chạy script. Dùng LayoutProbe với classpath IJ và các đối số `AshenRoyalCompact.zip out journal panel`. [Mẫu 16 ký tự](../../review/scale-04b/ij-name.png) được tạo ngoại tuyến. [Plugin tooltip riêng](panel-view/) không bắt buộc để hiển thị tên.
+
 ## ID · Sổ tay chung cho sáu thẻ
 
 [Tải Guide](AshenRoyalGuide.zip) · [Ảnh chụp trên Paper](../../SCALE_04B_PROGRESS.md). Dựng bằng JDK 21 và Python với `python ui/royal/build_panel.py` từ Journal. SHA-1 `a793ae15ce4aa772b82e9f1f4a52a09e4eea9a33`. Chỉ tám ảnh desk4–11 khác Fit.

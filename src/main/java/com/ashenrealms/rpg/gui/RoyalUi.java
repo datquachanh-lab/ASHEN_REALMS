@@ -18,6 +18,8 @@ public final class RoyalUi implements Listener {
 
     public static final UUID JOURNAL_PACK=UUID.fromString("2c54b170-035f-450a-b61f-972cec8ea99f");
     static final UUID PANEL_PACK=UUID.fromString("274a13e0-da33-4c64-a90f-a8a5f8aa91dc");
+    static final UUID COMPACT_PACK=UUID.fromString("1c9f377d-1868-46be-8a4f-24a6ae3e6326");
+    static final String COMPACT_SHA1="a087d3885561d10c9deecade50824850d969a849";
     static final String GUIDE_SHA1="a793ae15ce4aa772b82e9f1f4a52a09e4eea9a33";
     static final String FIT_SHA1="b54edd98e30e07cf6b7050a2ebc4aa0194b43b73";
     static final String PANEL_SHA1="365cbfeb9e10cae3019990fe5132b2a784a0b547";
@@ -35,6 +37,10 @@ public final class RoyalUi implements Listener {
 
     // Panel and Fit share the same glyph contract, but not the same archive.
     record Archive(UUID id, String url, String sha1) {}
+    static Archive archive(String compact, String guide, String fit, String panel, String journal) {
+        return compact == null ? archive(guide,fit,panel,journal) : new Archive(COMPACT_PACK,compact,COMPACT_SHA1);
+    }
+
     static Archive archive(String guide, String fit, String panel, String journal) {
         return guide == null ? archive(fit, panel, journal) : new Archive(PANEL_PACK, guide, GUIDE_SHA1);
     }
@@ -48,7 +54,7 @@ public final class RoyalUi implements Listener {
     public record Offers(org.bukkit.plugin.java.JavaPlugin plugin) implements Listener {
         @EventHandler public void join(PlayerJoinEvent event) {
             var cfg=plugin.getConfig();
-            var pack=archive(cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
+            var pack=archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
                     cfg.getString("royal-ui.journal-url"));
             if (!offer(pack.url(),plugin.getServer().getServerResourcePack()!=null,cfg.getBoolean("r4-local.enabled"))) return;
             Player p=event.getPlayer();
@@ -68,12 +74,13 @@ public final class RoyalUi implements Listener {
         private final Map<P,Set<UUID>> sessions = new IdentityHashMap<>();
         boolean ready(P p) { return sessions.containsKey(p); }
         boolean forge(P p) { return sessions.getOrDefault(p,Set.of()).contains(FORGE_PACK) || journal(p); }
-        boolean panel(P p) { return sessions.getOrDefault(p,Set.of()).contains(PANEL_PACK); }
+        boolean compact(P p) { return sessions.getOrDefault(p,Set.of()).contains(COMPACT_PACK); }
+        boolean panel(P p) { return compact(p) || sessions.getOrDefault(p,Set.of()).contains(PANEL_PACK); }
         boolean journal(P p) { return panel(p) || sessions.getOrDefault(p,Set.of()).contains(JOURNAL_PACK); }
         void reset(P p) { sessions.remove(p); }
 
         boolean update(P p, UUID id, PlayerResourcePackStatusEvent.Status status, boolean online) {
-            if (!PACK.equals(id) && !FORGE_PACK.equals(id) && !JOURNAL_PACK.equals(id) && !PANEL_PACK.equals(id)) return false;
+            if (!PACK.equals(id) && !FORGE_PACK.equals(id) && !JOURNAL_PACK.equals(id) && !PANEL_PACK.equals(id) && !COMPACT_PACK.equals(id)) return false;
             if (online && status==PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED) {
                 sessions.computeIfAbsent(p,k->new HashSet<>()).add(id);
                 return false;
@@ -89,10 +96,12 @@ public final class RoyalUi implements Listener {
         Player p=e.getPlayer();
         boolean journal=loaded.journal(p);
         boolean panel=loaded.panel(p);
+        boolean compact=loaded.compact(p);
         if (!loaded.update(p,e.getID(),e.getStatus(),p.isOnline()) || !p.isOnline()) return;
         // An open title and its custom items belong to the previous client pack.
         if (p.getOpenInventory().getTopInventory().getHolder() instanceof AshenGuiHolder menu
-                && (!ready(p) || (panel && !loaded.panel(p)) || (journal!=loaded.journal(p) && menu.getGuiType()==AshenGuiHolder.GuiType.SKILLS)
+                && (!ready(p) || (compact && !loaded.compact(p) && menu.getGuiType()==AshenGuiHolder.GuiType.PROFILE)
+                || (panel && !loaded.panel(p)) || (journal!=loaded.journal(p) && menu.getGuiType()==AshenGuiHolder.GuiType.SKILLS)
                 || (menu.getGuiType()==AshenGuiHolder.GuiType.BLACKSMITH && !loaded.forge(p)))) {
             p.closeInventory();
         }
@@ -100,6 +109,7 @@ public final class RoyalUi implements Listener {
     @EventHandler public void quit(PlayerQuitEvent e) { loaded.reset(e.getPlayer()); }
     public static void clear() { loaded.sessions.clear(); }
     static boolean ready(Player p) { return loaded.ready(p); }
+    static boolean compact(Player p) { return loaded.compact(p); }
     static boolean panel(Player p) { return loaded.panel(p); }
     static int bookSlot(Player p) { return loaded.journal(p) ? 4 : 13; }
     static boolean forge(Player p) { return loaded.forge(p); }
@@ -138,12 +148,26 @@ public final class RoyalUi implements Listener {
         for (int i=0; i<s.length(); i++) put(x+i*4,0xe400+96*row+s.charAt(i)-32,3);
     }
     static Component profile(CharacterData d, CharacterStats stats, ResourceSnapshot pool) {
+        return profile(d,stats,pool,false);
+    }
+
+    static Component profile(CharacterData d, CharacterStats stats, ResourceSnapshot pool, boolean compact) {
         if (!d.hasRace() || d.gender()==null) return null;
         RoyalUi ui = new RoyalUi(5);
         int look = d.getRace().ordinal()*2 + (d.gender()==CharacterGender.MALE ? 0 : 1);
         ui.put(13,0xe350+look*2,44);
         ui.put(13,0xe351+look*2,44);
-        ui.value(85,0,d.getUsername(),14);
+        String name=d.getUsername();
+        if (compact && name.length()>14 && name.length()<=16 && name.chars().allMatch(c -> c>=32 && c<=126)) {
+            // Glyphs advance 4 units. Compact alone has a half-unit backspace.
+            // Restore an integral cursor before placing the next field.
+            for (int i=0;i<name.length();i++) {
+                ui.put(85+i*4,0xe400+name.charAt(i)-32,3);
+                ui.text.append((char)0xe390);
+            }
+            if (name.length()==15) ui.text.append((char)0xe390);
+            ui.cursor-=8;
+        } else ui.value(85,0,name,14);
         ui.value(105,1,d.getRace().getDisplayName(),9);
         if (d.hasPlayerClass()) ui.value(88,2,d.getPlayerClass().getDisplayName(),13);
         else ui.put(88,0xe382,62);

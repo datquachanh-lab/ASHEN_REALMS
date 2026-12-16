@@ -1,5 +1,7 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [IJ · Hồ sơ tên dài](SCALE_04B_PROGRESS.md) · [Ảnh offline](review/scale-04b/ij-name.png) · [Compact](ui/royal/README.md) · RELEASE HOLD
+
 > [II · Kiểm tra 90 ô trên Paper](SCALE_04B_PROGRESS.md) · [Bằng chứng](review/scale-04b/ii/result.json) · Client NOT_RUN · RELEASE HOLD
 
 > [IH · Mũ Sentinel và tooltip](SCALE_04B_PROGRESS.md) · [Plugin thử riêng](ui/royal/panel-view/) · Client PARTIAL · RELEASE HOLD

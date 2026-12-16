@@ -2,6 +2,16 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IJ · Giữ bảng hồ sơ khi tên dài 15–16 ký tự
+
+**Offline đạt · Paper và client IJ NOT_RUN · RELEASE HOLD** · [Ảnh tên 16 ký tự](review/scale-04b/ij-name.png) · [Hash và số đo](review/scale-04b/ij.json)
+
+Guide trở về GUI cơ bản khi tên vượt 14 ký tự. Compact giữ đủ tên ASCII 15–16 ký tự bằng khoảng lùi nửa đơn vị. Chỉ bật sau khi nhận đúng sự kiện tải thành công. Giữ cách cũ nếu dùng pack trước đó. Trường quá dài khác, ký tự chưa hỗ trợ hoặc thiếu tộc, giới tính vẫn có thể đưa người chơi về giao diện cơ bản.
+
+- Maven offline 18/18 tập trung và 1.406/1.406 hồi quy, giữ đủ 1.404 ca IF. Đối chiếu 480 lớp trong JAR. PanelCheck đạt ba cỡ 9, 27, 54 với classpath IJ.
+- Chỉ royal.json đổi so với Guide. Java2D kiểm 70 hồ sơ chuẩn và 210 mẫu dài trên 14 chân dung, gồm chuỗi 16 chữ W. Không khác pixel ngoài ô tên. 135 cặp kích thước màn hình là kiểm tra hình học Lò Rèn.
+- Chưa đo cách client làm tròn khoảng cách ở từng GUI Scale. Phiên IH đã thoát mã 0. Chưa có ảnh trong game của Compact hay xác nhận tooltip khi đóng bảng.
+
 ## II · Đồng bộ tooltip trong menu Paper
 
 **Đạt trong phép đo server · Client NOT_RUN · RELEASE HOLD** · [Mã phép đo](review/scale-04b/ii/PanelProbe.java) · [Hash và trích log](review/scale-04b/ii/result.json)
