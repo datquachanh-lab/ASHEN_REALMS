@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IN · Đọc mũ Sentinel từ playerdata trên Paper
+
+**Bộ đọc đạt trong phép đo cô lập · Đăng nhập thật NOT_RUN · RELEASE HOLD** · [Mã kiểm tra](review/scale-04b/in/ResolverProbe.java) · [Log và hash](review/scale-04b/in/result.json)
+
+Paper 232, Core IJ, bản sao IE, không có client. Đọc mũ đã lưu của QARanger bằng bộ giải mã Minecraft. Trong túi RAM của ServerPlayer chưa đăng ký, đặt lần lượt cùng stack ở các chỉ số 7, 39, 9, bỏ khỏi túi, 39 và 7. PaperAssetResolver.locate chỉ dò ô 7–35. Với mũ trên đầu, đọc trực tiếp ô 39. readEquipment trả đúng chủ, đời 1, instance, revision 0 ở cả năm bước có mũ. Khi không có mũ, không nhận được proof. Ô đầu trống không trả nhầm mũ trong túi.
+
+Trong source, reconcileArmor bỏ hiệu lực khi không tìm thấy mũ đã lưu và không có mũ cùng ID gây mơ hồ ở ô đầu. Phép đo không gọi listener này, không đo bonus hoặc xác nhận admission. Epoch 17 là đầu vào thử. Paper dừng mã 0. DB và ba playerdata khớp SHA-256 ban đầu. Lỗi lấy khóa Yggdrasil trong môi trường offline. Không dùng ResolverProbe trên máy chủ thật.
+
 ## IM · Mũ đã đăng ký nằm trong túi khi tải lại dữ liệu
 
 **Offline đạt trong mô hình vị trí tổng hợp · Paper NOT_RUN · RELEASE HOLD** · [Phép đo](review/scale-04b/im/BagProbe.java) · [Số liệu](review/scale-04b/im/result.json)
