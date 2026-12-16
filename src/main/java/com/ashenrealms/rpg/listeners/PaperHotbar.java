@@ -128,36 +128,7 @@ final class PaperHotbar {
     // Cosmetic only. Do not use these keys to validate a binding or resolve a cast.
     static NamespacedKey skillModel(SkillHotbar.Binding binding) {
         if (binding.weapon()) return null;
-        return NamespacedKey.minecraft(switch (binding.skill()) {
-            case "shield_bash" -> "sentry_armor_trim_smithing_template";
-            case "heavy_strike" -> "iron_axe";
-            case "iron_wall" -> "iron_ingot";
-            case "counter_stance" -> "golden_sword";
-            case "unbreakable" -> "totem_of_undying";
-            case "arcane_bolt" -> "echo_shard";
-            case "flame_burst" -> "blaze_powder";
-            case "frost_nova" -> "snowball";
-            case "arcane_shield" -> "ender_pearl";
-            case "meteor_fall" -> "fire_charge";
-            case "precise_shot" -> "spectral_arrow";
-            case "rapid_volley" -> "wind_charge";
-            case "hunter_trap" -> "tripwire_hook";
-            case "shadow_step" -> "rabbit_hide";
-            case "rain_of_arrows" -> "firework_rocket";
-            case "healing_light" -> "glowstone_dust";
-            case "sacred_shield" -> "gold_ingot";
-            case "purifying_wave" -> "prismarine_shard";
-            case "guardian_bond" -> "chain";
-            case "divine_sanctuary" -> "nether_star";
-            case "human_resolve" -> "golden_apple";
-            case "elven_focus" -> "emerald";
-            case "mountain_stance" -> "brick";
-            case "dragon_roar" -> "dragon_breath";
-            case "predator_instinct" -> "rabbit_foot";
-            case "veil_of_shadow" -> "phantom_membrane";
-            case "celestial_blessing" -> "feather";
-            default -> "amethyst_shard";
-        });
+        return com.ashenrealms.rpg.gui.SkillArt.model(binding.skill());
     }
 
     static String skillLabel(SkillHotbar.Binding binding) {

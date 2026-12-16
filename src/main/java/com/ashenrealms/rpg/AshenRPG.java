@@ -212,6 +212,7 @@ public final class AshenRPG extends JavaPlugin {
 
             var catalog=com.ashenrealms.rpg.config.SkillConfigLoader.load(loadYamlConfig("config/skills.yml"));
             combat = new PaperCombat(this);
+            guiManager.attachSkillCatalog(catalog);
             skills=com.ashenrealms.rpg.listeners.PaperSkills.open(combat,catalog,statConfig,classModifiers);
             var weaponBridge = new WeaponPowerBridge(equipmentManager, itemRegistry);
             skills.attachWeaponPowerBridge(weaponBridge);

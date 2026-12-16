@@ -380,6 +380,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
     }
     private void track(Cast c) {
         recent.put(c.id(),c);scene.capture(c);
+        var caster = online(c.life());
+        if (caster != null) CastCue.show(caster, c.skill().id(), combat.plugin.getLogger());
         var impacts=earlyBasic.remove(c.id());
         if(impacts!=null)bridge.ownership(c).ifPresent(ticket->{
             for(var key:impacts)receipts.put(new Contact(c.life().id(),key.targetId()),new Receipt(ticket,key,Bukkit.getCurrentTick()));

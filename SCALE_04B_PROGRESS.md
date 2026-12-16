@@ -2,6 +2,25 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HI · Giao diện và tín hiệu thi triển
+
+| Mở trong game | Quan sát | Giới hạn |
+|---|---|---|
+| `/ashen skills` | Bảy ô theo tộc và lớp, cùng model biểu tượng với thanh nhanh. Rê chuột để xem thông số cơ bản | Sổ chỉ đọc, không kích hoạt kỹ năng |
+| Thi triển | [CastCue](src/main/java/com/ashenrealms/rpg/listeners/CastCue.java) phát 6 điểm cho đòn thường, 12 điểm cho các chiêu còn lại | Tín hiệu cục bộ khi bắt đầu, chưa xác minh tác động lên FPS |
+| `/ashen profile gui` | [Hồ sơ](src/main/java/com/ashenrealms/rpg/gui/PlayerJournal.java), bốn thanh tài nguyên trong tooltip, hai nhóm chỉ số | Ảnh chụp tại thời điểm mở. Dùng đầu Vanilla chung |
+| `/ashen blacksmith` | Sáu thẻ, gợi ý, số dư và thẻ đang chọn | Giữ nguyên phí và quy trình xác nhận |
+
+**[Ngoại tuyến](review/scale-04b/hi.json)** · 137 ca tập trung nằm trong 1.332 ca hồi quy. Đối chiếu 140 XML, đủ 1.329 ca cũ, không lỗi hay bỏ qua. Ba ca mới kiểm 28 tổ hợp tộc/lớp, cách làm tròn và giới hạn tọa độ hạt. Đã khớp 402 đầu vào, 472 lớp, plugin.yml và config/skills.yml với JAR `E4C0E8CBEB6BD55C6833887E3E41F57E23400476708FF2433C1B60B42D3BE47B`.
+
+**[HJ · Paper 1.21.4](review/scale-04b/hj.json) · PARTIAL.** Một client đăng nhập một lần trên localhost. GateQA kiểm 31 mẫu liên kết biểu tượng và nhóm hồi chiêu trên Paper, rồi mô phỏng chọn Seraphim nam. Computer Use mất kết nối trước khi chọn lớp. Chưa mở ba giao diện hoặc thi triển trong bản này. Ảnh HH thuộc phiên bản trước.
+
+**Đối soát sau khi dừng.** Paper thoát mã 0. SQLite kiểm tra toàn vẹn đạt, giữ đủ hàng cũ và hai túi ban đầu. Hồ sơ thử chưa có lớp, 0 vàng và túi trống. Chưa xác nhận đóng client. Lỗi lấy khóa Yggdrasil xuất hiện khi cô lập mạng. Không kiểm xác thực online.
+
+**Còn kiểm trên client.** Tiếp tục từ hồ sơ đã lưu, tránh tạo lại nhân vật. Sau chọn Ranger, kiểm bảy ô kỹ năng và thông số, bốn tài nguyên cùng hai nhóm chỉ số, sáu thẻ Lò Rèn và số dư. Ghi hình lúc dùng kỹ năng tộc, đối chiếu thanh nhanh, MP và hồi chiêu. Chưa duyệt mỹ thuật cuối, chưa triển khai production.
+
+## Mốc DX và các kết quả trước HI
+
 Bản DX đã qua hồi quy ngoại tuyến. Trên Paper, tám tình huống với phiên mô phỏng cho kết quả nhất quán giữa dấu khống chế, thời hạn và quyền né. Các lượt EC, EE và EH đã dùng hai client Minecraft 1.21.4 thật để kiểm Shield Bash trên localhost. [Ma trận 38 ca Vanguard](review/scale-04b/MATRIX.md) giữ **35 PASS và 3 PARTIAL** trên nhiều phiên bản. Con số này không đo phần trăm hoàn thành toàn dự án.
 
 ## Cách kiểm tra bản DX

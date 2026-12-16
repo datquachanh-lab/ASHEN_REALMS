@@ -73,12 +73,12 @@ public final class BlacksmithGui {
     public static final TextColor GOLD_ACCENT = EquipmentLabel.GOLD;
 
     public enum Tab {
-        CRAFT_T1(0, "Craft T1", Material.ANVIL),
-        TIER_UPGRADE(1, "Tier Upgrade", Material.SMITHING_TABLE),
-        REPAIR(2, "Repair", Material.GRINDSTONE),
-        RUNE_INFUSION(3, "Rune Infusion", Material.ENCHANTING_TABLE),
-        STONE_FUSION(4, "Stone Fusion 5:1", Material.AMETHYST_CLUSTER),
-        STAT_PREVIEW(5, "Stat Preview", Material.SPYGLASS);
+        CRAFT_T1(0, "Rèn T1", Material.ANVIL),
+        TIER_UPGRADE(1, "Nâng bậc", Material.SMITHING_TABLE),
+        REPAIR(2, "Sửa chữa", Material.GRINDSTONE),
+        RUNE_INFUSION(3, "Khảm rune", Material.ENCHANTING_TABLE),
+        STONE_FUSION(4, "Ghép đá 5:1", Material.AMETHYST_CLUSTER),
+        STAT_PREVIEW(5, "Xem chỉ số", Material.SPYGLASS);
 
         private final int slot;
         private final String label;
@@ -748,21 +748,29 @@ public final class BlacksmithGui {
     }
 
     private void populateInventory(Inventory inv, Player player, SessionState state) {
-        ItemStack border = ItemBuilder.of(Material.BROWN_STAINED_GLASS_PANE)
-                .name(Component.text(" ", HEADER_HEX))
-                .hideFlags()
-                .build();
-        for (int i = 0; i < INVENTORY_SIZE; i++) {
-            inv.setItem(i, border);
-        }
+        PlayerJournal.frame(inv);
+        characterManager.getCached(player.getUniqueId()).ifPresent(d ->
+                inv.setItem(7, ItemBuilder.of(Material.GOLD_NUGGET)
+                        .name(Component.text(d.getGold() + " vàng", GOLD_ACCENT))
+                        .lore(List.of(Component.text("Số dư khi mở trang", NamedTextColor.WHITE))).hideFlags().build()));
 
         for (Tab tab : Tab.values()) {
             boolean active = tab == state.activeTab();
-            inv.setItem(tab.slot(), ItemBuilder.of(tab.icon())
-                    .name(Component.text(tab.label(), active ? GOLD_ACCENT : NamedTextColor.GRAY, TextDecoration.BOLD))
-                    .lore(List.of(Component.text(active ? "Đang chọn" : "Nhấn để chuyển tab", NamedTextColor.WHITE)))
-                    .hideFlags()
-                    .build());
+            String hint = switch (tab) {
+                case CRAFT_T1 -> "Chọn mẫu để xem vàng và nguyên liệu.";
+                case TIER_UPGRADE -> "Kiểm tra bậc đích và tỉ lệ thành công.";
+                case REPAIR -> "Xem độ bền và chi phí sửa.";
+                case RUNE_INFUSION -> "Kiểm tra ô rune và vật phẩm đích.";
+                case STONE_FUSION -> "Ghép năm viên cùng loại thành một.";
+                case STAT_PREVIEW -> "Đối chiếu chỉ số trước khi quyết định.";
+            };
+            var button = ItemBuilder.of(tab.icon())
+                    .name(Component.text((active ? "◆ " : "") + tab.label(), active ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
+                    .lore(List.of(Component.text(hint, TextColor.color(0xffeac2)),
+                            Component.text(active ? "Đang xem" : "Nhấn để mở", NamedTextColor.AQUA)))
+                    .hideFlags().build();
+            if (active) button.editMeta(meta -> meta.setEnchantmentGlintOverride(true));
+            inv.setItem(tab.slot(), button);
         }
 
         switch (state.activeTab()) {

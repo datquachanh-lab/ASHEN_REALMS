@@ -36,6 +36,34 @@ import java.util.logging.Level;
  */
 public final class GuiManager {
 
+    private com.ashenrealms.rpg.skills.SkillCatalog journalCatalog;
+
+    public void attachSkillCatalog(com.ashenrealms.rpg.skills.SkillCatalog catalog) {
+        journalCatalog = catalog;
+    }
+
+    public void openJournal(org.bukkit.entity.Player player, com.ashenrealms.rpg.character.CharacterData data,
+                            boolean skills) {
+        var id = player.getUniqueId();
+        if (!id.equals(data.getUuid())) return;
+        if (skills) {
+            if (journalCatalog != null) PlayerJournal.skills(player, data, journalCatalog);
+            else player.sendMessage("Sổ kỹ năng chưa sẵn sàng.");
+            return;
+        }
+        if (resourceManager == null || statManager == null || resourceManager.isCustodyPending(id)) {
+            player.sendMessage("Đang đối soát trang bị. Hãy mở lại hồ sơ sau.");
+            return;
+        }
+        var stats = statManager.getStats(id).orElse(null);
+        var pool = resourceManager.getSnapshot(id).orElse(null);
+        if (stats == null || pool == null || !id.equals(stats.getOwnerUuid()) || !id.equals(pool.getOwnerUuid())) {
+            player.sendMessage("Chỉ số chưa sẵn sàng.");
+            return;
+        }
+        PlayerJournal.profile(player, data, stats, pool);
+    }
+
     private final AshenRPG plugin;
     private final CharacterManager characterManager;
     private final StatManager statManager;

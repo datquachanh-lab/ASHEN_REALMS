@@ -91,6 +91,10 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 **[HF · Kiểm tra trên Paper](review/scale-04b/hf.json).** Đã dựng và đối chiếu nội dung 28 tổ hợp với hai trạng thái giá rèn. Một client thử Seraphim Ranger có đủ bảy ô đúng chủ và kỹ năng. [Ô 6](review/scale-04b/hf-seraphim.png) hiện Celestial Blessing. Ở bản HF, các ô 2–7 còn dùng chung hình tinh thể. Chưa kiểm trực quan tooltip của 28 tổ hợp.
 
+**HI · Giao diện Vanilla.** Dùng `/ashen skills` để xem bảy ô theo lớp và tộc. Sổ hiển thị chi phí và thời gian cơ bản từ cấu hình. Thanh nhanh phản ánh hồi chiêu trong trận. Tám hình hạt màu phân biệt tín hiệu bắt đầu của 31 kỹ năng theo hình và màu. Chỉ người thi triển nhìn thấy. Tín hiệu này không chứng minh đánh trúng, hồi máu hay nhận buff.
+
+**Hồ sơ.** `/ashen profile gui` lấy ảnh chụp trạng thái tại lúc mở. Rê chuột để xem số hiện tại, trần tài nguyên, chỉ số gốc và hiệu lực. Khi đang kiểm quyền sở hữu, chờ đối soát xong rồi mở lại. `/ashen profile` vẫn trả kết quả qua chat.
+
 **[HG–HH · Biểu tượng Vanilla](review/scale-04b/hg.json).** Ô 2–7 có sáu hình khác nhau trong mỗi bộ kỹ năng. Tên hiển thị kèm số ô. Dùng 27 model có sẵn trên Java 1.21.4 cho 20 kỹ năng lớp và 7 kỹ năng tộc. Vật phẩm nền vẫn là AMETHYST_SHARD, giữ nguyên cơ chế xác thực và hồi chiêu. [Ảnh trong Minecraft](review/scale-04b/hh-ready.png) xác nhận bộ Seraphim Ranger. Các hình này là lựa chọn thử nghiệm, chưa duyệt mỹ thuật cuối.
 
 **[31 định nghĩa](src/main/resources/config/skills.yml)** gồm 4 đòn thường, 20 kỹ năng lớp và 7 kỹ năng tộc. Ô 1 dùng chuột trái. Ô 2–7 dùng chuột phải, ô 6 luôn theo tộc. Ô 8–9 dành cho vật phẩm người chơi.
@@ -122,6 +126,8 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 | RUNE_INFUSION | Mở, khảm hoặc sửa ô hỏng | Đã triển khai, P05/P07 chờ duyệt |
 | STONE_FUSION | Ghép đá 5:1 | Đã duyệt nguyên tắc, điều kiện mở chờ duyệt |
 | STAT_PREVIEW | Dự tính thay đổi chỉ số, không tiêu hao hoặc đổi trang bị | [Đã kiểm Paper với Greatsword T1 → T2](review/scale-04b/gu-preview.png). Giáp ngực đã kiểm ngoại tuyến, các loại khác chưa đủ bằng chứng |
+
+**HI · Lò Rèn.** Sáu thẻ tiếng Việt giữ nguyên vị trí và thao tác xác nhận. Thẻ đang xem có dấu hình thoi và ánh sáng. Ô vàng hiển thị số dư khi dựng trang. Core vẫn kiểm lại giao dịch. Mẫu Vanilla dùng kính nâu, vàng và trắng, chưa có nền giấy cổ hoặc chân dung tùy biến.
 
 **GW–GX · Phản hồi giao dịch.** Khi nâng cấp hoặc khảm trượt, phí vẫn có thể bị trừ. Thợ Rèn phân biệt trường hợp này với từ chối trước khi quay và hiển thị nguy cơ hỏng ô Rune theo cấu hình. [Kiểm thử ngoại tuyến](review/scale-04b/gw.json) đã bao gồm trượt có tính phí. [Paper](review/scale-04b/gx.json) đã xác minh từ chối thiếu đá sau khi chọn món, người chơi đóng menu vẫn nhận kết quả trong cùng phiên. P05–P07 chưa đổi.
 
