@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IK · Nhận Compact trên localhost
+
+**PARTIAL · RELEASE HOLD** · [Hash và nhật ký chọn lọc](review/scale-04b/ik.json)
+
+QARanger đã đăng nhập. Client nhận đúng SHA-1 Compact và ghi nhận nạp lại tài nguyên theo ID gói. Paper bật AshenPanelView, mũ ở ô 8. Computer Use mất kết nối. Hai tiến trình đã kết thúc mà không có log dừng sạch. Khi cả hai đã dừng, WAL có 0 byte, SQLite quick_check trả ok, hash DB và ba tệp playerdata khớp trước phiên. Không dùng kết quả này để kết luận an toàn sau crash.
+
+Chưa có ảnh xác nhận Hồ sơ, Lò Rèn, tooltip hoặc kết quả đội và tháo mũ. Không kiểm chứng reconnect trong lượt này.
+
 ## IJ · Giữ bảng hồ sơ khi tên dài 15–16 ký tự
 
 **Offline đạt · Paper và client IJ NOT_RUN · RELEASE HOLD** · [Ảnh tên 16 ký tự](review/scale-04b/ij-name.png) · [Hash và số đo](review/scale-04b/ij.json)
