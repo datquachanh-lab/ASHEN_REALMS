@@ -2,6 +2,22 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## II · Đồng bộ tooltip trong menu Paper
+
+**Đạt trong phép đo server · Client NOT_RUN · RELEASE HOLD** · [Mã phép đo](review/scale-04b/ii/PanelProbe.java) · [Hash và trích log](review/scale-04b/ii/result.json)
+
+Paper 1.21.4 build 232 nạp đúng JAR IF và AshenPanelView của IH trên bản sao riêng. Hai listener mở và đóng đã đăng ký. Dùng CraftContainer thật, ServerPlayer tạo trong RAM không đăng ký và đầu nhận ghi lại dữ liệu thay cho kết nối mạng. Công cụ gọi trực tiếp constructor PanelSync từ plugin đã nạp. Không kích hoạt listener bằng thao tác người chơi.
+
+| Kiểm tra | Kết quả trên server |
+|---|---|
+| Cấu trúc | 54 ô trên và 36 ô túi đúng vị trí |
+| Gửi đủ 90 ô | Kính ở ô 53 vẫn có tooltip. Bản sao mũ ở ô 88 có cờ ẩn |
+| Thay đổi ô | Giày thêm ở ô 89 nhận cờ ẩn. Quét lại không gửi lặp |
+| Trả bộ đồng bộ ghi nhận | Cả hai ô hết cờ ẩn. Stack gốc trong RAM không nhận cờ |
+| Sau khi dừng | Mã 0, không đăng nhập. Hash SQLite V4 và cả ba tệp playerdata khớp. Dữ liệu 16 bảng không đổi |
+
+Paper chạy localhost, báo lỗi lấy khóa Yggdrasil khi chặn Internet. Chưa kiểm xác thực online. Chưa chứng minh giao diện thật ở tick đầu, rê chuột, Esc, đổi bảng, thoát và vào lại. Cần kiểm các bước đó với client, không đưa PanelProbe vào phiên chơi.
+
 ## IH · Phiên QARanger và tooltip vùng che
 
 **Paper IF PARTIAL · Plugin hiển thị mới chỉ thử offline · RELEASE HOLD** · [Đối chiếu](review/scale-04b/ih.json) · [Thiết kế và kiểm tra](ui/royal/panel-view/)

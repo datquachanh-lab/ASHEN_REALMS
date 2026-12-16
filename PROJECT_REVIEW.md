@@ -1,5 +1,7 @@
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
+> [II · Kiểm tra 90 ô trên Paper](SCALE_04B_PROGRESS.md) · [Bằng chứng](review/scale-04b/ii/result.json) · Client NOT_RUN · RELEASE HOLD
+
 > [IH · Mũ Sentinel và tooltip](SCALE_04B_PROGRESS.md) · [Plugin thử riêng](ui/royal/panel-view/) · Client PARTIAL · RELEASE HOLD
 
 > [IG · Chỉ số và trần HP của mũ Sentinel](SCALE_04B_PROGRESS.md) · [Số đo offline](review/scale-04b/ig/result.json) · Paper NOT_RUN
