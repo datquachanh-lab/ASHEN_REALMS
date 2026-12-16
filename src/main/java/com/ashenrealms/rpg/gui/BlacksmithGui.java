@@ -918,27 +918,43 @@ public final class BlacksmithGui {
                 .build());
     }
 
+    static List<Component> upgradePreview(ItemInstance selected, ItemRegistry registry, EnhancementConfig config) {
+        var template = registry.findTemplate(selected.templateId()).orElse(null);
+        if (template == null) return List.of(Component.text("Không tìm thấy mẫu trang bị.", NamedTextColor.RED));
+        var lore = new ArrayList<Component>();
+        lore.add(Component.text(template.displayName() + " [" + selected.tier() + "] • "
+                + selected.rarity().getDisplayName(), GOLD_ACCENT));
+        if (selected.tier().isMax()) {
+            lore.add(Component.text("Đã đạt bậc tối đa", NamedTextColor.GOLD));
+            return List.copyOf(lore);
+        }
+        var rule = config.findUpgradeRule(selected.tier()).orElse(null);
+        if (rule == null || rule.fromTier() != selected.tier()) {
+            lore.add(Component.text("Chưa có quy tắc nâng bậc phù hợp.", NamedTextColor.RED));
+            return List.copyOf(lore);
+        }
+        lore.add(Component.text("Nếu thành công • " + selected.tier() + " → " + rule.toTier(), NamedTextColor.GREEN));
+        lore.add(Component.text("Chỉ số gốc • Chưa tính rune và bộ", NamedTextColor.GRAY));
+        lore.addAll(WeaponTooltip.compareTiers(template, selected.tier(), rule.toTier(), selected.rarity()));
+        if (selected.isBroken())
+            lore.add(Component.text("Trang bị vẫn hỏng sau khi nâng bậc.", NamedTextColor.RED));
+        lore.add(Component.text("Đá " + rule.stoneTier() + " ×" + rule.stoneCost() + " • "
+                + rule.goldCost() + " vàng", NamedTextColor.GOLD));
+        lore.add(Component.text("Tỉ lệ cơ bản: " + SmithFeedback.percent(rule.successRate()), NamedTextColor.YELLOW));
+        if (rule.successRate() < 1) {
+            lore.add(Component.text("Thất bại giữ bậc, mất vàng và đá.", NamedTextColor.RED));
+            lore.add(Component.text("Sau " + rule.pityThreshold() + " lần trượt lên " + rule.toTier()
+                    + ", lần kế chắc chắn thành công.", NamedTextColor.GRAY));
+        }
+        return List.copyOf(lore);
+    }
+
     private void renderUpgradeTab(Inventory inv, UUID uuid, SessionState state, boolean forge) {
         renderEquippedItems(inv, uuid, state, forge);
         ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
         List<Component> lore = new ArrayList<>();
         if (selected != null) {
-            lore.add(Component.text("Bậc hiện tại: " + selected.tier().name(), NamedTextColor.AQUA));
-            if (selected.tier() == Tier.T7) {
-                lore.add(Component.text("Đã đạt bậc tối đa", NamedTextColor.GOLD));
-            } else {
-                enhancementConfig.findUpgradeRule(selected.tier()).ifPresent(rule -> {
-                    lore.add(Component.text("Bậc tiếp theo: " + rule.toTier().name(), NamedTextColor.GREEN));
-                    lore.add(Component.text("Đá " + rule.stoneTier().name() + " ×" + rule.stoneCost(), NamedTextColor.GRAY));
-                    lore.add(Component.text("Chi phí: " + rule.goldCost() + " vàng", NamedTextColor.GOLD));
-                    lore.add(Component.text("Tỉ lệ cơ bản: " + SmithFeedback.percent(rule.successRate()), NamedTextColor.YELLOW));
-                    if (rule.successRate() < 1) {
-                        lore.add(Component.text("Thất bại vẫn tốn phí và đá.", NamedTextColor.RED));
-                        lore.add(Component.text("Sau " + rule.pityThreshold() + " lần trượt lên " + rule.toTier()
-                                + ", lần tiếp theo chắc chắn thành công.", NamedTextColor.GRAY));
-                    }
-                });
-            }
+            lore.addAll(upgradePreview(selected, itemRegistry, enhancementConfig));
         } else {
             selectionHint(uuid, false).forEach(s -> lore.add(Component.text(s, NamedTextColor.GRAY)));
         }

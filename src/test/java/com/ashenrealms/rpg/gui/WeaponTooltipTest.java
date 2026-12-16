@@ -145,4 +145,60 @@ class WeaponTooltipTest {
         assertTrue(locked.contains("Trang bị hỏng không nhận chỉ số."));
         assertEquals("Cần sửa ô rune trước.", locked.getLast());
     }
+
+    private List<String> upgrade(ItemInstance item) throws Exception {
+        var config = CraftingConfigLoader.loadEnhancement(dir.resolve("enhancement.yml"));
+        return BlacksmithGui.upgradePreview(item, registry, config).stream()
+                .map(PlainTextComponentSerializer.plainText()::serialize).toList();
+    }
+
+    @Test void upgradeShowsOnlyBaseGainsAndDisclosesFailedRollCost() throws Exception {
+        var t2 = fresh.withTier(Tier.T2);
+        var lines = upgrade(t2);
+        assertTrue(lines.containsAll(List.of("Sức mạnh vũ khí: 20,7 → 23,76", "STR: 6,9 → 7,92",
+                "VIT: 3,45 → 3,96", "Đá T2 ×3 • 400 vàng", "Tỉ lệ cơ bản: 70%",
+                "Thất bại giữ bậc, mất vàng và đá.")), lines.toString());
+        assertEquals(lines, upgrade(t2.withSockets(new SocketState(1, 0, List.of("rune_ruby:2")))));
+        assertTrue(upgrade(t2.withDurability(t2.durability().withDamage(140)))
+                .contains("Trang bị vẫn hỏng sau khi nâng bậc."));
+        assertEquals("Đã đạt bậc tối đa", upgrade(t2.withTier(Tier.T7)).getLast());
+        assertEquals(2, upgrade(t2.withTier(Tier.T7)).size());
+        assertTrue(upgrade(fresh).contains("Tỉ lệ cơ bản: 85%"));
+    }
+
+    @Test void upgradeKeepsPercentUnitsRarityAndSlotAcrossAllTemplates() throws Exception {
+        var ring = registry.requireTemplate("acc_ashen_ring");
+        var rare = ItemInstance.createNew(UUID.randomUUID(), owner, ring, Rarity.RARE).issuedFor(1);
+        assertTrue(upgrade(rare).contains("CRIT: 2,95% → 3,39%"));
+        assertThrows(IllegalArgumentException.class, () ->
+                WeaponTooltip.compareTiers(sword, Tier.T2, Tier.T4, Rarity.COMMON));
+        var plain = PlainTextComponentSerializer.plainText();
+        int count = 0;
+        for (var t : registry.getTemplates().values()) {
+            for (var rarity : Rarity.values()) {
+                for (var tier : Tier.values()) {
+                    if (tier.isMax()) continue;
+                    var to = tier.next().orElseThrow();
+                    var lines = WeaponTooltip.compareTiers(t, tier, to, rarity).stream().map(plain::serialize).toList();
+                    assertEquals(t.slot().isWeapon(), lines.getFirst().startsWith("Sức mạnh vũ khí:"));
+                    assertEquals(t.baseStats().size() + (t.slot().isWeapon() ? 1 : 0), lines.size());
+                    for (var line : lines) {
+                        String[] parts = line.split(": | → ");
+                        assertEquals(3, parts.length);
+                        boolean percent = parts[0].equals("CRIT");
+                        for (int index : new int[]{1,2}) {
+                            assertEquals(percent, parts[index].endsWith("%"));
+                            var evaluated = index == 1 ? tier : to;
+                            var actual = Double.parseDouble(parts[index].replace("%", "").replace(',', '.'));
+                            double expected = parts[0].equals("Sức mạnh vũ khí") ? t.scaledWeaponPower(evaluated, rarity)
+                                    : t.scaledStats(evaluated, rarity).get(com.ashenrealms.rpg.stats.StatType.valueOf(parts[0]));
+                            assertEquals(expected, actual, 0.005000001);
+                        }
+                    }
+                    count++;
+                }
+            }
+        }
+        assertEquals(648, count);
+    }
 }

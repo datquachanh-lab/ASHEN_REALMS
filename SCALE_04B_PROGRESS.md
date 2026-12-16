@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## JA · So sánh trước khi nâng bậc
+
+[Bản xem trước tương tác](review/scale-04b/ja/preview.html) · [Bằng chứng Paper](review/scale-04b/ja/result.json) · [Công cụ kiểm tra](review/scale-04b/ja/TierProbe.java)
+
+Chọn trang bị rồi xem nút nâng bậc. Bảng hiển thị chỉ số gốc trước và sau nếu thành công, tách riêng sức mạnh vũ khí, giữ đơn vị % cho CRIT. Ví dụ đại kiếm Common T2 → T3 có sức mạnh 20,7 → 23,76, STR 6,9 → 7,92 và VIT 3,45 → 3,96. Theo cấu hình thử, phí 400 vàng và 3 đá T2, tỉ lệ cơ bản 70%. Không dự báo xác suất riêng của nhân vật. Bảng báo nếu trang bị vẫn hỏng và dừng ở T7. Không thay đổi công thức, giao dịch hay quy tắc tích lũy số lần trượt.
+
+Offline 54/54 tập trung, 1.424/1.424 hồi quy. Paper 1.21.4 dựng 756 trường hợp trên inventory tách riêng (18 mẫu × 6 độ hiếm × 7 bậc), đối chiếu hai chế độ model. Gồm 648 chuyển bậc và 108 trạng thái tối đa. Bản HTML chứa nội dung đọc lại từ vật phẩm nút xác nhận. Đã kiểm văn bản và tràn ngang của cả 756 lựa chọn ở 500, 725 và 1264 px. Chưa kiểm rê chuột trực tiếp trong Minecraft. Không thực hiện nâng cấp, DB và playerdata thử khớp trước/sau. RELEASE HOLD.
+
 ## IZ · Xem trước khi khảm tại Lò Rèn
 
 [Log và SHA-256](review/scale-04b/iz/result.json) · [Mã kiểm tra](review/scale-04b/iz/ForgeProbe.java)

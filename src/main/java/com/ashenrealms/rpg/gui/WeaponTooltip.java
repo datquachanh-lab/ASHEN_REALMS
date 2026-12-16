@@ -28,6 +28,31 @@ public final class WeaponTooltip {
         return List.copyOf(lines);
     }
 
+    /** Template-only comparison, before any rune, set or character modifiers. */
+    static List<Component> compareTiers(ItemTemplate template, Tier from, Tier to, Rarity rarity) {
+        if (from.next().orElse(null) != to || to == null) throw new IllegalArgumentException("Expected next tier");
+        var rows = new ArrayList<Component>();
+        if (template.slot().isWeapon()) {
+            rows.add(comparison("Sức mạnh vũ khí", template.scaledWeaponPower(from, rarity),
+                    template.scaledWeaponPower(to, rarity), ""));
+        }
+        var target = template.scaledStats(to, rarity);
+        template.scaledStats(from, rarity).forEach((stat, value) -> {
+            if (value != 0) rows.add(comparison(stat.name(), value, target.get(stat),
+                    stat == StatType.CRIT ? "%" : ""));
+        });
+        return List.copyOf(rows);
+    }
+
+    private static Component comparison(String label, double before, double after, String unit) {
+        var color = after > before ? NamedTextColor.GREEN :
+                after < before ? NamedTextColor.RED : NamedTextColor.WHITE;
+        return line(label + ": ", NamedTextColor.AQUA)
+                .append(Component.text(number(before) + unit, NamedTextColor.WHITE))
+                .append(Component.text(" → ", NamedTextColor.GRAY))
+                .append(Component.text(number(after) + unit, color));
+    }
+
     private static String number(double value) {
         return java.math.BigDecimal.valueOf(value).setScale(2, java.math.RoundingMode.HALF_UP)
                 .stripTrailingZeros().toPlainString().replace('.', ',');
