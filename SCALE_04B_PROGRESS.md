@@ -2,6 +2,16 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IB · Bản vẽ Lò rèn
+
+**Đạt trong mẫu Greatsword T1 · RELEASE HOLD** · [Kết quả và SHA](review/scale-04b/ib.json)
+
+[Trước sửa](review/scale-04b/ia-recipe.png) · [Rê lên bản vẽ](review/scale-04b/ib-preview.png) · [Chọn bản vẽ](review/scale-04b/ib-selected.png)
+
+QARanger trên Minecraft 1.21.4, 960 × 501, GUI scale 2, pack Fit và Paper localhost. Bản vẽ hiện yêu cầu Vanguard, Ashen Iron Shard ×4, Mossy Stone Core ×2, 150 vàng. Đã bỏ dòng lệnh chứa mã mẫu và thuộc tính mặc định của vật liệu trên biểu tượng xem trước. Nhấn chọn đổi hướng dẫn và màu tên. Không nhấn đe. Sau khi đóng, 150 vàng giữ nguyên, đối chiếu khớp 6 hàng vật phẩm, 25 giao dịch, 6 số dư nguyên liệu và 5 hàng trang bị. Paper dừng mã 0.
+
+Kiểm thử tập trung 85/85, hồi quy 1.396/1.396, đối chiếu 480 class trong JAR. Chưa kiểm trực tiếp các tab nâng cấp, sửa, rune, ghép và chỉ số trên JAR này. Giới hạn tooltip vật phẩm thật đã ghi ở IA vẫn còn.
+
 ## IA · Bảng lớn và mô tả kỹ năng
 
 **Đạt trong mẫu Ranger · RELEASE HOLD** · [Hash và kết quả](review/scale-04b/ia.json)

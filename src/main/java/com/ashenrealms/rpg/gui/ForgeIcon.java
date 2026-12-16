@@ -21,6 +21,13 @@ final class ForgeIcon {
     static NamespacedKey model(boolean loaded, String id) {
         return loaded && id!=null && ART.contains(id) ? NamespacedKey.fromString("ashen:smith/"+id) : null;
     }
+    static org.bukkit.inventory.ItemStack preview(ItemBuilder builder) {
+        // Default attributes belong to the vanilla icon material, not the RPG recipe.
+        var icon = builder.hideFlags().build();
+        icon.unsetData(io.papermc.paper.datacomponent.DataComponentTypes.ATTRIBUTE_MODIFIERS);
+        return icon;
+    }
+
     static ItemBuilder button(Material material, boolean loaded, String id) {
         return ItemBuilder.of(material).icon(model(loaded,id));
     }

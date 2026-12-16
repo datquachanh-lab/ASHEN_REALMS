@@ -797,6 +797,17 @@ public final class BlacksmithGui {
         }
     }
 
+    static List<Component> recipeLore(CraftingRecipe recipe, String restriction, String first, String second,
+                                      boolean selected) {
+        return List.of(
+                Component.text(restriction, NamedTextColor.YELLOW),
+                Component.text(first + " ×" + recipe.materialAAmount(), NamedTextColor.WHITE),
+                Component.text(second + " ×" + recipe.materialBAmount(), NamedTextColor.WHITE),
+                Component.text("Chi phí: " + recipe.goldCost() + " vàng", NamedTextColor.GOLD),
+                Component.text(selected ? "Đã chọn • Nhấn đe để rèn" : "Nhấn để chọn bản vẽ",
+                        selected ? NamedTextColor.GREEN : NamedTextColor.AQUA));
+    }
+
     private void renderCraftTab(Inventory inv, SessionState state, boolean forge, PlayerClass role) {
         List<CraftingRecipe> recipes = new ArrayList<>(recipeRegistry.getRecipes().values());
         for (int i = 0; i < CONTENT_SLOTS.length && i < recipes.size(); i++) {
@@ -808,21 +819,11 @@ public final class BlacksmithGui {
                     .map(MaterialDefinition::displayName).orElse(r.materialAId());
             String matBName = itemRegistry.findMaterial(r.materialBId())
                     .map(MaterialDefinition::displayName).orElse(r.materialBId());
-            inv.setItem(CONTENT_SLOTS[i], ForgeIcon.button(mat, forge, r.templateId())
+            inv.setItem(CONTENT_SLOTS[i], ForgeIcon.preview(ForgeIcon.button(mat, forge, r.templateId())
                     .name(Component.text((tpl != null ? tpl.displayName() : r.templateId()) + " [T1]",
                             selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
-                    .lore(List.of(
-                            Component.text(equipmentRestriction(tpl, role), NamedTextColor.YELLOW),
-                            Component.text("Nguyên liệu A: " + matAName + " x" + r.materialAAmount(), NamedTextColor.GRAY),
-                            Component.text("Nguyên liệu B: " + matBName + " x" + r.materialBAmount(), NamedTextColor.GRAY),
-                            Component.text("/ashen blacksmith cost " + r.templateId(), NamedTextColor.AQUA),
-                            Component.text("Gold: " + r.goldCost(), NamedTextColor.GOLD),
-                            Component.text(selected ? ">> Đang chọn (Nhấn Cái Đe để rèn) <<" : "Nhấn để chọn công thức",
-                                    selected ? NamedTextColor.GREEN : NamedTextColor.DARK_GRAY)
-                    ))
-                    .persistentString(actionKey, "recipe:" + r.id())
-                    .hideFlags()
-                    .build());
+                    .lore(recipeLore(r, equipmentRestriction(tpl, role), matAName, matBName, selected))
+                    .persistentString(actionKey, "recipe:" + r.id())));
         }
         List<Component> actionLore = new ArrayList<>();
         if (state.selectedRecipeId() != null) {
@@ -838,14 +839,14 @@ public final class BlacksmithGui {
                     long amount = material.equals(sel.materialAId()) ? sel.materialAAmount() : sel.materialBAmount();
                     actionLore.add(Component.text(label + " ×" + amount, NamedTextColor.GRAY));
                 }
-                actionLore.add(Component.text("Chi phí: " + sel.goldCost() + " Gold", NamedTextColor.GOLD));
+                actionLore.add(Component.text("Chi phí: " + sel.goldCost() + " vàng", NamedTextColor.GOLD));
                 actionLore.add(Component.text("Nhấn để Rèn ngay!", NamedTextColor.GREEN));
             }
         } else {
-            actionLore.add(Component.text("/ashen blacksmith cost • Gợi ý theo lớp", NamedTextColor.AQUA));
+            actionLore.add(Component.text("Rê chuột lên bản vẽ để xem chi phí.", NamedTextColor.AQUA));
             actionLore.add(Component.text("Chọn một công thức ở trên trước", NamedTextColor.YELLOW));
         }
-        actionLore.add(Component.text("Chỉ rèn trực tiếp T1 (M3-Q04)", NamedTextColor.GRAY));
+        actionLore.add(Component.text("Chỉ rèn trực tiếp trang bị T1.", NamedTextColor.GRAY));
         if (state.feedback() != null) {
             actionLore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
         }
@@ -1055,7 +1056,7 @@ public final class BlacksmithGui {
             ItemTemplate tpl = itemRegistry.findTemplate(item.templateId()).orElse(null);
             Material mat = tpl != null ? PaperAssetResolver.resolveMaterial(tpl.asset(), Material.IRON_CHESTPLATE) : Material.IRON_CHESTPLATE;
             boolean selected = item.equals(chosen);
-            inv.setItem(CONTENT_SLOTS[idx++], ForgeIcon.button(mat, forge, item.templateId())
+            inv.setItem(CONTENT_SLOTS[idx++], ForgeIcon.preview(ForgeIcon.button(mat, forge, item.templateId())
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
                             selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))
@@ -1065,9 +1066,7 @@ public final class BlacksmithGui {
                             Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"
                                     + item.sockets().unlockedSockets() + " (Broken: " + item.sockets().brokenSockets() + ")", NamedTextColor.YELLOW)
                     ))
-                    .persistentString(actionKey, SessionState.token(item))
-                    .hideFlags()
-                    .build());
+                    .persistentString(actionKey, SessionState.token(item))));
         }
     }
 
