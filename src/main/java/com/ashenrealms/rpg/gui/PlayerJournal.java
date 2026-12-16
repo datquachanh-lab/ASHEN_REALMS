@@ -147,7 +147,7 @@ final class PlayerJournal {
         return "Hồi cơ bản  " + number(s.cooldownSec()) + " giây";
     }
 
-    static void skills(Player player, CharacterData d, SkillCatalog catalog) {
+    static void skills(Player player, CharacterData d, SkillCatalog catalog, SkillReadout readout) {
         Inventory inv = page(AshenGuiHolder.GuiType.SKILLS, "Sổ kỹ năng", RoyalUi.ready(player) ? RoyalUi.page(3) : null);
         String race = d.hasRace() ? d.getRace().getId() : null;
         String role = d.hasPlayerClass() ? d.getPlayerClass().getId() : null;
@@ -164,8 +164,11 @@ final class PlayerJournal {
             lines.add(s.slot() == 1 ? "Chuột trái • Đánh thường" : "Chuột phải • " +
                     (s.ultimate() ? "Tuyệt kỹ" : s.slot() == 6 ? "Chủng tộc" : "Kỹ năng lớp"));
             lines.add(purpose(s.behavior()));
-            if (s.resource() != SkillDefinition.Resource.NONE) lines.add("Chi phí gốc  " + number(s.baseCost()) + " " + s.resource());
-            if (s.cooldownSec() > 0) lines.add(timing(s));
+            lines.add(readout.cost(s));
+            if (s.slot() == 1) lines.add(readout.cadence(s));
+            else if (s.cooldownSec() > 0) lines.add(timing(s));
+            if (s.behavior() == SkillBehaviorId.ELVEN_FOCUS)
+                lines.add("Bắt đầu hồi khi dùng hiệu ứng hoặc hết hạn.");
             if (s.castTimeSec() > 0) lines.add("Chuẩn bị  " + number(s.castTimeSec()) + " giây");
             if (s.durationSec() > 0) lines.add("Duy trì  " + number(s.durationSec()) + " giây");
             if (s.range() > 0) lines.add("Tầm  " + number(s.range()) + " khối");
@@ -173,7 +176,7 @@ final class PlayerJournal {
             card(inv, index, AMETHYST_SHARD, s.slot() + " • " + art.title(), lines.toArray(String[]::new));
             inv.getItem(index).editMeta(meta -> meta.setItemModel(RoyalUi.ready(player) ? org.bukkit.NamespacedKey.fromString("ashen:"+s.id()) : SkillArt.model(s.id())));
         }
-        card(inv, 39, CLOCK, "Hồi chiêu", "Xem thời gian thực trên thanh nhanh.", "Chi phí trong sổ là giá trị cơ bản.");
+        card(inv, 39, CLOCK, "Hồi chiêu", "Xem thời gian thực trên thanh nhanh.", "Chi phí theo cấp khi mở sổ.");
         card(inv, 41, PAPER, "Hồ sơ nhân vật", "/ashen profile gui");
         player.openInventory(inv);
     }

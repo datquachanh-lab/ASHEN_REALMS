@@ -11,6 +11,14 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## HR · Chi phí theo cấp
+
+Trong Hiệu ứng, chọn kỹ năng rồi đổi **Cấp mẫu** giữa 1, 17 và 46. Mỗi con số trên dòng chi phí được xuất từ JAR HR bằng JournalSamples.java, dùng cấu hình có trong JAR. Ô 1 thể hiện nhịp đánh theo AGI của nhân vật mẫu không trang bị. Bảng giá gốc vẫn ở dưới để so sánh. Mục Hồ sơ dùng mẫu hình riêng, không liên kết với cấp thử trong Hiệu ứng.
+
+Trong plugin, sổ lấy giá tại thời điểm mở. Nếu AGI chưa sẵn sàng, sổ chỉ hiện nhịp cơ bản. Có thể mở lại sau khi thay đổi cấp hoặc trang bị. Elven Focus bắt đầu hồi khi dùng hiệu ứng hoặc khi hết hạn. Phí thi triển chưa bao gồm hoàn trả từ các hiệu ứng khi trúng đích.
+
+[Ma trận offline](../../review/scale-04b/hr.json) · [Mã kiểm tra](../../src/test/java/com/ashenrealms/rpg/skills/JournalCastMatrixTest.java)
+
 ## HQ · Biểu tượng trong menu thử nghiệm
 
 ![Biểu tượng trong ZIP HQ](draw/demo-hq-symbols.png)

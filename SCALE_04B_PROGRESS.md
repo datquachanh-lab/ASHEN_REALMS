@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HR · Sổ kỹ năng theo cấp và AGI
+
+[Tra cứu 588 mẫu](ui/royal/Preview.html) · [Kết quả XML và SHA-256](review/scale-04b/hr.json). 181/181 tập trung, 1.371/1.371 hồi quy, giữ đủ 1.342 ca HQ. 478 class khớp JAR HR. Không thay đổi công thức hoặc pack.
+
+28 tổ hợp × 3 cấp (1, 17, 46) × 7 ô. Mỗi trường hợp tạo phiên riêng, dùng SkillHotbar, PaperCastInput, CombatSkillBridge và ResourceManager với cảnh trong bộ nhớ. Đối chiếu giá trong sổ với lượng trừ trên MP và STA, thời điểm hồi, nhịp đánh ô 1 và cửa sổ Elven Focus. Kiểm sai nút, bấm lặp trong tick và thử dùng khi đang hồi. Thử riêng nhịp gốc khi chờ xác nhận AGI. Mẫu Seraphim Ranger dùng Celestial Blessing tiêu hao 15, 22 và 40 MP tương ứng.
+
+Các lượt này không trang bị, không có mục tiêu và truyền sẵn kết quả xác thực vật phẩm. Chưa chứng minh thao tác từ client, PDC, hiệu ứng trúng đích, hoàn phí, chuỗi kết hợp hoặc trang bị thực. Paper và client NOT_RUN. RELEASE HOLD.
+
 ## HQ · Lò Rèn trong candidate ngoại tuyến
 
 [Hướng dẫn và preview](ui/royal/README.md) · [Kiểm định](review/scale-04b/hq.json). 152/152 tập trung, 1.342/1.342 hồi quy, đủ 1.338 ca HP. Đối chiếu 477 class với JAR mới. Bộ mở rộng giữ 265 tệp cũ và ánh xạ 25 hình chỉ trên nút GUI. Đã kiểm nhánh chưa tải, lỗi, hai ID gói và phiên kết nối tách biệt bằng unit test. Kiểm chuỗi model đến PNG trên ZIP bằng ForgeProbe. Chưa chạy Paper hay client, chưa duyệt mỹ thuật và chưa phát pack. Không đổi cân bằng hoặc dữ liệu. RELEASE HOLD.

@@ -47,7 +47,10 @@ public final class GuiManager {
         var id = player.getUniqueId();
         if (!id.equals(data.getUuid())) return;
         if (skills) {
-            if (journalCatalog != null) PlayerJournal.skills(player, data, journalCatalog);
+            if (journalCatalog != null && statManager != null) {
+                boolean confirmed = resourceManager != null && !resourceManager.isCustodyPending(id);
+                PlayerJournal.skills(player, data, journalCatalog, new SkillReadout(data, statManager, confirmed));
+            }
             else player.sendMessage("Sổ kỹ năng chưa sẵn sàng.");
             return;
         }
