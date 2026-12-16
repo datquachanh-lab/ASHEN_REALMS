@@ -6,6 +6,10 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## JP · M3 · RC-14 · Bảo vệ túi đồ tại Lò Rèn
+
+[Biên bản Paper và mã băm](review/scale-04b/jp/result.json) · [Fixture con trỏ](review/scale-04b/jp/GuardQA.java). Paper 232 từ chối Shift, phím số và nhấp đúp tại ô 40. Nhấp đúp có action NOTHING. Kéo bị từ chối tại ô 55–56, ô 40 đã có đồ nên không xuất hiện trong sự kiện kéo. Bốn đá cuội vẫn trên con trỏ ở tick sau, sau đóng menu lưu đúng bốn ở ô 7 (đếm từ 0). Sáu trang bị chỉ đổi lore, ledger không đổi. RC-14 PARTIAL vì dùng protocol 769, chưa kiểm thao tác chuột và Esc bằng client đồ họa.
+
 ## JO · M3 · Khảm Ruby, đăng nhập lại và ghép đá
 
 [Menu, giao dịch và dữ liệu hai lượt](review/scale-04b/jo/result.json) · Paper 232, JAR JN, protocol 769 localhost, không có đồ họa. Bản sao dữ liệu, chỉ cấp tài nguyên thử qua API nghiệp vụ. Không sửa SQL, RNG hay PDC.

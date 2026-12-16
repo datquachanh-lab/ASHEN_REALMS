@@ -1,0 +1,53 @@
+{
+  "case": "RC-14",
+  "scope": "Paper 232 loopback protocol 769, no graphical client. Double click action NOTHING. Drag only reached player slots.",
+  "events": [
+    "JP 132 CLICK SHIFT_LEFT raw=40 result=DENY action=MOVE_TO_OTHER_INVENTORY",
+    "JP 150 CLICK DOUBLE_CLICK raw=40 result=DENY action=NOTHING",
+    "JP 177 CLICK NUMBER_KEY raw=40 result=DENY action=HOTBAR_SWAP",
+    "JP 178 CURSOR 4",
+    "JP 211 DRAG slots=[55, 56] result=DENY before=4",
+    "JP 212 AFTER cursor=4 type=COBBLESTONE bag=false"
+  ],
+  "ledgerRows": 25,
+  "changedFields": [
+    "players.updated_at",
+    "six regenerated lore components"
+  ],
+  "verifiedTables": [
+    "players",
+    "item_instances",
+    "player_equipment",
+    "material_balances",
+    "item_tx_ledger",
+    "pity_state",
+    "durability_death_ledger",
+    "schema_migrations",
+    "character_generations"
+  ],
+  "returnedStone": {
+    "slot": 7,
+    "count": 4
+  },
+  "sha256": {
+    ".runtime_sandbox/jn_forge/target/AshenRPG.jar": "7359C06D4A0D698E6171679E2219819D3381F71483592C5085E786E3F3410393",
+    ".runtime_sandbox/m3_clickguard/server/paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    ".runtime_sandbox/m3_clickguard/console.log": "0CFE31945197B68F90A4BC89143A1EFE4A9B04A8F7A5D66E6782ED61FCDB8D06",
+    ".runtime_sandbox/m3_clickguard/GuardQA.jar": "A843661B5173A4D09824420A720CD5E9C4F3D400E68F70812C88A4B6475FB2D4",
+    ".runtime_sandbox/m3_clickguard/before.json": "06A7E9019F3F0B3C140BF8D881BF83BB02C6D45D0D3861E420C9273FCCEB36B7",
+    ".runtime_sandbox/m3_clickguard/profile_session.py": "5DA48D8FD4EE978FD59303C51E5B552EC192E69F4B29BC07E9EABAAF587FB080",
+    ".runtime_sandbox/m22_cc04/server/plugins/AshenRPG/ashen_realms.db": "4A94EBF3879AFE6D85D9C668869A31E3D619AD3FE0720E649F319B17CF31B145",
+    ".runtime_sandbox/m3_clickguard/server/plugins/AshenRPG/ashen_realms.db": "22BA62B138C556CC7634C537181C754534F7035D70F4610DB0B659AAC18D159B",
+    ".runtime_sandbox/m22_cc04/server/floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "179FC4E3296BFA20A5CA164EADDE190F06481A09B9B35E7D6DBB228ECDA5046D",
+    ".runtime_sandbox/m3_clickguard/server/floor_01_valthera/playerdata/597b8668-c570-3381-8404-90fc22d4c220.dat": "C5B905368C88A5361ABF4AFCF9A235170623C326252C08B045D8E33262DCD700",
+    ".runtime_sandbox/m3_clickguard/wire/000-chat.bin": "AA1598B7F3C1B280331C66B663917991C545406E10DE7886CE02954DB26A1FAB",
+    ".runtime_sandbox/m3_clickguard/wire/001-chat.bin": "8B20AE27F53DE2C44ADF55D5F0FC0E25078585C534CA8F81CDB26773D9EF872D",
+    ".runtime_sandbox/m3_clickguard/wire/002-open.bin": "F099C72A1883A2B8BB6FFF80E0DB0D59845EACBE1E06FE5D4EFE584C31748B92",
+    ".runtime_sandbox/m3_clickguard/wire/003-items.bin": "7D7A0F8AA4CEF8A65BCFBF65996A996F1899725F77F93F8461D7079703CE382B",
+    ".runtime_sandbox/m3_clickguard/wire/004-items.bin": "72FDFB3012A342C22DBA8FE19919AC37C2030B1DCBD72B1B5CB99D42F0D22CF4",
+    ".runtime_sandbox/m3_clickguard/wire/005-items.bin": "B95996C711EB446AF1898F0066193C8C84551FBDCB01580172B15BF9D981D529",
+    ".runtime_sandbox/m3_clickguard/wire/006-chat.bin": "3272D92EAA61B63E124A43A8AD055FBA6114B6DB88320D142BDEE1D942A4A11C",
+    ".runtime_sandbox/m3_clickguard/wire/007-items.bin": "C6283CF1E56943D81F4A28A424E99CFFEF590628B81D43710415AB350CBAB661",
+    ".runtime_sandbox/m3_clickguard/wire/trace.json": "1BCFAF7E2BA666116692967F363B2D740A1A6CEAEF029F27F588FEBE10137D5B"
+  }
+}
