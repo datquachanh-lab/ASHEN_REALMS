@@ -117,6 +117,8 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 | STONE_FUSION | Ghép đá 5:1 | Đã duyệt nguyên tắc, điều kiện mở chờ duyệt |
 | STAT_PREVIEW | Dự tính thay đổi chỉ số, không tiêu hao hoặc đổi trang bị | [Đã kiểm Paper với Greatsword T1 → T2](review/scale-04b/gu-preview.png). Giáp ngực đã kiểm ngoại tuyến, các loại khác chưa đủ bằng chứng |
 
+**GW–GX · Phản hồi giao dịch.** Khi nâng cấp hoặc khảm trượt, phí vẫn có thể bị trừ. Thợ Rèn phân biệt trường hợp này với từ chối trước khi quay và hiển thị nguy cơ hỏng ô Rune theo cấu hình. [Kiểm thử ngoại tuyến](review/scale-04b/gw.json) đã bao gồm trượt có tính phí. [Paper](review/scale-04b/gx.json) đã xác minh từ chối thiếu đá sau khi chọn món, người chơi đóng menu vẫn nhận kết quả trong cùng phiên. P05–P07 chưa đổi.
+
 ### Khả năng rèn vũ khí đầu tiên theo lớp
 
 **Đối chiếu tĩnh · Chờ Owner P07.** Với số dư đầu 0 và thưởng thử GO, chỉ 4/12 công thức vũ khí dùng cả hai nguyên liệu thuộc Valthera. Tám công thức khác cần ít nhất một nguyên liệu được cấu hình ở tầng cao hơn. T1 là cấp trang bị, không đảm bảo mọi công thức đều làm được ở Tầng 1.

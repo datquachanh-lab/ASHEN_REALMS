@@ -1,5 +1,7 @@
 package com.ashenrealms.rpg.gui;
 
+import com.ashenrealms.rpg.crafting.TransactionCoordinator.TxStatus;
+import com.ashenrealms.rpg.crafting.TransactionCoordinator.TxOutcome;
 import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.classes.PlayerClass;
 import com.ashenrealms.rpg.items.EquipmentManager;
@@ -169,6 +171,77 @@ class BlacksmithGuiSecurityTest {
         eqManager.bindWeaponGate((item, epoch) -> false);
         assertEquals(before, BlacksmithGui.compareTier(character, t1Chest, eqManager, statManager));
         assertTrue(BlacksmithGui.compareTier(character, sword, eqManager, statManager).getFirst().contains("chưa có hiệu lực"));
+    }
+
+    private TxOutcome outcome(TxStatus status, ItemInstance item) {
+        return new TxOutcome(UUID.randomUUID(), status, null, null, item, "Committed and delivered");
+    }
+
+    @Test
+    void onlyFreshDeliveryCanReportSuccess() {
+        for (var status : TxStatus.values()) {
+            var result = outcome(status, sword.withTier(Tier.T2).withNextRevision());
+            var feedback = SmithFeedback.describe(result.txId(), "TIER_UPGRADE", sword.templateId(), sword, result);
+            assertEquals(status == TxStatus.COMMITTED_DELIVERED, feedback.success(), status.toString());
+            assertFalse(feedback.message().contains("Committed"));
+            if (status == TxStatus.DATABASE_ERROR) assertTrue(feedback.message().contains("Đừng bấm lại"));
+        }
+    }
+
+    @Test
+    void conflictingCallbacksCannotReportUpgrade() {
+        ItemInstance next = sword.withTier(Tier.T2).withNextRevision();
+        var good = outcome(TxStatus.COMMITTED_DELIVERED, next);
+        assertFalse(SmithFeedback.describe(UUID.randomUUID(), "TIER_UPGRADE", "", sword, good).success());
+        for (var wrong : java.util.List.of(next.withOwner(UUID.randomUUID()), next.withNextRevision(), next.withTier(Tier.T3))) {
+            var result = outcome(TxStatus.COMMITTED_DELIVERED, wrong);
+            assertTrue(SmithFeedback.describe(result.txId(), "TIER_UPGRADE", "", sword, result)
+                    .message().contains("đối soát"));
+        }
+    }
+
+    @Test
+    void failedRuneCanLeaveSocketIntact() {
+        ItemInstance open = sword.withSockets(sword.sockets().withUnlockedSocket());
+        var miss = outcome(TxStatus.COMMITTED_DELIVERED, open.withNextRevision());
+        var feedback = SmithFeedback.describe(miss.txId(), "INFUSE_RUNE", "rune_ruby", open, miss);
+        assertFalse(feedback.success());
+        assertTrue(feedback.message().contains("còn nguyên"));
+        var other = outcome(TxStatus.COMMITTED_DELIVERED,
+                open.withSockets(open.sockets().withSocketedRune("rune_topaz")).withNextRevision());
+        assertFalse(SmithFeedback.describe(other.txId(), "INFUSE_RUNE", "rune_ruby", open, other).success());
+    }
+
+    @Test
+    void oddsAreNotTruncatedAndRuneSelectionCannotLeakAcrossItems() {
+        assertEquals("29%", SmithFeedback.percent(.29));
+        assertEquals("0.25%", SmithFeedback.percent(.0025));
+        select(sword);
+        BlacksmithGui.applyContentSelection(state, "rune:rune_ruby");
+        assertEquals("rune_ruby", state.selectedRuneId());
+        select(t1Chest);
+        assertEquals(null, state.selectedRuneId());
+        BlacksmithGui.applyContentSelection(state, "rune:rune_topaz");
+        state.setActiveTab(BlacksmithGui.Tab.REPAIR);
+        assertEquals(null, state.selectedRuneId());
+    }
+
+    @Test
+    void staleResultCannotRefreshClosedReopenedOrChangedMenu() {
+        UUID first = UUID.randomUUID(), second = UUID.randomUUID();
+        state.beginAction(first);
+        assertFalse(state.acceptFeedback(null, first));
+        assertFalse(state.acceptFeedback(new BlacksmithGui.SessionState(), first));
+        state.beginAction(second);
+        assertFalse(state.acceptFeedback(state, first));
+        assertTrue(state.acceptFeedback(state, second));
+        assertFalse(state.acceptFeedback(state, second));
+        state.beginAction(first);
+        select(sword);
+        assertFalse(state.acceptFeedback(state, first));
+        state.beginAction(second);
+        state.setActiveTab(BlacksmithGui.Tab.REPAIR);
+        assertFalse(state.acceptFeedback(state, second));
     }
 
     @Test

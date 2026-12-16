@@ -1,0 +1,38 @@
+{
+  "stage": "GW",
+  "scope": "OFFLINE_ONLY",
+  "inputs": 395,
+  "baseline": {
+    "tests": 1278,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "4B64FB7C634F60F03D66086E0C9D75EC7CD2EE97014F7FF9FD2CFFD3D2D7BE83"
+  },
+  "focused": {
+    "tests": 30,
+    "xml": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "0E13748BBF2C40FD9B14AE486AFDD42E344505B0176CA72F6ECD0F1FE9FFFBF2"
+  },
+  "regression": {
+    "tests": 1283,
+    "xml": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "329E142AEB33734384B5B8FB5230085742A14CE883BA583982CA8BC2F746BC5C"
+  },
+  "new_tests": [
+    "conflictingCallbacksCannotReportUpgrade",
+    "failedRuneCanLeaveSocketIntact",
+    "oddsAreNotTruncatedAndRuneSelectionCannotLeakAcrossItems",
+    "onlyFreshDeliveryCanReportSuccess",
+    "staleResultCannotRefreshClosedReopenedOrChangedMenu"
+  ],
+  "paper": "NOT_RUN",
+  "release": "HOLD"
+}

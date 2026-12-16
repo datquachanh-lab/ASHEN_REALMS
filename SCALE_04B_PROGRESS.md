@@ -10,6 +10,19 @@ Từ thư mục gốc của bản Git có commit `7e80db4`, chạy `python -B re
 
 Có thể thêm `--jar <tệp-JAR-DX>` và `--xml <thư-mục-Surefire-hồi-quy-DX>`. Lần đối soát cục bộ khớp SHA-256 JAR, đủ 446 lớp của Core và 128 XML với 1.177 ca, không lỗi hoặc bỏ qua. Khi thiếu tệp gốc, công cụ báo riêng phần chưa kiểm. GitHub chỉ chứa manifest cho các tệp này. Đây là đối chiếu hiện vật lưu trữ, chưa kiểm lại remap hay tái lập build.
 
+## GW–GX · Kết quả Thợ Rèn và đóng menu sớm
+
+Trước đây mọi giao dịch đã ghi nhận và giao xong đều có thể hiện “Thành công”, kể cả khi nâng cấp trượt hoặc khảm thất bại. Giờ [SmithFeedback](src/main/java/com/ashenrealms/rpg/gui/SmithFeedback.java) đối chiếu mã yêu cầu, trạng thái giao dịch và biến đổi của món đã chọn với kết quả Core trả về. Giao dịch chưa rõ yêu cầu đối soát. Không tự thử lại. Cảnh báo trước về mất phí, mất đá, hỏng ô theo cấu hình và ngưỡng Pity. Không đổi RNG, phí, SQLite V4 hay vòng đời vật phẩm.
+
+| Ca | Đã xác minh | Giới hạn |
+|---|---|---|
+| [GW ngoại tuyến](review/scale-04b/gw.json) | 30/30 tập trung, 1.283/1.283 hồi quy, 136 XML, không bỏ qua. Giữ đủ 1.278 ca cũ. SQLite thử với RNG xác định cho ba lượt trượt T1, Pity lên T2, sửa đồ, mở ô, hỏng ô, sửa ô và khảm thành công. | Thử thông báo từ kết quả Core. Các nhánh lỗi DB, sai mã, sai món và khảm trượt giữ nguyên ô dùng dữ liệu kiểm thử. |
+| [GX Paper 232](review/scale-04b/gx.json) | Bản sao GP, 0 vàng, không đá. Không chọn món → 0 yêu cầu. Chọn Greatsword T1 → giá 200 vàng, 2 đá T1, tỉ lệ cơ bản 85%. Đúng một yêu cầu bị từ chối thiếu đá, trước RNG. [Chat sau khi đóng menu](review/scale-04b/gx-rejected.png) hiển thị cả hai cảnh báo. | GateQA phát sự kiện Bukkit tại ô 1, 40, 10, 40 rồi đóng menu. Một client thật, lệnh và F2 qua Computer Use. Chưa kiểm trượt có tính phí trên Paper. |
+
+Sau khi Core tạm ngưng hiệu lực để kiểm giao dịch, cùng instance trở về revision 0, Weapon Power 18, STR 21,28 và VIT 18,4. Một kiếm trong playerdata. Chỉ khác cách viết hoa mã màu tên. Dữ liệu SQLite đối chiếu chỉ thay thời gian cập nhật người chơi. Cả hai tiến trình thoát mã 0. Đối chiếu 395 đầu vào, 466 lớp Java đóng gói khớp hồi quy. SHA-256 JAR `8E024AD5F650EBED6FD9906818A2C0CE4FE30FFE8B55644069F7FAC3F2101A8B`.
+
+RT-11 nhánh trượt có commit vẫn PAPER NOT_RUN. P05–P07 chưa chốt. RELEASE HOLD.
+
 ## GR–GU · Xem trước khi nâng cấp
 
 Trong `/ashen blacksmith`, mở ống nhòm ở hàng trên, chọn món đang trang bị rồi nhấn ống nhòm phía dưới để đọc trong chat. Dòng bên phải là dự báo **nếu nâng cấp thành công**. Không cần đủ vàng để xem.

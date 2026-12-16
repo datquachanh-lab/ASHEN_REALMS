@@ -110,9 +110,22 @@ public final class BlacksmithGui {
         private String selectedRuneId;
         private Tier selectedFusionSourceTier = Tier.T1;
         private String feedback;
+        private UUID lastAction;
+
+        void beginAction(UUID id) { lastAction = id; }
+        boolean acceptFeedback(SessionState visible, UUID id) {
+            if (this != visible || id == null || !id.equals(lastAction)) return false;
+            lastAction = null;
+            return true;
+        }
 
         public Tab activeTab() { return activeTab; }
-        public void setActiveTab(Tab tab) { selectedToken = null; this.activeTab = Objects.requireNonNull(tab); }
+        public void setActiveTab(Tab tab) {
+            selectedToken = null;
+            selectedRuneId = null;
+            lastAction = null;
+            this.activeTab = Objects.requireNonNull(tab);
+        }
         public String selectedRecipeId() { return selectedRecipeId; }
         public void setSelectedRecipeId(String id) { this.selectedRecipeId = id; }
         static String token(ItemInstance item) {
@@ -285,8 +298,8 @@ public final class BlacksmithGui {
             player.sendMessage(MessageUtils.warn("Dữ liệu nhân vật đang tải..."));
             return false;
         }
-        SessionState state = sessions.computeIfAbsent(uuid, k -> new SessionState());
-        state.selectedToken = null;
+        SessionState state = new SessionState();
+        sessions.put(uuid, state);
         state.generation=characterManager.generation(uuid);
         state.epoch=characterManager.sessions().currentEpoch(uuid);
         reconcilePendingDeliveriesForPlayer(player);
@@ -373,9 +386,12 @@ public final class BlacksmithGui {
     }
 
     static void applyContentSelection(SessionState state, String selection) {
+        state.lastAction = null;
+        state.setFeedback(null);
         if (selection.startsWith("recipe:")) {
             state.setSelectedRecipeId(selection.substring("recipe:".length()));
         } else if (selection.startsWith("item:")) {
+            if (!selection.equals(state.selectedToken)) state.selectedRuneId = null;
             state.selectedToken = selection;
         } else if (selection.startsWith("rune:")) {
             state.setSelectedRuneId(selection.substring("rune:".length()));
@@ -388,6 +404,7 @@ public final class BlacksmithGui {
         if (plugin.getResourceManager().isCustodyPending(player.getUniqueId())) return;
         UUID uuid = player.getUniqueId();
         UUID txId = UUID.randomUUID();
+        state.beginAction(txId);
         switch (state.activeTab()) {
             case CRAFT_T1 -> {
                 String recipeId = state.selectedRecipeId();
@@ -400,7 +417,7 @@ public final class BlacksmithGui {
                 log(Level.INFO, "[BlacksmithTx] dispatch action=CRAFT_T1 slot=" + rawSlot
                         + " recipe=" + recipeId + " txId=" + txId + " player=" + player.getName());
                 craftingEngine.craft(txId, uuid, recipeId, Tier.T1, (owner, record) -> deliverCraftedItem(player, record, state.epoch))
-                        .whenComplete((outcome, err) -> onTxComplete(player, state, "CRAFT_T1", recipeId, outcome, err));
+                        .whenComplete((outcome, err) -> onTxComplete(player, state, txId, null, "CRAFT_T1", recipeId, outcome, err));
             }
             case TIER_UPGRADE -> {
                 ItemInstance item = resolveSelectedEquippedItem(uuid, state);
@@ -419,7 +436,7 @@ public final class BlacksmithGui {
                 log(Level.INFO, "[BlacksmithTx] dispatch action=TIER_UPGRADE slot=" + rawSlot
                         + " item=" + item.instanceId() + " txId=" + txId + " player=" + player.getName());
                 upgradeEngine.upgrade(txId, uuid, item.instanceId(), item.revision())
-                        .whenComplete((outcome, err) -> onTxComplete(player, state, "TIER_UPGRADE", item.templateId(), outcome, err));
+                        .whenComplete((outcome, err) -> onTxComplete(player, state, txId, item, "TIER_UPGRADE", item.templateId(), outcome, err));
             }
             case REPAIR -> {
                 ItemInstance item = resolveSelectedEquippedItem(uuid, state);
@@ -429,10 +446,14 @@ public final class BlacksmithGui {
                     refreshView(player, state);
                     return;
                 }
+                if (item.durability().isFull()) {
+                    player.sendMessage(MessageUtils.info("Độ bền đã đầy."));
+                    return;
+                }
                 log(Level.INFO, "[BlacksmithTx] dispatch action=REPAIR slot=" + rawSlot
                         + " item=" + item.instanceId() + " txId=" + txId + " player=" + player.getName());
                 repairService.repair(txId, uuid, item.instanceId(), item.revision())
-                        .whenComplete((outcome, err) -> onTxComplete(player, state, "REPAIR", item.templateId(), outcome, err));
+                        .whenComplete((outcome, err) -> onTxComplete(player, state, txId, item, "REPAIR", item.templateId(), outcome, err));
             }
             case RUNE_INFUSION -> {
                 ItemInstance item = resolveSelectedEquippedItem(uuid, state);
@@ -446,12 +467,16 @@ public final class BlacksmithGui {
                     log(Level.INFO, "[BlacksmithTx] dispatch action=REPAIR_BROKEN_SOCKET slot=" + rawSlot
                             + " item=" + item.instanceId() + " txId=" + txId + " player=" + player.getName());
                     runeService.repairBrokenSocket(txId, uuid, item.instanceId(), item.revision())
-                            .whenComplete((outcome, err) -> onTxComplete(player, state, "REPAIR_BROKEN_SOCKET", item.templateId(), outcome, err));
+                            .whenComplete((outcome, err) -> onTxComplete(player, state, txId, item, "REPAIR_BROKEN_SOCKET", item.templateId(), outcome, err));
                 } else if (item.sockets().freeSockets() <= 0) {
+                    if (!canUnlock(item)) {
+                        player.sendMessage(MessageUtils.warn("Không thể mở thêm ô Rune."));
+                        return;
+                    }
                     log(Level.INFO, "[BlacksmithTx] dispatch action=UNLOCK_SOCKET slot=" + rawSlot
                             + " item=" + item.instanceId() + " txId=" + txId + " player=" + player.getName());
                     runeService.unlockSocket(txId, uuid, item.instanceId(), item.revision())
-                            .whenComplete((outcome, err) -> onTxComplete(player, state, "UNLOCK_SOCKET", item.templateId(), outcome, err));
+                            .whenComplete((outcome, err) -> onTxComplete(player, state, txId, item, "UNLOCK_SOCKET", item.templateId(), outcome, err));
                 } else {
                     String runeId = state.selectedRuneId();
                     if (runeId == null) {
@@ -463,7 +488,7 @@ public final class BlacksmithGui {
                     log(Level.INFO, "[BlacksmithTx] dispatch action=INFUSE_RUNE slot=" + rawSlot
                             + " item=" + item.instanceId() + " rune=" + runeId + " txId=" + txId + " player=" + player.getName());
                     runeService.infuseRune(txId, uuid, item.instanceId(), item.revision(), runeId)
-                            .whenComplete((outcome, err) -> onTxComplete(player, state, "INFUSE_RUNE", runeId, outcome, err));
+                            .whenComplete((outcome, err) -> onTxComplete(player, state, txId, item, "INFUSE_RUNE", runeId, outcome, err));
                 }
             }
             case STONE_FUSION -> {
@@ -471,7 +496,7 @@ public final class BlacksmithGui {
                 log(Level.INFO, "[BlacksmithTx] dispatch action=STONE_FUSION slot=" + rawSlot
                         + " tier=" + src + " txId=" + txId + " player=" + player.getName());
                 fusionEngine.fuse(txId, uuid, src)
-                        .whenComplete((outcome, err) -> onTxComplete(player, state, "STONE_FUSION", src.name(), outcome, err));
+                        .whenComplete((outcome, err) -> onTxComplete(player, state, txId, null, "STONE_FUSION", src.name(), outcome, err));
             }
             case STAT_PREVIEW -> {
                 if (plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
@@ -484,6 +509,8 @@ public final class BlacksmithGui {
     private void onTxComplete(
             Player player,
             SessionState state,
+            UUID request,
+            ItemInstance before,
             String actionType,
             String targetId,
             TransactionCoordinator.TxOutcome outcome,
@@ -499,28 +526,23 @@ public final class BlacksmithGui {
             return;
         }
         plugin.getServer().getScheduler().runTask(plugin, () -> {
-            if (!plugin.isEnabled() || !player.isOnline() || sessions.get(player.getUniqueId())!=state ||
+            if (!plugin.isEnabled() || !player.isOnline() ||
                     characterManager.generation(player.getUniqueId())!=state.generation ||
                     !characterManager.sessions().isCurrent(player.getUniqueId(),state.epoch)) {
                 return;
             }
-            if (err != null || outcome == null) {
-                state.setFeedback("Lỗi giao dịch Thợ Rèn.");
-                player.sendMessage(MessageUtils.error(state.feedback()));
-            } else if (outcome.isCommitted()) {
-                if (outcome.status() == TransactionCoordinator.TxStatus.COMMITTED_PENDING_DELIVERY) {
-                    state.setFeedback("Đã ghi giao dịch. Vật phẩm đang chờ giao hoặc đối soát.");
-                    player.sendMessage(MessageUtils.warn(state.feedback()));
-                } else {
-                    state.setFeedback("Thành công: " + outcome.message());
-                    player.sendMessage(MessageUtils.success("Thợ Rèn: " + outcome.message()));
-                }
-            } else {
-                state.setFeedback("Thất bại: " + outcome.message());
-                player.sendMessage(MessageUtils.warn("Thợ Rèn: " + outcome.message()));
-            }
-            if (sessions.containsKey(player.getUniqueId())) {
-                refreshView(player, state);
+            SmithFeedback result = SmithFeedback.describe(request, actionType, targetId, before,
+                    err == null ? outcome : null);
+            // Closing the menu must not hide the result of a paid roll or reopen a GUI.
+            String text = "Thợ Rèn: " + result.message();
+            if (plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
+            player.sendMessage(result.success() ? MessageUtils.success(text) : MessageUtils.warn(text));
+            if (!state.acceptFeedback(sessions.get(player.getUniqueId()), request)) return;
+            Inventory top = player.getOpenInventory().getTopInventory();
+            if (top.getHolder() instanceof AshenGuiHolder holder
+                    && holder.getGuiType() == AshenGuiHolder.GuiType.BLACKSMITH) {
+                state.setFeedback(result.message());
+                populateInventory(top, player, state);
             }
         });
     }
@@ -755,7 +777,12 @@ public final class BlacksmithGui {
                     lore.add(Component.text("Next Tier: " + rule.toTier().name(), NamedTextColor.GREEN));
                     lore.add(Component.text("Stone: " + rule.stoneTier().name() + " x" + rule.stoneCost(), NamedTextColor.GRAY));
                     lore.add(Component.text("Gold: " + rule.goldCost(), NamedTextColor.GOLD));
-                    lore.add(Component.text("Tỉ lệ: " + (int) (rule.successRate() * 100) + "% (Pity: " + rule.pityThreshold() + ")", NamedTextColor.YELLOW));
+                    lore.add(Component.text("Tỉ lệ cơ bản: " + SmithFeedback.percent(rule.successRate()), NamedTextColor.YELLOW));
+                    if (rule.successRate() < 1) {
+                        lore.add(Component.text("Thất bại vẫn tốn phí và đá.", NamedTextColor.RED));
+                        lore.add(Component.text("Sau " + rule.pityThreshold() + " lần trượt lên " + rule.toTier()
+                                + ", lần tiếp theo chắc chắn thành công.", NamedTextColor.GRAY));
+                    }
                 });
             }
         } else {
@@ -779,7 +806,7 @@ public final class BlacksmithGui {
             int missing = selected.durability().max() - selected.durability().current();
             long cost = enhancementConfig.getRepair().calculateCost(missing);
             lore.add(Component.text("Độ bền: " + selected.durability().current() + "/" + selected.durability().max(), NamedTextColor.AQUA));
-            lore.add(Component.text("Chi phí sửa: " + cost + " Gold", NamedTextColor.GOLD));
+            lore.add(Component.text(missing == 0 ? "Độ bền đã đầy." : "Chi phí sửa: " + cost + " Gold", NamedTextColor.GOLD));
         } else {
             lore.add(Component.text("Chọn trang bị ở trên", NamedTextColor.GRAY));
         }
@@ -791,6 +818,11 @@ public final class BlacksmithGui {
                 .lore(lore)
                 .hideFlags()
                 .build());
+    }
+
+    private boolean canUnlock(ItemInstance item) {
+        return itemRegistry.findTemplate(item.templateId()).filter(t ->
+                (long) item.sockets().unlockedSockets() + item.sockets().brokenSockets() < t.maxSockets()).isPresent();
     }
 
     private void renderRuneTab(Inventory inv, UUID uuid, SessionState state) {
@@ -813,12 +845,22 @@ public final class BlacksmithGui {
             if (selectedItem.sockets().brokenSockets() > 0) {
                 lore.add(Component.text("Hành động: Sửa Broken Socket (" + enhancementConfig.getRuneInfusion().repairBrokenSocketGoldCost() + "g)", NamedTextColor.RED));
             } else if (selectedItem.sockets().freeSockets() <= 0) {
-                lore.add(Component.text("Hành động: Mở khóa Socket (" + enhancementConfig.getRuneInfusion().unlockSocketGoldCost() + "g)", NamedTextColor.YELLOW));
+                lore.add(Component.text(canUnlock(selectedItem)
+                        ? "Mở ô Rune (" + enhancementConfig.getRuneInfusion().unlockSocketGoldCost() + "g)"
+                        : "Không thể mở thêm ô Rune.", NamedTextColor.YELLOW));
             } else {
-                lore.add(Component.text("Hành động: Khảm Rune (" + enhancementConfig.getRuneInfusion().infusionGoldCost() + "g)", NamedTextColor.GREEN));
+                var rule = enhancementConfig.getRuneInfusion();
+                var rune = state.selectedRuneId() == null ? null : itemRegistry.findRune(state.selectedRuneId()).orElse(null);
+                lore.add(Component.text(rune == null ? "Chọn Rune để khảm." : rune.displayName(), NamedTextColor.AQUA));
+                lore.add(Component.text("Khảm: " + rule.infusionGoldCost() + "g • "
+                        + SmithFeedback.percent(rule.infusionSuccessRate()), NamedTextColor.GREEN));
+                if (rule.infusionSuccessRate() < 1)
+                    lore.add(Component.text(rule.brokenSocketOnFail()
+                            ? "Thất bại vẫn tốn phí và hỏng một ô Rune."
+                            : "Thất bại vẫn tốn phí, ô Rune còn nguyên.", NamedTextColor.RED));
             }
         } else {
-            lore.add(Component.text("Chọn trang bị và Rune ở trên", NamedTextColor.GRAY));
+            lore.add(Component.text("Chọn trang bị trước, rồi chọn Rune nếu có ô trống.", NamedTextColor.GRAY));
         }
         if (state.feedback() != null) {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
