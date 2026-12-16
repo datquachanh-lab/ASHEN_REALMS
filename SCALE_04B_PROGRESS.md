@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## KJ · M3 · Ngoại hình vũ khí trong Lò Rèn và trên tay
+
+[588 mẫu và hướng dẫn](art/atelier_evolution/README.md) · [Lò Rèn](review/scale-04b/kj/smith.png) · [Búa T7](review/scale-04b/kj/hammer-t7.png) · [Cầm T2](review/scale-04b/kj/held-t2.png) → [Cầm T3](review/scale-04b/kj/held-t3.png) · [Đối soát](review/scale-04b/kj/result.json)
+
+Offline 60/60 tập trung, 1480/1480 hồi quy. Paper 232 localhost, một client 1.21.4 nhận Royal Atelier. Bản sao JW, Human Vanguard. Kiếm cũ ở ô 9 hiện [T2](review/scale-04b/kj/smith-t2.png). Lần [trượt](review/scale-04b/kj/miss.png) giữ T2, revision 1 → 2, Power 20,70. Lần [thành công](review/scale-04b/kj/success.png) hiện [T3](review/scale-04b/kj/smith-t3.png) ngay trong cùng phiên, revision 3, Power 23,76. Không đổi ô sau khi nâng. Mỗi lần dùng 400 vàng và 3 đá T2. Tắt sạch, đủ 9 ID, PDC khớp bản ghi đời 1, kiếm 140/140. Bản gốc không đổi.
+
+Kiểm tra pack bao phủ 588 mã, hai đường chọn model cho từng mã. Client thực chỉ kiểm mẫu trên và thư viện KI. Chưa rèn mới trên KJ, chưa đo mọi tư thế hay kiểm client từ chối pack KJ. Búa T7 chiếm phần lớn cạnh phải ở góc nhìn thứ nhất. Chờ duyệt tỷ lệ. Không triển khai production.
+
 ## KG · M3 · Atelier 01 · Vũ khí theo tộc và class
 
 [Ảnh so sánh](art/atelier_t1/preview/all.png) · [Bảy bảng và bốn góc xem mỗi tộc](art/atelier_t1/README.md) · [ZIP nguồn](art/Ashen_Atelier_T1_01.zip)

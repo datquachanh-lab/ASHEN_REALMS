@@ -181,14 +181,14 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     }
 
     // The caller has already verified ownership and the database revision. Never apply stale ItemMeta
-    // across a PDC CAS. Only the two text components may change, on the main thread.
+    // across a PDC CAS. Only text and the optional visual hint may change, on the main thread.
     private void refreshLabel(Player p, WeaponCustody expected, ItemInstance item) {
         try {
             UUID id = p.getUniqueId();
             long session = epoch(id);
             if (!expected.owner().equals(id) || session != expected.epoch() || pending.containsKey(id)
                     || writing.containsKey(id) || uncertain.contains(id)) return;
-            current(p,expected.life(),session);
+            var row = current(p,expected.life(),session);
             var live = PaperAssetResolver.readEquipment(p,expected.slot(),session,core.getItemRegistry());
             if (!expected.equals(live)) return;
             var stack = p.getInventory().getItem(live.slot());
@@ -196,6 +196,8 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             var label = new EquipmentLabel(stack.getData(DataComponentTypes.CUSTOM_NAME),
                     lore == null ? List.of() : lore.lines());
             var template = core.getItemRegistry().requireTemplate(live.template());
+            if (template.slot().isWeapon() && row.hasRace() && live.matches(item, session, 1))
+                com.ashenrealms.rpg.gui.WeaponArt.apply(stack, row.getRace(), item.templateId(), item.tier());
             (template.slot().isWearable() ? WeaponTooltip.refreshArmor(label,template,item,live,session,core.getItemRegistry())
                     : WeaponTooltip.refresh(label,template,item,live,session,core.getItemRegistry())).ifPresent(next -> {
                 if (!Objects.equals(next.name(),label.name()))

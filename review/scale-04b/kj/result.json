@@ -1,0 +1,248 @@
+{
+  "scope": "localhost Paper 232, Java client 1.21.4, Human Vanguard, optional pack accepted, JW isolated copy, no fresh craft",
+  "exit": 0,
+  "tests": {
+    "focused": {
+      "summary": "Tests run: 60, Failures: 0, Errors: 0, Skipped: 0",
+      "sha256": "CB582A2E0ACCE0B05DE5309B5E7A35F8C284379D4B3387D4B48F11C46DB0C621"
+    },
+    "regression": {
+      "summary": "Tests run: 1480, Failures: 0, Errors: 0, Skipped: 0",
+      "sha256": "FAB4F9706BFD525CCE321709AE8846F1CBDC44F856E138505C1B6CC6ED83F885"
+    }
+  },
+  "core": "94E5A33CCC27C30F178D6EA0DB7FE72CD2800105F42C7A7CD8BCE586DAB7FE96",
+  "pack": "4AF625E1854B693E1A608E14A82A5774F075566302E03A6577A4AEBC77BE55EC",
+  "gold": [
+    20150,
+    19350
+  ],
+  "stone_t2": [
+    12,
+    6
+  ],
+  "visuals": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": "ashen:atelier/human_vanguard_warhammer_t7",
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": "ashen:atelier/human_vanguard_greatsword_t3",
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": "ashen:atelier/human_vanguard_greatsword_t3"
+  },
+  "receipts": [
+    {
+      "tx": "b66cd125-76fa-4b79-acf2-e09200dec07e",
+      "state": "DELIVERED",
+      "instanceId": "72455148-1f85-3d30-a6e3-7d571b9e2e7f",
+      "succeeded": false,
+      "pityTriggered": false,
+      "tierBefore": "T2",
+      "tierAfter": "T2",
+      "pityCount": 1,
+      "revision": 2
+    },
+    {
+      "tx": "c39aa539-56fe-4c1a-9297-343f31b39e0e",
+      "state": "DELIVERED",
+      "instanceId": "72455148-1f85-3d30-a6e3-7d571b9e2e7f",
+      "succeeded": true,
+      "pityTriggered": false,
+      "tierBefore": "T2",
+      "tierAfter": "T3",
+      "pityCount": 0,
+      "revision": 3
+    }
+  ],
+  "bridge": [
+    "[01:34:50 INFO]: [AshenRPG] [Weapon] revision owner=597b8668-c570-3381-8404-90fc22d4c220 generation=1 epoch=1 STR=32.368 VIT=46.5175 bridge=EQUIPPED_VALID/20.7 active=WeaponCustody[owner=597b8668-c570-3381-8404-90fc22d4c220, life=1, epoch=1, slot=8, id=72455148-1f85-3d30-a6e3-7d571b9e2e7f, template=wpn_vanguard_greatsword, revision=2]",
+    "[01:35:11 INFO]: [AshenRPG] [Weapon] revision owner=597b8668-c570-3381-8404-90fc22d4c220 generation=1 epoch=1 STR=33.510400000000004 VIT=47.104 bridge=EQUIPPED_VALID/23.76 active=WeaponCustody[owner=597b8668-c570-3381-8404-90fc22d4c220, life=1, epoch=1, slot=8, id=72455148-1f85-3d30-a6e3-7d571b9e2e7f, template=wpn_vanguard_greatsword, revision=3]"
+  ],
+  "stacksBefore": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      7,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      12,
+      "wpn_vanguard_greatsword",
+      2,
+      140,
+      140,
+      1
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "stacksAfter": {
+    "f14d5c3f-f6a9-303c-9487-1615e8275203": [
+      7,
+      "wpn_vanguard_warhammer",
+      7,
+      150,
+      150,
+      32
+    ],
+    "72455148-1f85-3d30-a6e3-7d571b9e2e7f": [
+      8,
+      "wpn_vanguard_greatsword",
+      3,
+      140,
+      140,
+      3
+    ],
+    "ec2f42b0-501a-37a1-b133-1a2f3d568276": [
+      9,
+      "wpn_vanguard_greatsword",
+      3,
+      110,
+      140,
+      5
+    ],
+    "f71b2430-6247-3446-a88c-8f0b4f09a175": [
+      34,
+      "acc_ashen_ring",
+      1,
+      100,
+      100,
+      0
+    ],
+    "c7be8d8e-702f-3f80-a843-8c75f2eb7481": [
+      35,
+      "acc_ashen_amulet",
+      1,
+      100,
+      100,
+      0
+    ],
+    "6d4dabc0-9514-3daa-91cb-a15d2e26e1a6": [
+      100,
+      "armor_ashen_boots",
+      1,
+      90,
+      110,
+      2
+    ],
+    "fab95320-98dd-3546-8439-92e733088588": [
+      101,
+      "armor_ashen_leggings",
+      1,
+      120,
+      140,
+      2
+    ],
+    "728f3236-cd6a-36a9-9eaf-1959d30bff5d": [
+      102,
+      "armor_ashen_chestplate",
+      1,
+      140,
+      160,
+      2
+    ],
+    "e46bd1f0-9a24-3c3d-8370-9cf0c68d56f5": [
+      103,
+      "armor_ashen_helmet",
+      1,
+      100,
+      120,
+      2
+    ]
+  },
+  "screens": {
+    "hammer-t7": {
+      "source": "2026-12-17_01.33.00.png",
+      "sha256": "4896CB0FFE850A654B8FA6D40B53F49625A718781C7255C037355E6E405EFC64"
+    },
+    "smith": {
+      "source": "2026-12-17_01.33.20.png",
+      "sha256": "275AA69359A6C4B75334AE28CE8D15920D8BA3CB676E4565D3AA766A9A575C54"
+    },
+    "held-t2": {
+      "source": "2026-12-17_01.33.49.png",
+      "sha256": "94EED0E0AE17D38A066A306803A3972DED54DDA84BBDFE7AE36BE55C55464498"
+    },
+    "smith-t2": {
+      "source": "2026-12-17_01.34.39.png",
+      "sha256": "ED99CC667D1193F59CC6A5C271D820C40BC17F153190A92630215E51B272451D"
+    },
+    "miss": {
+      "source": "2026-12-17_01.34.55.png",
+      "sha256": "1CF15AEC173E3FA1A51A39FC55C7E213B6C3BF4C32ECA6DF4FD89458982EF2BF"
+    },
+    "success": {
+      "source": "2026-12-17_01.35.18.png",
+      "sha256": "3133529A44556050E947C5AAAF6E1C877CB72C8F5A7A704829F49857C46EE0C2"
+    },
+    "smith-t3": {
+      "source": "2026-12-17_01.35.26.png",
+      "sha256": "0B33410EE2EF737EBF587ECD14BA391F6CC26A7A01DAE1A28B2AEAE4F08F153F"
+    },
+    "held-t3": {
+      "source": "2026-12-17_01.35.34.png",
+      "sha256": "C78420829F590B525B2B6DB89A1FB7EEC396F5C83BE1693CA305A14671651B27"
+    }
+  },
+  "hashes": {
+    "m3_jw_resume\\server\\plugins\\AshenRPG\\ashen_realms.db": "FD6180A5F8A5D760A7699D5561A1174D9C08071CD0EDAB9ECCFBB25D2C866830",
+    "m3_jw_resume\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "B54B842A886F792AC33D3E5CB80B4EC9923601BFAEAC7FB42DC2C101A68A1322",
+    "m3_kj_atelier\\server\\plugins\\AshenRPG\\ashen_realms.db": "0E66CF1B26BC07974B3531D28D71E4BB66201BCC434F438E4842AD0E8D80CE7A",
+    "m3_kj_atelier\\server\\floor_01_valthera\\playerdata\\597b8668-c570-3381-8404-90fc22d4c220.dat": "96340612A883EF061DFDA1E2ECFAFE2E8E508D97F9060D149A2C3B07D51A901B",
+    "m3_kj_atelier\\server\\paper-1.21.4.jar": "5EE4F542F628A14C644410B08C94EA42E772EF4D29FE92973636B6813D4EAFFC",
+    "m3_kj_atelier\\console.log": "17FC68DE823AB2D62A8690182FA8043CDA489932BC8A0CA81D65F4B0E9EEEAF9",
+    "m3_kj_atelier\\client.log": "9EB114808C6E411B89E4C06E7E84489DBC43A8B22E6D69E470B239262BF6D678"
+  }
+}

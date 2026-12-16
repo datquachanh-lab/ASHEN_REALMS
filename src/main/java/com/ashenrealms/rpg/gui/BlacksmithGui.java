@@ -775,6 +775,8 @@ public final class BlacksmithGui {
         pdc.set(itemTemplateKey, PersistentDataType.STRING, templateId);
         pdc.set(itemRevisionKey, PersistentDataType.INTEGER, 0);
         stack.setItemMeta(meta);
+        if (scoped && template.slot().isWeapon())
+            decorate(stack, record.ownerUuid(), record.generation(), templateId, Tier.T1);
         Map<Integer, ItemStack> leftover = player.getInventory().addItem(stack);
         boolean ok = leftover.isEmpty();
         log(Level.INFO, "[BlacksmithTx] delivery=" + (ok ? "DELIVERED" : "LEFTOVER")
@@ -852,7 +854,7 @@ public final class BlacksmithGui {
 
         switch (state.activeTab()) {
             case CRAFT_T1 -> {
-                renderCraftTab(inv, state, forge, characterManager.getCached(player.getUniqueId())
+                renderCraftTab(inv, player.getUniqueId(), state, forge, characterManager.getCached(player.getUniqueId())
                         .map(CharacterData::getPlayerClass).orElse(null));
                 requestPrice(player, inv, state);
             }
@@ -904,7 +906,18 @@ public final class BlacksmithGui {
         return List.copyOf(lines);
     }
 
-    private void renderCraftTab(Inventory inv, SessionState state, boolean forge, PlayerClass role) {
+    private ItemStack decorate(ItemStack icon, UUID owner, long generation, String template, Tier tier) {
+        try {
+            if (generation > 0) characterManager.getCached(owner)
+                    .filter(row -> row.generation() == generation && row.hasRace())
+                    .ifPresent(row -> WeaponArt.apply(icon, row.getRace(), template, tier));
+        } catch (RuntimeException ex) {
+            plugin.getLogger().warning("[Atelier] visual deferred for " + template + " " + ex);
+        }
+        return icon;
+    }
+
+    private void renderCraftTab(Inventory inv, UUID uuid, SessionState state, boolean forge, PlayerClass role) {
         List<CraftingRecipe> recipes = new ArrayList<>(recipeRegistry.getRecipes().values());
         var starterId = starter(role,itemRegistry,recipeRegistry).map(CraftingRecipe::id).orElse(null);
         for (int i = 0; i < CONTENT_SLOTS.length && i < recipes.size(); i++) {
@@ -920,7 +933,7 @@ public final class BlacksmithGui {
                     .persistentString(actionKey, "recipe:" + r.id()));
             if (selected || (suggested && state.selectedRecipeId() == null))
                 icon.editMeta(meta -> meta.setEnchantmentGlintOverride(true));
-            inv.setItem(CONTENT_SLOTS[i], icon);
+            inv.setItem(CONTENT_SLOTS[i], decorate(icon, uuid, state.generation, r.templateId(), Tier.T1));
         }
         renderCraftAction(inv, state, role);
     }
@@ -1355,7 +1368,7 @@ public final class BlacksmithGui {
             ItemTemplate tpl = itemRegistry.findTemplate(item.templateId()).orElse(null);
             Material mat = tpl != null ? PaperAssetResolver.resolveMaterial(tpl.asset(), Material.IRON_CHESTPLATE) : Material.IRON_CHESTPLATE;
             boolean selected = item.equals(chosen);
-            inv.setItem(CONTENT_SLOTS[idx++], ForgeIcon.preview(ForgeIcon.button(mat, forge, item.templateId())
+            inv.setItem(CONTENT_SLOTS[idx++], decorate(ForgeIcon.preview(ForgeIcon.button(mat, forge, item.templateId())
                     .name(Component.text((tpl != null ? tpl.displayName() : item.templateId())
                                     + " [" + item.tier().name() + "]",
                             selected ? GOLD_ACCENT : NamedTextColor.AQUA, TextDecoration.BOLD))
@@ -1365,7 +1378,7 @@ public final class BlacksmithGui {
                             Component.text("Sockets: " + item.sockets().socketedRunes().size() + "/"
                                     + item.sockets().unlockedSockets() + " (Broken: " + item.sockets().brokenSockets() + ")", NamedTextColor.YELLOW)
                     ))
-                    .persistentString(actionKey, SessionState.token(item))));
+                    .persistentString(actionKey, SessionState.token(item))), uuid, state.generation, item.templateId(), item.tier()));
         }
     }
 
