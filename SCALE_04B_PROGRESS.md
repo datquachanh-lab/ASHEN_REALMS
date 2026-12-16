@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IH · Phiên QARanger và tooltip vùng che
+
+**Paper IF PARTIAL · Plugin hiển thị mới chỉ thử offline · RELEASE HOLD** · [Đối chiếu](review/scale-04b/ih.json) · [Thiết kế và kiểm tra](ui/royal/panel-view/)
+
+- Bản sao IE, một lượt đăng nhập Minecraft 1.21.4, Paper 232 localhost. Một mũ Sentinel T1 ô 8, đời 1, revision 0. Sau khi dừng Paper mã 0, playerdata vẫn đúng một mũ ở ô đó. Chỉ đổi cách viết màu tên từ `#d4af37` sang `#D4AF37`. Giữ nguyên owner, PDC, 7 instance, 26 giao dịch, 6 hàng nguyên liệu và SQLite V4. Không có liên kết trang bị của QARanger trước hoặc sau phiên.
+- Computer Use bị dừng khi ảnh thu được là trò chơi khác. Không rèn lại. Đội mũ, xác nhận lặp, tháo, bonus và reconnect còn NOT_RUN.
+- AshenPanelView là plugin tùy chọn riêng cho sandbox, chưa nạp trong phiên trên. Đã kiểm tra đồng bộ đầy đủ và thay đổi từng ô với ba kích thước phần trên 9, 27 và 54. Kiểm tra đầu tiên lỗi vì xóa phần tử trong danh sách cố định. Đổi fixture thành danh sách thiếu một ô ngay khi tạo. Cả ba bố cục đạt trong phép kiểm offline. Lỗi IE chưa được xác nhận hết trên client.
+
 ## IG · Chỉ số mũ Sentinel trên bản sao IE
 
 **Đạt trong phép đo offline · Paper và client NOT_RUN · RELEASE HOLD** · [Chương trình kiểm tra](review/scale-04b/ig/ArmorProbe.java) · [Số đo và hash](review/scale-04b/ig/result.json)

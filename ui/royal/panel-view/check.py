@@ -1,0 +1,39 @@
+"""Offline check and isolated build. Arguments: stopped sandbox server directory, new output directory."""
+import hashlib
+from pathlib import Path
+import os
+import subprocess
+import sys
+from zipfile import ZipFile
+
+base = Path(__file__).resolve().parent
+server, out = [Path(arg).resolve() for arg in sys.argv[1:]]
+if server in out.parents or out == server:
+    raise SystemExit("Choose an output directory outside the server.")
+paper = server / "versions/1.21.4/paper-1.21.4.jar"
+core = server / "plugins/AshenRPG.jar"
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest().upper()
+
+if sha(paper) != "9CD431F4B77D66A3BD565C01720DAE617843684A363C4D9AD2EAB590F8450819" or \
+        sha(core) != "DD7417A5519B199A682C0CF6544EA8D1A9130B897983452AE6B70F544C922D89":
+    raise SystemExit("Unexpected Paper or AshenRPG JAR")
+out.mkdir(parents=True, exist_ok=False)
+cp = os.pathsep.join(map(str, [paper, core, *sorted((server / "libraries").rglob("*.jar"))]))
+
+def run(exe, args):
+    argfile = out / (exe + ".args")
+    argfile.write_text("\n".join('"' + str(x).replace(chr(92), "/") + '"' for x in args), encoding="utf8")
+    subprocess.run([exe, "@" + argfile.name], cwd=out, check=True)
+
+run("javac", ["--release", "21", "-proc:none", "-encoding", "UTF-8", "-cp", cp, "-d", "classes",
+              base / "PanelCheck.java", base / "PanelView.java", base / "PanelSync.java"])
+run("java", ["-ea", "-Xmx1G", "-cp", "classes" + os.pathsep + cp, "com.ashenrealms.panel.PanelCheck"])
+jar = out / "AshenPanelView.jar"
+with ZipFile(jar, "x") as archive:
+    archive.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\r\npaperweight-mappings-namespace: mojang\r\n\r\n")
+    archive.writestr("plugin.yml", (base / "plugin.yml").read_bytes())
+    for name in ("PanelView", "PanelView$View", "PanelSync"):
+        path = "com/ashenrealms/panel/" + name + ".class"
+        archive.writestr(path, (out / "classes" / path).read_bytes())
+print("SHA256", sha(jar))
