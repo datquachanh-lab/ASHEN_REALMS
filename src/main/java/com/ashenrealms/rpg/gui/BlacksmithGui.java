@@ -598,6 +598,12 @@ public final class BlacksmithGui {
             String text = "Thợ Rèn: " + result.message();
             if (plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
             player.sendMessage(result.success() ? MessageUtils.success(text) : MessageUtils.warn(text));
+            if (result.success() && "CRAFT_T1".equals(actionType) && player.hasPermission(
+                    com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)) {
+                var recipe = recipeRegistry.getRecipes().get(targetId);
+                if (recipe != null) itemRegistry.findTemplate(recipe.templateId())
+                        .flatMap(template -> equipHint(template.slot())).ifPresent(player::sendMessage);
+            }
             if (!state.acceptFeedback(sessions.get(player.getUniqueId()), request)) return;
             Inventory top = player.getOpenInventory().getTopInventory();
             if (top.getHolder() instanceof AshenGuiHolder holder
@@ -1044,11 +1050,32 @@ public final class BlacksmithGui {
                 .build());
     }
 
+    // Suggest only. The player must wear the item and submit the command in the current session.
+    static Optional<Component> equipHint(EquipmentSlot slot) {
+        String step = switch (slot) {
+            case HELMET -> "Đội mũ";
+            case CHESTPLATE -> "Mặc áo giáp";
+            case LEGGINGS -> "Mặc quần giáp";
+            case BOOTS -> "Mang giày";
+            case WEAPON -> "Cầm vũ khí";
+            default -> null;
+        };
+        if (step == null) return Optional.empty();
+        String command = slot.isArmor() ? "/ashen equip " + slot.name().toLowerCase(java.util.Locale.ROOT) : "/ashen equip";
+        return Optional.of(Component.text(step + " rồi nhập ", NamedTextColor.GRAY)
+                .append(Component.text(command, NamedTextColor.GOLD)
+                        .clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand(command))
+                        .hoverEvent(Component.text("Bấm để điền lệnh vào chat", NamedTextColor.AQUA))));
+    }
+
     static List<String> selectionHint(boolean empty, boolean rune) {
         if (empty) return List.of("Chưa có trang bị RPG đang dùng.",
-                "Mặc giáp rồi gõ /ashen equip <ô>.",
-                "Ví dụ mũ: /ashen equip helmet.",
-                "Vũ khí RPG: cầm rồi gõ /ashen equip.");
+                "Mặc đúng món rồi nhập lệnh tương ứng.",
+                "Mũ • /ashen equip helmet",
+                "Áo • /ashen equip chestplate",
+                "Quần • /ashen equip leggings",
+                "Giày • /ashen equip boots",
+                "Cầm vũ khí • /ashen equip");
         return rune ? List.of("Chọn trang bị ở trên.", "Chọn rune nếu còn ô trống.")
                 : List.of("Chọn trang bị ở trên.");
     }

@@ -2,6 +2,14 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## IO · Gợi ý trang bị sau rèn
+
+**[22/22 tập trung, 1.408/1.408 hồi quy](review/scale-04b/io.json) · Paper và client IO NOT_RUN · RELEASE HOLD**
+
+Khi callback rèn T1 xác nhận đã giao đúng giao dịch, người chơi còn đúng phiên, đúng đời và có quyền hồ sơ sẽ thấy hướng dẫn theo loại món. Nhấn phần lệnh để điền vào chat. Người chơi tự mặc hoặc cầm rồi gửi lệnh. Khi chưa có trang bị đang dùng, Lò Rèn liệt kê bốn lệnh giáp và một lệnh vũ khí. Không thêm lệnh phụ kiện, không đổi chi phí hay vật phẩm.
+
+Không hiển thị gợi ý sau phản hồi chờ giao, replay hoặc lỗi. Chưa thêm nhắc riêng khi giao sau qua đối soát. Dùng chung nội dung có và không có pack. Chưa đo độ rộng tooltip thực tế hoặc thử nhấn gợi ý trong chat. Giữ IJ làm bản đã dùng ở IK.
+
 ## IN · Đọc mũ Sentinel từ playerdata trên Paper
 
 **Bộ đọc đạt trong phép đo cô lập · Đăng nhập thật NOT_RUN · RELEASE HOLD** · [Mã kiểm tra](review/scale-04b/in/ResolverProbe.java) · [Log và hash](review/scale-04b/in/result.json)
