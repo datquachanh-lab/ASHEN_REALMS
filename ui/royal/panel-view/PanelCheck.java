@@ -19,10 +19,49 @@ public final class PanelCheck implements ContainerSynchronizer {
 
     public static void main(String[] args) {
         var log = System.err;
-        try { check(); } catch (Throwable failure) {
+        try { check(); if (args.length == 1) checkSaved(java.nio.file.Path.of(args[0])); } catch (Throwable failure) {
             failure.printStackTrace(log);
             System.exit(1);
         }
+    }
+
+    private static void checkSaved(java.nio.file.Path file) throws java.io.IOException {
+        var root = net.minecraft.nbt.NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.create(8L << 20));
+        var registries = net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(
+                net.minecraft.core.registries.BuiltInRegistries.REGISTRY);
+        int count = 0;
+        for (var entry : root.getList("Inventory", 10)) {
+            var data = (CompoundTag) entry;
+            var stack = ItemStack.parse(registries, data).orElseThrow();
+            var original = stack.copy();
+            var pdc = stack.get(DataComponents.CUSTOM_DATA).copyTag().getCompound("PublicBukkitValues");
+            assert !stack.has(DataComponents.HIDE_TOOLTIP);
+            assert stack.has(DataComponents.CUSTOM_NAME) && stack.has(DataComponents.LORE);
+            assert pdc.getLong("ashenrpg:character_generation") == 1;
+            if (data.getByte("Slot") == 7) {
+                assert pdc.getString("ashenrpg:item_instance_id").equals("f14d5c3f-f6a9-303c-9487-1615e8275203");
+                assert pdc.getLong("ashenrpg:item_revision") == 32;
+                assert stack.getHoverName().getString().equals("Ashen Warhammer [T7]");
+            }
+            for (int top : new int[]{9, 27, 54}) {
+                PanelCheck recorder = new PanelCheck();
+                PanelSync sync = new PanelSync(null, top, recorder);
+                sync.sendSlotChange(null, top - 1, stack);
+                assert recorder.delta == stack;
+                for (int index = top; index < top + 36; ++index) {
+                    sync.sendSlotChange(null, index, stack);
+                    assert recorder.delta != stack && recorder.delta.has(DataComponents.HIDE_TOOLTIP);
+                    recorder.delta.remove(DataComponents.HIDE_TOOLTIP);
+                    assert ItemStack.matches(original, recorder.delta);
+                    assert ItemStack.matches(original, stack);
+                }
+                sync.sendSlotChange(null, top + 36, stack);
+                assert recorder.delta == stack;
+            }
+            count++;
+        }
+        assert count == 9;
+        Bootstrap.STDOUT.println("PASS JW saved stacks=" + count);
     }
 
     private static void check() {

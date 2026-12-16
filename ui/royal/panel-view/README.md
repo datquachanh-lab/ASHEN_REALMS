@@ -1,6 +1,6 @@
 # AshenPanelView · Thử nghiệm riêng cho Paper 1.21.4 build 232
 
-Phạm vi là Hồ sơ và Lò Rèn khi AshenGuiHolder xác nhận bảng đang che lưới với pack Panel. Không nhúng plugin vào Core. Chỉ dùng bản sao localhost với AshenRPG IF, IJ, IP, IS, IU hoặc IW với bản plugin tương ứng và không có plugin bên thứ ba thay synchronizer. Không áp dụng cho production.
+Phạm vi là Hồ sơ và Lò Rèn khi AshenGuiHolder xác nhận bảng đang che lưới với pack Panel. Không nhúng plugin vào Core. Chỉ dùng bản sao localhost với AshenRPG IF, IJ, IP, IS, IU, IW hoặc JS với bản plugin tương ứng và không có plugin bên thứ ba thay synchronizer. Không áp dụng cho production.
 
 ## Kiểm tra offline
 
@@ -10,7 +10,15 @@ Với JDK 21 và Python 3, chạy từ gốc repo, truyền thư mục Paper đ�
 python -B ui/royal/panel-view/check.py PATH_TO_SERVER NEW_OUTPUT_PATH
 ```
 
-Công cụ xác minh hash của Paper đã vá và AshenRPG IF. Nó dùng thư viện cục bộ, khởi tạo registry Minecraft trong JVM riêng và chạy PanelCheck với assertions. Không mở server hoặc chỉnh thư mục plugin. JAR đầu ra dùng namespace Mojang. Hash của các lần đóng gói có thể khác do thời gian ghi ZIP.
+Công cụ xác minh hash của Paper đã vá và AshenRPG theo danh sách SHA-256 trong check.py. Nó dùng thư viện cục bộ, khởi tạo registry Minecraft trong JVM riêng và chạy PanelCheck với assertions. Không mở server hoặc chỉnh thư mục plugin. JAR đầu ra dùng namespace Mojang. Hash của các lần đóng gói có thể khác do thời gian ghi ZIP.
+
+### Kiểm tra mẫu JW trên JAR JS
+
+`python -B ui/royal/panel-view/check.py .runtime_sandbox/m3_jw_resume/server NEW_OUTPUT_PATH --jw`
+
+Tham số tùy chọn này khóa cả hash Core JS và playerdata JW đã dừng. Chỉ đọc chín stack lưu trên đĩa qua bộ giải mã Minecraft. Với mỗi cỡ menu, kiểm 36 vị trí trong túi cùng hai biên ngoài. Bản sao gửi đi phải trùng stack ban đầu sau khi bỏ cờ ẩn tooltip. Kiểm cả Warhammer T7, revision 32 tại ô 8. Phép đo không khởi động Paper.
+
+[Paper JS với thông báo nạp giả lập](../../../review/scale-04b/jz/synthetic.json) cho thấy gói đầu còn tooltip, gói tiếp theo ẩn tooltip cho các ô có đồ. [Nhánh từ chối](../../../review/scale-04b/jz/declined.json) giữ tooltip. Chưa đo được độ trễ thị giác.
 
 ## Cơ chế và giới hạn
 

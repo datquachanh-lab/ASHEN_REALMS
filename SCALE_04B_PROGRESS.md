@@ -6,6 +6,14 @@
 
 Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
 
+## JZ · Hồ sơ và Lò Rèn với Warhammer T7 · PARTIAL
+
+Đã đối chiếu 485 lớp JAR JS với thư mục biên dịch, SHA-256 Core `B09A856A2177B042A6BD9EB0F39B014507F156D1045A5232C5E141B1C0E9D174`. [QA Panel](ui/royal/panel-view/README.md) đọc bản lưu JW có chín món. 9 × 36 × 3 = 972 phép kiểm bản sao ở các vị trí trong túi với ba cỡ menu. Kiểm hai biên ngoài và giữ metadata nguồn. Không thay logic Core hay Panel.
+
+- [Thông báo nạp Compact giả lập](review/scale-04b/jz/synthetic.json). Paper 232, Hồ sơ → đóng → Lò Rèn → đóng → Hồ sơ → đóng. Cả ba gói đầu của menu đều chưa ẩn tooltip. Ở gói thứ hai, đủ 12 ô có vật phẩm được gắn cờ ẩn trên bản sao, 54 ô phía trên không đổi. 21 cập nhật kỹ năng trong khi mở bảng vẫn ẩn tooltip. Khi đóng, ô 8 trả đúng Warhammer T7 với metadata ban đầu.
+- [Từ chối Compact](review/scale-04b/jz/declined.json). Không thấy cờ ẩn tooltip trong ba bảng. Cả hai phiên thoát sạch. Đối chiếu chín instance, chủ, đời và revision, ledger, số dư vật liệu và trang bị sau lưu. Không rèn hoặc cấp thêm.
+- Giao thức 769 gửi trạng thái pack để đo phản hồi server. Không tải pack hoặc chạy client đồ họa. Còn phải đo lúc chuyển cảnh, tooltip trên ô 8, khả năng nhìn thấy túi và tương tác thực. Computer Use và Node REPL cùng báo Transport closed. M3 đang mở, chưa vào M4. RELEASE HOLD.
+
 ## M3 · Đối chiếu nghiệm thu trước phiên đồ họa
 
 [Checklist gốc](design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/M3_REAL_CLIENT_ACCEPTANCE_CHECKLIST.md) · [M2.1 và M2.2 đã đóng với ADM-03 PARTIAL](review/m2-close/README.md). M3 đang thực hiện. M4 chưa mở.
