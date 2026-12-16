@@ -2,6 +2,10 @@
 
 **16/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
 
+## HP · Lò Rèn ngoại tuyến
+
+[Tra cứu](ui/royal/Preview.html) · [Ảnh và sáu chênh lệch P07](ui/royal/README.md). 228 kiểm tra logic Lò Rèn, 224 lựa chọn trang và 392 lựa chọn kỹ năng qua Node. Kiểm dữ liệu 4 YAML trong JAR HP, 27 định nghĩa model dự phòng trùng JSON Vanilla 1.21.4. Chỉ thay đổi bản thiết kế và kiểm tra ngoại tuyến. Chưa tích hợp atlas Lò Rèn vào game hoặc duyệt giá. RELEASE HOLD.
+
 ## HP · Đối chiếu giao diện offline
 
 [HTML độc lập](ui/royal/Preview.html) · [14 chân dung](ui/royal/draw/demo-layout-portraits.png) · [Công cụ đối chiếu](ui/royal/LayoutProbe.java)

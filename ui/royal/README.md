@@ -7,13 +7,32 @@ Mở [Preview.html](Preview.html) từ thư mục đã tải về. Chọn lớp,
 ![Ranger](draw/demo-bar2.png)
 ![Warden](draw/demo-bar3.png)
 
-[Hồ sơ](draw/demo-profile.png) · [Sổ kỹ năng](draw/demo-3.png) · [Lò Rèn](draw/demo-4.png)
+[Hồ sơ](draw/demo-profile.png) · [Sổ kỹ năng](draw/demo-3.png) · [Lò Rèn](draw/demo-smith-craft.png)
 
 Các ảnh minh họa bố cục sử dụng số và biểu tượng mẫu. Trong game, ô 1 giữ vật phẩm thật của Core, ô 6 theo tộc, ô 7 là tuyệt kỹ. Ô 8–9 dành cho đồ thật. Số vàng, công thức và vật phẩm Lò Rèn theo dữ liệu khi mở. Người chơi rê vào vật phẩm để xem chi phí. Hồ sơ dùng số tài nguyên làm tròn và chỉ số hiệu lực. Khi thiếu tộc, giới tính, hoặc chuỗi dài quá vùng hiển thị, hồ sơ dùng giao diện cơ bản. Chân dung đại diện tộc và giới tính, không phản ánh trang bị đang mặc.
 
+## Lò rèn · Duyệt ngoại tuyến
+
+![Mười tám công thức](draw/demo-smith-craft.png)
+
+Chọn thẻ, sau đó chọn món, đá hoặc rune. Đổi mức hao mòn trên thanh trượt Sửa chữa. Bảng minh họa 18 mẫu T1, sáu bước nâng, phí sửa, sáu rune và ghép đá. Thẻ chỉ số dùng số gốc của mẫu. Trong game, so sánh đổi bậc cần tải trang bị có hiệu lực và các hiệu chỉnh của nhân vật. Không mô phỏng giao dịch, số dư, RNG hay Pity cá nhân. Giá và tỉ lệ là cấu hình HP đang thử. 25 hình mới trong smith.png dùng ImageGen. Chưa đưa vào ZIP tài nguyên hay plugin.
+
+**Chênh lệch dữ liệu P07.** Cả BlacksmithGui.renderCraftTab và DualMaterialCraftingEngine đều đọc công thức. Các mẫu sau có cặp gợi ý khác. Số trong bảng là hậu tố của mat_floor_, không phải số tầng.
+
+| Mẫu | items.yml | recipes.yml được dùng |
+|---|---|---|
+| Ashen Staff | 01 + 05 | 01 + 02 |
+| Ashen Longbow | 01 + 04 | 01 + 02 |
+| Ashen Tower Mace | 01 + 06 | 01 + 02 |
+| Sentinel Chestplate | 02 + 04 | 01 + 02 |
+| Sentinel Leggings | 03 + 05 | 01 + 02 |
+| Sentinel Boots | 01 + 03 | 01 + 02 |
+
+Từ thư mục gốc chạy `node ui/royal/check_preview.cjs` để kiểm tra logic bằng DOM mô phỏng. Dùng `python ui/royal/verify_smith.py <JAR-HP> [JAR-client-1.21.4]` với PyYAML để kiểm dữ liệu và các model dự phòng. Hai lệnh đọc tệp cục bộ. Chưa kiểm bằng client.
+
 ## Đối chiếu bố cục từ gói HP
 
-Bản HTML chứa sẵn hình và dữ liệu. Mở tệp trực tiếp rồi chọn Hồ sơ, Sổ kỹ năng, Lò rèn hoặc Hiệu ứng. Các thẻ Lò rèn chỉ minh họa vị trí. Hình bên dưới ghép từ chuỗi tiêu đề do chính JAR HP tạo với dữ liệu tổng hợp.
+Bản HTML chứa sẵn hình và dữ liệu. Mở tệp trực tiếp rồi chọn Hồ sơ, Sổ kỹ năng, Lò rèn hoặc Hiệu ứng. Lò rèn có sáu thẻ tra cứu. Biểu tượng mới chỉ áp dụng trong HTML. Hình bên dưới ghép từ chuỗi tiêu đề do chính JAR HP tạo với dữ liệu tổng hợp.
 
 ![Bảy cặp chân dung V5](draw/demo-layout-portraits.png)
 
