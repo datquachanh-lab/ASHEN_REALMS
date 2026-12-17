@@ -34,31 +34,31 @@ worlds:
       - 95
       - 66
       - 175
-      radius_blocks: 120
+      radius_blocks: 95
       no_spawn: true
       pvp_enabled: false
-      aggro_reset_radius: 125
+      aggro_reset_radius: 100
       wall_perimeter:
         enabled: true
-        radius_blocks: 120
+        radius_blocks: 95
         no_spawn: true
         pvp_enabled: false
-        aggro_reset_radius: 125
+        aggro_reset_radius: 100
         gates:
           north_to_zone_1a:
           - 95
           - 66
-          - 55
+          - 80
           south_to_boss_sanctum:
           - 95
           - 66
-          - 295
+          - 270
           east_to_zone_1c:
-          - 215
+          - 190
           - 66
           - 175
           west_to_zone_1b:
-          - -25
+          - 0
           - 66
           - 175
     wild_regions:
@@ -159,46 +159,13 @@ worlds:
       from:
       - 95
       - 66
-      - 295
-      via:
-      - 260
-      - 66
-      - 320
+      - 270
       to:
       - 480
       - 66
       - 425
-      connects: 'Dawnwatch South Gate -> Mini Boss #4 -> Fallen Guardian Sanctum'
-    - id: road_east_highlands
-      from:
-      - 215
-      - 66
-      - 175
-      to:
-      - 320
-      - 66
-      - 175
-      connects: Dawnwatch East Gate -> Zone 1C Highlands
-    - id: road_west_graveyard
-      from:
-      - -25
-      - 66
-      - 175
-      to:
-      - -110
-      - 66
-      - 175
-      connects: Dawnwatch West Gate -> Zone 1B Graveyard & Harbor
-    - id: road_north_coast
-      from:
-      - 95
-      - 66
-      - 55
-      to:
-      - 95
-      - 66
-      - -20
-      connects: Dawnwatch North Gate -> Zone 1A Pine Coast
+      connects: Dawnwatch South Gate -> Fallen Guardian Sanctum (surface dirt path
+        + oak plank water bridges)
   world_02:
     floor: 2
     display_name: Sylvaris

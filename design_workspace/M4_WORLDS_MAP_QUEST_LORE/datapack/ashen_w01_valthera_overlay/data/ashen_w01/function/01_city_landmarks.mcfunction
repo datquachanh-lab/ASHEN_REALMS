@@ -1,4 +1,4 @@
-say [AshenW01] [1/5] Building Dawnwatch Waystone, Forge & 6 New Quest/Bounty/Alchemist/Trainer Stalls...
+say [AshenW01] [1/4] Placing Dawnwatch Waystone, Royal Forge & 6 Quest NPC Stalls...
 fill 91 64 171 99 65 179 minecraft:stone_bricks
 fill 92 65 172 98 65 178 minecraft:polished_andesite
 fill 94 65 174 96 65 176 minecraft:gold_block
@@ -87,6 +87,6 @@ fill 84 66 206 84 69 206 minecraft:spruce_fence
 fill 80 70 202 84 70 206 minecraft:blue_wool
 setblock 82 66 203 minecraft:lectern
 setblock 82 69 205 minecraft:lantern[hanging=true]
-forceload remove 48 128 160 240
+forceload remove 48 128 160 224
 forceload add 424 424 536 536
 schedule function ashen_w01:02_boss_sanctum 10t

@@ -1,4 +1,4 @@
-say [AshenW01] [2/5] Building AAA Gothic Fallen Guardian Sanctum V2 at (480, 74, 480, r=45)...
+say [AshenW01] [2/4] Building AAA Gothic Fallen Guardian Sanctum at (480, 74, 480, r=45)...
 fill 429 74 421 432 104 537 minecraft:air
 fill 433 74 421 436 104 537 minecraft:air
 fill 437 74 421 440 104 537 minecraft:air
@@ -3272,8 +3272,5 @@ fill 460 79 496 460 80 496 minecraft:cracked_stone_bricks
 fill 500 74 497 502 78 499 minecraft:mossy_stone_bricks
 fill 501 79 498 501 80 498 minecraft:cracked_stone_bricks
 forceload remove 424 424 536 536
-forceload add -304 -344 -256 -296
-forceload add 316 -304 364 -256
-forceload add -364 236 -316 284
-forceload add 236 296 284 344
-schedule function ashen_w01:03_miniboss_lairs 10t
+forceload add -16 64 208 176
+schedule function ashen_w01:03_safe_city_wall_north 10t
