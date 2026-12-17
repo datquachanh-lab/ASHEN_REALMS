@@ -487,7 +487,7 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
         wx, wz, deg, is_w = coords[i]
         if any(abs(((deg - g + 180) % 360) - 180) <= 4.0 for g in (0, 90, 180, 270)):
             continue
-        by = smooth_y[i]
+        by = max(smooth_y[i], raw_y[i])
         top_y = by + 8
         tw = w_n if wz <= cz else w_s
         # Clear trees/foliage along wall crown so trees never poke through battlements
@@ -517,6 +517,9 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
                 tw += fill(px - 2, max(56, by - 8), pz - 2, px + 2, top_y + 5, pz + 2, "minecraft:stone_bricks")
                 tw += fill(px - 3, top_y + 6, pz - 3, px + 3, top_y + 6, pz + 3, "minecraft:deepslate_bricks")
                 tw.append(setb(px, top_y + 7, pz, "minecraft:campfire[lit=true]"))
+            # Clear trees & foliage in a clean 12-block apron inside & outside every gatehouse
+            tw.append(f"fill {gx - 12} {by - 2} {gz - 12} {gx + 12} {top_y + 14} {gz + 12} minecraft:air replace #minecraft:logs")
+            tw.append(f"fill {gx - 12} {by - 2} {gz - 12} {gx + 12} {top_y + 14} {gz + 12} minecraft:air replace #minecraft:leaves")
             # Gatehouse arch & walkable clear passage
             tw += fill(gx - abs(tx) * 4 - 2, top_y - 1, gz - abs(tz) * 4 - 2,
                        gx + abs(tx) * 4 + 2, top_y + 2, gz + abs(tz) * 4 + 2, "minecraft:deepslate_bricks")
