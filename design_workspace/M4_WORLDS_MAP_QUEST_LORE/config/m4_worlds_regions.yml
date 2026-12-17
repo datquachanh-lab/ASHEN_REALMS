@@ -29,18 +29,18 @@ worlds:
     - mat_floor_02
     canonical_drop_stone: stone_t1
     safe_city:
-      name: Dawnwatch Citadel
+      name: Dawnwatch Citadel (Medieval Town & Castle)
       center:
-      - 0
-      - 65
-      - 0
+      - 95
+      - 66
+      - 175
       radius_blocks: 120
       no_spawn: true
       pvp_enabled: false
       aggro_reset_radius: 125
     wild_regions:
     - id: world_01_zone_east
-      name: Ashen Meadows (East)
+      name: Pine Coast & Bay Ruins (Lv. 1-3)
       ring_blocks:
       - 140
       - 500
@@ -52,8 +52,15 @@ worlds:
       - valthera_fallen_militia
       - valthera_hollow_archer
       - valthera_moss_crawler
+      bounds_hint:
+        x:
+        - -240
+        - 40
+        z:
+        - -180
+        - 60
     - id: world_01_zone_west
-      name: Ruined Outpost (West)
+      name: Haunted Graveyard & Harbor Outpost (Lv. 3-6)
       ring_blocks:
       - 140
       - 540
@@ -65,8 +72,15 @@ worlds:
       - valthera_scavenger_crow
       - valthera_starving_brigand
       - valthera_timber_bear
+      bounds_hint:
+        x:
+        - -260
+        - 60
+        z:
+        - 60
+        - 260
     - id: world_01_zone_north
-      name: Oathbreaker Woods (North)
+      name: Deep Taiga & Mini Boss Highlands (Lv. 5-8)
       ring_blocks:
       - 520
       - 860
@@ -86,35 +100,37 @@ worlds:
       mini_boss_lairs:
       - mob_id: valthera_armored_warbear
         pos:
-        - -420
-        - 65
-        - -620
+        - -280
+        - 72
+        - -320
       - mob_id: valthera_crimson_executioner
         pos:
-        - 380
-        - 65
-        - -650
+        - 340
+        - 72
+        - -280
       - mob_id: valthera_gilded_warhound
         pos:
-        - -640
-        - 65
-        - 120
+        - -340
+        - 70
+        - 260
       - mob_id: valthera_wardstone_colossus
         pos:
-        - 640
-        - 65
-        - 140
+        - 260
+        - 72
+        - 320
     guardian_sanctum:
       id: world_01_guardian_arena
       center:
-      - 0
-      - 68
-      - 840
+      - 480
+      - 74
+      - 480
       radius_blocks: 45
       boss_mob_id: valthera_fallen_guardian
       challenge_key_id: challenge_key_world_01
       rewards_floor_seal: floor_01_seal
       rewards_divine_relic: solar_heart
+    base_map_source: 'CurseForge: Fantasy Medieval City 1.21.4 (Silveran666, File
+      7375330) + ashen_w01_valthera_overlay'
   world_02:
     floor: 2
     display_name: Sylvaris

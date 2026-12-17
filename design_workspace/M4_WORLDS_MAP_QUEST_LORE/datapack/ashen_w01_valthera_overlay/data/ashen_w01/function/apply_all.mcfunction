@@ -1,0 +1,3 @@
+say [AshenW01] Applying ASHEN REALMS Valthera overlay onto Fantasy Medieval 1.21.4...
+forceload add 48 128 160 240
+schedule function ashen_w01:01_city_landmarks 5t

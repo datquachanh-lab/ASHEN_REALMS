@@ -61,48 +61,48 @@ hub_npcs:
 city_npcs:
   world_01:
   - id: npc_world_01_waystone
-    name: Dawnwatch Citadel Waystone
+    name: Dawnwatch Waystone
     role: WAYSTONE_PORTAL
     pos:
-    - 0
-    - 65
-    - 0
+    - 95
+    - 66
+    - 175
   - id: npc_world_01_blacksmith
     name: Master Smith Gareth
     role: BLACKSMITH
     command: /ashen blacksmith
     pos:
-    - 32
-    - 65
-    - -18
+    - 115
+    - 66
+    - 172
   - id: npc_world_01_quest
     name: Commander Aldric
     role: MAIN_QUEST_GIVER
     pos:
-    - -32
-    - 65
-    - -18
+    - 78
+    - 66
+    - 172
   - id: npc_world_01_merchant
     name: Merchant Elena
     role: MERCHANT
     pos:
-    - 28
-    - 65
-    - 26
+    - 110
+    - 66
+    - 195
   - id: npc_world_01_vault
-    name: Dawnwatch Citadel Quartermaster
+    name: Dawnwatch Quartermaster
     role: GUILD_VAULT
     pos:
-    - -28
-    - 65
-    - 26
+    - 80
+    - 66
+    - 195
   - id: npc_world_01_gatekeeper
     name: Warden Captain Vance
     role: BOSS_GATEKEEPER
     pos:
-    - 0
-    - 65
-    - 92
+    - 95
+    - 66
+    - 220
   world_02:
   - id: npc_world_02_waystone
     name: Aethelgard Canopy Waystone
