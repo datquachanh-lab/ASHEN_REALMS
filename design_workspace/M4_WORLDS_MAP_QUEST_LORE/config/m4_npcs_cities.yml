@@ -145,6 +145,22 @@ city_npcs:
     - 82
     - 66
     - 204
+  - id: npc_world_01_harbor_ferryman
+    name: Ferryman Corin
+    role: FAST_TRAVEL_HARBOR
+    landmark: w01_landmark_01_desert_harbor
+    pos:
+    - 95
+    - 65
+    - -24
+  - id: npc_world_01_verdant_envoy
+    name: Sylvan Envoy Thalia
+    role: FACTION_VERDANT_CIRCLE_OUTPOST
+    landmark: w01_landmark_04_cherry_blossom_palace
+  - id: npc_world_01_duel_master
+    name: Blademaster Ren
+    role: DUEL_SHRINE_TRAINER
+    landmark: w01_landmark_04_cherry_blossom_palace
   world_02:
   - id: npc_world_02_waystone
     name: Aethelgard Canopy Waystone

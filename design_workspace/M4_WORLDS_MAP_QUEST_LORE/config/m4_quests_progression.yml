@@ -199,6 +199,62 @@ floors:
       objective: Inspect the Dawnwatch Waystone, Haunted Graveyard, and Fallen Guardian
         Gatehouse
       reward_gold: 350
+    landmark_quests:
+    - id: q_w01_lm01_harbor_liberation
+      landmark: w01_landmark_01_desert_harbor
+      title: Liberation of the North Bay Port
+      giver_npc: npc_world_01_harbor_ferryman
+      objective: Cross the Grand North Bay Bridge, defeat 8 brigands/militia and Mini
+        Boss valthera_gilded_warhound
+      reward_gold: 450
+      reward_materials:
+        mat_floor_01: 6
+      unlocks: Fast-Travel Harbor Ferryman
+    - id: q_w01_lm02_crimson_stronghold
+      landmark: w01_landmark_02_crimson_gothic_castle
+      title: Purge the Ashen Cult Stronghold
+      giver_npc: npc_world_01_quest
+      objective: Infiltrate Crimson Gothic Castle, slay 2 Elites and Mini Boss valthera_crimson_executioner
+      reward_gold: 650
+      reward_item: challenge_key_world_01_fragment_a
+    - id: q_w01_lm03_waterfall_observatory
+      landmark: w01_landmark_03_waterfall_observatory
+      title: Secrets of the Crystal Observatory
+      giver_npc: npc_world_01_lorekeeper
+      objective: Defeat Mini Boss valthera_wardstone_colossus beneath the waterfall
+        and inspect the Observatory Summit Lore Chest
+      reward_gold: 650
+      reward_item: challenge_key_world_01_fragment_b
+      reward_stones:
+        stone_t1: 2
+    - id: q_w01_lm04_cherry_blossom_sanctuary
+      landmark: w01_landmark_04_cherry_blossom_palace
+      title: Petals of the Verdant Circle
+      giver_npc: npc_world_01_verdant_envoy
+      objective: Visit Cherry Blossom Palace, complete 1 Duel Shrine trial with Blademaster
+        Ren & deliver herbs to Alchemist Vespera
+      reward_gold: 380
+      reward_note: Grants +150 Verdant Circle Faction Reputation & Tonic Discount
+    - id: q_w01_lm05_skyward_rift
+      landmark: w01_landmark_05_skyward_rift_islands
+      title: Echoes Above the Clouds (Secret World Event)
+      giver_npc: npc_world_01_scout
+      min_level: 6
+      objective: Activate the Purple Arcane Spire teleporter, defeat valthera_armored_warbear
+        on the Sky Airship Islands & claim the Sky Chest
+      reward_gold: 800
+      reward_stones:
+        stone_t1: 4
+    - id: q_w01_lm06_graveyard_first_blood
+      landmark: w01_landmark_06_old_graveyard
+      title: First Blood at Dawnwatch Graveyard
+      giver_npc: npc_world_01_trainer
+      objective: Clear 6 starter mobs (rusted_rat / scavenger_crow / rotting_hound)
+        at the Old Stone Graveyard
+      reward_gold: 180
+      reward_materials:
+        mat_floor_01: 3
+        mat_floor_02: 2
   world_02:
     floor: 2
     unlock_next_world: world_03
