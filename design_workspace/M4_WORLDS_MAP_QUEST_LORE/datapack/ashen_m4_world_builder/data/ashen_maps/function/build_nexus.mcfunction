@@ -1,0 +1,3 @@
+say [AshenMaps] Loading chunks for The Nexus Hub (0, 100, 0)...
+forceload add -64 -64 64 64
+schedule function ashen_maps:nexus_01_build 5t

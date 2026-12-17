@@ -1,0 +1,3 @@
+say [AshenMaps] Starting World 01 - Valthera Vertical Slice build (scheduled chunk-safe)...
+forceload add -112 -112 112 112
+schedule function ashen_maps:valthera_01_citadel_walls 5t
