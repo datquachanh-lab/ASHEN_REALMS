@@ -802,14 +802,14 @@ def build_v5():
     c1.append("schedule function ashen_w01:02_boss_sanctum 10t")
     (FN_DIR / "01_city_landmarks.mcfunction").write_text("\n".join(c1) + "\n", encoding="utf-8")
 
-    # 5. Grand Medieval Stone-Arch Bay Bridge connecting Dawnwatch (z=134) through North Gate (z=80) to Northern Desert Harbor Island (z=-26)
+    # 5. Grand Medieval Stone-Arch Bay Bridge connecting Dawnwatch Shoreline (z=116) through North Gate (z=80) to Northern Desert Harbor Island (z=-26)
     br = [
-        "say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=134 -> z=-26)...",
-        "forceload add 64 -48 128 144",
+        "say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=116 -> z=-26)...",
+        "forceload add 64 -48 128 128",
     ]
     bx = 95
     by = 65  # 3 blocks above water (y=62) for clean boat clearance & dry deck
-    z_start, z_end = -26, 134
+    z_start, z_end = -26, 116
     # Clear air above bridge deck
     br += fill(bx - 3, by, z_start, bx + 3, by + 6, z_end, "minecraft:air")
     # Deck: stone_bricks side curbs (bx+/-3), oak_planks lanes (bx+/-2, bx+/-1), polished_andesite/cobble center (bx)
@@ -844,7 +844,7 @@ def build_v5():
         br += fill(bx - 2, by - 1 - step, z_end + 1 + step, bx + 2, by - 1 - step, z_end + 1 + step, "minecraft:stone_brick_stairs[facing=north]")
     # Ensure North Gate archway itself has clean walkable floor & clear passage
     br += fill(bx - 2, by, 76, bx + 2, by + 6, 84, "minecraft:air")
-    br.append("forceload remove 64 -48 128 144")
+    br.append("forceload remove 64 -48 128 128")
     br.append("say [AshenW01] Grand North Bay Bridge built cleanly!")
     (FN_DIR / "05_north_bay_bridge.mcfunction").write_text("\n".join(br) + "\n", encoding="utf-8")
 

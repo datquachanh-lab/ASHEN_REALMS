@@ -1,9 +1,9 @@
-say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=134 -> z=-26)...
-forceload add 64 -48 128 144
-fill 92 65 -26 98 71 134 minecraft:air
-fill 92 64 -26 98 64 134 minecraft:stone_bricks
-fill 93 64 -26 97 64 134 minecraft:oak_planks
-fill 95 64 -26 95 64 134 minecraft:cobblestone
+say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=116 -> z=-26)...
+forceload add 64 -48 128 128
+fill 92 65 -26 98 71 116 minecraft:air
+fill 92 64 -26 98 64 116 minecraft:stone_bricks
+fill 93 64 -26 97 64 116 minecraft:oak_planks
+fill 95 64 -26 95 64 116 minecraft:cobblestone
 setblock 92 65 -26 minecraft:stone_brick_wall
 setblock 98 65 -26 minecraft:stone_brick_wall
 setblock 92 65 -25 minecraft:stone_brick_wall
@@ -272,42 +272,6 @@ setblock 92 65 115 minecraft:stone_brick_wall
 setblock 98 65 115 minecraft:stone_brick_wall
 setblock 92 65 116 minecraft:stone_brick_wall
 setblock 98 65 116 minecraft:stone_brick_wall
-setblock 92 65 117 minecraft:stone_brick_wall
-setblock 98 65 117 minecraft:stone_brick_wall
-setblock 92 65 118 minecraft:stone_brick_wall
-setblock 98 65 118 minecraft:stone_brick_wall
-setblock 92 65 119 minecraft:stone_brick_wall
-setblock 98 65 119 minecraft:stone_brick_wall
-setblock 92 65 120 minecraft:stone_brick_wall
-setblock 98 65 120 minecraft:stone_brick_wall
-setblock 92 65 121 minecraft:stone_brick_wall
-setblock 98 65 121 minecraft:stone_brick_wall
-setblock 92 65 122 minecraft:stone_brick_wall
-setblock 98 65 122 minecraft:stone_brick_wall
-setblock 92 65 123 minecraft:stone_brick_wall
-setblock 98 65 123 minecraft:stone_brick_wall
-setblock 92 65 124 minecraft:stone_brick_wall
-setblock 98 65 124 minecraft:stone_brick_wall
-setblock 92 65 125 minecraft:stone_brick_wall
-setblock 98 65 125 minecraft:stone_brick_wall
-setblock 92 65 126 minecraft:stone_brick_wall
-setblock 98 65 126 minecraft:stone_brick_wall
-setblock 92 65 127 minecraft:stone_brick_wall
-setblock 98 65 127 minecraft:stone_brick_wall
-setblock 92 65 128 minecraft:stone_brick_wall
-setblock 98 65 128 minecraft:stone_brick_wall
-setblock 92 65 129 minecraft:stone_brick_wall
-setblock 98 65 129 minecraft:stone_brick_wall
-setblock 92 65 130 minecraft:stone_brick_wall
-setblock 98 65 130 minecraft:stone_brick_wall
-setblock 92 65 131 minecraft:stone_brick_wall
-setblock 98 65 131 minecraft:stone_brick_wall
-setblock 92 65 132 minecraft:stone_brick_wall
-setblock 98 65 132 minecraft:stone_brick_wall
-setblock 92 65 133 minecraft:stone_brick_wall
-setblock 98 65 133 minecraft:stone_brick_wall
-setblock 92 65 134 minecraft:stone_brick_wall
-setblock 98 65 134 minecraft:stone_brick_wall
 fill 92 48 -21 93 63 -19 minecraft:stone_bricks
 fill 97 48 -21 98 63 -19 minecraft:stone_bricks
 fill 92 63 -20 98 63 -20 minecraft:deepslate_bricks
@@ -407,23 +371,12 @@ setblock 92 68 106 minecraft:lantern
 fill 98 65 106 98 66 106 minecraft:deepslate_bricks
 setblock 98 67 106 minecraft:stone_brick_wall
 setblock 98 68 106 minecraft:lantern
-fill 92 48 119 93 63 121 minecraft:stone_bricks
-fill 97 48 119 98 63 121 minecraft:stone_bricks
-fill 92 63 120 98 63 120 minecraft:deepslate_bricks
-fill 92 63 118 98 63 118 minecraft:stone_brick_slab[type=top]
-fill 92 63 122 98 63 122 minecraft:stone_brick_slab[type=top]
-fill 92 65 120 92 66 120 minecraft:deepslate_bricks
-setblock 92 67 120 minecraft:stone_brick_wall
-setblock 92 68 120 minecraft:lantern
-fill 98 65 120 98 66 120 minecraft:deepslate_bricks
-setblock 98 67 120 minecraft:stone_brick_wall
-setblock 98 68 120 minecraft:lantern
 fill 93 64 -27 97 64 -27 minecraft:stone_brick_stairs[facing=south]
-fill 93 64 135 97 64 135 minecraft:stone_brick_stairs[facing=north]
+fill 93 64 117 97 64 117 minecraft:stone_brick_stairs[facing=north]
 fill 93 63 -28 97 63 -28 minecraft:stone_brick_stairs[facing=south]
-fill 93 63 136 97 63 136 minecraft:stone_brick_stairs[facing=north]
+fill 93 63 118 97 63 118 minecraft:stone_brick_stairs[facing=north]
 fill 93 62 -29 97 62 -29 minecraft:stone_brick_stairs[facing=south]
-fill 93 62 137 97 62 137 minecraft:stone_brick_stairs[facing=north]
+fill 93 62 119 97 62 119 minecraft:stone_brick_stairs[facing=north]
 fill 93 65 76 97 71 84 minecraft:air
-forceload remove 64 -48 128 144
+forceload remove 64 -48 128 128
 say [AshenW01] Grand North Bay Bridge built cleanly!
