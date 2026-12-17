@@ -437,7 +437,9 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
     cx, cz, cr = 95, 175, 95
     N = 720
 
-    # Sample real terrain heights around all 720 perimeter points (clamped >= 64 over water)
+    # Sample real terrain heights around all 720 perimeter points.
+    # Reject overhanging Floating Sky Island blocks (y > 96) by marking them None and
+    # linearly interpolating from the real ground on both sides!
     raw_y = []
     coords = []
     for step in range(N):
@@ -446,9 +448,30 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
         wx = cx + round(cr * math.cos(rad))
         wz = cz + round(cr * math.sin(rad))
         gy, is_w = sampler.ground_y(wx, wz)
-        base_y = 64 if is_w else max(64, min(gy, 118))
-        raw_y.append(base_y)
+        if is_w:
+            raw_y.append(64)
+        elif gy > 96:
+            raw_y.append(None)  # Under overhanging Floating Sky Island -> interpolate ground!
+        else:
+            raw_y.append(max(64, gy))
         coords.append((wx, wz, deg, is_w))
+
+    # Linearly interpolate any None spans (under the Floating Sky Island) from nearest real ground
+    for i in range(N):
+        if raw_y[i] is None:
+            l = (i - 1) % N
+            dl = 1
+            while raw_y[l] is None and dl < N:
+                l = (l - 1) % N
+                dl += 1
+            r = (i + 1) % N
+            dr = 1
+            while raw_y[r] is None and dr < N:
+                r = (r + 1) % N
+                dr += 1
+            yl = raw_y[l] if raw_y[l] is not None else 68
+            yr = raw_y[r] if raw_y[r] is not None else 68
+            raw_y[i] = round(yl + (yr - yl) * (dl / (dl + dr)))
 
     # Smooth mountain height profile with circular moving average (window = 11) so wall climbs like Great Wall!
     smooth_y = []

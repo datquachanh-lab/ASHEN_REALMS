@@ -1,690 +1,690 @@
 say [AshenW01] [3B/4] Building Mountain-Hugging Safe City Great Wall South Half (r=95)...
-fill 188 120 180 192 136 184 minecraft:air replace #minecraft:logs
-fill 188 120 180 192 136 184 minecraft:air replace #minecraft:leaves
-fill 189 110 181 191 126 183 minecraft:stone_bricks
-fill 189 127 181 191 127 183 minecraft:deepslate_tile_slab
-fill 188 120 181 192 136 185 minecraft:air replace #minecraft:logs
-fill 188 120 181 192 136 185 minecraft:air replace #minecraft:leaves
-fill 189 110 182 191 126 184 minecraft:stone_bricks
-fill 189 127 182 191 127 184 minecraft:deepslate_tile_slab
-fill 188 120 182 192 136 186 minecraft:air replace #minecraft:logs
-fill 188 120 182 192 136 186 minecraft:air replace #minecraft:leaves
-fill 189 110 183 191 126 185 minecraft:stone_bricks
-fill 189 127 183 191 127 185 minecraft:deepslate_tile_slab
-fill 187 120 183 191 136 187 minecraft:air replace #minecraft:logs
-fill 187 120 183 191 136 187 minecraft:air replace #minecraft:leaves
-fill 188 110 184 190 126 186 minecraft:stone_bricks
-fill 188 127 184 190 127 186 minecraft:deepslate_tile_slab
-setblock 189 127 185 minecraft:stone_brick_wall
-fill 187 120 184 191 136 188 minecraft:air replace #minecraft:logs
-fill 187 120 184 191 136 188 minecraft:air replace #minecraft:leaves
-fill 188 110 185 190 126 187 minecraft:stone_bricks
-fill 188 127 185 190 127 187 minecraft:deepslate_tile_slab
-fill 187 120 185 191 136 189 minecraft:air replace #minecraft:logs
-fill 187 120 185 191 136 189 minecraft:air replace #minecraft:leaves
-fill 188 110 186 190 126 188 minecraft:stone_bricks
-fill 188 127 186 190 127 188 minecraft:deepslate_tile_slab
-fill 187 120 185 191 136 189 minecraft:air replace #minecraft:logs
-fill 187 120 185 191 136 189 minecraft:air replace #minecraft:leaves
-fill 188 110 186 190 126 188 minecraft:stone_bricks
-fill 188 127 186 190 127 188 minecraft:deepslate_tile_slab
-fill 187 120 186 191 136 190 minecraft:air replace #minecraft:logs
-fill 187 120 186 191 136 190 minecraft:air replace #minecraft:leaves
-fill 188 110 187 190 126 189 minecraft:stone_bricks
-fill 188 127 187 190 127 189 minecraft:deepslate_tile_slab
-fill 187 120 187 191 136 191 minecraft:air replace #minecraft:logs
-fill 187 120 187 191 136 191 minecraft:air replace #minecraft:leaves
-fill 188 110 188 190 126 190 minecraft:stone_bricks
-fill 188 127 188 190 127 190 minecraft:deepslate_tile_slab
-fill 187 120 188 191 136 192 minecraft:air replace #minecraft:logs
-fill 187 120 188 191 136 192 minecraft:air replace #minecraft:leaves
-fill 188 110 189 190 126 191 minecraft:stone_bricks
-fill 188 127 189 190 127 191 minecraft:deepslate_tile_slab
-setblock 189 127 190 minecraft:stone_brick_wall
-fill 187 120 189 191 136 193 minecraft:air replace #minecraft:logs
-fill 187 120 189 191 136 193 minecraft:air replace #minecraft:leaves
-fill 188 110 190 190 126 192 minecraft:stone_bricks
-fill 188 127 190 190 127 192 minecraft:deepslate_tile_slab
-fill 187 120 189 191 136 193 minecraft:air replace #minecraft:logs
-fill 187 120 189 191 136 193 minecraft:air replace #minecraft:leaves
-fill 188 110 190 190 126 192 minecraft:stone_bricks
-fill 188 127 190 190 127 192 minecraft:deepslate_tile_slab
-fill 186 120 190 190 136 194 minecraft:air replace #minecraft:logs
-fill 186 120 190 190 136 194 minecraft:air replace #minecraft:leaves
-fill 187 110 191 189 126 193 minecraft:stone_bricks
-fill 187 127 191 189 127 193 minecraft:deepslate_tile_slab
-fill 186 120 191 190 136 195 minecraft:air replace #minecraft:logs
-fill 186 120 191 190 136 195 minecraft:air replace #minecraft:leaves
-fill 187 110 192 189 126 194 minecraft:stone_bricks
-fill 187 127 192 189 127 194 minecraft:deepslate_tile_slab
-fill 186 120 192 190 136 196 minecraft:air replace #minecraft:logs
-fill 186 120 192 190 136 196 minecraft:air replace #minecraft:leaves
-fill 187 110 193 189 126 195 minecraft:stone_bricks
-fill 187 127 193 189 127 195 minecraft:deepslate_tile_slab
-fill 186 120 193 190 136 197 minecraft:air replace #minecraft:logs
-fill 186 120 193 190 136 197 minecraft:air replace #minecraft:leaves
-fill 187 110 194 189 126 196 minecraft:stone_bricks
-fill 187 127 194 189 127 196 minecraft:deepslate_tile_slab
-setblock 188 127 195 minecraft:stone_brick_wall
-setblock 188 128 195 minecraft:lantern
-fill 186 120 194 190 136 198 minecraft:air replace #minecraft:logs
-fill 186 120 194 190 136 198 minecraft:air replace #minecraft:leaves
-fill 187 110 195 189 126 197 minecraft:stone_bricks
-fill 187 127 195 189 127 197 minecraft:deepslate_tile_slab
-fill 186 120 194 190 136 198 minecraft:air replace #minecraft:logs
-fill 186 120 194 190 136 198 minecraft:air replace #minecraft:leaves
-fill 187 110 195 189 126 197 minecraft:stone_bricks
-fill 187 127 195 189 127 197 minecraft:deepslate_tile_slab
-fill 185 120 195 189 136 199 minecraft:air replace #minecraft:logs
-fill 185 120 195 189 136 199 minecraft:air replace #minecraft:leaves
-fill 186 110 196 188 126 198 minecraft:stone_bricks
-fill 186 127 196 188 127 198 minecraft:deepslate_tile_slab
-fill 185 120 196 189 136 200 minecraft:air replace #minecraft:logs
-fill 185 120 196 189 136 200 minecraft:air replace #minecraft:leaves
-fill 186 110 197 188 126 199 minecraft:stone_bricks
-fill 186 127 197 188 127 199 minecraft:deepslate_tile_slab
-fill 185 120 197 189 136 201 minecraft:air replace #minecraft:logs
-fill 185 120 197 189 136 201 minecraft:air replace #minecraft:leaves
-fill 186 110 198 188 126 200 minecraft:stone_bricks
-fill 186 127 198 188 127 200 minecraft:deepslate_tile_slab
-fill 185 120 198 189 136 202 minecraft:air replace #minecraft:logs
-fill 185 120 198 189 136 202 minecraft:air replace #minecraft:leaves
-fill 186 110 199 188 126 201 minecraft:stone_bricks
-fill 186 127 199 188 127 201 minecraft:deepslate_tile_slab
-setblock 187 127 200 minecraft:stone_brick_wall
-fill 185 120 198 189 136 202 minecraft:air replace #minecraft:logs
-fill 185 120 198 189 136 202 minecraft:air replace #minecraft:leaves
-fill 186 110 199 188 126 201 minecraft:stone_bricks
-fill 186 127 199 188 127 201 minecraft:deepslate_tile_slab
-fill 184 120 199 188 136 203 minecraft:air replace #minecraft:logs
-fill 184 120 199 188 136 203 minecraft:air replace #minecraft:leaves
-fill 185 110 200 187 126 202 minecraft:stone_bricks
-fill 185 127 200 187 127 202 minecraft:deepslate_tile_slab
-fill 184 120 200 188 136 204 minecraft:air replace #minecraft:logs
-fill 184 120 200 188 136 204 minecraft:air replace #minecraft:leaves
-fill 185 110 201 187 126 203 minecraft:stone_bricks
-fill 185 127 201 187 127 203 minecraft:deepslate_tile_slab
-fill 184 120 201 188 136 205 minecraft:air replace #minecraft:logs
-fill 184 120 201 188 136 205 minecraft:air replace #minecraft:leaves
-fill 185 110 202 187 126 204 minecraft:stone_bricks
-fill 185 127 202 187 127 204 minecraft:deepslate_tile_slab
-fill 184 120 202 188 136 206 minecraft:air replace #minecraft:logs
-fill 184 120 202 188 136 206 minecraft:air replace #minecraft:leaves
-fill 185 110 203 187 126 205 minecraft:stone_bricks
-fill 185 127 203 187 127 205 minecraft:deepslate_tile_slab
-fill 183 120 202 187 136 206 minecraft:air replace #minecraft:logs
-fill 183 120 202 187 136 206 minecraft:air replace #minecraft:leaves
-fill 184 110 203 186 126 205 minecraft:stone_bricks
-fill 184 127 203 186 127 205 minecraft:deepslate_tile_slab
-setblock 185 127 204 minecraft:stone_brick_wall
-fill 183 120 203 187 136 207 minecraft:air replace #minecraft:logs
-fill 183 120 203 187 136 207 minecraft:air replace #minecraft:leaves
-fill 184 110 204 186 126 206 minecraft:stone_bricks
-fill 184 127 204 186 127 206 minecraft:deepslate_tile_slab
-fill 183 120 204 187 136 208 minecraft:air replace #minecraft:logs
-fill 183 120 204 187 136 208 minecraft:air replace #minecraft:leaves
-fill 184 110 205 186 126 207 minecraft:stone_bricks
-fill 184 127 205 186 127 207 minecraft:deepslate_tile_slab
-fill 183 120 205 187 136 209 minecraft:air replace #minecraft:logs
-fill 183 120 205 187 136 209 minecraft:air replace #minecraft:leaves
-fill 184 110 206 186 126 208 minecraft:stone_bricks
-fill 184 127 206 186 127 208 minecraft:deepslate_tile_slab
-fill 182 120 205 186 136 209 minecraft:air replace #minecraft:logs
-fill 182 120 205 186 136 209 minecraft:air replace #minecraft:leaves
-fill 183 110 206 185 126 208 minecraft:stone_bricks
-fill 183 127 206 185 127 208 minecraft:deepslate_tile_slab
-fill 182 120 206 186 136 210 minecraft:air replace #minecraft:logs
-fill 182 120 206 186 136 210 minecraft:air replace #minecraft:leaves
-fill 183 110 207 185 126 209 minecraft:stone_bricks
-fill 183 127 207 185 127 209 minecraft:deepslate_tile_slab
-fill 182 120 207 186 136 211 minecraft:air replace #minecraft:logs
-fill 182 120 207 186 136 211 minecraft:air replace #minecraft:leaves
-fill 183 110 208 185 126 210 minecraft:stone_bricks
-fill 183 127 208 185 127 210 minecraft:deepslate_tile_slab
-setblock 184 127 209 minecraft:stone_brick_wall
-fill 181 120 208 185 136 212 minecraft:air replace #minecraft:logs
-fill 181 120 208 185 136 212 minecraft:air replace #minecraft:leaves
-fill 182 110 209 184 126 211 minecraft:stone_bricks
-fill 182 127 209 184 127 211 minecraft:deepslate_tile_slab
-fill 181 120 209 185 136 213 minecraft:air replace #minecraft:logs
-fill 181 120 209 185 136 213 minecraft:air replace #minecraft:leaves
-fill 182 110 210 184 126 212 minecraft:stone_bricks
-fill 182 127 210 184 127 212 minecraft:deepslate_tile_slab
-fill 181 119 209 185 135 213 minecraft:air replace #minecraft:logs
-fill 181 119 209 185 135 213 minecraft:air replace #minecraft:leaves
-fill 182 109 210 184 125 212 minecraft:stone_bricks
-fill 182 126 210 184 126 212 minecraft:deepslate_tile_slab
-fill 180 119 210 184 135 214 minecraft:air replace #minecraft:logs
-fill 180 119 210 184 135 214 minecraft:air replace #minecraft:leaves
-fill 181 109 211 183 125 213 minecraft:stone_bricks
-fill 181 126 211 183 126 213 minecraft:deepslate_tile_slab
-fill 180 119 211 184 135 215 minecraft:air replace #minecraft:logs
-fill 180 119 211 184 135 215 minecraft:air replace #minecraft:leaves
-fill 181 109 212 183 125 214 minecraft:stone_bricks
-fill 181 126 212 183 126 214 minecraft:deepslate_tile_slab
-fill 180 118 212 184 134 216 minecraft:air replace #minecraft:logs
-fill 180 118 212 184 134 216 minecraft:air replace #minecraft:leaves
-fill 181 108 213 183 124 215 minecraft:stone_bricks
-fill 181 125 213 183 125 215 minecraft:deepslate_tile_slab
-setblock 182 125 214 minecraft:stone_brick_wall
-setblock 182 126 214 minecraft:lantern
-fill 179 118 212 183 134 216 minecraft:air replace #minecraft:logs
-fill 179 118 212 183 134 216 minecraft:air replace #minecraft:leaves
-fill 180 108 213 182 124 215 minecraft:stone_bricks
-fill 180 125 213 182 125 215 minecraft:deepslate_tile_slab
-fill 179 117 213 183 133 217 minecraft:air replace #minecraft:logs
-fill 179 117 213 183 133 217 minecraft:air replace #minecraft:leaves
-fill 180 107 214 182 123 216 minecraft:stone_bricks
-fill 180 124 214 182 124 216 minecraft:deepslate_tile_slab
-fill 179 117 214 183 133 218 minecraft:air replace #minecraft:logs
-fill 179 117 214 183 133 218 minecraft:air replace #minecraft:leaves
-fill 180 107 215 182 123 217 minecraft:stone_bricks
-fill 180 124 215 182 124 217 minecraft:deepslate_tile_slab
-fill 178 117 215 182 133 219 minecraft:air replace #minecraft:logs
-fill 178 117 215 182 133 219 minecraft:air replace #minecraft:leaves
-fill 179 107 216 181 123 218 minecraft:stone_bricks
-fill 179 124 216 181 124 218 minecraft:deepslate_tile_slab
-fill 178 116 215 182 132 219 minecraft:air replace #minecraft:logs
-fill 178 116 215 182 132 219 minecraft:air replace #minecraft:leaves
-fill 179 106 216 181 122 218 minecraft:stone_bricks
-fill 179 123 216 181 123 218 minecraft:deepslate_tile_slab
-fill 178 116 216 182 132 220 minecraft:air replace #minecraft:logs
-fill 178 116 216 182 132 220 minecraft:air replace #minecraft:leaves
-fill 179 106 217 181 122 219 minecraft:stone_bricks
-fill 179 123 217 181 123 219 minecraft:deepslate_tile_slab
-setblock 180 123 218 minecraft:stone_brick_wall
-fill 177 115 217 181 131 221 minecraft:air replace #minecraft:logs
-fill 177 115 217 181 131 221 minecraft:air replace #minecraft:leaves
-fill 178 105 218 180 121 220 minecraft:stone_bricks
-fill 178 122 218 180 122 220 minecraft:deepslate_tile_slab
-fill 177 115 218 181 131 222 minecraft:air replace #minecraft:logs
-fill 177 115 218 181 131 222 minecraft:air replace #minecraft:leaves
-fill 178 105 219 180 121 221 minecraft:stone_bricks
-fill 178 122 219 180 122 221 minecraft:deepslate_tile_slab
-fill 176 115 218 180 131 222 minecraft:air replace #minecraft:logs
-fill 176 115 218 180 131 222 minecraft:air replace #minecraft:leaves
-fill 177 105 219 179 121 221 minecraft:stone_bricks
-fill 177 122 219 179 122 221 minecraft:deepslate_tile_slab
-fill 176 115 219 180 131 223 minecraft:air replace #minecraft:logs
-fill 176 115 219 180 131 223 minecraft:air replace #minecraft:leaves
-fill 177 105 220 179 121 222 minecraft:stone_bricks
-fill 177 122 220 179 122 222 minecraft:deepslate_tile_slab
-fill 176 114 220 180 130 224 minecraft:air replace #minecraft:logs
-fill 176 114 220 180 130 224 minecraft:air replace #minecraft:leaves
-fill 177 104 221 179 120 223 minecraft:stone_bricks
-fill 177 121 221 179 121 223 minecraft:deepslate_tile_slab
-fill 175 114 220 179 130 224 minecraft:air replace #minecraft:logs
-fill 175 114 220 179 130 224 minecraft:air replace #minecraft:leaves
-fill 176 104 221 178 120 223 minecraft:stone_bricks
-fill 176 121 221 178 121 223 minecraft:deepslate_tile_slab
-setblock 177 121 222 minecraft:stone_brick_wall
-fill 175 114 221 179 130 225 minecraft:air replace #minecraft:logs
-fill 175 114 221 179 130 225 minecraft:air replace #minecraft:leaves
-fill 176 104 222 178 120 224 minecraft:stone_bricks
-fill 176 121 222 178 121 224 minecraft:deepslate_tile_slab
-fill 174 113 222 178 129 226 minecraft:air replace #minecraft:logs
-fill 174 113 222 178 129 226 minecraft:air replace #minecraft:leaves
-fill 175 103 223 177 119 225 minecraft:stone_bricks
-fill 175 120 223 177 120 225 minecraft:deepslate_tile_slab
-fill 174 113 223 178 129 227 minecraft:air replace #minecraft:logs
-fill 174 113 223 178 129 227 minecraft:air replace #minecraft:leaves
-fill 175 103 224 177 119 226 minecraft:stone_bricks
-fill 175 120 224 177 120 226 minecraft:deepslate_tile_slab
-fill 174 112 223 178 128 227 minecraft:air replace #minecraft:logs
-fill 174 112 223 178 128 227 minecraft:air replace #minecraft:leaves
-fill 175 102 224 177 118 226 minecraft:stone_bricks
-fill 175 119 224 177 119 226 minecraft:deepslate_tile_slab
-fill 173 112 224 177 128 228 minecraft:air replace #minecraft:logs
-fill 173 112 224 177 128 228 minecraft:air replace #minecraft:leaves
-fill 174 102 225 176 118 227 minecraft:stone_bricks
-fill 174 119 225 176 119 227 minecraft:deepslate_tile_slab
-fill 173 111 225 177 127 229 minecraft:air replace #minecraft:logs
-fill 173 111 225 177 127 229 minecraft:air replace #minecraft:leaves
-fill 174 101 226 176 117 228 minecraft:stone_bricks
-fill 174 118 226 176 118 228 minecraft:deepslate_tile_slab
-setblock 175 118 227 minecraft:stone_brick_wall
-fill 172 111 225 176 127 229 minecraft:air replace #minecraft:logs
-fill 172 111 225 176 127 229 minecraft:air replace #minecraft:leaves
-fill 173 101 226 175 117 228 minecraft:stone_bricks
-fill 173 118 226 175 118 228 minecraft:deepslate_tile_slab
-fill 172 110 226 176 126 230 minecraft:air replace #minecraft:logs
-fill 172 110 226 176 126 230 minecraft:air replace #minecraft:leaves
-fill 173 100 227 175 116 229 minecraft:stone_bricks
-fill 173 117 227 175 117 229 minecraft:deepslate_tile_slab
-fill 171 109 227 175 125 231 minecraft:air replace #minecraft:logs
-fill 171 109 227 175 125 231 minecraft:air replace #minecraft:leaves
-fill 172 99 228 174 115 230 minecraft:stone_bricks
-fill 172 116 228 174 116 230 minecraft:deepslate_tile_slab
-fill 171 108 227 175 124 231 minecraft:air replace #minecraft:logs
-fill 171 108 227 175 124 231 minecraft:air replace #minecraft:leaves
-fill 172 98 228 174 114 230 minecraft:stone_bricks
-fill 172 115 228 174 115 230 minecraft:deepslate_tile_slab
-fill 170 107 228 174 123 232 minecraft:air replace #minecraft:logs
-fill 170 107 228 174 123 232 minecraft:air replace #minecraft:leaves
-fill 171 97 229 173 113 231 minecraft:stone_bricks
-fill 171 114 229 173 114 231 minecraft:deepslate_tile_slab
-fill 170 106 229 174 122 233 minecraft:air replace #minecraft:logs
-fill 170 106 229 174 122 233 minecraft:air replace #minecraft:leaves
-fill 171 96 230 173 112 232 minecraft:stone_bricks
-fill 171 113 230 173 113 232 minecraft:deepslate_tile_slab
-setblock 172 113 231 minecraft:stone_brick_wall
-setblock 172 114 231 minecraft:lantern
-fill 169 105 230 173 121 234 minecraft:air replace #minecraft:logs
-fill 169 105 230 173 121 234 minecraft:air replace #minecraft:leaves
-fill 170 95 231 172 111 233 minecraft:stone_bricks
-fill 170 112 231 172 112 233 minecraft:deepslate_tile_slab
-fill 169 104 230 173 120 234 minecraft:air replace #minecraft:logs
-fill 169 104 230 173 120 234 minecraft:air replace #minecraft:leaves
-fill 170 94 231 172 110 233 minecraft:stone_bricks
-fill 170 111 231 172 111 233 minecraft:deepslate_tile_slab
-fill 168 104 231 172 120 235 minecraft:air replace #minecraft:logs
-fill 168 104 231 172 120 235 minecraft:air replace #minecraft:leaves
-fill 169 94 232 171 110 234 minecraft:stone_bricks
-fill 169 111 232 171 111 234 minecraft:deepslate_tile_slab
-fill 168 103 231 172 119 235 minecraft:air replace #minecraft:logs
-fill 168 103 231 172 119 235 minecraft:air replace #minecraft:leaves
-fill 169 93 232 171 109 234 minecraft:stone_bricks
-fill 169 110 232 171 110 234 minecraft:deepslate_tile_slab
-fill 167 102 232 171 118 236 minecraft:air replace #minecraft:logs
-fill 167 102 232 171 118 236 minecraft:air replace #minecraft:leaves
-fill 168 92 233 170 108 235 minecraft:stone_bricks
-fill 168 109 233 170 109 235 minecraft:deepslate_tile_slab
-fill 167 101 233 171 117 237 minecraft:air replace #minecraft:logs
-fill 167 101 233 171 117 237 minecraft:air replace #minecraft:leaves
-fill 168 91 234 170 107 236 minecraft:stone_bricks
-fill 168 108 234 170 108 236 minecraft:deepslate_tile_slab
-setblock 169 108 235 minecraft:stone_brick_wall
-fill 166 101 233 170 117 237 minecraft:air replace #minecraft:logs
-fill 166 101 233 170 117 237 minecraft:air replace #minecraft:leaves
-fill 167 91 234 169 107 236 minecraft:stone_bricks
-fill 167 108 234 169 108 236 minecraft:deepslate_tile_slab
-fill 166 100 234 170 116 238 minecraft:air replace #minecraft:logs
-fill 166 100 234 170 116 238 minecraft:air replace #minecraft:leaves
-fill 167 90 235 169 106 237 minecraft:stone_bricks
-fill 167 107 235 169 107 237 minecraft:deepslate_tile_slab
-fill 165 100 235 169 116 239 minecraft:air replace #minecraft:logs
-fill 165 100 235 169 116 239 minecraft:air replace #minecraft:leaves
-fill 166 90 236 168 106 238 minecraft:stone_bricks
-fill 166 107 236 168 107 238 minecraft:deepslate_tile_slab
-fill 165 100 235 169 116 239 minecraft:air replace #minecraft:logs
-fill 165 100 235 169 116 239 minecraft:air replace #minecraft:leaves
-fill 166 90 236 168 106 238 minecraft:stone_bricks
-fill 166 107 236 168 107 238 minecraft:deepslate_tile_slab
-fill 164 99 236 168 115 240 minecraft:air replace #minecraft:logs
-fill 164 99 236 168 115 240 minecraft:air replace #minecraft:leaves
-fill 165 89 237 167 105 239 minecraft:stone_bricks
-fill 165 106 237 167 106 239 minecraft:deepslate_tile_slab
-fill 164 99 237 168 115 241 minecraft:air replace #minecraft:logs
-fill 164 99 237 168 115 241 minecraft:air replace #minecraft:leaves
-fill 165 89 238 167 105 240 minecraft:stone_bricks
-fill 165 106 238 167 106 240 minecraft:deepslate_tile_slab
-setblock 166 106 239 minecraft:stone_brick_wall
-fill 163 99 237 167 115 241 minecraft:air replace #minecraft:logs
-fill 163 99 237 167 115 241 minecraft:air replace #minecraft:leaves
-fill 164 89 238 166 105 240 minecraft:stone_bricks
-fill 164 106 238 166 106 240 minecraft:deepslate_tile_slab
-fill 162 99 238 166 115 242 minecraft:air replace #minecraft:logs
-fill 162 99 238 166 115 242 minecraft:air replace #minecraft:leaves
-fill 163 89 239 165 105 241 minecraft:stone_bricks
-fill 163 106 239 165 106 241 minecraft:deepslate_tile_slab
-fill 162 99 238 166 115 242 minecraft:air replace #minecraft:logs
-fill 162 99 238 166 115 242 minecraft:air replace #minecraft:leaves
-fill 163 89 239 165 105 241 minecraft:stone_bricks
-fill 163 106 239 165 106 241 minecraft:deepslate_tile_slab
-fill 161 99 239 165 115 243 minecraft:air replace #minecraft:logs
-fill 161 99 239 165 115 243 minecraft:air replace #minecraft:leaves
-fill 162 89 240 164 105 242 minecraft:stone_bricks
-fill 162 106 240 164 106 242 minecraft:deepslate_tile_slab
-fill 161 99 240 165 115 244 minecraft:air replace #minecraft:logs
-fill 161 99 240 165 115 244 minecraft:air replace #minecraft:leaves
-fill 162 89 241 164 105 243 minecraft:stone_bricks
-fill 162 106 241 164 106 243 minecraft:deepslate_tile_slab
-fill 160 100 240 164 116 244 minecraft:air replace #minecraft:logs
-fill 160 100 240 164 116 244 minecraft:air replace #minecraft:leaves
-fill 161 90 241 163 106 243 minecraft:stone_bricks
-fill 161 107 241 163 107 243 minecraft:deepslate_tile_slab
-setblock 162 107 242 minecraft:stone_brick_wall
-fill 160 100 241 164 116 245 minecraft:air replace #minecraft:logs
-fill 160 100 241 164 116 245 minecraft:air replace #minecraft:leaves
-fill 161 90 242 163 106 244 minecraft:stone_bricks
-fill 161 107 242 163 107 244 minecraft:deepslate_tile_slab
-fill 159 100 241 163 116 245 minecraft:air replace #minecraft:logs
-fill 159 100 241 163 116 245 minecraft:air replace #minecraft:leaves
-fill 160 90 242 162 106 244 minecraft:stone_bricks
-fill 160 107 242 162 107 244 minecraft:deepslate_tile_slab
-fill 158 99 242 162 115 246 minecraft:air replace #minecraft:logs
-fill 158 99 242 162 115 246 minecraft:air replace #minecraft:leaves
-fill 159 89 243 161 105 245 minecraft:stone_bricks
-fill 159 106 243 161 106 245 minecraft:deepslate_tile_slab
-fill 158 99 242 162 115 246 minecraft:air replace #minecraft:logs
-fill 158 99 242 162 115 246 minecraft:air replace #minecraft:leaves
-fill 159 89 243 161 105 245 minecraft:stone_bricks
-fill 159 106 243 161 106 245 minecraft:deepslate_tile_slab
-fill 157 99 243 161 115 247 minecraft:air replace #minecraft:logs
-fill 157 99 243 161 115 247 minecraft:air replace #minecraft:leaves
-fill 158 89 244 160 105 246 minecraft:stone_bricks
-fill 158 106 244 160 106 246 minecraft:deepslate_tile_slab
-fill 157 99 244 161 115 248 minecraft:air replace #minecraft:logs
-fill 157 99 244 161 115 248 minecraft:air replace #minecraft:leaves
-fill 158 89 245 160 105 247 minecraft:stone_bricks
-fill 158 106 245 160 106 247 minecraft:deepslate_tile_slab
-setblock 159 106 246 minecraft:stone_brick_wall
-setblock 159 107 246 minecraft:lantern
-fill 156 99 244 160 115 248 minecraft:air replace #minecraft:logs
-fill 156 99 244 160 115 248 minecraft:air replace #minecraft:leaves
-fill 157 89 245 159 105 247 minecraft:stone_bricks
-fill 157 106 245 159 106 247 minecraft:deepslate_tile_slab
-fill 155 99 245 159 115 249 minecraft:air replace #minecraft:logs
-fill 155 99 245 159 115 249 minecraft:air replace #minecraft:leaves
-fill 156 89 246 158 105 248 minecraft:stone_bricks
-fill 156 106 246 158 106 248 minecraft:deepslate_tile_slab
-fill 155 99 245 159 115 249 minecraft:air replace #minecraft:logs
-fill 155 99 245 159 115 249 minecraft:air replace #minecraft:leaves
-fill 156 89 246 158 105 248 minecraft:stone_bricks
-fill 156 106 246 158 106 248 minecraft:deepslate_tile_slab
-fill 154 99 246 158 115 250 minecraft:air replace #minecraft:logs
-fill 154 99 246 158 115 250 minecraft:air replace #minecraft:leaves
-fill 155 89 247 157 105 249 minecraft:stone_bricks
-fill 155 106 247 157 106 249 minecraft:deepslate_tile_slab
-fill 153 99 246 157 115 250 minecraft:air replace #minecraft:logs
-fill 153 99 246 157 115 250 minecraft:air replace #minecraft:leaves
-fill 154 89 247 156 105 249 minecraft:stone_bricks
-fill 154 106 247 156 106 249 minecraft:deepslate_tile_slab
-fill 153 99 247 157 115 251 minecraft:air replace #minecraft:logs
-fill 153 99 247 157 115 251 minecraft:air replace #minecraft:leaves
-fill 154 89 248 156 105 250 minecraft:stone_bricks
-fill 154 106 248 156 106 250 minecraft:deepslate_tile_slab
-setblock 155 106 249 minecraft:stone_brick_wall
-fill 152 99 247 156 115 251 minecraft:air replace #minecraft:logs
-fill 152 99 247 156 115 251 minecraft:air replace #minecraft:leaves
-fill 153 89 248 155 105 250 minecraft:stone_bricks
-fill 153 106 248 155 106 250 minecraft:deepslate_tile_slab
-fill 151 99 248 155 115 252 minecraft:air replace #minecraft:logs
-fill 151 99 248 155 115 252 minecraft:air replace #minecraft:leaves
-fill 152 89 249 154 105 251 minecraft:stone_bricks
-fill 152 106 249 154 106 251 minecraft:deepslate_tile_slab
-fill 151 99 248 155 115 252 minecraft:air replace #minecraft:logs
-fill 151 99 248 155 115 252 minecraft:air replace #minecraft:leaves
-fill 152 89 249 154 105 251 minecraft:stone_bricks
-fill 152 106 249 154 106 251 minecraft:deepslate_tile_slab
-fill 150 99 249 154 115 253 minecraft:air replace #minecraft:logs
-fill 150 99 249 154 115 253 minecraft:air replace #minecraft:leaves
-fill 151 89 250 153 105 252 minecraft:stone_bricks
-fill 151 106 250 153 106 252 minecraft:deepslate_tile_slab
-fill 150 99 249 154 115 253 minecraft:air replace #minecraft:logs
-fill 150 99 249 154 115 253 minecraft:air replace #minecraft:leaves
-fill 151 89 250 153 105 252 minecraft:stone_bricks
-fill 151 106 250 153 106 252 minecraft:deepslate_tile_slab
-fill 149 100 250 153 116 254 minecraft:air replace #minecraft:logs
-fill 149 100 250 153 116 254 minecraft:air replace #minecraft:leaves
-fill 150 90 251 152 106 253 minecraft:stone_bricks
-fill 150 107 251 152 107 253 minecraft:deepslate_tile_slab
-setblock 151 107 252 minecraft:stone_brick_wall
-fill 148 100 250 152 116 254 minecraft:air replace #minecraft:logs
-fill 148 100 250 152 116 254 minecraft:air replace #minecraft:leaves
-fill 149 90 251 151 106 253 minecraft:stone_bricks
-fill 149 107 251 151 107 253 minecraft:deepslate_tile_slab
-fill 147 102 251 151 118 255 minecraft:air replace #minecraft:logs
-fill 147 102 251 151 118 255 minecraft:air replace #minecraft:leaves
-fill 148 92 252 150 108 254 minecraft:stone_bricks
-fill 148 109 252 150 109 254 minecraft:deepslate_tile_slab
-fill 147 104 251 151 120 255 minecraft:air replace #minecraft:logs
-fill 147 104 251 151 120 255 minecraft:air replace #minecraft:leaves
-fill 148 94 252 150 110 254 minecraft:stone_bricks
-fill 148 111 252 150 111 254 minecraft:deepslate_tile_slab
-fill 146 106 252 150 122 256 minecraft:air replace #minecraft:logs
-fill 146 106 252 150 122 256 minecraft:air replace #minecraft:leaves
-fill 147 96 253 149 112 255 minecraft:stone_bricks
-fill 147 113 253 149 113 255 minecraft:deepslate_tile_slab
-fill 145 108 252 149 124 256 minecraft:air replace #minecraft:logs
-fill 145 108 252 149 124 256 minecraft:air replace #minecraft:leaves
-fill 146 98 253 148 114 255 minecraft:stone_bricks
-fill 146 115 253 148 115 255 minecraft:deepslate_tile_slab
-fill 145 109 253 149 125 257 minecraft:air replace #minecraft:logs
-fill 145 109 253 149 125 257 minecraft:air replace #minecraft:leaves
-fill 146 99 254 148 115 256 minecraft:stone_bricks
-fill 146 116 254 148 116 256 minecraft:deepslate_tile_slab
-setblock 147 116 255 minecraft:stone_brick_wall
-fill 144 111 253 148 127 257 minecraft:air replace #minecraft:logs
-fill 144 111 253 148 127 257 minecraft:air replace #minecraft:leaves
-fill 145 101 254 147 117 256 minecraft:stone_bricks
-fill 145 118 254 147 118 256 minecraft:deepslate_tile_slab
-fill 143 113 254 147 129 258 minecraft:air replace #minecraft:logs
-fill 143 113 254 147 129 258 minecraft:air replace #minecraft:leaves
-fill 144 103 255 146 119 257 minecraft:stone_bricks
-fill 144 120 255 146 120 257 minecraft:deepslate_tile_slab
-fill 143 115 254 147 131 258 minecraft:air replace #minecraft:logs
-fill 143 115 254 147 131 258 minecraft:air replace #minecraft:leaves
-fill 144 105 255 146 121 257 minecraft:stone_bricks
-fill 144 122 255 146 122 257 minecraft:deepslate_tile_slab
-fill 142 117 254 146 133 258 minecraft:air replace #minecraft:logs
-fill 142 117 254 146 133 258 minecraft:air replace #minecraft:leaves
-fill 143 107 255 145 123 257 minecraft:stone_bricks
-fill 143 124 255 145 124 257 minecraft:deepslate_tile_slab
-fill 141 118 255 145 134 259 minecraft:air replace #minecraft:logs
-fill 141 118 255 145 134 259 minecraft:air replace #minecraft:leaves
-fill 142 108 256 144 124 258 minecraft:stone_bricks
-fill 142 125 256 144 125 258 minecraft:deepslate_tile_slab
-fill 141 120 255 145 136 259 minecraft:air replace #minecraft:logs
-fill 141 120 255 145 136 259 minecraft:air replace #minecraft:leaves
-fill 142 110 256 144 126 258 minecraft:stone_bricks
-fill 142 127 256 144 127 258 minecraft:deepslate_tile_slab
-setblock 143 127 257 minecraft:stone_brick_wall
-setblock 143 128 257 minecraft:lantern
-fill 140 119 256 144 135 260 minecraft:air replace #minecraft:logs
-fill 140 119 256 144 135 260 minecraft:air replace #minecraft:leaves
-fill 141 109 257 143 125 259 minecraft:stone_bricks
-fill 141 126 257 143 126 259 minecraft:deepslate_tile_slab
-fill 139 117 256 143 133 260 minecraft:air replace #minecraft:logs
-fill 139 117 256 143 133 260 minecraft:air replace #minecraft:leaves
-fill 140 107 257 142 123 259 minecraft:stone_bricks
-fill 140 124 257 142 124 259 minecraft:deepslate_tile_slab
-fill 138 116 256 142 132 260 minecraft:air replace #minecraft:logs
-fill 138 116 256 142 132 260 minecraft:air replace #minecraft:leaves
-fill 139 106 257 141 122 259 minecraft:stone_bricks
-fill 139 123 257 141 123 259 minecraft:deepslate_tile_slab
-fill 138 116 257 142 132 261 minecraft:air replace #minecraft:logs
-fill 138 116 257 142 132 261 minecraft:air replace #minecraft:leaves
-fill 139 106 258 141 122 260 minecraft:stone_bricks
-fill 139 123 258 141 123 260 minecraft:deepslate_tile_slab
-fill 137 116 257 141 132 261 minecraft:air replace #minecraft:logs
-fill 137 116 257 141 132 261 minecraft:air replace #minecraft:leaves
-fill 138 106 258 140 122 260 minecraft:stone_bricks
-fill 138 123 258 140 123 260 minecraft:deepslate_tile_slab
-fill 136 116 258 140 132 262 minecraft:air replace #minecraft:logs
-fill 136 116 258 140 132 262 minecraft:air replace #minecraft:leaves
-fill 137 106 259 139 122 261 minecraft:stone_bricks
-fill 137 123 259 139 123 261 minecraft:deepslate_tile_slab
-setblock 138 123 260 minecraft:stone_brick_wall
-fill 135 116 258 139 132 262 minecraft:air replace #minecraft:logs
-fill 135 116 258 139 132 262 minecraft:air replace #minecraft:leaves
-fill 136 106 259 138 122 261 minecraft:stone_bricks
-fill 136 123 259 138 123 261 minecraft:deepslate_tile_slab
-fill 135 116 258 139 132 262 minecraft:air replace #minecraft:logs
-fill 135 116 258 139 132 262 minecraft:air replace #minecraft:leaves
-fill 136 106 259 138 122 261 minecraft:stone_bricks
-fill 136 123 259 138 123 261 minecraft:deepslate_tile_slab
-fill 134 116 259 138 132 263 minecraft:air replace #minecraft:logs
-fill 134 116 259 138 132 263 minecraft:air replace #minecraft:leaves
-fill 135 106 260 137 122 262 minecraft:stone_bricks
-fill 135 123 260 137 123 262 minecraft:deepslate_tile_slab
-fill 133 116 259 137 132 263 minecraft:air replace #minecraft:logs
-fill 133 116 259 137 132 263 minecraft:air replace #minecraft:leaves
-fill 134 106 260 136 122 262 minecraft:stone_bricks
-fill 134 123 260 136 123 262 minecraft:deepslate_tile_slab
-fill 132 116 259 136 132 263 minecraft:air replace #minecraft:logs
-fill 132 116 259 136 132 263 minecraft:air replace #minecraft:leaves
-fill 133 106 260 135 122 262 minecraft:stone_bricks
-fill 133 123 260 135 123 262 minecraft:deepslate_tile_slab
-fill 132 117 260 136 133 264 minecraft:air replace #minecraft:logs
-fill 132 117 260 136 133 264 minecraft:air replace #minecraft:leaves
-fill 133 107 261 135 123 263 minecraft:stone_bricks
-fill 133 124 261 135 124 263 minecraft:deepslate_tile_slab
-setblock 134 124 262 minecraft:stone_brick_wall
-fill 131 119 260 135 135 264 minecraft:air replace #minecraft:logs
-fill 131 119 260 135 135 264 minecraft:air replace #minecraft:leaves
-fill 132 109 261 134 125 263 minecraft:stone_bricks
-fill 132 126 261 134 126 263 minecraft:deepslate_tile_slab
-fill 130 119 260 134 135 264 minecraft:air replace #minecraft:logs
-fill 130 119 260 134 135 264 minecraft:air replace #minecraft:leaves
-fill 131 109 261 133 125 263 minecraft:stone_bricks
-fill 131 126 261 133 126 263 minecraft:deepslate_tile_slab
-fill 129 117 261 133 133 265 minecraft:air replace #minecraft:logs
-fill 129 117 261 133 133 265 minecraft:air replace #minecraft:leaves
-fill 130 107 262 132 123 264 minecraft:stone_bricks
-fill 130 124 262 132 124 264 minecraft:deepslate_tile_slab
-fill 129 116 261 133 132 265 minecraft:air replace #minecraft:logs
-fill 129 116 261 133 132 265 minecraft:air replace #minecraft:leaves
-fill 130 106 262 132 122 264 minecraft:stone_bricks
-fill 130 123 262 132 123 264 minecraft:deepslate_tile_slab
-fill 128 114 261 132 130 265 minecraft:air replace #minecraft:logs
-fill 128 114 261 132 130 265 minecraft:air replace #minecraft:leaves
-fill 129 104 262 131 120 264 minecraft:stone_bricks
-fill 129 121 262 131 121 264 minecraft:deepslate_tile_slab
-fill 127 113 262 131 129 266 minecraft:air replace #minecraft:logs
-fill 127 113 262 131 129 266 minecraft:air replace #minecraft:leaves
-fill 128 103 263 130 119 265 minecraft:stone_bricks
-fill 128 120 263 130 120 265 minecraft:deepslate_tile_slab
-setblock 129 120 264 minecraft:stone_brick_wall
-fill 126 111 262 130 127 266 minecraft:air replace #minecraft:logs
-fill 126 111 262 130 127 266 minecraft:air replace #minecraft:leaves
-fill 127 101 263 129 117 265 minecraft:stone_bricks
-fill 127 118 263 129 118 265 minecraft:deepslate_tile_slab
-fill 125 110 262 129 126 266 minecraft:air replace #minecraft:logs
-fill 125 110 262 129 126 266 minecraft:air replace #minecraft:leaves
-fill 126 100 263 128 116 265 minecraft:stone_bricks
-fill 126 117 263 128 117 265 minecraft:deepslate_tile_slab
-fill 125 108 263 129 124 267 minecraft:air replace #minecraft:logs
-fill 125 108 263 129 124 267 minecraft:air replace #minecraft:leaves
-fill 126 98 264 128 114 266 minecraft:stone_bricks
-fill 126 115 264 128 115 266 minecraft:deepslate_tile_slab
-fill 124 107 263 128 123 267 minecraft:air replace #minecraft:logs
-fill 124 107 263 128 123 267 minecraft:air replace #minecraft:leaves
-fill 125 97 264 127 113 266 minecraft:stone_bricks
-fill 125 114 264 127 114 266 minecraft:deepslate_tile_slab
-fill 123 106 263 127 122 267 minecraft:air replace #minecraft:logs
-fill 123 106 263 127 122 267 minecraft:air replace #minecraft:leaves
-fill 124 96 264 126 112 266 minecraft:stone_bricks
-fill 124 113 264 126 113 266 minecraft:deepslate_tile_slab
-fill 122 104 263 126 120 267 minecraft:air replace #minecraft:logs
-fill 122 104 263 126 120 267 minecraft:air replace #minecraft:leaves
-fill 123 94 264 125 110 266 minecraft:stone_bricks
-fill 123 111 264 125 111 266 minecraft:deepslate_tile_slab
-setblock 124 111 265 minecraft:stone_brick_wall
-setblock 124 112 265 minecraft:lantern
-fill 122 104 264 126 120 268 minecraft:air replace #minecraft:logs
-fill 122 104 264 126 120 268 minecraft:air replace #minecraft:leaves
-fill 123 94 265 125 110 267 minecraft:stone_bricks
-fill 123 111 265 125 111 267 minecraft:deepslate_tile_slab
-fill 121 104 264 125 120 268 minecraft:air replace #minecraft:logs
-fill 121 104 264 125 120 268 minecraft:air replace #minecraft:leaves
-fill 122 94 265 124 110 267 minecraft:stone_bricks
-fill 122 111 265 124 111 267 minecraft:deepslate_tile_slab
-fill 120 104 264 124 120 268 minecraft:air replace #minecraft:logs
-fill 120 104 264 124 120 268 minecraft:air replace #minecraft:leaves
-fill 121 94 265 123 110 267 minecraft:stone_bricks
-fill 121 111 265 123 111 267 minecraft:deepslate_tile_slab
-fill 119 104 264 123 120 268 minecraft:air replace #minecraft:logs
-fill 119 104 264 123 120 268 minecraft:air replace #minecraft:leaves
-fill 120 94 265 122 110 267 minecraft:stone_bricks
-fill 120 111 265 122 111 267 minecraft:deepslate_tile_slab
-fill 118 105 265 122 121 269 minecraft:air replace #minecraft:logs
-fill 118 105 265 122 121 269 minecraft:air replace #minecraft:leaves
-fill 119 95 266 121 111 268 minecraft:stone_bricks
-fill 119 112 266 121 112 268 minecraft:deepslate_tile_slab
-fill 118 106 265 122 122 269 minecraft:air replace #minecraft:logs
-fill 118 106 265 122 122 269 minecraft:air replace #minecraft:leaves
-fill 119 96 266 121 112 268 minecraft:stone_bricks
-fill 119 113 266 121 113 268 minecraft:deepslate_tile_slab
-setblock 120 113 267 minecraft:stone_brick_wall
-fill 117 108 265 121 124 269 minecraft:air replace #minecraft:logs
-fill 117 108 265 121 124 269 minecraft:air replace #minecraft:leaves
-fill 118 98 266 120 114 268 minecraft:stone_bricks
-fill 118 115 266 120 115 268 minecraft:deepslate_tile_slab
-fill 116 109 265 120 125 269 minecraft:air replace #minecraft:logs
-fill 116 109 265 120 125 269 minecraft:air replace #minecraft:leaves
-fill 117 99 266 119 115 268 minecraft:stone_bricks
-fill 117 116 266 119 116 268 minecraft:deepslate_tile_slab
-fill 115 111 265 119 127 269 minecraft:air replace #minecraft:logs
-fill 115 111 265 119 127 269 minecraft:air replace #minecraft:leaves
-fill 116 101 266 118 117 268 minecraft:stone_bricks
-fill 116 118 266 118 118 268 minecraft:deepslate_tile_slab
-fill 114 112 266 118 128 270 minecraft:air replace #minecraft:logs
-fill 114 112 266 118 128 270 minecraft:air replace #minecraft:leaves
-fill 115 102 267 117 118 269 minecraft:stone_bricks
-fill 115 119 267 117 119 269 minecraft:deepslate_tile_slab
-fill 114 114 266 118 130 270 minecraft:air replace #minecraft:logs
-fill 114 114 266 118 130 270 minecraft:air replace #minecraft:leaves
-fill 115 104 267 117 120 269 minecraft:stone_bricks
-fill 115 121 267 117 121 269 minecraft:deepslate_tile_slab
-fill 113 115 266 117 131 270 minecraft:air replace #minecraft:logs
-fill 113 115 266 117 131 270 minecraft:air replace #minecraft:leaves
-fill 114 105 267 116 121 269 minecraft:stone_bricks
-fill 114 122 267 116 122 269 minecraft:deepslate_tile_slab
-setblock 115 122 268 minecraft:stone_brick_wall
-fill 112 117 266 116 133 270 minecraft:air replace #minecraft:logs
-fill 112 117 266 116 133 270 minecraft:air replace #minecraft:leaves
-fill 113 107 267 115 123 269 minecraft:stone_bricks
-fill 113 124 267 115 124 269 minecraft:deepslate_tile_slab
-fill 111 118 266 115 134 270 minecraft:air replace #minecraft:logs
-fill 111 118 266 115 134 270 minecraft:air replace #minecraft:leaves
-fill 112 108 267 114 124 269 minecraft:stone_bricks
-fill 112 125 267 114 125 269 minecraft:deepslate_tile_slab
-fill 110 120 266 114 136 270 minecraft:air replace #minecraft:logs
-fill 110 120 266 114 136 270 minecraft:air replace #minecraft:leaves
-fill 111 110 267 113 126 269 minecraft:stone_bricks
-fill 111 127 267 113 127 269 minecraft:deepslate_tile_slab
-fill 109 120 267 113 136 271 minecraft:air replace #minecraft:logs
-fill 109 120 267 113 136 271 minecraft:air replace #minecraft:leaves
-fill 110 110 268 112 126 270 minecraft:stone_bricks
-fill 110 127 268 112 127 270 minecraft:deepslate_tile_slab
-fill 109 120 267 113 136 271 minecraft:air replace #minecraft:logs
-fill 109 120 267 113 136 271 minecraft:air replace #minecraft:leaves
-fill 110 110 268 112 126 270 minecraft:stone_bricks
-fill 110 127 268 112 127 270 minecraft:deepslate_tile_slab
-fill 108 120 267 112 136 271 minecraft:air replace #minecraft:logs
-fill 108 120 267 112 136 271 minecraft:air replace #minecraft:leaves
-fill 109 110 268 111 126 270 minecraft:stone_bricks
-fill 109 127 268 111 127 270 minecraft:deepslate_tile_slab
-setblock 110 127 269 minecraft:stone_brick_wall
-fill 107 120 267 111 136 271 minecraft:air replace #minecraft:logs
-fill 107 120 267 111 136 271 minecraft:air replace #minecraft:leaves
-fill 108 110 268 110 126 270 minecraft:stone_bricks
-fill 108 127 268 110 127 270 minecraft:deepslate_tile_slab
-fill 106 120 267 110 136 271 minecraft:air replace #minecraft:logs
-fill 106 120 267 110 136 271 minecraft:air replace #minecraft:leaves
-fill 107 110 268 109 126 270 minecraft:stone_bricks
-fill 107 127 268 109 127 270 minecraft:deepslate_tile_slab
-fill 105 120 267 109 136 271 minecraft:air replace #minecraft:logs
-fill 105 120 267 109 136 271 minecraft:air replace #minecraft:leaves
-fill 106 110 268 108 126 270 minecraft:stone_bricks
-fill 106 127 268 108 127 270 minecraft:deepslate_tile_slab
-fill 105 120 267 109 136 271 minecraft:air replace #minecraft:logs
-fill 105 120 267 109 136 271 minecraft:air replace #minecraft:leaves
-fill 106 110 268 108 126 270 minecraft:stone_bricks
-fill 106 127 268 108 127 270 minecraft:deepslate_tile_slab
-fill 104 120 267 108 136 271 minecraft:air replace #minecraft:logs
-fill 104 120 267 108 136 271 minecraft:air replace #minecraft:leaves
-fill 105 110 268 107 126 270 minecraft:stone_bricks
-fill 105 127 268 107 127 270 minecraft:deepslate_tile_slab
-fill 103 117 267 107 133 271 minecraft:air replace #minecraft:logs
-fill 103 117 267 107 133 271 minecraft:air replace #minecraft:leaves
-fill 104 107 268 106 123 270 minecraft:stone_bricks
-fill 104 124 268 106 124 270 minecraft:deepslate_tile_slab
-setblock 105 124 269 minecraft:stone_brick_wall
-setblock 105 125 269 minecraft:lantern
-fill 102 114 268 106 130 272 minecraft:air replace #minecraft:logs
-fill 102 114 268 106 130 272 minecraft:air replace #minecraft:leaves
-fill 103 104 269 105 120 271 minecraft:stone_bricks
-fill 103 121 269 105 121 271 minecraft:deepslate_tile_slab
-fill 101 111 268 105 127 272 minecraft:air replace #minecraft:logs
-fill 101 111 268 105 127 272 minecraft:air replace #minecraft:leaves
-fill 102 101 269 104 117 271 minecraft:stone_bricks
-fill 102 118 269 104 118 271 minecraft:deepslate_tile_slab
-fill 100 107 268 104 123 272 minecraft:air replace #minecraft:logs
-fill 100 107 268 104 123 272 minecraft:air replace #minecraft:leaves
-fill 101 97 269 103 113 271 minecraft:stone_bricks
-fill 101 114 269 103 114 271 minecraft:deepslate_tile_slab
+fill 188 98 180 192 114 184 minecraft:air replace #minecraft:logs
+fill 188 98 180 192 114 184 minecraft:air replace #minecraft:leaves
+fill 189 88 181 191 104 183 minecraft:stone_bricks
+fill 189 105 181 191 105 183 minecraft:deepslate_tile_slab
+fill 188 98 181 192 114 185 minecraft:air replace #minecraft:logs
+fill 188 98 181 192 114 185 minecraft:air replace #minecraft:leaves
+fill 189 88 182 191 104 184 minecraft:stone_bricks
+fill 189 105 182 191 105 184 minecraft:deepslate_tile_slab
+fill 188 98 182 192 114 186 minecraft:air replace #minecraft:logs
+fill 188 98 182 192 114 186 minecraft:air replace #minecraft:leaves
+fill 189 88 183 191 104 185 minecraft:stone_bricks
+fill 189 105 183 191 105 185 minecraft:deepslate_tile_slab
+fill 187 98 183 191 114 187 minecraft:air replace #minecraft:logs
+fill 187 98 183 191 114 187 minecraft:air replace #minecraft:leaves
+fill 188 88 184 190 104 186 minecraft:stone_bricks
+fill 188 105 184 190 105 186 minecraft:deepslate_tile_slab
+setblock 189 105 185 minecraft:stone_brick_wall
+fill 187 98 184 191 114 188 minecraft:air replace #minecraft:logs
+fill 187 98 184 191 114 188 minecraft:air replace #minecraft:leaves
+fill 188 88 185 190 104 187 minecraft:stone_bricks
+fill 188 105 185 190 105 187 minecraft:deepslate_tile_slab
+fill 187 98 185 191 114 189 minecraft:air replace #minecraft:logs
+fill 187 98 185 191 114 189 minecraft:air replace #minecraft:leaves
+fill 188 88 186 190 104 188 minecraft:stone_bricks
+fill 188 105 186 190 105 188 minecraft:deepslate_tile_slab
+fill 187 98 185 191 114 189 minecraft:air replace #minecraft:logs
+fill 187 98 185 191 114 189 minecraft:air replace #minecraft:leaves
+fill 188 88 186 190 104 188 minecraft:stone_bricks
+fill 188 105 186 190 105 188 minecraft:deepslate_tile_slab
+fill 187 98 186 191 114 190 minecraft:air replace #minecraft:logs
+fill 187 98 186 191 114 190 minecraft:air replace #minecraft:leaves
+fill 188 88 187 190 104 189 minecraft:stone_bricks
+fill 188 105 187 190 105 189 minecraft:deepslate_tile_slab
+fill 187 98 187 191 114 191 minecraft:air replace #minecraft:logs
+fill 187 98 187 191 114 191 minecraft:air replace #minecraft:leaves
+fill 188 88 188 190 104 190 minecraft:stone_bricks
+fill 188 105 188 190 105 190 minecraft:deepslate_tile_slab
+fill 187 98 188 191 114 192 minecraft:air replace #minecraft:logs
+fill 187 98 188 191 114 192 minecraft:air replace #minecraft:leaves
+fill 188 88 189 190 104 191 minecraft:stone_bricks
+fill 188 105 189 190 105 191 minecraft:deepslate_tile_slab
+setblock 189 105 190 minecraft:stone_brick_wall
+fill 187 98 189 191 114 193 minecraft:air replace #minecraft:logs
+fill 187 98 189 191 114 193 minecraft:air replace #minecraft:leaves
+fill 188 88 190 190 104 192 minecraft:stone_bricks
+fill 188 105 190 190 105 192 minecraft:deepslate_tile_slab
+fill 187 98 189 191 114 193 minecraft:air replace #minecraft:logs
+fill 187 98 189 191 114 193 minecraft:air replace #minecraft:leaves
+fill 188 88 190 190 104 192 minecraft:stone_bricks
+fill 188 105 190 190 105 192 minecraft:deepslate_tile_slab
+fill 186 98 190 190 114 194 minecraft:air replace #minecraft:logs
+fill 186 98 190 190 114 194 minecraft:air replace #minecraft:leaves
+fill 187 88 191 189 104 193 minecraft:stone_bricks
+fill 187 105 191 189 105 193 minecraft:deepslate_tile_slab
+fill 186 98 191 190 114 195 minecraft:air replace #minecraft:logs
+fill 186 98 191 190 114 195 minecraft:air replace #minecraft:leaves
+fill 187 88 192 189 104 194 minecraft:stone_bricks
+fill 187 105 192 189 105 194 minecraft:deepslate_tile_slab
+fill 186 98 192 190 114 196 minecraft:air replace #minecraft:logs
+fill 186 98 192 190 114 196 minecraft:air replace #minecraft:leaves
+fill 187 88 193 189 104 195 minecraft:stone_bricks
+fill 187 105 193 189 105 195 minecraft:deepslate_tile_slab
+fill 186 98 193 190 114 197 minecraft:air replace #minecraft:logs
+fill 186 98 193 190 114 197 minecraft:air replace #minecraft:leaves
+fill 187 88 194 189 104 196 minecraft:stone_bricks
+fill 187 105 194 189 105 196 minecraft:deepslate_tile_slab
+setblock 188 105 195 minecraft:stone_brick_wall
+setblock 188 106 195 minecraft:lantern
+fill 186 98 194 190 114 198 minecraft:air replace #minecraft:logs
+fill 186 98 194 190 114 198 minecraft:air replace #minecraft:leaves
+fill 187 88 195 189 104 197 minecraft:stone_bricks
+fill 187 105 195 189 105 197 minecraft:deepslate_tile_slab
+fill 186 98 194 190 114 198 minecraft:air replace #minecraft:logs
+fill 186 98 194 190 114 198 minecraft:air replace #minecraft:leaves
+fill 187 88 195 189 104 197 minecraft:stone_bricks
+fill 187 105 195 189 105 197 minecraft:deepslate_tile_slab
+fill 185 98 195 189 114 199 minecraft:air replace #minecraft:logs
+fill 185 98 195 189 114 199 minecraft:air replace #minecraft:leaves
+fill 186 88 196 188 104 198 minecraft:stone_bricks
+fill 186 105 196 188 105 198 minecraft:deepslate_tile_slab
+fill 185 98 196 189 114 200 minecraft:air replace #minecraft:logs
+fill 185 98 196 189 114 200 minecraft:air replace #minecraft:leaves
+fill 186 88 197 188 104 199 minecraft:stone_bricks
+fill 186 105 197 188 105 199 minecraft:deepslate_tile_slab
+fill 185 98 197 189 114 201 minecraft:air replace #minecraft:logs
+fill 185 98 197 189 114 201 minecraft:air replace #minecraft:leaves
+fill 186 88 198 188 104 200 minecraft:stone_bricks
+fill 186 105 198 188 105 200 minecraft:deepslate_tile_slab
+fill 185 98 198 189 114 202 minecraft:air replace #minecraft:logs
+fill 185 98 198 189 114 202 minecraft:air replace #minecraft:leaves
+fill 186 88 199 188 104 201 minecraft:stone_bricks
+fill 186 105 199 188 105 201 minecraft:deepslate_tile_slab
+setblock 187 105 200 minecraft:stone_brick_wall
+fill 185 98 198 189 114 202 minecraft:air replace #minecraft:logs
+fill 185 98 198 189 114 202 minecraft:air replace #minecraft:leaves
+fill 186 88 199 188 104 201 minecraft:stone_bricks
+fill 186 105 199 188 105 201 minecraft:deepslate_tile_slab
+fill 184 98 199 188 114 203 minecraft:air replace #minecraft:logs
+fill 184 98 199 188 114 203 minecraft:air replace #minecraft:leaves
+fill 185 88 200 187 104 202 minecraft:stone_bricks
+fill 185 105 200 187 105 202 minecraft:deepslate_tile_slab
+fill 184 98 200 188 114 204 minecraft:air replace #minecraft:logs
+fill 184 98 200 188 114 204 minecraft:air replace #minecraft:leaves
+fill 185 88 201 187 104 203 minecraft:stone_bricks
+fill 185 105 201 187 105 203 minecraft:deepslate_tile_slab
+fill 184 98 201 188 114 205 minecraft:air replace #minecraft:logs
+fill 184 98 201 188 114 205 minecraft:air replace #minecraft:leaves
+fill 185 88 202 187 104 204 minecraft:stone_bricks
+fill 185 105 202 187 105 204 minecraft:deepslate_tile_slab
+fill 184 98 202 188 114 206 minecraft:air replace #minecraft:logs
+fill 184 98 202 188 114 206 minecraft:air replace #minecraft:leaves
+fill 185 88 203 187 104 205 minecraft:stone_bricks
+fill 185 105 203 187 105 205 minecraft:deepslate_tile_slab
+fill 183 98 202 187 114 206 minecraft:air replace #minecraft:logs
+fill 183 98 202 187 114 206 minecraft:air replace #minecraft:leaves
+fill 184 88 203 186 104 205 minecraft:stone_bricks
+fill 184 105 203 186 105 205 minecraft:deepslate_tile_slab
+setblock 185 105 204 minecraft:stone_brick_wall
+fill 183 98 203 187 114 207 minecraft:air replace #minecraft:logs
+fill 183 98 203 187 114 207 minecraft:air replace #minecraft:leaves
+fill 184 88 204 186 104 206 minecraft:stone_bricks
+fill 184 105 204 186 105 206 minecraft:deepslate_tile_slab
+fill 183 98 204 187 114 208 minecraft:air replace #minecraft:logs
+fill 183 98 204 187 114 208 minecraft:air replace #minecraft:leaves
+fill 184 88 205 186 104 207 minecraft:stone_bricks
+fill 184 105 205 186 105 207 minecraft:deepslate_tile_slab
+fill 183 98 205 187 114 209 minecraft:air replace #minecraft:logs
+fill 183 98 205 187 114 209 minecraft:air replace #minecraft:leaves
+fill 184 88 206 186 104 208 minecraft:stone_bricks
+fill 184 105 206 186 105 208 minecraft:deepslate_tile_slab
+fill 182 98 205 186 114 209 minecraft:air replace #minecraft:logs
+fill 182 98 205 186 114 209 minecraft:air replace #minecraft:leaves
+fill 183 88 206 185 104 208 minecraft:stone_bricks
+fill 183 105 206 185 105 208 minecraft:deepslate_tile_slab
+fill 182 98 206 186 114 210 minecraft:air replace #minecraft:logs
+fill 182 98 206 186 114 210 minecraft:air replace #minecraft:leaves
+fill 183 88 207 185 104 209 minecraft:stone_bricks
+fill 183 105 207 185 105 209 minecraft:deepslate_tile_slab
+fill 182 98 207 186 114 211 minecraft:air replace #minecraft:logs
+fill 182 98 207 186 114 211 minecraft:air replace #minecraft:leaves
+fill 183 88 208 185 104 210 minecraft:stone_bricks
+fill 183 105 208 185 105 210 minecraft:deepslate_tile_slab
+setblock 184 105 209 minecraft:stone_brick_wall
+fill 181 98 208 185 114 212 minecraft:air replace #minecraft:logs
+fill 181 98 208 185 114 212 minecraft:air replace #minecraft:leaves
+fill 182 88 209 184 104 211 minecraft:stone_bricks
+fill 182 105 209 184 105 211 minecraft:deepslate_tile_slab
+fill 181 98 209 185 114 213 minecraft:air replace #minecraft:logs
+fill 181 98 209 185 114 213 minecraft:air replace #minecraft:leaves
+fill 182 88 210 184 104 212 minecraft:stone_bricks
+fill 182 105 210 184 105 212 minecraft:deepslate_tile_slab
+fill 181 98 209 185 114 213 minecraft:air replace #minecraft:logs
+fill 181 98 209 185 114 213 minecraft:air replace #minecraft:leaves
+fill 182 88 210 184 104 212 minecraft:stone_bricks
+fill 182 105 210 184 105 212 minecraft:deepslate_tile_slab
+fill 180 98 210 184 114 214 minecraft:air replace #minecraft:logs
+fill 180 98 210 184 114 214 minecraft:air replace #minecraft:leaves
+fill 181 88 211 183 104 213 minecraft:stone_bricks
+fill 181 105 211 183 105 213 minecraft:deepslate_tile_slab
+fill 180 98 211 184 114 215 minecraft:air replace #minecraft:logs
+fill 180 98 211 184 114 215 minecraft:air replace #minecraft:leaves
+fill 181 88 212 183 104 214 minecraft:stone_bricks
+fill 181 105 212 183 105 214 minecraft:deepslate_tile_slab
+fill 180 98 212 184 114 216 minecraft:air replace #minecraft:logs
+fill 180 98 212 184 114 216 minecraft:air replace #minecraft:leaves
+fill 181 88 213 183 104 215 minecraft:stone_bricks
+fill 181 105 213 183 105 215 minecraft:deepslate_tile_slab
+setblock 182 105 214 minecraft:stone_brick_wall
+setblock 182 106 214 minecraft:lantern
+fill 179 98 212 183 114 216 minecraft:air replace #minecraft:logs
+fill 179 98 212 183 114 216 minecraft:air replace #minecraft:leaves
+fill 180 88 213 182 104 215 minecraft:stone_bricks
+fill 180 105 213 182 105 215 minecraft:deepslate_tile_slab
+fill 179 98 213 183 114 217 minecraft:air replace #minecraft:logs
+fill 179 98 213 183 114 217 minecraft:air replace #minecraft:leaves
+fill 180 88 214 182 104 216 minecraft:stone_bricks
+fill 180 105 214 182 105 216 minecraft:deepslate_tile_slab
+fill 179 98 214 183 114 218 minecraft:air replace #minecraft:logs
+fill 179 98 214 183 114 218 minecraft:air replace #minecraft:leaves
+fill 180 88 215 182 104 217 minecraft:stone_bricks
+fill 180 105 215 182 105 217 minecraft:deepslate_tile_slab
+fill 178 98 215 182 114 219 minecraft:air replace #minecraft:logs
+fill 178 98 215 182 114 219 minecraft:air replace #minecraft:leaves
+fill 179 88 216 181 104 218 minecraft:stone_bricks
+fill 179 105 216 181 105 218 minecraft:deepslate_tile_slab
+fill 178 98 215 182 114 219 minecraft:air replace #minecraft:logs
+fill 178 98 215 182 114 219 minecraft:air replace #minecraft:leaves
+fill 179 88 216 181 104 218 minecraft:stone_bricks
+fill 179 105 216 181 105 218 minecraft:deepslate_tile_slab
+fill 178 98 216 182 114 220 minecraft:air replace #minecraft:logs
+fill 178 98 216 182 114 220 minecraft:air replace #minecraft:leaves
+fill 179 88 217 181 104 219 minecraft:stone_bricks
+fill 179 105 217 181 105 219 minecraft:deepslate_tile_slab
+setblock 180 105 218 minecraft:stone_brick_wall
+fill 177 98 217 181 114 221 minecraft:air replace #minecraft:logs
+fill 177 98 217 181 114 221 minecraft:air replace #minecraft:leaves
+fill 178 88 218 180 104 220 minecraft:stone_bricks
+fill 178 105 218 180 105 220 minecraft:deepslate_tile_slab
+fill 177 98 218 181 114 222 minecraft:air replace #minecraft:logs
+fill 177 98 218 181 114 222 minecraft:air replace #minecraft:leaves
+fill 178 88 219 180 104 221 minecraft:stone_bricks
+fill 178 105 219 180 105 221 minecraft:deepslate_tile_slab
+fill 176 98 218 180 114 222 minecraft:air replace #minecraft:logs
+fill 176 98 218 180 114 222 minecraft:air replace #minecraft:leaves
+fill 177 88 219 179 104 221 minecraft:stone_bricks
+fill 177 105 219 179 105 221 minecraft:deepslate_tile_slab
+fill 176 98 219 180 114 223 minecraft:air replace #minecraft:logs
+fill 176 98 219 180 114 223 minecraft:air replace #minecraft:leaves
+fill 177 88 220 179 104 222 minecraft:stone_bricks
+fill 177 105 220 179 105 222 minecraft:deepslate_tile_slab
+fill 176 98 220 180 114 224 minecraft:air replace #minecraft:logs
+fill 176 98 220 180 114 224 minecraft:air replace #minecraft:leaves
+fill 177 88 221 179 104 223 minecraft:stone_bricks
+fill 177 105 221 179 105 223 minecraft:deepslate_tile_slab
+fill 175 98 220 179 114 224 minecraft:air replace #minecraft:logs
+fill 175 98 220 179 114 224 minecraft:air replace #minecraft:leaves
+fill 176 88 221 178 104 223 minecraft:stone_bricks
+fill 176 105 221 178 105 223 minecraft:deepslate_tile_slab
+setblock 177 105 222 minecraft:stone_brick_wall
+fill 175 98 221 179 114 225 minecraft:air replace #minecraft:logs
+fill 175 98 221 179 114 225 minecraft:air replace #minecraft:leaves
+fill 176 88 222 178 104 224 minecraft:stone_bricks
+fill 176 105 222 178 105 224 minecraft:deepslate_tile_slab
+fill 174 98 222 178 114 226 minecraft:air replace #minecraft:logs
+fill 174 98 222 178 114 226 minecraft:air replace #minecraft:leaves
+fill 175 88 223 177 104 225 minecraft:stone_bricks
+fill 175 105 223 177 105 225 minecraft:deepslate_tile_slab
+fill 174 98 223 178 114 227 minecraft:air replace #minecraft:logs
+fill 174 98 223 178 114 227 minecraft:air replace #minecraft:leaves
+fill 175 88 224 177 104 226 minecraft:stone_bricks
+fill 175 105 224 177 105 226 minecraft:deepslate_tile_slab
+fill 174 98 223 178 114 227 minecraft:air replace #minecraft:logs
+fill 174 98 223 178 114 227 minecraft:air replace #minecraft:leaves
+fill 175 88 224 177 104 226 minecraft:stone_bricks
+fill 175 105 224 177 105 226 minecraft:deepslate_tile_slab
+fill 173 98 224 177 114 228 minecraft:air replace #minecraft:logs
+fill 173 98 224 177 114 228 minecraft:air replace #minecraft:leaves
+fill 174 88 225 176 104 227 minecraft:stone_bricks
+fill 174 105 225 176 105 227 minecraft:deepslate_tile_slab
+fill 173 98 225 177 114 229 minecraft:air replace #minecraft:logs
+fill 173 98 225 177 114 229 minecraft:air replace #minecraft:leaves
+fill 174 88 226 176 104 228 minecraft:stone_bricks
+fill 174 105 226 176 105 228 minecraft:deepslate_tile_slab
+setblock 175 105 227 minecraft:stone_brick_wall
+fill 172 98 225 176 114 229 minecraft:air replace #minecraft:logs
+fill 172 98 225 176 114 229 minecraft:air replace #minecraft:leaves
+fill 173 88 226 175 104 228 minecraft:stone_bricks
+fill 173 105 226 175 105 228 minecraft:deepslate_tile_slab
+fill 172 98 226 176 114 230 minecraft:air replace #minecraft:logs
+fill 172 98 226 176 114 230 minecraft:air replace #minecraft:leaves
+fill 173 88 227 175 104 229 minecraft:stone_bricks
+fill 173 105 227 175 105 229 minecraft:deepslate_tile_slab
+fill 171 98 227 175 114 231 minecraft:air replace #minecraft:logs
+fill 171 98 227 175 114 231 minecraft:air replace #minecraft:leaves
+fill 172 88 228 174 104 230 minecraft:stone_bricks
+fill 172 105 228 174 105 230 minecraft:deepslate_tile_slab
+fill 171 98 227 175 114 231 minecraft:air replace #minecraft:logs
+fill 171 98 227 175 114 231 minecraft:air replace #minecraft:leaves
+fill 172 88 228 174 104 230 minecraft:stone_bricks
+fill 172 105 228 174 105 230 minecraft:deepslate_tile_slab
+fill 170 98 228 174 114 232 minecraft:air replace #minecraft:logs
+fill 170 98 228 174 114 232 minecraft:air replace #minecraft:leaves
+fill 171 88 229 173 104 231 minecraft:stone_bricks
+fill 171 105 229 173 105 231 minecraft:deepslate_tile_slab
+fill 170 98 229 174 114 233 minecraft:air replace #minecraft:logs
+fill 170 98 229 174 114 233 minecraft:air replace #minecraft:leaves
+fill 171 88 230 173 104 232 minecraft:stone_bricks
+fill 171 105 230 173 105 232 minecraft:deepslate_tile_slab
+setblock 172 105 231 minecraft:stone_brick_wall
+setblock 172 106 231 minecraft:lantern
+fill 169 98 230 173 114 234 minecraft:air replace #minecraft:logs
+fill 169 98 230 173 114 234 minecraft:air replace #minecraft:leaves
+fill 170 88 231 172 104 233 minecraft:stone_bricks
+fill 170 105 231 172 105 233 minecraft:deepslate_tile_slab
+fill 169 98 230 173 114 234 minecraft:air replace #minecraft:logs
+fill 169 98 230 173 114 234 minecraft:air replace #minecraft:leaves
+fill 170 88 231 172 104 233 minecraft:stone_bricks
+fill 170 105 231 172 105 233 minecraft:deepslate_tile_slab
+fill 168 98 231 172 114 235 minecraft:air replace #minecraft:logs
+fill 168 98 231 172 114 235 minecraft:air replace #minecraft:leaves
+fill 169 88 232 171 104 234 minecraft:stone_bricks
+fill 169 105 232 171 105 234 minecraft:deepslate_tile_slab
+fill 168 98 231 172 114 235 minecraft:air replace #minecraft:logs
+fill 168 98 231 172 114 235 minecraft:air replace #minecraft:leaves
+fill 169 88 232 171 104 234 minecraft:stone_bricks
+fill 169 105 232 171 105 234 minecraft:deepslate_tile_slab
+fill 167 98 232 171 114 236 minecraft:air replace #minecraft:logs
+fill 167 98 232 171 114 236 minecraft:air replace #minecraft:leaves
+fill 168 88 233 170 104 235 minecraft:stone_bricks
+fill 168 105 233 170 105 235 minecraft:deepslate_tile_slab
+fill 167 98 233 171 114 237 minecraft:air replace #minecraft:logs
+fill 167 98 233 171 114 237 minecraft:air replace #minecraft:leaves
+fill 168 88 234 170 104 236 minecraft:stone_bricks
+fill 168 105 234 170 105 236 minecraft:deepslate_tile_slab
+setblock 169 105 235 minecraft:stone_brick_wall
+fill 166 98 233 170 114 237 minecraft:air replace #minecraft:logs
+fill 166 98 233 170 114 237 minecraft:air replace #minecraft:leaves
+fill 167 88 234 169 104 236 minecraft:stone_bricks
+fill 167 105 234 169 105 236 minecraft:deepslate_tile_slab
+fill 166 98 234 170 114 238 minecraft:air replace #minecraft:logs
+fill 166 98 234 170 114 238 minecraft:air replace #minecraft:leaves
+fill 167 88 235 169 104 237 minecraft:stone_bricks
+fill 167 105 235 169 105 237 minecraft:deepslate_tile_slab
+fill 165 98 235 169 114 239 minecraft:air replace #minecraft:logs
+fill 165 98 235 169 114 239 minecraft:air replace #minecraft:leaves
+fill 166 88 236 168 104 238 minecraft:stone_bricks
+fill 166 105 236 168 105 238 minecraft:deepslate_tile_slab
+fill 165 98 235 169 114 239 minecraft:air replace #minecraft:logs
+fill 165 98 235 169 114 239 minecraft:air replace #minecraft:leaves
+fill 166 88 236 168 104 238 minecraft:stone_bricks
+fill 166 105 236 168 105 238 minecraft:deepslate_tile_slab
+fill 164 98 236 168 114 240 minecraft:air replace #minecraft:logs
+fill 164 98 236 168 114 240 minecraft:air replace #minecraft:leaves
+fill 165 88 237 167 104 239 minecraft:stone_bricks
+fill 165 105 237 167 105 239 minecraft:deepslate_tile_slab
+fill 164 98 237 168 114 241 minecraft:air replace #minecraft:logs
+fill 164 98 237 168 114 241 minecraft:air replace #minecraft:leaves
+fill 165 88 238 167 104 240 minecraft:stone_bricks
+fill 165 105 238 167 105 240 minecraft:deepslate_tile_slab
+setblock 166 105 239 minecraft:stone_brick_wall
+fill 163 98 237 167 114 241 minecraft:air replace #minecraft:logs
+fill 163 98 237 167 114 241 minecraft:air replace #minecraft:leaves
+fill 164 88 238 166 104 240 minecraft:stone_bricks
+fill 164 105 238 166 105 240 minecraft:deepslate_tile_slab
+fill 162 98 238 166 114 242 minecraft:air replace #minecraft:logs
+fill 162 98 238 166 114 242 minecraft:air replace #minecraft:leaves
+fill 163 88 239 165 104 241 minecraft:stone_bricks
+fill 163 105 239 165 105 241 minecraft:deepslate_tile_slab
+fill 162 98 238 166 114 242 minecraft:air replace #minecraft:logs
+fill 162 98 238 166 114 242 minecraft:air replace #minecraft:leaves
+fill 163 88 239 165 104 241 minecraft:stone_bricks
+fill 163 105 239 165 105 241 minecraft:deepslate_tile_slab
+fill 161 98 239 165 114 243 minecraft:air replace #minecraft:logs
+fill 161 98 239 165 114 243 minecraft:air replace #minecraft:leaves
+fill 162 88 240 164 104 242 minecraft:stone_bricks
+fill 162 105 240 164 105 242 minecraft:deepslate_tile_slab
+fill 161 98 240 165 114 244 minecraft:air replace #minecraft:logs
+fill 161 98 240 165 114 244 minecraft:air replace #minecraft:leaves
+fill 162 88 241 164 104 243 minecraft:stone_bricks
+fill 162 105 241 164 105 243 minecraft:deepslate_tile_slab
+fill 160 98 240 164 114 244 minecraft:air replace #minecraft:logs
+fill 160 98 240 164 114 244 minecraft:air replace #minecraft:leaves
+fill 161 88 241 163 104 243 minecraft:stone_bricks
+fill 161 105 241 163 105 243 minecraft:deepslate_tile_slab
+setblock 162 105 242 minecraft:stone_brick_wall
+fill 160 98 241 164 114 245 minecraft:air replace #minecraft:logs
+fill 160 98 241 164 114 245 minecraft:air replace #minecraft:leaves
+fill 161 88 242 163 104 244 minecraft:stone_bricks
+fill 161 105 242 163 105 244 minecraft:deepslate_tile_slab
+fill 159 98 241 163 114 245 minecraft:air replace #minecraft:logs
+fill 159 98 241 163 114 245 minecraft:air replace #minecraft:leaves
+fill 160 88 242 162 104 244 minecraft:stone_bricks
+fill 160 105 242 162 105 244 minecraft:deepslate_tile_slab
+fill 158 98 242 162 114 246 minecraft:air replace #minecraft:logs
+fill 158 98 242 162 114 246 minecraft:air replace #minecraft:leaves
+fill 159 88 243 161 104 245 minecraft:stone_bricks
+fill 159 105 243 161 105 245 minecraft:deepslate_tile_slab
+fill 158 98 242 162 114 246 minecraft:air replace #minecraft:logs
+fill 158 98 242 162 114 246 minecraft:air replace #minecraft:leaves
+fill 159 88 243 161 104 245 minecraft:stone_bricks
+fill 159 105 243 161 105 245 minecraft:deepslate_tile_slab
+fill 157 98 243 161 114 247 minecraft:air replace #minecraft:logs
+fill 157 98 243 161 114 247 minecraft:air replace #minecraft:leaves
+fill 158 88 244 160 104 246 minecraft:stone_bricks
+fill 158 105 244 160 105 246 minecraft:deepslate_tile_slab
+fill 157 98 244 161 114 248 minecraft:air replace #minecraft:logs
+fill 157 98 244 161 114 248 minecraft:air replace #minecraft:leaves
+fill 158 88 245 160 104 247 minecraft:stone_bricks
+fill 158 105 245 160 105 247 minecraft:deepslate_tile_slab
+setblock 159 105 246 minecraft:stone_brick_wall
+setblock 159 106 246 minecraft:lantern
+fill 156 98 244 160 114 248 minecraft:air replace #minecraft:logs
+fill 156 98 244 160 114 248 minecraft:air replace #minecraft:leaves
+fill 157 88 245 159 104 247 minecraft:stone_bricks
+fill 157 105 245 159 105 247 minecraft:deepslate_tile_slab
+fill 155 98 245 159 114 249 minecraft:air replace #minecraft:logs
+fill 155 98 245 159 114 249 minecraft:air replace #minecraft:leaves
+fill 156 88 246 158 104 248 minecraft:stone_bricks
+fill 156 105 246 158 105 248 minecraft:deepslate_tile_slab
+fill 155 98 245 159 114 249 minecraft:air replace #minecraft:logs
+fill 155 98 245 159 114 249 minecraft:air replace #minecraft:leaves
+fill 156 88 246 158 104 248 minecraft:stone_bricks
+fill 156 105 246 158 105 248 minecraft:deepslate_tile_slab
+fill 154 98 246 158 114 250 minecraft:air replace #minecraft:logs
+fill 154 98 246 158 114 250 minecraft:air replace #minecraft:leaves
+fill 155 88 247 157 104 249 minecraft:stone_bricks
+fill 155 105 247 157 105 249 minecraft:deepslate_tile_slab
+fill 153 98 246 157 114 250 minecraft:air replace #minecraft:logs
+fill 153 98 246 157 114 250 minecraft:air replace #minecraft:leaves
+fill 154 88 247 156 104 249 minecraft:stone_bricks
+fill 154 105 247 156 105 249 minecraft:deepslate_tile_slab
+fill 153 98 247 157 114 251 minecraft:air replace #minecraft:logs
+fill 153 98 247 157 114 251 minecraft:air replace #minecraft:leaves
+fill 154 88 248 156 104 250 minecraft:stone_bricks
+fill 154 105 248 156 105 250 minecraft:deepslate_tile_slab
+setblock 155 105 249 minecraft:stone_brick_wall
+fill 152 98 247 156 114 251 minecraft:air replace #minecraft:logs
+fill 152 98 247 156 114 251 minecraft:air replace #minecraft:leaves
+fill 153 88 248 155 104 250 minecraft:stone_bricks
+fill 153 105 248 155 105 250 minecraft:deepslate_tile_slab
+fill 151 98 248 155 114 252 minecraft:air replace #minecraft:logs
+fill 151 98 248 155 114 252 minecraft:air replace #minecraft:leaves
+fill 152 88 249 154 104 251 minecraft:stone_bricks
+fill 152 105 249 154 105 251 minecraft:deepslate_tile_slab
+fill 151 98 248 155 114 252 minecraft:air replace #minecraft:logs
+fill 151 98 248 155 114 252 minecraft:air replace #minecraft:leaves
+fill 152 88 249 154 104 251 minecraft:stone_bricks
+fill 152 105 249 154 105 251 minecraft:deepslate_tile_slab
+fill 150 98 249 154 114 253 minecraft:air replace #minecraft:logs
+fill 150 98 249 154 114 253 minecraft:air replace #minecraft:leaves
+fill 151 88 250 153 104 252 minecraft:stone_bricks
+fill 151 105 250 153 105 252 minecraft:deepslate_tile_slab
+fill 150 98 249 154 114 253 minecraft:air replace #minecraft:logs
+fill 150 98 249 154 114 253 minecraft:air replace #minecraft:leaves
+fill 151 88 250 153 104 252 minecraft:stone_bricks
+fill 151 105 250 153 105 252 minecraft:deepslate_tile_slab
+fill 149 98 250 153 114 254 minecraft:air replace #minecraft:logs
+fill 149 98 250 153 114 254 minecraft:air replace #minecraft:leaves
+fill 150 88 251 152 104 253 minecraft:stone_bricks
+fill 150 105 251 152 105 253 minecraft:deepslate_tile_slab
+setblock 151 105 252 minecraft:stone_brick_wall
+fill 148 98 250 152 114 254 minecraft:air replace #minecraft:logs
+fill 148 98 250 152 114 254 minecraft:air replace #minecraft:leaves
+fill 149 88 251 151 104 253 minecraft:stone_bricks
+fill 149 105 251 151 105 253 minecraft:deepslate_tile_slab
+fill 147 98 251 151 114 255 minecraft:air replace #minecraft:logs
+fill 147 98 251 151 114 255 minecraft:air replace #minecraft:leaves
+fill 148 88 252 150 104 254 minecraft:stone_bricks
+fill 148 105 252 150 105 254 minecraft:deepslate_tile_slab
+fill 147 98 251 151 114 255 minecraft:air replace #minecraft:logs
+fill 147 98 251 151 114 255 minecraft:air replace #minecraft:leaves
+fill 148 88 252 150 104 254 minecraft:stone_bricks
+fill 148 105 252 150 105 254 minecraft:deepslate_tile_slab
+fill 146 98 252 150 114 256 minecraft:air replace #minecraft:logs
+fill 146 98 252 150 114 256 minecraft:air replace #minecraft:leaves
+fill 147 88 253 149 104 255 minecraft:stone_bricks
+fill 147 105 253 149 105 255 minecraft:deepslate_tile_slab
+fill 145 98 252 149 114 256 minecraft:air replace #minecraft:logs
+fill 145 98 252 149 114 256 minecraft:air replace #minecraft:leaves
+fill 146 88 253 148 104 255 minecraft:stone_bricks
+fill 146 105 253 148 105 255 minecraft:deepslate_tile_slab
+fill 145 98 253 149 114 257 minecraft:air replace #minecraft:logs
+fill 145 98 253 149 114 257 minecraft:air replace #minecraft:leaves
+fill 146 88 254 148 104 256 minecraft:stone_bricks
+fill 146 105 254 148 105 256 minecraft:deepslate_tile_slab
+setblock 147 105 255 minecraft:stone_brick_wall
+fill 144 98 253 148 114 257 minecraft:air replace #minecraft:logs
+fill 144 98 253 148 114 257 minecraft:air replace #minecraft:leaves
+fill 145 88 254 147 104 256 minecraft:stone_bricks
+fill 145 105 254 147 105 256 minecraft:deepslate_tile_slab
+fill 143 98 254 147 114 258 minecraft:air replace #minecraft:logs
+fill 143 98 254 147 114 258 minecraft:air replace #minecraft:leaves
+fill 144 88 255 146 104 257 minecraft:stone_bricks
+fill 144 105 255 146 105 257 minecraft:deepslate_tile_slab
+fill 143 98 254 147 114 258 minecraft:air replace #minecraft:logs
+fill 143 98 254 147 114 258 minecraft:air replace #minecraft:leaves
+fill 144 88 255 146 104 257 minecraft:stone_bricks
+fill 144 105 255 146 105 257 minecraft:deepslate_tile_slab
+fill 142 98 254 146 114 258 minecraft:air replace #minecraft:logs
+fill 142 98 254 146 114 258 minecraft:air replace #minecraft:leaves
+fill 143 88 255 145 104 257 minecraft:stone_bricks
+fill 143 105 255 145 105 257 minecraft:deepslate_tile_slab
+fill 141 98 255 145 114 259 minecraft:air replace #minecraft:logs
+fill 141 98 255 145 114 259 minecraft:air replace #minecraft:leaves
+fill 142 88 256 144 104 258 minecraft:stone_bricks
+fill 142 105 256 144 105 258 minecraft:deepslate_tile_slab
+fill 141 98 255 145 114 259 minecraft:air replace #minecraft:logs
+fill 141 98 255 145 114 259 minecraft:air replace #minecraft:leaves
+fill 142 88 256 144 104 258 minecraft:stone_bricks
+fill 142 105 256 144 105 258 minecraft:deepslate_tile_slab
+setblock 143 105 257 minecraft:stone_brick_wall
+setblock 143 106 257 minecraft:lantern
+fill 140 98 256 144 114 260 minecraft:air replace #minecraft:logs
+fill 140 98 256 144 114 260 minecraft:air replace #minecraft:leaves
+fill 141 88 257 143 104 259 minecraft:stone_bricks
+fill 141 105 257 143 105 259 minecraft:deepslate_tile_slab
+fill 139 98 256 143 114 260 minecraft:air replace #minecraft:logs
+fill 139 98 256 143 114 260 minecraft:air replace #minecraft:leaves
+fill 140 88 257 142 104 259 minecraft:stone_bricks
+fill 140 105 257 142 105 259 minecraft:deepslate_tile_slab
+fill 138 98 256 142 114 260 minecraft:air replace #minecraft:logs
+fill 138 98 256 142 114 260 minecraft:air replace #minecraft:leaves
+fill 139 88 257 141 104 259 minecraft:stone_bricks
+fill 139 105 257 141 105 259 minecraft:deepslate_tile_slab
+fill 138 98 257 142 114 261 minecraft:air replace #minecraft:logs
+fill 138 98 257 142 114 261 minecraft:air replace #minecraft:leaves
+fill 139 88 258 141 104 260 minecraft:stone_bricks
+fill 139 105 258 141 105 260 minecraft:deepslate_tile_slab
+fill 137 98 257 141 114 261 minecraft:air replace #minecraft:logs
+fill 137 98 257 141 114 261 minecraft:air replace #minecraft:leaves
+fill 138 88 258 140 104 260 minecraft:stone_bricks
+fill 138 105 258 140 105 260 minecraft:deepslate_tile_slab
+fill 136 98 258 140 114 262 minecraft:air replace #minecraft:logs
+fill 136 98 258 140 114 262 minecraft:air replace #minecraft:leaves
+fill 137 88 259 139 104 261 minecraft:stone_bricks
+fill 137 105 259 139 105 261 minecraft:deepslate_tile_slab
+setblock 138 105 260 minecraft:stone_brick_wall
+fill 135 98 258 139 114 262 minecraft:air replace #minecraft:logs
+fill 135 98 258 139 114 262 minecraft:air replace #minecraft:leaves
+fill 136 88 259 138 104 261 minecraft:stone_bricks
+fill 136 105 259 138 105 261 minecraft:deepslate_tile_slab
+fill 135 98 258 139 114 262 minecraft:air replace #minecraft:logs
+fill 135 98 258 139 114 262 minecraft:air replace #minecraft:leaves
+fill 136 88 259 138 104 261 minecraft:stone_bricks
+fill 136 105 259 138 105 261 minecraft:deepslate_tile_slab
+fill 134 98 259 138 114 263 minecraft:air replace #minecraft:logs
+fill 134 98 259 138 114 263 minecraft:air replace #minecraft:leaves
+fill 135 88 260 137 104 262 minecraft:stone_bricks
+fill 135 105 260 137 105 262 minecraft:deepslate_tile_slab
+fill 133 98 259 137 114 263 minecraft:air replace #minecraft:logs
+fill 133 98 259 137 114 263 minecraft:air replace #minecraft:leaves
+fill 134 88 260 136 104 262 minecraft:stone_bricks
+fill 134 105 260 136 105 262 minecraft:deepslate_tile_slab
+fill 132 98 259 136 114 263 minecraft:air replace #minecraft:logs
+fill 132 98 259 136 114 263 minecraft:air replace #minecraft:leaves
+fill 133 88 260 135 104 262 minecraft:stone_bricks
+fill 133 105 260 135 105 262 minecraft:deepslate_tile_slab
+fill 132 98 260 136 114 264 minecraft:air replace #minecraft:logs
+fill 132 98 260 136 114 264 minecraft:air replace #minecraft:leaves
+fill 133 88 261 135 104 263 minecraft:stone_bricks
+fill 133 105 261 135 105 263 minecraft:deepslate_tile_slab
+setblock 134 105 262 minecraft:stone_brick_wall
+fill 131 98 260 135 114 264 minecraft:air replace #minecraft:logs
+fill 131 98 260 135 114 264 minecraft:air replace #minecraft:leaves
+fill 132 88 261 134 104 263 minecraft:stone_bricks
+fill 132 105 261 134 105 263 minecraft:deepslate_tile_slab
+fill 130 98 260 134 114 264 minecraft:air replace #minecraft:logs
+fill 130 98 260 134 114 264 minecraft:air replace #minecraft:leaves
+fill 131 88 261 133 104 263 minecraft:stone_bricks
+fill 131 105 261 133 105 263 minecraft:deepslate_tile_slab
+fill 129 98 261 133 114 265 minecraft:air replace #minecraft:logs
+fill 129 98 261 133 114 265 minecraft:air replace #minecraft:leaves
+fill 130 88 262 132 104 264 minecraft:stone_bricks
+fill 130 105 262 132 105 264 minecraft:deepslate_tile_slab
+fill 129 98 261 133 114 265 minecraft:air replace #minecraft:logs
+fill 129 98 261 133 114 265 minecraft:air replace #minecraft:leaves
+fill 130 88 262 132 104 264 minecraft:stone_bricks
+fill 130 105 262 132 105 264 minecraft:deepslate_tile_slab
+fill 128 98 261 132 114 265 minecraft:air replace #minecraft:logs
+fill 128 98 261 132 114 265 minecraft:air replace #minecraft:leaves
+fill 129 88 262 131 104 264 minecraft:stone_bricks
+fill 129 105 262 131 105 264 minecraft:deepslate_tile_slab
+fill 127 98 262 131 114 266 minecraft:air replace #minecraft:logs
+fill 127 98 262 131 114 266 minecraft:air replace #minecraft:leaves
+fill 128 88 263 130 104 265 minecraft:stone_bricks
+fill 128 105 263 130 105 265 minecraft:deepslate_tile_slab
+setblock 129 105 264 minecraft:stone_brick_wall
+fill 126 98 262 130 114 266 minecraft:air replace #minecraft:logs
+fill 126 98 262 130 114 266 minecraft:air replace #minecraft:leaves
+fill 127 88 263 129 104 265 minecraft:stone_bricks
+fill 127 105 263 129 105 265 minecraft:deepslate_tile_slab
+fill 125 98 262 129 114 266 minecraft:air replace #minecraft:logs
+fill 125 98 262 129 114 266 minecraft:air replace #minecraft:leaves
+fill 126 88 263 128 104 265 minecraft:stone_bricks
+fill 126 105 263 128 105 265 minecraft:deepslate_tile_slab
+fill 125 98 263 129 114 267 minecraft:air replace #minecraft:logs
+fill 125 98 263 129 114 267 minecraft:air replace #minecraft:leaves
+fill 126 88 264 128 104 266 minecraft:stone_bricks
+fill 126 105 264 128 105 266 minecraft:deepslate_tile_slab
+fill 124 98 263 128 114 267 minecraft:air replace #minecraft:logs
+fill 124 98 263 128 114 267 minecraft:air replace #minecraft:leaves
+fill 125 88 264 127 104 266 minecraft:stone_bricks
+fill 125 105 264 127 105 266 minecraft:deepslate_tile_slab
+fill 123 98 263 127 114 267 minecraft:air replace #minecraft:logs
+fill 123 98 263 127 114 267 minecraft:air replace #minecraft:leaves
+fill 124 88 264 126 104 266 minecraft:stone_bricks
+fill 124 105 264 126 105 266 minecraft:deepslate_tile_slab
+fill 122 98 263 126 114 267 minecraft:air replace #minecraft:logs
+fill 122 98 263 126 114 267 minecraft:air replace #minecraft:leaves
+fill 123 88 264 125 104 266 minecraft:stone_bricks
+fill 123 105 264 125 105 266 minecraft:deepslate_tile_slab
+setblock 124 105 265 minecraft:stone_brick_wall
+setblock 124 106 265 minecraft:lantern
+fill 122 98 264 126 114 268 minecraft:air replace #minecraft:logs
+fill 122 98 264 126 114 268 minecraft:air replace #minecraft:leaves
+fill 123 88 265 125 104 267 minecraft:stone_bricks
+fill 123 105 265 125 105 267 minecraft:deepslate_tile_slab
+fill 121 98 264 125 114 268 minecraft:air replace #minecraft:logs
+fill 121 98 264 125 114 268 minecraft:air replace #minecraft:leaves
+fill 122 88 265 124 104 267 minecraft:stone_bricks
+fill 122 105 265 124 105 267 minecraft:deepslate_tile_slab
+fill 120 98 264 124 114 268 minecraft:air replace #minecraft:logs
+fill 120 98 264 124 114 268 minecraft:air replace #minecraft:leaves
+fill 121 88 265 123 104 267 minecraft:stone_bricks
+fill 121 105 265 123 105 267 minecraft:deepslate_tile_slab
+fill 119 98 264 123 114 268 minecraft:air replace #minecraft:logs
+fill 119 98 264 123 114 268 minecraft:air replace #minecraft:leaves
+fill 120 88 265 122 104 267 minecraft:stone_bricks
+fill 120 105 265 122 105 267 minecraft:deepslate_tile_slab
+fill 118 97 265 122 113 269 minecraft:air replace #minecraft:logs
+fill 118 97 265 122 113 269 minecraft:air replace #minecraft:leaves
+fill 119 87 266 121 103 268 minecraft:stone_bricks
+fill 119 104 266 121 104 268 minecraft:deepslate_tile_slab
+fill 118 97 265 122 113 269 minecraft:air replace #minecraft:logs
+fill 118 97 265 122 113 269 minecraft:air replace #minecraft:leaves
+fill 119 87 266 121 103 268 minecraft:stone_bricks
+fill 119 104 266 121 104 268 minecraft:deepslate_tile_slab
+setblock 120 104 267 minecraft:stone_brick_wall
+fill 117 97 265 121 113 269 minecraft:air replace #minecraft:logs
+fill 117 97 265 121 113 269 minecraft:air replace #minecraft:leaves
+fill 118 87 266 120 103 268 minecraft:stone_bricks
+fill 118 104 266 120 104 268 minecraft:deepslate_tile_slab
+fill 116 96 265 120 112 269 minecraft:air replace #minecraft:logs
+fill 116 96 265 120 112 269 minecraft:air replace #minecraft:leaves
+fill 117 86 266 119 102 268 minecraft:stone_bricks
+fill 117 103 266 119 103 268 minecraft:deepslate_tile_slab
+fill 115 96 265 119 112 269 minecraft:air replace #minecraft:logs
+fill 115 96 265 119 112 269 minecraft:air replace #minecraft:leaves
+fill 116 86 266 118 102 268 minecraft:stone_bricks
+fill 116 103 266 118 103 268 minecraft:deepslate_tile_slab
+fill 114 96 266 118 112 270 minecraft:air replace #minecraft:logs
+fill 114 96 266 118 112 270 minecraft:air replace #minecraft:leaves
+fill 115 86 267 117 102 269 minecraft:stone_bricks
+fill 115 103 267 117 103 269 minecraft:deepslate_tile_slab
+fill 114 95 266 118 111 270 minecraft:air replace #minecraft:logs
+fill 114 95 266 118 111 270 minecraft:air replace #minecraft:leaves
+fill 115 85 267 117 101 269 minecraft:stone_bricks
+fill 115 102 267 117 102 269 minecraft:deepslate_tile_slab
+fill 113 94 266 117 110 270 minecraft:air replace #minecraft:logs
+fill 113 94 266 117 110 270 minecraft:air replace #minecraft:leaves
+fill 114 84 267 116 100 269 minecraft:stone_bricks
+fill 114 101 267 116 101 269 minecraft:deepslate_tile_slab
+setblock 115 101 268 minecraft:stone_brick_wall
+fill 112 94 266 116 110 270 minecraft:air replace #minecraft:logs
+fill 112 94 266 116 110 270 minecraft:air replace #minecraft:leaves
+fill 113 84 267 115 100 269 minecraft:stone_bricks
+fill 113 101 267 115 101 269 minecraft:deepslate_tile_slab
+fill 111 94 266 115 110 270 minecraft:air replace #minecraft:logs
+fill 111 94 266 115 110 270 minecraft:air replace #minecraft:leaves
+fill 112 84 267 114 100 269 minecraft:stone_bricks
+fill 112 101 267 114 101 269 minecraft:deepslate_tile_slab
+fill 110 93 266 114 109 270 minecraft:air replace #minecraft:logs
+fill 110 93 266 114 109 270 minecraft:air replace #minecraft:leaves
+fill 111 83 267 113 99 269 minecraft:stone_bricks
+fill 111 100 267 113 100 269 minecraft:deepslate_tile_slab
+fill 109 92 267 113 108 271 minecraft:air replace #minecraft:logs
+fill 109 92 267 113 108 271 minecraft:air replace #minecraft:leaves
+fill 110 82 268 112 98 270 minecraft:stone_bricks
+fill 110 99 268 112 99 270 minecraft:deepslate_tile_slab
+fill 109 92 267 113 108 271 minecraft:air replace #minecraft:logs
+fill 109 92 267 113 108 271 minecraft:air replace #minecraft:leaves
+fill 110 82 268 112 98 270 minecraft:stone_bricks
+fill 110 99 268 112 99 270 minecraft:deepslate_tile_slab
+fill 108 92 267 112 108 271 minecraft:air replace #minecraft:logs
+fill 108 92 267 112 108 271 minecraft:air replace #minecraft:leaves
+fill 109 82 268 111 98 270 minecraft:stone_bricks
+fill 109 99 268 111 99 270 minecraft:deepslate_tile_slab
+setblock 110 99 269 minecraft:stone_brick_wall
+fill 107 91 267 111 107 271 minecraft:air replace #minecraft:logs
+fill 107 91 267 111 107 271 minecraft:air replace #minecraft:leaves
+fill 108 81 268 110 97 270 minecraft:stone_bricks
+fill 108 98 268 110 98 270 minecraft:deepslate_tile_slab
+fill 106 90 267 110 106 271 minecraft:air replace #minecraft:logs
+fill 106 90 267 110 106 271 minecraft:air replace #minecraft:leaves
+fill 107 80 268 109 96 270 minecraft:stone_bricks
+fill 107 97 268 109 97 270 minecraft:deepslate_tile_slab
+fill 105 90 267 109 106 271 minecraft:air replace #minecraft:logs
+fill 105 90 267 109 106 271 minecraft:air replace #minecraft:leaves
+fill 106 80 268 108 96 270 minecraft:stone_bricks
+fill 106 97 268 108 97 270 minecraft:deepslate_tile_slab
+fill 105 90 267 109 106 271 minecraft:air replace #minecraft:logs
+fill 105 90 267 109 106 271 minecraft:air replace #minecraft:leaves
+fill 106 80 268 108 96 270 minecraft:stone_bricks
+fill 106 97 268 108 97 270 minecraft:deepslate_tile_slab
+fill 104 89 267 108 105 271 minecraft:air replace #minecraft:logs
+fill 104 89 267 108 105 271 minecraft:air replace #minecraft:leaves
+fill 105 79 268 107 95 270 minecraft:stone_bricks
+fill 105 96 268 107 96 270 minecraft:deepslate_tile_slab
+fill 103 88 267 107 104 271 minecraft:air replace #minecraft:logs
+fill 103 88 267 107 104 271 minecraft:air replace #minecraft:leaves
+fill 104 78 268 106 94 270 minecraft:stone_bricks
+fill 104 95 268 106 95 270 minecraft:deepslate_tile_slab
+setblock 105 95 269 minecraft:stone_brick_wall
+setblock 105 96 269 minecraft:lantern
+fill 102 88 268 106 104 272 minecraft:air replace #minecraft:logs
+fill 102 88 268 106 104 272 minecraft:air replace #minecraft:leaves
+fill 103 78 269 105 94 271 minecraft:stone_bricks
+fill 103 95 269 105 95 271 minecraft:deepslate_tile_slab
+fill 101 87 268 105 103 272 minecraft:air replace #minecraft:logs
+fill 101 87 268 105 103 272 minecraft:air replace #minecraft:leaves
+fill 102 77 269 104 93 271 minecraft:stone_bricks
+fill 102 94 269 104 94 271 minecraft:deepslate_tile_slab
+fill 100 87 268 104 103 272 minecraft:air replace #minecraft:logs
+fill 100 87 268 104 103 272 minecraft:air replace #minecraft:leaves
+fill 101 77 269 103 93 271 minecraft:stone_bricks
+fill 101 94 269 103 94 271 minecraft:deepslate_tile_slab
 fill 86 76 268 90 92 272 minecraft:air replace #minecraft:logs
 fill 86 76 268 90 92 272 minecraft:air replace #minecraft:leaves
 fill 87 66 269 89 82 271 minecraft:stone_bricks
@@ -1371,12 +1371,12 @@ fill -2 81 180 2 97 184 minecraft:air replace #minecraft:logs
 fill -2 81 180 2 97 184 minecraft:air replace #minecraft:leaves
 fill -1 71 181 1 87 183 minecraft:stone_bricks
 fill -1 88 181 1 88 183 minecraft:deepslate_tile_slab
-fill 175 104 220 179 124 224 minecraft:stone_bricks
-fill 174 125 219 180 125 225 minecraft:deepslate_bricks
-setblock 177 126 222 minecraft:campfire[lit=true]
-fill 141 110 255 145 130 259 minecraft:stone_bricks
-fill 140 131 254 146 131 260 minecraft:deepslate_bricks
-setblock 143 132 257 minecraft:campfire[lit=true]
+fill 175 88 220 179 108 224 minecraft:stone_bricks
+fill 174 109 219 180 109 225 minecraft:deepslate_bricks
+setblock 177 110 222 minecraft:campfire[lit=true]
+fill 141 88 255 145 108 259 minecraft:stone_bricks
+fill 140 109 254 146 109 260 minecraft:deepslate_bricks
+setblock 143 110 257 minecraft:campfire[lit=true]
 fill 98 71 268 102 92 272 minecraft:stone_bricks
 fill 97 93 267 103 93 273 minecraft:deepslate_bricks
 setblock 100 94 270 minecraft:campfire[lit=true]
