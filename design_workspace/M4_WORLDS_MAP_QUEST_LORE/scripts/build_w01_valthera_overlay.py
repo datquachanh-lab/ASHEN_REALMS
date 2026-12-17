@@ -488,7 +488,7 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
         if any(abs(((deg - g + 180) % 360) - 180) <= 4.0 for g in (0, 90, 180, 270)):
             continue
         by = max(smooth_y[i], raw_y[i])
-        top_y = by + 8
+        top_y = by + 15
         tw = w_n if wz <= cz else w_s
         # Clear trees/foliage along wall crown so trees never poke through battlements
         tw.append(f"fill {wx - 2} {by + 2} {wz - 2} {wx + 2} {top_y + 10} {wz + 2} minecraft:air replace #minecraft:logs")
@@ -506,8 +506,8 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
     for k in range(12):
         idx = k * 60
         gx, gz, deg, _ = coords[idx]
-        by = smooth_y[idx]
-        top_y = by + 8
+        by = max(smooth_y[idx], raw_y[idx])
+        top_y = by + 15
         tw = w_n if gz <= cz else w_s
         if deg in (0, 90, 180, 270):
             rad = math.radians(deg)
