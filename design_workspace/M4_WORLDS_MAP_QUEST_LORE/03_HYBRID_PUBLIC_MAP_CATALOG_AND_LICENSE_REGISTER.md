@@ -14,7 +14,8 @@
 
 | Tầng mục tiêu | Tên Map / Nguồn công khai (Free) | Nền tảng | Phiên bản | Trạng thái bản quyền & Ghi chú chỉnh sửa |
 | :--- | :--- | :---: | :---: | :--- |
-| **Hub / W01 Tham khảo** | *[FREE] Medieval Spawn Hub* (by FLORALBUILDS) | PlanetMinecraft | 1.21+ | `REFERENCE_ONLY` — Đã tự xây bản nguyên bản **Dawnwatch Citadel** khớp tọa độ M4 |
+| **W01 — Valthera (ĐÃ TẢI & KIỂM CHỨNG 1.21.4)** | **Fantasy Medieval City (`1.21.4`, 187.3 MB)** (by `Silveran666`, File ID `7375330`) | CurseForge | 1.21.4 | `ALL_RIGHTS_RESERVED` — Đã tải & chạy mượt trên Paper `1.21.4-232` (ảnh F2 trong `preview/w01_public_*.png`). Hợp lệ cho staging/dev nội bộ; cần xin phép tác giả trước khi thương mại công khai. |
+| **Hub / W01 Tham khảo** | *[FREE] Medieval Spawn Hub* (by FLORALBUILDS) | PlanetMinecraft | 1.21+ | `REFERENCE_ONLY` — Trang PMC chặn Cloudflare, dùng CurseForge làm nguồn chính |
 | **W01 Tham khảo** | *Fantasy Medieval Spawn 530×530* (by Criimzy) | PlanetMinecraft | 1.21+ | `REFERENCE_ONLY` — Dùng làm cảm hứng tường thành & bố cục quảng trường |
 | **W01 Tham khảo** | *Spawn Medieval Lobby 1.21+* (by enhuatep) | PlanetMinecraft | 1.21+ | `REFERENCE_ONLY` — Kiểm tra giấy phép nếu muốn mượn schematic nhà dân |
 | **W02 — Sylvaris** | *PlanetMinecraft Elven Forest & Canopy Hub* (`tag/elven`) | PlanetMinecraft | 1.20–1.21 | `PENDING_LICENSE_CHECK` — Cần lọc map ghi rõ Free for Server + Credit, ghép vào nền rừng `world_02` |
