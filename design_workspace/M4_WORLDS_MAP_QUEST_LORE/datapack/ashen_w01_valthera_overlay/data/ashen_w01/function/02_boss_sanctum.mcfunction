@@ -3252,8 +3252,9 @@ setblock 474 67 425 minecraft:lantern
 setblock 486 67 425 minecraft:lantern
 fill 475 73 475 485 73 485 minecraft:gold_block
 fill 477 74 477 483 74 483 minecraft:chiseled_deepslate
-fill 479 75 479 481 75 481 minecraft:gilded_blackstone
-setblock 480 76 480 minecraft:soul_campfire[lit=true]
+fill 479 74 479 481 74 481 minecraft:gold_block
+setblock 480 75 480 minecraft:beacon
+setblock 480 76 480 minecraft:yellow_stained_glass
 fill 476 74 476 476 76 476 minecraft:deepslate_brick_wall
 setblock 476 77 476 minecraft:soul_lantern
 fill 484 74 476 484 76 476 minecraft:deepslate_brick_wall

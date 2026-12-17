@@ -85,25 +85,33 @@ def build_safe_city_wall_and_roads():
     rng = random.Random(101)
     cx, cz, cr = 95, 175, 120
 
-    # Phase 4A (North Half: z <= 175) & 4B (South Half: z > 175), each <= 144 chunks (under 256 forceload cap!)
-    w1_n = ["say [AshenW01] [4A/5] Building Terrain-Hugging Safe City Wall North Half (r=120, No-Spawn / No-PvP)..."]
-    w1_s = ["say [AshenW01] [4B/5] Building Terrain-Hugging Safe City Wall South Half (r=120, No-Spawn / No-PvP)..."]
-    for deg in range(0, 360, 1):
-        if any(abs(((deg - g + 180) % 360) - 180) <= 4 for g in (0, 90, 180, 270)):
+    # Phase 4A (North Half: z <= 175) & 4B (South Half: z > 175)
+    # Clean, continuous, 3-block-thick fortified stone curtain wall at fixed crown y=76
+    # with solid masonry foundation down to y=56 (zero gaps, zero floating roofs, bridges water cleanly!)
+    w1_n = ["say [AshenW01] [4A/5] Building Solid Continuous Safe City Fortress Wall North Half (r=120, No-Spawn / No-PvP)..."]
+    w1_s = ["say [AshenW01] [4B/5] Building Solid Continuous Safe City Fortress Wall South Half (r=120, No-Spawn / No-PvP)..."]
+    wall_top = 76
+    # Step every 0.5 degree (720 points) with 3x3 column stamps => 100% solid, zero gaps!
+    for step in range(720):
+        deg = step * 0.5
+        if any(abs(((deg - g + 180) % 360) - 180) <= 3.5 for g in (0, 90, 180, 270)):
             continue
         rad = math.radians(deg)
         wx = cx + round(cr * math.cos(rad))
         wz = cz + round(cr * math.sin(rad))
         target_w = w1_n if wz <= cz else w1_s
-        pre = f"execute positioned {wx} 160 {wz} positioned over motion_blocking_no_leaves run"
-        target_w.append(f"{pre} fill ~ ~-2 ~ ~ ~6 ~ minecraft:stone_bricks")
-        if deg % 3 == 0:
-            target_w.append(f"{pre} setblock ~ ~7 ~ minecraft:stone_brick_wall")
-        else:
-            target_w.append(f"{pre} setblock ~ ~7 ~ minecraft:deepslate_tile_slab")
-        if deg % 12 == 0:
-            target_w.append(f"{pre} setblock ~ ~8 ~ minecraft:lantern")
+        # Clear any old floating spikes above the wall
+        target_w += fill(wx - 1, wall_top + 2, wz - 1, wx + 1, wall_top + 18, wz + 1, "minecraft:air")
+        # Solid 3-block-thick stone brick fortress wall from seabed/valley (y=56) up to wall_top
+        target_w += fill(wx - 1, 56, wz - 1, wx + 1, wall_top, wz + 1, "minecraft:stone_bricks")
+        # Battlement walkway cap in polished deepslate
+        target_w += fill(wx - 1, wall_top + 1, wz - 1, wx + 1, wall_top + 1, wz + 1, "minecraft:deepslate_tile_slab")
+        if step % 6 == 0:
+            target_w.append(setb(wx, wall_top + 1, wz, "minecraft:stone_brick_wall"))
+        if step % 24 == 0:
+            target_w.append(setb(wx, wall_top + 2, wz, "minecraft:lantern"))
 
+    # 12 Solid Grounded Watchtower Bastions & 4 Fortified Cardinal Gatehouses (anchored to y=56)
     for i in range(12):
         deg = i * 30
         rad = math.radians(deg)
@@ -114,19 +122,21 @@ def build_safe_city_wall_and_roads():
             tx, tz = -round(math.sin(rad)), round(math.cos(rad))
             for side in (-5, 5):
                 px, pz = gx + tx * side, gz + tz * side
-                pre = f"execute positioned {px} 160 {pz} positioned over motion_blocking_no_leaves run"
-                target_w.append(f"{pre} fill ~-2 ~-3 ~-2 ~2 ~10 ~2 minecraft:stone_bricks")
-                target_w.append(f"{pre} fill ~-2 ~11 ~-2 ~2 ~11 ~2 minecraft:deepslate_bricks")
-                target_w.append(f"{pre} setblock ~ ~12 ~ minecraft:campfire[lit=true]")
-            gpre = f"execute positioned {gx} 160 {gz} positioned over motion_blocking_no_leaves run"
-            target_w.append(f"{gpre} fill ~-4 ~7 ~-4 ~4 ~9 ~4 minecraft:deepslate_bricks")
-            target_w.append(f"{gpre} fill ~-3 ~ ~-3 ~3 ~6 ~3 minecraft:air")
-            target_w.append(f"{gpre} setblock ~ ~8 ~ minecraft:gold_block")
+                target_w += fill(px - 3, wall_top + 7, pz - 3, px + 3, wall_top + 22, pz + 3, "minecraft:air")
+                target_w += fill(px - 2, 56, pz - 2, px + 2, wall_top + 5, pz + 2, "minecraft:stone_bricks")
+                target_w += fill(px - 3, wall_top + 6, pz - 3, px + 3, wall_top + 6, pz + 3, "minecraft:deepslate_bricks")
+                target_w.append(setb(px, wall_top + 7, pz, "minecraft:campfire[lit=true]"))
+            # Fortified Gatehouse Arch Bridge + clear archway
+            target_w += fill(gx - abs(tx) * 4 - 2, wall_top - 2, gz - abs(tz) * 4 - 2,
+                             gx + abs(tx) * 4 + 2, wall_top + 1, gz + abs(tz) * 4 + 2, "minecraft:deepslate_bricks")
+            target_w += fill(gx - abs(tx) * 3 - 1, 64, gz - abs(tz) * 3 - 1,
+                             gx + abs(tx) * 3 + 1, wall_top - 3, gz + abs(tz) * 3 + 1, "minecraft:air")
+            target_w.append(setb(gx, wall_top, gz, "minecraft:gold_block"))
         else:
-            pre = f"execute positioned {gx} 160 {gz} positioned over motion_blocking_no_leaves run"
-            target_w.append(f"{pre} fill ~-2 ~-3 ~-2 ~2 ~9 ~2 minecraft:stone_bricks")
-            target_w.append(f"{pre} fill ~-2 ~10 ~-2 ~2 ~10 ~2 minecraft:deepslate_bricks")
-            target_w.append(f"{pre} setblock ~ ~11 ~ minecraft:campfire[lit=true]")
+            target_w += fill(gx - 3, wall_top + 6, gz - 3, gx + 3, wall_top + 22, gz + 3, "minecraft:air")
+            target_w += fill(gx - 2, 56, gz - 2, gx + 2, wall_top + 4, gz + 2, "minecraft:stone_bricks")
+            target_w += fill(gx - 3, wall_top + 5, gz - 3, gx + 3, wall_top + 5, gz + 3, "minecraft:deepslate_bricks")
+            target_w.append(setb(gx, wall_top + 6, gz, "minecraft:campfire[lit=true]"))
 
     w1_n.append("forceload remove -32 48 224 176")
     w1_n.append("forceload add -32 176 224 304")
@@ -310,8 +320,9 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
             cmds.append(setb(ax + 6, sy + 3, sz, "minecraft:lantern"))
     cmds += fill(ax - 5, ay - 1, az - 5, ax + 5, ay - 1, az + 5, "minecraft:gold_block")
     cmds += fill(ax - 3, ay, az - 3, ax + 3, ay, az + 3, "minecraft:chiseled_deepslate")
-    cmds += fill(ax - 1, ay + 1, az - 1, ax + 1, ay + 1, az + 1, "minecraft:gilded_blackstone")
-    cmds.append(setb(ax, ay + 2, az, "minecraft:soul_campfire[lit=true]"))
+    cmds += fill(ax - 1, ay, az - 1, ax + 1, ay, az + 1, "minecraft:gold_block")
+    cmds.append(setb(ax, ay + 1, az, "minecraft:beacon"))
+    cmds.append(setb(ax, ay + 2, az, "minecraft:yellow_stained_glass"))
     for bx, bz in [(-4, -4), (4, -4), (-4, 4), (4, 4)]:
         cmds += fill(ax + bx, ay, az + bz, ax + bx, ay + 2, az + bz, "minecraft:deepslate_brick_wall")
         cmds.append(setb(ax + bx, ay + 3, az + bz, "minecraft:soul_lantern"))
