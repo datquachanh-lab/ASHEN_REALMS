@@ -1,0 +1,602 @@
+schema_version: m4_quests_v1
+floor_unlock_contract:
+  required_gates:
+  - LEVEL
+  - MAIN_QUEST_PRE_BOSS
+  - WORLD_GUARDIAN_KILL
+  - FLOOR_SEAL
+  party_max_size: 5
+  solo_allowed: true
+  dynamic_boss_scaling:
+    1:
+      hp_mult: 1.0
+      dmg_mult: 1.0
+      extra_aoe: false
+      summons: false
+    2:
+      hp_mult: 1.65
+      dmg_mult: 1.15
+      extra_aoe: false
+      summons: false
+    3:
+      hp_mult: 2.3
+      dmg_mult: 1.3
+      extra_aoe: true
+      summons: true
+    4:
+      hp_mult: 2.95
+      dmg_mult: 1.45
+      extra_aoe: true
+      summons: true
+    5:
+      hp_mult: 3.6
+      dmg_mult: 1.6
+      extra_aoe: true
+      summons: true
+  anti_farm_loot_multipliers:
+    player_higher_gt_10: 0.05
+    player_higher_6_to_10: 0.25
+    player_higher_1_to_5: 0.7
+    equal_level: 1.0
+    mob_higher_5_to_10: 1.1
+floors:
+  world_01:
+    floor: 1
+    unlock_next_world: world_02
+    unlock_required_level: 8
+    unlock_required_seal: floor_01_seal
+    unlock_required_relic: solar_heart
+    main_quests:
+    - id: q_world_01_01
+      step: 1
+      title: Awakening of the Mark
+      giver_npc: npc_world_01_quest
+      type: TALK_AND_PREPARE
+      reward_gold: 150
+    - id: q_world_01_02
+      step: 2
+      title: Shadows on the Meadows
+      giver_npc: npc_world_01_quest
+      type: SLAY_AND_GATHER
+      target_mobs:
+      - valthera_ash_boar
+      - valthera_ash_cultist
+      - valthera_ashen_wolf
+      - valthera_fallen_militia
+      slay_count: 8
+      gather_materials:
+        mat_floor_01: 4
+        mat_floor_02: 2
+      reward_gold: 300
+      reward_stones:
+        stone_t1: 2
+    - id: q_world_01_03
+      step: 3
+      title: The Dawnwatch Forge
+      giver_npc: npc_world_01_blacksmith
+      type: BLACKSMITH_MILESTONE
+      target_tier: T2
+      reward_gold: 300
+      reward_stones:
+        stone_t1: 2
+    - id: q_world_01_04
+      step: 4
+      title: Trail of the Oathbreakers
+      giver_npc: npc_world_01_gatekeeper
+      type: ELITE_AND_MINIBOSS_HUNT
+      target_elites:
+      - valthera_briar_stalker
+      - valthera_hollow_sharpshooter
+      - valthera_mercenary_halberdier
+      elite_count: 2
+      target_mini_bosses:
+      - valthera_armored_warbear
+      - valthera_crimson_executioner
+      - valthera_gilded_warhound
+      - valthera_wardstone_colossus
+      mini_boss_count: 1
+      reward_gold: 450
+      reward_item: challenge_key_world_01
+    - id: q_world_01_05
+      step: 5
+      title: Trial of the Fallen Guardian
+      giver_npc: npc_world_01_gatekeeper
+      type: WORLD_GUARDIAN_BOSS
+      requires_item: challenge_key_world_01
+      target_boss: valthera_fallen_guardian
+      reward_gold: 750
+      reward_floor_seal: floor_01_seal
+      reward_divine_relic: solar_heart
+  world_02:
+    floor: 2
+    unlock_next_world: world_03
+    unlock_required_level: 16
+    unlock_required_seal: floor_02_seal
+    unlock_required_relic: verdant_seed
+    main_quests:
+    - id: q_world_02_01
+      step: 1
+      title: Whispers of the Great Tree
+      giver_npc: npc_world_02_quest
+      type: TALK_AND_PREPARE
+      reward_gold: 300
+    - id: q_world_02_02
+      step: 2
+      title: Blight in the Mist
+      giver_npc: npc_world_02_quest
+      type: SLAY_AND_GATHER
+      target_mobs:
+      - sylvaris_amber_beetle
+      - sylvaris_bloom_weaver
+      - sylvaris_blossom_mantis
+      - sylvaris_canopy_owl
+      slay_count: 10
+      gather_materials:
+        mat_floor_03: 4
+        mat_floor_04: 2
+      reward_gold: 600
+      reward_stones:
+        stone_t2: 2
+    - id: q_world_02_03
+      step: 3
+      title: Runic Resonance
+      giver_npc: npc_world_02_blacksmith
+      type: BLACKSMITH_MILESTONE
+      target_tier: T3
+      reward_gold: 600
+      reward_stones:
+        stone_t2: 2
+    - id: q_world_02_04
+      step: 4
+      title: Hunt of the Ancient Canopy
+      giver_npc: npc_world_02_gatekeeper
+      type: ELITE_AND_MINIBOSS_HUNT
+      target_elites:
+      - sylvaris_antler_alpha
+      - sylvaris_canopy_wyvern
+      - sylvaris_elder_treant
+      elite_count: 3
+      target_mini_bosses:
+      - sylvaris_ancient_shellback
+      - sylvaris_archdruid_queen
+      - sylvaris_heartwood_hydra
+      - sylvaris_verdant_stag_lord
+      mini_boss_count: 1
+      reward_gold: 900
+      reward_item: challenge_key_world_02
+    - id: q_world_02_05
+      step: 5
+      title: Heart of the Forest Warden
+      giver_npc: npc_world_02_gatekeeper
+      type: WORLD_GUARDIAN_BOSS
+      requires_item: challenge_key_world_02
+      target_boss: sylvaris_ancient_forest_warden
+      reward_gold: 1500
+      reward_floor_seal: floor_02_seal
+      reward_divine_relic: verdant_seed
+  world_03:
+    floor: 3
+    unlock_next_world: world_04
+    unlock_required_level: 23
+    unlock_required_seal: floor_03_seal
+    unlock_required_relic: tidal_crown
+    main_quests:
+    - id: q_world_03_01
+      step: 1
+      title: Hammer of the Mountain
+      giver_npc: npc_world_03_quest
+      type: TALK_AND_PREPARE
+      reward_gold: 450
+    - id: q_world_03_02
+      step: 2
+      title: Blackforge & Cinder
+      giver_npc: npc_world_03_quest
+      type: SLAY_AND_GATHER
+      target_mobs:
+      - khazdrumm_basalt_crab
+      - khazdrumm_clockwork_scarab
+      - khazdrumm_crystal_bat
+      - khazdrumm_ember_salamander
+      slay_count: 12
+      gather_materials:
+        mat_floor_05: 4
+        mat_floor_06: 2
+      reward_gold: 900
+      reward_stones:
+        stone_t3: 2
+    - id: q_world_03_03
+      step: 3
+      title: Five-to-One Fusion
+      giver_npc: npc_world_03_blacksmith
+      type: BLACKSMITH_MILESTONE
+      target_tier: T4
+      reward_gold: 900
+      reward_stones:
+        stone_t3: 2
+    - id: q_world_03_04
+      step: 4
+      title: Engines of the Deep
+      giver_npc: npc_world_03_gatekeeper
+      type: ELITE_AND_MINIBOSS_HUNT
+      target_elites:
+      - khazdrumm_clockwork_valkyrie
+      - khazdrumm_crystal_drake
+      - khazdrumm_magma_elemental
+      elite_count: 3
+      target_mini_bosses:
+      - khazdrumm_clockwork_sovereign
+      - khazdrumm_crystal_wyrm
+      - khazdrumm_forge_scorpion
+      - khazdrumm_furnace_behemoth
+      mini_boss_count: 1
+      reward_gold: 1350
+      reward_item: challenge_key_world_03
+    - id: q_world_03_05
+      step: 5
+      title: The Gem-Forged Colossus
+      giver_npc: npc_world_03_gatekeeper
+      type: WORLD_GUARDIAN_BOSS
+      requires_item: challenge_key_world_03
+      target_boss: khazdrumm_iron_colossus
+      reward_gold: 2250
+      reward_floor_seal: floor_03_seal
+      reward_divine_relic: tidal_crown
+  world_04:
+    floor: 4
+    unlock_next_world: world_05
+    unlock_required_level: 30
+    unlock_required_seal: floor_04_seal
+    unlock_required_relic: ember_core
+    main_quests:
+    - id: q_world_04_01
+      step: 1
+      title: Oath of the Red Wastes
+      giver_npc: npc_world_04_quest
+      type: TALK_AND_PREPARE
+      reward_gold: 600
+    - id: q_world_04_02
+      step: 2
+      title: Sandstorm & Fossil
+      giver_npc: npc_world_04_quest
+      type: SLAY_AND_GATHER
+      target_mobs:
+      - drakgor_bone_vulture
+      - drakgor_desert_raptor
+      - drakgor_dune_hyena
+      - drakgor_dune_mantis
+      slay_count: 14
+      gather_materials:
+        mat_floor_07: 4
+        mat_floor_08: 2
+      reward_gold: 1200
+      reward_stones:
+        stone_t4: 2
+    - id: q_world_04_03
+      step: 3
+      title: Sentinel of the Dunes
+      giver_npc: npc_world_04_blacksmith
+      type: BLACKSMITH_MILESTONE
+      target_tier: T5
+      reward_gold: 1200
+      reward_stones:
+        stone_t4: 2
+    - id: q_world_04_04
+      step: 4
+      title: Warlord's Challenge
+      giver_npc: npc_world_04_gatekeeper
+      type: ELITE_AND_MINIBOSS_HUNT
+      target_elites:
+      - drakgor_mammoth_brute
+      - drakgor_sand_basilisk
+      - drakgor_sand_golem
+      elite_count: 4
+      target_mini_bosses:
+      - drakgor_bone_leviathan
+      - drakgor_dread_scorpion
+      - drakgor_sabretooth_alpha
+      - drakgor_warlord_chieftain
+      mini_boss_count: 1
+      reward_gold: 1800
+      reward_item: challenge_key_world_04
+    - id: q_world_04_05
+      step: 5
+      title: Wrath of the Primal Behemoth
+      giver_npc: npc_world_04_gatekeeper
+      type: WORLD_GUARDIAN_BOSS
+      requires_item: challenge_key_world_04
+      target_boss: drakgor_primal_behemoth
+      reward_gold: 3000
+      reward_floor_seal: floor_04_seal
+      reward_divine_relic: ember_core
+  world_05:
+    floor: 5
+    unlock_next_world: world_06
+    unlock_required_level: 37
+    unlock_required_seal: floor_05_seal
+    unlock_required_relic: soul_prism
+    main_quests:
+    - id: q_world_05_01
+      step: 1
+      title: Candle in the Mist
+      giver_npc: npc_world_05_quest
+      type: TALK_AND_PREPARE
+      reward_gold: 750
+    - id: q_world_05_02
+      step: 2
+      title: Toll of the Restless
+      giver_npc: npc_world_05_quest
+      type: SLAY_AND_GATHER
+      target_mobs:
+      - noctharis_bell_acolyte
+      - noctharis_chime_chandelier
+      - noctharis_coffin_mimic
+      - noctharis_crawling_hand
+      slay_count: 16
+      gather_materials:
+        mat_floor_09: 4
+        mat_floor_10: 2
+      reward_gold: 1500
+      reward_stones:
+        stone_t5: 2
+    - id: q_world_05_03
+      step: 3
+      title: Full Sentinel Ward
+      giver_npc: npc_world_05_blacksmith
+      type: BLACKSMITH_MILESTONE
+      target_tier: T6
+      reward_gold: 1500
+      reward_stones:
+        stone_t5: 2
+    - id: q_world_05_04
+      step: 4
+      title: Four Wardens of the Nave
+      giver_npc: npc_world_05_gatekeeper
+      type: ELITE_AND_MINIBOSS_HUNT
+      target_elites:
+      - noctharis_blood_mirror
+      - noctharis_crypt_vampire
+      - noctharis_hearse_wraith
+      elite_count: 4
+      target_mini_bosses:
+      - noctharis_belfry_leviathan
+      - noctharis_cathedral_reaper
+      - noctharis_dullahan_rider
+      - noctharis_iron_ophanim
+      mini_boss_count: 1
+      reward_gold: 2250
+      reward_item: challenge_key_world_05
+    - id: q_world_05_05
+      step: 5
+      title: Oracle of the Veiled Prophet
+      giver_npc: npc_world_05_gatekeeper
+      type: WORLD_GUARDIAN_BOSS
+      requires_item: challenge_key_world_05
+      target_boss: noctharis_veiled_prophet
+      reward_gold: 3750
+      reward_floor_seal: floor_05_seal
+      reward_divine_relic: soul_prism
+  world_06:
+    floor: 6
+    unlock_next_world: world_07
+    unlock_required_level: 45
+    unlock_required_seal: floor_06_seal
+    unlock_required_relic: moon_fragment
+    main_quests:
+    - id: q_world_06_01
+      step: 1
+      title: Hymn of Obsidian
+      giver_npc: npc_world_06_quest
+      type: TALK_AND_PREPARE
+      reward_gold: 900
+    - id: q_world_06_02
+      step: 2
+      title: Tempest of Four Elements
+      giver_npc: npc_world_06_quest
+      type: SLAY_AND_GATHER
+      target_mobs:
+      - draconis_ash_cobra
+      - draconis_basalt_tortoise
+      - draconis_cinder_imp
+      - draconis_crystal_crab
+      slay_count: 18
+      gather_materials:
+        mat_floor_11: 4
+        mat_floor_12: 2
+      reward_gold: 1800
+      reward_stones:
+        stone_t6: 2
+    - id: q_world_06_03
+      step: 3
+      title: Forging for Legends
+      giver_npc: npc_world_06_blacksmith
+      type: BLACKSMITH_MILESTONE
+      target_tier: T7
+      reward_gold: 1800
+      reward_stones:
+        stone_t6: 2
+    - id: q_world_06_04
+      step: 4
+      title: Subduing the Draconic Guard
+      giver_npc: npc_world_06_gatekeeper
+      type: ELITE_AND_MINIBOSS_HUNT
+      target_elites:
+      - draconis_elemental_archon
+      - draconis_frost_drake
+      - draconis_magma_behemoth
+      elite_count: 5
+      target_mini_bosses:
+      - draconis_glacius_leviathan
+      - draconis_ignis_hydra
+      - draconis_obsidian_juggernaut
+      - draconis_tempest_sovereign
+      mini_boss_count: 1
+      reward_gold: 2700
+      reward_item: challenge_key_world_06
+    - id: q_world_06_05
+      step: 5
+      title: Ignarion the Crimson Lord
+      giver_npc: npc_world_06_gatekeeper
+      type: WORLD_GUARDIAN_BOSS
+      requires_item: challenge_key_world_06
+      target_boss: draconis_crimson_dragon_lord
+      reward_gold: 4500
+      reward_floor_seal: floor_06_seal
+      reward_divine_relic: moon_fragment
+  world_07:
+    floor: 7
+    unlock_next_world: eternal_nexus_finale
+    unlock_required_level: 50
+    unlock_required_seal: floor_07_seal
+    unlock_required_relic: celestial_sigil
+    main_quests:
+    - id: q_world_07_01
+      step: 1
+      title: Threshold of the Astral
+      giver_npc: npc_world_07_quest
+      type: TALK_AND_PREPARE
+      reward_gold: 1050
+    - id: q_world_07_02
+      step: 2
+      title: Fractured Radiance
+      giver_npc: npc_world_07_quest
+      type: SLAY_AND_GATHER
+      target_mobs:
+      - aetherion_astral_stag
+      - aetherion_astrolabe_wisp
+      - aetherion_celestial_owl
+      - aetherion_eclipse_ophanim
+      slay_count: 20
+      gather_materials:
+        mat_floor_13: 4
+        mat_floor_14: 2
+      reward_gold: 2100
+      reward_stones:
+        stone_t6: 2
+    - id: q_world_07_03
+      step: 3
+      title: Ascension to Tier 7
+      giver_npc: npc_world_07_blacksmith
+      type: BLACKSMITH_MILESTONE
+      target_tier: T7
+      reward_gold: 2100
+      reward_stones:
+        stone_t6: 2
+    - id: q_world_07_04
+      step: 4
+      title: Court of the Zodiac
+      giver_npc: npc_world_07_gatekeeper
+      type: ELITE_AND_MINIBOSS_HUNT
+      target_elites:
+      - aetherion_astral_pegasus
+      - aetherion_fallen_seraph
+      - aetherion_radiant_paladin
+      elite_count: 5
+      target_mini_bosses:
+      - aetherion_astral_sphinx
+      - aetherion_cosmic_orrery
+      - aetherion_fallen_archangel
+      - aetherion_solaris_phoenix
+      mini_boss_count: 2
+      reward_gold: 3150
+      reward_item: challenge_key_world_07
+    - id: q_world_07_05
+      step: 5
+      title: Aetherion, the First Awakening
+      giver_npc: npc_world_07_gatekeeper
+      type: WORLD_GUARDIAN_BOSS
+      requires_item: challenge_key_world_07
+      target_boss: aetherion_celestial_sentinel
+      reward_gold: 5250
+      reward_floor_seal: floor_07_seal
+      reward_divine_relic: celestial_sigil
+racial_quests:
+- id: q_race_human
+  race: human
+  world: world_01
+  title: Oath of Dawnwatch
+  min_level: 5
+  reward_gold: 400
+- id: q_race_high_elf
+  race: high_elf
+  world: world_02
+  title: Dew of Eternity
+  min_level: 12
+  reward_gold: 750
+- id: q_race_dwarf
+  race: dwarf
+  world: world_03
+  title: Hammer of Khaz Drumm
+  min_level: 19
+  reward_gold: 1200
+- id: q_race_beastfolk
+  race: beastfolk
+  world: world_04
+  title: Roar of the Alpha
+  min_level: 26
+  reward_gold: 1800
+- id: q_race_umbrakin
+  race: umbrakin
+  world: world_05
+  title: Unbound Shadow
+  min_level: 33
+  reward_gold: 2500
+- id: q_race_drakari
+  race: drakari
+  world: world_06
+  title: Bloodline of Ignar
+  min_level: 40
+  reward_gold: 3500
+- id: q_race_seraphim
+  race: seraphim
+  world: world_07
+  title: Memory of Broken Wings
+  min_level: 47
+  reward_gold: 5000
+factions:
+- id: dawn_covenant
+  name: The Dawn Covenant
+  unlock_level: 20
+  aligned_ending: ending_01_eternal_seal
+- id: verdant_circle
+  name: The Verdant Circle
+  unlock_level: 20
+  aligned_ending: ending_01_eternal_seal
+- id: ashen_choir
+  name: The Ashen Choir
+  unlock_level: 20
+  aligned_ending: ending_02_shattered_rebirth
+- id: arcane_conclave
+  name: The Arcane Conclave
+  unlock_level: 20
+  aligned_ending: ending_03_divine_ascension
+- id: dragon_throne
+  name: The Dragon Throne
+  unlock_level: 20
+  aligned_ending: ending_03_divine_ascension
+- id: veiled_order
+  name: The Veiled Order
+  unlock_level: 20
+  aligned_ending: ending_04_mortal_freedom
+server_endings:
+- id: ending_01_eternal_seal
+  title: Eternal Seal
+  factions:
+  - dawn_covenant
+  - verdant_circle
+  world_effect: server_defense_regen_blessing
+- id: ending_02_shattered_rebirth
+  title: Shattered Rebirth
+  factions:
+  - ashen_choir
+  world_effect: ashen_hardcore_stone_surge
+- id: ending_03_divine_ascension
+  title: Divine Ascension
+  factions:
+  - arcane_conclave
+  - dragon_throne
+  world_effect: server_elemental_power_blessing
+- id: ending_04_mortal_freedom
+  title: Mortal Freedom
+  factions:
+  - veiled_order
+  world_effect: unlock_endless_tower_mode

@@ -1,0 +1,369 @@
+schema_version: m4_npcs_v1
+hub_npcs:
+- id: npc_nexus_guide
+  name: Keeper of the Mark
+  role: TUTORIAL_GUIDE
+  world: world_nexus
+  pos:
+  - 0
+  - 100
+  - -10
+- id: npc_nexus_blacksmith
+  name: Grand Blacksmith Orin
+  role: BLACKSMITH
+  command: /ashen blacksmith
+  world: world_nexus
+  pos:
+  - 22
+  - 100
+  - -8
+- id: npc_nexus_auctioneer
+  name: Auctioneer Valen
+  role: AUCTION_HOUSE
+  command: /ah
+  world: world_nexus
+  pos:
+  - -22
+  - 100
+  - -8
+- id: npc_nexus_faction_envoy
+  name: Council Envoy
+  role: FACTION_HUB
+  world: world_nexus
+  pos:
+  - 0
+  - 100
+  - 24
+- id: npc_nexus_relic_keeper
+  name: Chronicle Archivist
+  role: RELIC_ALTAR
+  world: world_nexus
+  pos:
+  - 0
+  - 100
+  - -32
+- id: npc_nexus_portal_master
+  name: Tower Wayfarer
+  role: PORTAL_MASTER
+  world: world_nexus
+  pos:
+  - 0
+  - 100
+  - 38
+- id: npc_nexus_guild_registrar
+  name: Guild Registrar Mara
+  role: GUILD_VAULT
+  world: world_nexus
+  pos:
+  - -18
+  - 100
+  - 18
+city_npcs:
+  world_01:
+  - id: npc_world_01_waystone
+    name: Dawnwatch Citadel Waystone
+    role: WAYSTONE_PORTAL
+    pos:
+    - 0
+    - 65
+    - 0
+  - id: npc_world_01_blacksmith
+    name: Master Smith Gareth
+    role: BLACKSMITH
+    command: /ashen blacksmith
+    pos:
+    - 32
+    - 65
+    - -18
+  - id: npc_world_01_quest
+    name: Commander Aldric
+    role: MAIN_QUEST_GIVER
+    pos:
+    - -32
+    - 65
+    - -18
+  - id: npc_world_01_merchant
+    name: Merchant Elena
+    role: MERCHANT
+    pos:
+    - 28
+    - 65
+    - 26
+  - id: npc_world_01_vault
+    name: Dawnwatch Citadel Quartermaster
+    role: GUILD_VAULT
+    pos:
+    - -28
+    - 65
+    - 26
+  - id: npc_world_01_gatekeeper
+    name: Warden Captain Vance
+    role: BOSS_GATEKEEPER
+    pos:
+    - 0
+    - 65
+    - 92
+  world_02:
+  - id: npc_world_02_waystone
+    name: Aethelgard Canopy Waystone
+    role: WAYSTONE_PORTAL
+    pos:
+    - 0
+    - 70
+    - 0
+  - id: npc_world_02_blacksmith
+    name: Sylvan Forger Theren
+    role: BLACKSMITH
+    command: /ashen blacksmith
+    pos:
+    - 32
+    - 70
+    - -18
+  - id: npc_world_02_quest
+    name: Elder Lyra
+    role: MAIN_QUEST_GIVER
+    pos:
+    - -32
+    - 70
+    - -18
+  - id: npc_world_02_merchant
+    name: Herbalist Siora
+    role: MERCHANT
+    pos:
+    - 28
+    - 70
+    - 26
+  - id: npc_world_02_vault
+    name: Aethelgard Canopy Quartermaster
+    role: GUILD_VAULT
+    pos:
+    - -28
+    - 70
+    - 26
+  - id: npc_world_02_gatekeeper
+    name: Grove Keeper Faelar
+    role: BOSS_GATEKEEPER
+    pos:
+    - 0
+    - 70
+    - 92
+  world_03:
+  - id: npc_world_03_waystone
+    name: Ironhearth Hold Waystone
+    role: WAYSTONE_PORTAL
+    pos:
+    - 0
+    - 62
+    - 0
+  - id: npc_world_03_blacksmith
+    name: Runesmith Dain
+    role: BLACKSMITH
+    command: /ashen blacksmith
+    pos:
+    - 32
+    - 62
+    - -18
+  - id: npc_world_03_quest
+    name: Forgemaster Borin
+    role: MAIN_QUEST_GIVER
+    pos:
+    - -32
+    - 62
+    - -18
+  - id: npc_world_03_merchant
+    name: Ore Broker Helga
+    role: MERCHANT
+    pos:
+    - 28
+    - 62
+    - 26
+  - id: npc_world_03_vault
+    name: Ironhearth Hold Quartermaster
+    role: GUILD_VAULT
+    pos:
+    - -28
+    - 62
+    - 26
+  - id: npc_world_03_gatekeeper
+    name: Anvil Guard Torin
+    role: BOSS_GATEKEEPER
+    pos:
+    - 0
+    - 62
+    - 92
+  world_04:
+  - id: npc_world_04_waystone
+    name: Sunfang Encampment Waystone
+    role: WAYSTONE_PORTAL
+    pos:
+    - 0
+    - 66
+    - 0
+  - id: npc_world_04_blacksmith
+    name: Bonecrafter Zul
+    role: BLACKSMITH
+    command: /ashen blacksmith
+    pos:
+    - 32
+    - 66
+    - -18
+  - id: npc_world_04_quest
+    name: Chieftain Krag
+    role: MAIN_QUEST_GIVER
+    pos:
+    - -32
+    - 66
+    - -18
+  - id: npc_world_04_merchant
+    name: Caravan Master Mira
+    role: MERCHANT
+    pos:
+    - 28
+    - 66
+    - 26
+  - id: npc_world_04_vault
+    name: Sunfang Encampment Quartermaster
+    role: GUILD_VAULT
+    pos:
+    - -28
+    - 66
+    - 26
+  - id: npc_world_04_gatekeeper
+    name: Bloodhorn Sentinel
+    role: BOSS_GATEKEEPER
+    pos:
+    - 0
+    - 66
+    - 92
+  world_05:
+  - id: npc_world_05_waystone
+    name: Duskveil Abbey Waystone
+    role: WAYSTONE_PORTAL
+    pos:
+    - 0
+    - 70
+    - 0
+  - id: npc_world_05_blacksmith
+    name: Relic Smith Corvus
+    role: BLACKSMITH
+    command: /ashen blacksmith
+    pos:
+    - 32
+    - 70
+    - -18
+  - id: npc_world_05_quest
+    name: Abbess Seraphina
+    role: MAIN_QUEST_GIVER
+    pos:
+    - -32
+    - 70
+    - -18
+  - id: npc_world_05_merchant
+    name: Lantern Peddler Nyx
+    role: MERCHANT
+    pos:
+    - 28
+    - 70
+    - 26
+  - id: npc_world_05_vault
+    name: Duskveil Abbey Quartermaster
+    role: GUILD_VAULT
+    pos:
+    - -28
+    - 70
+    - 26
+  - id: npc_world_05_gatekeeper
+    name: Belfry Watcher Malrik
+    role: BOSS_GATEKEEPER
+    pos:
+    - 0
+    - 70
+    - 92
+  world_06:
+  - id: npc_world_06_waystone
+    name: Scalewatch Bastion Waystone
+    role: WAYSTONE_PORTAL
+    pos:
+    - 0
+    - 80
+    - 0
+  - id: npc_world_06_blacksmith
+    name: Obsidian Smith Ignis
+    role: BLACKSMITH
+    command: /ashen blacksmith
+    pos:
+    - 32
+    - 80
+    - -18
+  - id: npc_world_06_quest
+    name: Dragonknight Vaelor
+    role: MAIN_QUEST_GIVER
+    pos:
+    - -32
+    - 80
+    - -18
+  - id: npc_world_06_merchant
+    name: Scale Trader Kael
+    role: MERCHANT
+    pos:
+    - 28
+    - 80
+    - 26
+  - id: npc_world_06_vault
+    name: Scalewatch Bastion Quartermaster
+    role: GUILD_VAULT
+    pos:
+    - -28
+    - 80
+    - 26
+  - id: npc_world_06_gatekeeper
+    name: Wyrmgate Commander
+    role: BOSS_GATEKEEPER
+    pos:
+    - 0
+    - 80
+    - 92
+  world_07:
+  - id: npc_world_07_waystone
+    name: Solis Sanctum Waystone
+    role: WAYSTONE_PORTAL
+    pos:
+    - 0
+    - 108
+    - 0
+  - id: npc_world_07_blacksmith
+    name: Astral Artificer Aurel
+    role: BLACKSMITH
+    command: /ashen blacksmith
+    pos:
+    - 32
+    - 108
+    - -18
+  - id: npc_world_07_quest
+    name: Herald Solis
+    role: MAIN_QUEST_GIVER
+    pos:
+    - -32
+    - 108
+    - -18
+  - id: npc_world_07_merchant
+    name: Starlight Broker Lyriel
+    role: MERCHANT
+    pos:
+    - 28
+    - 108
+    - 26
+  - id: npc_world_07_vault
+    name: Solis Sanctum Quartermaster
+    role: GUILD_VAULT
+    pos:
+    - -28
+    - 108
+    - 26
+  - id: npc_world_07_gatekeeper
+    name: Archon of the Spire
+    role: BOSS_GATEKEEPER
+    pos:
+    - 0
+    - 108
+    - 92
