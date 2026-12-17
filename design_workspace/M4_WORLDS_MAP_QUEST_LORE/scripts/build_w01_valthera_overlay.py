@@ -652,32 +652,62 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
             px, pz = dense[i]
             ry = road_y[i]
             is_w = road_water[i]
-            # Clear 5 blocks of air above road so player walks freely through forest/slopes!
-            cmds += fill(px - 2, ry, pz - 2, px + 2, ry + 5, pz + 2, "minecraft:air")
-            # Clear overhead tree leaves up to +10 blocks
-            cmds.append(f"fill {px - 3} {ry + 4} {pz - 3} {px + 3} {ry + 11} {pz + 3} minecraft:air replace #minecraft:leaves")
+            # Compute road tangent & perpendicular normal for clean curbs, railings & lanterns
+            p_prev = dense[max(0, i - 2)]
+            p_next = dense[min(M - 1, i + 2)]
+            dx = p_next[0] - p_prev[0]
+            dz = p_next[1] - p_prev[1]
+            mag = max(1.0, math.hypot(dx, dz))
+            nx, nz = -dz / mag, dx / mag
+
+            # 1) Generous obstacle-free corridor: clear 7x7 air + strip nearby tree trunks & leaves!
+            cmds += fill(px - 3, ry, pz - 3, px + 3, ry + 7, pz + 3, "minecraft:air")
+            cmds.append(f"fill {px - 6} {ry} {pz - 6} {px + 6} {ry + 14} {pz + 6} minecraft:air replace #minecraft:logs")
+            cmds.append(f"fill {px - 6} {ry} {pz - 6} {px + 6} {ry + 14} {pz + 6} minecraft:air replace #minecraft:leaves")
+
             if is_w:
-                # Proper Oak Plank Bridge with stone piers on water!
+                # 2A) Proper Medieval Oak & Spruce Timber Bridge with Stone Piers & Fence Railings!
                 cmds += fill(px - 2, ry - 1, pz - 2, px + 2, ry - 1, pz + 2, "minecraft:oak_planks")
-                if i % 8 == 0:
-                    cmds += fill(px - 2, 56, pz - 2, px - 2, ry - 2, pz - 2, "minecraft:stone_bricks")
-                    cmds += fill(px + 2, 56, pz + 2, px + 2, ry - 2, pz + 2, "minecraft:stone_bricks")
+                # Spruce plank edge trims + fence railings on both sides
+                for side in (-3, 3):
+                    ex, ez = round(px + nx * side), round(pz + nz * side)
+                    cmds.append(setb(ex, ry - 1, ez, "minecraft:spruce_planks"))
+                    cmds.append(setb(ex, ry, ez, "minecraft:spruce_fence"))
+                    if i % 10 == 0:
+                        cmds += fill(ex, 56, ez, ex, ry - 2, ez, "minecraft:stone_bricks")
+                        cmds.append(setb(ex, ry + 1, ez, "minecraft:lantern"))
             else:
-                # Solid dirt/stone retaining foundation down to natural ground (no floating road!)
-                cmds += fill(px - 2, max(58, ry - 5), pz - 2, px + 2, ry - 2, pz + 2, "minecraft:dirt")
-                surf = "minecraft:dirt_path"
+                # 2B) Royal Medieval Highway: solid earth/cobble bed + 5-wide textured surface + stone curbs
+                cmds += fill(px - 3, max(58, ry - 5), pz - 3, px + 3, ry - 2, pz + 3, "minecraft:dirt")
+                # Textured Royal Dirt Road (dirt_path + coarse_dirt + gravel + occasional stepping cobble)
                 r = rng.random()
-                if r < 0.25:
+                surf = "minecraft:dirt_path"
+                if r < 0.22:
                     surf = "minecraft:coarse_dirt"
-                elif r < 0.38:
+                elif r < 0.34:
                     surf = "minecraft:gravel"
+                elif r < 0.42:
+                    surf = "minecraft:cobblestone"
                 cmds += fill(px - 2, ry - 1, pz - 2, px + 2, ry - 1, pz + 2, surf)
+                # Decorative weathered stone curbs along both road edges (+/- 3)
+                for side in (-3, 3):
+                    cx_e, cz_e = round(px + nx * side), round(pz + nz * side)
+                    curb = "minecraft:stone_bricks" if rng.random() > 0.35 else "minecraft:mossy_cobblestone"
+                    cmds.append(setb(cx_e, ry - 1, cz_e, curb))
+                # Grounded Royal Lantern Posts every 26 blocks (exact ry — NEVER floating!)
+                if i > 10 and i < M - 10 and i % 26 == 0:
+                    side = 3 if (i // 26) % 2 == 0 else -3
+                    lx, lz = round(px + nx * side), round(pz + nz * side)
+                    cmds.append(setb(lx, ry, lz, "minecraft:stone_brick_wall"))
+                    cmds += fill(lx, ry + 1, lz, lx, ry + 2, lz, "minecraft:spruce_fence")
+                    cmds.append(setb(lx, ry + 3, lz, "minecraft:lantern"))
+
         cmds.append(f"forceload remove {remove_box[0]} {remove_box[1]} {remove_box[2]} {remove_box[3]}")
         if next_box and next_fn:
             cmds.append(f"forceload add {next_box[0]} {next_box[1]} {next_box[2]} {next_box[3]}")
             cmds.append(f"schedule function ashen_w01:{next_fn} 10t")
         else:
-            cmds.append("say [AshenW01] World 01 Valthera V5 (Mountain-Hugging Great Wall + Walkable A* Dirt Road + Gothic Sanctum) built 100% cleanly!")
+            cmds.append("say [AshenW01] World 01 Valthera V5.4 (Royal Highway + Bridges + Tall Mountain Wall + Gothic Sanctum) built 100% cleanly!")
         return cmds
 
     r1 = emit_road_segment(
