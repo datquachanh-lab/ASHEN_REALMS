@@ -539,10 +539,11 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
 
     w_s.append("forceload remove -16 176 208 288")
     # ------------------------------------------------------------------
-    # A* Least-Slope Walkable Road from South Gate (95, 270) to Boss Sanctum (480, 424)
+    # A* Least-Slope Walkable Road from South Gate Floor (95, 274) to Boss Sanctum (480, 424)
     # ------------------------------------------------------------------
     STEP = 4
-    sx, sz = 96, 272
+    south_gate_y = max(smooth_y[180], raw_y[180])
+    sx, sz = 96, 276
     ex, ez = 480, 424
 
     def grid_h(gx, gz):
@@ -625,13 +626,20 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
             a, b = max(0, i - 3), min(M, i + 4)
             nxt[i] = round(sum(road_y[a:b]) / (b - a))
         road_y = nxt
-    # Clamp endpoints to exact South Gate & Sanctum Stairs (y=64)
+    # Pin start strictly to South Gate floor elevation (NEVER gatehouse roof!) & end to Sanctum stairs (64)
+    road_y[0] = south_gate_y
     road_y[-1] = 64
     for i in range(1, M):
         if road_y[i] > road_y[i - 1] + 1:
             road_y[i] = road_y[i - 1] + 1
         elif road_y[i] < road_y[i - 1] - 1:
             road_y[i] = road_y[i - 1] - 1
+    # Backward pass so it also meets Sanctum stairs cleanly at y=64
+    for i in range(M - 2, 0, -1):
+        if road_y[i] > road_y[i + 1] + 1:
+            road_y[i] = road_y[i + 1] + 1
+        elif road_y[i] < road_y[i + 1] - 1:
+            road_y[i] = road_y[i + 1] - 1
 
     # Compute chunk bounding boxes along path for safe forceloading (<= 180 chunks per batch)
     mid = M // 2
@@ -677,8 +685,8 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
                         cmds += fill(ex, 56, ez, ex, ry - 2, ez, "minecraft:stone_bricks")
                         cmds.append(setb(ex, ry + 1, ez, "minecraft:lantern"))
             else:
-                # 2B) Royal Medieval Highway: solid earth/cobble bed + 5-wide textured surface + stone curbs
-                cmds += fill(px - 3, max(58, ry - 5), pz - 3, px + 3, ry - 2, pz + 3, "minecraft:dirt")
+                # 2B) Royal Medieval Highway: clean stone-brick retaining wall (never ugly hanging dirt!) + 5-wide textured road
+                cmds += fill(px - 2, max(58, ry - 4), pz - 2, px + 2, ry - 2, pz + 2, "minecraft:stone_bricks")
                 # Textured Royal Dirt Road (dirt_path + coarse_dirt + gravel + occasional stepping cobble)
                 r = rng.random()
                 surf = "minecraft:dirt_path"
