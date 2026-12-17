@@ -751,65 +751,32 @@ def build_v5():
     ]
     (FN_DIR / "apply_all.mcfunction").write_text("\n".join(master) + "\n", encoding="utf-8")
 
-    # 1. Clean City Landmarks + 6 NPC Stalls inside Dawnwatch Valley
-    c1 = ["say [AshenW01] [1/4] Placing Dawnwatch Waystone, Royal Forge & 6 Quest NPC Stalls..."]
-    y = 66
-    c1 += fill(91, y - 2, 171, 99, y - 1, 179, "minecraft:stone_bricks")
-    c1 += fill(92, y - 1, 172, 98, y - 1, 178, "minecraft:polished_andesite")
-    c1 += fill(94, y - 1, 174, 96, y - 1, 176, "minecraft:gold_block")
-    for px in (91, 99):
-        for pz in (171, 179):
-            c1 += fill(px, y, pz, px, y + 5, pz, "minecraft:deepslate_bricks")
-            c1.append(setb(px, y + 6, pz, "minecraft:lantern"))
-    c1 += fill(91, y + 6, 171, 99, y + 6, 179, "minecraft:deepslate_tile_slab")
-    c1 += fill(95, y, 173, 95, y + 4, 173, "minecraft:lodestone")
-    c1.append(setb(95, y + 5, 173, "minecraft:sea_lantern"))
-
-    bx, bz = 115, 172
-    c1 += fill(bx - 4, y - 2, bz - 4, bx + 4, y - 1, bz + 4, "minecraft:deepslate_bricks")
-    c1 += fill(bx - 4, y, bz - 4, bx + 4, y + 7, bz + 4, "minecraft:air")
-    for px in (bx - 4, bx + 4):
-        for pz in (bz - 4, bz + 4):
-            c1 += fill(px, y, pz, px, y + 4, pz, "minecraft:dark_oak_log")
-    for i in range(5):
-        c1 += fill(bx - 5 + i, y + 4 + i // 2, bz - 5, bx - 5 + i, y + 4 + i // 2, bz + 5, "minecraft:deepslate_tile_slab")
-        c1 += fill(bx + 5 - i, y + 4 + i // 2, bz - 5, bx + 5 - i, y + 4 + i // 2, bz + 5, "minecraft:deepslate_tile_slab")
-    c1 += fill(bx + 2, y, bz - 2, bx + 4, y + 9, bz + 2, "minecraft:stone_bricks")
-    c1.append(setb(bx, y, bz, "minecraft:anvil"))
-    c1.append(setb(bx - 2, y, bz - 2, "minecraft:grindstone"))
-    c1.append(setb(bx, y, bz - 3, "minecraft:blast_furnace[lit=true]"))
-
-    stalls = [
-        (82, 160, "red_wool", "minecraft:smithing_table"),
-        (108, 160, "yellow_wool", "minecraft:barrel"),
-        (118, 186, "purple_wool", "minecraft:brewing_stand"),
-        (72, 186, "green_wool", "minecraft:cartography_table"),
-        (95, 204, "orange_wool", "minecraft:target"),
-        (82, 204, "blue_wool", "minecraft:lectern"),
-    ]
-    for sx, sz, canopy, prop in stalls:
-        c1 += fill(sx - 2, y - 2, sz - 2, sx + 2, y - 1, sz + 2, "minecraft:cobblestone")
-        c1 += fill(sx - 2, y, sz - 2, sx + 2, y + 4, sz + 2, "minecraft:air")
-        for px in (sx - 2, sx + 2):
-            for pz in (sz - 2, sz + 2):
-                c1 += fill(px, y, pz, px, y + 3, pz, "minecraft:spruce_fence")
-        c1 += fill(sx - 2, y + 4, sz - 2, sx + 2, y + 4, sz + 2, f"minecraft:{canopy}")
-        c1.append(setb(sx, y, sz - 1, prop))
-        c1.append(setb(sx, y + 3, sz + 1, "minecraft:lantern[hanging=true]"))
+    # 1. Non-Destructive Dawnwatch Waystone on Open Courtyard Grass (Zero overlap with Medieval Houses!)
+    c1 = ["say [AshenW01] [1/4] Placing Dawnwatch Waystone cleanly on open courtyard (0 house damage)..."]
+    # Open stone-walled courtyard at (95, 215) in Fantasy Medieval City has zero houses
+    wy = 66
+    c1 += fill(93, wy - 1, 213, 97, wy - 1, 217, "minecraft:polished_andesite")
+    c1.append(setb(95, wy - 1, 215, "minecraft:gold_block"))
+    c1 += fill(95, wy, 215, 95, wy + 2, 215, "minecraft:lodestone")
+    c1.append(setb(95, wy + 3, 215, "minecraft:sea_lantern"))
+    for px in (93, 97):
+        for pz in (213, 217):
+            c1.append(setb(px, wy, pz, "minecraft:stone_brick_wall"))
+            c1.append(setb(px, wy + 1, pz, "minecraft:lantern"))
 
     c1.append("forceload remove 48 128 160 224")
     c1.append("forceload add 424 424 536 536")
     c1.append("schedule function ashen_w01:02_boss_sanctum 10t")
     (FN_DIR / "01_city_landmarks.mcfunction").write_text("\n".join(c1) + "\n", encoding="utf-8")
 
-    # 5. Grand Medieval Stone-Arch Bay Bridge connecting Dawnwatch Shoreline (z=116) through North Gate (z=80) to Northern Desert Harbor Island (z=-26)
+    # 5. Grand Medieval Stone-Arch Bay Bridge connecting Dawnwatch Shoreline (z=108, 11 blocks clear of houses) through North Gate (z=80) to Northern Desert Harbor Island (z=-26)
     br = [
-        "say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=116 -> z=-26)...",
+        "say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=108 -> z=-26)...",
         "forceload add 64 -48 128 128",
     ]
     bx = 95
     by = 65  # 3 blocks above water (y=62) for clean boat clearance & dry deck
-    z_start, z_end = -26, 116
+    z_start, z_end = -26, 108
     # Clear air above bridge deck
     br += fill(bx - 3, by, z_start, bx + 3, by + 6, z_end, "minecraft:air")
     # Deck: stone_bricks side curbs (bx+/-3), oak_planks lanes (bx+/-2, bx+/-1), polished_andesite/cobble center (bx)

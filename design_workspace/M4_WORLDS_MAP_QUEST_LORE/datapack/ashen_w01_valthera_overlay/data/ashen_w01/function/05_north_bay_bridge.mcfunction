@@ -1,9 +1,9 @@
-say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=116 -> z=-26)...
+say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=108 -> z=-26)...
 forceload add 64 -48 128 128
-fill 92 65 -26 98 71 116 minecraft:air
-fill 92 64 -26 98 64 116 minecraft:stone_bricks
-fill 93 64 -26 97 64 116 minecraft:oak_planks
-fill 95 64 -26 95 64 116 minecraft:cobblestone
+fill 92 65 -26 98 71 108 minecraft:air
+fill 92 64 -26 98 64 108 minecraft:stone_bricks
+fill 93 64 -26 97 64 108 minecraft:oak_planks
+fill 95 64 -26 95 64 108 minecraft:cobblestone
 setblock 92 65 -26 minecraft:stone_brick_wall
 setblock 98 65 -26 minecraft:stone_brick_wall
 setblock 92 65 -25 minecraft:stone_brick_wall
@@ -256,22 +256,6 @@ setblock 92 65 107 minecraft:stone_brick_wall
 setblock 98 65 107 minecraft:stone_brick_wall
 setblock 92 65 108 minecraft:stone_brick_wall
 setblock 98 65 108 minecraft:stone_brick_wall
-setblock 92 65 109 minecraft:stone_brick_wall
-setblock 98 65 109 minecraft:stone_brick_wall
-setblock 92 65 110 minecraft:stone_brick_wall
-setblock 98 65 110 minecraft:stone_brick_wall
-setblock 92 65 111 minecraft:stone_brick_wall
-setblock 98 65 111 minecraft:stone_brick_wall
-setblock 92 65 112 minecraft:stone_brick_wall
-setblock 98 65 112 minecraft:stone_brick_wall
-setblock 92 65 113 minecraft:stone_brick_wall
-setblock 98 65 113 minecraft:stone_brick_wall
-setblock 92 65 114 minecraft:stone_brick_wall
-setblock 98 65 114 minecraft:stone_brick_wall
-setblock 92 65 115 minecraft:stone_brick_wall
-setblock 98 65 115 minecraft:stone_brick_wall
-setblock 92 65 116 minecraft:stone_brick_wall
-setblock 98 65 116 minecraft:stone_brick_wall
 fill 92 48 -21 93 63 -19 minecraft:stone_bricks
 fill 97 48 -21 98 63 -19 minecraft:stone_bricks
 fill 92 63 -20 98 63 -20 minecraft:deepslate_bricks
@@ -360,23 +344,12 @@ setblock 92 68 92 minecraft:lantern
 fill 98 65 92 98 66 92 minecraft:deepslate_bricks
 setblock 98 67 92 minecraft:stone_brick_wall
 setblock 98 68 92 minecraft:lantern
-fill 92 48 105 93 63 107 minecraft:stone_bricks
-fill 97 48 105 98 63 107 minecraft:stone_bricks
-fill 92 63 106 98 63 106 minecraft:deepslate_bricks
-fill 92 63 104 98 63 104 minecraft:stone_brick_slab[type=top]
-fill 92 63 108 98 63 108 minecraft:stone_brick_slab[type=top]
-fill 92 65 106 92 66 106 minecraft:deepslate_bricks
-setblock 92 67 106 minecraft:stone_brick_wall
-setblock 92 68 106 minecraft:lantern
-fill 98 65 106 98 66 106 minecraft:deepslate_bricks
-setblock 98 67 106 minecraft:stone_brick_wall
-setblock 98 68 106 minecraft:lantern
 fill 93 64 -27 97 64 -27 minecraft:stone_brick_stairs[facing=south]
-fill 93 64 117 97 64 117 minecraft:stone_brick_stairs[facing=north]
+fill 93 64 109 97 64 109 minecraft:stone_brick_stairs[facing=north]
 fill 93 63 -28 97 63 -28 minecraft:stone_brick_stairs[facing=south]
-fill 93 63 118 97 63 118 minecraft:stone_brick_stairs[facing=north]
+fill 93 63 110 97 63 110 minecraft:stone_brick_stairs[facing=north]
 fill 93 62 -29 97 62 -29 minecraft:stone_brick_stairs[facing=south]
-fill 93 62 119 97 62 119 minecraft:stone_brick_stairs[facing=north]
+fill 93 62 111 97 62 111 minecraft:stone_brick_stairs[facing=north]
 fill 93 65 76 97 71 84 minecraft:air
 forceload remove 64 -48 128 128
 say [AshenW01] Grand North Bay Bridge built cleanly!
