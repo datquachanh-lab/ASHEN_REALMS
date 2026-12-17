@@ -38,6 +38,29 @@ worlds:
       no_spawn: true
       pvp_enabled: false
       aggro_reset_radius: 125
+      wall_perimeter:
+        enabled: true
+        radius_blocks: 120
+        no_spawn: true
+        pvp_enabled: false
+        aggro_reset_radius: 125
+        gates:
+          north_to_zone_1a:
+          - 95
+          - 66
+          - 55
+          south_to_boss_sanctum:
+          - 95
+          - 66
+          - 295
+          east_to_zone_1c:
+          - 215
+          - 66
+          - 175
+          west_to_zone_1b:
+          - -25
+          - 66
+          - 175
     wild_regions:
     - id: world_01_zone_east
       name: Pine Coast & Bay Ruins (Lv. 1-3)
@@ -131,6 +154,51 @@ worlds:
       rewards_divine_relic: solar_heart
     base_map_source: 'CurseForge: Fantasy Medieval City 1.21.4 (Silveran666, File
       7375330) + ashen_w01_valthera_overlay'
+    dirt_roads:
+    - id: road_south_sanctum
+      from:
+      - 95
+      - 66
+      - 295
+      via:
+      - 260
+      - 66
+      - 320
+      to:
+      - 480
+      - 66
+      - 425
+      connects: 'Dawnwatch South Gate -> Mini Boss #4 -> Fallen Guardian Sanctum'
+    - id: road_east_highlands
+      from:
+      - 215
+      - 66
+      - 175
+      to:
+      - 320
+      - 66
+      - 175
+      connects: Dawnwatch East Gate -> Zone 1C Highlands
+    - id: road_west_graveyard
+      from:
+      - -25
+      - 66
+      - 175
+      to:
+      - -110
+      - 66
+      - 175
+      connects: Dawnwatch West Gate -> Zone 1B Graveyard & Harbor
+    - id: road_north_coast
+      from:
+      - 95
+      - 66
+      - 55
+      to:
+      - 95
+      - 66
+      - -20
+      connects: Dawnwatch North Gate -> Zone 1A Pine Coast
   world_02:
     floor: 2
     display_name: Sylvaris

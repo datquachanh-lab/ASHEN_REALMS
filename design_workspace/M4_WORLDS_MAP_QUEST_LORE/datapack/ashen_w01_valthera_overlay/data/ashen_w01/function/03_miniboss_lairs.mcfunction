@@ -1,4 +1,4 @@
-say [AshenW01] [3/3] Building 4 Ruined Mini Boss Lairs V2...
+say [AshenW01] [3/5] Building 4 Ruined Mini Boss Lairs...
 fill -296 56 -336 -267 70 -304 minecraft:cobblestone
 fill -266 56 -336 -264 70 -304 minecraft:cobblestone
 fill -296 71 -336 -264 71 -304 minecraft:coarse_dirt
@@ -202,4 +202,5 @@ forceload remove -304 -344 -256 -296
 forceload remove 316 -304 364 -256
 forceload remove -364 236 -316 284
 forceload remove 236 296 284 344
-say [AshenW01] World 01 Valthera AAA Gothic Overlay V2 applied 100% cleanly!
+forceload add -32 48 224 176
+schedule function ashen_w01:04_safe_city_wall_north 10t

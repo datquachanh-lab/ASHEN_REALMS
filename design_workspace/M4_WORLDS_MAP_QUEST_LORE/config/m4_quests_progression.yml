@@ -107,6 +107,98 @@ floors:
       reward_gold: 750
       reward_floor_seal: floor_01_seal
       reward_divine_relic: solar_heart
+    side_and_bounty_quests:
+    - id: q_w01_bounty_normal
+      title: 'Daily Hunt: Cull the Ashen Pack'
+      giver_npc: npc_world_01_bounty_hunter
+      repeatable: DAILY
+      type: SLAY_MOBS
+      target_mobs:
+      - valthera_ashen_wolf
+      - valthera_ash_boar
+      - valthera_rotting_hound
+      count: 12
+      reward_gold: 250
+      reward_stones:
+        stone_t1: 1
+    - id: q_w01_bounty_elite
+      title: 'Wanted: Oathbreaker Vanguard'
+      giver_npc: npc_world_01_bounty_hunter
+      repeatable: DAILY
+      type: SLAY_ELITES
+      target_mobs:
+      - valthera_oathbreaker_knight
+      - valthera_mercenary_halberdier
+      - valthera_briar_stalker
+      count: 3
+      reward_gold: 450
+      reward_stones:
+        stone_t1: 2
+    - id: q_w01_bounty_miniboss
+      title: 'High Bounty: Terror of Valthera'
+      giver_npc: npc_world_01_bounty_hunter
+      repeatable: WEEKLY
+      type: SLAY_MINI_BOSS
+      target_mobs:
+      - valthera_armored_warbear
+      - valthera_crimson_executioner
+      - valthera_gilded_warhound
+      - valthera_wardstone_colossus
+      count: 1
+      reward_gold: 900
+      reward_stones:
+        stone_t1: 4
+    - id: q_w01_gather_iron
+      title: 'Supply Run: Forging the Garrison'
+      giver_npc: npc_world_01_gatherer
+      repeatable: DAILY
+      type: GATHER_MATERIALS
+      materials:
+        mat_floor_01: 6
+        mat_floor_02: 4
+      reward_gold: 320
+    - id: q_w01_alchemy_herbs
+      title: 'Ashen Tonic: Moss & Crow Feathers'
+      giver_npc: npc_world_01_alchemist
+      repeatable: ONCE
+      type: SLAY_AND_GATHER
+      target_mobs:
+      - valthera_moss_crawler
+      - valthera_scavenger_crow
+      count: 8
+      reward_gold: 220
+      reward_note: Unlocks Discounted Valthera Healing Tonics
+    - id: q_w01_scout_lairs
+      title: Cartographer of the Wastes
+      giver_npc: npc_world_01_scout
+      repeatable: ONCE
+      type: DISCOVER_ZONES
+      zones:
+      - world_01_zone_east
+      - world_01_zone_west
+      - world_01_zone_north
+      - world_01_guardian_arena
+      reward_gold: 400
+      reward_stones:
+        stone_t1: 2
+    - id: q_w01_combat_dodge
+      title: 'Soulslike Fundamentals: Perfect Evasion'
+      giver_npc: npc_world_01_trainer
+      repeatable: ONCE
+      type: COMBAT_DRILL
+      objective: Execute 5 successful Dodges (F / Double-Shift) and 1 Poise Break
+        against Valthera mobs
+      reward_gold: 300
+      reward_stones:
+        stone_t1: 1
+    - id: q_w01_lore_shards
+      title: Chronicles of the First Seal
+      giver_npc: npc_world_01_lorekeeper
+      repeatable: ONCE
+      type: LORE_INVESTIGATION
+      objective: Inspect the Dawnwatch Waystone, Haunted Graveyard, and Fallen Guardian
+        Gatehouse
+      reward_gold: 350
   world_02:
     floor: 2
     unlock_next_world: world_03

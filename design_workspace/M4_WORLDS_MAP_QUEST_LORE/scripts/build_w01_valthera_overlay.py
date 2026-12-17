@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """
-ASHEN REALMS: World 01 (Valthera) AAA Gothic-Medieval Overlay V2 (1.21.4 Datapack).
-Upgrades the non-destructive overlay on `Fantasy Medieval City (1.21.4)` with true
-MMORPG / Soulslike architectural depth, block-gradient texturing, Gothic arches,
-banners, hanging lantern chains, organic moss/ruin weathering, and a monumental
-Southern Cathedral Apse & Fallen Guardian Throne inside the r=45 Boss Sanctum.
+ASHEN REALMS: World 01 (Valthera) AAA Gothic-Medieval Overlay V3 (1.21.4 Datapack).
+Non-destructively upgrades `Fantasy Medieval City (1.21.4)` with:
+  1) Ornate Dawnwatch City Landmarks + 6 New NPC Stalls (Bounty Board, Alchemist Tent,
+     Combat Training Yard, Scout Post, Gatherer Depot, Lore Library) inside Safe City.
+  2) Safe City Perimeter Wall (r=120 around 95, 66, 175) with 12 watchtower bastions &
+     4 cardinal gates marking the exact No-Spawn / No-PvP boundary.
+  3) Textured Medieval Dirt Roads (dirt_path + coarse_dirt + gravel + lantern signposts)
+     connecting Safe City Gates to Zone 1A, Zone 1B, Mini Boss Lairs, and Boss Sanctum.
+  4) AAA Gothic Fallen Guardian Sanctum V2 (480, 74, 480, r=45) + 4 Mini Boss Lairs.
 """
 import json
 import math
@@ -41,19 +45,120 @@ def setb(x, y, z, block):
     return f"setblock {int(x)} {int(y)} {int(z)} {block}"
 
 
+def build_dirt_road(cmds, x1, z1, x2, z2, road_y=66, width=4, rng=None, label=""):
+    """Build a terrain-hugging medieval dirt road using native 1.21.4 `positioned over motion_blocking_no_leaves`."""
+    dist = math.hypot(x2 - x1, z2 - z1)
+    steps = max(1, int(dist / 2))
+    for i in range(steps + 1):
+        t = i / steps
+        wobble = math.sin(t * math.pi * 2.0) * 5.0 * math.sin(t * math.pi)
+        dx = (x2 - x1) / max(dist, 1.0)
+        dz = (z2 - z1) / max(dist, 1.0)
+        px = round(x1 + (x2 - x1) * t - dz * wobble)
+        pz = round(z1 + (z2 - z1) * t + dx * wobble)
+        surf = "minecraft:dirt_path"
+        if rng:
+            r = rng.random()
+            if r < 0.28:
+                surf = "minecraft:coarse_dirt"
+            elif r < 0.45:
+                surf = "minecraft:gravel"
+        # Snap to exact ground surface (ignoring tree leaves!) and paint road + clear low brush
+        pre = f"execute positioned {px} 160 {pz} positioned over motion_blocking_no_leaves run"
+        cmds.append(f"{pre} fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 {surf} replace minecraft:grass_block")
+        cmds.append(f"{pre} fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 {surf} replace minecraft:dirt")
+        cmds.append(f"{pre} fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 {surf} replace minecraft:podzol")
+        cmds.append(f"{pre} fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 minecraft:oak_planks replace minecraft:water")
+        cmds.append(f"{pre} fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:air replace #minecraft:logs")
+        cmds.append(f"{pre} fill ~-2 ~ ~-2 ~2 ~3 ~2 minecraft:air replace #minecraft:leaves")
+        # Roadside wooden lantern signposts every ~24 blocks
+        if i > 3 and i < steps - 3 and i % 12 == 0:
+            lx = round(px - dz * 3)
+            lz = round(pz + dx * 3)
+            lpre = f"execute positioned {lx} 160 {lz} positioned over motion_blocking_no_leaves run"
+            cmds.append(f"{lpre} fill ~ ~ ~ ~ ~3 ~ minecraft:spruce_fence")
+            cmds.append(f"{lpre} setblock ~ ~4 ~ minecraft:lantern")
+
+
+def build_safe_city_wall_and_roads():
+    """Build terrain-hugging Safe City Perimeter Wall (r=120 around 95, 175) & radiating dirt roads."""
+    rng = random.Random(101)
+    cx, cz, cr = 95, 175, 120
+
+    # Phase 4A (North Half: z <= 175) & 4B (South Half: z > 175), each <= 144 chunks (under 256 forceload cap!)
+    w1_n = ["say [AshenW01] [4A/5] Building Terrain-Hugging Safe City Wall North Half (r=120, No-Spawn / No-PvP)..."]
+    w1_s = ["say [AshenW01] [4B/5] Building Terrain-Hugging Safe City Wall South Half (r=120, No-Spawn / No-PvP)..."]
+    for deg in range(0, 360, 1):
+        if any(abs(((deg - g + 180) % 360) - 180) <= 4 for g in (0, 90, 180, 270)):
+            continue
+        rad = math.radians(deg)
+        wx = cx + round(cr * math.cos(rad))
+        wz = cz + round(cr * math.sin(rad))
+        target_w = w1_n if wz <= cz else w1_s
+        pre = f"execute positioned {wx} 160 {wz} positioned over motion_blocking_no_leaves run"
+        target_w.append(f"{pre} fill ~ ~-2 ~ ~ ~6 ~ minecraft:stone_bricks")
+        if deg % 3 == 0:
+            target_w.append(f"{pre} setblock ~ ~7 ~ minecraft:stone_brick_wall")
+        else:
+            target_w.append(f"{pre} setblock ~ ~7 ~ minecraft:deepslate_tile_slab")
+        if deg % 12 == 0:
+            target_w.append(f"{pre} setblock ~ ~8 ~ minecraft:lantern")
+
+    for i in range(12):
+        deg = i * 30
+        rad = math.radians(deg)
+        gx = cx + round(cr * math.cos(rad))
+        gz = cz + round(cr * math.sin(rad))
+        target_w = w1_n if gz <= cz else w1_s
+        if deg in (0, 90, 180, 270):
+            tx, tz = -round(math.sin(rad)), round(math.cos(rad))
+            for side in (-5, 5):
+                px, pz = gx + tx * side, gz + tz * side
+                pre = f"execute positioned {px} 160 {pz} positioned over motion_blocking_no_leaves run"
+                target_w.append(f"{pre} fill ~-2 ~-3 ~-2 ~2 ~10 ~2 minecraft:stone_bricks")
+                target_w.append(f"{pre} fill ~-2 ~11 ~-2 ~2 ~11 ~2 minecraft:deepslate_bricks")
+                target_w.append(f"{pre} setblock ~ ~12 ~ minecraft:campfire[lit=true]")
+            gpre = f"execute positioned {gx} 160 {gz} positioned over motion_blocking_no_leaves run"
+            target_w.append(f"{gpre} fill ~-4 ~7 ~-4 ~4 ~9 ~4 minecraft:deepslate_bricks")
+            target_w.append(f"{gpre} fill ~-3 ~ ~-3 ~3 ~6 ~3 minecraft:air")
+            target_w.append(f"{gpre} setblock ~ ~8 ~ minecraft:gold_block")
+        else:
+            pre = f"execute positioned {gx} 160 {gz} positioned over motion_blocking_no_leaves run"
+            target_w.append(f"{pre} fill ~-2 ~-3 ~-2 ~2 ~9 ~2 minecraft:stone_bricks")
+            target_w.append(f"{pre} fill ~-2 ~10 ~-2 ~2 ~10 ~2 minecraft:deepslate_bricks")
+            target_w.append(f"{pre} setblock ~ ~11 ~ minecraft:campfire[lit=true]")
+
+    w1_n.append("forceload remove -32 48 224 176")
+    w1_n.append("forceload add -32 176 224 304")
+    w1_n.append("schedule function ashen_w01:04_safe_city_wall_south 10t")
+
+    w1_s.append("forceload remove -32 176 224 304")
+    w1_s.append("forceload add 48 272 224 448")
+    w1_s.append("forceload add 224 272 480 448")
+    w1_s.append("schedule function ashen_w01:05_zone_dirt_roads 10t")
+
+    # Phase 5: Terrain-Hugging Medieval Dirt Roads leading to Wild Zones & Boss Sanctum
+    w2 = ["say [AshenW01] [5/5] Building Terrain-Hugging Dirt Roads from Safe City Gates to Wild Zones & Boss Sanctum..."]
+    build_dirt_road(w2, 95, 295, 260, 320, width=4, rng=rng)
+    build_dirt_road(w2, 260, 320, 480, 425, width=4, rng=rng)
+    build_dirt_road(w2, 215, 175, 320, 175, width=3, rng=rng)
+    build_dirt_road(w2, -25, 175, -110, 175, width=3, rng=rng)
+    build_dirt_road(w2, 95, 55, 95, -20, width=3, rng=rng)
+
+    w2.append("forceload remove 48 272 224 448")
+    w2.append("forceload remove 224 272 480 448")
+    w2.append("say [AshenW01] World 01 Valthera V3.1 (Terrain-Hugging Safe Wall + Dirt Roads + 12 NPCs + Gothic Sanctum) applied 100% cleanly!")
+    return w1_n, w1_s, w2
+
+
 def build_gothic_pillar(cmds, px, ay, pz, height=16, rng=None):
-    """Multi-layer fluted Gothic buttressed column with corbels, iron brazier & banners."""
-    # Stepped plinth base (3x3 -> cross)
     cmds += fill(px - 2, ay, pz - 1, px + 2, ay + 1, pz + 1, "minecraft:deepslate_bricks")
     cmds += fill(px - 1, ay, pz - 2, px + 1, ay + 1, pz + 2, "minecraft:deepslate_bricks")
     cmds += fill(px - 1, ay + 2, pz - 1, px + 1, ay + 2, pz + 1, "minecraft:polished_deepslate")
-    # Main stone shaft (3x3 core with carved/recessed corners via stone_brick_wall)
     cmds += fill(px - 1, ay + 3, pz - 1, px + 1, ay + height - 2, pz + 1, "minecraft:stone_bricks")
-    # Fluted recessed vertical ribs on corners
     for dx in (-1, 1):
         for dz in (-1, 1):
             cmds += fill(px + dx, ay + 4, pz + dz, px + dx, ay + height - 4, pz + dz, "minecraft:deepslate_brick_wall")
-    # Weathering accents on shaft
     if rng:
         for _ in range(10):
             wx = px + rng.choice([-1, 0, 1])
@@ -65,43 +170,32 @@ def build_gothic_pillar(cmds, px, ay, pz, height=16, rng=None):
                     "minecraft:mossy_stone_bricks",
                     "minecraft:chiseled_stone_bricks",
                 ])))
-    # Capital crown (flared 5x5 cross)
     top = ay + height - 1
     cmds += fill(px - 1, top - 1, pz - 1, px + 1, top, pz + 1, "minecraft:deepslate_bricks")
     cmds += fill(px - 2, top, pz - 1, px + 2, top, pz + 1, "minecraft:deepslate_tile_slab[type=top]")
     cmds += fill(px - 1, top, pz - 2, px + 1, top, pz + 2, "minecraft:deepslate_tile_slab[type=top]")
-    # Glowing iron brazier cage on top
     cmds.append(setb(px, top + 1, pz, "minecraft:netherrack"))
     cmds.append(setb(px, top + 2, pz, "minecraft:campfire[lit=true]"))
     for dx, dz in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
         cmds.append(setb(px + dx, top + 1, pz + dz, "minecraft:iron_bars"))
         cmds.append(setb(px + dx, top - 2, pz + dz, "minecraft:lantern[hanging=true]"))
-    # Hanging royal crimson banner on pillar front
     cmds.append(setb(px, ay + 7, pz - 2, "minecraft:red_wall_banner[facing=north]"))
     cmds.append(setb(px, ay + 7, pz + 2, "minecraft:red_wall_banner[facing=south]"))
 
 
 def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
     rng = random.Random(4201)
-    cmds = [f"say [AshenW01] [2/3] Building AAA Gothic Fallen Guardian Sanctum V2 at ({ax}, {ay}, {az}, r={ar})..."]
-
-    # Clear arena air volume
+    cmds = [f"say [AshenW01] [2/5] Building AAA Gothic Fallen Guardian Sanctum V2 at ({ax}, {ay}, {az}, r={ar})..."]
     cmds += fill(ax - ar - 6, ay, az - ar - 14, ax + ar + 6, ay + 30, az + ar + 12, "minecraft:air")
-
-    # 1. Retaining cliff masonry foundation + base floor
     for dz in range(-ar, ar + 1):
         span = int(math.sqrt(ar * ar - dz * dz))
         cmds += fill(ax - span, 56, az + dz, ax + span, ay - 2, az + dz, "minecraft:stone_bricks")
         cmds += fill(ax - span, ay - 1, az + dz, ax + span, ay - 1, az + dz, "minecraft:deepslate_tiles")
-
-    # 2. Sun-Compass Floor Mosaic + Organic Ruin Texturing (cracked, mossy, cobbled, gilded)
-    # 8 cardinal & diagonal gilded pathways
     for r in range(6, ar - 3):
         for dx, dz in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
             cmds.append(setb(ax + dx * r, ay - 1, az + dz * r, "minecraft:polished_deepslate"))
             if r % 2 == 0:
                 cmds.append(setb(ax + dx * r, ay - 1, az + dz * r, "minecraft:gilded_blackstone"))
-            # Side trim
             sx, sz = -dz, dx
             cmds.append(setb(ax + dx * r + sx, ay - 1, az + dz * r + sz, "minecraft:stone_bricks"))
             cmds.append(setb(ax + dx * r - sx, ay - 1, az + dz * r - sz, "minecraft:stone_bricks"))
@@ -109,15 +203,11 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
             d = int(r * 0.7071)
             for dx, dz in [(1, 1), (1, -1), (-1, 1), (-1, -1)]:
                 cmds.append(setb(ax + dx * d, ay - 1, az + dz * d, "minecraft:chiseled_deepslate"))
-
-    # Concentric ceremonial rings (r=14, r=24, r=36)
     for ring_r, blk in [(14, "minecraft:gold_block"), (24, "minecraft:gilded_blackstone"), (36, "minecraft:polished_andesite")]:
         for deg in range(0, 360, 2):
             rad = math.radians(deg)
             rx, rz = ax + round(ring_r * math.cos(rad)), az + round(ring_r * math.sin(rad))
             cmds.append(setb(rx, ay - 1, rz, blk))
-
-    # Rich weathered floor speckles + moss patches near perimeter
     for _ in range(520):
         ang = rng.uniform(0, 2 * math.pi)
         dist = rng.uniform(7, ar - 2)
@@ -130,16 +220,12 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
                 cmds.append(setb(fx, ay, fz, rng.choice(["minecraft:moss_carpet", "minecraft:short_grass", "minecraft:poppy"])))
         else:
             cmds.append(setb(fx, ay - 1, fz, rng.choice([
-                "minecraft:cracked_deepslate_tiles",
-                "minecraft:polished_deepslate",
-                "minecraft:cobbled_deepslate",
-                "minecraft:deepslate_bricks",
+                "minecraft:cracked_deepslate_tiles", "minecraft:polished_deepslate",
+                "minecraft:cobbled_deepslate", "minecraft:deepslate_bricks",
             ])))
-
-    # 3. Multi-layered Curved Perimeter Battlement Wall + Moss/Crack Weathering
     for deg in range(0, 360, 2):
         if 256 <= deg <= 284:
-            continue  # Grand Northern Gate opening
+            continue
         rad = math.radians(deg)
         ox, oz = ax + round((ar - 1) * math.cos(rad)), az + round((ar - 1) * math.sin(rad))
         ix, iz = ax + round((ar - 2) * math.cos(rad)), az + round((ar - 2) * math.sin(rad))
@@ -150,11 +236,6 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
             cmds.append(setb(ox, ay + 8, oz, "minecraft:deepslate_tile_slab"))
         else:
             cmds.append(setb(ox, ay + 7, oz, "minecraft:stone_brick_slab"))
-        # Mossy weathering on lower wall
-        if rng.random() < 0.45:
-            cmds.append(setb(ix, ay + rng.randint(0, 2), iz, rng.choice(["minecraft:mossy_stone_bricks", "minecraft:cracked_stone_bricks"])))
-
-    # 4. 12 Monumental Fluted Gothic Pillars + Overhead Connecting Stone Arches & Hanging Lanterns
     pillar_coords = []
     for i in range(12):
         deg = i * 30
@@ -166,8 +247,6 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
         pz = az + round((ar - 4) * math.sin(rad))
         build_gothic_pillar(cmds, px, ay, pz, height=16, rng=rng)
         pillar_coords.append((px, pz))
-
-    # Connect adjacent pillars with sweeping Gothic stone arches & dangling lantern chains!
     for i in range(12):
         p1 = pillar_coords[i]
         p2 = pillar_coords[(i + 1) % 12]
@@ -178,50 +257,34 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
             t = s / steps
             bx = round(p1[0] + (p2[0] - p1[0]) * t)
             bz = round(p1[1] + (p2[1] - p1[1]) * t)
-            # Pointed Gothic arch curve peaking +5 blocks at midpoint
             arch_lift = round(5.0 * (1.0 - abs(2.0 * t - 1.0) ** 1.35))
             by = ay + 11 + arch_lift
             cmds += fill(bx, by, bz, bx, by + 1, bz, "minecraft:stone_bricks")
             cmds.append(setb(bx, by + 2, bz, "minecraft:deepslate_tile_slab"))
-            # Hanging iron chain + lantern at the apex of every arch
             if s == steps // 2:
                 cmds += fill(bx, by - 3, bz, bx, by - 1, bz, "minecraft:chain")
                 cmds.append(setb(bx, by - 4, bz, "minecraft:lantern[hanging=true]"))
-
-    # 5. Monumental Southern Boss Throne & Ruined Cathedral Apse (z = az + 36)
     tz = az + 34
-    # Raised 3-tier royal dais
     cmds += fill(ax - 12, ay, tz - 5, ax + 12, ay, tz + 6, "minecraft:deepslate_bricks")
     cmds += fill(ax - 9, ay + 1, tz - 3, ax + 9, ay + 1, tz + 5, "minecraft:polished_deepslate")
     cmds += fill(ax - 6, ay + 2, tz - 1, ax + 6, ay + 2, tz + 4, "minecraft:gilded_blackstone")
-    # Stepped approach stairs
     cmds += fill(ax - 5, ay, tz - 6, ax + 5, ay, tz - 6, "minecraft:deepslate_brick_stairs[facing=south]")
     cmds += fill(ax - 4, ay + 1, tz - 4, ax + 4, ay + 1, tz - 4, "minecraft:deepslate_brick_stairs[facing=south]")
-    # Towering 24-block Ruined Cathedral Apse Backdrop with 3 Gothic Lancet Windows
     cmds += fill(ax - 11, ay + 2, tz + 5, ax + 11, ay + 21, tz + 6, "minecraft:stone_bricks")
-    # 3 Gothic stained-glass lancet windows
     for wx in (ax - 7, ax, ax + 7):
         wh = 18 if wx == ax else 13
         cmds += fill(wx - 1, ay + 5, tz + 5, wx + 1, ay + wh, tz + 6, "minecraft:red_stained_glass_pane")
         cmds.append(setb(wx, ay + wh + 1, tz + 5, "minecraft:gold_block"))
-    # Central pointed cathedral gable + spire
     for g in range(10):
         cmds += fill(ax - 10 + g, ay + 21 + g // 2, tz + 5, ax + 10 - g, ay + 21 + g // 2, tz + 6, "minecraft:deepslate_bricks")
     cmds += fill(ax - 1, ay + 22, tz + 5, ax + 1, ay + 27, tz + 6, "minecraft:stone_bricks")
     cmds.append(setb(ax, ay + 28, tz + 5, "minecraft:gold_block"))
-    # Fallen Guardian Throne (Obsidian & Gold)
     cmds += fill(ax - 2, ay + 3, tz + 2, ax + 2, ay + 8, tz + 3, "minecraft:deepslate_bricks")
     cmds += fill(ax - 1, ay + 3, tz + 1, ax + 1, ay + 3, tz + 2, "minecraft:red_wool")
-    cmds += fill(ax - 2, ay + 4, tz + 1, ax - 2, ay + 5, tz + 2, "minecraft:gilded_blackstone")
-    cmds += fill(ax + 2, ay + 4, tz + 1, ax + 2, ay + 5, tz + 2, "minecraft:gilded_blackstone")
-    # Twin Soul-Fire Pedestals flanking the Throne
     for sx in (ax - 6, ax + 6):
         cmds += fill(sx - 1, ay + 2, tz - 1, sx + 1, ay + 4, tz + 1, "minecraft:deepslate_bricks")
         cmds.append(setb(sx, ay + 5, tz, "minecraft:soul_campfire[lit=true]"))
-
-    # 6. Grand Northern Triumphal Gatehouse & Processional Bridge (z = az - ar)
     gz = az - ar
-    # Twin Gatehouse Towers flanking the stairs
     for gx in (ax - 9, ax + 9):
         cmds += fill(gx - 3, 56, gz - 4, gx + 3, ay - 1, gz + 3, "minecraft:stone_bricks")
         cmds += fill(gx - 3, ay, gz - 4, gx + 3, ay + 16, gz + 3, "minecraft:stone_bricks", "hollow")
@@ -232,13 +295,9 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
         cmds += fill(gx - 3, ay + 18, gz - 4, gx + 3, ay + 18, gz + 3, "minecraft:air")
         cmds.append(setb(gx, ay + 18, gz, "minecraft:campfire[lit=true]"))
         cmds.append(setb(gx, ay + 10, gz - 5, "minecraft:red_wall_banner[facing=north]"))
-    # Overhead Gatehouse Bridge + Iron Portcullis
     cmds += fill(ax - 6, ay + 11, gz - 3, ax + 6, ay + 14, gz + 2, "minecraft:stone_bricks")
-    cmds += fill(ax - 6, ay + 15, gz - 3, ax + 6, ay + 15, gz - 3, "minecraft:stone_brick_wall")
-    cmds += fill(ax - 6, ay + 15, gz + 2, ax + 6, ay + 15, gz + 2, "minecraft:stone_brick_wall")
     cmds += fill(ax - 5, ay + 8, gz, ax + 5, ay + 10, gz, "minecraft:iron_bars")
     cmds.append(setb(ax, ay + 12, gz - 4, "minecraft:gold_block"))
-    # Wide Grand Approach Staircase with stepped parapet walls & lanterns
     for step in range(10):
         sy = ay - 1 - step
         sz = gz - 1 - step
@@ -249,8 +308,6 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
         if step % 3 == 0:
             cmds.append(setb(ax - 6, sy + 3, sz, "minecraft:lantern"))
             cmds.append(setb(ax + 6, sy + 3, sz, "minecraft:lantern"))
-
-    # 7. Central Fallen Guardian Summoning Altar (multi-tier + 4 floating lantern braziers)
     cmds += fill(ax - 5, ay - 1, az - 5, ax + 5, ay - 1, az + 5, "minecraft:gold_block")
     cmds += fill(ax - 3, ay, az - 3, ax + 3, ay, az + 3, "minecraft:chiseled_deepslate")
     cmds += fill(ax - 1, ay + 1, az - 1, ax + 1, ay + 1, az + 1, "minecraft:gilded_blackstone")
@@ -258,14 +315,9 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
     for bx, bz in [(-4, -4), (4, -4), (-4, 4), (4, 4)]:
         cmds += fill(ax + bx, ay, az + bz, ax + bx, ay + 2, az + bz, "minecraft:deepslate_brick_wall")
         cmds.append(setb(ax + bx, ay + 3, az + bz, "minecraft:soul_lantern"))
-
-    # 8. Atmospheric Fallen Ruin Pillars inside outer ring (cover for Soulslike combat!)
     for rx, rz in [(ax - 22, az - 14), (ax + 24, az - 10), (ax - 20, az + 16), (ax + 21, az + 18)]:
         cmds += fill(rx - 1, ay, rz - 1, rx + 1, ay + 4, rz + 1, "minecraft:mossy_stone_bricks")
         cmds += fill(rx, ay + 5, rz, rx, ay + 6, rz, "minecraft:cracked_stone_bricks")
-        cmds.append(setb(rx + 2, ay, rz, "minecraft:stone_brick_stairs[facing=west]"))
-        cmds.append(setb(rx - 2, ay, rz + 1, "minecraft:mossy_cobblestone_slab"))
-
     cmds.append("forceload remove 424 424 536 536")
     cmds.append("forceload add -304 -344 -256 -296")
     cmds.append("forceload add 316 -304 364 -256")
@@ -275,26 +327,26 @@ def build_boss_sanctum_v2(ax=480, ay=74, az=480, ar=45):
     return cmds
 
 
-def build_overlay_v2():
+def build_overlay_v3():
     meta = {
         "pack": {
             "pack_format": 61,
-            "description": "ASHEN REALMS World 01 Valthera AAA Gothic Overlay V2"
+            "description": "ASHEN REALMS World 01 Valthera AAA Overlay V3 (Safe Wall, Dirt Roads, 12 NPCs, Gothic Sanctum)"
         }
     }
     (DP_ROOT / "pack.mcmeta").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     master = [
-        "say [AshenW01] Applying ASHEN REALMS Valthera AAA Gothic Overlay V2...",
+        "say [AshenW01] Applying ASHEN REALMS Valthera V3 (Safe Wall + Dirt Roads + 12 NPC Stalls + Gothic Sanctum)...",
         "forceload add 48 128 160 240",
         "schedule function ashen_w01:01_city_landmarks 5t",
     ]
     (FN_DIR / "apply_all.mcfunction").write_text("\n".join(master) + "\n", encoding="utf-8")
 
-    # 1. Upgraded Ornate Medieval City Landmarks inside Dawnwatch (95, 66, 175)
-    c1 = ["say [AshenW01] [1/3] Building Ornate Dawnwatch Waystone Canopy, Royal Forge & Gatekeeper Arch..."]
+    # 1. City Landmarks + 6 New Quest/Bounty/Alchemist/Trainer NPC Stalls inside Dawnwatch (95, 66, 175)
+    c1 = ["say [AshenW01] [1/5] Building Dawnwatch Waystone, Forge & 6 New Quest/Bounty/Alchemist/Trainer Stalls..."]
     y = 66
-    # Ornate Waystone Arched Pavilion at (95, 66, 175)
+    # Waystone Canopy (95, 66, 175)
     c1 += fill(91, y - 2, 171, 99, y - 1, 179, "minecraft:stone_bricks")
     c1 += fill(92, y - 1, 172, 98, y - 1, 178, "minecraft:polished_andesite")
     c1 += fill(94, y - 1, 174, 96, y - 1, 176, "minecraft:gold_block")
@@ -303,43 +355,42 @@ def build_overlay_v2():
             c1 += fill(px, y, pz, px, y + 5, pz, "minecraft:deepslate_bricks")
             c1.append(setb(px, y + 6, pz, "minecraft:lantern"))
     c1 += fill(91, y + 6, 171, 99, y + 6, 179, "minecraft:deepslate_tile_slab")
-    c1 += fill(93, y + 7, 173, 97, y + 7, 177, "minecraft:stone_brick_slab")
     c1 += fill(95, y, 173, 95, y + 4, 173, "minecraft:lodestone")
     c1.append(setb(95, y + 5, 173, "minecraft:sea_lantern"))
 
-    # Detailed Medieval Royal Blacksmith Forge at (115, 66, 172)
+    # Royal Blacksmith Forge (115, 66, 172)
     bx, bz = 115, 172
     c1 += fill(bx - 4, y - 2, bz - 4, bx + 4, y - 1, bz + 4, "minecraft:deepslate_bricks")
     c1 += fill(bx - 4, y, bz - 4, bx + 4, y + 7, bz + 4, "minecraft:air")
     for px in (bx - 4, bx + 4):
         for pz in (bz - 4, bz + 4):
             c1 += fill(px, y, pz, px, y + 4, pz, "minecraft:dark_oak_log")
-    # Sloped pitched roof over forge
     for i in range(5):
         c1 += fill(bx - 5 + i, y + 4 + i // 2, bz - 5, bx - 5 + i, y + 4 + i // 2, bz + 5, "minecraft:deepslate_tile_slab")
         c1 += fill(bx + 5 - i, y + 4 + i // 2, bz - 5, bx + 5 - i, y + 4 + i // 2, bz + 5, "minecraft:deepslate_tile_slab")
-    # Glowing stone chimney hearth
     c1 += fill(bx + 2, y, bz - 2, bx + 4, y + 9, bz + 2, "minecraft:stone_bricks")
-    c1 += fill(bx + 2, y + 1, bz - 1, bx + 3, y + 2, bz + 1, "minecraft:air")
-    c1.append(setb(bx + 3, y, bz, "minecraft:lava"))
-    c1.append(setb(bx + 2, y + 1, bz, "minecraft:iron_bars"))
     c1.append(setb(bx, y, bz, "minecraft:anvil"))
     c1.append(setb(bx - 2, y, bz - 2, "minecraft:grindstone"))
-    c1.append(setb(bx - 2, y, bz + 2, "minecraft:water_cauldron[level=3]"))
     c1.append(setb(bx, y, bz - 3, "minecraft:blast_furnace[lit=true]"))
-    c1.append(setb(bx, y + 4, bz, "minecraft:lantern[hanging=true]"))
 
-    # Guardian Gatekeeper Triumphal Arch at (95, 66, 220)
-    gx, gz = 95, 220
-    c1 += fill(gx - 5, y - 2, gz - 2, gx + 5, y - 1, gz + 2, "minecraft:stone_bricks")
-    c1 += fill(gx - 4, y, gz - 1, gx - 3, y + 7, gz + 1, "minecraft:stone_bricks")
-    c1 += fill(gx + 3, y, gz - 1, gx + 4, y + 7, gz + 1, "minecraft:stone_bricks")
-    c1 += fill(gx - 4, y + 8, gz - 1, gx + 4, y + 9, gz + 1, "minecraft:deepslate_bricks")
-    c1 += fill(gx - 2, y + 6, gz, gx + 2, y + 7, gz, "minecraft:iron_bars")
-    c1.append(setb(gx - 4, y + 10, gz, "minecraft:campfire[lit=true]"))
-    c1.append(setb(gx + 4, y + 10, gz, "minecraft:campfire[lit=true]"))
-    c1.append(setb(gx - 3, y + 5, gz - 2, "minecraft:red_wall_banner[facing=north]"))
-    c1.append(setb(gx + 3, y + 5, gz - 2, "minecraft:red_wall_banner[facing=north]"))
+    # 6 New NPC Functional Stalls (Bounty Board, Gatherer, Alchemist, Scout, Combat Trainer, Lorekeeper)
+    stalls = [
+        (82, 160, "red_wool", "minecraft:smithing_table"),      # Bounty Master Torvald (Monster Hunting Quests)
+        (108, 160, "yellow_wool", "minecraft:barrel"),          # Quartermaster Lyra (Gathering Quests)
+        (118, 186, "purple_wool", "minecraft:brewing_stand"),   # Alchemist Vespera (Alchemy & Potions)
+        (72, 186, "green_wool", "minecraft:cartography_table"), # Scout Captain Rowan (Exploration Quests)
+        (95, 204, "orange_wool", "minecraft:target"),           # Combat Instructor Kaelen (Combat Drills)
+        (82, 204, "blue_wool", "minecraft:lectern"),            # Chronicler Evelyn (Lore & Racial Quests)
+    ]
+    for sx, sz, canopy, prop in stalls:
+        c1 += fill(sx - 2, y - 2, sz - 2, sx + 2, y - 1, sz + 2, "minecraft:cobblestone")
+        c1 += fill(sx - 2, y, sz - 2, sx + 2, y + 4, sz + 2, "minecraft:air")
+        for px in (sx - 2, sx + 2):
+            for pz in (sz - 2, sz + 2):
+                c1 += fill(px, y, pz, px, y + 3, pz, "minecraft:spruce_fence")
+        c1 += fill(sx - 2, y + 4, sz - 2, sx + 2, y + 4, sz + 2, f"minecraft:{canopy}")
+        c1.append(setb(sx, y, sz - 1, prop))
+        c1.append(setb(sx, y + 3, sz + 1, "minecraft:lantern[hanging=true]"))
 
     c1.append("forceload remove 48 128 160 240")
     c1.append("forceload add 424 424 536 536")
@@ -350,8 +401,8 @@ def build_overlay_v2():
     c2 = build_boss_sanctum_v2(480, 74, 480, 45)
     (FN_DIR / "02_boss_sanctum.mcfunction").write_text("\n".join(c2) + "\n", encoding="utf-8")
 
-    # 3. 4 Detailed Ruined Mini Boss Lairs (with broken Gothic arches & braziers)
-    c3 = ["say [AshenW01] [3/3] Building 4 Ruined Mini Boss Lairs V2..."]
+    # 3. 4 Mini Boss Lairs -> chains into 04_safe_city_wall
+    c3 = ["say [AshenW01] [3/5] Building 4 Ruined Mini Boss Lairs..."]
     lairs = [
         (-280, 72, -320, "minecraft:mossy_stone_bricks"),
         (340, 72, -280, "minecraft:polished_blackstone_bricks"),
@@ -371,16 +422,25 @@ def build_overlay_v2():
                 c3.append(setb(rx, ly + 7, rz, "minecraft:campfire[lit=true]"))
         c3 += fill(lx - 3, ly - 1, lz - 3, lx + 3, ly - 1, lz + 3, "minecraft:gilded_blackstone")
         c3.append(setb(lx, ly, lz, "minecraft:soul_campfire[lit=true]"))
-
     c3.append("forceload remove -304 -344 -256 -296")
     c3.append("forceload remove 316 -304 364 -256")
     c3.append("forceload remove -364 236 -316 284")
     c3.append("forceload remove 236 296 284 344")
-    c3.append("say [AshenW01] World 01 Valthera AAA Gothic Overlay V2 applied 100% cleanly!")
+    c3.append("forceload add -32 48 224 176")
+    c3.append("schedule function ashen_w01:04_safe_city_wall_north 10t")
     (FN_DIR / "03_miniboss_lairs.mcfunction").write_text("\n".join(c3) + "\n", encoding="utf-8")
 
-    print(f"W01_OVERLAY_V2_OK | sanctum_cmds={len(c2)} | city_cmds={len(c1)} | lairs_cmds={len(c3)}")
+    # 4 & 5. Safe City Perimeter Wall (split into North & South 144-chunk bands <= 256 limit!) + Dirt Roads
+    w1_n, w1_s, w2 = build_safe_city_wall_and_roads()
+    (FN_DIR / "04_safe_city_wall_north.mcfunction").write_text("\n".join(w1_n) + "\n", encoding="utf-8")
+    (FN_DIR / "04_safe_city_wall_south.mcfunction").write_text("\n".join(w1_s) + "\n", encoding="utf-8")
+    (FN_DIR / "05_zone_dirt_roads.mcfunction").write_text("\n".join(w2) + "\n", encoding="utf-8")
+    old_w = FN_DIR / "04_safe_city_wall.mcfunction"
+    if old_w.exists():
+        old_w.unlink()
+
+    print(f"W01_OVERLAY_V3_1_OK | city={len(c1)} | sanctum={len(c2)} | lairs={len(c3)} | wall_n={len(w1_n)} | wall_s={len(w1_s)} | roads={len(w2)}")
 
 
 if __name__ == "__main__":
-    build_overlay_v2()
+    build_overlay_v3()

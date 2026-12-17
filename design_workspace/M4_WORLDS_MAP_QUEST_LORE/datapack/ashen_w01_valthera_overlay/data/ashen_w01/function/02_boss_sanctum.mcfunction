@@ -1,4 +1,4 @@
-say [AshenW01] [2/3] Building AAA Gothic Fallen Guardian Sanctum V2 at (480, 74, 480, r=45)...
+say [AshenW01] [2/5] Building AAA Gothic Fallen Guardian Sanctum V2 at (480, 74, 480, r=45)...
 fill 429 74 421 432 104 537 minecraft:air
 fill 433 74 421 436 104 537 minecraft:air
 fill 437 74 421 440 104 537 minecraft:air
@@ -1945,7 +1945,6 @@ setblock 524 81 482 minecraft:stone_brick_slab
 fill 524 74 483 524 80 483 minecraft:stone_bricks
 fill 523 74 483 523 76 483 minecraft:deepslate_bricks
 setblock 524 81 483 minecraft:stone_brick_slab
-setblock 523 75 483 minecraft:cracked_stone_bricks
 fill 524 74 485 524 80 485 minecraft:stone_bricks
 fill 523 74 484 523 76 484 minecraft:deepslate_bricks
 setblock 524 81 485 minecraft:stone_brick_wall
@@ -1963,7 +1962,6 @@ setblock 523 82 489 minecraft:deepslate_tile_slab
 fill 523 74 491 523 80 491 minecraft:stone_bricks
 fill 522 74 490 522 76 490 minecraft:deepslate_bricks
 setblock 523 81 491 minecraft:stone_brick_slab
-setblock 522 76 490 minecraft:mossy_stone_bricks
 fill 522 74 492 522 80 492 minecraft:stone_bricks
 fill 521 74 492 521 76 492 minecraft:deepslate_bricks
 setblock 522 81 492 minecraft:stone_brick_slab
@@ -1977,25 +1975,20 @@ setblock 521 81 495 minecraft:stone_brick_slab
 fill 521 74 496 521 80 496 minecraft:stone_bricks
 fill 520 74 496 520 76 496 minecraft:deepslate_bricks
 setblock 521 81 496 minecraft:stone_brick_slab
-setblock 520 76 496 minecraft:mossy_stone_bricks
 fill 520 74 498 520 80 498 minecraft:stone_bricks
 fill 519 74 497 519 76 497 minecraft:deepslate_bricks
 setblock 520 81 498 minecraft:stone_brick_wall
 setblock 520 82 498 minecraft:deepslate_tile_slab
-setblock 519 74 497 minecraft:cracked_stone_bricks
 fill 520 74 499 520 80 499 minecraft:stone_bricks
 fill 519 74 499 519 76 499 minecraft:deepslate_bricks
 setblock 520 81 499 minecraft:stone_brick_slab
-setblock 519 74 499 minecraft:mossy_stone_bricks
 fill 519 74 501 519 80 501 minecraft:stone_bricks
 fill 518 74 500 518 76 500 minecraft:deepslate_bricks
 setblock 519 81 501 minecraft:stone_brick_slab
-setblock 518 75 500 minecraft:mossy_stone_bricks
 fill 518 74 502 518 80 502 minecraft:stone_bricks
 fill 517 74 501 517 76 501 minecraft:deepslate_bricks
 setblock 518 81 502 minecraft:stone_brick_wall
 setblock 518 82 502 minecraft:deepslate_tile_slab
-setblock 517 76 501 minecraft:mossy_stone_bricks
 fill 517 74 503 517 80 503 minecraft:stone_bricks
 fill 516 74 503 516 76 503 minecraft:deepslate_bricks
 setblock 517 81 503 minecraft:stone_brick_slab
@@ -2009,7 +2002,6 @@ setblock 516 82 506 minecraft:deepslate_tile_slab
 fill 515 74 507 515 80 507 minecraft:stone_bricks
 fill 514 74 506 514 76 506 minecraft:deepslate_bricks
 setblock 515 81 507 minecraft:stone_brick_slab
-setblock 514 75 506 minecraft:mossy_stone_bricks
 fill 514 74 508 514 80 508 minecraft:stone_bricks
 fill 513 74 508 513 76 508 minecraft:deepslate_bricks
 setblock 514 81 508 minecraft:stone_brick_slab
@@ -2017,7 +2009,6 @@ fill 513 74 509 513 80 509 minecraft:stone_bricks
 fill 512 74 509 512 76 509 minecraft:deepslate_bricks
 setblock 513 81 509 minecraft:stone_brick_wall
 setblock 513 82 509 minecraft:deepslate_tile_slab
-setblock 512 74 509 minecraft:cracked_stone_bricks
 fill 512 74 511 512 80 511 minecraft:stone_bricks
 fill 511 74 510 511 76 510 minecraft:deepslate_bricks
 setblock 512 81 511 minecraft:stone_brick_slab
@@ -2028,24 +2019,19 @@ fill 509 74 513 509 80 513 minecraft:stone_bricks
 fill 509 74 512 509 76 512 minecraft:deepslate_bricks
 setblock 509 81 513 minecraft:stone_brick_wall
 setblock 509 82 513 minecraft:deepslate_tile_slab
-setblock 509 75 512 minecraft:cracked_stone_bricks
 fill 508 74 514 508 80 514 minecraft:stone_bricks
 fill 508 74 513 508 76 513 minecraft:deepslate_bricks
 setblock 508 81 514 minecraft:stone_brick_slab
-setblock 508 74 513 minecraft:cracked_stone_bricks
 fill 507 74 515 507 80 515 minecraft:stone_bricks
 fill 506 74 514 506 76 514 minecraft:deepslate_bricks
 setblock 507 81 515 minecraft:stone_brick_slab
-setblock 506 76 514 minecraft:cracked_stone_bricks
 fill 506 74 516 506 80 516 minecraft:stone_bricks
 fill 505 74 515 505 76 515 minecraft:deepslate_bricks
 setblock 506 81 516 minecraft:stone_brick_wall
 setblock 506 82 516 minecraft:deepslate_tile_slab
-setblock 505 76 515 minecraft:cracked_stone_bricks
 fill 505 74 516 505 80 516 minecraft:stone_bricks
 fill 504 74 516 504 76 516 minecraft:deepslate_bricks
 setblock 505 81 516 minecraft:stone_brick_slab
-setblock 504 75 516 minecraft:mossy_stone_bricks
 fill 503 74 517 503 80 517 minecraft:stone_bricks
 fill 503 74 516 503 76 516 minecraft:deepslate_bricks
 setblock 503 81 517 minecraft:stone_brick_slab
@@ -2056,7 +2042,6 @@ setblock 502 82 518 minecraft:deepslate_tile_slab
 fill 501 74 519 501 80 519 minecraft:stone_bricks
 fill 500 74 518 500 76 518 minecraft:deepslate_bricks
 setblock 501 81 519 minecraft:stone_brick_slab
-setblock 500 75 518 minecraft:mossy_stone_bricks
 fill 499 74 520 499 80 520 minecraft:stone_bricks
 fill 499 74 519 499 76 519 minecraft:deepslate_bricks
 setblock 499 81 520 minecraft:stone_brick_slab
@@ -2064,28 +2049,22 @@ fill 498 74 520 498 80 520 minecraft:stone_bricks
 fill 497 74 519 497 76 519 minecraft:deepslate_bricks
 setblock 498 81 520 minecraft:stone_brick_wall
 setblock 498 82 520 minecraft:deepslate_tile_slab
-setblock 497 76 519 minecraft:mossy_stone_bricks
 fill 496 74 521 496 80 521 minecraft:stone_bricks
 fill 496 74 520 496 76 520 minecraft:deepslate_bricks
 setblock 496 81 521 minecraft:stone_brick_slab
-setblock 496 76 520 minecraft:cracked_stone_bricks
 fill 495 74 521 495 80 521 minecraft:stone_bricks
 fill 495 74 520 495 76 520 minecraft:deepslate_bricks
 setblock 495 81 521 minecraft:stone_brick_slab
-setblock 495 76 520 minecraft:cracked_stone_bricks
 fill 494 74 522 494 80 522 minecraft:stone_bricks
 fill 493 74 521 493 76 521 minecraft:deepslate_bricks
 setblock 494 81 522 minecraft:stone_brick_wall
 setblock 494 82 522 minecraft:deepslate_tile_slab
-setblock 493 75 521 minecraft:cracked_stone_bricks
 fill 492 74 522 492 80 522 minecraft:stone_bricks
 fill 492 74 521 492 76 521 minecraft:deepslate_bricks
 setblock 492 81 522 minecraft:stone_brick_slab
-setblock 492 74 521 minecraft:mossy_stone_bricks
 fill 491 74 523 491 80 523 minecraft:stone_bricks
 fill 490 74 522 490 76 522 minecraft:deepslate_bricks
 setblock 491 81 523 minecraft:stone_brick_slab
-setblock 490 74 522 minecraft:mossy_stone_bricks
 fill 489 74 523 489 80 523 minecraft:stone_bricks
 fill 489 74 522 489 76 522 minecraft:deepslate_bricks
 setblock 489 81 523 minecraft:stone_brick_wall
@@ -2096,20 +2075,16 @@ setblock 488 81 523 minecraft:stone_brick_slab
 fill 486 74 524 486 80 524 minecraft:stone_bricks
 fill 486 74 523 486 76 523 minecraft:deepslate_bricks
 setblock 486 81 524 minecraft:stone_brick_slab
-setblock 486 75 523 minecraft:mossy_stone_bricks
 fill 485 74 524 485 80 524 minecraft:stone_bricks
 fill 484 74 523 484 76 523 minecraft:deepslate_bricks
 setblock 485 81 524 minecraft:stone_brick_wall
 setblock 485 82 524 minecraft:deepslate_tile_slab
-setblock 484 75 523 minecraft:cracked_stone_bricks
 fill 483 74 524 483 80 524 minecraft:stone_bricks
 fill 483 74 523 483 76 523 minecraft:deepslate_bricks
 setblock 483 81 524 minecraft:stone_brick_slab
-setblock 483 76 523 minecraft:cracked_stone_bricks
 fill 482 74 524 482 80 524 minecraft:stone_bricks
 fill 482 74 523 482 76 523 minecraft:deepslate_bricks
 setblock 482 81 524 minecraft:stone_brick_slab
-setblock 482 76 523 minecraft:cracked_stone_bricks
 fill 480 74 524 480 80 524 minecraft:stone_bricks
 fill 480 74 523 480 76 523 minecraft:deepslate_bricks
 setblock 480 81 524 minecraft:stone_brick_wall
@@ -2117,7 +2092,6 @@ setblock 480 82 524 minecraft:deepslate_tile_slab
 fill 478 74 524 478 80 524 minecraft:stone_bricks
 fill 478 74 523 478 76 523 minecraft:deepslate_bricks
 setblock 478 81 524 minecraft:stone_brick_slab
-setblock 478 75 523 minecraft:cracked_stone_bricks
 fill 477 74 524 477 80 524 minecraft:stone_bricks
 fill 477 74 523 477 76 523 minecraft:deepslate_bricks
 setblock 477 81 524 minecraft:stone_brick_slab
@@ -2125,7 +2099,6 @@ fill 475 74 524 475 80 524 minecraft:stone_bricks
 fill 476 74 523 476 76 523 minecraft:deepslate_bricks
 setblock 475 81 524 minecraft:stone_brick_wall
 setblock 475 82 524 minecraft:deepslate_tile_slab
-setblock 476 75 523 minecraft:cracked_stone_bricks
 fill 474 74 524 474 80 524 minecraft:stone_bricks
 fill 474 74 523 474 76 523 minecraft:deepslate_bricks
 setblock 474 81 524 minecraft:stone_brick_slab
@@ -2136,7 +2109,6 @@ fill 471 74 523 471 80 523 minecraft:stone_bricks
 fill 471 74 522 471 76 522 minecraft:deepslate_bricks
 setblock 471 81 523 minecraft:stone_brick_wall
 setblock 471 82 523 minecraft:deepslate_tile_slab
-setblock 471 74 522 minecraft:cracked_stone_bricks
 fill 469 74 523 469 80 523 minecraft:stone_bricks
 fill 470 74 522 470 76 522 minecraft:deepslate_bricks
 setblock 469 81 523 minecraft:stone_brick_slab
@@ -2147,38 +2119,32 @@ fill 466 74 522 466 80 522 minecraft:stone_bricks
 fill 467 74 521 467 76 521 minecraft:deepslate_bricks
 setblock 466 81 522 minecraft:stone_brick_wall
 setblock 466 82 522 minecraft:deepslate_tile_slab
-setblock 467 76 521 minecraft:mossy_stone_bricks
 fill 465 74 521 465 80 521 minecraft:stone_bricks
 fill 465 74 520 465 76 520 minecraft:deepslate_bricks
 setblock 465 81 521 minecraft:stone_brick_slab
 fill 464 74 521 464 80 521 minecraft:stone_bricks
 fill 464 74 520 464 76 520 minecraft:deepslate_bricks
 setblock 464 81 521 minecraft:stone_brick_slab
-setblock 464 76 520 minecraft:mossy_stone_bricks
 fill 462 74 520 462 80 520 minecraft:stone_bricks
 fill 463 74 519 463 76 519 minecraft:deepslate_bricks
 setblock 462 81 520 minecraft:stone_brick_wall
 setblock 462 82 520 minecraft:deepslate_tile_slab
-setblock 463 74 519 minecraft:cracked_stone_bricks
 fill 461 74 520 461 80 520 minecraft:stone_bricks
 fill 461 74 519 461 76 519 minecraft:deepslate_bricks
 setblock 461 81 520 minecraft:stone_brick_slab
 fill 459 74 519 459 80 519 minecraft:stone_bricks
 fill 460 74 518 460 76 518 minecraft:deepslate_bricks
 setblock 459 81 519 minecraft:stone_brick_slab
-setblock 460 75 518 minecraft:cracked_stone_bricks
 fill 458 74 518 458 80 518 minecraft:stone_bricks
 fill 459 74 517 459 76 517 minecraft:deepslate_bricks
 setblock 458 81 518 minecraft:stone_brick_wall
 setblock 458 82 518 minecraft:deepslate_tile_slab
-setblock 459 74 517 minecraft:mossy_stone_bricks
 fill 457 74 517 457 80 517 minecraft:stone_bricks
 fill 457 74 516 457 76 516 minecraft:deepslate_bricks
 setblock 457 81 517 minecraft:stone_brick_slab
 fill 455 74 516 455 80 516 minecraft:stone_bricks
 fill 456 74 516 456 76 516 minecraft:deepslate_bricks
 setblock 455 81 516 minecraft:stone_brick_slab
-setblock 456 76 516 minecraft:cracked_stone_bricks
 fill 454 74 516 454 80 516 minecraft:stone_bricks
 fill 455 74 515 455 76 515 minecraft:deepslate_bricks
 setblock 454 81 516 minecraft:stone_brick_wall
@@ -2186,11 +2152,9 @@ setblock 454 82 516 minecraft:deepslate_tile_slab
 fill 453 74 515 453 80 515 minecraft:stone_bricks
 fill 454 74 514 454 76 514 minecraft:deepslate_bricks
 setblock 453 81 515 minecraft:stone_brick_slab
-setblock 454 76 514 minecraft:cracked_stone_bricks
 fill 452 74 514 452 80 514 minecraft:stone_bricks
 fill 452 74 513 452 76 513 minecraft:deepslate_bricks
 setblock 452 81 514 minecraft:stone_brick_slab
-setblock 452 75 513 minecraft:cracked_stone_bricks
 fill 451 74 513 451 80 513 minecraft:stone_bricks
 fill 451 74 512 451 76 512 minecraft:deepslate_bricks
 setblock 451 81 513 minecraft:stone_brick_wall
@@ -2205,7 +2169,6 @@ fill 447 74 509 447 80 509 minecraft:stone_bricks
 fill 448 74 509 448 76 509 minecraft:deepslate_bricks
 setblock 447 81 509 minecraft:stone_brick_wall
 setblock 447 82 509 minecraft:deepslate_tile_slab
-setblock 448 76 509 minecraft:cracked_stone_bricks
 fill 446 74 508 446 80 508 minecraft:stone_bricks
 fill 447 74 508 447 76 508 minecraft:deepslate_bricks
 setblock 446 81 508 minecraft:stone_brick_slab
@@ -2222,7 +2185,6 @@ setblock 444 81 505 minecraft:stone_brick_slab
 fill 443 74 503 443 80 503 minecraft:stone_bricks
 fill 444 74 503 444 76 503 minecraft:deepslate_bricks
 setblock 443 81 503 minecraft:stone_brick_slab
-setblock 444 74 503 minecraft:mossy_stone_bricks
 fill 442 74 502 442 80 502 minecraft:stone_bricks
 fill 443 74 501 443 76 501 minecraft:deepslate_bricks
 setblock 442 81 502 minecraft:stone_brick_wall
@@ -2230,7 +2192,6 @@ setblock 442 82 502 minecraft:deepslate_tile_slab
 fill 441 74 501 441 80 501 minecraft:stone_bricks
 fill 442 74 500 442 76 500 minecraft:deepslate_bricks
 setblock 441 81 501 minecraft:stone_brick_slab
-setblock 442 76 500 minecraft:mossy_stone_bricks
 fill 440 74 499 440 80 499 minecraft:stone_bricks
 fill 441 74 499 441 76 499 minecraft:deepslate_bricks
 setblock 440 81 499 minecraft:stone_brick_slab
@@ -2241,7 +2202,6 @@ setblock 440 82 498 minecraft:deepslate_tile_slab
 fill 439 74 496 439 80 496 minecraft:stone_bricks
 fill 440 74 496 440 76 496 minecraft:deepslate_bricks
 setblock 439 81 496 minecraft:stone_brick_slab
-setblock 440 75 496 minecraft:cracked_stone_bricks
 fill 439 74 495 439 80 495 minecraft:stone_bricks
 fill 440 74 495 440 76 495 minecraft:deepslate_bricks
 setblock 439 81 495 minecraft:stone_brick_slab
@@ -2255,7 +2215,6 @@ setblock 438 81 492 minecraft:stone_brick_slab
 fill 437 74 491 437 80 491 minecraft:stone_bricks
 fill 438 74 490 438 76 490 minecraft:deepslate_bricks
 setblock 437 81 491 minecraft:stone_brick_slab
-setblock 438 76 490 minecraft:mossy_stone_bricks
 fill 437 74 489 437 80 489 minecraft:stone_bricks
 fill 438 74 489 438 76 489 minecraft:deepslate_bricks
 setblock 437 81 489 minecraft:stone_brick_wall
@@ -2263,36 +2222,29 @@ setblock 437 82 489 minecraft:deepslate_tile_slab
 fill 437 74 488 437 80 488 minecraft:stone_bricks
 fill 438 74 487 438 76 487 minecraft:deepslate_bricks
 setblock 437 81 488 minecraft:stone_brick_slab
-setblock 438 76 487 minecraft:cracked_stone_bricks
 fill 436 74 486 436 80 486 minecraft:stone_bricks
 fill 437 74 486 437 76 486 minecraft:deepslate_bricks
 setblock 436 81 486 minecraft:stone_brick_slab
-setblock 437 74 486 minecraft:mossy_stone_bricks
 fill 436 74 485 436 80 485 minecraft:stone_bricks
 fill 437 74 484 437 76 484 minecraft:deepslate_bricks
 setblock 436 81 485 minecraft:stone_brick_wall
 setblock 436 82 485 minecraft:deepslate_tile_slab
-setblock 437 74 484 minecraft:mossy_stone_bricks
 fill 436 74 483 436 80 483 minecraft:stone_bricks
 fill 437 74 483 437 76 483 minecraft:deepslate_bricks
 setblock 436 81 483 minecraft:stone_brick_slab
 fill 436 74 482 436 80 482 minecraft:stone_bricks
 fill 437 74 482 437 76 482 minecraft:deepslate_bricks
 setblock 436 81 482 minecraft:stone_brick_slab
-setblock 437 75 482 minecraft:mossy_stone_bricks
 fill 436 74 480 436 80 480 minecraft:stone_bricks
 fill 437 74 480 437 76 480 minecraft:deepslate_bricks
 setblock 436 81 480 minecraft:stone_brick_wall
 setblock 436 82 480 minecraft:deepslate_tile_slab
-setblock 437 76 480 minecraft:mossy_stone_bricks
 fill 436 74 478 436 80 478 minecraft:stone_bricks
 fill 437 74 478 437 76 478 minecraft:deepslate_bricks
 setblock 436 81 478 minecraft:stone_brick_slab
-setblock 437 75 478 minecraft:mossy_stone_bricks
 fill 436 74 477 436 80 477 minecraft:stone_bricks
 fill 437 74 477 437 76 477 minecraft:deepslate_bricks
 setblock 436 81 477 minecraft:stone_brick_slab
-setblock 437 74 477 minecraft:cracked_stone_bricks
 fill 436 74 475 436 80 475 minecraft:stone_bricks
 fill 437 74 476 437 76 476 minecraft:deepslate_bricks
 setblock 436 81 475 minecraft:stone_brick_wall
@@ -2310,7 +2262,6 @@ setblock 437 82 471 minecraft:deepslate_tile_slab
 fill 437 74 469 437 80 469 minecraft:stone_bricks
 fill 438 74 470 438 76 470 minecraft:deepslate_bricks
 setblock 437 81 469 minecraft:stone_brick_slab
-setblock 438 74 470 minecraft:mossy_stone_bricks
 fill 438 74 468 438 80 468 minecraft:stone_bricks
 fill 439 74 468 439 76 468 minecraft:deepslate_bricks
 setblock 438 81 468 minecraft:stone_brick_slab
@@ -2318,7 +2269,6 @@ fill 438 74 466 438 80 466 minecraft:stone_bricks
 fill 439 74 467 439 76 467 minecraft:deepslate_bricks
 setblock 438 81 466 minecraft:stone_brick_wall
 setblock 438 82 466 minecraft:deepslate_tile_slab
-setblock 439 75 467 minecraft:cracked_stone_bricks
 fill 439 74 465 439 80 465 minecraft:stone_bricks
 fill 440 74 465 440 76 465 minecraft:deepslate_bricks
 setblock 439 81 465 minecraft:stone_brick_slab
@@ -2342,7 +2292,6 @@ setblock 442 82 458 minecraft:deepslate_tile_slab
 fill 443 74 457 443 80 457 minecraft:stone_bricks
 fill 444 74 457 444 76 457 minecraft:deepslate_bricks
 setblock 443 81 457 minecraft:stone_brick_slab
-setblock 444 76 457 minecraft:mossy_stone_bricks
 fill 444 74 455 444 80 455 minecraft:stone_bricks
 fill 444 74 456 444 76 456 minecraft:deepslate_bricks
 setblock 444 81 455 minecraft:stone_brick_slab
@@ -2360,7 +2309,6 @@ fill 447 74 451 447 80 451 minecraft:stone_bricks
 fill 448 74 451 448 76 451 minecraft:deepslate_bricks
 setblock 447 81 451 minecraft:stone_brick_wall
 setblock 447 82 451 minecraft:deepslate_tile_slab
-setblock 448 76 451 minecraft:cracked_stone_bricks
 fill 448 74 449 448 80 449 minecraft:stone_bricks
 fill 449 74 450 449 76 450 minecraft:deepslate_bricks
 setblock 448 81 449 minecraft:stone_brick_slab
@@ -2374,11 +2322,9 @@ setblock 451 82 447 minecraft:deepslate_tile_slab
 fill 452 74 446 452 80 446 minecraft:stone_bricks
 fill 452 74 447 452 76 447 minecraft:deepslate_bricks
 setblock 452 81 446 minecraft:stone_brick_slab
-setblock 452 74 447 minecraft:mossy_stone_bricks
 fill 453 74 445 453 80 445 minecraft:stone_bricks
 fill 454 74 446 454 76 446 minecraft:deepslate_bricks
 setblock 453 81 445 minecraft:stone_brick_slab
-setblock 454 74 446 minecraft:cracked_stone_bricks
 fill 454 74 444 454 80 444 minecraft:stone_bricks
 fill 455 74 445 455 76 445 minecraft:deepslate_bricks
 setblock 454 81 444 minecraft:stone_brick_wall
@@ -2389,7 +2335,6 @@ setblock 455 81 444 minecraft:stone_brick_slab
 fill 457 74 443 457 80 443 minecraft:stone_bricks
 fill 457 74 444 457 76 444 minecraft:deepslate_bricks
 setblock 457 81 443 minecraft:stone_brick_slab
-setblock 457 74 444 minecraft:cracked_stone_bricks
 fill 458 74 442 458 80 442 minecraft:stone_bricks
 fill 458 74 443 458 76 443 minecraft:deepslate_bricks
 setblock 458 81 442 minecraft:stone_brick_wall
@@ -2397,11 +2342,9 @@ setblock 458 82 442 minecraft:deepslate_tile_slab
 fill 459 74 441 459 80 441 minecraft:stone_bricks
 fill 460 74 442 460 76 442 minecraft:deepslate_bricks
 setblock 459 81 441 minecraft:stone_brick_slab
-setblock 460 74 442 minecraft:mossy_stone_bricks
 fill 461 74 440 461 80 440 minecraft:stone_bricks
 fill 461 74 441 461 76 441 minecraft:deepslate_bricks
 setblock 461 81 440 minecraft:stone_brick_slab
-setblock 461 75 441 minecraft:mossy_stone_bricks
 fill 462 74 440 462 80 440 minecraft:stone_bricks
 fill 463 74 441 463 76 441 minecraft:deepslate_bricks
 setblock 462 81 440 minecraft:stone_brick_wall
@@ -2416,7 +2359,6 @@ fill 466 74 438 466 80 438 minecraft:stone_bricks
 fill 467 74 439 467 76 439 minecraft:deepslate_bricks
 setblock 466 81 438 minecraft:stone_brick_wall
 setblock 466 82 438 minecraft:deepslate_tile_slab
-setblock 467 74 439 minecraft:cracked_stone_bricks
 fill 468 74 438 468 80 438 minecraft:stone_bricks
 fill 468 74 439 468 76 439 minecraft:deepslate_bricks
 setblock 468 81 438 minecraft:stone_brick_slab
@@ -2437,15 +2379,12 @@ fill 498 74 440 498 80 440 minecraft:stone_bricks
 fill 497 74 441 497 76 441 minecraft:deepslate_bricks
 setblock 498 81 440 minecraft:stone_brick_wall
 setblock 498 82 440 minecraft:deepslate_tile_slab
-setblock 497 76 441 minecraft:cracked_stone_bricks
 fill 499 74 440 499 80 440 minecraft:stone_bricks
 fill 499 74 441 499 76 441 minecraft:deepslate_bricks
 setblock 499 81 440 minecraft:stone_brick_slab
-setblock 499 76 441 minecraft:mossy_stone_bricks
 fill 501 74 441 501 80 441 minecraft:stone_bricks
 fill 500 74 442 500 76 442 minecraft:deepslate_bricks
 setblock 501 81 441 minecraft:stone_brick_slab
-setblock 500 74 442 minecraft:mossy_stone_bricks
 fill 502 74 442 502 80 442 minecraft:stone_bricks
 fill 502 74 443 502 76 443 minecraft:deepslate_bricks
 setblock 502 81 442 minecraft:stone_brick_wall
@@ -2473,7 +2412,6 @@ setblock 509 82 447 minecraft:deepslate_tile_slab
 fill 511 74 448 511 80 448 minecraft:stone_bricks
 fill 510 74 449 510 76 449 minecraft:deepslate_bricks
 setblock 511 81 448 minecraft:stone_brick_slab
-setblock 510 74 449 minecraft:mossy_stone_bricks
 fill 512 74 449 512 80 449 minecraft:stone_bricks
 fill 511 74 450 511 76 450 minecraft:deepslate_bricks
 setblock 512 81 449 minecraft:stone_brick_slab
@@ -2494,7 +2432,6 @@ setblock 516 82 454 minecraft:deepslate_tile_slab
 fill 516 74 455 516 80 455 minecraft:stone_bricks
 fill 516 74 456 516 76 456 minecraft:deepslate_bricks
 setblock 516 81 455 minecraft:stone_brick_slab
-setblock 516 74 456 minecraft:mossy_stone_bricks
 fill 517 74 457 517 80 457 minecraft:stone_bricks
 fill 516 74 457 516 76 457 minecraft:deepslate_bricks
 setblock 517 81 457 minecraft:stone_brick_slab
@@ -2502,11 +2439,9 @@ fill 518 74 458 518 80 458 minecraft:stone_bricks
 fill 517 74 458 517 76 458 minecraft:deepslate_bricks
 setblock 518 81 458 minecraft:stone_brick_wall
 setblock 518 82 458 minecraft:deepslate_tile_slab
-setblock 517 76 458 minecraft:mossy_stone_bricks
 fill 519 74 459 519 80 459 minecraft:stone_bricks
 fill 518 74 460 518 76 460 minecraft:deepslate_bricks
 setblock 519 81 459 minecraft:stone_brick_slab
-setblock 518 75 460 minecraft:cracked_stone_bricks
 fill 520 74 461 520 80 461 minecraft:stone_bricks
 fill 519 74 461 519 76 461 minecraft:deepslate_bricks
 setblock 520 81 461 minecraft:stone_brick_slab
@@ -2514,7 +2449,6 @@ fill 520 74 462 520 80 462 minecraft:stone_bricks
 fill 519 74 463 519 76 463 minecraft:deepslate_bricks
 setblock 520 81 462 minecraft:stone_brick_wall
 setblock 520 82 462 minecraft:deepslate_tile_slab
-setblock 519 74 463 minecraft:cracked_stone_bricks
 fill 521 74 464 521 80 464 minecraft:stone_bricks
 fill 520 74 464 520 76 464 minecraft:deepslate_bricks
 setblock 521 81 464 minecraft:stone_brick_slab
@@ -2528,16 +2462,13 @@ setblock 522 82 466 minecraft:deepslate_tile_slab
 fill 522 74 468 522 80 468 minecraft:stone_bricks
 fill 521 74 468 521 76 468 minecraft:deepslate_bricks
 setblock 522 81 468 minecraft:stone_brick_slab
-setblock 521 75 468 minecraft:mossy_stone_bricks
 fill 523 74 469 523 80 469 minecraft:stone_bricks
 fill 522 74 470 522 76 470 minecraft:deepslate_bricks
 setblock 523 81 469 minecraft:stone_brick_slab
-setblock 522 74 470 minecraft:cracked_stone_bricks
 fill 523 74 471 523 80 471 minecraft:stone_bricks
 fill 522 74 471 522 76 471 minecraft:deepslate_bricks
 setblock 523 81 471 minecraft:stone_brick_wall
 setblock 523 82 471 minecraft:deepslate_tile_slab
-setblock 522 76 471 minecraft:cracked_stone_bricks
 fill 523 74 472 523 80 472 minecraft:stone_bricks
 fill 522 74 473 522 76 473 minecraft:deepslate_bricks
 setblock 523 81 472 minecraft:stone_brick_slab
@@ -2551,11 +2482,9 @@ setblock 524 82 475 minecraft:deepslate_tile_slab
 fill 524 74 477 524 80 477 minecraft:stone_bricks
 fill 523 74 477 523 76 477 minecraft:deepslate_bricks
 setblock 524 81 477 minecraft:stone_brick_slab
-setblock 523 75 477 minecraft:cracked_stone_bricks
 fill 524 74 478 524 80 478 minecraft:stone_bricks
 fill 523 74 478 523 76 478 minecraft:deepslate_bricks
 setblock 524 81 478 minecraft:stone_brick_slab
-setblock 523 75 478 minecraft:cracked_stone_bricks
 fill 519 74 479 523 75 481 minecraft:deepslate_bricks
 fill 520 74 478 522 75 482 minecraft:deepslate_bricks
 fill 520 76 479 522 76 481 minecraft:polished_deepslate
@@ -2564,8 +2493,8 @@ fill 520 78 479 520 86 479 minecraft:deepslate_brick_wall
 fill 520 78 481 520 86 481 minecraft:deepslate_brick_wall
 fill 522 78 479 522 86 479 minecraft:deepslate_brick_wall
 fill 522 78 481 522 86 481 minecraft:deepslate_brick_wall
-setblock 520 83 480 minecraft:mossy_stone_bricks
-setblock 521 77 481 minecraft:mossy_stone_bricks
+setblock 520 86 480 minecraft:cracked_stone_bricks
+setblock 520 83 480 minecraft:cracked_stone_bricks
 fill 520 88 479 522 89 481 minecraft:deepslate_bricks
 fill 519 89 479 523 89 481 minecraft:deepslate_tile_slab[type=top]
 fill 520 89 478 522 89 482 minecraft:deepslate_tile_slab[type=top]
@@ -2589,8 +2518,11 @@ fill 515 78 499 515 86 499 minecraft:deepslate_brick_wall
 fill 515 78 501 515 86 501 minecraft:deepslate_brick_wall
 fill 517 78 499 517 86 499 minecraft:deepslate_brick_wall
 fill 517 78 501 517 86 501 minecraft:deepslate_brick_wall
-setblock 516 84 501 minecraft:mossy_stone_bricks
-setblock 515 77 500 minecraft:cracked_stone_bricks
+setblock 516 84 499 minecraft:chiseled_stone_bricks
+setblock 515 84 500 minecraft:cracked_stone_bricks
+setblock 517 78 500 minecraft:mossy_stone_bricks
+setblock 516 85 499 minecraft:cracked_stone_bricks
+setblock 516 85 499 minecraft:chiseled_stone_bricks
 fill 515 88 499 517 89 501 minecraft:deepslate_bricks
 fill 514 89 499 518 89 501 minecraft:deepslate_tile_slab[type=top]
 fill 515 89 498 517 89 502 minecraft:deepslate_tile_slab[type=top]
@@ -2614,12 +2546,9 @@ fill 500 78 515 500 86 515 minecraft:deepslate_brick_wall
 fill 500 78 517 500 86 517 minecraft:deepslate_brick_wall
 fill 502 78 515 502 86 515 minecraft:deepslate_brick_wall
 fill 502 78 517 502 86 517 minecraft:deepslate_brick_wall
-setblock 500 83 516 minecraft:cracked_stone_bricks
-setblock 501 78 517 minecraft:cracked_stone_bricks
-setblock 501 78 517 minecraft:mossy_stone_bricks
-setblock 501 87 517 minecraft:cracked_stone_bricks
-setblock 500 83 516 minecraft:mossy_stone_bricks
-setblock 501 78 515 minecraft:chiseled_stone_bricks
+setblock 501 83 517 minecraft:cracked_stone_bricks
+setblock 501 83 515 minecraft:chiseled_stone_bricks
+setblock 502 77 516 minecraft:mossy_stone_bricks
 fill 500 88 515 502 89 517 minecraft:deepslate_bricks
 fill 499 89 515 503 89 517 minecraft:deepslate_tile_slab[type=top]
 fill 500 89 514 502 89 518 minecraft:deepslate_tile_slab[type=top]
@@ -2643,11 +2572,11 @@ fill 479 78 520 479 86 520 minecraft:deepslate_brick_wall
 fill 479 78 522 479 86 522 minecraft:deepslate_brick_wall
 fill 481 78 520 481 86 520 minecraft:deepslate_brick_wall
 fill 481 78 522 481 86 522 minecraft:deepslate_brick_wall
-setblock 479 78 521 minecraft:cracked_stone_bricks
-setblock 479 80 521 minecraft:chiseled_stone_bricks
-setblock 479 82 521 minecraft:mossy_stone_bricks
-setblock 481 79 521 minecraft:chiseled_stone_bricks
-setblock 479 77 521 minecraft:chiseled_stone_bricks
+setblock 481 82 521 minecraft:cracked_stone_bricks
+setblock 480 81 522 minecraft:mossy_stone_bricks
+setblock 481 77 521 minecraft:cracked_stone_bricks
+setblock 479 81 521 minecraft:cracked_stone_bricks
+setblock 480 81 522 minecraft:chiseled_stone_bricks
 fill 479 88 520 481 89 522 minecraft:deepslate_bricks
 fill 478 89 520 482 89 522 minecraft:deepslate_tile_slab[type=top]
 fill 479 89 519 481 89 523 minecraft:deepslate_tile_slab[type=top]
@@ -2671,9 +2600,11 @@ fill 459 78 515 459 86 515 minecraft:deepslate_brick_wall
 fill 459 78 517 459 86 517 minecraft:deepslate_brick_wall
 fill 461 78 515 461 86 515 minecraft:deepslate_brick_wall
 fill 461 78 517 461 86 517 minecraft:deepslate_brick_wall
-setblock 460 83 515 minecraft:cracked_stone_bricks
-setblock 461 78 516 minecraft:cracked_stone_bricks
-setblock 460 83 517 minecraft:mossy_stone_bricks
+setblock 461 83 516 minecraft:chiseled_stone_bricks
+setblock 460 82 517 minecraft:cracked_stone_bricks
+setblock 460 81 517 minecraft:chiseled_stone_bricks
+setblock 461 78 516 minecraft:chiseled_stone_bricks
+setblock 460 86 515 minecraft:mossy_stone_bricks
 fill 459 88 515 461 89 517 minecraft:deepslate_bricks
 fill 458 89 515 462 89 517 minecraft:deepslate_tile_slab[type=top]
 fill 459 89 514 461 89 518 minecraft:deepslate_tile_slab[type=top]
@@ -2697,14 +2628,11 @@ fill 443 78 499 443 86 499 minecraft:deepslate_brick_wall
 fill 443 78 501 443 86 501 minecraft:deepslate_brick_wall
 fill 445 78 499 445 86 499 minecraft:deepslate_brick_wall
 fill 445 78 501 445 86 501 minecraft:deepslate_brick_wall
-setblock 444 83 501 minecraft:chiseled_stone_bricks
-setblock 443 86 500 minecraft:mossy_stone_bricks
-setblock 444 78 501 minecraft:mossy_stone_bricks
+setblock 444 79 499 minecraft:chiseled_stone_bricks
+setblock 444 85 499 minecraft:mossy_stone_bricks
+setblock 445 87 500 minecraft:chiseled_stone_bricks
+setblock 443 85 500 minecraft:chiseled_stone_bricks
 setblock 444 80 501 minecraft:mossy_stone_bricks
-setblock 443 82 500 minecraft:chiseled_stone_bricks
-setblock 444 85 499 minecraft:cracked_stone_bricks
-setblock 444 84 499 minecraft:mossy_stone_bricks
-setblock 444 77 499 minecraft:chiseled_stone_bricks
 fill 443 88 499 445 89 501 minecraft:deepslate_bricks
 fill 442 89 499 446 89 501 minecraft:deepslate_tile_slab[type=top]
 fill 443 89 498 445 89 502 minecraft:deepslate_tile_slab[type=top]
@@ -2728,10 +2656,12 @@ fill 438 78 479 438 86 479 minecraft:deepslate_brick_wall
 fill 438 78 481 438 86 481 minecraft:deepslate_brick_wall
 fill 440 78 479 440 86 479 minecraft:deepslate_brick_wall
 fill 440 78 481 440 86 481 minecraft:deepslate_brick_wall
-setblock 440 83 480 minecraft:mossy_stone_bricks
-setblock 439 78 479 minecraft:chiseled_stone_bricks
-setblock 440 77 480 minecraft:mossy_stone_bricks
-setblock 439 77 481 minecraft:mossy_stone_bricks
+setblock 439 78 481 minecraft:cracked_stone_bricks
+setblock 439 78 481 minecraft:chiseled_stone_bricks
+setblock 438 86 480 minecraft:mossy_stone_bricks
+setblock 439 84 481 minecraft:mossy_stone_bricks
+setblock 438 87 480 minecraft:chiseled_stone_bricks
+setblock 438 85 480 minecraft:chiseled_stone_bricks
 fill 438 88 479 440 89 481 minecraft:deepslate_bricks
 fill 437 89 479 441 89 481 minecraft:deepslate_tile_slab[type=top]
 fill 438 89 478 440 89 482 minecraft:deepslate_tile_slab[type=top]
@@ -2755,9 +2685,13 @@ fill 443 78 458 443 86 458 minecraft:deepslate_brick_wall
 fill 443 78 460 443 86 460 minecraft:deepslate_brick_wall
 fill 445 78 458 445 86 458 minecraft:deepslate_brick_wall
 fill 445 78 460 445 86 460 minecraft:deepslate_brick_wall
-setblock 444 85 458 minecraft:mossy_stone_bricks
-setblock 444 79 458 minecraft:cracked_stone_bricks
-setblock 444 78 458 minecraft:chiseled_stone_bricks
+setblock 445 85 459 minecraft:mossy_stone_bricks
+setblock 444 81 458 minecraft:cracked_stone_bricks
+setblock 443 87 459 minecraft:cracked_stone_bricks
+setblock 444 85 460 minecraft:cracked_stone_bricks
+setblock 444 79 458 minecraft:chiseled_stone_bricks
+setblock 444 83 460 minecraft:chiseled_stone_bricks
+setblock 445 83 459 minecraft:chiseled_stone_bricks
 fill 443 88 458 445 89 460 minecraft:deepslate_bricks
 fill 442 89 458 446 89 460 minecraft:deepslate_tile_slab[type=top]
 fill 443 89 457 445 89 461 minecraft:deepslate_tile_slab[type=top]
@@ -2781,11 +2715,11 @@ fill 458 78 443 458 86 443 minecraft:deepslate_brick_wall
 fill 458 78 445 458 86 445 minecraft:deepslate_brick_wall
 fill 460 78 443 460 86 443 minecraft:deepslate_brick_wall
 fill 460 78 445 460 86 445 minecraft:deepslate_brick_wall
-setblock 459 86 443 minecraft:chiseled_stone_bricks
-setblock 459 82 443 minecraft:chiseled_stone_bricks
-setblock 458 78 444 minecraft:mossy_stone_bricks
-setblock 458 82 444 minecraft:mossy_stone_bricks
-setblock 460 78 444 minecraft:cracked_stone_bricks
+setblock 459 80 445 minecraft:chiseled_stone_bricks
+setblock 458 87 444 minecraft:mossy_stone_bricks
+setblock 459 80 443 minecraft:mossy_stone_bricks
+setblock 460 77 444 minecraft:cracked_stone_bricks
+setblock 460 87 444 minecraft:mossy_stone_bricks
 fill 458 88 443 460 89 445 minecraft:deepslate_bricks
 fill 457 89 443 461 89 445 minecraft:deepslate_tile_slab[type=top]
 fill 458 89 442 460 89 446 minecraft:deepslate_tile_slab[type=top]
@@ -2809,9 +2743,11 @@ fill 500 78 443 500 86 443 minecraft:deepslate_brick_wall
 fill 500 78 445 500 86 445 minecraft:deepslate_brick_wall
 fill 502 78 443 502 86 443 minecraft:deepslate_brick_wall
 fill 502 78 445 502 86 445 minecraft:deepslate_brick_wall
-setblock 502 84 444 minecraft:mossy_stone_bricks
-setblock 501 85 445 minecraft:cracked_stone_bricks
-setblock 500 78 444 minecraft:cracked_stone_bricks
+setblock 501 85 443 minecraft:chiseled_stone_bricks
+setblock 501 87 445 minecraft:chiseled_stone_bricks
+setblock 501 78 443 minecraft:chiseled_stone_bricks
+setblock 502 77 444 minecraft:chiseled_stone_bricks
+setblock 502 82 444 minecraft:chiseled_stone_bricks
 fill 500 88 443 502 89 445 minecraft:deepslate_bricks
 fill 499 89 443 503 89 445 minecraft:deepslate_tile_slab[type=top]
 fill 500 89 442 502 89 446 minecraft:deepslate_tile_slab[type=top]
@@ -2835,10 +2771,9 @@ fill 515 78 458 515 86 458 minecraft:deepslate_brick_wall
 fill 515 78 460 515 86 460 minecraft:deepslate_brick_wall
 fill 517 78 458 517 86 458 minecraft:deepslate_brick_wall
 fill 517 78 460 517 86 460 minecraft:deepslate_brick_wall
-setblock 515 78 459 minecraft:cracked_stone_bricks
-setblock 516 86 458 minecraft:chiseled_stone_bricks
-setblock 517 83 459 minecraft:mossy_stone_bricks
-setblock 516 81 460 minecraft:chiseled_stone_bricks
+setblock 516 85 458 minecraft:chiseled_stone_bricks
+setblock 516 86 460 minecraft:cracked_stone_bricks
+setblock 516 84 460 minecraft:chiseled_stone_bricks
 fill 515 88 458 517 89 460 minecraft:deepslate_bricks
 fill 514 89 458 518 89 460 minecraft:deepslate_tile_slab[type=top]
 fill 515 89 457 517 89 461 minecraft:deepslate_tile_slab[type=top]
@@ -3240,8 +3175,6 @@ fill 479 96 519 481 101 520 minecraft:stone_bricks
 setblock 480 102 519 minecraft:gold_block
 fill 478 77 516 482 82 517 minecraft:deepslate_bricks
 fill 479 77 515 481 77 516 minecraft:red_wool
-fill 478 78 515 478 79 516 minecraft:gilded_blackstone
-fill 482 78 515 482 79 516 minecraft:gilded_blackstone
 fill 473 76 513 475 78 515 minecraft:deepslate_bricks
 setblock 474 79 514 minecraft:soul_campfire[lit=true]
 fill 485 76 513 487 78 515 minecraft:deepslate_bricks
@@ -3267,8 +3200,6 @@ fill 486 92 431 492 92 438 minecraft:air
 setblock 489 92 435 minecraft:campfire[lit=true]
 setblock 489 84 430 minecraft:red_wall_banner[facing=north]
 fill 474 85 432 486 88 437 minecraft:stone_bricks
-fill 474 89 432 486 89 432 minecraft:stone_brick_wall
-fill 474 89 437 486 89 437 minecraft:stone_brick_wall
 fill 475 82 435 485 84 435 minecraft:iron_bars
 setblock 480 86 431 minecraft:gold_block
 fill 475 73 434 485 73 434 minecraft:stone_brick_stairs[facing=south]
@@ -3333,20 +3264,12 @@ fill 484 74 484 484 76 484 minecraft:deepslate_brick_wall
 setblock 484 77 484 minecraft:soul_lantern
 fill 457 74 465 459 78 467 minecraft:mossy_stone_bricks
 fill 458 79 466 458 80 466 minecraft:cracked_stone_bricks
-setblock 460 74 466 minecraft:stone_brick_stairs[facing=west]
-setblock 456 74 467 minecraft:mossy_cobblestone_slab
 fill 503 74 469 505 78 471 minecraft:mossy_stone_bricks
 fill 504 79 470 504 80 470 minecraft:cracked_stone_bricks
-setblock 506 74 470 minecraft:stone_brick_stairs[facing=west]
-setblock 502 74 471 minecraft:mossy_cobblestone_slab
 fill 459 74 495 461 78 497 minecraft:mossy_stone_bricks
 fill 460 79 496 460 80 496 minecraft:cracked_stone_bricks
-setblock 462 74 496 minecraft:stone_brick_stairs[facing=west]
-setblock 458 74 497 minecraft:mossy_cobblestone_slab
 fill 500 74 497 502 78 499 minecraft:mossy_stone_bricks
 fill 501 79 498 501 80 498 minecraft:cracked_stone_bricks
-setblock 503 74 498 minecraft:stone_brick_stairs[facing=west]
-setblock 499 74 499 minecraft:mossy_cobblestone_slab
 forceload remove 424 424 536 536
 forceload add -304 -344 -256 -296
 forceload add 316 -304 364 -256

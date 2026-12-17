@@ -102,7 +102,49 @@ city_npcs:
     pos:
     - 95
     - 66
-    - 220
+    - 290
+  - id: npc_world_01_bounty_hunter
+    name: Bounty Master Torvald
+    role: BOUNTY_SLAY_QUESTS
+    pos:
+    - 82
+    - 66
+    - 160
+  - id: npc_world_01_gatherer
+    name: Quartermaster Lyra
+    role: GATHERING_QUESTS
+    pos:
+    - 108
+    - 66
+    - 160
+  - id: npc_world_01_alchemist
+    name: Alchemist Vespera
+    role: ALCHEMY_AND_POTIONS
+    pos:
+    - 118
+    - 66
+    - 186
+  - id: npc_world_01_scout
+    name: Scout Captain Rowan
+    role: EXPLORATION_QUESTS
+    pos:
+    - 72
+    - 66
+    - 186
+  - id: npc_world_01_trainer
+    name: Combat Instructor Kaelen
+    role: COMBAT_TRAINING_QUESTS
+    pos:
+    - 95
+    - 66
+    - 204
+  - id: npc_world_01_lorekeeper
+    name: Chronicler Evelyn
+    role: LORE_AND_RACIAL_QUESTS
+    pos:
+    - 82
+    - 66
+    - 204
   world_02:
   - id: npc_world_02_waystone
     name: Aethelgard Canopy Waystone
