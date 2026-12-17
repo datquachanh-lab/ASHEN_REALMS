@@ -715,7 +715,8 @@ def build_mountain_wall_and_astar_road(sampler: TerrainSampler):
             cmds.append(f"forceload add {next_box[0]} {next_box[1]} {next_box[2]} {next_box[3]}")
             cmds.append(f"schedule function ashen_w01:{next_fn} 10t")
         else:
-            cmds.append("say [AshenW01] World 01 Valthera V5.4 (Royal Highway + Bridges + Tall Mountain Wall + Gothic Sanctum) built 100% cleanly!")
+            cmds.append("schedule function ashen_w01:05_north_bay_bridge 5t")
+            cmds.append("say [AshenW01] World 01 Valthera V6 (Royal Highway + North Bay Bridge + Tall Mountain Wall + Gothic Sanctum) built 100% cleanly!")
         return cmds
 
     r1 = emit_road_segment(
@@ -800,6 +801,52 @@ def build_v5():
     c1.append("forceload add 424 424 536 536")
     c1.append("schedule function ashen_w01:02_boss_sanctum 10t")
     (FN_DIR / "01_city_landmarks.mcfunction").write_text("\n".join(c1) + "\n", encoding="utf-8")
+
+    # 5. Grand Medieval Stone-Arch Bay Bridge connecting Dawnwatch (z=134) through North Gate (z=80) to Northern Desert Harbor Island (z=-26)
+    br = [
+        "say [AshenW01] [5/5] Building Grand Medieval Stone-Arch Bay Bridge across North Bay (z=134 -> z=-26)...",
+        "forceload add 64 -48 128 144",
+    ]
+    bx = 95
+    by = 65  # 3 blocks above water (y=62) for clean boat clearance & dry deck
+    z_start, z_end = -26, 134
+    # Clear air above bridge deck
+    br += fill(bx - 3, by, z_start, bx + 3, by + 6, z_end, "minecraft:air")
+    # Deck: stone_bricks side curbs (bx+/-3), oak_planks lanes (bx+/-2, bx+/-1), polished_andesite/cobble center (bx)
+    br += fill(bx - 3, by - 1, z_start, bx + 3, by - 1, z_end, "minecraft:stone_bricks")
+    br += fill(bx - 2, by - 1, z_start, bx + 2, by - 1, z_end, "minecraft:oak_planks")
+    br += fill(bx, by - 1, z_start, bx, by - 1, z_end, "minecraft:cobblestone")
+    # Bridge side railings (stone_brick_wall on both sides, keeping North Gate archway piers clear at z=76..84)
+    for z in range(z_start, z_end + 1):
+        if 76 <= z <= 84:
+            continue
+        br.append(setb(bx - 3, by, z, "minecraft:stone_brick_wall"))
+        br.append(setb(bx + 3, by, z, "minecraft:stone_brick_wall"))
+    # Stone-arch piers every 14 blocks down to seabed (y=48) + glowing lamppost pillars
+    for z in range(z_start + 6, z_end - 4, 14):
+        if 73 <= z <= 87:
+            continue
+        # Solid seabed stone piers on left & right + cross-beam under deck
+        br += fill(bx - 3, 48, z - 1, bx - 2, by - 2, z + 1, "minecraft:stone_bricks")
+        br += fill(bx + 2, 48, z - 1, bx + 3, by - 2, z + 1, "minecraft:stone_bricks")
+        br += fill(bx - 3, by - 2, z, bx + 3, by - 2, z, "minecraft:deepslate_bricks")
+        # Curved arch brackets on piers
+        br += fill(bx - 3, by - 2, z - 2, bx + 3, by - 2, z - 2, "minecraft:stone_brick_slab[type=top]")
+        br += fill(bx - 3, by - 2, z + 2, bx + 3, by - 2, z + 2, "minecraft:stone_brick_slab[type=top]")
+        # Lamppost pillars on both sides of deck
+        for side in (-3, 3):
+            br += fill(bx + side, by, z, bx + side, by + 1, z, "minecraft:deepslate_bricks")
+            br.append(setb(bx + side, by + 2, z, "minecraft:stone_brick_wall"))
+            br.append(setb(bx + side, by + 3, z, "minecraft:lantern"))
+    # Smooth stepped landing ramps at both ends (North Harbor z=-27..-29 and South Dawnwatch z=135..137)
+    for step in range(3):
+        br += fill(bx - 2, by - 1 - step, z_start - 1 - step, bx + 2, by - 1 - step, z_start - 1 - step, "minecraft:stone_brick_stairs[facing=south]")
+        br += fill(bx - 2, by - 1 - step, z_end + 1 + step, bx + 2, by - 1 - step, z_end + 1 + step, "minecraft:stone_brick_stairs[facing=north]")
+    # Ensure North Gate archway itself has clean walkable floor & clear passage
+    br += fill(bx - 2, by, 76, bx + 2, by + 6, 84, "minecraft:air")
+    br.append("forceload remove 64 -48 128 144")
+    br.append("say [AshenW01] Grand North Bay Bridge built cleanly!")
+    (FN_DIR / "05_north_bay_bridge.mcfunction").write_text("\n".join(br) + "\n", encoding="utf-8")
 
     c2 = build_boss_sanctum(480, 74, 480, 45)
     (FN_DIR / "02_boss_sanctum.mcfunction").write_text("\n".join(c2) + "\n", encoding="utf-8")
