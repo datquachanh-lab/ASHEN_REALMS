@@ -1,0 +1,666 @@
+{
+  "before": {
+    "pack_sha256": "66f696d994b573e5ce8966e2046a26aede5b58ba3f73cf59d487bdeaaa0a7a21",
+    "client_jar_sha256": "c17c450c6e72cc51297daa57ce38f800aa01cf022b743daa21a0512d326d894e",
+    "status": "OFFLINE_ESTIMATE",
+    "lines": {
+      "idle": "HP 447/705 | MP 102/104 | STA 120/126 | POISE 127/184",
+      "cooldown": "HP447/705 MP102/104 STA120/126 POISE127/184 CD 0.9s",
+      "hit": "HP447/705 MP102/104 STA120/126 POISE127/184 CD 0.9s RES x1",
+      "recovered": "HP 447/705 | MP 102/104 | STA 120/126 | POISE 127/184 | RES x1",
+      "grace": "HP 447/705 | MP 102/104 | STA 120/126 | POISE 127/184 | GRC x2",
+      "combat": "HP447/705 MP102/104 STA120/126 POISE127/184 COMBAT 5.0s CD 0.9s",
+      "shield": "HP 447/705 (+35) | MP 102/104 | STA 120/126 | POISE 127/184 | STUN 1.0s | RES x2 | GRC x1"
+    },
+    "widths": {
+      "idle": 284,
+      "cooldown": 290,
+      "hit": 328,
+      "recovered": 328,
+      "grace": 328,
+      "combat": 354,
+      "shield": 460
+    },
+    "rows": [
+      {
+        "screen": [
+          1080,
+          680
+        ],
+        "gui": 1,
+        "blade_x": 839,
+        "gap": {
+          "idle": 156,
+          "cooldown": 153,
+          "hit": 134,
+          "recovered": 134,
+          "grace": 134,
+          "combat": 121,
+          "shield": 68
+        }
+      },
+      {
+        "screen": [
+          1080,
+          680
+        ],
+        "gui": 2,
+        "blade_x": 842,
+        "gap": {
+          "idle": 16,
+          "cooldown": 10,
+          "hit": -28,
+          "recovered": -28,
+          "grace": -28,
+          "combat": -54,
+          "shield": -160
+        }
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 1,
+        "blade_x": 836,
+        "gap": {
+          "idle": 181,
+          "cooldown": 178,
+          "hit": 159,
+          "recovered": 159,
+          "grace": 159,
+          "combat": 146,
+          "shield": 93
+        }
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 2,
+        "blade_x": 857,
+        "gap": {
+          "idle": 59,
+          "cooldown": 53,
+          "hit": 15,
+          "recovered": 15,
+          "grace": 15,
+          "combat": -11,
+          "shield": -117
+        }
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 3,
+        "blade_x": 831,
+        "gap": {
+          "idle": -109,
+          "cooldown": -118,
+          "hit": -175,
+          "recovered": -175,
+          "grace": -175,
+          "combat": -214,
+          "shield": -373
+        }
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 1,
+        "blade_x": 955,
+        "gap": {
+          "idle": 172,
+          "cooldown": 169,
+          "hit": 150,
+          "recovered": 150,
+          "grace": 150,
+          "combat": 137,
+          "shield": 84
+        }
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 2,
+        "blade_x": 960,
+        "gap": {
+          "idle": 34,
+          "cooldown": 28,
+          "hit": -10,
+          "recovered": -10,
+          "grace": -10,
+          "combat": -36,
+          "shield": -142
+        }
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 3,
+        "blade_x": 941,
+        "gap": {
+          "idle": -126,
+          "cooldown": -135,
+          "hit": -192,
+          "recovered": -192,
+          "grace": -192,
+          "combat": -231,
+          "shield": -390
+        }
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 1,
+        "blade_x": 1412,
+        "gap": {
+          "idle": 309,
+          "cooldown": 306,
+          "hit": 287,
+          "recovered": 287,
+          "grace": 287,
+          "combat": 274,
+          "shield": 221
+        }
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 2,
+        "blade_x": 1452,
+        "gap": {
+          "idle": 206,
+          "cooldown": 200,
+          "hit": 162,
+          "recovered": 162,
+          "grace": 162,
+          "combat": 136,
+          "shield": 30
+        }
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 3,
+        "blade_x": 1440,
+        "gap": {
+          "idle": 51,
+          "cooldown": 42,
+          "hit": -15,
+          "recovered": -15,
+          "grace": -15,
+          "combat": -54,
+          "shield": -213
+        }
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 4,
+        "blade_x": 1408,
+        "gap": {
+          "idle": -124,
+          "cooldown": -136,
+          "hit": -212,
+          "recovered": -212,
+          "grace": -212,
+          "combat": -264,
+          "shield": -476
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 1,
+        "blade_x": 1890,
+        "gap": {
+          "idle": 467,
+          "cooldown": 464,
+          "hit": 445,
+          "recovered": 445,
+          "grace": 445,
+          "combat": 432,
+          "shield": 379
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 2,
+        "blade_x": 1911,
+        "gap": {
+          "idle": 345,
+          "cooldown": 339,
+          "hit": 301,
+          "recovered": 301,
+          "grace": 301,
+          "combat": 275,
+          "shield": 169
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 3,
+        "blade_x": 1926,
+        "gap": {
+          "idle": 217,
+          "cooldown": 208,
+          "hit": 151,
+          "recovered": 151,
+          "grace": 151,
+          "combat": 112,
+          "shield": -46
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 4,
+        "blade_x": 1920,
+        "gap": {
+          "idle": 68,
+          "cooldown": 56,
+          "hit": -20,
+          "recovered": -20,
+          "grace": -20,
+          "combat": -72,
+          "shield": -284
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 5,
+        "blade_x": 1877,
+        "gap": {
+          "idle": -118,
+          "cooldown": -133,
+          "hit": -228,
+          "recovered": -228,
+          "grace": -228,
+          "combat": -293,
+          "shield": -558
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 6,
+        "blade_x": 1882,
+        "gap": {
+          "idle": -252,
+          "cooldown": -270,
+          "hit": -384,
+          "recovered": -384,
+          "grace": -384,
+          "combat": -462,
+          "shield": -780
+        }
+      }
+    ],
+    "plugin_sha256": "e90121b244227813feeaffaead6d4dbc99ee8adfd8781288d879c04d3fbc5e46"
+  },
+  "after": {
+    "pack_sha256": "66f696d994b573e5ce8966e2046a26aede5b58ba3f73cf59d487bdeaaa0a7a21",
+    "client_jar_sha256": "c17c450c6e72cc51297daa57ce38f800aa01cf022b743daa21a0512d326d894e",
+    "status": "OFFLINE_ESTIMATE",
+    "lines": {
+      "idle": "HP 447/705 | MP 102/104 | STA 120/126 | POISE 127/184",
+      "cooldown": "HP447/705 MP102/104 STA120/126 POISE127/184 CD 0.9s",
+      "hit": "HP447/705 MP102/104 STA120/126 POISE127/184 CD 0.9s RES x1",
+      "recovered": "HP447/705 MP102/104 STA120/126 POISE127/184 RES x1",
+      "grace": "HP447/705 MP102/104 STA120/126 POISE127/184 GRC x2",
+      "combat": "HP447/705 MP102/104 STA120/126 POISE127/184 COMBAT 5.0s CD 0.9s",
+      "shield": "HP447/705 (+35) MP102/104 STA120/126 POISE127/184 STUN 1.0s RES x2 GRC x1"
+    },
+    "widths": {
+      "idle": 284,
+      "cooldown": 290,
+      "hit": 328,
+      "recovered": 288,
+      "grace": 288,
+      "combat": 354,
+      "shield": 408
+    },
+    "rows": [
+      {
+        "screen": [
+          1080,
+          680
+        ],
+        "gui": 1,
+        "blade_x": 839,
+        "gap": {
+          "idle": 156,
+          "cooldown": 153,
+          "hit": 134,
+          "recovered": 154,
+          "grace": 154,
+          "combat": 121,
+          "shield": 94
+        }
+      },
+      {
+        "screen": [
+          1080,
+          680
+        ],
+        "gui": 2,
+        "blade_x": 842,
+        "gap": {
+          "idle": 16,
+          "cooldown": 10,
+          "hit": -28,
+          "recovered": 12,
+          "grace": 12,
+          "combat": -54,
+          "shield": -108
+        }
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 1,
+        "blade_x": 836,
+        "gap": {
+          "idle": 181,
+          "cooldown": 178,
+          "hit": 159,
+          "recovered": 179,
+          "grace": 179,
+          "combat": 146,
+          "shield": 119
+        }
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 2,
+        "blade_x": 857,
+        "gap": {
+          "idle": 59,
+          "cooldown": 53,
+          "hit": 15,
+          "recovered": 55,
+          "grace": 55,
+          "combat": -11,
+          "shield": -65
+        }
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 3,
+        "blade_x": 831,
+        "gap": {
+          "idle": -109,
+          "cooldown": -118,
+          "hit": -175,
+          "recovered": -115,
+          "grace": -115,
+          "combat": -214,
+          "shield": -295
+        }
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 1,
+        "blade_x": 955,
+        "gap": {
+          "idle": 172,
+          "cooldown": 169,
+          "hit": 150,
+          "recovered": 170,
+          "grace": 170,
+          "combat": 137,
+          "shield": 110
+        }
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 2,
+        "blade_x": 960,
+        "gap": {
+          "idle": 34,
+          "cooldown": 28,
+          "hit": -10,
+          "recovered": 30,
+          "grace": 30,
+          "combat": -36,
+          "shield": -90
+        }
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 3,
+        "blade_x": 941,
+        "gap": {
+          "idle": -126,
+          "cooldown": -135,
+          "hit": -192,
+          "recovered": -132,
+          "grace": -132,
+          "combat": -231,
+          "shield": -312
+        }
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 1,
+        "blade_x": 1412,
+        "gap": {
+          "idle": 309,
+          "cooldown": 306,
+          "hit": 287,
+          "recovered": 307,
+          "grace": 307,
+          "combat": 274,
+          "shield": 247
+        }
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 2,
+        "blade_x": 1452,
+        "gap": {
+          "idle": 206,
+          "cooldown": 200,
+          "hit": 162,
+          "recovered": 202,
+          "grace": 202,
+          "combat": 136,
+          "shield": 82
+        }
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 3,
+        "blade_x": 1440,
+        "gap": {
+          "idle": 51,
+          "cooldown": 42,
+          "hit": -15,
+          "recovered": 45,
+          "grace": 45,
+          "combat": -54,
+          "shield": -135
+        }
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 4,
+        "blade_x": 1408,
+        "gap": {
+          "idle": -124,
+          "cooldown": -136,
+          "hit": -212,
+          "recovered": -132,
+          "grace": -132,
+          "combat": -264,
+          "shield": -372
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 1,
+        "blade_x": 1890,
+        "gap": {
+          "idle": 467,
+          "cooldown": 464,
+          "hit": 445,
+          "recovered": 465,
+          "grace": 465,
+          "combat": 432,
+          "shield": 405
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 2,
+        "blade_x": 1911,
+        "gap": {
+          "idle": 345,
+          "cooldown": 339,
+          "hit": 301,
+          "recovered": 341,
+          "grace": 341,
+          "combat": 275,
+          "shield": 221
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 3,
+        "blade_x": 1926,
+        "gap": {
+          "idle": 217,
+          "cooldown": 208,
+          "hit": 151,
+          "recovered": 211,
+          "grace": 211,
+          "combat": 112,
+          "shield": 31
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 4,
+        "blade_x": 1920,
+        "gap": {
+          "idle": 68,
+          "cooldown": 56,
+          "hit": -20,
+          "recovered": 60,
+          "grace": 60,
+          "combat": -72,
+          "shield": -180
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 5,
+        "blade_x": 1877,
+        "gap": {
+          "idle": -118,
+          "cooldown": -133,
+          "hit": -228,
+          "recovered": -128,
+          "grace": -128,
+          "combat": -293,
+          "shield": -428
+        }
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 6,
+        "blade_x": 1882,
+        "gap": {
+          "idle": -252,
+          "cooldown": -270,
+          "hit": -384,
+          "recovered": -264,
+          "grace": -264,
+          "combat": -462,
+          "shield": -624
+        }
+      }
+    ],
+    "plugin_sha256": "b018aa37f07d7250eb684f0b79f416b6f34a055d2fc5d71e746d2e08a40543f3"
+  }
+}

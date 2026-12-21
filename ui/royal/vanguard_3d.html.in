@@ -1,0 +1,221 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel · Human Vanguard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12141a;color:#e8e6e3;font:15px/1.5 system-ui}main{max-width:1120px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}h1{font:34px Georgia;color:#ffebc9;margin:6px 0}small{letter-spacing:.22em;color:#e5b969}section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}figure{margin:0;border:1px solid #565058;background:radial-gradient(ellipse,#414858,#21232b 76%);border-radius:7px;position:relative}canvas{width:100%;display:block;image-rendering:pixelated}figcaption{text-align:center;color:#ffdfaa;padding:8px 0 13px;font:18px Georgia}button,select{font:inherit;background:#262730;color:#fff0d3;border:1px solid #96794f;border-radius:5px;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{background:#ebc37d;color:#231907}nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}input{accent-color:#e9b458;vertical-align:middle}input[type=range]{width:160px}footer{margin-top:15px;font-size:13px;color:#b3b9c7}label{white-space:nowrap} @media(max-width:740px){main{padding:14px}section{grid-template-columns:1fr}figure{max-width:380px;width:100%;margin:auto}}
+</style><main><header><div><small>ASHEN REALMS　 /　 M3 · XƯỞNG GIÁP</small><h1>Human Vanguard</h1></div><nav><select id="look" aria-label="Bộ giáp"><option value="art">Sunward · Giáp 3D</option><option value="study">Sentinel · Bản vẽ lại</option><option value="old">Sentinel · Bản cũ</option><option value="base">Skin R4 · Tháo giáp</option></select><button id="walk" aria-pressed="false">Bước đi</button></nav></header>
+<section><figure><canvas width="350" height="514"></canvas><figcaption>Mặt trước</figcaption></figure><figure><canvas width="350" height="514"></canvas><figcaption>Góc xoay</figcaption></figure><figure><canvas width="350" height="514"></canvas><figcaption>Mặt sau</figcaption></figure></section>
+<nav><label>Góc xoay <input id="turn" type="range" min="-180" max="180" value="38"></label><label>Góc cao <input id="tilt" type="range" min="-30" max="40" value="9"></label><label><input id="hat" type="checkbox" checked>Vương miện</label><label><input id="coat" type="checkbox" checked>Thân</label><label><input id="pants" type="checkbox" checked>Chân</label><label><input id="boots" type="checkbox" checked>Giày</label></nav>
+<footer>Mô phỏng 3D ngoại tuyến · Human nam, dáng Classic. Dùng UV thật trên các khối hộp với ánh sáng cố định. Động tác và độ dày các lớp là xấp xỉ. Sunward là mẫu hình học riêng, chưa tích hợp Minecraft.</footer></main>
+<script>
+// Human Vanguard: independent platework, unit = 1/16 block. +Z faces viewer.
+function forge(){
+ const parts=[]
+ let bone='body',slot='coat'
+ function add(name,mat,x,y,z,w,h,d){parts.push({name,mat,x,y,z,w,h,d,bone,slot})}
+ const S='steel',G='gold',L='ivory',N='navy',B='blue',H='hide',D='dark',Y='light',J='gem'
+ slot='hat';bone='head'
+ add('Diadem',G,0,2.45,0,9.4,1.1,9.4)
+ add('Silk',B,0,2.41,0,9.5,.52,9.5)
+ for(let s of [-1,1]){
+  for(let i=0;i<3;i++){
+   add('Wing',G,s*(3.86+i*.56),1.6-i*.7,3.62-i*.36,1.04,2.55-i*.34,1.75)
+   add('Wing_light',Y,s*(3.86+i*.56),.47-i*.55,3.62-i*.36,1.05,.33,1.79)
+  }
+  add('Temple',G,s*3.36,2.13,4.72,.76,2.35,.6)
+  add('Temple_inlay',L,s*3.36,1.5,5.08,.46,.8,.24)
+  add('Side_setting',G,s*4.81,2.32,.1,.42,1.6,1.6)
+  add('Side_sapphire',J,s*5.06,2.32,.1,.32,.92,.92)
+  add('Crest',G,s*.87,1.54,4.85,1.1,2.65,.71)
+ }
+ add('Crest_spire',G,0,1.33,4.86,1.06,4.8,.78)
+ add('Gem_mount',Y,0,1.91,5.28,2.06,1.86,.38)
+ add('Sapphire',J,0,1.86,5.56,1.28,1.66,.4)
+ add('Sapphire_tip',J,0,1.85,5.55,.66,2.36,.34)
+ bone='body';slot='coat'
+ add('Gorget',B,0,8.63,0,8.52,1.94,5.47)
+ add('Cuirass',S,0,11.86,0,8.93,4.62,5.94)
+ add('Plackart',S,0,15.35,0,8.28,2.94,5.52)
+ add('Lower_plate',L,0,16.75,0,7.89,1.05,5.68)
+ for(let i=0;i<3;i++){
+  add('Breastplate',i===2?S:L,0,12.27+i*1.39,3.06-i*.09,8.48-i*2.39,2.12,.8)
+ }
+ for(let s of [-1,1]){
+  for(let i=0;i<3;i++)add('Torc',G,s*(3.45-i*1.12),9.88+i*.53,3.38+i*.06,1.38,.68,.53)
+  add('Flank',N,s*3.71,15.38,2.78,.7,2.72,.31)
+ }
+ for(let i=0;i<3;i++)add('Sun_ray',G,0,12.12,4.1-i*.05,3.68-i*.94,1.23+i*.92,.55)
+ add('Sun_horizontal',G,0,12.12,3.87,5.8,.75,.58)
+ add('Sun_vertical',G,0,12.44,3.87,.81,6,.62)
+ add('Sun_bevel',G,0,12.12,4,2.22,2.22,.56)
+ add('Sun_core',Y,0,12.12,4.48,1.21,1.21,.33)
+ add('Belt',H,0,18.38,0,8.86,2.13,5.98)
+ add('Buckle',G,0,18.38,3.26,2.51,2.27,.66)
+ add('Buckle_inset',N,0,18.38,3.65,1.51,1.28,.26)
+ add('Clasp',Y,0,18.38,3.87,.77,.7,.25)
+ for(let s of [-1,1]){
+  add('Keeper',G,s*3.41,18.38,3,.53,2.15,.31)
+  add('Pouch',H,s*4.6,18.65,.72,1.41,2.15,3.68)
+ }
+ // Draped cloth, front centre and sides.
+ slot='pants'
+ for(let i=0;i<3;i++){
+  let w=3.67-i*.49
+  add('Tabard',L,0,20.95+i*3,3.25+i*.29,w,3.15,.4)
+  for(let s of [-1,1])add('Braid',G,s*w/2,20.95+i*3,3.29+i*.29,.29,3.16,.43)
+ }
+ add('Hem',G,0,28.51,3.92,3.06,.5,.52)
+ add('Cross',G,0,26.1,4.13,.38,3,.19)
+ add('Crossbar',G,0,25.77,4.15,1.77,.41,.22)
+ for(let s of [-1,1]){
+  bone=s===1?'leftArm':'rightArm';slot='coat'
+  add('Sleeve',N,s*6.18,13.88,0,4.57,4.25,4.63)
+  for(let i=0;i<3;i++){
+   const x=s*(6.14+i*.59),y=8.33+i*1.77,w=4.05+i*.14,d=5.91+i*.22
+   add('Pauldron',i===0?L:S,x,y,0,w,1.79,d)
+   add('Pauldron_lip',G,x,y+.82,0,w+.23,.47,d+.24)
+  }
+  add('Mantle',L,6.2*s,7.26,0,2.94,.62,4.77)
+  add('Rivet',Y,6.2*s,8.44,3.11,.78,.78,.37)
+  add('Cuff',H,6*s,15.3,0,4.61,1,4.73)
+  add('Vambrace',S,6*s,17.04,0,4.53,2.82,4.61)
+  for(let y of [15.98,18.49])add('Cuff_edge',G,s*6,y,0,4.81,.49,4.88)
+  add('Glove',D,6*s,19.51,0,4.3,1.49,4.3)
+  bone=s===1?'leftLeg':'rightLeg';slot='pants'
+  add('Hose',N,s*2,22.09,0,3.99,4.27,4.4)
+  for(let i=0;i<2;i++){
+   add('Tasset',S,s*(3.63+i*.34),20.79+i*1.76,0,2.72,1.81,5.61+i*.08)
+   add('Tasset_trim',G,s*(3.63+i*.34),21.62+i*1.76,0,2.87,.44,5.81)
+  }
+  add('Greave',S,s*2.12,27.1,0,4.13,5.83,4.53)
+  add('Poleyn',G,s*2.62,25.36,2.37,2.73,2.55,.99)
+  add('Knee',L,s*2.62,25.32,2.97,1.91,1.85,.56)
+  slot='boots'
+  add('Boot',S,s*2.28,30.68,.51,4.47,2.41,5.87)
+  add('Sole',D,s*2.28,32.06,.51,4.54,.62,6.01)
+  add('Ankle',G,s*2.22,29.36,.1,4.34,.67,4.95)
+  add('Toe',G,s*2.28,31.27,3.44,4.32,.61,.28)
+ }
+ bone='body';slot='coat'
+ add('Mantle_back',B,0,9.17,-3.06,10.49,1.53,1.44)
+ add('Cloak',B,0,18.98,-3.46,10.46,21.04,.68)
+ add('Lion','lion',0,16.75,-3.88,9.52,14.28,.2)
+ for(let s of [-1,1])for(let i=0;i<3;i++){
+  add('Pleat',i===2?G:i===1?N:B,s*(5.64+i*.97),19.46+i*.35,-3.45+i*.32,1.13,20-i*1.08,.54)
+  add('Hem',G,s*(5.64+i*.97),29.37-i*.19,-3.4+i*.32,1.15,.84,.59)
+ }
+ add('Cloak_hem',G,0,29.52,-3.46,10.52,.88,.72)
+ return parts
+}
+const parts=forge(),materials={};
+function swatches(){
+ const palette={steel:['676479','b2aec0','e3e0df','918c9f'],ivory:['978d88','e9e3d6','fff8e6','c7c0bf'],gold:['98521d','ed9c30','ffdb73','c67a1d'],light:['d99635','ffe288','fff6c9','f3ad3c'],navy:['111328','242542','303761','171932'],blue:['101b46','1c3486','2c4daa','132762'],hide:['301922','61351f','975331','46251b'],dark:['181626','302738','463b43','201b27'],gem:['091c63','1047bf','45ceff','072b90']};
+ for(let [id,colors] of Object.entries(palette)){
+  let b=document.createElement('canvas');b.width=b.height=32;
+  const g=b.getContext('2d');
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+   const v=x+Math.floor(y/5),i=v<4?0:v<11?1:v<19?2:v<29?1:3;
+   g.fillStyle='#'+colors[y<2?2:y>28?0:i];g.fillRect(x,y,1,1)
+  }
+  materials[id]={raw:g.getImageData(0,0,32,32).data,w:32,src:b.toDataURL()};
+ }
+ const b=document.createElement('canvas');b.width=64;b.height=96;const g=b.getContext('2d');
+ g.putImageData(new ImageData(data.studyBody.raw,512,256),-256,-160);
+ materials.lion={raw:g.getImageData(0,0,64,96).data,w:64,src:b.toDataURL()};
+}
+function model(){
+ const uuid=()=>crypto.randomUUID(),elements=[],groups={},textures=Object.entries(materials).map(([name,tex])=>({name:name+'.png',uuid:uuid(),id:String(Object.keys(materials).indexOf(name)),source:tex.src,internal:true,mode:'bitmap',width:tex.w,height:name==='lion'?96:32,uv_width:32,uv_height:32}));
+ for(let [i,p] of parts.entries()){
+  const {x,y,z,w,h,d,mat,name,bone}=p,id=uuid(),origin=[-x,32-y,-z],faces={};
+  for(let side of ['north','east','south','west','up','down'])faces[side]={uv:[0,0,32,32],texture:Object.keys(materials).indexOf(mat)};
+  const size=[w,h,d];elements.push({type:'cube',name:name+'_'+i,uuid:id,origin,from:origin.map((v,k)=>v-size[k]/2),to:origin.map((v,k)=>v+size[k]/2),box_uv:false,faces});
+  const group=bone==='body'&&p.slot==='pants'?'tabard':bone==='body'&&['Mantle_back','Cloak','Cloak_hem','Lion','Pleat','Hem'].includes(name)?'cape':bone;
+  let point={tabard:[0,12,0],cape:[0,23,0],leftArm:[-6,22,0],rightArm:[6,22,0],leftLeg:[-2,12,0],rightLeg:[2,12,0],head:[0,24,0],body:[0,12,0]}[group];
+  (groups[group]??={name:group,origin:point,uuid:uuid(),children:[]}).children.push(id)
+ }
+ return {meta:{format_version:'4.10',model_format:'free',box_uv:false},name:'Sentinel · Sunward',resolution:{width:32,height:32},elements,outliner:Object.values(groups),textures}
+}
+
+const data=ASSET_DATA;
+const $=id=>document.getElementById(id),W=350,H=514,rad=Math.PI/180;
+const screens=[...document.querySelectorAll('canvas')].map(c=>{
+ const g=c.getContext('2d');return {g,frame:g.createImageData(W,H),z:new Float32Array(W*H)};
+});
+async function load(src){
+ const i=new Image;await new Promise((yes,no)=>{i.onload=yes;i.onerror=no;i.src=src});
+ const c=document.createElement('canvas');c.width=i.width;c.height=i.height;
+ const g=c.getContext('2d');g.drawImage(i,0,0);
+ return {raw:g.getImageData(0,0,c.width,c.height).data,w:c.width};
+}
+function render({g,frame,z},a,t,swing){
+ const out=frame.data;out.fill(0);z.fill(-Infinity);
+ const ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(t),st=Math.sin(t);
+ function box(tex,u,v,w,h,d,cx,cy,pad,pivot=0,angle=0,mirror=false,offset=0,tile=false){
+   const X=w/2+pad,Y=h/2+pad,Z=d/2+pad,C=Math.cos(angle),S=Math.sin(angle);
+   function screen(x,y,k){
+     const l=x*X+cx,b=cy+y*Y-pivot,f=k*Z+offset,m=b*C-f*S+pivot-16,n=b*S+f*C,q=n*ca-l*sa;
+     return [W/2+12.5*(l*ca+n*sa),H/2+12.5*(m*ct+q*st),q*ct-m*st];
+   }
+   // Invert each projected face at pixel centres. Depth is evaluated per pixel, including cutouts.
+   function face(A,B,D,U,V,L,M,light){
+     let [x,y,p]=A,dx=B[0]-x,dy=B[1]-y,ex=D[0]-x,ey=D[1]-y,det=dx*ey-dy*ex;
+     if(det<.00001)return;
+     let x0=Math.max(0,Math.floor(x+Math.min(0,dx)+Math.min(0,ex))),x1=Math.min(W,Math.ceil(x+Math.max(0,dx)+Math.max(0,ex)));
+     let y0=Math.max(0,Math.floor(y+Math.min(0,dy)+Math.min(0,ey))),y1=Math.min(H,Math.ceil(y+Math.max(0,dy)+Math.max(0,ey)));
+     if(tile){U=V=0;L=64;M=tex.raw.length/(tex.w*4)*64/tex.w} let k=tex.w/64,R=tex.raw;
+     for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
+       let l=i+.5-x,m=j+.5-y,r=(l*ey-m*ex)/det,b=(m*dx-l*dy)/det;
+       if(r<0||r>=1||b<0||b>=1)continue;
+       let depth=p+r*(B[2]-p)+b*(D[2]-p),idx=j*W+i;
+       if(depth<z[idx]-.0001)continue;
+       let tx=Math.floor(r*L*k),ty=Math.floor(b*M*k);
+       let off=4*((V*k+ty)*tex.w+U*k+(mirror?L*k-1-tx:tx));
+       if(R[off+3]<128)continue;
+       z[idx]=depth;idx*=4;
+       out[idx]=R[off]*light;out[idx+1]=R[off+1]*light;out[idx+2]=R[off+2]*light;out[idx+3]=255;
+     }
+   }
+   const A=screen(-1,-1,1),B=screen(1,-1,1),D=screen(-1,1,1),E=screen(-1,-1,-1),F=screen(1,-1,-1),G=screen(1,1,-1),J=screen(-1,1,-1),K=screen(1,1,1);
+   face(A,B,D,u+d,v+d,w,h,1);
+   face(F,E,G,u+2*d+w,v+d,w,h,.96);
+   face(E,A,J,u+(mirror?d+w:0),v+d,d,h,.77);
+   face(B,F,K,u+(mirror?0:d+w),v+d,d,h,.82);
+   face(E,F,A,u+d,v,w,d,1.06);
+   face(D,K,J,u+d+w,v,w,d,.66);
+ }
+ const type=$('look').value,skin=data.skin,body=data[type+'Body'],legs=data[type+'Leg'],hat=data[type+'Hat'];
+ for(let i=0;i<2;i++){
+  box(skin,32*i,0,8,8,8,0,4,i*.5);
+  box(skin,16,16+16*i,8,12,4,0,14,i*.25);
+  box(skin,40,16+16*i,4,12,4,-6,14,i*.25,10,swing);
+  box(skin,32+16*i,48,4,12,4,6,14,i*.25,10,-swing);
+  box(skin,0,16+16*i,4,12,4,-1.9,26,i*.25,20,-swing);
+  box(skin,i?0:16,48,4,12,4,1.9,26,i*.25,20,swing);
+ }
+ if(type==='art'){
+   for(let p of parts){
+    if(!$(p.slot).checked)continue;
+    let cloth=p.bone==='body'&&p.slot==='pants',cape=['Mantle_back','Cloak','Cloak_hem','Lion','Pleat','Hem'].includes(p.name)&&p.slot==='coat';
+    let arm=p.bone.endsWith('Arm'),leg=p.bone.endsWith('Leg'),dir=p.bone.startsWith('left')?1:-1;
+    box(materials[p.mat],0,0,p.w,p.h,p.d,p.x,p.y,0,arm?10:cape?9:20,cape?-.57*Math.abs(swing):arm?-dir*swing:leg?dir*swing:cloth?Math.abs(swing)*.97:0,false,p.z,true);
+   }
+ }else if(type!=='base'){
+  if($('hat').checked)box(hat,0,0,8,8,8,0,4,1);
+  if($('coat').checked)box(body,16,16,8,12,4,0,14,1);
+  if($('pants').checked)box(legs,16,16,8,12,4,0,14,.5);
+  for(let side of [-1,1]){
+   if($('coat').checked)box(body,40,16,4,12,4,6*side,14,1,10,-side*swing,side>0);
+   if($('pants').checked)box(legs,0,16,4,12,4,1.9*side,26,.5,20,side*swing,side>0);
+   if($('boots').checked)box(body,0,16,4,12,4,1.9*side,26,1,20,side*swing,side>0);
+  }
+ }
+ g.putImageData(frame,0,0);
+}
+function draw(s=0){
+ [0,$('turn').value*rad,Math.PI].forEach((a,i)=>render(screens[i],a,i===1?$('tilt').value*rad:0,s));
+}
+let anim=0;
+function step(time){draw(.58*Math.sin(time*.006));anim=requestAnimationFrame(step)}
+Promise.all(Object.keys(data).map(async key=>data[key]=await load(data[key]))).then(()=>{
+ $('walk').onclick=()=>{if(anim){cancelAnimationFrame(anim);anim=0;draw()}else anim=requestAnimationFrame(step);$('walk').setAttribute('aria-pressed',String(!!anim))};
+ swatches(); if(location.hash==='#model'){document.body.textContent=JSON.stringify(model());return}document.oninput=()=>{if(!anim)draw()};draw();if(location.hash==='#side'){$('turn').value=90;$('tilt').value=0;draw(.52)}document.body.dataset.ready='yes';
+}).catch(e=>document.body.textContent=e.stack);
+</script></html>

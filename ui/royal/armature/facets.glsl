@@ -1,0 +1,19 @@
+            int facet=clamp(int(sampleColor.a*255.+.5)-128,0,120);
+            vec2 st=vec2(facet%11,facet/11)*.2-1.;
+            vec2 plane=vec2(st.x+st.y,st.x-st.y)*.5;
+            vec3 face=normalize(basis*vec3(plane,1.-abs(plane.x)-abs(plane.y)));
+            vec3 eye=-rayDirection;
+            if(dot(face,eye)<0.)face=-face;
+            vec3 key=Light0_Direction/max(length(Light0_Direction),.001);
+            vec3 fill=Light1_Direction/max(length(Light1_Direction),.001);
+            vec3 halfDir=key+eye;
+            halfDir/=max(length(halfDir),.001);
+            float diffuse=max(dot(face,key),0.)+.58*max(dot(face,fill),0.);
+            float metal=smoothstep(.32,.8,sampleColor.r);
+            float glint=pow(max(dot(face,halfDir),0.),22.)*max(dot(face,key),0.);
+            sampleColor.rgb*=mix(.86,.66,metal)+mix(.21,.44,metal)*min(diffuse,1.);
+            sampleColor.rgb+=metal*glint*vec3(.2,.18,.15);
+            float gilded=smoothstep(.09,.27,sampleColor.r-sampleColor.b)*smoothstep(.36,.63,sampleColor.g);
+            sampleColor.rgb=mix(sampleColor.rgb,sampleColor.rgb*vec3(1.15,.99,.71),gilded);
+            sampleColor.a=1.;
+

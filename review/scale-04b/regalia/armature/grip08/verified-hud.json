@@ -1,0 +1,31 @@
+{
+  "tests": 1507,
+  "skipped": 0,
+  "errors": 0,
+  "failures": 0,
+  "suites": 167,
+  "recipes": 12,
+  "key_chains": 588,
+  "localhost": [
+    "OK .runtime_sandbox\\m35_armature\\grip08_hud\\AshenRoyalRegalia.zip bytes=74865777 SHA1=3cc5d114c502fcb82b258d78302d143a63e3ac64",
+    "OK .runtime_sandbox\\m35_armature\\grip07\\AshenRoyalRegalia.zip bytes=74865783 SHA1=cf9116d1836b1ae502ab226ae4f585616e365ac3",
+    "OK .runtime_sandbox\\m35_armature\\grip06\\AshenRoyalRegalia.zip bytes=74853264 SHA1=147157e4abc942a3ab07a4ddfedc4b796ab130c6",
+    "OK .runtime_sandbox\\m35_armature\\slate\\AshenRoyalRegalia.zip bytes=74844835 SHA1=ccd055edd7b0b962dd98b8134f374eece4866f38"
+  ],
+  "plugin_sha256": "e90121b244227813feeaffaead6d4dbc99ee8adfd8781288d879c04d3fbc5e46",
+  "pack_sha256": "66f696d994b573e5ce8966e2046a26aede5b58ba3f73cf59d487bdeaaa0a7a21",
+  "paper": "NOT_RUN",
+  "client": "NOT_RUN",
+  "archive_tests": [
+    "grip07RejectsSameSizeSubstitution",
+    "grip08AcceptsNeitherNearbySizesNorSubstituteContent",
+    "bladeGripRequiresItsOwnDigest",
+    "smallFilesStillRequireApprovedContent",
+    "matchingSizeAloneIsNotApproval",
+    "oversizedFilesDoNotOpenTheLargePackException"
+  ],
+  "build_input_count": 463,
+  "build_input_sha256": "bcd6e83f3392e206598de2297f5490af6d412aedebcaf1355cedd9f4d7c23163",
+  "build_log_sha256": "e96fb0dee859fcce3f39cf3c9790261c075abac922b63d4f870b5616c33e40b9",
+  "bundle_sha256": "b2e1dab89eca1f41a122baf4a95034ed4ef6b413d917b5ab65282309d1d38319"
+}

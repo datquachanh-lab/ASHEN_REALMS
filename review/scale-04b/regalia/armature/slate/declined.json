@@ -1,0 +1,77 @@
+{
+  "status": 200,
+  "size": 74844835,
+  "mime": "application/zip",
+  "sha256": "598b2e50abaa7476aa8091b59c2ec575a25f590f15af1cfd69d73f9294bf8bdf",
+  "exit": 0,
+  "source_unchanged": true,
+  "version": 4,
+  "integrity": "ok",
+  "saved": true,
+  "joins": 2,
+  "jar": "e782032ae76406584beaa98d30f2435ec7f14d9c0b166370f99314fb3eb11eac",
+  "paper": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+  "ports_closed": true,
+  "tables": {
+    "item_instances": {
+      "rows": 9,
+      "same": true
+    },
+    "character_resources": {
+      "rows": 2,
+      "same": true
+    },
+    "player_equipment": {
+      "rows": 7,
+      "same": true
+    },
+    "item_tx_ledger": {
+      "rows": 74,
+      "same": true
+    },
+    "character_generations": {
+      "rows": 2,
+      "same": true
+    },
+    "schema_migrations": {
+      "rows": 4,
+      "same": true
+    }
+  },
+  "unchanged_physical_instances": 9,
+  "offers": {
+    "Scale04A": {
+      "optional": [
+        [
+          "regalia",
+          "ccd055edd7b0b962dd98b8134f374eece4866f38"
+        ],
+        [
+          "skin",
+          "a83a63b1a251558bca394cec519808cb6bee315f"
+        ]
+      ],
+      "inventory": 1,
+      "teleports": 1,
+      "pops": 1
+    },
+    "Scale04B": {
+      "optional": [
+        [
+          "regalia",
+          "ccd055edd7b0b962dd98b8134f374eece4866f38"
+        ],
+        [
+          "skin",
+          "a83a63b1a251558bca394cec519808cb6bee315f"
+        ]
+      ],
+      "inventory": 2,
+      "teleports": 1,
+      "pops": 1
+    }
+  },
+  "console_sha256": "222bc5208a88cb5f8169fa23b59817fcb9293fa37e27580570fb48bb5ffb30e5",
+  "observation": "Two local protocol sessions. Both declined Regalia and R4. No GUI or render claim.",
+  "two_online": true
+}

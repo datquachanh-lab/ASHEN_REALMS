@@ -1,0 +1,31 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashen Realms · Thế cầm kiếm</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#273445,#10151f 70%);color:#f4e9d3;margin:4vw auto;max-width:1550px;padding:0 3%;font:16px system-ui;min-height:90vh}
+small{color:#efc37d;letter-spacing:.16em}h1{font:clamp(30px,4vw,52px) Georgia;margin:14px 0 25px}nav,main{display:flex;gap:16px}nav{flex-wrap:wrap;margin-bottom:24px}select{font:inherit;background:#202935;border:1px solid #776046;color:inherit;padding:9px;border-radius:5px}
+article{flex:1;border:1px solid #806543;background:#141c27}header{padding:14px;color:#efc37d}
+section{aspect-ratio:1080/680;position:relative;background:linear-gradient(#263750,#546c7e 52.9%,#3a4e48 53%,#172628)}
+img{position:absolute;image-rendering:pixelated}section:after{content:'+';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white}p{color:#b7c7d7;line-height:1.6}
+@media(max-width:800px){main{flex-direction:column}}
+</style>
+<small>ASHEN REALMS　◆　M3</small><h1>Thế cầm kiếm</h1>
+<nav><select aria-label="Tộc"><option value="human">Human</option><option value="high_elf">High Elf</option><option value="dwarf">Dwarf</option><option value="drakari">Drakari</option><option value="beastfolk">Beastfolk</option><option value="umbrakin">Umbrakin</option><option value="seraphim">Seraphim</option></select>
+<select aria-label="Kiếm"><option value="vanguard_greatsword">Vanguard · Greatsword</option><option value="vanguard_longsword">Vanguard · Longsword</option><option value="warden_runic_blade">Warden · Runic Blade</option></select>
+<select aria-label="Bậc"><option>T1</option><option>T2</option><option selected>T3</option><option>T4</option><option>T5</option><option>T6</option><option>T7</option></select>
+<select aria-label="Tay"><option value="right">Tay phải</option><option value="left">Tay trái</option></select></nav>
+<main><article><header>04　·　Trước</header><section><img alt="Grip04"></section></article>
+<article><header>06　·　Theo góc cầm Vanilla</header><section><img alt="Grip06"></section></article></main>
+<p>Góc nhìn thứ nhất khi đứng yên · 1080 × 680 · FOV 70°<br>Ảnh dựng offline từ model và texture của pack. Chưa kiểm chứng trong Minecraft khi di chuyển hoặc vung kiếm.</p>
+<script>
+const frames=/*FRAMES*/null;
+const controls=Array.from(document.querySelectorAll('select'));
+function show(){
+ const key=controls.map(s=>s.value.toLowerCase()).join('_');
+ document.querySelectorAll('img').forEach(img=>{
+ const [l,t,r,b,png]=frames[img.alt.toLowerCase()+'_'+key];
+ img.style.cssText='left:'+l/10.8+'%;top:'+t/6.8+'%;width:'+(r-l)/10.8+'%;height:'+(b-t)/6.8+'%';
+ img.src='data:image/png;base64,'+png;
+ });
+}
+controls.forEach(s=>s.onchange=show);show();
+</script></html>

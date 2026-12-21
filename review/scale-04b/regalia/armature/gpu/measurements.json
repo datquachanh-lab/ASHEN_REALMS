@@ -1,0 +1,80 @@
+{
+  "original": "4f36ccff771dd1504cd74838e8521c7016230ec7da26f7827214b11bc2ffd0c7",
+  "compact": "d311199c36c8f6d5b8a696176c0ac0d6a83abb20f8192ef16542be671bbdb958",
+  "layers": {
+    "assets/ashen/textures/entity/equipment/humanoid/sentinel/human_vanguard_t1.png": {
+      "before": 33554432,
+      "after": 5537792,
+      "pages": 32768,
+      "occupied": 4569
+    },
+    "assets/ashen/textures/entity/equipment/humanoid_leggings/sentinel/human_vanguard_t1.png": {
+      "before": 8388608,
+      "after": 1179648,
+      "pages": 8192,
+      "occupied": 918
+    }
+  },
+  "slim": {
+    "base": {
+      "p50_ms": 3.852288,
+      "p95_ms": 5.4871552
+    },
+    "compact": {
+      "p50_ms": 1.124864,
+      "p95_ms": 1.6894975999999997
+    },
+    "frames_sha256": "307fbe120705a2a936879d3bcaa807869842af43a8bf3d8182e9bd1e978095bd",
+    "poses": "fbf21cf52078ea8fe25cd61b9d2fc22dafcd5768c95c02a9ce999698aa738a07",
+    "order_dependence": 142,
+    "replicated_without_equipment": 141,
+    "remaining_xy": [
+      [
+        550,
+        141
+      ]
+    ],
+    "bare_hash": [
+      "9703295b04f6fd5b6cb6dc1b0c66e0e85f4581c83f7c4b2b2eb37cf9d4fe6857",
+      "50a56b8e738a01c40df6579f0090e5d8f340efb9c0089f4be875227abd363eb5"
+    ]
+  },
+  "classic": {
+    "base": {
+      "p50_ms": 3.844608,
+      "p95_ms": 5.533081599999998
+    },
+    "compact": {
+      "p50_ms": 1.137664,
+      "p95_ms": 1.6946175999999995
+    },
+    "frames_sha256": "40501909c93f898d3666041ea97447ee9ebf2d9fdfc74c2a5afa1793987a9abc",
+    "poses": "625ae741880ff3c314f7bb04bcfecfd4aed70c01b8652c0c5e30737e39faf2d7",
+    "order_dependence": 143,
+    "replicated_without_equipment": 142,
+    "remaining_xy": [
+      [
+        550,
+        141
+      ]
+    ],
+    "bare_hash": [
+      "c3389c428d81f11df05d0a705bb344701d8fb26a471b0a88881b2f69a8e822e1",
+      "d9ef67e26e062bcd2ed969da11a019c817ca251fe5273576645f075d9f2229a5"
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 3060/PCIe/SSE2",
+  "source": {
+    "arm.fsh": "a0793b0934ff9ccb721036ec1d0a178b3251759f97171b0ad8a6a3761d68ce86",
+    "arm.vsh": "ebdfd8e95b0e8c1b7eb87d1557a9a9dd890abad63d711cf7c83b441f38b7d4eb",
+    "ArmCheck.java": "dfe4a9fc1fc57cb67e08c0d15e23b1ee1cee3b0725591747a2fb3d07489ac2a7",
+    "BodyCheck.java": "7a796691bff78bcde2e793b3fd759019046e57de0ab40ea59b915ce1aec85418",
+    "compact.fsh": "1a2b75be42065d39548ff1a099a1aa0e6698bc02494e805626fc42fe779d896e",
+    "compact.py": "9f4a2f5f90cba0c4e9c91fd77c105d0ba1d0540f3df6b2e2b3c450f724ce77ed",
+    "compact.vsh": "93e75a79611f0c000514126fe0d2848640f2a3a48e9b288f3e64c46316e392ad",
+    "NativeArm.java": "1d7d06c28092c851c912fe95885195936e358b428ca84625b49a7de8fc9a9ae9",
+    "pack.py": "c1a356fda1956e6c0e9ec8a6ad6b028378dc25f381cc9d11d2f7923e7c11121c",
+    "prepare.py": "4a1fbaf1d280e7a8ff58f455fea3089598b1d7dde948aa9e02bd32fb9bfdd546",
+    "wear.py": "e05e79a495eb76d1b56d721a6f2c9f866559d32a7bae1d41dc137d232039e12a"
+  }
+}

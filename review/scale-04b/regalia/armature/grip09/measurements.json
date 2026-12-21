@@ -1,0 +1,539 @@
+{
+  "source": "66f696d994b573e5ce8966e2046a26aede5b58ba3f73cf59d487bdeaaa0a7a21",
+  "model": "assets/ashen/models/item/atelier/human_vanguard_greatsword_t3.json",
+  "client": "NOT_RUN",
+  "hud": {
+    "pack_sha256": "9bf1f28849485195ee3825d5d695aa92d8bdf8f8aeda2a100f85f93acfc58c10",
+    "client_jar_sha256": "c17c450c6e72cc51297daa57ce38f800aa01cf022b743daa21a0512d326d894e",
+    "status": "OFFLINE_ESTIMATE",
+    "lines": {
+      "idle": "HP 447/705 | MP 102/104 | STA 120/126 | POISE 127/184",
+      "cooldown": "HP447/705 MP102/104 STA120/126 POISE127/184 CD 0.9s",
+      "hit": "HP447/705 MP102/104 STA120/126 POISE127/184 CD 0.9s RES x1",
+      "recovered": "HP447/705 MP102/104 STA120/126 POISE127/184 RES x1",
+      "grace": "HP447/705 MP102/104 STA120/126 POISE127/184 GRC x2",
+      "combat": "HP447/705 MP102/104 STA120/126 POISE127/184 COMBAT 5.0s CD 0.9s",
+      "shield": "HP447/705 (+35) MP102/104 STA120/126 POISE127/184 STUN 1.0s RES x2 GRC x1"
+    },
+    "widths": {
+      "idle": 284,
+      "cooldown": 290,
+      "hit": 328,
+      "recovered": 288,
+      "grace": 288,
+      "combat": 354,
+      "shield": 408
+    },
+    "rows": [
+      {
+        "screen": [
+          1080,
+          680
+        ],
+        "gui": 1,
+        "blade_x": 857,
+        "gap": {
+          "idle": 174,
+          "cooldown": 171,
+          "hit": 152,
+          "recovered": 172,
+          "grace": 172,
+          "combat": 139,
+          "shield": 112
+        },
+        "change_px": 18
+      },
+      {
+        "screen": [
+          1080,
+          680
+        ],
+        "gui": 2,
+        "blade_x": 873,
+        "gap": {
+          "idle": 47,
+          "cooldown": 41,
+          "hit": 3,
+          "recovered": 43,
+          "grace": 43,
+          "combat": -23,
+          "shield": -77
+        },
+        "change_px": 31
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 1,
+        "blade_x": 869,
+        "gap": {
+          "idle": 214,
+          "cooldown": 211,
+          "hit": 192,
+          "recovered": 212,
+          "grace": 212,
+          "combat": 179,
+          "shield": 152
+        },
+        "change_px": 33
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 2,
+        "blade_x": 888,
+        "gap": {
+          "idle": 90,
+          "cooldown": 84,
+          "hit": 46,
+          "recovered": 86,
+          "grace": 86,
+          "combat": 20,
+          "shield": -34
+        },
+        "change_px": 31
+      },
+      {
+        "screen": [
+          1024,
+          768
+        ],
+        "gui": 3,
+        "blade_x": 864,
+        "gap": {
+          "idle": -76,
+          "cooldown": -85,
+          "hit": -142,
+          "recovered": -82,
+          "grace": -82,
+          "combat": -181,
+          "shield": -262
+        },
+        "change_px": 33
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 1,
+        "blade_x": 975,
+        "gap": {
+          "idle": 192,
+          "cooldown": 189,
+          "hit": 170,
+          "recovered": 190,
+          "grace": 190,
+          "combat": 157,
+          "shield": 130
+        },
+        "change_px": 20
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 2,
+        "blade_x": 992,
+        "gap": {
+          "idle": 66,
+          "cooldown": 60,
+          "hit": 22,
+          "recovered": 62,
+          "grace": 62,
+          "combat": -4,
+          "shield": -58
+        },
+        "change_px": 32
+      },
+      {
+        "screen": [
+          1280,
+          720
+        ],
+        "gui": 3,
+        "blade_x": 970,
+        "gap": {
+          "idle": -97,
+          "cooldown": -106,
+          "hit": -163,
+          "recovered": -103,
+          "grace": -103,
+          "combat": -202,
+          "shield": -283
+        },
+        "change_px": 29
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 1,
+        "blade_x": 1468,
+        "gap": {
+          "idle": 365,
+          "cooldown": 362,
+          "hit": 343,
+          "recovered": 363,
+          "grace": 363,
+          "combat": 330,
+          "shield": 303
+        },
+        "change_px": 56
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 2,
+        "blade_x": 1478,
+        "gap": {
+          "idle": 232,
+          "cooldown": 226,
+          "hit": 188,
+          "recovered": 228,
+          "grace": 228,
+          "combat": 162,
+          "shield": 108
+        },
+        "change_px": 26
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 3,
+        "blade_x": 1488,
+        "gap": {
+          "idle": 99,
+          "cooldown": 90,
+          "hit": 33,
+          "recovered": 93,
+          "grace": 93,
+          "combat": -6,
+          "shield": -87
+        },
+        "change_px": 48
+      },
+      {
+        "screen": [
+          1920,
+          1080
+        ],
+        "gui": 4,
+        "blade_x": 1455,
+        "gap": {
+          "idle": -77,
+          "cooldown": -89,
+          "hit": -165,
+          "recovered": -85,
+          "grace": -85,
+          "combat": -217,
+          "shield": -325
+        },
+        "change_px": 47
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 1,
+        "blade_x": 1955,
+        "gap": {
+          "idle": 532,
+          "cooldown": 529,
+          "hit": 510,
+          "recovered": 530,
+          "grace": 530,
+          "combat": 497,
+          "shield": 470
+        },
+        "change_px": 65
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 2,
+        "blade_x": 1950,
+        "gap": {
+          "idle": 384,
+          "cooldown": 378,
+          "hit": 340,
+          "recovered": 380,
+          "grace": 380,
+          "combat": 314,
+          "shield": 260
+        },
+        "change_px": 39
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 3,
+        "blade_x": 1978,
+        "gap": {
+          "idle": 269,
+          "cooldown": 260,
+          "hit": 203,
+          "recovered": 263,
+          "grace": 263,
+          "combat": 164,
+          "shield": 83
+        },
+        "change_px": 52
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 4,
+        "blade_x": 1985,
+        "gap": {
+          "idle": 133,
+          "cooldown": 121,
+          "hit": 45,
+          "recovered": 125,
+          "grace": 125,
+          "combat": -7,
+          "shield": -115
+        },
+        "change_px": 65
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 5,
+        "blade_x": 1975,
+        "gap": {
+          "idle": -20,
+          "cooldown": -35,
+          "hit": -130,
+          "recovered": -30,
+          "grace": -30,
+          "combat": -195,
+          "shield": -330
+        },
+        "change_px": 98
+      },
+      {
+        "screen": [
+          2560,
+          1440
+        ],
+        "gui": 6,
+        "blade_x": 1940,
+        "gap": {
+          "idle": -194,
+          "cooldown": -212,
+          "hit": -326,
+          "recovered": -206,
+          "grace": -206,
+          "combat": -404,
+          "shield": -566
+        },
+        "change_px": 58
+      }
+    ]
+  },
+  "pose": {
+    "gap_px": 48,
+    "right_hand_sweep": {
+      "0": {
+        "empty": 0,
+        "min_pixels": 8163,
+        "worst_phase": 0.4666666666666667
+      },
+      "0.6": {
+        "empty": 0,
+        "min_pixels": 2576,
+        "worst_phase": 0.4
+      },
+      "1": {
+        "empty": 0,
+        "min_pixels": 710,
+        "worst_phase": 0.35
+      }
+    },
+    "rest_bounds": {
+      "firstperson_righthand/4x3": [
+        0.687710928109156,
+        0.9574505125599994
+      ],
+      "firstperson_righthand/1080x680": [
+        0.5773375692768223,
+        0.8037856154824686
+      ],
+      "firstperson_righthand/16x9": [
+        0.5157831960818671,
+        0.7180878844199996
+      ],
+      "firstperson_lefthand/4x3": [
+        0.687710928109156,
+        0.9574505125599994
+      ],
+      "firstperson_lefthand/1080x680": [
+        0.5773375692768223,
+        0.8037856154824686
+      ],
+      "firstperson_lefthand/16x9": [
+        0.5157831960818671,
+        0.7180878844199996
+      ]
+    }
+  },
+  "occlusion": {
+    "client_sha256": "c17c450c6e72cc51297daa57ce38f800aa01cf022b743daa21a0512d326d894e",
+    "pack_sha256": "9bf1f28849485195ee3825d5d695aa92d8bdf8f8aeda2a100f85f93acfc58c10",
+    "viewport": [
+      1080,
+      680
+    ],
+    "fov": 70,
+    "gui_scale": 2,
+    "hotbar_xyxy": [
+      358,
+      636,
+      722,
+      680
+    ],
+    "scope": "61 poses at each independent equip drop, no camera bob. Hotbar rectangle includes translucent pixels. Vanilla uses bounds only.",
+    "sweeps": {
+      "0": {
+        "vanilla_below_count": 0,
+        "vanilla_bounds_in_or_below_bar": 0,
+        "least_visible": {
+          "index": 27,
+          "raw": 8183,
+          "outside_hotbar": 6129,
+          "box": [
+            525,
+            447,
+            714,
+            680
+          ],
+          "vanilla_entirely_below": false,
+          "vanilla_below_or_in_bar": false,
+          "grip09_below_or_in_bar": false
+        },
+        "grip09_bounds_in_or_below_bar": 0,
+        "grip09_inside_hotbar_indices": []
+      },
+      "0.6": {
+        "vanilla_below_count": 0,
+        "vanilla_bounds_in_or_below_bar": 0,
+        "least_visible": {
+          "index": 23,
+          "raw": 2591,
+          "outside_hotbar": 1350,
+          "box": [
+            496,
+            559,
+            595,
+            680
+          ],
+          "vanilla_entirely_below": false,
+          "vanilla_below_or_in_bar": false,
+          "grip09_below_or_in_bar": false
+        },
+        "grip09_bounds_in_or_below_bar": 0,
+        "grip09_inside_hotbar_indices": []
+      },
+      "0.8": {
+        "vanilla_below_count": 0,
+        "vanilla_bounds_in_or_below_bar": 0,
+        "least_visible": {
+          "index": 20,
+          "raw": 1561,
+          "outside_hotbar": 557,
+          "box": [
+            477,
+            598,
+            551,
+            680
+          ],
+          "vanilla_entirely_below": false,
+          "vanilla_below_or_in_bar": false,
+          "grip09_below_or_in_bar": false
+        },
+        "grip09_bounds_in_or_below_bar": 0,
+        "grip09_inside_hotbar_indices": []
+      },
+      "0.9": {
+        "vanilla_below_count": 4,
+        "vanilla_bounds_in_or_below_bar": 4,
+        "least_visible": {
+          "index": 19,
+          "raw": 1112,
+          "outside_hotbar": 228,
+          "box": [
+            471,
+            615,
+            533,
+            680
+          ],
+          "vanilla_entirely_below": false,
+          "vanilla_below_or_in_bar": false,
+          "grip09_below_or_in_bar": false
+        },
+        "grip09_bounds_in_or_below_bar": 0,
+        "grip09_inside_hotbar_indices": []
+      },
+      "0.95": {
+        "vanilla_below_count": 7,
+        "vanilla_bounds_in_or_below_bar": 7,
+        "least_visible": {
+          "index": 19,
+          "raw": 914,
+          "outside_hotbar": 102,
+          "box": [
+            471,
+            623,
+            522,
+            680
+          ],
+          "vanilla_entirely_below": false,
+          "vanilla_below_or_in_bar": false,
+          "grip09_below_or_in_bar": false
+        },
+        "grip09_bounds_in_or_below_bar": 0,
+        "grip09_inside_hotbar_indices": []
+      },
+      "1": {
+        "vanilla_below_count": 8,
+        "vanilla_bounds_in_or_below_bar": 13,
+        "least_visible": {
+          "index": 19,
+          "raw": 737,
+          "outside_hotbar": 23,
+          "box": [
+            471,
+            631,
+            516,
+            680
+          ],
+          "vanilla_entirely_below": false,
+          "vanilla_below_or_in_bar": false,
+          "grip09_below_or_in_bar": false
+        },
+        "grip09_bounds_in_or_below_bar": 0,
+        "grip09_inside_hotbar_indices": []
+      }
+    }
+  }
+}

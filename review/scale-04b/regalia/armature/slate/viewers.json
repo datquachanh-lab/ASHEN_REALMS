@@ -1,0 +1,98 @@
+{
+  "status": 200,
+  "size": 74844835,
+  "mime": "application/zip",
+  "sha256": "598b2e50abaa7476aa8091b59c2ec575a25f590f15af1cfd69d73f9294bf8bdf",
+  "exit": 0,
+  "source_unchanged": true,
+  "version": 4,
+  "integrity": "ok",
+  "saved": true,
+  "joins": 2,
+  "jar": "26c39a1c81c0792f996ea5fb7958407b613f560eca14c852188c146d9658698c",
+  "paper": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+  "ports_closed": true,
+  "tables": {
+    "item_instances": {
+      "rows": 9,
+      "same": true
+    },
+    "character_resources": {
+      "rows": 2,
+      "same": true
+    },
+    "player_equipment": {
+      "rows": 7,
+      "same": true
+    },
+    "item_tx_ledger": {
+      "rows": 74,
+      "same": true
+    },
+    "character_generations": {
+      "rows": 2,
+      "same": true
+    },
+    "schema_migrations": {
+      "rows": 4,
+      "same": true
+    }
+  },
+  "unchanged_physical_instances": 9,
+  "offers": {
+    "Scale04A": {
+      "equipment": [],
+      "optional": [
+        [
+          "regalia",
+          "ccd055edd7b0b962dd98b8134f374eece4866f38"
+        ],
+        [
+          "skin",
+          "a83a63b1a251558bca394cec519808cb6bee315f"
+        ]
+      ],
+      "inventory": 1,
+      "teleports": 1,
+      "pops": 1
+    },
+    "Scale04B": {
+      "equipment": [
+        {
+          "size": 4098,
+          "sentinel": true,
+          "pdc": true,
+          "small": null
+        },
+        {
+          "size": 24,
+          "sentinel": false,
+          "pdc": false,
+          "small": "8201820700008301810700008401800700000501ff060000"
+        },
+        {
+          "size": 24,
+          "sentinel": false,
+          "pdc": false,
+          "small": "8201820700008301810700008401800700000501ff060000"
+        }
+      ],
+      "optional": [
+        [
+          "regalia",
+          "ccd055edd7b0b962dd98b8134f374eece4866f38"
+        ],
+        [
+          "skin",
+          "a83a63b1a251558bca394cec519808cb6bee315f"
+        ]
+      ],
+      "inventory": 2,
+      "teleports": 1,
+      "pops": 1
+    }
+  },
+  "console_sha256": "c7905c2fb4e6e5494b1ff87d517ad59a0356b18d89db694eecd05c39436ae3b6",
+  "observation": "Two local protocol sessions. Both declined Regalia and R4. No GUI or render claim.",
+  "two_online": true
+}
