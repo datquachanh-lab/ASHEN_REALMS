@@ -2,6 +2,8 @@
 
 ## So chặng Vô Tận trước khi qua cổng
 
+**Townwalk42 trên Paper** · [Kết quả đối chiếu](../m5/summit05/party-stage.json). [Công cụ kiểm tra](../../tools/m5/PartyStageProbe.java) gọi dịch vụ đọc chặng của plugin đang chạy trên bản sao mùa sandbox, sau đó so sánh đủ 21 cặp. Tất cả cùng tầng 1. Hai hồ sơ ở vòng 1, năm hồ sơ ở vòng 2. Hệ thống nhận đúng 11 cặp cùng chặng và 10 cặp lệch vòng. [Đối chiếu sau shutdown](../../tools/m5/audit_party_stage.py) xác nhận 16 bảng giữ nguyên mọi hàng, gồm cả số lần xuất hiện của từng hàng. Sandbox không lấy được khóa Yggdrasil. Chưa kiểm lệnh, quyền xem báo chặng, callback theo phiên hoặc vào trận với người chơi thật.
+
 Khi kết cục IV mở Tháp Vô Tận, tập trung tại Nexus, Eternal Nexus hoặc cùng một tầng. Từng thành viên cấp 50 ở chế độ Sinh tồn, ngoài giao tranh, tự gõ `/ashen party endless`. Core kiểm tra bảy ấn và lịch sử vượt chặng của chính người gửi. Khi xác minh thành công, người gửi biết tầng đích và đồng đội cùng thế giới nhìn thấy nhau hai chiều nhận thông báo. Nếu chưa xác minh được, chỉ người gửi nhận thông báo lỗi.
 
 Gõ `/ashen party list` để so cả vòng và tầng. Vòng 1 tầng 1 và vòng 2 tầng 1 là hai chặng khác nhau. Chưa đủ thông báo thì chưa thể kết luận đội cùng chặng. Đến đúng tầng, gõ `/ashen hunt endless` và đăng ký riêng bằng `/ashen hunt join` trên ô giữa.

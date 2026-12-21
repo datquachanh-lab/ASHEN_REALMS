@@ -1,6 +1,6 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
-Townwalk42 · [So chặng Vô Tận trong tổ đội](review/m4/PARTY.md#so-chặng-vô-tận-trước-khi-qua-cổng). Lệnh `/ashen party endless` và `/ashen party list`. Đạt 325/325 tập trung, 1.982/1.982 hồi quy. Kiểm 21 cặp trên bản sao mùa cũ, chưa thử lệnh bằng người chơi thật.
+Townwalk42 · [So chặng Vô Tận trong tổ đội](review/m4/PARTY.md#so-chặng-vô-tận-trước-khi-qua-cổng). Lệnh `/ashen party endless` và `/ashen party list`. Đạt 325/325 tập trung, 1.982/1.982 hồi quy. [Paper](review/m5/summit05/party-stage.json) xác nhận 11 cặp cùng chặng và 10 cặp lệch vòng trên cùng tầng, 16 bảng SQLite giữ nguyên. Chưa thử lệnh bằng người chơi thật.
 
 Townwalk41 · [Dẫn đường Vô Tận](review/m4/COUNCIL.md#tìm-ô-tháp-vô-tận) cho người mở hàng chờ bằng `/ashen hunt endless`. Đã chặn ô giữa chọn nhầm trận thường khi Vô Tận tắt. 321/321 tập trung, 1.978/1.978 hồi quy. Hai lượt Paper đo 70 quyết định chọn chế độ trên bảy tầng, chưa kiểm client.
 
