@@ -1,0 +1,125 @@
+{
+  "tests": {
+    "focused-reports": {
+      "xml": 66,
+      "tests": 306
+    },
+    "target/surefire-reports": {
+      "xml": 280,
+      "tests": 1970
+    }
+  },
+  "hashes": {
+    "m4_townwalk36\\focused.log": "7eb8ab553db5ce444416e2d17ae05af7e78b8f353675378a454d4e920a76241e",
+    "m4_townwalk36\\regression.log": "07f57600ef21eca4b8b120c6c9e32b996b33497e30aff99f7710711898383514",
+    "m4_townwalk36\\package.log": "89dd3c3fc804111c581253d0a2740f1e4624a9a7cf612d6b84ad5886e2e657ca",
+    "m4_townwalk36\\summit-party02\\fit.log": "116c2346ae317d3c2f0f86c385a8af06dc46b4857ccefa90f677538590036716",
+    "m4_townwalk36\\summit-party02\\ran.jar": "3175cb9b07e8acca00ea23b2917cf6a8c0b6c2948097b68f7a83c7a3d03db084",
+    "m4_townwalk36\\summit-party02\\ran-AshenRPG.jar": "b5add328dfd2260efea58564609ff80d2ae538af5b1219879c2e2adfd93bf252",
+    "m4_townwalk36\\summit-party02\\PartyKeyReadProbe.java": "b4b9ef5a68e53dda084c622c53b7dac738108d984fd2ee524098b3911e4a115b",
+    "m4_guardlevel\\classkit-a2\\RANGER\\floor-4.db": "ff37d1cc983adffe32cbc821a60b4c1e7055217af9e007345a3e8e42bd35972d",
+    "m4_townwalk36\\summit-party02\\ran-AshenRPG\\ashen_realms.db": "ff37d1cc983adffe32cbc821a60b4c1e7055217af9e007345a3e8e42bd35972d"
+  },
+  "unchanged": {
+    "schema_migrations": 4,
+    "players": 1,
+    "player_floors": 1,
+    "item_instances": 5,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 5,
+    "item_tx_ledger": 5292,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 1,
+    "material_balances": 12,
+    "pity_state": 4,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "scope": "Paper GuardianArena.checkKey, archived Ranger after floor 4, 7 stale generation rejections. No client, party commands or live registration.",
+  "decisions": [
+    {
+      "floor": 1,
+      "confirmed": true,
+      "keeper": "Warden Captain Vance",
+      "position": [
+        95,
+        66,
+        220
+      ]
+    },
+    {
+      "floor": 2,
+      "confirmed": true,
+      "keeper": "Grove Keeper Faelar",
+      "position": [
+        0,
+        70,
+        92
+      ]
+    },
+    {
+      "floor": 3,
+      "confirmed": true,
+      "keeper": "Anvil Guard Torin",
+      "position": [
+        0,
+        62,
+        92
+      ]
+    },
+    {
+      "floor": 4,
+      "confirmed": true,
+      "keeper": "Bloodhorn Sentinel",
+      "position": [
+        0,
+        66,
+        92
+      ]
+    },
+    {
+      "floor": 5,
+      "confirmed": false,
+      "keeper": "Belfry Watcher Malrik",
+      "position": [
+        0,
+        70,
+        92
+      ]
+    },
+    {
+      "floor": 6,
+      "confirmed": false,
+      "keeper": "Wyrmgate Commander",
+      "position": [
+        0,
+        80,
+        92
+      ]
+    },
+    {
+      "floor": 7,
+      "confirmed": false,
+      "keeper": "Archon of the Spire",
+      "position": [
+        0,
+        108,
+        92
+      ]
+    }
+  ],
+  "faultRun": {
+    "genericLogCheck": "FAILED",
+    "verifiedGenerationErrors": 7,
+    "hashes": {
+      "fit.log": "34c07feb9b0a81e4a7c72c9450132bdfe4bffff7445bbecc18334ebd985bd51e",
+      "PartyKeyProbe.java": "6762e29205da735a7d4949b3745624b8fdcd38e031219ee0fda920c5b32a4924",
+      "ran.jar": "35b11085190d24f49c07b67bbd212a8692de6a962983321ff9c4c4ddda4e5f47",
+      "ran-AshenRPG.jar": "b5add328dfd2260efea58564609ff80d2ae538af5b1219879c2e2adfd93bf252",
+      "ran-AshenRPG/ashen_realms.db": "ff37d1cc983adffe32cbc821a60b4c1e7055217af9e007345a3e8e42bd35972d"
+    }
+  }
+}

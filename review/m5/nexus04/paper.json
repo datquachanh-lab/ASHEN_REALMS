@@ -1,0 +1,712 @@
+{
+  "sha256": {
+    "paper.log": "fa01afc5dbf6098311925d57ccbfc73a03726b9415e224325564a786ada60da8",
+    "server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "server/plugins/AshenRPG.jar": "cea2b0d9b3c05758cdc7ec1dd1d51a62a6dd644a8020acd119701fe93bd611a5",
+    "server/plugins/QuestSurvey.jar": "acc060bd482ff793ca972d01ed8b084ad60291701861991018430e76e07418d1",
+    "server/pads.tsv": "9072ff8ae0821845790397f1eaca4e7d0cbdb25f93d64bec9c2256bcbea4a235",
+    "server/sites.tsv": "0b66fa3a10b694e6693ac9148fd72ff1309a5e8a02126052fa027c00c42b3f6c"
+  },
+  "sites": [
+    "floor_01_valthera\t88\t66\t178\tlectern\t88\t66\t177 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_01_valthera\t-156\t70\t96\tred_banner\t-156\t70\t97 minecraft:red_banner[rotation=0] ray=target",
+    "floor_01_valthera\t-88\t68\t122\tloom\t-89\t68\t122 minecraft:loom[facing=north] ray=target",
+    "floor_02_sylvaris\t-24\t70\t12\tlectern\t-24\t70\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_02_sylvaris\t144\t78\t-64\twater_cauldron\t143\t78\t-64 minecraft:water_cauldron[level=3] ray=target",
+    "floor_02_sylvaris\t196\t68\t-112\tsea_lantern\t195\t68\t-112 minecraft:sea_lantern ray=target",
+    "floor_03_khaz_drumm\t-24\t62\t12\tlectern\t-24\t62\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_03_khaz_drumm\t-178\t54\t54\tchiseled_bookshelf\t-179\t54\t54 minecraft:chiseled_bookshelf[facing=west,slot_0_occupied=false,slot_1_occupied=false,slot_2_occupied=false,slot_3_occupied=false,slot_4_occupied=false,slot_5_occupied=false] ray=target",
+    "floor_03_khaz_drumm\t88\t62\t36\tsmithing_table\t87\t62\t36 minecraft:smithing_table ray=target",
+    "floor_04_drakgor\t-24\t66\t12\tlectern\t-24\t66\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_05_noctharis\t-24\t70\t12\tlectern\t-24\t70\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_05_noctharis\t132\t70\t80\tsoul_lantern\t131\t70\t80 minecraft:soul_lantern[hanging=false,waterlogged=false] ray=target",
+    "floor_05_noctharis\t132\t94\t80\tbell\t131\t94\t80 minecraft:bell[attachment=floor,facing=north,powered=false] ray=target",
+    "floor_06_draconis\t-24\t80\t12\tlectern\t-24\t80\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_06_draconis\t148\t84\t-46\tmagma_block\t147\t84\t-46 minecraft:magma_block ray=target",
+    "floor_06_draconis\t218\t98\t-82\tlodestone\t217\t98\t-82 minecraft:lodestone ray=target",
+    "floor_07_aetherion\t-24\t108\t12\tlectern\t-24\t108\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_07_aetherion\t-148\t116\t-42\tamethyst_block\t-148\t116\t-41 minecraft:amethyst_block ray=target",
+    "floor_07_aetherion\t-224\t128\t-74\tbeacon\t-224\t128\t-73 minecraft:beacon ray=target",
+    "world_nexus\t-15\t100\t-24\tlectern\t-15\t100\t-23 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t-9\t100\t-24\tlectern\t-9\t100\t-23 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t-3\t100\t-24\tlectern\t-3\t100\t-23 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t3\t100\t-24\tlectern\t3\t100\t-23 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t9\t100\t-24\tlectern\t9\t100\t-23 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t15\t100\t-24\tlectern\t15\t100\t-23 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t-18\t100\t-32\tlectern\t-18\t100\t-31 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t-12\t100\t-32\tlectern\t-12\t100\t-31 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t-6\t100\t-32\tlectern\t-6\t100\t-31 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t0\t100\t-32\tlectern\t0\t100\t-31 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t6\t100\t-32\tlectern\t6\t100\t-31 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t12\t100\t-32\tlectern\t12\t100\t-31 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_nexus\t18\t100\t-32\tlectern\t18\t100\t-31 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_eternal_nexus\t-9\t100\t-12\tlectern\t-9\t100\t-11 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_eternal_nexus\t-3\t100\t-12\tlectern\t-3\t100\t-11 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_eternal_nexus\t3\t100\t-12\tlectern\t3\t100\t-11 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target",
+    "world_eternal_nexus\t9\t100\t-12\tlectern\t9\t100\t-11 minecraft:lectern[facing=south,has_book=false,powered=false] ray=target"
+  ],
+  "pads": [
+    "world_nexus\t0\t100\t-10\tnpc",
+    "world_nexus\t22\t100\t-8\tnpc",
+    "world_nexus\t-22\t100\t-8\tnpc",
+    "world_nexus\t-18\t100\t18\tnpc",
+    "world_nexus\t0\t100\t24\tnpc",
+    "world_nexus\t0\t100\t-30\tnpc",
+    "world_nexus\t0\t100\t38\tnpc",
+    "world_nexus\t0\t100\t44\tlanding",
+    "world_nexus\t-37\t100\t49\tfloor_01_valthera",
+    "world_nexus\t-37\t100\t50\tfloor_01_valthera",
+    "world_nexus\t-37\t100\t51\tfloor_01_valthera",
+    "world_nexus\t-36\t100\t49\tfloor_01_valthera",
+    "world_nexus\t-36\t100\t50\tfloor_01_valthera",
+    "world_nexus\t-36\t100\t51\tfloor_01_valthera",
+    "world_nexus\t-35\t100\t49\tfloor_01_valthera",
+    "world_nexus\t-35\t100\t50\tfloor_01_valthera",
+    "world_nexus\t-35\t100\t51\tfloor_01_valthera",
+    "floor_01_valthera\t95\t66\t175\tlanding",
+    "floor_01_valthera\t94\t66\t211\tworld_nexus",
+    "floor_01_valthera\t94\t66\t212\tworld_nexus",
+    "floor_01_valthera\t94\t66\t213\tworld_nexus",
+    "floor_01_valthera\t95\t66\t211\tworld_nexus",
+    "floor_01_valthera\t95\t66\t212\tworld_nexus",
+    "floor_01_valthera\t95\t66\t213\tworld_nexus",
+    "floor_01_valthera\t96\t66\t211\tworld_nexus",
+    "floor_01_valthera\t96\t66\t212\tworld_nexus",
+    "floor_01_valthera\t96\t66\t213\tworld_nexus",
+    "world_nexus\t-25\t100\t49\tfloor_02_sylvaris",
+    "world_nexus\t-25\t100\t50\tfloor_02_sylvaris",
+    "world_nexus\t-25\t100\t51\tfloor_02_sylvaris",
+    "world_nexus\t-24\t100\t49\tfloor_02_sylvaris",
+    "world_nexus\t-24\t100\t50\tfloor_02_sylvaris",
+    "world_nexus\t-24\t100\t51\tfloor_02_sylvaris",
+    "world_nexus\t-23\t100\t49\tfloor_02_sylvaris",
+    "world_nexus\t-23\t100\t50\tfloor_02_sylvaris",
+    "world_nexus\t-23\t100\t51\tfloor_02_sylvaris",
+    "floor_02_sylvaris\t0\t70\t0\tlanding",
+    "floor_02_sylvaris\t-1\t70\t83\tworld_nexus",
+    "floor_02_sylvaris\t-1\t70\t84\tworld_nexus",
+    "floor_02_sylvaris\t-1\t70\t85\tworld_nexus",
+    "floor_02_sylvaris\t0\t70\t83\tworld_nexus",
+    "floor_02_sylvaris\t0\t70\t84\tworld_nexus",
+    "floor_02_sylvaris\t0\t70\t85\tworld_nexus",
+    "floor_02_sylvaris\t1\t70\t83\tworld_nexus",
+    "floor_02_sylvaris\t1\t70\t84\tworld_nexus",
+    "floor_02_sylvaris\t1\t70\t85\tworld_nexus",
+    "world_nexus\t-13\t100\t49\tfloor_03_khaz_drumm",
+    "world_nexus\t-13\t100\t50\tfloor_03_khaz_drumm",
+    "world_nexus\t-13\t100\t51\tfloor_03_khaz_drumm",
+    "world_nexus\t-12\t100\t49\tfloor_03_khaz_drumm",
+    "world_nexus\t-12\t100\t50\tfloor_03_khaz_drumm",
+    "world_nexus\t-12\t100\t51\tfloor_03_khaz_drumm",
+    "world_nexus\t-11\t100\t49\tfloor_03_khaz_drumm",
+    "world_nexus\t-11\t100\t50\tfloor_03_khaz_drumm",
+    "world_nexus\t-11\t100\t51\tfloor_03_khaz_drumm",
+    "floor_03_khaz_drumm\t0\t62\t0\tlanding",
+    "floor_03_khaz_drumm\t-1\t62\t83\tworld_nexus",
+    "floor_03_khaz_drumm\t-1\t62\t84\tworld_nexus",
+    "floor_03_khaz_drumm\t-1\t62\t85\tworld_nexus",
+    "floor_03_khaz_drumm\t0\t62\t83\tworld_nexus",
+    "floor_03_khaz_drumm\t0\t62\t84\tworld_nexus",
+    "floor_03_khaz_drumm\t0\t62\t85\tworld_nexus",
+    "floor_03_khaz_drumm\t1\t62\t83\tworld_nexus",
+    "floor_03_khaz_drumm\t1\t62\t84\tworld_nexus",
+    "floor_03_khaz_drumm\t1\t62\t85\tworld_nexus",
+    "world_nexus\t-1\t100\t49\tfloor_04_drakgor",
+    "world_nexus\t-1\t100\t50\tfloor_04_drakgor",
+    "world_nexus\t-1\t100\t51\tfloor_04_drakgor",
+    "world_nexus\t0\t100\t49\tfloor_04_drakgor",
+    "world_nexus\t0\t100\t50\tfloor_04_drakgor",
+    "world_nexus\t0\t100\t51\tfloor_04_drakgor",
+    "world_nexus\t1\t100\t49\tfloor_04_drakgor",
+    "world_nexus\t1\t100\t50\tfloor_04_drakgor",
+    "world_nexus\t1\t100\t51\tfloor_04_drakgor",
+    "floor_04_drakgor\t0\t66\t0\tlanding",
+    "floor_04_drakgor\t-1\t66\t83\tworld_nexus",
+    "floor_04_drakgor\t-1\t66\t84\tworld_nexus",
+    "floor_04_drakgor\t-1\t66\t85\tworld_nexus",
+    "floor_04_drakgor\t0\t66\t83\tworld_nexus",
+    "floor_04_drakgor\t0\t66\t84\tworld_nexus",
+    "floor_04_drakgor\t0\t66\t85\tworld_nexus",
+    "floor_04_drakgor\t1\t66\t83\tworld_nexus",
+    "floor_04_drakgor\t1\t66\t84\tworld_nexus",
+    "floor_04_drakgor\t1\t66\t85\tworld_nexus",
+    "world_nexus\t11\t100\t49\tfloor_05_noctharis",
+    "world_nexus\t11\t100\t50\tfloor_05_noctharis",
+    "world_nexus\t11\t100\t51\tfloor_05_noctharis",
+    "world_nexus\t12\t100\t49\tfloor_05_noctharis",
+    "world_nexus\t12\t100\t50\tfloor_05_noctharis",
+    "world_nexus\t12\t100\t51\tfloor_05_noctharis",
+    "world_nexus\t13\t100\t49\tfloor_05_noctharis",
+    "world_nexus\t13\t100\t50\tfloor_05_noctharis",
+    "world_nexus\t13\t100\t51\tfloor_05_noctharis",
+    "floor_05_noctharis\t0\t70\t0\tlanding",
+    "floor_05_noctharis\t-1\t70\t83\tworld_nexus",
+    "floor_05_noctharis\t-1\t70\t84\tworld_nexus",
+    "floor_05_noctharis\t-1\t70\t85\tworld_nexus",
+    "floor_05_noctharis\t0\t70\t83\tworld_nexus",
+    "floor_05_noctharis\t0\t70\t84\tworld_nexus",
+    "floor_05_noctharis\t0\t70\t85\tworld_nexus",
+    "floor_05_noctharis\t1\t70\t83\tworld_nexus",
+    "floor_05_noctharis\t1\t70\t84\tworld_nexus",
+    "floor_05_noctharis\t1\t70\t85\tworld_nexus",
+    "world_nexus\t23\t100\t49\tfloor_06_draconis",
+    "world_nexus\t23\t100\t50\tfloor_06_draconis",
+    "world_nexus\t23\t100\t51\tfloor_06_draconis",
+    "world_nexus\t24\t100\t49\tfloor_06_draconis",
+    "world_nexus\t24\t100\t50\tfloor_06_draconis",
+    "world_nexus\t24\t100\t51\tfloor_06_draconis",
+    "world_nexus\t25\t100\t49\tfloor_06_draconis",
+    "world_nexus\t25\t100\t50\tfloor_06_draconis",
+    "world_nexus\t25\t100\t51\tfloor_06_draconis",
+    "floor_06_draconis\t0\t80\t0\tlanding",
+    "floor_06_draconis\t-1\t80\t83\tworld_nexus",
+    "floor_06_draconis\t-1\t80\t84\tworld_nexus",
+    "floor_06_draconis\t-1\t80\t85\tworld_nexus",
+    "floor_06_draconis\t0\t80\t83\tworld_nexus",
+    "floor_06_draconis\t0\t80\t84\tworld_nexus",
+    "floor_06_draconis\t0\t80\t85\tworld_nexus",
+    "floor_06_draconis\t1\t80\t83\tworld_nexus",
+    "floor_06_draconis\t1\t80\t84\tworld_nexus",
+    "floor_06_draconis\t1\t80\t85\tworld_nexus",
+    "world_nexus\t35\t100\t49\tfloor_07_aetherion",
+    "world_nexus\t35\t100\t50\tfloor_07_aetherion",
+    "world_nexus\t35\t100\t51\tfloor_07_aetherion",
+    "world_nexus\t36\t100\t49\tfloor_07_aetherion",
+    "world_nexus\t36\t100\t50\tfloor_07_aetherion",
+    "world_nexus\t36\t100\t51\tfloor_07_aetherion",
+    "world_nexus\t37\t100\t49\tfloor_07_aetherion",
+    "world_nexus\t37\t100\t50\tfloor_07_aetherion",
+    "world_nexus\t37\t100\t51\tfloor_07_aetherion",
+    "floor_07_aetherion\t0\t108\t0\tlanding",
+    "floor_07_aetherion\t-1\t108\t83\tworld_nexus",
+    "floor_07_aetherion\t-1\t108\t84\tworld_nexus",
+    "floor_07_aetherion\t-1\t108\t85\tworld_nexus",
+    "floor_07_aetherion\t0\t108\t83\tworld_nexus",
+    "floor_07_aetherion\t0\t108\t84\tworld_nexus",
+    "floor_07_aetherion\t0\t108\t85\tworld_nexus",
+    "floor_07_aetherion\t1\t108\t83\tworld_nexus",
+    "floor_07_aetherion\t1\t108\t84\tworld_nexus",
+    "floor_07_aetherion\t1\t108\t85\tworld_nexus",
+    "world_nexus\t-1\t100\t-51\tworld_eternal_nexus",
+    "world_nexus\t-1\t100\t-50\tworld_eternal_nexus",
+    "world_nexus\t-1\t100\t-49\tworld_eternal_nexus",
+    "world_nexus\t0\t100\t-51\tworld_eternal_nexus",
+    "world_nexus\t0\t100\t-50\tworld_eternal_nexus",
+    "world_nexus\t0\t100\t-49\tworld_eternal_nexus",
+    "world_nexus\t1\t100\t-51\tworld_eternal_nexus",
+    "world_nexus\t1\t100\t-50\tworld_eternal_nexus",
+    "world_nexus\t1\t100\t-49\tworld_eternal_nexus",
+    "world_eternal_nexus\t0\t100\t0\tlanding",
+    "world_eternal_nexus\t-1\t100\t23\tworld_nexus",
+    "world_eternal_nexus\t-1\t100\t24\tworld_nexus",
+    "world_eternal_nexus\t-1\t100\t25\tworld_nexus",
+    "world_eternal_nexus\t0\t100\t23\tworld_nexus",
+    "world_eternal_nexus\t0\t100\t24\tworld_nexus",
+    "world_eternal_nexus\t0\t100\t25\tworld_nexus",
+    "world_eternal_nexus\t1\t100\t23\tworld_nexus",
+    "world_eternal_nexus\t1\t100\t24\tworld_nexus",
+    "world_eternal_nexus\t1\t100\t25\tworld_nexus"
+  ],
+  "checks": [
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "landing",
+      "feet": [
+        0,
+        100,
+        44
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "floor_01_valthera",
+      "feet": [
+        -36,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_01_valthera",
+      "uid": "e0b67eb8-fc3c-4aa7-94eb-e26a8e3cd880",
+      "site": "landing",
+      "feet": [
+        95,
+        66,
+        175
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_01_valthera",
+      "uid": "e0b67eb8-fc3c-4aa7-94eb-e26a8e3cd880",
+      "site": "world_nexus",
+      "feet": [
+        95,
+        66,
+        212
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "floor_02_sylvaris",
+      "feet": [
+        -24,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "uid": "ab9d9485-6c92-4770-83c0-3608ee2f2453",
+      "site": "landing",
+      "feet": [
+        0,
+        70,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "uid": "ab9d9485-6c92-4770-83c0-3608ee2f2453",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        70,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "floor_03_khaz_drumm",
+      "feet": [
+        -12,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "uid": "396f6e3a-b1fc-48f0-8da9-e0f01a5b1913",
+      "site": "landing",
+      "feet": [
+        0,
+        62,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "uid": "396f6e3a-b1fc-48f0-8da9-e0f01a5b1913",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        62,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "floor_04_drakgor",
+      "feet": [
+        0,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_04_drakgor",
+      "uid": "3a94ce3f-9f04-43ae-ab78-5bfe0dad6615",
+      "site": "landing",
+      "feet": [
+        0,
+        66,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_04_drakgor",
+      "uid": "3a94ce3f-9f04-43ae-ab78-5bfe0dad6615",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        66,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "floor_05_noctharis",
+      "feet": [
+        12,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_05_noctharis",
+      "uid": "a61b21fa-4f61-4d8e-9cdb-fa9b25e1eb57",
+      "site": "landing",
+      "feet": [
+        0,
+        70,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_05_noctharis",
+      "uid": "a61b21fa-4f61-4d8e-9cdb-fa9b25e1eb57",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        70,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "floor_06_draconis",
+      "feet": [
+        24,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_06_draconis",
+      "uid": "a0cef6b1-aadf-447c-9a40-0202d87e4b73",
+      "site": "landing",
+      "feet": [
+        0,
+        80,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_06_draconis",
+      "uid": "a0cef6b1-aadf-447c-9a40-0202d87e4b73",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        80,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "floor_07_aetherion",
+      "feet": [
+        36,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_07_aetherion",
+      "uid": "15305b62-6cb8-4499-a14e-2828989f8592",
+      "site": "landing",
+      "feet": [
+        0,
+        108,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_07_aetherion",
+      "uid": "15305b62-6cb8-4499-a14e-2828989f8592",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        108,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+      "site": "world_eternal_nexus",
+      "feet": [
+        0,
+        100,
+        -50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_eternal_nexus",
+      "uid": "293ddea8-a0f9-4abd-99bc-31c30ed92329",
+      "site": "landing",
+      "feet": [
+        0,
+        100,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_eternal_nexus",
+      "uid": "293ddea8-a0f9-4abd-99bc-31c30ed92329",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        100,
+        24
+      ],
+      "issues": [],
+      "status": "OK"
+    }
+  ],
+  "worlds": {
+    "world_nexus": {
+      "spawn": [
+        0,
+        100,
+        0
+      ],
+      "paths": [
+        [
+          -18,
+          -31,
+          49
+        ],
+        [
+          -15,
+          -23,
+          38
+        ],
+        [
+          -12,
+          -31,
+          43
+        ],
+        [
+          -9,
+          -23,
+          32
+        ],
+        [
+          -6,
+          -31,
+          37
+        ],
+        [
+          -3,
+          -23,
+          26
+        ],
+        [
+          0,
+          -31,
+          31
+        ],
+        [
+          3,
+          -23,
+          26
+        ],
+        [
+          6,
+          -31,
+          37
+        ],
+        [
+          9,
+          -23,
+          32
+        ],
+        [
+          12,
+          -31,
+          43
+        ],
+        [
+          15,
+          -23,
+          38
+        ],
+        [
+          18,
+          -31,
+          49
+        ],
+        [
+          0,
+          -10,
+          10
+        ],
+        [
+          22,
+          -8,
+          30
+        ],
+        [
+          -22,
+          -8,
+          30
+        ],
+        [
+          -18,
+          18,
+          36
+        ],
+        [
+          0,
+          24,
+          24
+        ],
+        [
+          0,
+          -30,
+          30
+        ],
+        [
+          0,
+          38,
+          38
+        ],
+        [
+          0,
+          44,
+          44
+        ],
+        [
+          -36,
+          48,
+          84
+        ],
+        [
+          -24,
+          48,
+          72
+        ],
+        [
+          -12,
+          48,
+          60
+        ],
+        [
+          0,
+          48,
+          48
+        ],
+        [
+          12,
+          48,
+          60
+        ],
+        [
+          24,
+          48,
+          72
+        ],
+        [
+          36,
+          48,
+          84
+        ],
+        [
+          0,
+          -48,
+          52
+        ]
+      ]
+    },
+    "world_eternal_nexus": {
+      "spawn": [
+        0,
+        100,
+        0
+      ],
+      "paths": [
+        [
+          -9,
+          -11,
+          20
+        ],
+        [
+          -3,
+          -11,
+          14
+        ],
+        [
+          3,
+          -11,
+          14
+        ],
+        [
+          9,
+          -11,
+          20
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          22
+        ]
+      ]
+    }
+  },
+  "log": [
+    "\u001b[31;1m[17:00:42 ERROR]: Failed to request yggdrasil public key",
+    "[17:00:54 INFO]: [QuestSurvey] frame-end sites=36",
+    "[17:00:56 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ]
+}

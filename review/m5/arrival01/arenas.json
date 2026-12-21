@@ -1,0 +1,882 @@
+{
+  "scope": "Paper localhost; synthetic presence, no players or combat",
+  "sha256": {
+    "C:/Users/Admin/.codex/worktrees/scale04bdx/ASHEN_REALMS/.runtime_sandbox/m4_towncity01/fit.log": "bab042a2a888b8d091cc634ac8c7cd34b474e04f1287f401e59b4a85dd176713",
+    "C:/Users/Admin/.codex/worktrees/scale04bdx/ASHEN_REALMS/.runtime_sandbox/m4_towncity01/ArenaMapProbe.jar": "d0689782f088206b6ac863e826ad2e77d7aceb25d3a44b07421c643d86a1ee29",
+    "C:/Users/Admin/.codex/worktrees/scale04bdx/ASHEN_REALMS/.runtime_sandbox/m4_towncity01/server/plugins/AshenRPG.jar": "ff02a0f8825516189f5c25db04117360c7d4034730439923cdde392d78f8c731",
+    "review/m5/arrival01/Ashen-9-worlds-Arrival.zip": "5f09660c3dd6791c0824991bd4426559058f88fb5b591cc52bf87fa0c4403542",
+    "tools/m5/ArenaMapProbe.java": "5b4463193c3beadbe2a4c55d5f6c5b9626accdae12a1278ee908a9d5275e6cb5",
+    "review/m4/grade-book.json": "cbbb16ace26c73662e6d422bd3f6633e16435975560fdfd44e7c65aff9548219",
+    "C:/Users/Admin/.codex/worktrees/scale04bdx/ASHEN_REALMS/.runtime_sandbox/m4_towncity01/server/arenas.tsv": "c91c86e08775b5b6f72a9bc385c37d39421e07ad87f5d3cbed4839e375197926"
+  },
+  "sites": [
+    {
+      "world": "floor_01_valthera",
+      "stand": [
+        -294,
+        72,
+        -293
+      ],
+      "host": {
+        "role": "mini",
+        "model": "valthera_armored_warbear",
+        "uuid": "cfdbd21a-c16d-4e28-8b74-a5c0f862e448",
+        "xyz": [
+          -280,
+          72,
+          -320
+        ],
+        "level": 8
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_01_valthera",
+      "stand": [
+        312,
+        72,
+        -294
+      ],
+      "host": {
+        "role": "mini",
+        "model": "valthera_crimson_executioner",
+        "uuid": "2ca29230-f7a1-4955-a08e-e10719bf3762",
+        "xyz": [
+          340,
+          72,
+          -280
+        ],
+        "level": 8
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_01_valthera",
+      "stand": [
+        -322,
+        70,
+        234
+      ],
+      "host": {
+        "role": "mini",
+        "model": "valthera_gilded_warhound",
+        "uuid": "3a84d7bb-20e1-479d-a027-32acbf58bd27",
+        "xyz": [
+          -340,
+          70,
+          260
+        ],
+        "level": 8
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_01_valthera",
+      "stand": [
+        231,
+        72,
+        332
+      ],
+      "host": {
+        "role": "mini",
+        "model": "valthera_wardstone_colossus",
+        "uuid": "fc507fd3-7b3f-4ff0-96e6-415d10d4108e",
+        "xyz": [
+          260,
+          72,
+          320
+        ],
+        "level": 8
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_01_valthera",
+      "stand": [
+        480,
+        74,
+        472
+      ],
+      "host": {
+        "role": "guardian",
+        "model": "valthera_fallen_guardian",
+        "uuid": "f1f3bc81-7b63-4da1-86ef-0951c27ee2a4",
+        "xyz": [
+          480,
+          74,
+          480
+        ],
+        "level": 8
+      },
+      "adds": [
+        {
+          "role": "add",
+          "model": "valthera_fallen_militia",
+          "uuid": "d77898ca-8246-409e-bcfa-ad34f95e14f8",
+          "xyz": [
+            475,
+            74,
+            480
+          ],
+          "level": 8
+        },
+        {
+          "role": "add",
+          "model": "valthera_fallen_militia",
+          "uuid": "c3fd6563-ec95-4b63-b4c4-65ec52f7580c",
+          "xyz": [
+            485,
+            74,
+            480
+          ],
+          "level": 8
+        }
+      ],
+      "offset": 5
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "stand": [
+        -391,
+        70,
+        -609
+      ],
+      "host": {
+        "role": "mini",
+        "model": "sylvaris_ancient_shellback",
+        "uuid": "8fd3cbdb-a8be-4ae2-b032-697385f33956",
+        "xyz": [
+          -420,
+          70,
+          -620
+        ],
+        "level": 16
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "stand": [
+        390,
+        70,
+        -621
+      ],
+      "host": {
+        "role": "mini",
+        "model": "sylvaris_archdruid_queen",
+        "uuid": "84742c83-c467-4eb0-aaec-776fc6da4163",
+        "xyz": [
+          380,
+          70,
+          -650
+        ],
+        "level": 16
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "stand": [
+        -610,
+        70,
+        127
+      ],
+      "host": {
+        "role": "mini",
+        "model": "sylvaris_heartwood_hydra",
+        "uuid": "1235c4f5-65be-461f-a51c-5ed1938b6e79",
+        "xyz": [
+          -640,
+          70,
+          120
+        ],
+        "level": 16
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "stand": [
+        609,
+        70,
+        138
+      ],
+      "host": {
+        "role": "mini",
+        "model": "sylvaris_verdant_stag_lord",
+        "uuid": "8e837997-98f4-48a4-8c2a-7aaad4f08cf1",
+        "xyz": [
+          640,
+          70,
+          140
+        ],
+        "level": 16
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "stand": [
+        0,
+        72,
+        842
+      ],
+      "host": {
+        "role": "guardian",
+        "model": "sylvaris_ancient_forest_warden",
+        "uuid": "a8f900f1-be6e-4020-9773-0f22214e4008",
+        "xyz": [
+          0,
+          72,
+          850
+        ],
+        "level": 16
+      },
+      "adds": [
+        {
+          "role": "add",
+          "model": "sylvaris_amber_beetle",
+          "uuid": "be2fa60b-2684-4d5a-9b41-d05224417d0c",
+          "xyz": [
+            6,
+            72,
+            850
+          ],
+          "level": 16
+        },
+        {
+          "role": "add",
+          "model": "sylvaris_amber_beetle",
+          "uuid": "0c0cbf34-65b6-4f9a-ae4f-2eee43f12faf",
+          "xyz": [
+            -6,
+            72,
+            850
+          ],
+          "level": 16
+        }
+      ],
+      "offset": 6
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "stand": [
+        -432,
+        62,
+        -591
+      ],
+      "host": {
+        "role": "mini",
+        "model": "khazdrumm_clockwork_sovereign",
+        "uuid": "82e08bbf-792b-4d9e-b160-2453e8766f44",
+        "xyz": [
+          -420,
+          62,
+          -620
+        ],
+        "level": 23
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "stand": [
+        350,
+        62,
+        -642
+      ],
+      "host": {
+        "role": "mini",
+        "model": "khazdrumm_crystal_wyrm",
+        "uuid": "dd6939f0-acf7-4e52-9a8e-cedc354d69be",
+        "xyz": [
+          380,
+          62,
+          -650
+        ],
+        "level": 23
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "stand": [
+        -635,
+        62,
+        89
+      ],
+      "host": {
+        "role": "mini",
+        "model": "khazdrumm_forge_scorpion",
+        "uuid": "2693c881-7630-49b1-9990-0d24511ec308",
+        "xyz": [
+          -640,
+          62,
+          120
+        ],
+        "level": 23
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "stand": [
+        609,
+        62,
+        142
+      ],
+      "host": {
+        "role": "mini",
+        "model": "khazdrumm_furnace_behemoth",
+        "uuid": "fa2ebc95-6184-41ae-90f5-cabf562f0c96",
+        "xyz": [
+          640,
+          62,
+          140
+        ],
+        "level": 23
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "stand": [
+        0,
+        62,
+        852
+      ],
+      "host": {
+        "role": "guardian",
+        "model": "khazdrumm_iron_colossus",
+        "uuid": "9c29d468-d1ee-4bc7-bdf2-115dc11c58fd",
+        "xyz": [
+          0,
+          62,
+          860
+        ],
+        "level": 23
+      },
+      "adds": [
+        {
+          "role": "add",
+          "model": "khazdrumm_clockwork_scarab",
+          "uuid": "f2345e3d-78fc-4143-81fd-91777ae8d314",
+          "xyz": [
+            -6,
+            62,
+            860
+          ],
+          "level": 23
+        },
+        {
+          "role": "add",
+          "model": "khazdrumm_clockwork_scarab",
+          "uuid": "8af9a4c8-07a6-419a-a1c9-31386dbcdbf5",
+          "xyz": [
+            6,
+            62,
+            860
+          ],
+          "level": 23
+        }
+      ],
+      "offset": 6
+    },
+    {
+      "world": "floor_04_drakgor",
+      "stand": [
+        -415,
+        66,
+        -589
+      ],
+      "host": {
+        "role": "mini",
+        "model": "drakgor_bone_leviathan",
+        "uuid": "9ad0e6b4-be55-4a7b-b604-13de687b765f",
+        "xyz": [
+          -420,
+          66,
+          -620
+        ],
+        "level": 30
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_04_drakgor",
+      "stand": [
+        386,
+        66,
+        -620
+      ],
+      "host": {
+        "role": "mini",
+        "model": "drakgor_dread_scorpion",
+        "uuid": "230dee08-9707-4b3c-85b9-ca39a977281a",
+        "xyz": [
+          380,
+          66,
+          -650
+        ],
+        "level": 30
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_04_drakgor",
+      "stand": [
+        -623,
+        66,
+        146
+      ],
+      "host": {
+        "role": "mini",
+        "model": "drakgor_sabretooth_alpha",
+        "uuid": "33b184ec-d100-4474-b7cb-6666de39d0e1",
+        "xyz": [
+          -640,
+          66,
+          120
+        ],
+        "level": 30
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_04_drakgor",
+      "stand": [
+        618,
+        66,
+        118
+      ],
+      "host": {
+        "role": "mini",
+        "model": "drakgor_warlord_chieftain",
+        "uuid": "eafa2fca-b78e-45b4-8bdd-1c2f8035db57",
+        "xyz": [
+          640,
+          66,
+          140
+        ],
+        "level": 30
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_04_drakgor",
+      "stand": [
+        0,
+        66,
+        842
+      ],
+      "host": {
+        "role": "guardian",
+        "model": "drakgor_primal_behemoth",
+        "uuid": "7c35de31-1e21-42a2-9bcc-ed6dee3cbe20",
+        "xyz": [
+          0,
+          66,
+          860
+        ],
+        "level": 30
+      },
+      "adds": [
+        {
+          "role": "add",
+          "model": "drakgor_bone_vulture",
+          "uuid": "239d1693-0e83-4ce5-ab1d-18dfb31c828e",
+          "xyz": [
+            -14,
+            66,
+            860
+          ],
+          "level": 30
+        },
+        {
+          "role": "add",
+          "model": "drakgor_bone_vulture",
+          "uuid": "6735d9d2-79c2-4db9-9e0f-ed86f24825f3",
+          "xyz": [
+            14,
+            66,
+            860
+          ],
+          "level": 30
+        }
+      ],
+      "offset": 14
+    },
+    {
+      "world": "floor_05_noctharis",
+      "stand": [
+        -389,
+        70,
+        -622
+      ],
+      "host": {
+        "role": "mini",
+        "model": "noctharis_belfry_leviathan",
+        "uuid": "47cf83e0-23fc-404f-be7b-88eea539845a",
+        "xyz": [
+          -420,
+          70,
+          -620
+        ],
+        "level": 37
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_05_noctharis",
+      "stand": [
+        351,
+        70,
+        -639
+      ],
+      "host": {
+        "role": "mini",
+        "model": "noctharis_cathedral_reaper",
+        "uuid": "9f22f382-0e08-4aec-a2a6-83393cd91d14",
+        "xyz": [
+          380,
+          70,
+          -650
+        ],
+        "level": 37
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_05_noctharis",
+      "stand": [
+        -609,
+        70,
+        121
+      ],
+      "host": {
+        "role": "mini",
+        "model": "noctharis_dullahan_rider",
+        "uuid": "8c216c8b-e615-485a-81ed-4124cefb68c8",
+        "xyz": [
+          -640,
+          70,
+          120
+        ],
+        "level": 37
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_05_noctharis",
+      "stand": [
+        616,
+        70,
+        120
+      ],
+      "host": {
+        "role": "mini",
+        "model": "noctharis_iron_ophanim",
+        "uuid": "054e6d48-3078-4305-80a8-811035533f4f",
+        "xyz": [
+          640,
+          70,
+          140
+        ],
+        "level": 37
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_05_noctharis",
+      "stand": [
+        0,
+        70,
+        846
+      ],
+      "host": {
+        "role": "guardian",
+        "model": "noctharis_veiled_prophet",
+        "uuid": "9f59f669-5a57-43b5-adc9-5b2edc89a45d",
+        "xyz": [
+          0,
+          70,
+          860
+        ],
+        "level": 37
+      },
+      "adds": [
+        {
+          "role": "add",
+          "model": "noctharis_bell_acolyte",
+          "uuid": "0f4c91a1-f2e6-40a0-a6fa-e0109b6e7402",
+          "xyz": [
+            -9,
+            70,
+            860
+          ],
+          "level": 37
+        },
+        {
+          "role": "add",
+          "model": "noctharis_bell_acolyte",
+          "uuid": "6a850d50-b1c0-4600-879d-65b288eac89e",
+          "xyz": [
+            9,
+            70,
+            860
+          ],
+          "level": 37
+        }
+      ],
+      "offset": 9
+    },
+    {
+      "world": "floor_06_draconis",
+      "stand": [
+        -430,
+        80,
+        -591
+      ],
+      "host": {
+        "role": "mini",
+        "model": "draconis_glacius_leviathan",
+        "uuid": "00e40e73-5b27-4531-8070-0705a7489e08",
+        "xyz": [
+          -420,
+          80,
+          -620
+        ],
+        "level": 45
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_06_draconis",
+      "stand": [
+        350,
+        80,
+        -643
+      ],
+      "host": {
+        "role": "mini",
+        "model": "draconis_ignis_hydra",
+        "uuid": "95c81be3-fdf9-4380-a0f4-79380b5add09",
+        "xyz": [
+          380,
+          80,
+          -650
+        ],
+        "level": 45
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_06_draconis",
+      "stand": [
+        -632,
+        80,
+        90
+      ],
+      "host": {
+        "role": "mini",
+        "model": "draconis_obsidian_juggernaut",
+        "uuid": "b03a318c-6840-4c1d-b5a7-913a4be22d95",
+        "xyz": [
+          -640,
+          80,
+          120
+        ],
+        "level": 45
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_06_draconis",
+      "stand": [
+        609,
+        80,
+        145
+      ],
+      "host": {
+        "role": "mini",
+        "model": "draconis_tempest_sovereign",
+        "uuid": "59fd5294-39e1-4d48-958c-6ead0a1388fb",
+        "xyz": [
+          640,
+          80,
+          140
+        ],
+        "level": 45
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_06_draconis",
+      "stand": [
+        0,
+        82,
+        846
+      ],
+      "host": {
+        "role": "guardian",
+        "model": "draconis_crimson_dragon_lord",
+        "uuid": "de1593ec-7e5a-4bca-b831-9b4031f14d7d",
+        "xyz": [
+          0,
+          82,
+          880
+        ],
+        "level": 45
+      },
+      "adds": [
+        {
+          "role": "add",
+          "model": "draconis_ash_cobra",
+          "uuid": "b1664943-1649-4d71-869c-ce418c5ee2f8",
+          "xyz": [
+            -29,
+            82,
+            880
+          ],
+          "level": 45
+        },
+        {
+          "role": "add",
+          "model": "draconis_ash_cobra",
+          "uuid": "a745dc77-2261-4f04-8238-0dfec6ce3002",
+          "xyz": [
+            29,
+            82,
+            880
+          ],
+          "level": 45
+        }
+      ],
+      "offset": 29
+    },
+    {
+      "world": "floor_07_aetherion",
+      "stand": [
+        -389,
+        108,
+        -621
+      ],
+      "host": {
+        "role": "mini",
+        "model": "aetherion_astral_sphinx",
+        "uuid": "311d3529-141f-48e3-a3c8-5b35153cefcc",
+        "xyz": [
+          -420,
+          108,
+          -620
+        ],
+        "level": 50
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_07_aetherion",
+      "stand": [
+        368,
+        108,
+        -621
+      ],
+      "host": {
+        "role": "mini",
+        "model": "aetherion_cosmic_orrery",
+        "uuid": "5a948be4-1329-4d86-8e5a-6aea6f2ff7b2",
+        "xyz": [
+          380,
+          108,
+          -650
+        ],
+        "level": 50
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_07_aetherion",
+      "stand": [
+        -610,
+        108,
+        129
+      ],
+      "host": {
+        "role": "mini",
+        "model": "aetherion_fallen_archangel",
+        "uuid": "e04833f6-e894-4a37-9c9c-7e4bebec8998",
+        "xyz": [
+          -640,
+          108,
+          120
+        ],
+        "level": 50
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_07_aetherion",
+      "stand": [
+        621,
+        108,
+        164
+      ],
+      "host": {
+        "role": "mini",
+        "model": "aetherion_solaris_phoenix",
+        "uuid": "ff293a2a-f350-44b5-a8b6-b4324be3195d",
+        "xyz": [
+          640,
+          108,
+          140
+        ],
+        "level": 50
+      },
+      "adds": []
+    },
+    {
+      "world": "floor_07_aetherion",
+      "stand": [
+        0,
+        110,
+        865
+      ],
+      "host": {
+        "role": "guardian",
+        "model": "aetherion_celestial_sentinel",
+        "uuid": "f9ee3ca6-f909-4232-b52e-54dac7f2c2a2",
+        "xyz": [
+          0,
+          110,
+          900
+        ],
+        "level": 50
+      },
+      "adds": [
+        {
+          "role": "add",
+          "model": "aetherion_astral_stag",
+          "uuid": "2a5d69a7-0d6f-42fa-a2ed-3fd4b09439d5",
+          "xyz": [
+            30,
+            110,
+            900
+          ],
+          "level": 50
+        },
+        {
+          "role": "add",
+          "model": "aetherion_astral_stag",
+          "uuid": "30ddf940-cb02-43ef-82d6-1d2d83933101",
+          "xyz": [
+            -30,
+            110,
+            900
+          ],
+          "level": 50
+        }
+      ],
+      "offset": 30
+    }
+  ]
+}

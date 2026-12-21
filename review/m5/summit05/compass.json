@@ -1,0 +1,132 @@
+{
+  "tests": {
+    "focused-reports": {
+      "xml": 53,
+      "tests": 258
+    },
+    "target/surefire-reports": {
+      "xml": 279,
+      "tests": 1966
+    }
+  },
+  "hashes": {
+    "m4_townwalk34\\focused.log": "cb3b760788f03beb669e94a85608398183f34566db79c169ec9f5901e6f46a91",
+    "m4_townwalk34\\regression.log": "54c474c64a44be1876a87b6ba4101eceadd70e7e1e1f10a6c224dcddd3d5beb4",
+    "m4_townwalk34\\package.log": "ed1a37bf5f2bc7f443ac830dbd23b5a9d01399932a519999c4caf7f405ad656f",
+    "m4_townwalk34\\summit-compass01\\fit.log": "468742ffed3251570fa5bd6a80cfe1f0471d07404ff5b8b13882a4d2ced7e1c0",
+    "m4_townwalk34\\summit-compass01\\ran.jar": "10545af9214867183ee937ddb604b73d592ee9912abcce7c1c131ce9aaa5cbb9",
+    "m4_townwalk34\\summit-compass01\\ran-AshenRPG.jar": "8c85264714bcb6837d2f0adb2cdc607bd13ef8f8d4e8cd61ceb3aace583aaba8",
+    "m4_townwalk34\\summit-compass01\\CompassProbe.java": "fd97b8869379ce7ed1a84b8a969161d9821e7fb0b8bb3ee5c6bb81b139fc4751",
+    "m4_summit05\\server\\plugins\\AshenRPG\\ashen_realms.db": "b503d247df23adaf024cc7c88217945c914a29960ab9fb186ad8640d7c154fee",
+    "m4_townwalk34\\summit-compass01\\ran-AshenRPG\\ashen_realms.db": "b503d247df23adaf024cc7c88217945c914a29960ab9fb186ad8640d7c154fee"
+  },
+  "unchanged": {
+    "schema_migrations": 4,
+    "players": 0,
+    "player_floors": 0,
+    "item_instances": 0,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 0,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 0,
+    "material_balances": 0,
+    "pity_state": 0,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "scope": "Paper menu with simulated progression and route availability. Synthetic clicks via GuiListener on proxy views. No player connection, live traversal or client.",
+  "denied": 72,
+  "staleView": 1,
+  "shift": 1,
+  "columns": [
+    "exits",
+    "currentGateActive",
+    "gates1to8ThenCompass"
+  ],
+  "rows": [
+    [
+      "0",
+      "true",
+      "100000001"
+    ],
+    [
+      "0",
+      "false",
+      "000000000"
+    ],
+    [
+      "1",
+      "true",
+      "110000001"
+    ],
+    [
+      "1",
+      "false",
+      "100000000"
+    ],
+    [
+      "2",
+      "true",
+      "111000001"
+    ],
+    [
+      "2",
+      "false",
+      "110000000"
+    ],
+    [
+      "3",
+      "true",
+      "111100001"
+    ],
+    [
+      "3",
+      "false",
+      "111000000"
+    ],
+    [
+      "4",
+      "true",
+      "111110001"
+    ],
+    [
+      "4",
+      "false",
+      "111100000"
+    ],
+    [
+      "5",
+      "true",
+      "111111001"
+    ],
+    [
+      "5",
+      "false",
+      "111110000"
+    ],
+    [
+      "6",
+      "true",
+      "111111101"
+    ],
+    [
+      "6",
+      "false",
+      "111111000"
+    ],
+    [
+      "7",
+      "true",
+      "111111111"
+    ],
+    [
+      "7",
+      "false",
+      "111111100"
+    ]
+  ]
+}

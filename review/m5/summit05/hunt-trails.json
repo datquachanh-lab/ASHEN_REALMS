@@ -1,0 +1,2923 @@
+{
+  "scope": "Paper proxy players, simulated objectives, camp state and X/Z movement, endpoint Y used in probe, saved V5 block heights, no client.",
+  "checked": 126,
+  "verified_columns": 126,
+  "lights": 281253,
+  "pulses": 35679,
+  "hashes": {
+    "fit.log": "4424c16611661c8011afcf93155cb5704de79ba74cdd92b651b41bead575cbfe",
+    "ran.jar": "a782c4f923d0d529779b9e0734110104f03907a3dc74e98347b8a16e306950e9",
+    "HuntTrailProbe.java": "0ac878c7aeded9dbe9d01af37095eedcf58818104fb54d061e66408138d3896b",
+    "ran-AshenRPG.jar": "92849fb2f52cded8589a7f4502783fc648e3f3dcbecbfc68144a2404f7b62403"
+  },
+  "tests": {
+    "focused-reports": {
+      "xml": 55,
+      "tests": 263
+    },
+    "target/surefire-reports": {
+      "xml": 279,
+      "tests": 1966
+    }
+  },
+  "routes": [
+    {
+      "floor": 1,
+      "mode": "field",
+      "slot": 10,
+      "target": [
+        37,
+        null,
+        21
+      ],
+      "padHints": 0,
+      "lights": 775,
+      "pulses": 99,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        37,
+        21
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "field",
+      "slot": 11,
+      "target": [
+        235,
+        null,
+        59
+      ],
+      "padHints": 0,
+      "lights": 1090,
+      "pulses": 139,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        235,
+        59
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "field",
+      "slot": 12,
+      "target": [
+        -200,
+        null,
+        56
+      ],
+      "padHints": 0,
+      "lights": 1724,
+      "pulses": 218,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        -200,
+        56
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "field",
+      "slot": 14,
+      "target": [
+        -67,
+        null,
+        452
+      ],
+      "padHints": 0,
+      "lights": 1371,
+      "pulses": 174,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        -67,
+        452
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "field",
+      "slot": 15,
+      "target": [
+        -373,
+        null,
+        -143
+      ],
+      "padHints": 0,
+      "lights": 2517,
+      "pulses": 317,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        -372,
+        -143
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "field",
+      "slot": 16,
+      "target": [
+        40,
+        null,
+        -429
+      ],
+      "padHints": 0,
+      "lights": 3065,
+      "pulses": 386,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        40,
+        -428
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        37,
+        null,
+        21
+      ],
+      "padHints": 0,
+      "lights": 775,
+      "pulses": 99,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        37,
+        21
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        37,
+        null,
+        21
+      ],
+      "padHints": 0,
+      "lights": 775,
+      "pulses": 99,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        37,
+        21
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "ordinary",
+      "slot": 15,
+      "target": [
+        -373,
+        null,
+        -143
+      ],
+      "padHints": 0,
+      "lights": 2517,
+      "pulses": 317,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        -372,
+        -143
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        37,
+        null,
+        21
+      ],
+      "padHints": 0,
+      "lights": 775,
+      "pulses": 99,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        37,
+        21
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        37,
+        null,
+        21
+      ],
+      "padHints": 0,
+      "lights": 775,
+      "pulses": 99,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        37,
+        21
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "elite",
+      "slot": 15,
+      "target": [
+        -373,
+        null,
+        -143
+      ],
+      "padHints": 0,
+      "lights": 2517,
+      "pulses": 317,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        -372,
+        -143
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "mini",
+      "slot": 28,
+      "target": [
+        -294,
+        72,
+        -293
+      ],
+      "padHints": 0,
+      "lights": 3187,
+      "pulses": 401,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        -295,
+        -292
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "mini",
+      "slot": 29,
+      "target": [
+        312,
+        72,
+        -294
+      ],
+      "padHints": 0,
+      "lights": 4270,
+      "pulses": 537,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        311,
+        -294
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "mini",
+      "slot": 33,
+      "target": [
+        -322,
+        70,
+        234
+      ],
+      "padHints": 0,
+      "lights": 2582,
+      "pulses": 326,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        -322,
+        234
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "mini",
+      "slot": 34,
+      "target": [
+        231,
+        72,
+        332
+      ],
+      "padHints": 0,
+      "lights": 2649,
+      "pulses": 334,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        230,
+        332
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "guardian",
+      "slot": 31,
+      "target": [
+        480,
+        74,
+        472
+      ],
+      "padHints": 2,
+      "lights": 2735,
+      "pulses": 346,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        482,
+        472
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 1,
+      "mode": "endless",
+      "slot": 31,
+      "target": [
+        480,
+        74,
+        472
+      ],
+      "padHints": 2,
+      "lights": 2735,
+      "pulses": 346,
+      "start": [
+        95,
+        66,
+        175
+      ],
+      "finish": [
+        480,
+        472
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "field",
+      "slot": 10,
+      "target": [
+        41,
+        null,
+        -171
+      ],
+      "padHints": 0,
+      "lights": 705,
+      "pulses": 89,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        41,
+        -171
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "field",
+      "slot": 11,
+      "target": [
+        160,
+        null,
+        -46
+      ],
+      "padHints": 0,
+      "lights": 658,
+      "pulses": 83,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        159,
+        -46
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "field",
+      "slot": 12,
+      "target": [
+        273,
+        null,
+        141
+      ],
+      "padHints": 0,
+      "lights": 1476,
+      "pulses": 186,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        272,
+        141
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "field",
+      "slot": 14,
+      "target": [
+        -218,
+        null,
+        222
+      ],
+      "padHints": 0,
+      "lights": 1258,
+      "pulses": 158,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -217,
+        221
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "field",
+      "slot": 15,
+      "target": [
+        -170,
+        null,
+        -530
+      ],
+      "padHints": 0,
+      "lights": 2291,
+      "pulses": 288,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -170,
+        -530
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "field",
+      "slot": 16,
+      "target": [
+        502,
+        null,
+        -292
+      ],
+      "padHints": 0,
+      "lights": 2410,
+      "pulses": 304,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        502,
+        -292
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "ordinary",
+      "slot": 11,
+      "target": [
+        160,
+        null,
+        -46
+      ],
+      "padHints": 0,
+      "lights": 658,
+      "pulses": 83,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        159,
+        -46
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "ordinary",
+      "slot": 11,
+      "target": [
+        160,
+        null,
+        -46
+      ],
+      "padHints": 0,
+      "lights": 658,
+      "pulses": 83,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        159,
+        -46
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "ordinary",
+      "slot": 15,
+      "target": [
+        -170,
+        null,
+        -530
+      ],
+      "padHints": 0,
+      "lights": 2291,
+      "pulses": 288,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -170,
+        -530
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "elite",
+      "slot": 11,
+      "target": [
+        160,
+        null,
+        -46
+      ],
+      "padHints": 0,
+      "lights": 658,
+      "pulses": 83,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        159,
+        -46
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "elite",
+      "slot": 11,
+      "target": [
+        160,
+        null,
+        -46
+      ],
+      "padHints": 0,
+      "lights": 658,
+      "pulses": 83,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        159,
+        -46
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "elite",
+      "slot": 15,
+      "target": [
+        -170,
+        null,
+        -530
+      ],
+      "padHints": 0,
+      "lights": 2291,
+      "pulses": 288,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -170,
+        -530
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "mini",
+      "slot": 28,
+      "target": [
+        -391,
+        70,
+        -609
+      ],
+      "padHints": 0,
+      "lights": 3224,
+      "pulses": 405,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -390,
+        -609
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "mini",
+      "slot": 29,
+      "target": [
+        390,
+        70,
+        -621
+      ],
+      "padHints": 0,
+      "lights": 3796,
+      "pulses": 478,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        390,
+        -621
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "mini",
+      "slot": 33,
+      "target": [
+        -610,
+        70,
+        127
+      ],
+      "padHints": 0,
+      "lights": 2870,
+      "pulses": 360,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -610,
+        127
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "mini",
+      "slot": 34,
+      "target": [
+        609,
+        70,
+        138
+      ],
+      "padHints": 0,
+      "lights": 2823,
+      "pulses": 355,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        608,
+        138
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "guardian",
+      "slot": 31,
+      "target": [
+        0,
+        72,
+        842
+      ],
+      "padHints": 1,
+      "lights": 3548,
+      "pulses": 446,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        2,
+        842
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 2,
+      "mode": "endless",
+      "slot": 31,
+      "target": [
+        0,
+        72,
+        842
+      ],
+      "padHints": 1,
+      "lights": 3548,
+      "pulses": 446,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        0,
+        842
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "field",
+      "slot": 10,
+      "target": [
+        146,
+        null,
+        -51
+      ],
+      "padHints": 0,
+      "lights": 616,
+      "pulses": 78,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        146,
+        -51
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "field",
+      "slot": 11,
+      "target": [
+        -159,
+        null,
+        30
+      ],
+      "padHints": 0,
+      "lights": 649,
+      "pulses": 82,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        -159,
+        30
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "field",
+      "slot": 12,
+      "target": [
+        -294,
+        null,
+        -172
+      ],
+      "padHints": 0,
+      "lights": 1570,
+      "pulses": 197,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        -293,
+        -172
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "field",
+      "slot": 14,
+      "target": [
+        295,
+        null,
+        183
+      ],
+      "padHints": 0,
+      "lights": 1741,
+      "pulses": 219,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        295,
+        183
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "field",
+      "slot": 15,
+      "target": [
+        -583,
+        null,
+        -220
+      ],
+      "padHints": 0,
+      "lights": 2849,
+      "pulses": 358,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        -583,
+        -220
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "field",
+      "slot": 16,
+      "target": [
+        151,
+        null,
+        -589
+      ],
+      "padHints": 0,
+      "lights": 2515,
+      "pulses": 316,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        151,
+        -589
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        146,
+        null,
+        -51
+      ],
+      "padHints": 0,
+      "lights": 616,
+      "pulses": 78,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        146,
+        -51
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        146,
+        null,
+        -51
+      ],
+      "padHints": 0,
+      "lights": 616,
+      "pulses": 78,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        146,
+        -51
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "ordinary",
+      "slot": 16,
+      "target": [
+        151,
+        null,
+        -589
+      ],
+      "padHints": 0,
+      "lights": 2515,
+      "pulses": 316,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        151,
+        -589
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        146,
+        null,
+        -51
+      ],
+      "padHints": 0,
+      "lights": 616,
+      "pulses": 78,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        146,
+        -51
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        146,
+        null,
+        -51
+      ],
+      "padHints": 0,
+      "lights": 616,
+      "pulses": 78,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        146,
+        -51
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "elite",
+      "slot": 15,
+      "target": [
+        -583,
+        null,
+        -220
+      ],
+      "padHints": 0,
+      "lights": 2849,
+      "pulses": 358,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        -583,
+        -220
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "mini",
+      "slot": 28,
+      "target": [
+        -432,
+        62,
+        -591
+      ],
+      "padHints": 0,
+      "lights": 4442,
+      "pulses": 557,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        -432,
+        -591
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "mini",
+      "slot": 29,
+      "target": [
+        350,
+        62,
+        -642
+      ],
+      "padHints": 0,
+      "lights": 3335,
+      "pulses": 419,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        350,
+        -642
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "mini",
+      "slot": 33,
+      "target": [
+        -635,
+        62,
+        89
+      ],
+      "padHints": 0,
+      "lights": 4092,
+      "pulses": 513,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        -635,
+        88
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "mini",
+      "slot": 34,
+      "target": [
+        609,
+        62,
+        142
+      ],
+      "padHints": 0,
+      "lights": 3012,
+      "pulses": 379,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        609,
+        142
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "guardian",
+      "slot": 31,
+      "target": [
+        0,
+        62,
+        852
+      ],
+      "padHints": 2,
+      "lights": 3706,
+      "pulses": 467,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        2,
+        852
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 3,
+      "mode": "endless",
+      "slot": 31,
+      "target": [
+        0,
+        62,
+        852
+      ],
+      "padHints": 2,
+      "lights": 3706,
+      "pulses": 467,
+      "start": [
+        0,
+        62,
+        0
+      ],
+      "finish": [
+        0,
+        852
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "field",
+      "slot": 10,
+      "target": [
+        -148,
+        null,
+        78
+      ],
+      "padHints": 0,
+      "lights": 662,
+      "pulses": 84,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -148,
+        78
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "field",
+      "slot": 11,
+      "target": [
+        151,
+        null,
+        -97
+      ],
+      "padHints": 0,
+      "lights": 719,
+      "pulses": 91,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        151,
+        -96
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "field",
+      "slot": 12,
+      "target": [
+        -295,
+        null,
+        230
+      ],
+      "padHints": 0,
+      "lights": 1514,
+      "pulses": 192,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -294,
+        229
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "field",
+      "slot": 14,
+      "target": [
+        290,
+        null,
+        -205
+      ],
+      "padHints": 0,
+      "lights": 1523,
+      "pulses": 193,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        290,
+        -205
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "field",
+      "slot": 15,
+      "target": [
+        -475,
+        null,
+        371
+      ],
+      "padHints": 0,
+      "lights": 2487,
+      "pulses": 315,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -474,
+        370
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "field",
+      "slot": 16,
+      "target": [
+        433,
+        null,
+        -382
+      ],
+      "padHints": 0,
+      "lights": 2601,
+      "pulses": 329,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        432,
+        -382
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        -148,
+        null,
+        78
+      ],
+      "padHints": 0,
+      "lights": 662,
+      "pulses": 84,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -148,
+        78
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        -148,
+        null,
+        78
+      ],
+      "padHints": 0,
+      "lights": 662,
+      "pulses": 84,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -148,
+        78
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "ordinary",
+      "slot": 16,
+      "target": [
+        433,
+        null,
+        -382
+      ],
+      "padHints": 0,
+      "lights": 2601,
+      "pulses": 329,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        432,
+        -382
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        -148,
+        null,
+        78
+      ],
+      "padHints": 0,
+      "lights": 662,
+      "pulses": 84,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -148,
+        78
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        -148,
+        null,
+        78
+      ],
+      "padHints": 0,
+      "lights": 662,
+      "pulses": 84,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -148,
+        78
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "elite",
+      "slot": 15,
+      "target": [
+        -475,
+        null,
+        371
+      ],
+      "padHints": 0,
+      "lights": 2487,
+      "pulses": 315,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -474,
+        370
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "mini",
+      "slot": 28,
+      "target": [
+        -415,
+        66,
+        -589
+      ],
+      "padHints": 0,
+      "lights": 4816,
+      "pulses": 605,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -415,
+        -588
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "mini",
+      "slot": 29,
+      "target": [
+        386,
+        66,
+        -620
+      ],
+      "padHints": 0,
+      "lights": 3566,
+      "pulses": 450,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        386,
+        -619
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "mini",
+      "slot": 33,
+      "target": [
+        -623,
+        66,
+        146
+      ],
+      "padHints": 0,
+      "lights": 3557,
+      "pulses": 449,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        -622,
+        147
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "mini",
+      "slot": 34,
+      "target": [
+        618,
+        66,
+        118
+      ],
+      "padHints": 0,
+      "lights": 3359,
+      "pulses": 423,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        618,
+        118
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "guardian",
+      "slot": 31,
+      "target": [
+        0,
+        66,
+        842
+      ],
+      "padHints": 2,
+      "lights": 3924,
+      "pulses": 494,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        2,
+        842
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 4,
+      "mode": "endless",
+      "slot": 31,
+      "target": [
+        0,
+        66,
+        842
+      ],
+      "padHints": 2,
+      "lights": 3924,
+      "pulses": 494,
+      "start": [
+        0,
+        66,
+        0
+      ],
+      "finish": [
+        0,
+        842
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "field",
+      "slot": 10,
+      "target": [
+        149,
+        null,
+        -39
+      ],
+      "padHints": 0,
+      "lights": 716,
+      "pulses": 94,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        148,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "field",
+      "slot": 11,
+      "target": [
+        54,
+        null,
+        -172
+      ],
+      "padHints": 0,
+      "lights": 852,
+      "pulses": 112,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        54,
+        -172
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "field",
+      "slot": 12,
+      "target": [
+        -263,
+        null,
+        139
+      ],
+      "padHints": 0,
+      "lights": 1486,
+      "pulses": 201,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -262,
+        139
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "field",
+      "slot": 14,
+      "target": [
+        -284,
+        null,
+        -171
+      ],
+      "padHints": 0,
+      "lights": 2472,
+      "pulses": 327,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -284,
+        -171
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "field",
+      "slot": 15,
+      "target": [
+        168,
+        null,
+        -573
+      ],
+      "padHints": 0,
+      "lights": 3222,
+      "pulses": 432,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        168,
+        -573
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "field",
+      "slot": 16,
+      "target": [
+        -136,
+        null,
+        -640
+      ],
+      "padHints": 0,
+      "lights": 3368,
+      "pulses": 438,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -136,
+        -640
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        149,
+        null,
+        -39
+      ],
+      "padHints": 0,
+      "lights": 716,
+      "pulses": 94,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        148,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        149,
+        null,
+        -39
+      ],
+      "padHints": 0,
+      "lights": 716,
+      "pulses": 94,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        148,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "ordinary",
+      "slot": 15,
+      "target": [
+        168,
+        null,
+        -573
+      ],
+      "padHints": 0,
+      "lights": 3222,
+      "pulses": 432,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        168,
+        -573
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        149,
+        null,
+        -39
+      ],
+      "padHints": 0,
+      "lights": 716,
+      "pulses": 94,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        148,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        149,
+        null,
+        -39
+      ],
+      "padHints": 0,
+      "lights": 716,
+      "pulses": 94,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        148,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "elite",
+      "slot": 15,
+      "target": [
+        168,
+        null,
+        -573
+      ],
+      "padHints": 0,
+      "lights": 3222,
+      "pulses": 432,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        168,
+        -573
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "mini",
+      "slot": 28,
+      "target": [
+        -389,
+        70,
+        -622
+      ],
+      "padHints": 0,
+      "lights": 4378,
+      "pulses": 565,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -389,
+        -622
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "mini",
+      "slot": 29,
+      "target": [
+        351,
+        70,
+        -639
+      ],
+      "padHints": 0,
+      "lights": 3995,
+      "pulses": 529,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        351,
+        -639
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "mini",
+      "slot": 33,
+      "target": [
+        -609,
+        70,
+        121
+      ],
+      "padHints": 0,
+      "lights": 2871,
+      "pulses": 375,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        -609,
+        121
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "mini",
+      "slot": 34,
+      "target": [
+        616,
+        70,
+        120
+      ],
+      "padHints": 0,
+      "lights": 3798,
+      "pulses": 492,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        616,
+        120
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "guardian",
+      "slot": 31,
+      "target": [
+        0,
+        70,
+        846
+      ],
+      "padHints": 1,
+      "lights": 4280,
+      "pulses": 559,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        2,
+        846
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 5,
+      "mode": "endless",
+      "slot": 31,
+      "target": [
+        0,
+        70,
+        846
+      ],
+      "padHints": 1,
+      "lights": 4280,
+      "pulses": 559,
+      "start": [
+        0,
+        70,
+        0
+      ],
+      "finish": [
+        0,
+        846
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "field",
+      "slot": 10,
+      "target": [
+        100,
+        null,
+        129
+      ],
+      "padHints": 0,
+      "lights": 642,
+      "pulses": 81,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        99,
+        128
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "field",
+      "slot": 11,
+      "target": [
+        -111,
+        null,
+        126
+      ],
+      "padHints": 0,
+      "lights": 663,
+      "pulses": 84,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        -111,
+        126
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "field",
+      "slot": 12,
+      "target": [
+        -293,
+        null,
+        -137
+      ],
+      "padHints": 0,
+      "lights": 2234,
+      "pulses": 281,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        -292,
+        -136
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "field",
+      "slot": 14,
+      "target": [
+        247,
+        null,
+        200
+      ],
+      "padHints": 0,
+      "lights": 1302,
+      "pulses": 164,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        246,
+        199
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "field",
+      "slot": 15,
+      "target": [
+        160,
+        null,
+        -596
+      ],
+      "padHints": 0,
+      "lights": 2459,
+      "pulses": 309,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        160,
+        -596
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "field",
+      "slot": 16,
+      "target": [
+        -541,
+        null,
+        -260
+      ],
+      "padHints": 0,
+      "lights": 3573,
+      "pulses": 450,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        -541,
+        -260
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        100,
+        null,
+        129
+      ],
+      "padHints": 0,
+      "lights": 642,
+      "pulses": 81,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        99,
+        128
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        100,
+        null,
+        129
+      ],
+      "padHints": 0,
+      "lights": 642,
+      "pulses": 81,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        99,
+        128
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "ordinary",
+      "slot": 16,
+      "target": [
+        -541,
+        null,
+        -260
+      ],
+      "padHints": 0,
+      "lights": 3573,
+      "pulses": 450,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        -541,
+        -260
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        100,
+        null,
+        129
+      ],
+      "padHints": 0,
+      "lights": 642,
+      "pulses": 81,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        99,
+        128
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        100,
+        null,
+        129
+      ],
+      "padHints": 0,
+      "lights": 642,
+      "pulses": 81,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        99,
+        128
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "elite",
+      "slot": 15,
+      "target": [
+        160,
+        null,
+        -596
+      ],
+      "padHints": 0,
+      "lights": 2459,
+      "pulses": 309,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        160,
+        -596
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "mini",
+      "slot": 28,
+      "target": [
+        -430,
+        80,
+        -591
+      ],
+      "padHints": 0,
+      "lights": 4963,
+      "pulses": 624,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        -430,
+        -590
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "mini",
+      "slot": 29,
+      "target": [
+        350,
+        80,
+        -643
+      ],
+      "padHints": 0,
+      "lights": 3237,
+      "pulses": 407,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        350,
+        -643
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "mini",
+      "slot": 33,
+      "target": [
+        -632,
+        80,
+        90
+      ],
+      "padHints": 0,
+      "lights": 5015,
+      "pulses": 631,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        -632,
+        90
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "mini",
+      "slot": 34,
+      "target": [
+        609,
+        80,
+        145
+      ],
+      "padHints": 0,
+      "lights": 2763,
+      "pulses": 347,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        608,
+        145
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "guardian",
+      "slot": 31,
+      "target": [
+        0,
+        82,
+        846
+      ],
+      "padHints": 1,
+      "lights": 3793,
+      "pulses": 477,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        2,
+        846
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 6,
+      "mode": "endless",
+      "slot": 31,
+      "target": [
+        0,
+        82,
+        846
+      ],
+      "padHints": 1,
+      "lights": 3793,
+      "pulses": 477,
+      "start": [
+        0,
+        80,
+        0
+      ],
+      "finish": [
+        0,
+        846
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "field",
+      "slot": 10,
+      "target": [
+        -162,
+        null,
+        -40
+      ],
+      "padHints": 0,
+      "lights": 663,
+      "pulses": 84,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -161,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "field",
+      "slot": 11,
+      "target": [
+        93,
+        null,
+        -146
+      ],
+      "padHints": 0,
+      "lights": 683,
+      "pulses": 86,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        92,
+        -145
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "field",
+      "slot": 12,
+      "target": [
+        303,
+        null,
+        -150
+      ],
+      "padHints": 0,
+      "lights": 1472,
+      "pulses": 185,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        303,
+        -150
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "field",
+      "slot": 14,
+      "target": [
+        -232,
+        null,
+        245
+      ],
+      "padHints": 0,
+      "lights": 1443,
+      "pulses": 182,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -232,
+        245
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "field",
+      "slot": 15,
+      "target": [
+        463,
+        null,
+        366
+      ],
+      "padHints": 0,
+      "lights": 2883,
+      "pulses": 363,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        463,
+        366
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "field",
+      "slot": 16,
+      "target": [
+        -179,
+        null,
+        -624
+      ],
+      "padHints": 0,
+      "lights": 2871,
+      "pulses": 361,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -179,
+        -623
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        -162,
+        null,
+        -40
+      ],
+      "padHints": 0,
+      "lights": 663,
+      "pulses": 84,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -161,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "ordinary",
+      "slot": 10,
+      "target": [
+        -162,
+        null,
+        -40
+      ],
+      "padHints": 0,
+      "lights": 663,
+      "pulses": 84,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -161,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "ordinary",
+      "slot": 15,
+      "target": [
+        463,
+        null,
+        366
+      ],
+      "padHints": 0,
+      "lights": 2883,
+      "pulses": 363,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        463,
+        366
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        -162,
+        null,
+        -40
+      ],
+      "padHints": 0,
+      "lights": 663,
+      "pulses": 84,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -161,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "elite",
+      "slot": 10,
+      "target": [
+        -162,
+        null,
+        -40
+      ],
+      "padHints": 0,
+      "lights": 663,
+      "pulses": 84,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -161,
+        -40
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "elite",
+      "slot": 15,
+      "target": [
+        463,
+        null,
+        366
+      ],
+      "padHints": 0,
+      "lights": 2883,
+      "pulses": 363,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        463,
+        366
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "mini",
+      "slot": 28,
+      "target": [
+        -389,
+        108,
+        -621
+      ],
+      "padHints": 0,
+      "lights": 3707,
+      "pulses": 466,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -389,
+        -621
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "mini",
+      "slot": 29,
+      "target": [
+        368,
+        108,
+        -621
+      ],
+      "padHints": 0,
+      "lights": 3384,
+      "pulses": 425,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        368,
+        -621
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "mini",
+      "slot": 33,
+      "target": [
+        -610,
+        108,
+        129
+      ],
+      "padHints": 0,
+      "lights": 3021,
+      "pulses": 380,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        -610,
+        129
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "mini",
+      "slot": 34,
+      "target": [
+        621,
+        108,
+        164
+      ],
+      "padHints": 0,
+      "lights": 3903,
+      "pulses": 491,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        621,
+        164
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "guardian",
+      "slot": 31,
+      "target": [
+        0,
+        110,
+        865
+      ],
+      "padHints": 1,
+      "lights": 3819,
+      "pulses": 480,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        2,
+        865
+      ],
+      "first_unverified": null
+    },
+    {
+      "floor": 7,
+      "mode": "endless",
+      "slot": 31,
+      "target": [
+        0,
+        110,
+        865
+      ],
+      "padHints": 1,
+      "lights": 3819,
+      "pulses": 480,
+      "start": [
+        0,
+        108,
+        0
+      ],
+      "finish": [
+        0,
+        865
+      ],
+      "first_unverified": null
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "inputs": 660,
+  "inputsSHA256": "005c9284b8c811ad4a82057ff485656c4d30783cdae110680f12fa51a8597edd",
+  "changedFiles": {
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "69b72d57850b5124199a827898a2039c8faf469e033ca813310d61044bc64e9d",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/FieldSources.java": "2103bf1c371311cba084221ed698f959396e96d62e7f6314851cf073e3635008",
+    "src/test/java/com/ashenrealms/rpg/world/valthera/ValtheraGatherTest.java": "9e89d97b8d5f2c92a0bcee7d97a24411886926c61ae9924c8fe001334e2613e8"
+  },
+  "focused": {
+    "path": ".runtime_sandbox/m4_townwalk09/focused.log",
+    "sha256": "b14b3e0a5109162a902fc91c57743722c895f9f9c53a5ec2068f4427e52eff32",
+    "suites": 11,
+    "tests": 57,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "regression": {
+    "path": ".runtime_sandbox/m4_townwalk09/regression.log",
+    "sha256": "f8c560bff9cf37770587b5a8247883c8ad111c2d9c21af5edae8f195f6f0151b",
+    "suites": 260,
+    "tests": 1903,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "jar": "bf42b591f5e47da4de2967ae2837df23c08a56a6b4753274ad30199fff0daf3c",
+  "pkglog": "8db7615c73eac9df57cf42954b830c22eb19be8ec04995068fec3bce6f3386db",
+  "valthera": [
+    {
+      "level": 1,
+      "field": 1,
+      "chosen": false,
+      "pct": 4.81,
+      "noDrop80": 0.0193779
+    },
+    {
+      "level": 1,
+      "field": 2,
+      "chosen": true,
+      "pct": 5.9925,
+      "noDrop80": 0.0071285
+    },
+    {
+      "level": 1,
+      "field": 3,
+      "chosen": false,
+      "pct": 5.538667,
+      "noDrop80": 0.0104791
+    },
+    {
+      "level": 1,
+      "field": 4,
+      "chosen": false,
+      "pct": 6.241333,
+      "noDrop80": 0.0057665
+    },
+    {
+      "level": 1,
+      "field": 5,
+      "chosen": false,
+      "pct": 6.86125,
+      "noDrop80": 0.0033918
+    },
+    {
+      "level": 1,
+      "field": 6,
+      "chosen": false,
+      "pct": 7.15,
+      "noDrop80": 0.0026458
+    },
+    {
+      "level": 2,
+      "field": 1,
+      "chosen": false,
+      "pct": 4.369,
+      "noDrop80": 0.0280476
+    },
+    {
+      "level": 2,
+      "field": 2,
+      "chosen": true,
+      "pct": 5.48325,
+      "noDrop80": 0.0109825
+    },
+    {
+      "level": 2,
+      "field": 3,
+      "chosen": false,
+      "pct": 5.36,
+      "noDrop80": 0.0121893
+    },
+    {
+      "level": 2,
+      "field": 4,
+      "chosen": false,
+      "pct": 6.04,
+      "noDrop80": 0.0068461
+    },
+    {
+      "level": 2,
+      "field": 5,
+      "chosen": false,
+      "pct": 6.86125,
+      "noDrop80": 0.0033918
+    },
+    {
+      "level": 2,
+      "field": 6,
+      "chosen": false,
+      "pct": 7.15,
+      "noDrop80": 0.0026458
+    },
+    {
+      "level": 3,
+      "field": 1,
+      "chosen": false,
+      "pct": 3.928,
+      "noDrop80": 0.0405272
+    },
+    {
+      "level": 3,
+      "field": 2,
+      "chosen": true,
+      "pct": 4.974,
+      "noDrop80": 0.0168809
+    },
+    {
+      "level": 3,
+      "field": 3,
+      "chosen": false,
+      "pct": 5.36,
+      "noDrop80": 0.0121893
+    },
+    {
+      "level": 3,
+      "field": 4,
+      "chosen": false,
+      "pct": 6.04,
+      "noDrop80": 0.0068461
+    },
+    {
+      "level": 3,
+      "field": 5,
+      "chosen": false,
+      "pct": 6.549375,
+      "noDrop80": 0.0044318
+    },
+    {
+      "level": 3,
+      "field": 6,
+      "chosen": false,
+      "pct": 6.825,
+      "noDrop80": 0.0034991
+    },
+    {
+      "level": 4,
+      "field": 1,
+      "chosen": false,
+      "pct": 3.367,
+      "noDrop80": 0.0645709
+    },
+    {
+      "level": 4,
+      "field": 2,
+      "chosen": false,
+      "pct": 4.19475,
+      "noDrop80": 0.0324448
+    },
+    {
+      "level": 4,
+      "field": 3,
+      "chosen": false,
+      "pct": 5.36,
+      "noDrop80": 0.0121893
+    },
+    {
+      "level": 4,
+      "field": 4,
+      "chosen": true,
+      "pct": 6.04,
+      "noDrop80": 0.0068461
+    },
+    {
+      "level": 4,
+      "field": 5,
+      "chosen": false,
+      "pct": 6.2375,
+      "noDrop80": 0.0057854
+    },
+    {
+      "level": 4,
+      "field": 6,
+      "chosen": false,
+      "pct": 6.5,
+      "noDrop80": 0.0046231
+    },
+    {
+      "level": 5,
+      "field": 1,
+      "chosen": false,
+      "pct": 3.367,
+      "noDrop80": 0.0645709
+    },
+    {
+      "level": 5,
+      "field": 2,
+      "chosen": false,
+      "pct": 4.19475,
+      "noDrop80": 0.0324448
+    },
+    {
+      "level": 5,
+      "field": 3,
+      "chosen": false,
+      "pct": 4.824,
+      "noDrop80": 0.0191512
+    },
+    {
+      "level": 5,
+      "field": 4,
+      "chosen": true,
+      "pct": 5.436,
+      "noDrop80": 0.0114305
+    },
+    {
+      "level": 5,
+      "field": 5,
+      "chosen": false,
+      "pct": 6.2375,
+      "noDrop80": 0.0057854
+    },
+    {
+      "level": 5,
+      "field": 6,
+      "chosen": false,
+      "pct": 6.5,
+      "noDrop80": 0.0046231
+    },
+    {
+      "level": 6,
+      "field": 1,
+      "chosen": false,
+      "pct": 3.367,
+      "noDrop80": 0.0645709
+    },
+    {
+      "level": 6,
+      "field": 2,
+      "chosen": false,
+      "pct": 4.19475,
+      "noDrop80": 0.0324448
+    },
+    {
+      "level": 6,
+      "field": 3,
+      "chosen": false,
+      "pct": 4.288,
+      "noDrop80": 0.0300131
+    },
+    {
+      "level": 6,
+      "field": 4,
+      "chosen": true,
+      "pct": 4.832,
+      "noDrop80": 0.0190228
+    },
+    {
+      "level": 6,
+      "field": 5,
+      "chosen": false,
+      "pct": 6.2375,
+      "noDrop80": 0.0057854
+    },
+    {
+      "level": 6,
+      "field": 6,
+      "chosen": false,
+      "pct": 6.5,
+      "noDrop80": 0.0046231
+    },
+    {
+      "level": 7,
+      "field": 1,
+      "chosen": false,
+      "pct": 2.7055,
+      "noDrop80": 0.1114457
+    },
+    {
+      "level": 7,
+      "field": 2,
+      "chosen": false,
+      "pct": 3.430875,
+      "noDrop80": 0.061244
+    },
+    {
+      "level": 7,
+      "field": 3,
+      "chosen": false,
+      "pct": 3.752,
+      "noDrop80": 0.0469177
+    },
+    {
+      "level": 7,
+      "field": 4,
+      "chosen": false,
+      "pct": 4.228,
+      "noDrop80": 0.0315562
+    },
+    {
+      "level": 7,
+      "field": 5,
+      "chosen": false,
+      "pct": 6.2375,
+      "noDrop80": 0.0057854
+    },
+    {
+      "level": 7,
+      "field": 6,
+      "chosen": true,
+      "pct": 6.5,
+      "noDrop80": 0.0046231
+    },
+    {
+      "level": 8,
+      "field": 1,
+      "chosen": false,
+      "pct": 2.044,
+      "noDrop80": 0.1916388
+    },
+    {
+      "level": 8,
+      "field": 2,
+      "chosen": false,
+      "pct": 2.667,
+      "noDrop80": 0.1150294
+    },
+    {
+      "level": 8,
+      "field": 3,
+      "chosen": false,
+      "pct": 3.752,
+      "noDrop80": 0.0469177
+    },
+    {
+      "level": 8,
+      "field": 4,
+      "chosen": false,
+      "pct": 4.228,
+      "noDrop80": 0.0315562
+    },
+    {
+      "level": 8,
+      "field": 5,
+      "chosen": false,
+      "pct": 5.301875,
+      "noDrop80": 0.012803
+    },
+    {
+      "level": 8,
+      "field": 6,
+      "chosen": true,
+      "pct": 5.525,
+      "noDrop80": 0.0106011
+    }
+  ]
+}

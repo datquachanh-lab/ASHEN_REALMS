@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đường lên đỉnh · Ashen Realms</title>
+<style>
+body{margin:0 auto;padding:4vw 4%;max-width:1150px;background:#101718;color:#f7eddd;font:16px/1.55 system-ui}small,a{color:#efc78c}small{letter-spacing:.15em}h1{font:clamp(34px,6vw,65px) Georgia;margin:8px 0 20px}button{padding:10px 14px;background:#233031;border:1px solid #475455;border-radius:7px;color:inherit;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#f2cb8d;color:#251a12}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}figure{margin:14px auto;position:relative;overflow:hidden;border-radius:9px}img{display:block;width:100%}#old{position:absolute;inset:0;clip-path:inset(0 0 0 100%)}input{width:100%;accent-color:#f0c48a;margin:12px 0}footer,p{color:#b3c4bf}aside{display:flex;justify-content:space-between;align-items:center}h2{margin:6px 0}a{display:inline-block;margin:6px 16px 8px 0}
+</style><small>ASHEN REALMS　/　M5　/　V5</small><h1>Đường lên đỉnh</h1>
+<a id="walk" href="walk.html">Tra đường đến bãi săn và boss →</a><nav id="floors"></nav><nav id="stops"></nav><aside><h2 id="name"></h2><button id="night">Xem ban đêm</button></aside>
+<figure><img id="fresh" alt="Đường V5"><img id="old" alt="Đường V4"></figure>
+<aside><b>← V4 · Trước</b><span id="xyz"></span><b>V5 · Sau →</b></aside>
+<input aria-label="Tỷ lệ ảnh mới" type="range" min="0" max="100" value="100" id="mix">
+<p>Đẩy thanh sang trái để xem bản cũ. Ba điểm đầu dẫn đến Guardian. Hai điểm sau nằm trên tuyến săn sâu và đường đến mini boss. Tọa độ chỉ tâm cổng.</p>
+<footer>Ảnh dựng từ dữ liệu khối ở tầm mắt. Ánh sáng mô phỏng. Paper đã kiểm khối và đường đi sau restart. Chưa kiểm bằng client. ZIP chứa region cho 9 thế giới, dùng trên bản sao trống cùng cấu hình NPC V4. RELEASE HOLD.<br>
+<a id="single">Tải riêng tầng đang xem · V5</a><a href="Ashen-9-worlds-Summit.zip">9 thế giới · ZIP</a><a href="README.md">Kiểm tra Paper</a><a href="manifest.json">SHA-256 & vùng sửa</a><a href="../arrival01/Town-V4-layouts.zip">Bố trí NPC</a><a href="../summits.html" id="city">Thành và bãi săn V4</a></footer>
+<script>
+const all=[{"n": 6, "title": "Cổng lò rèn", "pos": [167, 80, 327], "cam": [142.5, 81.62, 274.5, 189, 111.83347281159202, 374, 87], "key": "6-approach"}, {"n": 6, "title": "Mắt canh đèo", "pos": [87, 80, 613], "cam": [109.5, 81.62, 568.5, 0, 149.0176767726247, 791, 87], "key": "6-middle"}, {"n": 6, "title": "Hàm rồng", "pos": [19, 80, 752], "cam": [47.5, 81.62, 695.5, 0, 110.85970374068313, 791, 87], "key": "6-threshold"}, {"n": 6, "title": "Lò trong khe núi", "pos": [152, 80, -558], "cam": [136.5, 81.62, -477.5, 160, 114.5123053627392, -596, 87], "key": "6-deep"}, {"n": 6, "title": "Đèo băng", "pos": [-463, 80, -493], "cam": [-478.5, 81.62, -444.5, -430, 123.58087661413597, -591, 87], "key": "6-spur"}, {"n": 7, "title": "Tinh bàn", "pos": [9, 108, 530], "cam": [0.5, 109.62, 485.5, 9, 122.39061741803047, 530, 87], "key": "7-approach"}, {"n": 7, "title": "Cửa sao", "pos": [6, 108, 613], "cam": [8.5, 109.62, 560.5, 0, 175.10584075180967, 801, 87], "key": "7-middle"}, {"n": 7, "title": "Cánh nhật quang", "pos": [2, 108, 752], "cam": [4.5, 109.62, 691.5, 0, 139.71962987656474, 801, 87], "key": "7-threshold"}, {"n": 7, "title": "Tinh bàn phương bắc", "pos": [-156, 108, -558], "cam": [-141.5, 109.62, -517.5, -179, 140.31343761436503, -624, 87], "key": "7-deep"}, {"n": 7, "title": "Cửa sao phía đông", "pos": [323, 108, -408], "cam": [319.5, 109.62, -356.5, 333, 159.55437922121516, -540, 87], "key": "7-spur"}];
+const el=k=>document.getElementById(k)
+let n=location.hash==="#7"?7:6,k=2,night=false
+function tabs(target,names,idx,pick){el(target).replaceChildren(...names.map((x,i)=>{let b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',i===idx);b.onclick=()=>{pick(i);draw()};return b}))}
+function draw(){let group=all.filter(x=>x.n===n),d=group[k]
+tabs('floors',['06　Draconis · Drakari','07　Aetherion · Seraphim'],n-6,i=>n=6+i)
+tabs('stops',group.map(x=>x.title),k,i=>k=i)
+el('single').href=n===7?'floor_07_aetherion-V5.zip':'floor_06_draconis-V5.zip'
+el('name').textContent=d.title;el('xyz').textContent=d.pos.join(' / ')
+el('walk').href='walk.html#'+n
+el('city').href='../summits.html#'+n
+el('night').textContent=night?'Xem ban ngày':'Xem ban đêm'
+for(let [id,v] of [['fresh',5],['old',4]])el(id).src=d.key+'-'+v+(night?'-night':'')+'.png'
+}
+el('night').onclick=()=>{night=!night;draw()}
+el('mix').oninput=e=>el('old').style.clipPath='inset(0 0 0 '+e.target.value+'%)'
+draw()</script></html>

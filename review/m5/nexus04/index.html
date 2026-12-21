@@ -1,0 +1,29 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thất Giới · Ashen Realms</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d131d;color:#fff1d3;font:16px/1.5 system-ui}main{max-width:1440px;margin:auto;padding:3vw 4vw}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a,small{color:#edc886}small{letter-spacing:.13em}h1{font:normal clamp(32px,5vw,72px) Georgia;margin:.3em 0}section{display:grid;grid-template-columns:1fr 284px;gap:24px}img{display:block;width:100%;aspect-ratio:1040/585;object-fit:cover;border-radius:6px}aside{display:flex;flex-direction:column;gap:4px}button{font:inherit;background:#182233;border:1px solid transparent;color:inherit;cursor:pointer;padding:8px 13px;text-align:left;border-radius:5px}button:hover,button[aria-current=true]{background:#302b29;border-color:#deb26e;color:#ffda98}aside small{margin-top:6px}p{color:#c1cbd8}nav{margin-top:16px}footer{margin-top:26px;border-top:1px solid #354054;padding-top:18px}footer a{margin-right:18px}@media(max-width:900px){section{display:flex;flex-direction:column}aside{display:flex;flex-direction:row;flex-wrap:wrap}aside small{width:100%}}
+</style><main><header><small>ASHEN REALMS　/　M5</small><a href="../index.html">Bảy tầng</a></header>
+<h1 id="name">Quảng trường Nexus</h1><section><div><img id="shot" alt="" src="city.png">
+<nav><button id="prev">← Trước</button><button id="cycle">Xem đêm</button><button id="next">Tiếp →</button></nav>
+<p id="desc"></p></div><aside id="choices"></aside></section>
+<footer><a href="Ashen-9-worlds-Regions.zip" download>Tải địa hình 9 world ↓</a><a href="README.md">Hướng dẫn</a><a href="COLD_START.md">Khởi tạo và nạp lại</a><a href="paper.json">Bằng chứng Paper</a><a href="manifest.json">SHA-256</a><p>Ảnh dựng theo khối, ánh sáng xấp xỉ. Bộ region cho world thử trống, chưa bao gồm plugin, level.dat hoặc dữ liệu người chơi.</p></footer></main>
+<script>
+const data=[
+['city','Quảng trường Nexus','Dưới đồng hồ cát là tâm thành. Hai dãy phố dẫn ra bảy cổng ở phía nam và lâu đài Hội đồng ở phía bắc.'],
+['doors','Bảy cổng','Đứng ở tâm, nhìn về nam. Cổng số 1 nằm phía tay phải. Theo đường xanh viền vàng đến Valthera.'],
+['arrival','Lối vào Tháp','Biểu tượng trên cổng nối từng quê hương với một tầng. Cổng có số ở cả hai mặt.'],
+['market','Phố hội','Hai đài phun nước hình điểu sư đánh dấu lối sang chợ và khu thợ rèn.'],
+['time','Đồng hồ cát','Đồng hồ lơ lửng giữ trống mặt đất để người chơi dễ tìm đường qua quảng trường.'],
+['council','Hội đồng Elarion','Sáu bục phe phái tại Z −24, bảy bục danh vọng tại Z −32. Cổng kết truyện ở xa hơn, tại Z −50.'],
+['atrium','Điện Vĩnh Cửu','Đích đến riêng sau bảy tầng. Dưới vương miện là bốn bục lựa chọn kết cục.'],
+['crown','Ngôi sao giữa hai cánh','Từ điểm đáp nhìn về bắc. Bốn bục trải từ X −9 đến X 9 trên hàng Z −12.'],
+['garden','Vườn treo','Hai vườn đối xứng, hồ kính và tháp ngọc dọc sảnh.'],
+['return','Cổng trở về','Đi về phía nam đến nền vàng tại X 0, Y 100, Z 24. Điểm đáp bên Nexus nằm ở Z 44.']]
+const $=id=>document.getElementById(id)
+let i=0,dark=false
+const buttons=data.map(([key,title],n)=>{if(n===0||n===6){const label=document.createElement('small');label.textContent=n?'ETERNAL NEXUS':'NEXUS';$('choices').append(label)}
+const b=document.createElement('button');b.textContent=title;b.onclick=()=>show(n);$('choices').append(b);return b})
+function show(n){i=(n+data.length)%data.length;const [key,title,text]=data[i];$('name').textContent=title;$('desc').textContent=text;$('shot').src=key+(dark?'-night':'')+'.png';$('shot').alt=title;$('cycle').textContent=dark?'Xem ngày':'Xem đêm';buttons.forEach((b,j)=>b.setAttribute('aria-current',i===j))}
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);$('cycle').onclick=()=>{dark=!dark;show(i)}
+show(location.hash==='#end'?6:0)
+</script></html>

@@ -1,0 +1,441 @@
+{
+  "zip": "74f08091191f0e225c9bde226aef158527ce23520f8c072af13db075c9074c41",
+  "files": {
+    "first.log": "a0a7ab1c09d51084a210f3bb69d70e06fb83e3191d297baf931696c9948314ad",
+    "restart.log": "0e862a4b2c7fd5118b49c24418c82abfa054ce4b69222c502f9b82ab92eeffec",
+    "server/plugins/AshenRPG.jar": "cea2b0d9b3c05758cdc7ec1dd1d51a62a6dd644a8020acd119701fe93bd611a5",
+    "server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "server/plugins/ColdMapProbe.jar": "dfe421bfbfe467d0c74f93051e3468bc0925429ae3976ce9a9634086cb9a9f09",
+    "server/cold.tsv": "9e7a6a5e41dbbca867667e4af2acaa793d1ee78946b48ae36193176834615648",
+    "server/plugins/AshenRPG/config.yml": "32e4badc088087878460b30250c5e694c6cb92dcc26fc5a7f48fe90ce4cbb8c9"
+  },
+  "log": {
+    "first": [
+      "[17:05:13 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Windows 11 10.0 (amd64)",
+      "[17:05:13 INFO]: [bootstrap] Loading Paper 1.21.4-232-ver/1.21.4@12d8fe0 (2025-06-09T10:15:42Z) for Minecraft 1.21.4",
+      "\u001b[31;1m[17:05:23 ERROR]: Failed to request yggdrasil public key",
+      "[17:05:34 INFO]: [ColdMapProbe] world-ready world_nexus 90582bb3-c52f-4b5c-9114-6d0855f445f8 0 100 0",
+      "[17:05:34 INFO]: [ColdMapProbe] world-ready floor_01_valthera 238429eb-77c6-446e-bc9a-110630331ee4 95 66 175",
+      "[17:05:34 INFO]: [ColdMapProbe] world-ready floor_02_sylvaris 66dc0240-3fb5-491c-8348-998caef8050d 0 70 0",
+      "[17:05:34 INFO]: [ColdMapProbe] world-ready floor_03_khaz_drumm f7d55f92-88d2-41cc-9787-962f31a56a4f 0 62 0",
+      "[17:05:34 INFO]: [ColdMapProbe] world-ready floor_04_drakgor 3a4b146a-568d-437d-b3de-fc420d994efd 0 66 0",
+      "[17:05:34 INFO]: [ColdMapProbe] world-ready floor_05_noctharis 02e6ee4c-92ea-4ae9-8034-abb6d50f6789 0 70 0",
+      "[17:05:34 INFO]: [ColdMapProbe] world-ready floor_06_draconis bce0315d-2998-4669-9eca-12b2fe3f1e0d 0 80 0",
+      "[17:05:35 INFO]: [ColdMapProbe] world-ready floor_07_aetherion e43563bc-7a8d-489d-9ef8-2e33e4c62362 0 108 0",
+      "[17:05:35 INFO]: [ColdMapProbe] world-ready world_eternal_nexus 7d0e3adc-915f-4dd3-b511-db6bba3dc7cc 0 100 0",
+      "[17:05:35 INFO]: [ColdMapProbe] cold-ok true",
+      "[17:05:37 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+    ],
+    "restart": [
+      "[17:05:40 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Windows 11 10.0 (amd64)",
+      "[17:05:40 INFO]: [bootstrap] Loading Paper 1.21.4-232-ver/1.21.4@12d8fe0 (2025-06-09T10:15:42Z) for Minecraft 1.21.4",
+      "\u001b[31;1m[17:05:48 ERROR]: Failed to request yggdrasil public key",
+      "[17:05:54 INFO]: [AshenRPG] Tower map ready floor_01_valthera 238429eb-77c6-446e-bc9a-110630331ee4",
+      "[17:05:54 INFO]: [AshenRPG] Tower map ready floor_02_sylvaris 66dc0240-3fb5-491c-8348-998caef8050d",
+      "[17:05:54 INFO]: [AshenRPG] Tower map ready floor_03_khaz_drumm f7d55f92-88d2-41cc-9787-962f31a56a4f",
+      "[17:05:54 INFO]: [AshenRPG] Tower map ready floor_04_drakgor 3a4b146a-568d-437d-b3de-fc420d994efd",
+      "[17:05:54 INFO]: [AshenRPG] Tower map ready floor_05_noctharis 02e6ee4c-92ea-4ae9-8034-abb6d50f6789",
+      "[17:05:54 INFO]: [AshenRPG] Tower map ready floor_06_draconis bce0315d-2998-4669-9eca-12b2fe3f1e0d",
+      "[17:05:54 INFO]: [AshenRPG] Tower map ready floor_07_aetherion e43563bc-7a8d-489d-9ef8-2e33e4c62362",
+      "[17:05:55 INFO]: [AshenRPG] Tower map ready world_eternal_nexus 7d0e3adc-915f-4dd3-b511-db6bba3dc7cc",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready world_nexus 90582bb3-c52f-4b5c-9114-6d0855f445f8 0 100 0",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready floor_01_valthera 238429eb-77c6-446e-bc9a-110630331ee4 95 66 175",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready floor_02_sylvaris 66dc0240-3fb5-491c-8348-998caef8050d 0 70 0",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready floor_03_khaz_drumm f7d55f92-88d2-41cc-9787-962f31a56a4f 0 62 0",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready floor_04_drakgor 3a4b146a-568d-437d-b3de-fc420d994efd 0 66 0",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready floor_05_noctharis 02e6ee4c-92ea-4ae9-8034-abb6d50f6789 0 70 0",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready floor_06_draconis bce0315d-2998-4669-9eca-12b2fe3f1e0d 0 80 0",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready floor_07_aetherion e43563bc-7a8d-489d-9ef8-2e33e4c62362 0 108 0",
+      "[17:05:59 INFO]: [ColdMapProbe] world-ready world_eternal_nexus 7d0e3adc-915f-4dd3-b511-db6bba3dc7cc 0 100 0",
+      "[17:05:59 INFO]: [ColdMapProbe] cold-ok false",
+      "[17:06:02 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+    ]
+  },
+  "portals": [
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "landing",
+      "feet": [
+        0,
+        100,
+        44
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "floor_01_valthera",
+      "feet": [
+        -36,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_01_valthera",
+      "uid": "238429eb-77c6-446e-bc9a-110630331ee4",
+      "site": "landing",
+      "feet": [
+        95,
+        66,
+        175
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_01_valthera",
+      "uid": "238429eb-77c6-446e-bc9a-110630331ee4",
+      "site": "world_nexus",
+      "feet": [
+        95,
+        66,
+        212
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "floor_02_sylvaris",
+      "feet": [
+        -24,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "uid": "66dc0240-3fb5-491c-8348-998caef8050d",
+      "site": "landing",
+      "feet": [
+        0,
+        70,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "uid": "66dc0240-3fb5-491c-8348-998caef8050d",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        70,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "floor_03_khaz_drumm",
+      "feet": [
+        -12,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "uid": "f7d55f92-88d2-41cc-9787-962f31a56a4f",
+      "site": "landing",
+      "feet": [
+        0,
+        62,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "uid": "f7d55f92-88d2-41cc-9787-962f31a56a4f",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        62,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "floor_04_drakgor",
+      "feet": [
+        0,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_04_drakgor",
+      "uid": "3a4b146a-568d-437d-b3de-fc420d994efd",
+      "site": "landing",
+      "feet": [
+        0,
+        66,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_04_drakgor",
+      "uid": "3a4b146a-568d-437d-b3de-fc420d994efd",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        66,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "floor_05_noctharis",
+      "feet": [
+        12,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_05_noctharis",
+      "uid": "02e6ee4c-92ea-4ae9-8034-abb6d50f6789",
+      "site": "landing",
+      "feet": [
+        0,
+        70,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_05_noctharis",
+      "uid": "02e6ee4c-92ea-4ae9-8034-abb6d50f6789",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        70,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "floor_06_draconis",
+      "feet": [
+        24,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_06_draconis",
+      "uid": "bce0315d-2998-4669-9eca-12b2fe3f1e0d",
+      "site": "landing",
+      "feet": [
+        0,
+        80,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_06_draconis",
+      "uid": "bce0315d-2998-4669-9eca-12b2fe3f1e0d",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        80,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "floor_07_aetherion",
+      "feet": [
+        36,
+        100,
+        50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_07_aetherion",
+      "uid": "e43563bc-7a8d-489d-9ef8-2e33e4c62362",
+      "site": "landing",
+      "feet": [
+        0,
+        108,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "floor_07_aetherion",
+      "uid": "e43563bc-7a8d-489d-9ef8-2e33e4c62362",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        108,
+        84
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_nexus",
+      "uid": "90582bb3-c52f-4b5c-9114-6d0855f445f8",
+      "site": "world_eternal_nexus",
+      "feet": [
+        0,
+        100,
+        -50
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_eternal_nexus",
+      "uid": "7d0e3adc-915f-4dd3-b511-db6bba3dc7cc",
+      "site": "landing",
+      "feet": [
+        0,
+        100,
+        0
+      ],
+      "issues": [],
+      "status": "OK"
+    },
+    {
+      "world": "world_eternal_nexus",
+      "uid": "7d0e3adc-915f-4dd3-b511-db6bba3dc7cc",
+      "site": "world_nexus",
+      "feet": [
+        0,
+        100,
+        24
+      ],
+      "issues": [],
+      "status": "OK"
+    }
+  ],
+  "spawns": {
+    "world_nexus": [
+      0,
+      100,
+      0
+    ],
+    "floor_01_valthera": [
+      95,
+      66,
+      175
+    ],
+    "floor_02_sylvaris": [
+      0,
+      70,
+      0
+    ],
+    "floor_03_khaz_drumm": [
+      0,
+      62,
+      0
+    ],
+    "floor_04_drakgor": [
+      0,
+      66,
+      0
+    ],
+    "floor_05_noctharis": [
+      0,
+      70,
+      0
+    ],
+    "floor_06_draconis": [
+      0,
+      80,
+      0
+    ],
+    "floor_07_aetherion": [
+      0,
+      108,
+      0
+    ],
+    "world_eternal_nexus": [
+      0,
+      100,
+      0
+    ]
+  },
+  "after_restart": {
+    "floor_01_valthera": {
+      "paths": 78,
+      "sites": 3
+    },
+    "floor_02_sylvaris": {
+      "paths": 75,
+      "sites": 3
+    },
+    "floor_03_khaz_drumm": {
+      "paths": 75,
+      "sites": 3
+    },
+    "floor_04_drakgor": {
+      "paths": 75,
+      "sites": 1
+    },
+    "floor_05_noctharis": {
+      "paths": 75,
+      "sites": 3
+    },
+    "floor_06_draconis": {
+      "paths": 75,
+      "sites": 3
+    },
+    "floor_07_aetherion": {
+      "paths": 75,
+      "sites": 3
+    },
+    "world_nexus": {
+      "paths": 29,
+      "sites": 13
+    },
+    "world_eternal_nexus": {
+      "paths": 6,
+      "sites": 4
+    }
+  }
+}

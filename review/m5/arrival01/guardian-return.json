@@ -1,0 +1,207 @@
+{
+  "inputs": 657,
+  "inputsSHA256": "1806982b25ae8eb4ed81aae41b6c62433d4c40cf0ec01764d367b25ba03d417c",
+  "changedFiles": {
+    "src/main/java/com/ashenrealms/rpg/gui/FarmRoad.java": "fd11be1b0c3ab7b719908c2e34f20c69d388f50feaab11b51853f863e0d19112",
+    "src/main/java/com/ashenrealms/rpg/gui/GuardianRoad.java": "2e538ab5d2e7d31dbeed905f738cc7f2c1982cd51ca6ab7e878f2855c9fee6e4",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "e2337d23f7f64e5eb8aa8232f7915bd9b92c76fdcec9c124160ee4f5da489790",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "047ccdfca69cd1ed822c71ba0ef3d5fbf9e611406554947313a1b5ab2579e74f",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "66ec68618bc5ba557ad504f9c5db0e69da8f5fde72512af8f850934e76a7b125",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryGuardianReturnTest.java": "78866fca8d0c782f00fb773d9b1cafbea28d8be7228704d537a112da7ebdecb1"
+  },
+  "focused": {
+    "path": ".runtime_sandbox/m4_townwalk05/focused.log",
+    "sha256": "54ec61f20239a51ae5ded460dc04c7db264bcec8d6801d21fa920204c8a7cf32",
+    "suites": 12,
+    "tests": 23,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "regression": {
+    "path": ".runtime_sandbox/m4_townwalk05/regression.log",
+    "sha256": "c428ed3aa84614e1f85c0c86b129c661b7b6d1451c48f5b81510fa79c9d25b8b",
+    "suites": 259,
+    "tests": 1898,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "routes": {
+    "floor_01_valthera": {
+      "samples": 316,
+      "minChebyshevFromPortalCenter": 8,
+      "heightChanges": [
+        [
+          480,
+          74,
+          435
+        ],
+        [
+          480,
+          73,
+          431
+        ],
+        [
+          480,
+          72,
+          427
+        ],
+        [
+          480,
+          71,
+          423
+        ],
+        [
+          480,
+          70,
+          419
+        ],
+        [
+          480,
+          69,
+          415
+        ],
+        [
+          480,
+          68,
+          411
+        ],
+        [
+          480,
+          67,
+          407
+        ]
+      ],
+      "walkSHA256": "5499b89fc76ca906f6778d51b6892da6f420985b0c081fb2c20bcf4cd0841c95",
+      "status": "WITNESS",
+      "steps": 723,
+      "rises": 0,
+      "finish": [
+        95,
+        66,
+        220
+      ]
+    },
+    "floor_02_sylvaris": {
+      "samples": 463,
+      "minChebyshevFromPortalCenter": 8,
+      "heightChanges": [
+        [
+          0,
+          72,
+          802
+        ],
+        [
+          0,
+          71,
+          798
+        ]
+      ],
+      "walkSHA256": "cee11a40afa8f80f6eff2ae483b0736073b81a6186084bdc40b675064a4d1943",
+      "status": "WITNESS",
+      "steps": 1095,
+      "rises": 0,
+      "finish": [
+        1,
+        70,
+        92
+      ]
+    },
+    "floor_03_khaz_drumm": {
+      "samples": 443,
+      "minChebyshevFromPortalCenter": 8,
+      "heightChanges": [],
+      "walkSHA256": "0b5661fe1ab4eea77ef67751bd4a53d9aeeb9324e3c65aa9c7ffadff0f01f0ac",
+      "status": "WITNESS",
+      "steps": 1077,
+      "rises": 0,
+      "finish": [
+        1,
+        62,
+        92
+      ]
+    },
+    "floor_04_drakgor": {
+      "samples": 544,
+      "minChebyshevFromPortalCenter": 8,
+      "heightChanges": [],
+      "walkSHA256": "95a3fd7ae2c446747c44e29a94452e83d4e093b60887b92edc860b353d9b59b7",
+      "status": "WITNESS",
+      "steps": 1368,
+      "rises": 0,
+      "finish": [
+        0,
+        66,
+        92
+      ]
+    },
+    "floor_05_noctharis": {
+      "samples": 502,
+      "minChebyshevFromPortalCenter": 8,
+      "heightChanges": [],
+      "walkSHA256": "8a73c68801789ba638e23c7677d4ebb4d195c8478c1e35fcc07afd8e73f49b2f",
+      "status": "WITNESS",
+      "steps": 1059,
+      "rises": 0,
+      "finish": [
+        -1,
+        70,
+        92
+      ]
+    },
+    "floor_06_draconis": {
+      "samples": 468,
+      "minChebyshevFromPortalCenter": 8,
+      "heightChanges": [
+        [
+          0,
+          82,
+          813
+        ],
+        [
+          0,
+          81,
+          809
+        ]
+      ],
+      "walkSHA256": "73197683786c2d2b1a2f005c3bd99156c63e672b08c43911597d3eead166e94b",
+      "status": "WITNESS",
+      "steps": 1219,
+      "rises": 0,
+      "finish": [
+        1,
+        80,
+        92
+      ]
+    },
+    "floor_07_aetherion": {
+      "samples": 447,
+      "minChebyshevFromPortalCenter": 8,
+      "heightChanges": [
+        [
+          0,
+          110,
+          825
+        ],
+        [
+          0,
+          109,
+          821
+        ]
+      ],
+      "walkSHA256": "0f21d041a1b2df62289d216344b25d406fa0f997bee2314f6bb24565f95deb1f",
+      "status": "WITNESS",
+      "steps": 1105,
+      "rises": 0,
+      "finish": [
+        -1,
+        108,
+        92
+      ]
+    }
+  },
+  "jar": "9178839fdb53d5419a614949eaee5a48ebadb6ef06a82e4e054d100c262b1773",
+  "server": "C:/Users/Admin/.codex/worktrees/scale04bdx/ASHEN_REALMS/.runtime_sandbox/m4_towncity01/server",
+  "packageLog": "96c6994e171f438c8be6069d88732bca6e6b0e5f4d98874ac066ef3cd7a6a98a"
+}
