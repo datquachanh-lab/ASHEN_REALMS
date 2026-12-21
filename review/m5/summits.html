@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draconis và Aetherion · Ashen Realms</title>
+<style>
+*{box-sizing:border-box}body{background:#141519;color:#fff3da;max-width:1080px;margin:auto;padding:3vw;font:16px/1.5 system-ui}header,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}h1{font:normal clamp(32px,5vw,56px) Georgia;margin:10px 0}a,small{color:#edc889}small{letter-spacing:3px}select,button{padding:9px 14px;border:1px solid #766449;border-radius:6px;background:#27272a;color:inherit;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#201706;background:#edc889}figure{position:relative;margin:18px 0 0;aspect-ratio:880/495;--x:40%;overflow:hidden}img,input,.divider{position:absolute;inset:0;width:100%;height:100%;margin:0}#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.divider{left:var(--x);border-left:2px solid #ffe1a6}.divider:after{content:"↔";position:absolute;top:50%;left:-19px;background:#ffe1a6;color:#111;width:36px;text-align:center;border-radius:50%;line-height:36px}input{opacity:0;cursor:ew-resize}figure:focus-within{outline:2px solid #edc889}b{position:absolute;top:12px;left:12px;background:#111b;padding:3px 12px;font-size:14px}b+b{left:auto;right:12px}p{color:#d3cabb}
+</style><header><small>ASHEN REALMS &nbsp; / &nbsp; M5</small><a href="index.html">Bảy tầng</a></header>
+<h1 id="title"></h1><nav><button id="six">06 · Draconis</button><button id="seven">07 · Aetherion</button><select aria-label="Góc nhìn" id="view"></select><button id="light">Xem ban đêm</button></nav>
+<figure id="frame"><img id="latest" alt="Bản mới"><img id="old" alt="Bản trước"><div class="divider"></div><b>Trước</b><b>Bản 04</b><input type="range" aria-label="Tỷ lệ ảnh trước" id="split" value="40"></figure>
+<p>Kéo vạch giữa ảnh để đối chiếu. Hai bản dùng cùng vị trí và góc máy. Ảnh dựng từ khối địa hình, có cập nhật màu vật liệu ở bản 04.</p>
+<p id="notes"></p><a id="more">Xem 21 góc bản 04</a> · <a id="next">Xem đường Guardian V5</a> · <a id="download">Tải riêng tầng này · V5</a>
+<script>
+const el=id=>document.getElementById(id),view=el('view')
+for(const [key,label] of Object.entries({canopy:'Toàn thành',court:'Quảng trường',entry:'Trục chính',gate:'Cổng về',left:'Khu nhiệm vụ',right:'Khu thợ rèn',zone1:'Bãi 1',zone2:'Bãi 2',zone3:'Bãi 3',zone4:'Bãi 4',zone5:'Bãi 5',zone6:'Bãi 6'}))view.add(new Option(label,key))
+let sky=location.hash==='#7',night=false
+function show(){
+ const base=sky?'aetherion/frame':'draconis/frame',pic='/'+view.value+(night?'-night':'')+'.png'
+ el('latest').src=base+'04'+pic
+ el('old').src=base+(sky?'02':'01')+pic
+ el('title').textContent=sky?'Aetherion · Đảo thiên giới':'Draconis · Thành Hỏa Long'
+ el('notes').textContent=sky?'Seraphim · 42 công trình mới, 64 đảo nhỏ và 29 cụm cảnh quan quanh sáu bãi săn.':'Drakari · 36 công trình mới, 51 trụ cờ và 30 cụm cảnh quan quanh sáu bãi săn.'
+ el('more').href=base+'04/index.html'
+ el('next').href='summit05/index.html#'+(sky?7:6)
+ el('download').href='summit05/floor_0'+(sky?'7_aetherion':'6_draconis')+'-V5.zip'
+ el('six').setAttribute('aria-pressed',!sky)
+ el('seven').setAttribute('aria-pressed',sky)
+ el('light').textContent=night?'Xem ban ngày':'Xem ban đêm'
+}
+el('split').oninput=e=>el('frame').style.setProperty('--x',e.target.value+'%')
+el('six').onclick=()=>{sky=false;show()}
+el('seven').onclick=()=>{sky=true;show()}
+el('light').onclick=()=>{night=!night;show()}
+view.onchange=show
+show()
+</script></html>

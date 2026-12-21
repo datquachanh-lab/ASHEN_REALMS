@@ -1,0 +1,218 @@
+{
+  "sha256": {
+    "paper.log": "ddd19bd6f49bea4f2a847a74209648f3f4a8d671ce7a8771d0f6677cadaa4f75",
+    "FrameSurvey.java": "fb0c0c9e5566ed7c2578d4b6d5699ee18b9309159a8af9c5659de40281ec5a71",
+    "server/frame.tsv": "8b10a444c476c908bc90e353296a93dfa7e144bd67728e423bf07f89198d4668",
+    "server/meadow.tsv": "4f2e72862526faa1c0febcd031067d7e9032e61bd9ed1a1190db406796bf25da",
+    "server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "server/plugins/AshenRPG.jar": "cea2b0d9b3c05758cdc7ec1dd1d51a62a6dd644a8020acd119701fe93bd611a5",
+    "server/plugins/BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    "server/plugins/FrameSurvey.jar": "52a9473e65f15d76d611bac48cc2032c67c381208e0575f5cc17d8b687f5265a",
+    "server/plugins/ValtheraVisuals.jar": "1171ceb6933b167d99298a0bf86d959114d4fef9e1b3437e4cf4ba678c99e912"
+  },
+  "grades": 161463,
+  "columns": 162371,
+  "summary": [
+    "\u001b[31;1m[16:09:56 ERROR]: Failed to request yggdrasil public key",
+    "[16:10:19 INFO]: [FrameSurvey] grades-end chunks=1110 checks=162371 mismatches=0",
+    "[16:10:23 INFO]: [FrameSurvey] meadow-zone 0 50 1 2 100",
+    "[16:10:23 INFO]: [FrameSurvey] meadow-zone 1 50 0 3 100",
+    "[16:10:24 INFO]: [FrameSurvey] meadow-zone 2 50 0 4 100",
+    "[16:10:25 INFO]: [FrameSurvey] meadow-zone 3 50 1 4 100",
+    "[16:10:26 INFO]: [FrameSurvey] meadow-zone 4 50 2 5 100",
+    "[16:10:27 INFO]: [FrameSurvey] meadow-zone 5 50 2 6 100",
+    "[16:10:27 INFO]: [FrameSurvey] frame-end meadow",
+    "[16:10:29 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "zones": [
+    {
+      "zone": "Nghĩa địa chuông",
+      "forced": 5,
+      "attempts": 50,
+      "hosts": 50,
+      "elite": 1,
+      "elite_pct": 2
+    },
+    {
+      "zone": "Mộ thất",
+      "forced": 5,
+      "attempts": 50,
+      "hosts": 50,
+      "elite": 0,
+      "elite_pct": 3
+    },
+    {
+      "zone": "Phố sương",
+      "forced": 5,
+      "attempts": 50,
+      "hosts": 50,
+      "elite": 0,
+      "elite_pct": 4
+    },
+    {
+      "zone": "Hẻm linh hồn",
+      "forced": 5,
+      "attempts": 50,
+      "hosts": 50,
+      "elite": 1,
+      "elite_pct": 4
+    },
+    {
+      "zone": "Giáo đường",
+      "forced": 5,
+      "attempts": 50,
+      "hosts": 50,
+      "elite": 2,
+      "elite_pct": 5
+    },
+    {
+      "zone": "Tháp tử thần",
+      "forced": 5,
+      "attempts": 50,
+      "hosts": 50,
+      "elite": 2,
+      "elite_pct": 6
+    }
+  ],
+  "post": {
+    "paths": {
+      "0-1": 192,
+      "0-2": 226,
+      "0-3": 404,
+      "0-4": 655,
+      "0-5": 865,
+      "0-6": 876,
+      "0-7": 1147,
+      "0-8": 1114,
+      "0-9": 768,
+      "0-10": 1216,
+      "0-11": 1142,
+      "1-2": 500,
+      "1-3": 678,
+      "1-4": 929,
+      "1-5": 1139,
+      "1-6": 1150,
+      "1-7": 1421,
+      "1-8": 1388,
+      "1-9": 1042,
+      "1-10": 1490,
+      "2-1": 488,
+      "2-3": 700,
+      "2-4": 811,
+      "2-5": 841,
+      "2-6": 872,
+      "2-7": 1143,
+      "2-8": 1090,
+      "2-9": 1064,
+      "2-10": 1192,
+      "3-1": 717,
+      "3-2": 751,
+      "3-4": 640,
+      "3-5": 1390,
+      "3-6": 1141,
+      "3-7": 1412,
+      "3-8": 1639,
+      "3-9": 485,
+      "3-10": 1741,
+      "4-1": 965,
+      "4-2": 859,
+      "4-3": 637,
+      "4-5": 1298,
+      "4-6": 929,
+      "4-7": 1200,
+      "4-8": 1547,
+      "4-9": 1001,
+      "4-10": 1649,
+      "5-1": 1164,
+      "5-2": 878,
+      "5-3": 1376,
+      "5-4": 1287,
+      "5-6": 1348,
+      "5-7": 1619,
+      "5-8": 356,
+      "5-9": 1740,
+      "5-10": 1368,
+      "6-1": 1161,
+      "6-2": 895,
+      "6-3": 1113,
+      "6-4": 904,
+      "6-5": 1334,
+      "6-7": 364,
+      "6-8": 1583,
+      "6-9": 1477,
+      "6-10": 1685,
+      "return": 84,
+      "npc_world_05_blacksmith": 50,
+      "npc_world_05_quest": 50,
+      "npc_world_05_gatekeeper": 108,
+      "Nghĩa địa chuông": 84,
+      "Mộ thất": 70,
+      "Phố sương": 121,
+      "Hẻm linh hồn": 118,
+      "Giáo đường": 107,
+      "Tháp tử thần": 93
+    },
+    "guardian": {
+      "world": "floor_05_noctharis",
+      "guardian": "noctharis_veiled_prophet",
+      "marker": [
+        0,
+        69,
+        846
+      ],
+      "spawn": [
+        0,
+        70,
+        860
+      ],
+      "diameter": 15,
+      "height": 13,
+      "issues": [],
+      "status": "OK",
+      "flanks": [
+        [
+          -9,
+          70,
+          860
+        ],
+        [
+          9,
+          70,
+          860
+        ]
+      ]
+    },
+    "static_sites": {
+      "Nghĩa địa chuông": {
+        "count": 3342,
+        "width": 5,
+        "clear": 4
+      },
+      "Mộ thất": {
+        "count": 2434,
+        "width": 5,
+        "clear": 4
+      },
+      "Phố sương": {
+        "count": 4120,
+        "width": 3,
+        "clear": 4
+      },
+      "Hẻm linh hồn": {
+        "count": 4748,
+        "width": 5,
+        "clear": 4
+      },
+      "Giáo đường": {
+        "count": 4988,
+        "width": 5,
+        "clear": 3
+      },
+      "Tháp tử thần": {
+        "count": 5072,
+        "width": 5,
+        "clear": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aetherion · Ashen Realms</title><style>
+*{box-sizing:border-box}body{margin:0;background:#121d34;color:#ece6cf;font:16px/1.5 system-ui}main{max-width:1460px;margin:auto;padding:3vw}
+h1,h2{font:500 clamp(28px,3vw,50px) Georgia,serif;margin:0 0 15px}h2{font-size:30px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+section{display:grid;grid-template-columns:4fr 6fr;gap:3vw;align-items:center}aside{position:relative}img{display:block;width:100%;border:1px solid #887443}
+small,a{color:#e2bf79}button,select{background:#273b53;color:#e6e6cb;border:1px solid #987e48;border-radius:6px;padding:8px;font:inherit;cursor:pointer}
+aside button{position:absolute;transform:translate(-50%,-50%);padding:0;border-radius:50%;width:26px;height:26px;font:bold 12px system-ui}
+aside button:hover,button[aria-pressed=true]{background:#ffce71;color:#12252c}nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:15px 0}
+select{max-width:100%;flex:1}footer{color:#b3c9bf;border-top:1px solid #46625c;padding:12px 0;margin-top:20px}a{padding-right:16px}
+@media(max-width:800px){section{display:flex;flex-direction:column-reverse}aside,article{width:100%}aside button{width:22px;height:22px}}
+</style><main><header><div><small>ASHEN REALMS　/　TẦNG 07</small><h1>Aetherion · Quần đảo và cầu ngang</h1></div><span>2.500 × 2.500 khối · Bắc ↑</span></header>
+<section><aside><img src="relief.png" alt="Địa hình Aetherion nhìn từ trên xuống"><button data-id="0" style="left:50.0%;top:50.0%" title="Điện hoàng đạo" aria-label="Điện hoàng đạo">C</button><button data-id="1" style="left:50.0%;top:53.36%" title="Cổng về" aria-label="Cổng về">G</button><button data-id="2" style="left:40.88%;top:48.28%" title="Đảo sao" aria-label="Đảo sao">1</button><button data-id="3" style="left:55.28%;top:42.2%" title="Vườn thiên giới" aria-label="Vườn thiên giới">2</button><button data-id="4" style="left:65.4%;top:42.96%" title="Đài quan sát" aria-label="Đài quan sát">3</button><button data-id="5" style="left:38.44%;top:62.64%" title="Thềm trăng" aria-label="Thềm trăng">4</button><button data-id="6" style="left:71.64%;top:67.52%" title="Vành hoàng đạo" aria-label="Vành hoàng đạo">5</button><button data-id="7" style="left:41.68%;top:21.8%" title="Cổng nhật thực" aria-label="Cổng nhật thực">6</button><button data-id="8" style="left:33.2%;top:25.2%" title="Astral Sphinx" aria-label="Astral Sphinx">B1</button><button data-id="9" style="left:65.2%;top:24.0%" title="Cosmic Orrery" aria-label="Cosmic Orrery">B2</button><button data-id="10" style="left:24.4%;top:54.8%" title="Fallen Archangel" aria-label="Fallen Archangel">B3</button><button data-id="11" style="left:75.6%;top:55.6%" title="Solaris Phoenix" aria-label="Solaris Phoenix">B4</button><button data-id="12" style="left:50.0%;top:86.0%" title="Celestial Sentinel" aria-label="Celestial Sentinel">W</button><button data-id="13" style="left:45.48%;top:54.64%" title="Đảo và cầu" aria-label="Đảo và cầu">T</button></aside><article>
+<small id="desc"></small><h2 id="place"></h2><a id="zoom"><img id="vista" alt=""></a>
+<nav><button onclick="render(0)">Thành</button><button onclick="render(1)">Cổng</button><button onclick="render(14)">Sân</button><button onclick="render(15)">Nhiệm vụ</button><button onclick="render(16)">Thợ rèn</button></nav><nav><button onclick="render(17)">Thư viện thiên giới</button><button onclick="render(18)">Nhà sân trong</button><button onclick="render(19)">Vườn nước</button><button onclick="render(20)">Đài thiên văn</button></nav><nav><button id="prev"  aria-label="Trước">←</button><select aria-label="Chọn địa điểm" id="list"></select><button id="next" aria-label="Sau">→</button><button id="mode">Ban đêm</button></nav>
+</article></section><footer>Chọn điểm trên bản đồ hoặc dùng phím ← →. Nhấn ảnh để xem bản lớn. Ảnh Vista dựng từ khối, ánh sáng và vật liệu xấp xỉ.<p>
+<a href="relief.png">Địa hình</a><a href="Aetherion-Regions.zip">Region</a><a href="Aetherion-Frame.zip">Schematic</a><a href="paper.json">Đối soát Paper</a></p></footer></main>
+<script>
+const rows=[["court", "C", "Điện hoàng đạo", [0, 0], "Thành"], ["gate", "G", "Cổng về", [0, 84], "Cổng"], ["zone1", "1", "Đảo sao", [-228, -43], "Cấp 46–48 · Tinh anh 2%"], ["zone2", "2", "Vườn thiên giới", [132, -195], "Cấp 46–48 · Tinh anh 3%"], ["zone3", "3", "Đài quan sát", [385, -176], "Cấp 49–49 · Tinh anh 4%"], ["zone4", "4", "Thềm trăng", [-289, 316], "Cấp 49–49 · Tinh anh 4%"], ["zone5", "5", "Vành hoàng đạo", [541, 438], "Cấp 50–50 · Tinh anh 5%"], ["zone6", "6", "Cổng nhật thực", [-208, -705], "Cấp 50–50 · Tinh anh 6%"], ["B1", "B1", "Astral Sphinx", [-420, -620], "Mini boss"], ["B2", "B2", "Cosmic Orrery", [380, -650], "Mini boss"], ["B3", "B3", "Fallen Archangel", [-640, 120], "Mini boss"], ["B4", "B4", "Solaris Phoenix", [640, 140], "Mini boss"], ["warden", "W", "Celestial Sentinel", [0, 900], "Guardian"], ["canopy", "T", "Đảo và cầu", [-113, 116], "Toàn cảnh"], ["entry", "E", "Trục chính", [0, 0], "Quảng trường"], ["left", "L", "Solis", [-32, -18], "Nhiệm vụ"], ["right", "R", "Aurel", [32, -18], "Thợ rèn"], ["quarter0", "1", "Thư viện thiên giới", [48, 34], "Phố Seraphim"], ["quarter1", "2", "Nhà sân trong", [140, -96], "Phố Seraphim"], ["quarter2", "3", "Vườn nước", [84, -34], "Phố Seraphim"], ["quarter3", "4", "Đài thiên văn", [50, 78], "Phố Seraphim"]],el=id=>document.getElementById(id),pins=[...document.querySelectorAll('aside button')];
+let index=0,night=false;
+function render(n){
+index=(n+rows.length)%rows.length;
+const [key,code,name,[x,z],tag]=rows[index];
+el('place').textContent=name;el('desc').textContent=tag+' · X '+x+' / Z '+z;
+el('vista').alt=name;el('zoom').href=el('vista').src=key+(night?'-night':'')+'.png';
+el('list').value=index;el('mode').textContent=night?'Xem ban ngày':'Xem ban đêm';
+pins.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))}
+rows.forEach((r,i)=>{el('list').add(new Option(r[2],i));if(pins[i])pins[i].onclick=()=>render(i)});
+el('list').onchange=e=>render(+e.target.value);el('mode').onclick=()=>{night=!night;render(index)};
+el('prev').onclick=()=>render(index-1);el('next').onclick=()=>render(index+1);
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')render(index-1);if(e.key==='ArrowRight')render(index+1)};
+render(index)
+</script></html>

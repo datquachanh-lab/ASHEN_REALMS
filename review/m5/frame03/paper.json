@@ -1,0 +1,812 @@
+{
+  "sha256": {
+    "paper.log": "d24632ae6e66e1fa64888a8257c200e66d9dd8933ca707ec4bb062002a2309fb",
+    "FrameSurvey.java": "c53ce51b18c232c16820a84c058737086b9252be57c7698e1898ab1648368cd7",
+    "server/frame.tsv": "9935228ae0e823b414bf09d04e7c0209cdb49846215d44d822f63e14f87b485f",
+    "server/meadow.tsv": "d3bdc022b17745bdce7a7b7bee5cd36c8c7e36c8149a7fabc158a850102e71a3",
+    "server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "server/plugins/AshenRPG.jar": "cea2b0d9b3c05758cdc7ec1dd1d51a62a6dd644a8020acd119701fe93bd611a5",
+    "server/plugins/BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    "server/plugins/FrameSurvey.jar": "b8c7712a075c03dbdcddd513c9c7f2643190011311a0c063affcdadcb83c51d3",
+    "server/plugins/ValtheraVisuals.jar": "1171ceb6933b167d99298a0bf86d959114d4fef9e1b3437e4cf4ba678c99e912"
+  },
+  "summary": [
+    "\u001b[31;1m[06:50:58 ERROR]: Failed to request yggdrasil public key",
+    "[06:51:21 INFO]: [FrameSurvey] grades-end chunks=1096 checks=166613 mismatches=0",
+    "[06:51:24 INFO]: [FrameSurvey] meadow-zone 0 50 0 2 100",
+    "[06:51:25 INFO]: [FrameSurvey] meadow-zone 1 50 3 3 100",
+    "[06:51:26 INFO]: [FrameSurvey] meadow-zone 2 50 2 4 100",
+    "[06:51:27 INFO]: [FrameSurvey] meadow-zone 3 50 0 4 100",
+    "[06:51:28 INFO]: [FrameSurvey] meadow-zone 4 50 3 5 100",
+    "[06:51:29 INFO]: [FrameSurvey] meadow-zone 5 50 1 6 100",
+    "[06:51:29 INFO]: [FrameSurvey] frame-end meadow",
+    "[06:51:32 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "direct": 30,
+  "random": 300,
+  "elite": [
+    0,
+    3,
+    2,
+    0,
+    3,
+    1
+  ],
+  "routes": {
+    "0-1": {
+      "status": "WITNESS",
+      "steps": 218,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "digest": "86fb520bab0444661f11b393a92a1086bdbf43383118a65e232c2be4e419620f"
+    },
+    "0-2": {
+      "status": "WITNESS",
+      "steps": 304,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "digest": "10c335c6608a422d89acf50204d394599ab0606ac980d9ea4bc45e14daf29e6a"
+    },
+    "0-3": {
+      "status": "WITNESS",
+      "steps": 520,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "digest": "fed3eed5da9a449b5acca350350001c5344ba044c2bda6cf96d331f7bab56b89"
+    },
+    "0-4": {
+      "status": "WITNESS",
+      "steps": 455,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "digest": "06b84498e5643443758421cf6ae0727ee8973dd0114f4b437c77ac7b71881e5b"
+    },
+    "0-5": {
+      "status": "WITNESS",
+      "steps": 792,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "digest": "d1673a44bc607407b84277c2af1f6514f6b960f090b856c4ab25e5d893f0f631"
+    },
+    "0-6": {
+      "status": "WITNESS",
+      "steps": 927,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "digest": "1deded8467c79aa033618913073bb03890958f962b48d5d7d76034b093973682"
+    },
+    "0-7": {
+      "status": "WITNESS",
+      "steps": 1021,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "digest": "9751e3deeee99939045316724ec1b3563b3d2e95e372d86748da03f178d8719c"
+    },
+    "0-8": {
+      "status": "WITNESS",
+      "steps": 1334,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "digest": "2bb41a3ae96a46c43a90ad7e8482ac3fb84601fc9fd09bbebfd8bea13ea40204"
+    },
+    "0-9": {
+      "status": "WITNESS",
+      "steps": 820,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "digest": "4a839073491f9cef424dd3c81334f296ea125dd01bfa2e8b6f0e33ad78ff20b6"
+    },
+    "0-10": {
+      "status": "WITNESS",
+      "steps": 873,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "digest": "e3a2657751f00e69fb295a78bf5f2d64b90b47e4fc733a077d455fbdf90d106d"
+    },
+    "0-11": {
+      "status": "WITNESS",
+      "steps": 762,
+      "rises": 8,
+      "finish": [
+        480,
+        74,
+        472
+      ],
+      "digest": "01c59e1b0ce3d6afe6b244902b2265b3ebc9b021b1abe0bd6876ef5828b3f776"
+    },
+    "1-2": {
+      "status": "WITNESS",
+      "steps": 368,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "digest": "f5f10fe4b56b75db89bf2a1c1651ba9969ae29571791fac33fce0c35e594b526"
+    },
+    "1-3": {
+      "status": "WITNESS",
+      "steps": 468,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "digest": "cfe814756a6ed1b0a671ddabce2e8638b816e451a50b7c4f0367404700b6498f"
+    },
+    "1-4": {
+      "status": "WITNESS",
+      "steps": 761,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "digest": "73b8bce108f590e8b48d8ad4e6c71cd52722e10f81c9028f29978d6364bd7426"
+    },
+    "1-5": {
+      "status": "WITNESS",
+      "steps": 740,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "digest": "9fc16e14283a8102f7672c042d103279c79c5d0782d647891fd01695a0b53368"
+    },
+    "1-6": {
+      "status": "WITNESS",
+      "steps": 991,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "digest": "09fb42cff86d9e3f50bbc92247fa2626a26d58f96d77d584b68866595f304f03"
+    },
+    "1-7": {
+      "status": "WITNESS",
+      "steps": 969,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "digest": "090a6d31813a2bdfde1c4736aa0798f7ca4183c0567a8d2903426c7fb57cb9ee"
+    },
+    "1-8": {
+      "status": "WITNESS",
+      "steps": 1398,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "digest": "3877af31db1ee72ae2c89606c87b1e7fd6ff1d1549b31d5cb16073483d980156"
+    },
+    "1-9": {
+      "status": "WITNESS",
+      "steps": 768,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "digest": "2a3ba073617229079909bb84bc44f05b8c98f549ec964c2dcd6e6708179859bf"
+    },
+    "1-10": {
+      "status": "WITNESS",
+      "steps": 1179,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "digest": "91b759b2332ec922d5433aedfbc6708af3b952b7545610bbcc748ab5d6260715"
+    },
+    "2-1": {
+      "status": "WITNESS",
+      "steps": 365,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "digest": "d346a5ecc8c0051651124c554d729e9bdd93f515dec124ae5531736bcf49c8a5"
+    },
+    "2-3": {
+      "status": "WITNESS",
+      "steps": 667,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "digest": "86088028e59d6e44d55ebba81e27753cee20b99f36b802ba1db57be4a93b9db2"
+    },
+    "2-4": {
+      "status": "WITNESS",
+      "steps": 844,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "digest": "dd05e0b8a8c1c6e3d41f0c7352a3cb960603a5f641ae5610b5403928a09af3a3"
+    },
+    "2-5": {
+      "status": "WITNESS",
+      "steps": 939,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "digest": "cfeb4c10a907f787a9a1e72414a5114312d74355d6a93a0ecdb936ca27c4d773"
+    },
+    "2-6": {
+      "status": "WITNESS",
+      "steps": 792,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "digest": "d51d324a539cb275fb01babf7f16e5b103bafdea6913d23cf2807e1019fe1ae4"
+    },
+    "2-7": {
+      "status": "WITNESS",
+      "steps": 1168,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "digest": "cb83ba05908adb9188499aec112e8dbf2d36b4494444c05bfec89fa0f290258d"
+    },
+    "2-8": {
+      "status": "WITNESS",
+      "steps": 1199,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "digest": "1821257ce40d3fc066034b6c7363a9d61e820ec3c55bb44b5cc6a04ce3b4e6a4"
+    },
+    "2-9": {
+      "status": "WITNESS",
+      "steps": 967,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "digest": "f1f6d8fddf3d171b2c9cd82b335d36e905bbd969ce1c74218350da69f1e16679"
+    },
+    "2-10": {
+      "status": "WITNESS",
+      "steps": 1262,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "digest": "9b16dc7ed43bf5723aedc969843261c21187b15a94b296f2700eab087f2cde98"
+    },
+    "3-1": {
+      "status": "WITNESS",
+      "steps": 495,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "digest": "d3a013845896263939bb7d3f1047195fbd066893fd618cd19e1f304557a85c2d"
+    },
+    "3-2": {
+      "status": "WITNESS",
+      "steps": 697,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "digest": "c5473c7ecc84305c34ffdb777038197393a2572b360341613a8a3e55a0c0f028"
+    },
+    "3-4": {
+      "status": "WITNESS",
+      "steps": 724,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "digest": "e47428eee6173e8686f638976a1de36e3b98e3fcdace20ac8bc6623553f58dc4"
+    },
+    "3-5": {
+      "status": "WITNESS",
+      "steps": 675,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "digest": "e158c60e573b9458eb385d8cb9b351de82826785a5e7c375a3b6033a4a18968f"
+    },
+    "3-6": {
+      "status": "WITNESS",
+      "steps": 1174,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "digest": "7f2a555fdd6688aa1baae89cae1dc6983e29282883bdcdc07ff51b4f80ed9d62"
+    },
+    "3-7": {
+      "status": "WITNESS",
+      "steps": 904,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "digest": "ae4a69d4e07937d8b114a76281cd35e57a49ebe69ff7fb138fc93ab50177d832"
+    },
+    "3-8": {
+      "status": "WITNESS",
+      "steps": 1581,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "digest": "fbd99024234c092951e248603323b8da29470366e643fadb6ade651ad43d67ac"
+    },
+    "3-9": {
+      "status": "WITNESS",
+      "steps": 415,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "digest": "1fb3df179458de47521c4a42a25316f41075fd61085dba3e573ce53bc89f2ae0"
+    },
+    "3-10": {
+      "status": "WITNESS",
+      "steps": 1142,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "digest": "c812f7410e1728f9ade98394a19a41af19b76887e96adac2fbcd8663577e6fce"
+    },
+    "4-1": {
+      "status": "WITNESS",
+      "steps": 787,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "digest": "bbd779dd1841dfff893cbead6b7e75f2d76b8acd645f536a6b735cd49e5402a5"
+    },
+    "4-2": {
+      "status": "WITNESS",
+      "steps": 873,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "digest": "e7958cbfaa1f92dcc49f2be87bd5cc1f405b8b2ca39bda6156893ef2cdce5d53"
+    },
+    "4-3": {
+      "status": "WITNESS",
+      "steps": 723,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "digest": "e78150dc521b8f409532156955f2a681ffab37904b042da8ac547fcd4653635d"
+    },
+    "4-5": {
+      "status": "WITNESS",
+      "steps": 1095,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "digest": "7a77fa7b22b30981e6b3ca35caf023cf6d3846db9eb77351dff34d6ed6f49e59"
+    },
+    "4-6": {
+      "status": "WITNESS",
+      "steps": 1496,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "digest": "8d82ff39b0cd51bca4a668d67a7538d89947ed43e96a7898b1071b0cb033a1ed"
+    },
+    "4-7": {
+      "status": "WITNESS",
+      "steps": 1324,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "digest": "a74ef5eb05312358cdde3cf7d71435367f054e5d3b9e727174c33b43796757eb"
+    },
+    "4-8": {
+      "status": "WITNESS",
+      "steps": 1903,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "digest": "dd7f45c104f20455c0d9b917f7be1be9c3d75a68e3bcf9682168a9e7733d492f"
+    },
+    "4-9": {
+      "status": "WITNESS",
+      "steps": 1023,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "digest": "ed3d5024c5ee30a11c286f27f410c5aa2215e2550c7916afd5eb1945c39c5a95"
+    },
+    "4-10": {
+      "status": "WITNESS",
+      "steps": 532,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "digest": "be53e7130a360d9c60ec0672ac4d7b9d3855f9531d92e7f806ead3842d2d50e0"
+    },
+    "5-1": {
+      "status": "WITNESS",
+      "steps": 776,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "digest": "c487922944a139ea080b59cfc81d5d0b06206619740c081ed432631853479bf6"
+    },
+    "5-2": {
+      "status": "WITNESS",
+      "steps": 978,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "digest": "841bca43fabe72948ab1ec63b02b80d69bb430403cabc5f3a60b2821df68d0dd"
+    },
+    "5-3": {
+      "status": "WITNESS",
+      "steps": 684,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "digest": "231b7364d2e4fee59ca998647c17aaad876ed8c71f1ae48f823ff981cebd7385"
+    },
+    "5-4": {
+      "status": "WITNESS",
+      "steps": 1105,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "digest": "ea389027f3fde76b9bc6bc7efe1b7a9f7189f109cf492a92442873d91102202d"
+    },
+    "5-6": {
+      "status": "WITNESS",
+      "steps": 1049,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "digest": "0d59b43b188255f5a7b7ea729ca7ed355e0d72cec96669fdcce78d91112c6329"
+    },
+    "5-7": {
+      "status": "WITNESS",
+      "steps": 353,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "digest": "eee3ad748361bb4a97ac25a920bc77089f272e3c8097ca9468470eabf8c5d360"
+    },
+    "5-8": {
+      "status": "WITNESS",
+      "steps": 1456,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "digest": "413ee0f5f5924f65b0b17773bfa9d6a0824f9c8ef19244b383dd8657597be858"
+    },
+    "5-9": {
+      "status": "WITNESS",
+      "steps": 984,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "digest": "bc44550c3c5750969f300d3a2cd777d021f60195b510bcad37bc6424cc480613"
+    },
+    "5-10": {
+      "status": "WITNESS",
+      "steps": 1523,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "digest": "ca060d40db3e6138941b319faee2b204927289793e659116460a53b13dfb5b1e"
+    },
+    "6-1": {
+      "status": "WITNESS",
+      "steps": 1034,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "digest": "2cf9f7828f6708cbbffd459c32e5fa5453a13adf749c292aa8013f848c955c69"
+    },
+    "6-2": {
+      "status": "WITNESS",
+      "steps": 838,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "digest": "0a16fad025c810c12af78715d4f3398defc5dbdb185a4a40f3c5e70b192482a5"
+    },
+    "6-3": {
+      "status": "WITNESS",
+      "steps": 1190,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "digest": "109f92c70037a7d0cadd8fffe1730210237221cce616ab76cec294249768f805"
+    },
+    "6-4": {
+      "status": "WITNESS",
+      "steps": 1513,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "digest": "b4e3ec98e49cbd330a0d5d278bf8bc59e97d49d2f38f7fd10db86cbc60308a4e"
+    },
+    "6-5": {
+      "status": "WITNESS",
+      "steps": 1056,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "digest": "8bb1ba9baff93d0133d1fdeacff41267861ea32f6b8eca12c7fdce2489c2e034"
+    },
+    "6-7": {
+      "status": "WITNESS",
+      "steps": 1285,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "digest": "3c5e4e87f61d95e077eea4fc1d68101b4f581d09471d5886784a9d712d8c2d62"
+    },
+    "6-8": {
+      "status": "WITNESS",
+      "steps": 538,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "digest": "1034d42c2cd36dd65a49a6b34ba69890c27bbec3c4059fd92b3d5cd038ef7dd6"
+    },
+    "6-9": {
+      "status": "WITNESS",
+      "steps": 1490,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "digest": "10e8e51c140a44f44fdf2c9b2f601faab365d7e038a26549b22f4e5140b53450"
+    },
+    "6-10": {
+      "status": "WITNESS",
+      "steps": 1931,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "digest": "125a73c13e0c39b351cea628cb71757e3805ad97a3eb80aaad966f35b9b9a602"
+    },
+    "back": {
+      "status": "WITNESS",
+      "steps": 37,
+      "rises": 0,
+      "finish": [
+        95,
+        66,
+        212
+      ],
+      "digest": "51cd400cc0e18d398314ba1979ea45c28309075be323300d6e1203e0406be154"
+    }
+  },
+  "guardian": {
+    "world": "floor_01_valthera",
+    "guardian": "valthera_fallen_guardian",
+    "marker": [
+      480,
+      73,
+      472
+    ],
+    "spawn": [
+      480,
+      74,
+      480
+    ],
+    "diameter": 5,
+    "height": 6,
+    "issues": [],
+    "status": "OK",
+    "flanks": [
+      [
+        475,
+        74,
+        480
+      ],
+      [
+        485,
+        74,
+        480
+      ]
+    ]
+  },
+  "steps": {
+    "Rừng thông": 68,
+    "Phế tích vịnh": 59,
+    "Mộ cổ": 76,
+    "Bến cảng": 81,
+    "Rừng tuyết": 98,
+    "Đèo cổ ngữ": 81,
+    "npc_world_01_blacksmith": 16,
+    "npc_world_01_quest": 17,
+    "npc_world_01_merchant": 18,
+    "npc_world_01_vault": 18,
+    "npc/npc_world_01_waystone": 0,
+    "npc/npc_world_01_blacksmith": 23,
+    "npc/npc_world_01_quest": 20,
+    "npc/npc_world_01_merchant": 35,
+    "npc/npc_world_01_vault": 35,
+    "npc/npc_world_01_gatekeeper": 61
+  },
+  "plaza_source": "3efb62581daf7675ba1a77f40796ec1a5c062c9bc3e724580d7b5b76394c4f7b"
+}

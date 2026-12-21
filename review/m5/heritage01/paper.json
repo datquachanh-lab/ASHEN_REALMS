@@ -1,0 +1,36 @@
+{
+  "sha256": {
+    "paper.log": "15b3e5d9637227dcdf8919c94694e5148557a8f5970f1086a496be06ebf32033",
+    "server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "server/plugins/AshenRPG.jar": "cea2b0d9b3c05758cdc7ec1dd1d51a62a6dd644a8020acd119701fe93bd611a5",
+    "server/plugins/QuestSurvey.jar": "7a5c8ade44d5ee013a0147456450260b1966e18353c027271ede7a3be3b94ec5",
+    "server/sites.tsv": "2f04c4cbabd9c0003f4d85b6a0a29a06bb01f62310a93bf7d335c4dad1beb706"
+  },
+  "sites": [
+    "floor_01_valthera\t88\t66\t178\tlectern\t88\t66\t177 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_01_valthera\t-156\t70\t96\tred_banner\t-156\t70\t97 minecraft:red_banner[rotation=0] ray=target",
+    "floor_01_valthera\t-88\t68\t122\tloom\t-89\t68\t122 minecraft:loom[facing=north] ray=target",
+    "floor_02_sylvaris\t-24\t70\t12\tlectern\t-24\t70\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_02_sylvaris\t144\t78\t-64\twater_cauldron\t143\t78\t-64 minecraft:water_cauldron[level=3] ray=target",
+    "floor_02_sylvaris\t196\t68\t-112\tsea_lantern\t195\t68\t-112 minecraft:sea_lantern ray=target",
+    "floor_03_khaz_drumm\t-24\t62\t12\tlectern\t-24\t62\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_03_khaz_drumm\t-178\t54\t54\tchiseled_bookshelf\t-179\t54\t54 minecraft:chiseled_bookshelf[facing=west,slot_0_occupied=false,slot_1_occupied=false,slot_2_occupied=false,slot_3_occupied=false,slot_4_occupied=false,slot_5_occupied=false] ray=target",
+    "floor_03_khaz_drumm\t88\t62\t36\tsmithing_table\t87\t62\t36 minecraft:smithing_table ray=target",
+    "floor_04_drakgor\t-24\t66\t12\tlectern\t-24\t66\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_05_noctharis\t-24\t70\t12\tlectern\t-24\t70\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_05_noctharis\t132\t70\t80\tsoul_lantern\t131\t70\t80 minecraft:soul_lantern[hanging=false,waterlogged=false] ray=target",
+    "floor_05_noctharis\t132\t94\t80\tbell\t131\t94\t80 minecraft:bell[attachment=floor,facing=north,powered=false] ray=target",
+    "floor_06_draconis\t-24\t80\t12\tlectern\t-24\t80\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_06_draconis\t148\t84\t-46\tmagma_block\t147\t84\t-46 minecraft:magma_block ray=target",
+    "floor_06_draconis\t218\t98\t-82\tlodestone\t217\t98\t-82 minecraft:lodestone ray=target",
+    "floor_07_aetherion\t-24\t108\t12\tlectern\t-24\t108\t11 minecraft:lectern[facing=east,has_book=false,powered=false] ray=target",
+    "floor_07_aetherion\t-148\t116\t-42\tamethyst_block\t-148\t116\t-41 minecraft:amethyst_block ray=target",
+    "floor_07_aetherion\t-224\t128\t-74\tbeacon\t-224\t128\t-73 minecraft:beacon ray=target"
+  ],
+  "after_save": "identical paths",
+  "log_excerpt": [
+    "\u001b[31;1m[16:50:04 ERROR]: Failed to request yggdrasil public key",
+    "[16:50:15 INFO]: [QuestSurvey] frame-end sites=19",
+    "[16:50:17 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ]
+}

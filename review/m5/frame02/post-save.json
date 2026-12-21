@@ -1,0 +1,1684 @@
+{
+  "log_sha256": "c70fc952fa76a40e0eec38972cf9f20cddcae4d6b9b069caf4492ad61cc7cd51",
+  "inputs_sha256": "2d0e51e1c1d086bad1e4747aae511caeb715665e3010ddc62f759ec5acf2a7e3",
+  "check_log": [
+    "\u001b[31;1m[06:40:08 ERROR]: Failed to request yggdrasil public key",
+    "[06:40:11 INFO]: [AshenRPG]   Server  : 1.21.4-232-12d8fe0 (MC: 1.21.4)",
+    "[06:40:11 INFO]: [AshenRPG]   Java    : 21.0.13.1",
+    "[06:40:31 INFO]: [FrameSurvey] frame-end chunks=1096 checks=166613 mismatches=0",
+    "[06:40:33 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "binaries": {
+    "paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "plugins/AshenRPG.jar": "cea2b0d9b3c05758cdc7ec1dd1d51a62a6dd644a8020acd119701fe93bd611a5",
+    "plugins/FrameSurvey.jar": "24f990336508ba3bc4d8dc5c7f16f064e2595c1c854834bf4cb4d6846d388dba"
+  },
+  "guardian": {
+    "world": "floor_01_valthera",
+    "guardian": "valthera_fallen_guardian",
+    "marker": [
+      480,
+      73,
+      472
+    ],
+    "spawn": [
+      480,
+      74,
+      480
+    ],
+    "diameter": 5,
+    "height": 6,
+    "issues": [],
+    "status": "OK",
+    "flanks": [
+      [
+        475,
+        74,
+        480
+      ],
+      [
+        485,
+        74,
+        480
+      ]
+    ]
+  },
+  "walk": {
+    "0-1": {
+      "status": "WITNESS",
+      "steps": 218,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "sha256": "b1b707630bdf1c7bd4268093653f37b36598df22286c104c7764e2d733f97439"
+    },
+    "0-2": {
+      "status": "WITNESS",
+      "steps": 304,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "sha256": "fdca1ed90a1180ba528ebb667d1cec54a13389d65c2eead2295d6764a5fca8a0"
+    },
+    "0-3": {
+      "status": "WITNESS",
+      "steps": 520,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "sha256": "c1a292a445b5b2b029320ef7eff01fcb485df4b1b446ae79903518e0c1b0cb20"
+    },
+    "0-4": {
+      "status": "WITNESS",
+      "steps": 455,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "sha256": "330dfc9ee44b9663b3b0e5e9f7a3e1cfc3d208715a79f811a9bc2cc02fee2e81"
+    },
+    "0-5": {
+      "status": "WITNESS",
+      "steps": 792,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "sha256": "33bd50b22dd4e52b665cc38af86289096069e7ae522a9e30ceb72516d817405a"
+    },
+    "0-6": {
+      "status": "WITNESS",
+      "steps": 927,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "sha256": "12a24b45b4d948fe65914753fe62add241815740634de559d1719deaa828dca3"
+    },
+    "0-7": {
+      "status": "WITNESS",
+      "steps": 1021,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "sha256": "50cb420c3959f7b294e0b5a6ee72ee7aa09362db1f645e6d6a16b9045431de24"
+    },
+    "0-8": {
+      "status": "WITNESS",
+      "steps": 1334,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "sha256": "f9b16c24557f63c07637406d4184fa1a6d41c5fc2dc83283ab19f3a19bdaad34"
+    },
+    "0-9": {
+      "status": "WITNESS",
+      "steps": 820,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "sha256": "f23bc263125cd2b3f8af2d9584a84784f95b594cb3ac75d545cbd37cd675c5b1"
+    },
+    "0-10": {
+      "status": "WITNESS",
+      "steps": 873,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "sha256": "0613322baa27ebe40aa2cda9ae3b1e83d38e68fe3978d5f796dc71ce56596fed"
+    },
+    "0-11": {
+      "status": "WITNESS",
+      "steps": 762,
+      "rises": 8,
+      "finish": [
+        480,
+        74,
+        472
+      ],
+      "sha256": "58835c6ca94ee364665dad7bde6cbc6b95f1770c920a2efc0fcf27128b6f5553"
+    },
+    "1-2": {
+      "status": "WITNESS",
+      "steps": 368,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "sha256": "f360a09ba0c1093f995ca23cc37784bd0eea5f4f4b93630b92efd8b8b85552a4"
+    },
+    "1-3": {
+      "status": "WITNESS",
+      "steps": 468,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "sha256": "06467575f4b1dec4586e357a273e4ecfa6684cba419d4c676878cfdf24f02dea"
+    },
+    "1-4": {
+      "status": "WITNESS",
+      "steps": 761,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "sha256": "176dbb675e4a7f7159cfa2b17ddfcd23aeab92291617bee2885913d9a1f65e92"
+    },
+    "1-5": {
+      "status": "WITNESS",
+      "steps": 740,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "sha256": "cfc4ecbcc534008a6f6b7da6f64f49f364a2241ade770bf3011cd3185d28f76c"
+    },
+    "1-6": {
+      "status": "WITNESS",
+      "steps": 991,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "sha256": "cf6c18c1e1d46404875971e812ebb7ea99ef381a374b5fe915732f7aec4b6e27"
+    },
+    "1-7": {
+      "status": "WITNESS",
+      "steps": 969,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "sha256": "909c591706f6727c0f1d62cad44b9a6c2cc3bc296f7f06450a8067de68fbacf3"
+    },
+    "1-8": {
+      "status": "WITNESS",
+      "steps": 1398,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "sha256": "3291f810f9059e8332e85c0c553d8ced325dad7c091dc06e4fcf7324c624f553"
+    },
+    "1-9": {
+      "status": "WITNESS",
+      "steps": 768,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "sha256": "4acbf07214d3d5dd36ac2e267c6370abb175b0a6c4d000703f44b60d8d919a4c"
+    },
+    "1-10": {
+      "status": "WITNESS",
+      "steps": 1179,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "sha256": "46297001be0007fce836e78210542ffc6d025da55552b0bcf13e5b955b8dff78"
+    },
+    "2-1": {
+      "status": "WITNESS",
+      "steps": 365,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "sha256": "0409152d256e3eb9074bb0da56568dc2805348574afadf615cbe05538a761f1f"
+    },
+    "2-3": {
+      "status": "WITNESS",
+      "steps": 667,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "sha256": "00f9db91469e1891abbc2b90422782e5a05a3f77e25372089ba582a9da9ed6d5"
+    },
+    "2-4": {
+      "status": "WITNESS",
+      "steps": 844,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "sha256": "8ea9f9ec9ccc1f661b643ce8a24e6e9b04fc84089bd1a6b95751c84d40f3540a"
+    },
+    "2-5": {
+      "status": "WITNESS",
+      "steps": 939,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "sha256": "02d4ecce304ef60ab2cc79d7ab7f1903bec7e76ff2e61e476c74cde50c6d9d9a"
+    },
+    "2-6": {
+      "status": "WITNESS",
+      "steps": 792,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "sha256": "89b45786a55569732a6811cc1689f1ca0952f55f395cd670cba0929a007263a0"
+    },
+    "2-7": {
+      "status": "WITNESS",
+      "steps": 1168,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "sha256": "317c67d43db5e38b49e194b3863d38cf48e145850e167506b7eb034632071312"
+    },
+    "2-8": {
+      "status": "WITNESS",
+      "steps": 1199,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "sha256": "752f0ff87493731a86086a3f5cc6fbf55b7cebf1a4d44181c129becf9d4ccf27"
+    },
+    "2-9": {
+      "status": "WITNESS",
+      "steps": 967,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "sha256": "1f9a8d41dc691b228d3c23cac559b0602b25bb68e49884b724da5ba6df6850f6"
+    },
+    "2-10": {
+      "status": "WITNESS",
+      "steps": 1262,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "sha256": "58858f580f740998b73fcfe1a8968f019cacd9e78f5a5bb8018db765e9cd8394"
+    },
+    "3-1": {
+      "status": "WITNESS",
+      "steps": 495,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "sha256": "43ec9f8383c60767737eef64dd7b60a00e127b3e9274849df41ccfdb410b9199"
+    },
+    "3-2": {
+      "status": "WITNESS",
+      "steps": 697,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "sha256": "4c7387d35600e9897946e0f94df5b46408184fe7bfdc39ebe25f8ca0b82e7e28"
+    },
+    "3-4": {
+      "status": "WITNESS",
+      "steps": 724,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "sha256": "c2d119650ba5e433d60b09b17d228ed1254a398618ae4a0618b514fe44d83e29"
+    },
+    "3-5": {
+      "status": "WITNESS",
+      "steps": 675,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "sha256": "62e54ecf00265c3dfbf6b86b15359244dc25649e38ccda553c13d343b889f914"
+    },
+    "3-6": {
+      "status": "WITNESS",
+      "steps": 1174,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "sha256": "08b313a6bd2d37e19f2c375de197d8d0b0d5a884cf8c1af9b339cd0b27e2b38c"
+    },
+    "3-7": {
+      "status": "WITNESS",
+      "steps": 904,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "sha256": "c97552c09de78368cdbcad230e78282c12223473b54c83371290e1c7c93c9183"
+    },
+    "3-8": {
+      "status": "WITNESS",
+      "steps": 1581,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "sha256": "04d113195dc704ef9f30430a14706ae9351f34d0076dabed9eae3a2468011b58"
+    },
+    "3-9": {
+      "status": "WITNESS",
+      "steps": 415,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "sha256": "221fa53e8a8986da67f06f21419e560c4c92e98b3216b3ce29bb5edf0db0bafb"
+    },
+    "3-10": {
+      "status": "WITNESS",
+      "steps": 1142,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "sha256": "781d9039a6477a148007328e1223e51982a7882bb131016482af2916231688ed"
+    },
+    "4-1": {
+      "status": "WITNESS",
+      "steps": 787,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "sha256": "a8d16b6aa5f45c9f00d43422e741ea783cc1183a10334ab8723c30add9f267ba"
+    },
+    "4-2": {
+      "status": "WITNESS",
+      "steps": 873,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "sha256": "21dde86d95e7a146ff89a72a8b4ac1b12c0e67883c5c42f91e294a376e38c8a0"
+    },
+    "4-3": {
+      "status": "WITNESS",
+      "steps": 723,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "sha256": "412ce00169c3df86fb7c28dc1dbd2279c50677b425dc427c1c5019fa255c595f"
+    },
+    "4-5": {
+      "status": "WITNESS",
+      "steps": 1095,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "sha256": "416a447a201c1c3bf3fcea24e8c348e4b29092e7aa9d0ece7a6a39607316d1e0"
+    },
+    "4-6": {
+      "status": "WITNESS",
+      "steps": 1496,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "sha256": "c8263c6d3e37ae768c5db7a4a3b7e7e19384f7d22bf4274b2e9b1e63c745e650"
+    },
+    "4-7": {
+      "status": "WITNESS",
+      "steps": 1324,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "sha256": "73d7aa67d33629b443066820c24b4805bee1ba15ceb337d03554784ef29b3eba"
+    },
+    "4-8": {
+      "status": "WITNESS",
+      "steps": 1903,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "sha256": "2f173c008d5dbdba9f9871977912b72594f95989937a14be3692d51ab3ec5071"
+    },
+    "4-9": {
+      "status": "WITNESS",
+      "steps": 1023,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "sha256": "cbdfbb01ab92ff32a0ff9f79c0d351a8becbf24992ad1bd46c77f9dbfc1eda7d"
+    },
+    "4-10": {
+      "status": "WITNESS",
+      "steps": 532,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "sha256": "4df9aae8e9a2ae6308e681ec0a11403ae227c8668e8dec801551fc614f959a7c"
+    },
+    "5-1": {
+      "status": "WITNESS",
+      "steps": 776,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "sha256": "4a87cf14b89c105717523a91837a98840f17e4f4bd93a0c5e93c8218832ca933"
+    },
+    "5-2": {
+      "status": "WITNESS",
+      "steps": 978,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "sha256": "bd387316beaeb0921e3a5f20a924d4e421784cca8034ecb0eed367d40de93530"
+    },
+    "5-3": {
+      "status": "WITNESS",
+      "steps": 684,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "sha256": "2a035e81937fb97b621f1be65ce433d3fa862d8323b5a3f0287a7862797d68c4"
+    },
+    "5-4": {
+      "status": "WITNESS",
+      "steps": 1105,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "sha256": "c4db10d2e155b9a96f65064dece029d1e59d7e9590d093043386a25bb7f3d385"
+    },
+    "5-6": {
+      "status": "WITNESS",
+      "steps": 1049,
+      "rises": 0,
+      "finish": [
+        40,
+        66,
+        -429
+      ],
+      "sha256": "3bcd6c686c250358726bb6da37e055cd77cafbe8c23c3240fc02cea4dcd4ea28"
+    },
+    "5-7": {
+      "status": "WITNESS",
+      "steps": 353,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "sha256": "756bf31bb6d54147f25baeaf40d92dbd5527bd7b2d8322b4afde14e8f77a0b69"
+    },
+    "5-8": {
+      "status": "WITNESS",
+      "steps": 1456,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "sha256": "d8816d86102073949ce924dcc64e6863b53a6222ee9056e694ce4ebde5458d84"
+    },
+    "5-9": {
+      "status": "WITNESS",
+      "steps": 984,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "sha256": "c992d195c1e34a9da4baffdb61654198d7bb2b4a888746649bb45d45bb6baf99"
+    },
+    "5-10": {
+      "status": "WITNESS",
+      "steps": 1523,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "sha256": "5d71ee2683ce67dfe8b799b3ac88820d68872ea2cbd41e0945c1886d1e55326c"
+    },
+    "6-1": {
+      "status": "WITNESS",
+      "steps": 1034,
+      "rises": 0,
+      "finish": [
+        37,
+        66,
+        21
+      ],
+      "sha256": "93e234eb06404b8fde5216180b9ca07e4611847cc5cee77ecdcd0a726bcf3ce1"
+    },
+    "6-2": {
+      "status": "WITNESS",
+      "steps": 838,
+      "rises": 0,
+      "finish": [
+        235,
+        66,
+        59
+      ],
+      "sha256": "8cf666077e4fcc7c10c1b13a80cb9d0fa22dcfab1e416fbcc1103d5c52ff6c3a"
+    },
+    "6-3": {
+      "status": "WITNESS",
+      "steps": 1190,
+      "rises": 0,
+      "finish": [
+        -200,
+        66,
+        56
+      ],
+      "sha256": "ef808bb7dca49f3d234992c25561e8f7b21e5e71626ebcb45d770f03d470f09e"
+    },
+    "6-4": {
+      "status": "WITNESS",
+      "steps": 1513,
+      "rises": 0,
+      "finish": [
+        -67,
+        66,
+        452
+      ],
+      "sha256": "74a7981aca674f603a560e956daa380f4b9e283e3397bf2062fd3e39f486155d"
+    },
+    "6-5": {
+      "status": "WITNESS",
+      "steps": 1056,
+      "rises": 0,
+      "finish": [
+        -373,
+        66,
+        -143
+      ],
+      "sha256": "804bfdd408818ea70cfa90313d091b0dcd5e250148aa5f4956401e437fa70449"
+    },
+    "6-7": {
+      "status": "WITNESS",
+      "steps": 1285,
+      "rises": 6,
+      "finish": [
+        -294,
+        72,
+        -293
+      ],
+      "sha256": "a7f4ecc5fcec8c4b8111217aab6b591ca0d3b88bac2518d18eea56f9f5683b38"
+    },
+    "6-8": {
+      "status": "WITNESS",
+      "steps": 538,
+      "rises": 6,
+      "finish": [
+        312,
+        72,
+        -294
+      ],
+      "sha256": "8a5fff79585b4a1030f19c003d7a7baa8a8f30c017452a954707b9e9db50dc9c"
+    },
+    "6-9": {
+      "status": "WITNESS",
+      "steps": 1490,
+      "rises": 4,
+      "finish": [
+        -322,
+        70,
+        234
+      ],
+      "sha256": "4c150533a7b409bc90eb9e2567244d4ef6f625a65cb01896086255c94353b032"
+    },
+    "6-10": {
+      "status": "WITNESS",
+      "steps": 1931,
+      "rises": 6,
+      "finish": [
+        231,
+        72,
+        332
+      ],
+      "sha256": "9d1cd57dd432195af232db0c5491c5f2c812aa5ad6689235e7876b800f49e81f"
+    },
+    "npc_world_01_waystone": {
+      "status": "WITNESS",
+      "steps": 0,
+      "rises": 0,
+      "finish": [
+        95,
+        66,
+        175
+      ],
+      "sha256": "df9305ccde6b5c6926ac67fc014c9ecda8eec03c162409f0b075d13bc4275320"
+    },
+    "npc_world_01_blacksmith": {
+      "status": "CHECK_ROAD",
+      "last": [
+        103,
+        66,
+        172
+      ],
+      "next": [
+        115,
+        172
+      ],
+      "column": [
+        "minecraft:deepslate_tiles",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "unknown_chunks": 0,
+      "example": null
+    },
+    "npc_world_01_quest": {
+      "status": "CHECK_ROAD",
+      "last": [
+        86,
+        66,
+        173
+      ],
+      "next": [
+        78,
+        172
+      ],
+      "column": [
+        "minecraft:deepslate_tiles",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "unknown_chunks": 0,
+      "example": null
+    },
+    "npc_world_01_merchant": {
+      "status": "WITNESS",
+      "steps": 35,
+      "rises": 0,
+      "finish": [
+        110,
+        66,
+        195
+      ],
+      "sha256": "c6f6743724513231568256c1b6cf2a83ca1c79d4a091f96262d37b3048699bd7"
+    },
+    "npc_world_01_vault": {
+      "status": "CHECK_ROAD",
+      "last": [
+        87,
+        66,
+        180
+      ],
+      "next": [
+        80,
+        195
+      ],
+      "column": [
+        "minecraft:deepslate_tiles",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "unknown_chunks": 0,
+      "example": null
+    },
+    "npc_world_01_gatekeeper": {
+      "status": "CHECK_ROAD",
+      "last": [
+        100,
+        66,
+        220
+      ],
+      "next": [
+        95,
+        220
+      ],
+      "column": [
+        "minecraft:deepslate_bricks",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "unknown_chunks": 0,
+      "example": null
+    },
+    "back": {
+      "status": "WITNESS",
+      "steps": 37,
+      "rises": 0,
+      "finish": [
+        95,
+        66,
+        212
+      ],
+      "sha256": "2e53acb6655c0ba83e21b9e0562aafceade8ff714c25b72376d0ffd22aec995e"
+    }
+  },
+  "plaza": {
+    "log": "4693c098bcafa47016b345573d6abe7a112799fad4ed1d956bb518d1793d2402",
+    "data": "3efb62581daf7675ba1a77f40796ec1a5c062c9bc3e724580d7b5b76394c4f7b",
+    "probe": "2d74208cc1b8e9b093282902b37119aec10bed4aa2e72309531f058fded2919a",
+    "columns": 4779,
+    "full_clear": 4408,
+    "npc": {
+      "npc_world_01_waystone": {
+        "steps": 0,
+        "materials": [
+          "minecraft:gold_block"
+        ],
+        "path": [
+          [
+            95,
+            175
+          ]
+        ]
+      },
+      "npc_world_01_blacksmith": {
+        "steps": 23,
+        "materials": [
+          "minecraft:andesite",
+          "minecraft:deepslate_bricks",
+          "minecraft:deepslate_tiles",
+          "minecraft:gold_block",
+          "minecraft:polished_andesite",
+          "minecraft:polished_diorite",
+          "minecraft:stone_bricks",
+          "minecraft:waxed_cut_copper"
+        ],
+        "path": [
+          [
+            95,
+            175
+          ],
+          [
+            96,
+            175
+          ],
+          [
+            97,
+            175
+          ],
+          [
+            98,
+            175
+          ],
+          [
+            99,
+            175
+          ],
+          [
+            100,
+            175
+          ],
+          [
+            101,
+            175
+          ],
+          [
+            102,
+            175
+          ],
+          [
+            103,
+            175
+          ],
+          [
+            104,
+            175
+          ],
+          [
+            105,
+            175
+          ],
+          [
+            106,
+            175
+          ],
+          [
+            107,
+            175
+          ],
+          [
+            108,
+            175
+          ],
+          [
+            109,
+            175
+          ],
+          [
+            110,
+            175
+          ],
+          [
+            111,
+            175
+          ],
+          [
+            112,
+            175
+          ],
+          [
+            113,
+            175
+          ],
+          [
+            114,
+            175
+          ],
+          [
+            115,
+            175
+          ],
+          [
+            115,
+            174
+          ],
+          [
+            115,
+            173
+          ],
+          [
+            115,
+            172
+          ]
+        ]
+      },
+      "npc_world_01_quest": {
+        "steps": 20,
+        "materials": [
+          "minecraft:andesite",
+          "minecraft:deepslate_bricks",
+          "minecraft:deepslate_tiles",
+          "minecraft:gold_block",
+          "minecraft:polished_andesite",
+          "minecraft:polished_diorite",
+          "minecraft:stone_bricks",
+          "minecraft:waxed_cut_copper"
+        ],
+        "path": [
+          [
+            95,
+            175
+          ],
+          [
+            94,
+            175
+          ],
+          [
+            93,
+            175
+          ],
+          [
+            92,
+            175
+          ],
+          [
+            91,
+            175
+          ],
+          [
+            90,
+            175
+          ],
+          [
+            89,
+            175
+          ],
+          [
+            88,
+            175
+          ],
+          [
+            87,
+            175
+          ],
+          [
+            86,
+            175
+          ],
+          [
+            85,
+            175
+          ],
+          [
+            84,
+            175
+          ],
+          [
+            83,
+            175
+          ],
+          [
+            82,
+            175
+          ],
+          [
+            81,
+            175
+          ],
+          [
+            80,
+            175
+          ],
+          [
+            79,
+            175
+          ],
+          [
+            78,
+            175
+          ],
+          [
+            78,
+            174
+          ],
+          [
+            78,
+            173
+          ],
+          [
+            78,
+            172
+          ]
+        ]
+      },
+      "npc_world_01_merchant": {
+        "steps": 35,
+        "materials": [
+          "minecraft:andesite",
+          "minecraft:deepslate_bricks",
+          "minecraft:deepslate_tiles",
+          "minecraft:gold_block",
+          "minecraft:polished_andesite",
+          "minecraft:polished_diorite",
+          "minecraft:stone_bricks",
+          "minecraft:waxed_cut_copper"
+        ],
+        "path": [
+          [
+            95,
+            175
+          ],
+          [
+            96,
+            175
+          ],
+          [
+            97,
+            175
+          ],
+          [
+            98,
+            175
+          ],
+          [
+            99,
+            175
+          ],
+          [
+            100,
+            175
+          ],
+          [
+            101,
+            175
+          ],
+          [
+            102,
+            175
+          ],
+          [
+            103,
+            175
+          ],
+          [
+            104,
+            175
+          ],
+          [
+            105,
+            175
+          ],
+          [
+            106,
+            175
+          ],
+          [
+            107,
+            175
+          ],
+          [
+            108,
+            175
+          ],
+          [
+            109,
+            175
+          ],
+          [
+            110,
+            175
+          ],
+          [
+            110,
+            176
+          ],
+          [
+            110,
+            177
+          ],
+          [
+            110,
+            178
+          ],
+          [
+            110,
+            179
+          ],
+          [
+            110,
+            180
+          ],
+          [
+            110,
+            181
+          ],
+          [
+            110,
+            182
+          ],
+          [
+            110,
+            183
+          ],
+          [
+            110,
+            184
+          ],
+          [
+            110,
+            185
+          ],
+          [
+            110,
+            186
+          ],
+          [
+            110,
+            187
+          ],
+          [
+            110,
+            188
+          ],
+          [
+            110,
+            189
+          ],
+          [
+            110,
+            190
+          ],
+          [
+            110,
+            191
+          ],
+          [
+            110,
+            192
+          ],
+          [
+            110,
+            193
+          ],
+          [
+            110,
+            194
+          ],
+          [
+            110,
+            195
+          ]
+        ]
+      },
+      "npc_world_01_vault": {
+        "steps": 35,
+        "materials": [
+          "minecraft:andesite",
+          "minecraft:deepslate_bricks",
+          "minecraft:deepslate_tiles",
+          "minecraft:gold_block",
+          "minecraft:polished_andesite",
+          "minecraft:polished_diorite",
+          "minecraft:stone_bricks",
+          "minecraft:waxed_cut_copper"
+        ],
+        "path": [
+          [
+            95,
+            175
+          ],
+          [
+            94,
+            175
+          ],
+          [
+            93,
+            175
+          ],
+          [
+            92,
+            175
+          ],
+          [
+            91,
+            175
+          ],
+          [
+            90,
+            175
+          ],
+          [
+            89,
+            175
+          ],
+          [
+            88,
+            175
+          ],
+          [
+            87,
+            175
+          ],
+          [
+            86,
+            175
+          ],
+          [
+            85,
+            175
+          ],
+          [
+            84,
+            175
+          ],
+          [
+            83,
+            175
+          ],
+          [
+            82,
+            175
+          ],
+          [
+            81,
+            175
+          ],
+          [
+            80,
+            175
+          ],
+          [
+            80,
+            176
+          ],
+          [
+            80,
+            177
+          ],
+          [
+            80,
+            178
+          ],
+          [
+            80,
+            179
+          ],
+          [
+            80,
+            180
+          ],
+          [
+            80,
+            181
+          ],
+          [
+            80,
+            182
+          ],
+          [
+            80,
+            183
+          ],
+          [
+            80,
+            184
+          ],
+          [
+            80,
+            185
+          ],
+          [
+            80,
+            186
+          ],
+          [
+            80,
+            187
+          ],
+          [
+            80,
+            188
+          ],
+          [
+            80,
+            189
+          ],
+          [
+            80,
+            190
+          ],
+          [
+            80,
+            191
+          ],
+          [
+            80,
+            192
+          ],
+          [
+            80,
+            193
+          ],
+          [
+            80,
+            194
+          ],
+          [
+            80,
+            195
+          ]
+        ]
+      },
+      "npc_world_01_gatekeeper": {
+        "steps": 61,
+        "materials": [
+          "minecraft:andesite",
+          "minecraft:deepslate_bricks",
+          "minecraft:deepslate_tiles",
+          "minecraft:gold_block",
+          "minecraft:polished_andesite",
+          "minecraft:polished_diorite",
+          "minecraft:stone_bricks",
+          "minecraft:waxed_cut_copper"
+        ],
+        "path": [
+          [
+            95,
+            175
+          ],
+          [
+            96,
+            175
+          ],
+          [
+            97,
+            175
+          ],
+          [
+            98,
+            175
+          ],
+          [
+            99,
+            175
+          ],
+          [
+            100,
+            175
+          ],
+          [
+            101,
+            175
+          ],
+          [
+            102,
+            175
+          ],
+          [
+            103,
+            175
+          ],
+          [
+            103,
+            176
+          ],
+          [
+            103,
+            177
+          ],
+          [
+            103,
+            178
+          ],
+          [
+            103,
+            179
+          ],
+          [
+            103,
+            180
+          ],
+          [
+            103,
+            181
+          ],
+          [
+            103,
+            182
+          ],
+          [
+            103,
+            183
+          ],
+          [
+            103,
+            184
+          ],
+          [
+            103,
+            185
+          ],
+          [
+            103,
+            186
+          ],
+          [
+            103,
+            187
+          ],
+          [
+            103,
+            188
+          ],
+          [
+            103,
+            189
+          ],
+          [
+            103,
+            190
+          ],
+          [
+            103,
+            191
+          ],
+          [
+            103,
+            192
+          ],
+          [
+            103,
+            193
+          ],
+          [
+            103,
+            194
+          ],
+          [
+            103,
+            195
+          ],
+          [
+            103,
+            196
+          ],
+          [
+            103,
+            197
+          ],
+          [
+            103,
+            198
+          ],
+          [
+            103,
+            199
+          ],
+          [
+            103,
+            200
+          ],
+          [
+            103,
+            201
+          ],
+          [
+            103,
+            202
+          ],
+          [
+            103,
+            203
+          ],
+          [
+            103,
+            204
+          ],
+          [
+            103,
+            205
+          ],
+          [
+            103,
+            206
+          ],
+          [
+            103,
+            207
+          ],
+          [
+            103,
+            208
+          ],
+          [
+            103,
+            209
+          ],
+          [
+            103,
+            210
+          ],
+          [
+            103,
+            211
+          ],
+          [
+            103,
+            212
+          ],
+          [
+            103,
+            213
+          ],
+          [
+            103,
+            214
+          ],
+          [
+            103,
+            215
+          ],
+          [
+            103,
+            216
+          ],
+          [
+            103,
+            217
+          ],
+          [
+            103,
+            218
+          ],
+          [
+            103,
+            219
+          ],
+          [
+            103,
+            220
+          ],
+          [
+            102,
+            220
+          ],
+          [
+            101,
+            220
+          ],
+          [
+            100,
+            220
+          ],
+          [
+            99,
+            220
+          ],
+          [
+            98,
+            220
+          ],
+          [
+            97,
+            220
+          ],
+          [
+            96,
+            220
+          ],
+          [
+            95,
+            220
+          ]
+        ]
+      }
+    }
+  }
+}
