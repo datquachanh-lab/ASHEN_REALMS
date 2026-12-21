@@ -1,0 +1,51 @@
+{
+  "scope": "Paper combat mailbox and real async season reads, isolated synthetic visits and parties. Duplicate post deliberately injected. No player, command or message delivery.",
+  "cases": {
+    "NORMAL": {
+      "invoked": 1,
+      "accepted": 1,
+      "elapsedTicks": 1
+    },
+    "REFORM": {
+      "invoked": 1,
+      "accepted": 0,
+      "elapsedTicks": 1
+    },
+    "TRANSFER": {
+      "invoked": 0,
+      "accepted": 0,
+      "elapsedTicks": 2
+    },
+    "RECONNECT": {
+      "invoked": 0,
+      "accepted": 0,
+      "elapsedTicks": 2
+    },
+    "SIGNUP": {
+      "invoked": 1,
+      "accepted": 0,
+      "elapsedTicks": 2
+    },
+    "DUPLICATE": {
+      "invoked": 2,
+      "accepted": 1,
+      "elapsedTicks": 2
+    },
+    "WORLD_RETURN": {
+      "invoked": 0,
+      "accepted": 0,
+      "elapsedTicks": 2
+    }
+  },
+  "unchangedTables": 16,
+  "hashes": {
+    ".runtime_sandbox/m4_endless/chamber3/server/plugins/AshenRPG/ashen_realms.db": "662615924a5150febe4452b93ce5e9b01a27316fb6954cd9ff71ab15f464e069",
+    ".runtime_sandbox/m4_townwalk42/summit-late01/ran-AshenRPG/ashen_realms.db": "662615924a5150febe4452b93ce5e9b01a27316fb6954cd9ff71ab15f464e069",
+    ".runtime_sandbox/m4_townwalk42/target/AshenRPG.jar": "538be694713eea4fe745284e3c97af478d520a5c2934ae40d41ce475afb7d511",
+    "tools/m5/PartyLateProbe.java": "b5e74060a803c5cb2b034e6561617519586062cb642b12a2baddaf682b016f43",
+    "tools/m5/summit_hunt.py": "11c0fad0d05f397901d7196a166376aa68fc2cb2d6a3f6eb5447ec8302abf84d",
+    ".runtime_sandbox/m4_townwalk42/summit-late01/fit.log": "5cdf4b6278e96045334afbe3a801725b373c50b6bbd8f561cd54335cbb5e5e91",
+    ".runtime_sandbox/m4_townwalk42/summit-late01/ran.jar": "db095f77b590213559986eb612b828042afa2a3a3d6a9b1c739aa15916a71184",
+    ".runtime_sandbox/m4_townwalk42/summit-late01/ran-AshenRPG/config.yml": "e501d7714261aebfac8897e9ff5aeba999edd0e3d43673c35f214118767ca26b"
+  }
+}

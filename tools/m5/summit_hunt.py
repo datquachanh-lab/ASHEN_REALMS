@@ -22,6 +22,7 @@ assert len(sys.argv) in (2,3)
 mode=sys.argv[2] if len(sys.argv)==3 else 'hunt'
 profiles={
     'partyStage':(42,'PartyStageProbe','21 stage pairs','538be694713eea4fe745284e3c97af478d520a5c2934ae40d41ce475afb7d511'),
+    'partyLate':(42,'PartyLateProbe','7 mailbox cases','538be694713eea4fe745284e3c97af478d520a5c2934ae40d41ce475afb7d511'),
     'padclosed':(41,'EndlessPadProbe','35 pads','1b465eda2bb5e7ae8c0793d86258f79349292cdb1de3ffdd1ecfae2f56062b30'),
     'padopen':(41,'EndlessPadProbe','35 pads','1b465eda2bb5e7ae8c0793d86258f79349292cdb1de3ffdd1ecfae2f56062b30'),
     'historyread':(40,'ReceiptPageProbe','24 receipts','bf991db06389bb62285ea8eb07b865821ca3075b40d37ea78a6b7b529700aea0'),
@@ -45,7 +46,7 @@ version,name,expected,jar_hash=profiles[mode]
 work=c.pf.sandbox/f'm4_townwalk{version}'/('summit-'+sys.argv[1])
 candidate=work.parent/'target/AshenRPG.jar'
 assert sha(candidate)==jar_hash
-council=mode in ('council','rewards','padclosed','padopen','partyStage')
+council=mode in ('council','rewards','padclosed','padopen','partyStage','partyLate')
 with zipfile.ZipFile(candidate) as z:
     classes=work.parent/'target/classes'
     files=list((classes/'com/ashenrealms/rpg').rglob('*.class'))
@@ -137,12 +138,12 @@ subprocess.run(['jar','cf',str(work/probe_jar),'-C',str(out),'.'],check=True)
 cfg=plugins/'AshenRPG'
 staged=work/'new-data'
 shutil.copytree(cfg,staged,ignore=shutil.ignore_patterns('*.db','character_recovery*'))
-if mode in ('padclosed','padopen','partyStage'):
+if mode in ('padclosed','padopen','partyStage','partyLate'):
     config=staged/'config.yml'
     assert config.stat().st_nlink==1 and not config.samefile(cfg/'config.yml')
     raw=config.read_bytes()
     assert raw.count(b'eternal-council:')==1 and b'endless-tower:' not in raw
-    if mode in ('padopen','partyStage'):
+    if mode in ('padopen','partyStage','partyLate'):
         config.write_bytes(raw.replace(b'eternal-council:',b'eternal-council:\n  endless-tower: true'))
     assert (cfg/'config.yml').read_bytes()==raw
 source=fixture if council or mode in ('progress','keys','keycheck','history','historyread') else seed

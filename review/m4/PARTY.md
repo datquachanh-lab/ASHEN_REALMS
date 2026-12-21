@@ -2,6 +2,20 @@
 
 ## So chặng Vô Tận trước khi qua cổng
 
+**Kết quả trả về muộn** · [Bảy ca trên Paper](../m5/summit05/party-late.json) dùng truy vấn mùa và hàng đợi CombatMailbox thực tế. [Công cụ thử](../../tools/m5/PartyLateProbe.java) tạo phiên và đội tách riêng. Các thay đổi diễn ra trước lượt xử lý kết quả trên luồng chính. Thứ tự giữa thay đổi đó và lúc SQLite đọc xong không được kiểm soát.
+
+| Trường hợp | Lượt gọi xử lý | Báo chặng được lưu |
+|---|---:|---:|
+| Bình thường | 1 | 1 |
+| Rời rồi lập lại cùng đội | 1 | 0 |
+| Đổi thế giới | 0 | 0 |
+| Ngắt rồi mở phiên mới | 0 | 0 |
+| Đã đăng ký Guardian | 1 | 0 |
+| Chủ động đưa cùng kết quả vào hàng đợi hai lần | 2 | 1 |
+| Đổi thế giới rồi trở về | 0 | 0 |
+
+[Đối soát](../../tools/m5/audit_party_late.py) ghi nhận 1–2 tick, dưới ngưỡng hết hạn 100 tick. Dữ liệu 16 bảng không đổi. Chưa đo người chơi thực, thao tác lệnh, tin nhắn hay mất kết nối mạng thật. Sandbox cô lập không lấy được khóa Yggdrasil.
+
 **Townwalk42 trên Paper** · [Kết quả đối chiếu](../m5/summit05/party-stage.json). [Công cụ kiểm tra](../../tools/m5/PartyStageProbe.java) gọi dịch vụ đọc chặng của plugin đang chạy trên bản sao mùa sandbox, sau đó so sánh đủ 21 cặp. Tất cả cùng tầng 1. Hai hồ sơ ở vòng 1, năm hồ sơ ở vòng 2. Hệ thống nhận đúng 11 cặp cùng chặng và 10 cặp lệch vòng. [Đối chiếu sau shutdown](../../tools/m5/audit_party_stage.py) xác nhận 16 bảng giữ nguyên mọi hàng, gồm cả số lần xuất hiện của từng hàng. Sandbox không lấy được khóa Yggdrasil. Chưa kiểm lệnh, quyền xem báo chặng, callback theo phiên hoặc vào trận với người chơi thật.
 
 Khi kết cục IV mở Tháp Vô Tận, tập trung tại Nexus, Eternal Nexus hoặc cùng một tầng. Từng thành viên cấp 50 ở chế độ Sinh tồn, ngoài giao tranh, tự gõ `/ashen party endless`. Core kiểm tra bảy ấn và lịch sử vượt chặng của chính người gửi. Khi xác minh thành công, người gửi biết tầng đích và đồng đội cùng thế giới nhìn thấy nhau hai chiều nhận thông báo. Nếu chưa xác minh được, chỉ người gửi nhận thông báo lỗi.
