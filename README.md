@@ -1,3 +1,13 @@
+# ASHEN REALMS · The Eternal Tower
+
+**Townwalk42 · Đang phát triển M6 · RELEASE HOLD**
+
+[Tiến độ toàn dự án](PROJECT_REVIEW.md) · [Quái và bãi săn M4](review/m4/README.md) · [Bản đồ chín thế giới M5](review/m5/summit05/README.md) · [Tổ đội M6](review/m4/PARTY.md)
+
+Người chơi có thể dùng `/ashen party endless` để báo chặng Tháp Vô Tận và `/ashen party list` để so chặng trước khi đăng ký. Bản Townwalk42 đạt 325/325 ca tập trung và 1.982/1.982 ca hồi quy ngoại tuyến. Trên [bản sao dữ liệu mùa](review/m4/party-stage-readback.json), 11 cặp cùng chặng và 10 cặp khác chặng cho kết quả đúng.
+
+Chưa kiểm hai lệnh này với tổ đội người chơi thật. Kiểm thử tải 100 người, xác thực công khai và triển khai production vẫn chờ phê duyệt.
+
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
 ### Trang bị và giao diện · RELEASE HOLD
