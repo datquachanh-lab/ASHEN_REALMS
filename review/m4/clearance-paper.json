@@ -1,0 +1,394 @@
+{
+  "scope": "Actual cow at origin in a synthetic arena. Direct site search and real Guardian with two adds after removing the cow. No player login. Single search timings, not tick budgets.",
+  "focused": 274,
+  "regression": 1886,
+  "suites": 256,
+  "before": [
+    {
+      "log": "paper.log",
+      "errors": [
+        "\u001b[31;1m[05:12:59 ERROR]: Failed to request yggdrasil public key"
+      ],
+      "flanks": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "valthera_fallen_militia",
+          "2",
+          "1",
+          "1",
+          "7"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "sylvaris_amber_beetle",
+          "4",
+          "1",
+          "0",
+          "9"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "khazdrumm_clockwork_scarab",
+          "4",
+          "1",
+          "0",
+          "9"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "drakgor_bone_vulture",
+          "11",
+          "2",
+          "0",
+          "23"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "noctharis_bell_acolyte",
+          "7",
+          "1",
+          "0",
+          "15"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "draconis_ash_cobra",
+          "27",
+          "1",
+          "0",
+          "55"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "aetherion_astral_stag",
+          "28",
+          "1",
+          "0",
+          "57"
+        ]
+      ],
+      "relativeXZ": [
+        "-4,-4",
+        "-6,-6",
+        "-6,-6",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "micros": [
+        6157,
+        26829,
+        8004,
+        96684,
+        57039,
+        237881,
+        257686
+      ]
+    },
+    {
+      "log": "restart.log",
+      "errors": [
+        "\u001b[31;1m[05:13:26 ERROR]: Failed to request yggdrasil public key"
+      ],
+      "flanks": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "valthera_fallen_militia",
+          "2",
+          "1",
+          "0",
+          "10"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "sylvaris_amber_beetle",
+          "4",
+          "1",
+          "0",
+          "12"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "khazdrumm_clockwork_scarab",
+          "4",
+          "1",
+          "0",
+          "12"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "drakgor_bone_vulture",
+          "11",
+          "2",
+          "0",
+          "23"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "noctharis_bell_acolyte",
+          "7",
+          "1",
+          "0",
+          "15"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "draconis_ash_cobra",
+          "27",
+          "1",
+          "0",
+          "55"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "aetherion_astral_stag",
+          "28",
+          "1",
+          "0",
+          "57"
+        ]
+      ],
+      "relativeXZ": [
+        "-4,-4",
+        "-6,-6",
+        "-6,-6",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "micros": [
+        5774,
+        14938,
+        7814,
+        147282,
+        23789,
+        252828,
+        283401
+      ]
+    }
+  ],
+  "after": [
+    {
+      "log": "paper.log",
+      "errors": [
+        "\u001b[31;1m[05:16:59 ERROR]: Failed to request yggdrasil public key"
+      ],
+      "flanks": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "valthera_fallen_militia",
+          "2",
+          "1",
+          "1",
+          "7"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "sylvaris_amber_beetle",
+          "4",
+          "1",
+          "0",
+          "9"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "khazdrumm_clockwork_scarab",
+          "4",
+          "1",
+          "0",
+          "9"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "drakgor_bone_vulture",
+          "11",
+          "2",
+          "0",
+          "23"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "noctharis_bell_acolyte",
+          "7",
+          "1",
+          "0",
+          "15"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "draconis_ash_cobra",
+          "27",
+          "1",
+          "0",
+          "55"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "aetherion_astral_stag",
+          "28",
+          "1",
+          "0",
+          "57"
+        ]
+      ],
+      "relativeXZ": [
+        "-4,-4",
+        "-6,-6",
+        "-6,-6",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "micros": [
+        1078,
+        1078,
+        627,
+        1125,
+        1883,
+        859,
+        898
+      ]
+    },
+    {
+      "log": "restart.log",
+      "errors": [
+        "\u001b[31;1m[05:17:18 ERROR]: Failed to request yggdrasil public key"
+      ],
+      "flanks": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "valthera_fallen_militia",
+          "2",
+          "1",
+          "0",
+          "10"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "sylvaris_amber_beetle",
+          "4",
+          "1",
+          "0",
+          "12"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "khazdrumm_clockwork_scarab",
+          "4",
+          "1",
+          "0",
+          "12"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "drakgor_bone_vulture",
+          "11",
+          "2",
+          "0",
+          "23"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "noctharis_bell_acolyte",
+          "7",
+          "1",
+          "0",
+          "15"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "draconis_ash_cobra",
+          "27",
+          "1",
+          "0",
+          "55"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "aetherion_astral_stag",
+          "28",
+          "1",
+          "0",
+          "57"
+        ]
+      ],
+      "relativeXZ": [
+        "-4,-4",
+        "-6,-6",
+        "-6,-6",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "micros": [
+        1038,
+        849,
+        1189,
+        1006,
+        890,
+        839,
+        891
+      ]
+    }
+  ],
+  "tables": 16,
+  "sha256": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_clearance/target/AshenRPG.jar": "518cc200a7e9238737f58e871d3e1d72c5950f420ec4e77b2cc4d6ed17356dd8",
+    ".runtime_sandbox/m4_clearance/package.log": "5fe8e8b9ccca3c50fe65109e37b3a8f509be934dea404546404786ede93535fb",
+    "review/m4/probe/ObstructionProbe.java": "8d09bf93fd7612721f750b9cb0ae61e93cba570fb6ea0ae6c246beb5fd027a0d",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/run_surge.py": "b48142bbad485e93e8e682d17e7aa186050889f3b623c9a03d686158d9d3e367",
+    "tools/m4/audit_clearance.py": "a7cbdc75fab3775530db7c1a9baf926d6abcf9aab6195fa98977289325ba450e",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "319424bc0165c8db483d1b0449ca1a4ab63027074127b954b6de04ead6fdebdb",
+    "src/test/java/com/ashenrealms/rpg/listeners/GuardianOccupancyTest.java": "9468c9d694974a6eacedf58e1f4590172598de904d714693be0daf46dd7cfdae",
+    ".runtime_sandbox/m4_clearance/focused.log": "438672dbc067fb3aff189b5c4a16abec8b0719bdd13448bf007c64fd0b23ffbf",
+    ".runtime_sandbox/m4_clearance/regression.log": "33d611bf6cbc9cf47eb369bf8f990137842cb67f6ac3dd7384b13c12a01ca1c1",
+    ".runtime_sandbox/m4_trialguard/obstruction/server/plugins/ObstructionProbe.jar": "960e78d5f8146105ef6b041bff46e0735c60cfc77b37ba49283b07021c2557e4",
+    ".runtime_sandbox/m4_trialguard/obstruction/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_trialguard/obstruction/server/plugins/AshenRPG.jar": "c963d7f5f8975139f96e799526ce737c6c5c1ba041d0e787ee3fbd3cd1ea3756",
+    ".runtime_sandbox/m4_clearance/clearance/server/plugins/ObstructionProbe.jar": "fa10676353a06cd78d4b6f976e8090cd67737f7342a59e6bb8f4bd11b3bd8ac0",
+    ".runtime_sandbox/m4_clearance/clearance/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_clearance/clearance/server/plugins/AshenRPG.jar": "518cc200a7e9238737f58e871d3e1d72c5950f420ec4e77b2cc4d6ed17356dd8",
+    ".runtime_sandbox/m4_trialguard/obstruction/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_trialguard/obstruction/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_trialguard/obstruction/paper.log": "d7246e9a56e1b5d221e7ca076cf1057003f4ceb013b6766cd04070cd26de155d",
+    ".runtime_sandbox/m4_trialguard/obstruction/restart.log": "4090da82fae63ce6bb090b4a7fe0c5bbe44ff4101fcceee8b6c855b65c7fde65",
+    ".runtime_sandbox/m4_clearance/clearance/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_clearance/clearance/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_clearance/clearance/paper.log": "7c4637dd16930f96af8a01cee3fea8ac0336a6e1765a341f106fbabbc796b79d",
+    ".runtime_sandbox/m4_clearance/clearance/restart.log": "55a0c741ffeca3be3fd3ef09e6af76b4cdc47d9235d660850c65a98c826803d4"
+  }
+}

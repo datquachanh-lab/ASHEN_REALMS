@@ -14,12 +14,21 @@ public final class AshenGuiHolder implements InventoryHolder {
         RACE_SELECTION,
         GENDER_SELECTION,
         CLASS_SELECTION,
-        PROFILE, SKILLS,
+        PROFILE, SKILLS, TOWER, HUNT,
         BLACKSMITH
     }
 
     private final GuiType guiType;
     private Inventory inventory;
+    private HuntDirectory hunt;
+    private com.ashenrealms.rpg.world.valthera.ValtheraJournal.Directory tower;
+    void tower(com.ashenrealms.rpg.world.valthera.ValtheraJournal.Directory snapshot){tower=snapshot;}
+    com.ashenrealms.rpg.world.valthera.ValtheraJournal.Directory tower(){return tower;}
+    private final java.util.EnumSet<TowerDirectory.Gate> lit=java.util.EnumSet.noneOf(TowerDirectory.Gate.class);
+    void available(TowerDirectory.Gate gate){lit.add(gate);}
+    boolean offers(TowerDirectory.Gate gate){return lit.contains(gate);}
+    void hunt(HuntDirectory guide){hunt=guide;}
+    public HuntDirectory hunt(){return hunt;}
 
     private final boolean styled;
     public AshenGuiHolder(GuiType guiType) {

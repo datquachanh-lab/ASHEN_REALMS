@@ -9,6 +9,7 @@ import com.ashenrealms.rpg.database.*;
 import com.ashenrealms.rpg.crafting.TransactionCoordinator.Operation;
 import com.ashenrealms.rpg.items.*;
 import com.ashenrealms.rpg.gui.EquipmentLabel;
+import com.ashenrealms.rpg.gui.RoyalUi;
 import com.ashenrealms.rpg.gui.WeaponTooltip;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -146,6 +147,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     }
 
     private void recalc(Player p, CharacterData data, long session, String reason) {
+        queueVisual(p);
         var stats = core.getStatManager().recalculate(data, session);
         // A death retires SkillLives before revoke. Confirmed changes cannot depend on its mailbox.
         UUID owner = data.getUuid();
@@ -248,7 +250,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 || core.getTransactionCoordinator().isPlayerBusy(id);
     }
 
-    public Optional<EquipmentLabel> profileWeapon(Player player, CharacterData data) {
+    private Optional<com.ashenrealms.rpg.stats.CharacterStats> profileStats(Player player, CharacterData data) {
         UUID id = player.getUniqueId();
         if (!Bukkit.isPrimaryThread() || !id.equals(data.getUuid()) || Bukkit.getPlayer(id)!=player
                 || core.getResourceManager().isCustodyPending(id) || held.contains(id) || uncertain.contains(id)
@@ -257,7 +259,21 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         long session = epoch(id);
         var stats = core.getStatManager().getStats(id).orElse(null);
         if (stats == null || !core.getStatManager().isSnapshotForSession(id,session,stats)) return Optional.empty();
-        return WeaponTooltip.profile(equipment,id,data.generation(),session,active.get(id));
+        if (session <= 0 || !player.isOnline() || player.isDead() || data.generation() <= 0
+                || !core.isEnabled() || core.getDatabaseManager().requiresReconciliation()
+                || core.getCharacterManager().generation(id) != data.generation()) return Optional.empty();
+        return Optional.of(stats);
+    }
+
+    public List<String> profileSet(Player player, CharacterData data) {
+        return profileStats(player, data).map(stats ->
+                com.ashenrealms.rpg.gui.ProfileSet.lines(data, equipment, stats)).orElse(List.of());
+    }
+
+    public Optional<EquipmentLabel> profileWeapon(Player player, CharacterData data) {
+        if (profileStats(player,data).isEmpty()) return Optional.empty();
+        UUID id = player.getUniqueId();
+        return WeaponTooltip.profile(equipment,id,data.generation(),epoch(id),active.get(id));
     }
 
     // Reserving a position never grants a cast. Only a live proof grants basicReady.
@@ -440,6 +456,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     }
 
     public void joined(Player p, long life, long session) {
+        queueVisual(p);
         UUID id = p.getUniqueId();
         if (epoch(id) != session || Bukkit.getPlayer(id) != p) return;
         active.remove(id);
@@ -1185,6 +1202,151 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     }
 
 
+    // Only the local Regalia trial owns this namespace. No equipment or stat decisions
+    // depend on it. A shared real stack must also be visible to a declining viewer.
+    private final Set<Player> visualQueue=Collections.newSetFromMap(new IdentityHashMap<>());
+
+    private boolean regaliaEnabled() {
+        return core.getAppearance()!=null && core.getAppearance().regaliaUrl()!=null;
+    }
+
+    static String wardrobe(EquipmentSlot slot,String template,com.ashenrealms.rpg.race.Race race,
+                           com.ashenrealms.rpg.classes.PlayerClass role,Tier tier) {
+        if (slot==null || !slot.isArmor() || role==null || race==null || tier==null ||
+                !("armor_ashen_"+slot.name().toLowerCase(Locale.ROOT)).equals(template)) return null;
+        return "sentinel/"+race.getId()+"_"+role.getId()+"_t"+tier.getValue();
+    }
+
+    static String verifiedLayer(EquipmentSlot slot, com.ashenrealms.rpg.character.IdentitySnapshot snapshot,
+                                ItemInstance item,WeaponCustody live) {
+        if (snapshot==null || snapshot.gender()==null || item==null || live==null || !slot.isArmor()
+                || !snapshot.id().equals(live.owner()) || item.generation()!=snapshot.generation()
+                || live.slot()!=DeathDurability.Armor.index(slot)
+                || !live.matchesEquipment(item,snapshot.epoch(),1)) return null;
+        return wardrobe(slot,item.templateId(),snapshot.race(),snapshot.playerClass(),item.tier());
+    }
+
+    public void identityChanged(Player p) { queueVisual(p); }
+
+    private void queueVisual(Player p) {
+        if (!regaliaEnabled() || !core.isEnabled() || !visualQueue.add(p)) return;
+        Bukkit.getScheduler().runTask(core,()->{
+            visualQueue.remove(p);
+            if (Bukkit.getPlayer(p.getUniqueId())==p && p.isOnline() && !p.isDead())
+                renderArmor(p,regaliaEnabled());
+        });
+    }
+
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void tracking(io.papermc.paper.event.player.PlayerTrackEntityEvent event) {
+        if (event.getEntity() instanceof Player wearer) queueVisual(wearer);
+    }
+
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void gearChanged(io.papermc.paper.event.entity.EntityEquipmentChangedEvent event) {
+        if (event.getEntity() instanceof Player wearer && regaliaEnabled()
+                && event.getEquipmentChanges().keySet().stream().anyMatch(RegaliaViews::armor))
+            queueVisual(wearer);
+    }
+
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void viewerAdded(PlayerJoinEvent event) {
+        // A saved stack may have outlived an interrupted session, or the local pack
+        // may have been removed. Only retire our own layer on tagged Sentinel armor.
+        var p=event.getPlayer();
+        for (int i=0;i<p.getInventory().getSize();i++) {
+            var stack=p.getInventory().getItem(i);
+            if (hasLayer(stack)) changeLayer(stack,null);
+        }
+        queueVisual(p);
+    }
+
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void viewerPack(PlayerResourcePackStatusEvent event) {
+        if (!regaliaEnabled() || !RoyalUi.REGALIA_PACK.equals(event.getID())) return;
+        var viewer=event.getPlayer();
+        queueVisual(viewer);
+        for (var wearer:viewer.getWorld().getPlayers()) {
+            if (wearer!=viewer && wearer.getTrackedBy().contains(viewer)) queueVisual(wearer);
+        }
+    }
+
+    @EventHandler(priority=EventPriority.LOWEST)
+    public void viewerGone(PlayerQuitEvent event) {
+        if (regaliaEnabled()) {
+            renderArmor(event.getPlayer(),false);
+        }
+    }
+
+    public void retireVisuals() {
+        if (regaliaEnabled()) for (var player:Bukkit.getOnlinePlayers()) renderArmor(player,false);
+    }
+
+    private void renderArmor(Player p,boolean enabled) {
+        UUID id=p.getUniqueId();
+        var snapshot=enabled ? core.getIdentity().current(p) : null;
+        boolean ownPack=RoyalUi.regalia(p);
+        var views=new RegaliaViews();
+        boolean verified=snapshot!=null && snapshot.gender()!=null && !pending.containsKey(id)
+                && !uncertain.contains(id) && !writing.containsKey(id)
+                && !core.getDatabaseManager().requiresReconciliation()
+                && !core.getResourceManager().isCustodyPending(id);
+        for (EquipmentSlot slot:EquipmentSlot.values()) {
+            if (!slot.isArmor()) continue;
+            int index=DeathDurability.Armor.index(slot);
+            var stack=p.getInventory().getItem(index);
+            if (stack==null || !stack.getType().name().equals("IRON_"+slot.name())) continue;
+            try {
+                String key=null;
+                if (verified) {
+                    var item=equipment.getLoadout(id).get(slot).orElse(null);
+                    if (item!=null && item.generation()==snapshot.generation()) {
+                        var live=PaperAssetResolver.readEquipment(p,index,snapshot.epoch(),core.getItemRegistry());
+                        key=verifiedLayer(slot,snapshot,item,live);
+                    }
+                }
+                changeLayer(stack,RegaliaViews.layer(enabled,ownPack,key,null));
+                views.add(slot,stack,key);
+            } catch (RuntimeException unavailable) {
+                if (hasLayer(stack)) changeLayer(stack,null);
+                core.getLogger().warning("Regalia deferred "+slot+" "+unavailable.getClass().getSimpleName());
+            }
+        }
+        if (!views.isEmpty()) views.publish(p,enabled,core.getLogger());
+    }
+
+    // A cosmetic component update can itself emit a slot change. Never skip a real move,
+    // PDC revision, amount change, durability mutation or non-visual component change.
+    private static boolean layerOnly(ItemStack before,ItemStack after) {
+        if (before==null || after==null || before.getType()!=after.getType()
+                || before.getAmount()!=after.getAmount() || (!hasLayer(before) && !hasLayer(after))) return false;
+        var a=before.clone();
+        var b=after.clone();
+        changeLayer(a,null);
+        changeLayer(b,null);
+        return a.equals(b);
+    }
+
+    private static boolean hasLayer(ItemStack stack) {
+        if (stack==null || stack.getType().isAir()) return false;
+        if (!PaperAssetResolver.isSentinelArmor(stack)) return false;
+        var value=stack.getData(DataComponentTypes.EQUIPPABLE);
+        return value!=null && value.assetId()!=null && value.assetId().namespace().equals("ashen")
+                && value.assetId().value().startsWith("sentinel/");
+    }
+
+    private static void changeLayer(ItemStack stack,String layer) {
+        if (!PaperAssetResolver.isSentinelArmor(stack)) return;
+        var component=stack.getData(DataComponentTypes.EQUIPPABLE);
+        if (component==null || component.assetId()==null) return;
+        var old=component.assetId();
+        boolean ours=old.namespace().equals("ashen") && old.value().startsWith("sentinel/");
+        if (!ours && !old.asString().equals("minecraft:iron")) return;
+        var target=layer==null ? net.kyori.adventure.key.Key.key("minecraft:iron")
+                : net.kyori.adventure.key.Key.key("ashen",layer);
+        if (!old.equals(target)) stack.setData(DataComponentTypes.EQUIPPABLE,component.toBuilder().assetId(target).build());
+    }
+
     @EventHandler public void broken(PlayerItemBreakEvent e) {
         var b = bound(e.getPlayer());
         if (b != null && PaperAssetResolver.isId(e.getBrokenItem(), b.id())) revoke(e.getPlayer(), "broken");
@@ -1193,6 +1355,20 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     @EventHandler(priority=EventPriority.MONITOR)
     public void changed(PlayerInventorySlotChangeEvent e) {
         var p = e.getPlayer();
+        if (regaliaEnabled()) {
+            if (e.getSlot()>=36 && e.getSlot()<40) {
+                if (layerOnly(e.getOldItemStack(),e.getNewItemStack())) return;
+                queueVisual(p);
+            }
+            else if (e.getSlot()>=0 && e.getSlot()<36 && hasLayer(e.getNewItemStack())) {
+                int index=e.getSlot();
+                Bukkit.getScheduler().runTask(core,()->{
+                    if (!p.isOnline() || Bukkit.getPlayer(p.getUniqueId())!=p) return;
+                    var moved=p.getInventory().getItem(index);
+                    if (hasLayer(moved)) changeLayer(moved,null);
+                });
+            }
+        }
         if ((e.getSlot()>=36 && e.getSlot()<40
                 || e.getSlot()==DeathDurability.Armor.index(EquipmentSlot.RING)
                 || e.getSlot()==DeathDurability.Armor.index(EquipmentSlot.AMULET)) && !p.isDead()

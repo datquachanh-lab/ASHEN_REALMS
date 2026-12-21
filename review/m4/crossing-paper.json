@@ -1,0 +1,53 @@
+{
+  "scope": "Paper physical Nether portal, one native host and one Vanilla Husk per floor per boot. Placed inside portal, no pathfinding, clients or combat.",
+  "tables_unchanged": 16,
+  "distinct_entities": 28,
+  "runs": [
+    [
+      "\u001b[31;1m[13:21:17 ERROR]: Failed to request yggdrasil public key",
+      "[13:21:28 INFO]: [CrossingProbe] crossing-sample floor_01_valthera valthera_ash_boar native=f268bd6e-7d15-4594-b4ba-3e5c70656b8a vanilla=a0c77b41-896a-42f6-9db3-9408e0781912 nether=world_nexus_nether",
+      "[13:21:28 INFO]: [CrossingProbe] crossing-sample floor_02_sylvaris sylvaris_amber_beetle native=c1e2fb0f-e485-4889-9af6-d6cb124dfc91 vanilla=ed8bb46a-9f77-48c8-bcbe-083f32612267 nether=world_nexus_nether",
+      "[13:21:28 INFO]: [CrossingProbe] crossing-sample floor_03_khaz_drumm khazdrumm_basalt_crab native=2125044a-00d6-438c-8994-8d4e78534416 vanilla=45a91e1c-d1ef-4c26-84bd-4a8b03ddbc18 nether=world_nexus_nether",
+      "[13:21:28 INFO]: [CrossingProbe] crossing-sample floor_04_drakgor drakgor_bone_vulture native=3d96bf29-a457-48a1-ab49-5da91a134277 vanilla=26b6a665-da82-4da1-a828-c5e270724e12 nether=world_nexus_nether",
+      "[13:21:28 INFO]: [CrossingProbe] crossing-sample floor_05_noctharis noctharis_bell_acolyte native=7950346c-52c0-4884-b65c-753c8421c26e vanilla=96e37e65-735d-466d-8852-103d15ef283d nether=world_nexus_nether",
+      "[13:21:28 INFO]: [CrossingProbe] crossing-sample floor_06_draconis draconis_ash_cobra native=da292ef3-b68c-4f79-ae67-c305f17b88c1 vanilla=d8c28bb8-a7af-4202-a2b0-a8403c001b84 nether=world_nexus_nether",
+      "[13:21:28 INFO]: [CrossingProbe] crossing-sample floor_07_aetherion aetherion_astral_stag native=38c79a6e-806d-45ce-a6e0-0512d16f471f vanilla=d4ef6af5-0970-4b1a-9fce-3ca91188ccbf nether=world_nexus_nether",
+      "[13:21:29 INFO]: [CrossingProbe] crossing-verified warm=false contacts=14 denied=7 passed=7",
+      "[13:21:29 INFO]: [CrossingProbe] crossing-finished"
+    ],
+    [
+      "\u001b[31;1m[13:21:37 ERROR]: Failed to request yggdrasil public key",
+      "[13:21:48 INFO]: [CrossingProbe] crossing-sample floor_01_valthera valthera_ash_boar native=9a4e164b-3da5-4cbf-856a-bb98aa3d9e1a vanilla=5e58f8ec-6abd-4da3-87d1-7368246b98b7 nether=world_nexus_nether",
+      "[13:21:48 INFO]: [CrossingProbe] crossing-sample floor_02_sylvaris sylvaris_amber_beetle native=74e3b658-0ffe-4a0e-bcc0-faf1f2910ea7 vanilla=1536a2e7-85c8-4a1f-8429-30de5aa3469d nether=world_nexus_nether",
+      "[13:21:48 INFO]: [CrossingProbe] crossing-sample floor_03_khaz_drumm khazdrumm_basalt_crab native=bbccd223-2274-4a85-8708-8cc587f11829 vanilla=e658cd8f-6bbc-4f61-bd2a-0131b0ac6894 nether=world_nexus_nether",
+      "[13:21:48 INFO]: [CrossingProbe] crossing-sample floor_04_drakgor drakgor_bone_vulture native=6b94328a-c714-4536-afc0-d79726306027 vanilla=f78bf766-5d33-4989-a43a-a4b99e19d99d nether=world_nexus_nether",
+      "[13:21:48 INFO]: [CrossingProbe] crossing-sample floor_05_noctharis noctharis_bell_acolyte native=32d0a1d8-9b29-47b4-bf25-1b3c5b68db7d vanilla=0b3649b2-2b1c-4a4f-8e37-e299f3ce9f15 nether=world_nexus_nether",
+      "[13:21:48 INFO]: [CrossingProbe] crossing-sample floor_06_draconis draconis_ash_cobra native=f555d7f6-e080-4536-a14b-265f07f8452c vanilla=9e299a45-fc78-4a48-8521-33f71996abc4 nether=world_nexus_nether",
+      "[13:21:48 INFO]: [CrossingProbe] crossing-sample floor_07_aetherion aetherion_astral_stag native=c84cec58-6c56-448b-ad5a-6e9e995e0314 vanilla=edbaf56b-5f64-4454-a99d-0adf350ed526 nether=world_nexus_nether",
+      "[13:21:49 INFO]: [CrossingProbe] crossing-verified warm=true contacts=14 denied=7 passed=7",
+      "[13:21:49 INFO]: [CrossingProbe] crossing-finished"
+    ]
+  ],
+  "hashes": {
+    "review/m4/boundary-paper.json": "197962ed759cf94e8d376ebb6f0130d704bcb20837afe489cb41b5e1cbd33bd3",
+    ".runtime_sandbox/m4_boundary/target/AshenRPG.jar": "bdb94a1bb5fc3062907df47245addc220163d5b1025910179fca667e27b718da",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/CrossingProbe.jar": "ff40b0a3663a156c8b4032ada68fa8b3e6c1a47eafa5a747a357cbbb23aaad43",
+    "review/m4/probe/CrossingProbe.java": "3ce5b927f5a672fe4a3fd7c07e03e33cb8afc14d688866edaa4f98437728affb",
+    ".runtime_sandbox/m4_boundary/crossing/server/server.properties": "5bc233e6d15b5521d4d1ecafabca309d0222be058e4b599098cc97964fba0711",
+    ".runtime_sandbox/m4_boundary/crossing/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/ValtheraVisuals.jar": "1171ceb6933b167d99298a0bf86d959114d4fef9e1b3437e4cf4ba678c99e912",
+    ".runtime_sandbox/m4_boundary/gate-input/fixture.db": "602f3ed2149d5a98924105318a0b13bb16cc588d3e3d3b155ffcfb62f8e5e4b2",
+    ".runtime_sandbox/m4_boundary/crossing/after-first.db": "602f3ed2149d5a98924105318a0b13bb16cc588d3e3d3b155ffcfb62f8e5e4b2",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/AshenRPG/ashen_realms.db": "602f3ed2149d5a98924105318a0b13bb16cc588d3e3d3b155ffcfb62f8e5e4b2",
+    ".runtime_sandbox/m4_boundary/crossing/paper.log": "b577ee31bf77afd25cff92fcef8d77efc7bb0f8ed3edd04e2ec14803c0c6205a",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/BetterModel/models/valthera_ash_boar.bbmodel": "bff10888683ac9368e4ac307458cd7ec8b83276fd0ed3a639b4a260b93b2b12d",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/BetterModel/models/sylvaris_amber_beetle.bbmodel": "75461ff2b9d256e2feb72e679982169b17ad0d9fa648f534e32f98dd1f69fefe",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/BetterModel/models/khazdrumm_basalt_crab.bbmodel": "74e65d9fd482eeaa58eae9ba53704570e48c2385b223745c7f938b86ae8b5bac",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/BetterModel/models/drakgor_bone_vulture.bbmodel": "80b5942e0767784b1c17224e22cac4c996ba2e90d2dba2565b21d5e65d380d27",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/BetterModel/models/noctharis_bell_acolyte.bbmodel": "8ffc239423a99c027af8aa83029664f6ec5c6d87b0774b2c07f4aee64edafec3",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/BetterModel/models/draconis_ash_cobra.bbmodel": "834366bdaa7b1c6c94bbc4a28eb2abc046a45196ee9d291c5ff8441cac62af45",
+    ".runtime_sandbox/m4_boundary/crossing/server/plugins/BetterModel/models/aetherion_astral_stag.bbmodel": "b6c6923b6c88e2f71c712776691573039bff5ae061d186d45c3472b0d63f1359",
+    ".runtime_sandbox/m4_boundary/crossing/restart.log": "dfd46067c6a5694c08e23506e8957fbb550133d5fa9388f7fbb11e279abf61fe"
+  }
+}

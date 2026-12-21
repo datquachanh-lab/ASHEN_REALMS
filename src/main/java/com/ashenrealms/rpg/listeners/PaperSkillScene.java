@@ -4,6 +4,7 @@ import com.ashenrealms.rpg.combat.*;
 import com.ashenrealms.rpg.skills.*;
 import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.stats.StatType;
+import com.ashenrealms.rpg.world.valthera.ValtheraHealth;
 import org.bukkit.*;
 import com.ashenrealms.rpg.skills.SkillPorts.Effect;
 import org.bukkit.attribute.Attribute;
@@ -56,6 +57,34 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
     }
 
     NonPlayerTarget trackedMob(UUID id) { return mobs.get(id); }
+    static boolean chestRay(BoundingBox box,float yaw,Vector eye,Vector facing,double range) {
+        if (!(range>0) || box.contains(eye) || facing.lengthSquared()<1e-9) return false;
+        var ray=box.rayTrace(eye,facing,range);
+        if (ray==null) return false;
+        Vector contact=ray.getHitPosition();
+        double height=(contact.getY()-box.getMinY())/box.getHeight();
+        if (height<.48 || height>.80) return false;
+        double x=contact.getX()-box.getCenterX(),z=contact.getZ()-box.getCenterZ();
+        double angle=Math.toRadians(yaw),dx=-Math.sin(angle),dz=Math.cos(angle);
+        double width=Math.min(box.getWidthX(),box.getWidthZ());
+        return dx*x+dz*z>=.18*width && Math.abs(dx*z-dz*x)<=.33*width;
+    }
+    @Override public boolean frontContact(Cast c,NonPlayerTarget target) {
+        if (!target.equals(trackedMob(target.id())) || !(entity(target.id()) instanceof Husk body)) return false;
+        Vector offset=snapshot(c).eye().clone().subtract(body.getLocation().toVector()).setY(0);
+        double yaw=Math.toRadians(body.getBodyYaw());
+        return -offset.getX()*Math.sin(yaw)+offset.getZ()*Math.cos(yaw)>=0;
+    }
+    @Override public boolean chestContact(Cast c,NonPlayerTarget target) {
+        if (!target.equals(trackedMob(target.id())) || !(entity(target.id()) instanceof Husk body)) return false;
+        Aim a=snapshot(c);
+        double reach=c.skill().range();
+        var box=body.getBoundingBox();
+        if (!chestRay(box,body.getBodyYaw(),a.eye,a.facing,reach)) return false;
+        double distance=box.rayTrace(a.eye,a.facing,reach).getHitPosition().distance(a.eye);
+        return body.getWorld().rayTraceBlocks(a.eye.toLocation(body.getWorld()),a.facing,distance,
+                FluidCollisionMode.NEVER,true)==null;
+    }
     private record LostTarget(UUID player,UUID world,CombatClock.Deadline until) {}
     private final Map<UUID,LostTarget> distractedBosses=new HashMap<>();
     private void restoreTarget(UUID id,LostTarget prior) {
@@ -66,6 +95,23 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
     private final Map<Life,Vector> destinations=new HashMap<>();
     private final NamespacedKey poise,res;
     private final Map<UUID,Double> observedHp=new HashMap<>();
+    private final Map<UUID,ValtheraHealth> scales=new HashMap<>();
+    void bindHost(LivingEntity body,int maxHp) {
+        UUID id=body.getUniqueId();
+        var scale=new ValtheraHealth(maxHp,attribute(body,Attribute.MAX_HEALTH));
+        if (!body.isValid() || body.isDead() || body.getHealth()!=scale.display(maxHp)
+                || mobs.containsKey(id) || scales.putIfAbsent(id,scale)!=null)
+            throw new IllegalStateException("Invalid Valthera spawn "+id);
+        try {
+            if (!(target(id) instanceof NonPlayerTarget)) throw new IllegalStateException("Missing host "+id);
+        } catch(RuntimeException ex) { retireMob(id); throw ex; }
+    }
+    double hostDisplay(NonPlayerTarget target) {
+        var scale=Objects.requireNonNull(scales.get(target.id()));
+        var pool=registry.snapshot(target).orElseThrow();
+        if (pool.maxHp()!=scale.logicalMax()) throw new IllegalStateException("Host scale mismatch");
+        return scale.display(pool.hp());
+    }
     private long generation;
     void publishing(UUID id,double hp) { observedHp.put(id,hp); }
     PaperSkillScene(PaperCombat combat,Map<UUID,Life> lives) {
@@ -88,7 +134,8 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
         if (old!=null && old.worldId().equals(world)) {
             double hp=living.getHealth();
             if(!Objects.equals(observedHp.get(id),hp)) {
-                MobEntityHealth.observed(registry,old,hp);
+                var scale=scales.get(id);
+                MobEntityHealth.observed(registry,old,scale==null ? hp : scale.logical(hp));
                 observedHp.put(id,hp);
             }
             return old;
@@ -101,21 +148,26 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
         double hp=living.getHealth();
         if(hp<=0)return null;
         double maxPoise=data.getOrDefault(poise,PersistentDataType.DOUBLE,attribute(living,Attribute.MAX_HEALTH));
-        double max=Math.max(hp,attribute(living,Attribute.MAX_HEALTH));
+        var scale=scales.get(id);
+        double max=scale==null ? Math.max(hp,attribute(living,Attribute.MAX_HEALTH)) : scale.logicalMax();
         registry.spawn(mob,max,maxPoise>0 && Double.isFinite(maxPoise)?maxPoise:hp,attribute(living,Attribute.ARMOR),
                 Math.max(0,data.getOrDefault(res,PersistentDataType.DOUBLE,0.)));
-        MobEntityHealth.observed(registry,mob,hp);observedHp.put(id,hp);
+        MobEntityHealth.observed(registry,mob,scale==null ? hp : scale.logical(hp));observedHp.put(id,hp);
         mobs.put(id,mob);return mob;
     }
     private static double attribute(LivingEntity e,Attribute type) {
         var a=e.getAttribute(type);return a==null?0:a.getValue();
     }
-    void retireMob(UUID id) { summons.retire(mobs.get(id)); distractedBosses.remove(id);observedHp.remove(id);var mob=mobs.remove(id);if(mob!=null) registry.despawn(mob); }
+    void retireMob(UUID id) { summons.retire(mobs.get(id)); distractedBosses.remove(id);scales.remove(id);observedHp.remove(id);var mob=mobs.remove(id);if(mob!=null) registry.despawn(mob); }
+    @Override public boolean ascended(){
+        var skills=combat.skills;
+        return skills!=null && skills.ascended();
+    }
     public Target playerView(PlayerTarget t) {
         Player p=Bukkit.getPlayer(t.id());var data=combat.data(p);var resources=combat.plugin.getResourceManager();
         double max=resources.getMax(t.id(),ResourceType.HP);
         return new Target(t.id(),TargetKind.PLAYER,data!=null && data.hasRace()?data.getRace().getId():"",
-                combat.stat(t.id(),StatType.DEF),combat.stat(t.id(),StatType.RES),max,max>0?resources.getCurrent(t.id(),ResourceType.HP)/max:0,0);
+                combat.incomingDefense(t.id()),combat.stat(t.id(),StatType.RES),max,max>0?resources.getCurrent(t.id(),ResourceType.HP)/max:0,0);
     }
     void capture(Cast c) { snapshot(c); }
     private Aim snapshot(Cast c) {
@@ -171,7 +223,8 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
         boolean los=length<.001 || e.getWorld().rayTraceBlocks(origin.toLocation(e.getWorld()),ray.normalize(),length,
                 FluidCollisionMode.NEVER,true)==null;
         boolean npc=e.hasMetadata("NPC") || e instanceof ArmorStand || e.getUniqueId().equals(caster.getUniqueId());
-        boolean safe=combat.safe(caster) || e.getScoreboardTags().contains("ashen.safe");
+        boolean safe=combat.safe(caster) || e.getScoreboardTags().contains("ashen.safe")
+                || combat.skills!=null && combat.skills.arenaDenied(caster,e);
         boolean duel=false,pvp=false,team=false;
         if (e instanceof Player player) {
             var policy=combat.policy(player,caster);safe|=policy.rejected();
@@ -214,8 +267,36 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
         return x==null || y==null || x.getWorld()!=y.getWorld()?Double.POSITIVE_INFINITY:x.getLocation().distance(y.getLocation());
     }
     public double roll() { return ThreadLocalRandom.current().nextDouble(); }
-    public boolean partyAvailable(Life owner) { return false; }
-    public List<Target> partyMembers(Life owner) { return List.of(); }
+    public boolean partyAvailable(Life owner) { return !partyMembers(owner).isEmpty(); }
+    @Override public UUID encounter(Life owner,UUID target){
+        var roster=combat.skills==null?null:combat.skills.guardianParty(owner);
+        if(roster!=null)return roster.encounter(Bukkit.getPlayer(target));
+        return combat.skills==null?null:combat.skills.party.supportLink(owner,Bukkit.getPlayer(target));
+    }
+    public List<Target> partyMembers(Life owner) {
+        var roster=combat.skills==null?null:combat.skills.guardianParty(owner);
+        if(combat.skills==null)return List.of();
+        var caster=Bukkit.getPlayer(owner.id());
+        if(caster==null)return List.of();
+        List<Target> allies=new ArrayList<>();
+        List<Life> members=roster==null?combat.skills.party.fieldAllies(owner)
+                :roster.present().stream().map(m->m.life()).toList();
+        for(var m:members){
+            if(m.id().equals(owner.id()))continue;
+            var ally=Bukkit.getPlayer(m.id());
+            if(ally==null || ally.getWorld()!=caster.getWorld() || !(target(m.id()) instanceof PlayerTarget t)
+                    || !m.session().equals(t.session()))continue;
+            var v=playerView(t);
+            allies.add(new Target(v.id(),v.kind(),v.race(),v.defense(),v.resistance(),v.maxHp(),v.hpFraction(),
+                    caster.getLocation().distance(ally.getLocation())));
+        }
+        return List.copyOf(allies);
+    }
+    @Override public void supported(Cast c,UUID target,double gain){
+        var roster=combat.skills==null?null:combat.skills.guardianParty(c.life());
+        if(roster!=null)roster.support(c,target,gain);
+        else if(combat.skills!=null)combat.skills.huntSupport(c,target,gain);
+    }
     public boolean insideZone(Cast c,UUID id,int pulse) {
         Entity e=entity(id);return e!=null && e.getWorld().getUID().equals(c.life().world())
                 && nearest(e.getBoundingBox(),snapshot(c).center).distanceSquared(snapshot(c).center)<=Math.pow(c.skill().radius(),2);

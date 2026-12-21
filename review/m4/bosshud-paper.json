@@ -1,0 +1,83 @@
+{
+  "scope": "Paper Guardian services, five synthetic characters. Simulated losses and support. Two unattached Bukkit boss bars. No live damage events or clients.",
+  "hp": 297950,
+  "threshold": 2980,
+  "inputs": 606,
+  "suites": 226,
+  "tables": 16,
+  "focused": 460,
+  "regression": 1790,
+  "models": 161,
+  "rejected": 181286,
+  "prior_receipts": 2296,
+  "added": 3,
+  "results": [
+    {
+      "id": "bcfca660-23be-4c9a-bf35-22d00af0f774",
+      "role": "killer",
+      "encounter": "ffee0c97-8133-389c-8da9-19b72908c064",
+      "gold": 3810,
+      "materials": {
+        "mat_floor_13": 28,
+        "mat_floor_14": 10,
+        "stone_t6": 12
+      }
+    },
+    {
+      "id": "995cda5b-526b-4d98-a486-d43edf17d000",
+      "role": "damage",
+      "encounter": "ffee0c97-8133-389c-8da9-19b72908c064",
+      "gold": 4725,
+      "materials": {
+        "mat_floor_13": 25,
+        "mat_floor_14": 14,
+        "stone_t6": 12
+      }
+    },
+    {
+      "id": "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+      "role": "support",
+      "encounter": "ffee0c97-8133-389c-8da9-19b72908c064",
+      "gold": 4969,
+      "materials": {
+        "mat_floor_13": 22,
+        "mat_floor_14": 13,
+        "stone_t6": 8
+      }
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[14:16:27 ERROR]: Failed to request yggdrasil public key",
+    "[14:16:39 INFO]: [BosshudProbe] bosshud-models=161 denied=181286",
+    "[14:16:40 INFO]: [BosshudProbe] bosshud-health=297950 threshold=2980 warm=false",
+    "[14:16:40 INFO]: [BosshudProbe] bosshud-bars=2 pending=0 earned=1 needed=1 closed=true",
+    "[14:16:40 INFO]: [BosshudProbe] bosshud-award=bcfca660-23be-4c9a-bf35-22d00af0f774 encounter=ffee0c97-8133-389c-8da9-19b72908c064 receipt=297028af-b1be-3522-8048-62673c45a060",
+    "[14:16:40 INFO]: [BosshudProbe] bosshud-award=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e encounter=ffee0c97-8133-389c-8da9-19b72908c064 receipt=9f33a44e-1334-3dda-81a0-6e6af65fccdc",
+    "[14:16:40 INFO]: [BosshudProbe] bosshud-award=995cda5b-526b-4d98-a486-d43edf17d000 encounter=ffee0c97-8133-389c-8da9-19b72908c064 receipt=5cf64c83-4092-38f0-8be4-61e23f741168",
+    "[14:16:40 INFO]: [BosshudProbe] bosshud-verified",
+    "[14:16:40 INFO]: [BosshudProbe] bosshud-finished",
+    "\u001b[31;1m[14:16:51 ERROR]: Failed to request yggdrasil public key",
+    "[14:17:03 INFO]: [BosshudProbe] bosshud-models=161 denied=181286",
+    "[14:17:03 INFO]: [BosshudProbe] bosshud-health=297950 threshold=2980 warm=true",
+    "[14:17:03 INFO]: [BosshudProbe] bosshud-bars=2 pending=0 earned=1 needed=1 closed=true",
+    "[14:17:03 INFO]: [BosshudProbe] bosshud-award=bcfca660-23be-4c9a-bf35-22d00af0f774 encounter=ffee0c97-8133-389c-8da9-19b72908c064 receipt=297028af-b1be-3522-8048-62673c45a060",
+    "[14:17:03 INFO]: [BosshudProbe] bosshud-award=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e encounter=ffee0c97-8133-389c-8da9-19b72908c064 receipt=9f33a44e-1334-3dda-81a0-6e6af65fccdc",
+    "[14:17:03 INFO]: [BosshudProbe] bosshud-award=995cda5b-526b-4d98-a486-d43edf17d000 encounter=ffee0c97-8133-389c-8da9-19b72908c064 receipt=5cf64c83-4092-38f0-8be4-61e23f741168",
+    "[14:17:03 INFO]: [BosshudProbe] bosshud-verified",
+    "[14:17:03 INFO]: [BosshudProbe] bosshud-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_boss_hud/play/server/plugins/AshenRPG/ashen_realms.db": "443bc3bb07cda4ebcb4143283af2309103b7ac3794e0bc5d498203b03c343c55",
+    ".runtime_sandbox/m4_boss_hud/target/AshenRPG.jar": "c2d9e94480e04dde5a2be16a31b73872cf9cf084765f3ff3c211835914d328e0",
+    ".runtime_sandbox/m4_boss_hud/play/after-first.db": "443bc3bb07cda4ebcb4143283af2309103b7ac3794e0bc5d498203b03c343c55",
+    ".runtime_sandbox/m4_boss_hud/play/restart.log": "048454bafe45f4fec82c1e7e8fe7e1f81fcbbd0b4ebbbe7638e24c6285ed5083",
+    ".runtime_sandbox/m4_boss_hud/play/paper.log": "99a32f2b2b0c943d5cc348a2508438d0de5b3cde5755775052dfb263b628f49d",
+    ".runtime_sandbox/m4_boss_hud/play/server/plugins/AshenRPG/config.yml": "bda0ba9f21b1392ae3f5d5c69b982e94ace629f7dafcb523b57f984645b1f750",
+    ".runtime_sandbox/m4_boss_hud/play/server/plugins/BosshudProbe.jar": "7332af9d8e1bb4f37d8c416e09ef16e79b68176351dbc075f820dc8ce8960cf7",
+    "review/m4/probe/BosshudProbe.java": "6835d79228539b5977db81b9e41b57e4d2787b290686cbda333aca136154b34e",
+    ".runtime_sandbox/m4_boss_hud/focused.log": "47680759825276a28982eef9a03edc4b950cc5ae16495459e3d8650afd8d2916",
+    ".runtime_sandbox/m4_boss_hud/regression.log": "51a5bd5fc9a1fde2d291db62f27c3635788bf0ee2172c73bf91c08003e4b1920",
+    "src/main/resources/config/mob_models.sha256": "ec13611d808c219e2ea4f26aa3fff3a57a1a4360658e4afdd511121da90730a3"
+  }
+}

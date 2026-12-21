@@ -1,0 +1,89 @@
+{
+  "scope": "Paper services, seven synthetic owners. Simulated kills, trial membership and confirmation. No client.",
+  "focused": 277,
+  "regression": 1705,
+  "prior_receipts": 2296,
+  "added": 112,
+  "results": [
+    {
+      "id": "bcfca660-23be-4c9a-bf35-22d00af0f774",
+      "faction": "DAWN_COVENANT",
+      "material": "mat_floor_01",
+      "quantity": 4,
+      "hunt_gold": 8873,
+      "points": 40
+    },
+    {
+      "id": "995cda5b-526b-4d98-a486-d43edf17d000",
+      "faction": "VERDANT_CIRCLE",
+      "material": "mat_floor_03",
+      "quantity": 4,
+      "hunt_gold": 9700,
+      "points": 40
+    },
+    {
+      "id": "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+      "faction": "ASHEN_CHOIR",
+      "material": "mat_floor_05",
+      "quantity": 4,
+      "hunt_gold": 9825,
+      "points": 40
+    },
+    {
+      "id": "bee3c2bb-abf5-45dc-885a-42dd2b916702",
+      "faction": "ARCANE_CONCLAVE",
+      "material": "mat_floor_07",
+      "quantity": 4,
+      "hunt_gold": 10388,
+      "points": 40
+    },
+    {
+      "id": "1715d752-8aa8-40ce-9ea8-4043f753928a",
+      "faction": "DRAGON_THRONE",
+      "material": "mat_floor_09",
+      "quantity": 4,
+      "hunt_gold": 9775,
+      "points": 40
+    },
+    {
+      "id": "caaa7e1a-ce34-4500-b4b4-68e509290fa5",
+      "faction": "VEILED_ORDER",
+      "material": "mat_floor_11",
+      "quantity": 4,
+      "hunt_gold": 9727,
+      "points": 40
+    },
+    {
+      "id": "886d3858-bf91-407c-81c5-8d5efc5be7a7",
+      "faction": "DAWN_COVENANT",
+      "material": "mat_floor_13",
+      "quantity": 4,
+      "hunt_gold": 10173,
+      "points": 40
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[08:15:09 ERROR]: Failed to request yggdrasil public key",
+    "\u001b[m\u001b[33;1m[08:15:09 WARN]: Missing data pack file/survey",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-award=bcfca660-23be-4c9a-bf35-22d00af0f774 faction=DAWN_COVENANT material=mat_floor_01 before=102 points=40 daily=5 guardian=1",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-award=995cda5b-526b-4d98-a486-d43edf17d000 faction=VERDANT_CIRCLE material=mat_floor_03 before=62 points=40 daily=5 guardian=1",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-award=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e faction=ASHEN_CHOIR material=mat_floor_05 before=48 points=40 daily=5 guardian=1",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-award=bee3c2bb-abf5-45dc-885a-42dd2b916702 faction=ARCANE_CONCLAVE material=mat_floor_07 before=72 points=40 daily=5 guardian=1",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-award=1715d752-8aa8-40ce-9ea8-4043f753928a faction=DRAGON_THRONE material=mat_floor_09 before=70 points=40 daily=5 guardian=1",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-award=caaa7e1a-ce34-4500-b4b4-68e509290fa5 faction=VEILED_ORDER material=mat_floor_11 before=79 points=40 daily=5 guardian=1",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-award=886d3858-bf91-407c-81c5-8d5efc5be7a7 faction=DAWN_COVENANT material=mat_floor_13 before=91 points=40 daily=5 guardian=1",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-verified",
+    "[08:15:22 INFO]: [PrestigeProbe] prestige-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_prestige/play/server/plugins/AshenRPG/ashen_realms.db": "e9b705cce65b1681f63ffe7ac725aa03d04aaaec6616810c28870754c213d7c7",
+    ".runtime_sandbox/m4_prestige/target/AshenRPG.jar": "bad926d359024593d47954ef342f8fff946459c179d723843e3a6d0da20d8895",
+    ".runtime_sandbox/m4_prestige/play/paper.log": "67f7be9505624cec7f4e0430f8868b7cc2a970957b8618754a0362b6a8667d06",
+    ".runtime_sandbox/m4_prestige/play/server/plugins/AshenRPG/config.yml": "1617e84624bd21245fe4cd935e3998cf57792f8ad06eaf54b10d7166362f3361",
+    ".runtime_sandbox/m4_prestige/play/server/plugins/PrestigeProbe.jar": "b696686411d328fd7a7ed6a1f1fd4748a357d60f071773f825fb25e481f2f064",
+    "review/m4/probe/PrestigeProbe.java": "2691f1e898063492e46efe256abe44c86b1b3a8cf36effc703362987e8aee109",
+    ".runtime_sandbox/m4_prestige/focused.log": "16cff570fb58b3ae00cf8fcb427734c2cfbf4f4d34867f7f319ea580d7e88240",
+    ".runtime_sandbox/m4_prestige/regression.log": "7014d20405f990278c315a76776110bfd9092a26b69cbe6ae532e89d94f21a49"
+  }
+}

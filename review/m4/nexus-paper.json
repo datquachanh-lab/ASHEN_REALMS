@@ -1,0 +1,44 @@
+{
+  "scope": "Paper NPC creation and removal with synthetic viewer locations. No client clicks.",
+  "inputs": 576,
+  "focused": 636,
+  "regression": 1735,
+  "suites": 212,
+  "tables_preserved": 16,
+  "runs": [
+    [
+      "\u001b[31;1m[15:45:41 ERROR]: Failed to request yggdrasil public key",
+      "[15:45:50 INFO]: [DeskProbe] desk-id=npc_nexus_blacksmith entity=ed0a22b3-e491-424c-983e-312c87cf6220 x=22 z=-8",
+      "[15:45:50 INFO]: [DeskProbe] desk-id=npc_nexus_portal_master entity=3dcb1684-cbd8-4a63-86f5-8836a78cf848 x=0 z=38",
+      "[15:45:50 INFO]: [DeskProbe] desk-id=npc_nexus_faction_envoy entity=9ed6deeb-8f64-41ac-92ee-4600090f64c5 x=0 z=24",
+      "[15:45:50 INFO]: [DeskProbe] desk-id=npc_nexus_guide entity=4577344d-96bb-45f5-9846-121c744a8186 x=0 z=-10",
+      "[15:45:50 INFO]: [DeskProbe] desk-id=npc_nexus_relic_keeper entity=e4fd1a8d-4c41-4efd-a473-9430286b9b3c x=0 z=-30",
+      "[15:45:50 INFO]: [DeskProbe] desk-verified warm=false npcs=5 removed=5",
+      "[15:45:50 INFO]: [DeskProbe] desk-finished"
+    ],
+    [
+      "\u001b[31;1m[15:45:58 ERROR]: Failed to request yggdrasil public key",
+      "[15:46:06 INFO]: [DeskProbe] desk-id=npc_nexus_blacksmith entity=ac6a1413-0fb5-4cb0-9dce-0322d85abbde x=22 z=-8",
+      "[15:46:06 INFO]: [DeskProbe] desk-id=npc_nexus_portal_master entity=fa1af2cd-1759-40b7-a467-87fda67a5fb7 x=0 z=38",
+      "[15:46:06 INFO]: [DeskProbe] desk-id=npc_nexus_faction_envoy entity=374d21b3-72e4-41b9-bfa6-f565fd148429 x=0 z=24",
+      "[15:46:06 INFO]: [DeskProbe] desk-id=npc_nexus_guide entity=7844184b-b537-41ad-9212-b5f359d510ac x=0 z=-10",
+      "[15:46:06 INFO]: [DeskProbe] desk-id=npc_nexus_relic_keeper entity=43a2327a-e085-436d-9d57-2032ec9fb73f x=0 z=-30",
+      "[15:46:06 INFO]: [DeskProbe] desk-verified warm=true npcs=5 removed=5",
+      "[15:46:06 INFO]: [DeskProbe] desk-finished"
+    ]
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_nexus_desk/target/AshenRPG.jar": "0c349336fbda5ddf2191de9f5ee9a3e221b0793a3df97cdd963a0374f8c8bf11",
+    ".runtime_sandbox/m4_nexus_desk/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_nexus_desk/focused.log": "6af457560b0ec55c571a8d145704e6228c48a8864cb1328d5f8f25b801324a4f",
+    ".runtime_sandbox/m4_nexus_desk/regression.log": "7136b7fb7d11cce26add5ba5b094e634f15604440b628b8c352608357b20a0bf",
+    ".runtime_sandbox/m4_nexus_desk/play/paper.log": "547ce221432ad9756d1039b6740f65aa89b0dcb404b4df82c56c8377d784bc87",
+    ".runtime_sandbox/m4_nexus_desk/play/restart.log": "5cc0e725b823221491be5541337030bae396b9de5d504d932fc31c1af82f5ac4",
+    ".runtime_sandbox/m4_nexus_desk/play/server/plugins/DeskProbe.jar": "d2159233d1f7ada8061bd651484822a99c5c7862ace3cbb8071056590317d8f8",
+    ".runtime_sandbox/m4_nexus_desk/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/DeskProbe.java": "5ac0b7b9ec331aa3c511ed6ce73f5fdb77a96dbe0484ff9540371550f1c12587",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_nexus_desk/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc"
+  }
+}

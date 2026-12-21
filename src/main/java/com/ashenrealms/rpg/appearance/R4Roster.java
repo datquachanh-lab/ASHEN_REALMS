@@ -25,7 +25,10 @@ public record R4Roster(Map<Integer, Look> slots, Set<Integer> conflicts) {
         }
     }
 
-    public record Look(Race race, Gender gender) {
+    public record Look(Race race, Gender gender, com.ashenrealms.rpg.classes.PlayerClass role) {
+        public Look(Race race, Gender gender) { this(race,gender,null); }
+        String key(boolean slim) { return asset(slim)+(role==null?"":"#"+role.getId()); }
+
         public Look {
             Objects.requireNonNull(race);
             Objects.requireNonNull(gender);

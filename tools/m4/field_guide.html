@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ tay săn quái · Ashen Realms</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#231912;color:#49352d;font:16px/1.5 'Segoe UI',sans-serif;--gold:#efc37c;--rule:#c39b62}main{max-width:1250px;margin:auto;padding:20px}header,nav,.controls,.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,h3{font-family:Georgia,serif;margin:0;line-height:1.15}h1{font-size:34px;color:#fff1cc}header{margin:4px 0 20px}small,.tag{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}header small,a,footer{color:var(--gold)}nav{gap:3px}button,input,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #aa8153;padding:7px;background:#ffefcb}input[type=search]{cursor:text;min-width:0;width:100%}nav button{flex:auto;background:#37241b;color:#ffdf9a;border:1px solid #79542e;padding:10px}nav button[aria-pressed=true]{color:#261713;background:#efc37c}section{display:grid;grid-template-columns:260px minmax(0,1fr);background:radial-gradient(ellipse at 60% 35%,#fff4d8,#ebc793);border:4px double var(--rule);margin:10px 0}aside{padding:14px;background:#53321e12;border-right:1px solid var(--rule)}aside select{width:100%;margin:8px 0}#list{overflow-y:auto;max-height:620px}#list button{width:100%;background:none;text-align:left;border:none;border-bottom:1px solid #95724455;padding:10px;font-weight:600}#list button[aria-pressed=true]{background:#4d2c20;color:#ffe5af}button:hover{filter:brightness(1.14)}#list button:hover{box-shadow:inset 3px 0 #c68022}article{min-width:0;padding:22px}h2{font-size:clamp(24px,3.1vw,40px)}h3{font-size:21px}.tag{color:#84421b}code{overflow-wrap:anywhere;font-size:13px}.top{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin:15px 0}figure{margin:0;background:radial-gradient(ellipse at center,#5a5146,#1c1919 79%);border:4px double #b98c48;color:#ffe4a3;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column}canvas{width:100%;max-width:345px;image-rendering:pixelated}figure label{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}input[type=range]{accent-color:#dba455;width:130px}dl{display:grid;grid-template-columns:auto auto;margin:8px 0 0}dt,dd{padding:5px 0;border-bottom:1px solid #ac7a3d66}dd{text-align:right;font-weight:700;margin:0}.controls{border-block:1px solid var(--rule);padding:9px 0;margin:10px 0}.controls b{color:#763d1b}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid var(--rule)}td:first-child,th:first-child{text-align:left}th{font-size:14px}td:nth-child(2){background:linear-gradient(to right,#d9993560 var(--p),transparent var(--p));font-weight:700}p{margin:7px 0}footer,.note{font-size:13px}footer{overflow-wrap:anywhere}a{margin-right:14px}#summary{font-weight:600}output{font-size:13px}
+@media(max-width:850px){section{display:block}#list{max-height:128px}.top{gap:10px}article{padding:14px}}@media(max-width:620px){.top{display:block}main{padding:8px}figure{margin-bottom:14px}td,th{padding:4px;font-size:13px}code{font-size:12px}}
+h1,h2,h3{font-family:Cambria,'Times New Roman',serif}
+figure{min-width:0;padding-bottom:12px}.motion{display:grid;width:92%;grid-template-columns:1fr 90px;gap:6px;align-items:center}.motion>*{min-width:0;font-size:14px}.motion select,.motion button{color:#40291c;padding:5px}.motion input{width:100%;accent-color:#efc37c}#seam{color:#ffc790;font-size:12px}
+#cast{margin-top:14px;border-top:1px solid #bd9058;padding-top:9px}#cast p{font-size:14px}#marks{display:flex;gap:6px;flex-wrap:wrap}#marks button{font-size:13px;padding:4px 9px;background:#56331c;color:#fff1c8}#marks button[aria-pressed=true]{background:#ac4224;color:white}#phases{display:flex;height:8px;gap:2px;margin:10px 0}
+</style>
+<main>
+<header><div><small>✦ Ashen Realms　 /　 The Eternal Tower</small><h1>Sổ tay săn quái</h1></div><div><a href="MAP_BUILDER.html">Bản đồ</a><a href="MODEL_INDEX.md">Danh mục model</a></div></header>
+<nav id="floors" aria-label="Tầng"></nav>
+<section><aside>
+<input type="search" id="search" placeholder="Tên hoặc mã trong tầng" aria-label="Tìm theo tên hoặc mã trong tầng">
+<select id="zone" aria-label="Bãi săn V4"></select>
+<select id="tier" aria-label="Nhóm quái"></select>
+<output id="count"></output><div id="list"></div>
+</aside>
+<article id="sheet">
+<div class="head"><span class="tag" id="family"></span><code id="world"></code></div>
+<h2 id="name"></h2><code id="model"></code>
+<div class="top"><figure><canvas width="400" height="336" id="preview"></canvas><label>Xoay mẫu <input type="range" id="angle" min="-180" max="180" value="-32"></label>
+<div class="motion"><select id="clip" aria-label="Động tác"></select><button id="play">Phát</button>
+<input aria-label="Thời gian" type="range" min="0" max="1" step="any" id="time"><output id="clock"></output></div><div id="seam"></div></figure>
+<div><h3>Địa bàn</h3><p id="sites"></p><h3 id="statTitle">Chỉ số theo cấp quái</h3>
+<div id="groupPanel" hidden><label>Đội vào sân <select id="partySize"></select></label>
+<p class="note" id="wave" aria-live="polite"></p></div><dl id="stats"></dl>
+<div id="cast" hidden><h3>Nhịp ra đòn</h3><div id="phases"></div><p id="rhythm"></p><div id="marks"></div><p id="kind"></p></div></div></div>
+<h3>Phần thưởng cá nhân</h3>
+<div class="controls"><label>Cấp quái <select id="level"></select></label><label>Cấp người chơi <select id="player"></select></label><b id="factor"></b></div>
+<div id="huntOptions">
+<div class="controls"><label>Số người chia XP <select id="shareSize"></select></label>
+<label id="mateLabel">Cấp mỗi đồng đội <select id="mate"></select></label>
+<label id="eventLabel"><input type="checkbox" id="surge"> Ashen Surge</label></div>
+<p id="split" class="note"></p></div>
+<p id="summary" aria-live="polite"></p>
+<table><thead><tr><th>Vật liệu</th><th>Tỷ lệ</th><th>Số lượng khi rơi</th></tr></thead><tbody id="loot"></tbody></table>
+<p class="note" id="stoneNote"></p>
+<p class="note">Guardian thưởng riêng cho từng người đủ điều kiện. Ngoài sân Guardian, bảng giả định người kết liễu và các đồng đội đủ điều kiện chia XP, cùng ở trong phạm vi 32 khối. Chưa trừ phần XP vượt trần khi vừa lên cấp 50. Tỷ lệ chọn loài tính trước kiểm tra nền và mật độ.</p>
+</article></section>
+<footer>M4 · Xem thử chuyển động BBMODEL ngoại tuyến. Ánh sáng, nội suy và phối hợp động tác có thể khác trong game. Lối vào bãi theo V4, sân boss theo tọa độ gốc. <a href="FARM_ROUTE_V4.html">Tuyến farm V4</a> Dữ liệu thử trên JAR @@HASH@@</footer></main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),all=Object.values(data);
+const groups={NORMAL:'Thường',ELITE:'Tinh anh',MINI_BOSS:'Mini boss',WORLD_GUARDIAN:'Guardian'};
+const floors=['Valthera','Sylvaris','Khaz Drumm','Drak’Gor','Noctharis','Draconis','Aetherion'];
+const fmt=n=>n.toLocaleString('vi-VN'),span=(a,b)=>a===b?fmt(a):fmt(a)+'–'+fmt(b);
+const options=(l,h)=>Array.from({length:h-l+1},(_,i)=>'<option>'+(l+i)+'</option>').join('');
+let floor=1,current,texture;
+const patch=d=>d.patches.find(p=>p.index===+$('zone').value);
+function setZone(index,player){
+ $('zone').value=index;
+ $('tier').value='';$('search').value='';
+ const site=all.filter(d=>d.floor===floor).map(patch).find(Boolean);
+ if(site)$('player').value=player>=1&&player<=50?player:site.low;
+ filter()
+}
+function payout(){
+ const m=current.mob,party=current.party?.[+$('partySize').value-1];
+ const [hp,damage]=party||current.strength[$('level').value];
+ $('groupPanel').hidden=!party;
+ $('statTitle').textContent=party?'Guardian · trận thường':'Chỉ số theo cấp quái';
+ $('wave').textContent=!party?'':(party[2]?'Pha 2 · gọi '+party[2]+' viện binh khi chiêu thức tỉnh trúng nhịp và sân đủ chỗ.':'Pha 2 · không gọi viện binh.')+' Sát thương gốc trước hệ số chiêu và phòng thủ.';
+ $('stats').innerHTML=Object.entries({'HP':hp,'Sát thương':damage,'Phòng thủ':m.defense,'Kháng':m.resistance,'Poise':m.poise,'Tốc độ':m.speed}).map(([k,v])=>'<dt>'+k+'</dt><dd>'+fmt(v)+'</dd>').join('');
+ const r=current.factors[$('level').value][+$('player').value-1],v=current.rewards[r];
+ $('factor').textContent='Hệ số '+r+'%';
+ const level=+$('player').value,n=party?1:+$('shareSize').value;
+ const mate=+$('mate').value,lo=Math.max(1,level-5),hi=Math.min(49,level+5);
+ $('huntOptions').hidden=!!party;
+ $('mateLabel').hidden=n===1;
+ if(n>1&&($('mate').dataset.level!==String(level))){
+   $('mate').dataset.level=level;
+   $('mate').innerHTML=options(lo,hi);
+   $('mate').value=mate>=lo&&mate<=hi?mate:Math.min(49,level);
+ }
+ const matePct=n>1?current.factors[$('level').value][+$('mate').value-1]:r;
+ const each=Math.floor(Math.min(v.xp,current.rewards[matePct].xp)/n);
+ $('split').textContent=n>1?'Mỗi đồng đội nhận '+fmt(each)+' XP. Vàng và vật liệu thuộc người kết liễu.':'';
+ $('summary').textContent=(n>1?'Người kết liễu · ':'')+(level===50?'Đã đạt trần cấp · 0 XP':fmt(v.xp-each*(n-1))+' XP')+'　·　'+span(...v.gold)+' vàng';
+ $('eventLabel').hidden=!v.retry;
+ $('stoneNote').textContent='';
+ $('loot').innerHTML=Object.entries(v.items).map(([key,[p,l,h]])=>{
+   let chance=p;
+   if(key.startsWith('stone_')&&v.retry&&$('surge').checked){
+     chance=p+(100-p)*v.retry/100;
+     $('stoneNote').textContent='Đá nâng cấp · '+fmt(p)+'% ở lượt đầu. Nếu trượt, có '+fmt(v.retry)+'% cơ hội nhận 1 viên. Không cộng thêm khi đã rơi.';
+   }
+   return '<tr><td><code>'+key+'</code></td><td style="--p:'+chance+'%">'+chance.toLocaleString('vi-VN',{maximumFractionDigits:6})+'%</td><td>'+span(l,h)+'</td></tr>';
+ }).join('');
+}
+function pick(d){
+ current=d;texture=null;resetMotion();
+ const m=d.mob;
+ for(const b of $('list').children)b.setAttribute('aria-pressed',b.dataset.key===m.id);
+ const z=patch(d),min=z?.min??m.minLevel,max=z?.max??m.maxLevel;
+ $('family').textContent=groups[m.tier]+' · Cấp '+span(min,max)+' · '+d.element;
+ $('name').textContent=m.name;$('model').textContent=m.id+'.bbmodel';$('world').textContent=d.world;
+ $('sites').textContent=z?z.name+' · Chọn loài '+fmt(z.weight/400)+'% · Lối vào X/Z '+z.gate.x+', '+z.gate.z:
+ d.patches.length?d.patches.map(p=>p.index+' · '+p.name+' (cấp '+span(p.min,p.max)+', '+fmt(p.weight/400)+'%)').join('　/　'):d.sites.join('　/　');
+
+ $('level').innerHTML=options(min,max);$('level').value=z?Math.max(min,Math.min(max,+$('player').value)):max;
+ payout();
+ const img=new Image();$('preview').getContext('2d').clearRect(0,0,400,336);
+ img.onload=()=>{if(current!==d)return;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.drawImage(img,0,0);texture=g.getImageData(0,0,128,128).data;render()};
+ img.src=d.png;
+}
+function filter(){
+ const q=$('search').value.trim().toLowerCase(),t=$('tier').value;
+ const rows=all.filter(d=>d.floor===floor&&(!$('zone').value||patch(d))&&(!t||d.mob.tier===t)&&(d.mob.name+' '+d.mob.id).toLowerCase().includes(q)).sort((a,b)=>Object.keys(groups).indexOf(a.mob.tier)-Object.keys(groups).indexOf(b.mob.tier)||a.mob.name.localeCompare(b.mob.name));
+ $('count').textContent=rows.length+($('zone').value?' / 5 loài trong bãi':' / 23 loài trong tầng');$('sheet').hidden=!rows.length;
+ $('list').replaceChildren(...rows.map(d=>{const b=document.createElement('button');b.textContent=d.mob.name;b.dataset.key=d.mob.id;b.onclick=()=>pick(d);return b}));
+ if(rows.length)pick(rows.includes(current)?current:rows[0]);
+ else {pauseMotion();current=null}
+ $('list').scrollTop=0;
+}
+$('partySize').innerHTML=Array.from({length:5},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' người</option>').join('');
+$('shareSize').innerHTML=options(1,5);
+$('shareSize').onchange=$('mate').onchange=$('surge').onchange=payout;
+$('player').innerHTML=options(1,50);$('partySize').onchange=$('level').onchange=$('player').onchange=payout;
+$('tier').innerHTML='<option value="">Tất cả nhóm</option>'+Object.entries(groups).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+$('search').oninput=$('tier').onchange=filter;
+$('zone').onchange=()=>setZone($('zone').value);
+floors.forEach((name,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' · '+name;b.onclick=()=>{
+ floor=i+1;$('search').value='';$('tier').value='';for(const a of $('floors').children)a.setAttribute('aria-pressed',a===b);
+ const sites=new Map(all.filter(d=>d.floor===floor).flatMap(d=>d.patches.map(p=>[p.index,p])));
+ $('zone').replaceChildren(new Option('Tất cả địa bàn',''),...[...sites.values()].sort((a,b)=>a.index-b.index).map(p=>new Option(p.index+' · '+p.name+' · '+span(p.low,p.high),p.index)));
+ $('player').value=sites.get(1).low;filter()
+};$('floors').append(b)});
+@@MOTION@@
+function rotate(x,y,z,[a,b,c]){
+ const rad=Math.PI/180,s=Math.sin,k=Math.cos;
+ a*=rad;b*=rad;c*=rad;
+ [y,z]=[y*k(a)-z*s(a),y*s(a)+z*k(a)];
+ [x,z]=[x*k(b)+z*s(b),-x*s(b)+z*k(b)];
+ return [x*k(c)-y*s(c),-(x*s(c)+y*k(c)),z];
+}
+function render(){
+ if(!texture||!current)return;
+ const canvas=$('preview'),g=canvas.getContext('2d'),w=canvas.width,h=canvas.height,im=g.createImageData(w,h),depth=new Float32Array(w*h).fill(Infinity);
+ const pose=sample(motion,+$('time').value);
+ const parts=current.blocks.map(([lo,hi,o,r,...faces],index)=>{
+ const vertices=Array.from({length:8},(_,i)=>{
+ let [x,y,z]=rotate(...o.map((v,j)=>((i>>j)&1?hi:lo)[j]-v),r);
+ const p=project([x+o[0],o[1]-y,z+o[2]],index,pose);
+ return p
+ });
+ return {vertices,faces}
+ });
+ const [xmin,ymin,xmax,ymax]=framing();
+ const zoom=Math.min((w-44)/(xmax-xmin),(h-40)/(ymax-ymin));
+ function project(point,index,pose){
+ for(const id of current.paths[index])if(pose[id])point=pose[id](point);
+ const p=rotate(...point,[0,+$('angle').value,0]);
+ const a=0.21;
+ [p[1],p[2]]=[p[1]*Math.cos(a)-p[2]*Math.sin(a),p[1]*Math.sin(a)+p[2]*Math.cos(a)];
+ return p
+ }
+ function framing(){
+ if(bounds&&bounds.angle===$('angle').value)return bounds.box;
+ let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;
+ const steps=motion?Math.ceil(motion[1]*24):0;
+ for(let s=0;s<=steps;s++){
+ const frame=motion?sample(motion,motion[1]*s/steps):[];
+ current.blocks.forEach(([lo,hi,o,rot],i)=>{
+ for(let k=0;k<8;k++){
+ const [x,y,z]=rotate(...o.map((v,j)=>((k>>j)&1?hi:lo)[j]-v),rot);
+ const [u,v]=project([x+o[0],o[1]-y,z+o[2]],i,frame);
+ l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v)
+ }
+ });
+ }
+ bounds={angle:$('angle').value,box:[l,t,r,b]};return bounds.box
+ }
+ const corners=[[2,3,0],[3,7,1],[7,6,5],[6,2,4],[6,7,2],[0,1,4]];
+ for(const {vertices,faces} of parts){
+ for(let p of vertices){p[0]=w/2+(p[0]-(xmin+xmax)/2)*zoom;p[1]=h/2+(p[1]-(ymin+ymax)/2)*zoom}
+ corners.forEach(([i,j,k],index)=>{
+ const [x,y,z]=vertices[i],dx=vertices[j][0]-x,dy=vertices[j][1]-y,dz=vertices[j][2]-z,ex=vertices[k][0]-x,ey=vertices[k][1]-y,ez=vertices[k][2]-z;
+ const det=dx*ey-ex*dy;if(det<=1e-7)return;
+ const [u,v,U,V]=faces[index],shade=[1,.86,.8,.79,1.14,.63][index];
+ const l=Math.floor(x+Math.min(0,dx)+Math.min(0,ex)),right=Math.ceil(x+Math.max(0,dx)+Math.max(0,ex));
+ const top=Math.floor(y+Math.min(0,dy)+Math.min(0,ey)),bottom=Math.ceil(y+Math.max(0,dy)+Math.max(0,ey));
+ for(let py=Math.max(0,top);py<Math.min(h,bottom);py++)for(let px=Math.max(0,l);px<Math.min(w,right);px++){
+ const a=((px+.5-x)*ey-(py+.5-y)*ex)/det,b=((py+.5-y)*dx-(px+.5-x)*dy)/det;
+ if(a<0||b<0||a>=1||b>=1)continue;
+ const idx=py*w+px,d=z+a*dz+b*ez;
+ if(d>=depth[idx])continue;
+ const tx=Math.min(127,Math.floor(u+(U-u)*a)),ty=Math.min(127,Math.floor(v+(V-v)*b)),src=4*(tx+128*ty);
+ if(!texture[src+3])continue;
+ depth[idx]=d;
+ for(let channel=0;channel<3;channel++)im.data[4*idx+channel]=texture[src+channel]*shade;
+ im.data[4*idx+3]=255;
+ }
+ });
+ }
+ g.putImageData(im,0,0);
+}
+$('angle').oninput=render;
+function fromRoute(){
+ const match=location.hash.match(/^#f([1-7])-z([1-6])-l([1-9]|[1-4]\d|50)$/);
+ $('floors').children[match?+match[1]-1:0].click();
+ if(match)setZone(match[2],match[3])
+}
+window.onhashchange=fromRoute;fromRoute();
+</script></html>

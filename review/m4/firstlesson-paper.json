@@ -1,0 +1,66 @@
+{
+  "scope": "Paper CharacterManager and training transitions with synthetic Life keys. No Player, real hit, dodge, death, chat or teleport.",
+  "owner": "67fee5e0-9ae3-3d5c-8cf7-c3b8d29afbe6",
+  "updatedAt": [
+    1797798042346,
+    1797798058982
+  ],
+  "changedTables": [
+    "character_generations",
+    "player_floors",
+    "players"
+  ],
+  "focused": 241,
+  "regression": 1869,
+  "suites": 251,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "errors": [
+        "\u001b[31;1m[03:20:33 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "errors": [
+        "\u001b[31;1m[03:20:50 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_firstlesson/target/AshenRPG.jar": "47b08b40dfb8f1f681b21ff9dbbb8f12a53c21cc13a43af795399f5d0c816ed1",
+    ".runtime_sandbox/m4_firstlesson/play/server/plugins/AshenRPG/ashen_realms.db": "65407b7293a3c2ef06763ca6915719daceaaf2d55b698e7bf39fc658e3d61551",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_firstlesson/play/after-first.db": "626e2d202da501af6f8335b6f1e0dcc3520cc37be780213e63f2a3858061ad59",
+    ".runtime_sandbox/m4_firstlesson/focused.log": "6fe6923c72f8a0fc92491770e29d0065a6b70d336a3e95d040cdcab85b2d0603",
+    ".runtime_sandbox/m4_firstlesson/regression.log": "b7879ad37aafc400528f26805607aef136f68e9e70cc5f4c3c12dbd3f8109948",
+    ".runtime_sandbox/m4_firstlesson/play/server/plugins/FirstlessonProbe.jar": "29021cdd2a5636e858b6973826c53b5eb9eb12d57f76021c8dc3f9054aa1bf8d",
+    ".runtime_sandbox/m4_firstlesson/play/server/plugins/AshenRPG/config.yml": "9550bd02a9d1fde69a5197f8eb7be12c7c386dc1b97124e447d109bea6bdca52",
+    "review/m4/probe/FirstlessonProbe.java": "54bfd7fab648226b80e2d56b02a5060091bf4a04716f3ee8ecbb83431b3bfd5c",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_firstlesson.py": "bb2b6255cd039af6f9d9c8a02baca6490afbeb646733f68c870ef1b1460ae0f3",
+    ".runtime_sandbox/m4_firstlesson/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "0b9ed470750050a5f3874f4d910853b18dbefd4ee548fd11de5d336f5be2c292",
+    "review/m4/grade-book.json": "cbbb16ace26c73662e6d422bd3f6633e16435975560fdfd44e7c65aff9548219",
+    ".runtime_sandbox/m4_firstlesson/play/paper.log": "8956e5dcca3bab28f1e52ce5d23846d97e0f1bf91915a6e7c1fd3dec22ffc4f4",
+    ".runtime_sandbox/m4_firstlesson/play/restart.log": "d57209266b384ae4499b23eae5278fac5e818abc7eb337c377db76d5780b0b11"
+  }
+}

@@ -1,0 +1,976 @@
+{
+  "scope": "Paper V4 proxy Player calls only, questRoute, directory lore, spawnLairs and camps with simulated viewers and real mobs, cooldown after clean restart",
+  "focused": 501,
+  "regression": 1818,
+  "suites": 237,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "unknown": 28,
+      "vectors": 112,
+      "positions": {
+        "valthera_armored_warbear": [
+          -294,
+          72,
+          -293
+        ],
+        "valthera_crimson_executioner": [
+          312,
+          72,
+          -294
+        ],
+        "valthera_gilded_warhound": [
+          -322,
+          70,
+          234
+        ],
+        "valthera_wardstone_colossus": [
+          231,
+          72,
+          332
+        ],
+        "sylvaris_ancient_shellback": [
+          -391,
+          70,
+          -609
+        ],
+        "sylvaris_archdruid_queen": [
+          390,
+          70,
+          -621
+        ],
+        "sylvaris_heartwood_hydra": [
+          -610,
+          70,
+          127
+        ],
+        "sylvaris_verdant_stag_lord": [
+          609,
+          70,
+          138
+        ],
+        "khazdrumm_clockwork_sovereign": [
+          -432,
+          62,
+          -591
+        ],
+        "khazdrumm_crystal_wyrm": [
+          350,
+          62,
+          -642
+        ],
+        "khazdrumm_forge_scorpion": [
+          -635,
+          62,
+          89
+        ],
+        "khazdrumm_furnace_behemoth": [
+          609,
+          62,
+          142
+        ],
+        "drakgor_bone_leviathan": [
+          -415,
+          66,
+          -589
+        ],
+        "drakgor_dread_scorpion": [
+          386,
+          66,
+          -620
+        ],
+        "drakgor_sabretooth_alpha": [
+          -623,
+          66,
+          146
+        ],
+        "drakgor_warlord_chieftain": [
+          618,
+          66,
+          118
+        ],
+        "noctharis_belfry_leviathan": [
+          -389,
+          70,
+          -622
+        ],
+        "noctharis_cathedral_reaper": [
+          351,
+          70,
+          -639
+        ],
+        "noctharis_dullahan_rider": [
+          -609,
+          70,
+          121
+        ],
+        "noctharis_iron_ophanim": [
+          616,
+          70,
+          120
+        ],
+        "draconis_glacius_leviathan": [
+          -430,
+          80,
+          -591
+        ],
+        "draconis_ignis_hydra": [
+          350,
+          80,
+          -643
+        ],
+        "draconis_obsidian_juggernaut": [
+          -632,
+          80,
+          90
+        ],
+        "draconis_tempest_sovereign": [
+          609,
+          80,
+          145
+        ],
+        "aetherion_astral_sphinx": [
+          -389,
+          108,
+          -621
+        ],
+        "aetherion_cosmic_orrery": [
+          368,
+          108,
+          -621
+        ],
+        "aetherion_fallen_archangel": [
+          -610,
+          108,
+          129
+        ],
+        "aetherion_solaris_phoenix": [
+          621,
+          108,
+          164
+        ]
+      },
+      "pads": [
+        [
+          "valthera_armored_warbear",
+          "5",
+          "4"
+        ],
+        [
+          "valthera_crimson_executioner",
+          "3",
+          "4"
+        ],
+        [
+          "valthera_gilded_warhound",
+          "5",
+          "3"
+        ],
+        [
+          "valthera_wardstone_colossus",
+          "5",
+          "5"
+        ],
+        [
+          "sylvaris_ancient_shellback",
+          "7",
+          "6"
+        ],
+        [
+          "sylvaris_archdruid_queen",
+          "7",
+          "6"
+        ],
+        [
+          "sylvaris_heartwood_hydra",
+          "5",
+          "5"
+        ],
+        [
+          "sylvaris_verdant_stag_lord",
+          "7",
+          "6"
+        ],
+        [
+          "khazdrumm_clockwork_sovereign",
+          "5",
+          "6"
+        ],
+        [
+          "khazdrumm_crystal_wyrm",
+          "7",
+          "6"
+        ],
+        [
+          "khazdrumm_forge_scorpion",
+          "7",
+          "5"
+        ],
+        [
+          "khazdrumm_furnace_behemoth",
+          "7",
+          "5"
+        ],
+        [
+          "drakgor_bone_leviathan",
+          "7",
+          "6"
+        ],
+        [
+          "drakgor_dread_scorpion",
+          "9",
+          "5"
+        ],
+        [
+          "drakgor_sabretooth_alpha",
+          "9",
+          "4"
+        ],
+        [
+          "drakgor_warlord_chieftain",
+          "5",
+          "6"
+        ],
+        [
+          "noctharis_belfry_leviathan",
+          "5",
+          "8"
+        ],
+        [
+          "noctharis_cathedral_reaper",
+          "11",
+          "6"
+        ],
+        [
+          "noctharis_dullahan_rider",
+          "9",
+          "5"
+        ],
+        [
+          "noctharis_iron_ophanim",
+          "7",
+          "6"
+        ],
+        [
+          "draconis_glacius_leviathan",
+          "17",
+          "7"
+        ],
+        [
+          "draconis_ignis_hydra",
+          "9",
+          "5"
+        ],
+        [
+          "draconis_obsidian_juggernaut",
+          "13",
+          "7"
+        ],
+        [
+          "draconis_tempest_sovereign",
+          "5",
+          "8"
+        ],
+        [
+          "aetherion_astral_sphinx",
+          "21",
+          "6"
+        ],
+        [
+          "aetherion_cosmic_orrery",
+          "11",
+          "7"
+        ],
+        [
+          "aetherion_fallen_archangel",
+          "17",
+          "8"
+        ],
+        [
+          "aetherion_solaris_phoenix",
+          "21",
+          "7"
+        ]
+      ],
+      "sites": [
+        [
+          "1",
+          "1",
+          "valthera_armored_warbear",
+          "12000"
+        ],
+        [
+          "1",
+          "2",
+          "valthera_crimson_executioner",
+          "12000"
+        ],
+        [
+          "1",
+          "3",
+          "valthera_gilded_warhound",
+          "12000"
+        ],
+        [
+          "1",
+          "4",
+          "valthera_wardstone_colossus",
+          "12000"
+        ],
+        [
+          "2",
+          "1",
+          "sylvaris_ancient_shellback",
+          "12000"
+        ],
+        [
+          "2",
+          "2",
+          "sylvaris_archdruid_queen",
+          "12000"
+        ],
+        [
+          "2",
+          "3",
+          "sylvaris_heartwood_hydra",
+          "12000"
+        ],
+        [
+          "2",
+          "4",
+          "sylvaris_verdant_stag_lord",
+          "12000"
+        ],
+        [
+          "3",
+          "1",
+          "khazdrumm_clockwork_sovereign",
+          "12000"
+        ],
+        [
+          "3",
+          "2",
+          "khazdrumm_crystal_wyrm",
+          "12000"
+        ],
+        [
+          "3",
+          "3",
+          "khazdrumm_forge_scorpion",
+          "12000"
+        ],
+        [
+          "3",
+          "4",
+          "khazdrumm_furnace_behemoth",
+          "12000"
+        ],
+        [
+          "4",
+          "1",
+          "drakgor_bone_leviathan",
+          "12000"
+        ],
+        [
+          "4",
+          "2",
+          "drakgor_dread_scorpion",
+          "12000"
+        ],
+        [
+          "4",
+          "3",
+          "drakgor_sabretooth_alpha",
+          "12000"
+        ],
+        [
+          "4",
+          "4",
+          "drakgor_warlord_chieftain",
+          "12000"
+        ],
+        [
+          "5",
+          "1",
+          "noctharis_belfry_leviathan",
+          "12000"
+        ],
+        [
+          "5",
+          "2",
+          "noctharis_cathedral_reaper",
+          "12000"
+        ],
+        [
+          "5",
+          "3",
+          "noctharis_dullahan_rider",
+          "12000"
+        ],
+        [
+          "5",
+          "4",
+          "noctharis_iron_ophanim",
+          "12000"
+        ],
+        [
+          "6",
+          "1",
+          "draconis_glacius_leviathan",
+          "12000"
+        ],
+        [
+          "6",
+          "2",
+          "draconis_ignis_hydra",
+          "12000"
+        ],
+        [
+          "6",
+          "3",
+          "draconis_obsidian_juggernaut",
+          "12000"
+        ],
+        [
+          "6",
+          "4",
+          "draconis_tempest_sovereign",
+          "12000"
+        ],
+        [
+          "7",
+          "1",
+          "aetherion_astral_sphinx",
+          "12000"
+        ],
+        [
+          "7",
+          "2",
+          "aetherion_cosmic_orrery",
+          "12000"
+        ],
+        [
+          "7",
+          "3",
+          "aetherion_fallen_archangel",
+          "12000"
+        ],
+        [
+          "7",
+          "4",
+          "aetherion_solaris_phoenix",
+          "12000"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[21:16:25 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "unknown": 28,
+      "vectors": 84,
+      "positions": {
+        "valthera_armored_warbear": [
+          -294,
+          72,
+          -293
+        ],
+        "valthera_crimson_executioner": [
+          312,
+          72,
+          -294
+        ],
+        "valthera_gilded_warhound": [
+          -322,
+          70,
+          234
+        ],
+        "valthera_wardstone_colossus": [
+          231,
+          72,
+          332
+        ],
+        "sylvaris_ancient_shellback": [
+          -391,
+          70,
+          -609
+        ],
+        "sylvaris_archdruid_queen": [
+          390,
+          70,
+          -621
+        ],
+        "sylvaris_heartwood_hydra": [
+          -610,
+          70,
+          127
+        ],
+        "sylvaris_verdant_stag_lord": [
+          609,
+          70,
+          138
+        ],
+        "khazdrumm_clockwork_sovereign": [
+          -432,
+          62,
+          -591
+        ],
+        "khazdrumm_crystal_wyrm": [
+          350,
+          62,
+          -642
+        ],
+        "khazdrumm_forge_scorpion": [
+          -635,
+          62,
+          89
+        ],
+        "khazdrumm_furnace_behemoth": [
+          609,
+          62,
+          142
+        ],
+        "drakgor_bone_leviathan": [
+          -415,
+          66,
+          -589
+        ],
+        "drakgor_dread_scorpion": [
+          386,
+          66,
+          -620
+        ],
+        "drakgor_sabretooth_alpha": [
+          -623,
+          66,
+          146
+        ],
+        "drakgor_warlord_chieftain": [
+          618,
+          66,
+          118
+        ],
+        "noctharis_belfry_leviathan": [
+          -389,
+          70,
+          -622
+        ],
+        "noctharis_cathedral_reaper": [
+          351,
+          70,
+          -639
+        ],
+        "noctharis_dullahan_rider": [
+          -609,
+          70,
+          121
+        ],
+        "noctharis_iron_ophanim": [
+          616,
+          70,
+          120
+        ],
+        "draconis_glacius_leviathan": [
+          -430,
+          80,
+          -591
+        ],
+        "draconis_ignis_hydra": [
+          350,
+          80,
+          -643
+        ],
+        "draconis_obsidian_juggernaut": [
+          -632,
+          80,
+          90
+        ],
+        "draconis_tempest_sovereign": [
+          609,
+          80,
+          145
+        ],
+        "aetherion_astral_sphinx": [
+          -389,
+          108,
+          -621
+        ],
+        "aetherion_cosmic_orrery": [
+          368,
+          108,
+          -621
+        ],
+        "aetherion_fallen_archangel": [
+          -610,
+          108,
+          129
+        ],
+        "aetherion_solaris_phoenix": [
+          621,
+          108,
+          164
+        ]
+      },
+      "pads": [
+        [
+          "valthera_armored_warbear",
+          "5",
+          "4"
+        ],
+        [
+          "valthera_crimson_executioner",
+          "3",
+          "4"
+        ],
+        [
+          "valthera_gilded_warhound",
+          "5",
+          "3"
+        ],
+        [
+          "valthera_wardstone_colossus",
+          "5",
+          "5"
+        ],
+        [
+          "sylvaris_ancient_shellback",
+          "7",
+          "6"
+        ],
+        [
+          "sylvaris_archdruid_queen",
+          "7",
+          "6"
+        ],
+        [
+          "sylvaris_heartwood_hydra",
+          "5",
+          "5"
+        ],
+        [
+          "sylvaris_verdant_stag_lord",
+          "7",
+          "6"
+        ],
+        [
+          "khazdrumm_clockwork_sovereign",
+          "5",
+          "6"
+        ],
+        [
+          "khazdrumm_crystal_wyrm",
+          "7",
+          "6"
+        ],
+        [
+          "khazdrumm_forge_scorpion",
+          "7",
+          "5"
+        ],
+        [
+          "khazdrumm_furnace_behemoth",
+          "7",
+          "5"
+        ],
+        [
+          "drakgor_bone_leviathan",
+          "7",
+          "6"
+        ],
+        [
+          "drakgor_dread_scorpion",
+          "9",
+          "5"
+        ],
+        [
+          "drakgor_sabretooth_alpha",
+          "9",
+          "4"
+        ],
+        [
+          "drakgor_warlord_chieftain",
+          "5",
+          "6"
+        ],
+        [
+          "noctharis_belfry_leviathan",
+          "5",
+          "8"
+        ],
+        [
+          "noctharis_cathedral_reaper",
+          "11",
+          "6"
+        ],
+        [
+          "noctharis_dullahan_rider",
+          "9",
+          "5"
+        ],
+        [
+          "noctharis_iron_ophanim",
+          "7",
+          "6"
+        ],
+        [
+          "draconis_glacius_leviathan",
+          "17",
+          "7"
+        ],
+        [
+          "draconis_ignis_hydra",
+          "9",
+          "5"
+        ],
+        [
+          "draconis_obsidian_juggernaut",
+          "13",
+          "7"
+        ],
+        [
+          "draconis_tempest_sovereign",
+          "5",
+          "8"
+        ],
+        [
+          "aetherion_astral_sphinx",
+          "21",
+          "6"
+        ],
+        [
+          "aetherion_cosmic_orrery",
+          "11",
+          "7"
+        ],
+        [
+          "aetherion_fallen_archangel",
+          "17",
+          "8"
+        ],
+        [
+          "aetherion_solaris_phoenix",
+          "21",
+          "7"
+        ]
+      ],
+      "sites": [
+        [
+          "1",
+          "1",
+          "valthera_armored_warbear",
+          "11853"
+        ],
+        [
+          "1",
+          "2",
+          "valthera_crimson_executioner",
+          "11853"
+        ],
+        [
+          "1",
+          "3",
+          "valthera_gilded_warhound",
+          "11853"
+        ],
+        [
+          "1",
+          "4",
+          "valthera_wardstone_colossus",
+          "11853"
+        ],
+        [
+          "2",
+          "1",
+          "sylvaris_ancient_shellback",
+          "11853"
+        ],
+        [
+          "2",
+          "2",
+          "sylvaris_archdruid_queen",
+          "11853"
+        ],
+        [
+          "2",
+          "3",
+          "sylvaris_heartwood_hydra",
+          "11853"
+        ],
+        [
+          "2",
+          "4",
+          "sylvaris_verdant_stag_lord",
+          "11853"
+        ],
+        [
+          "3",
+          "1",
+          "khazdrumm_clockwork_sovereign",
+          "11853"
+        ],
+        [
+          "3",
+          "2",
+          "khazdrumm_crystal_wyrm",
+          "11853"
+        ],
+        [
+          "3",
+          "3",
+          "khazdrumm_forge_scorpion",
+          "11853"
+        ],
+        [
+          "3",
+          "4",
+          "khazdrumm_furnace_behemoth",
+          "11853"
+        ],
+        [
+          "4",
+          "1",
+          "drakgor_bone_leviathan",
+          "11853"
+        ],
+        [
+          "4",
+          "2",
+          "drakgor_dread_scorpion",
+          "11853"
+        ],
+        [
+          "4",
+          "3",
+          "drakgor_sabretooth_alpha",
+          "11853"
+        ],
+        [
+          "4",
+          "4",
+          "drakgor_warlord_chieftain",
+          "11853"
+        ],
+        [
+          "5",
+          "1",
+          "noctharis_belfry_leviathan",
+          "11853"
+        ],
+        [
+          "5",
+          "2",
+          "noctharis_cathedral_reaper",
+          "11853"
+        ],
+        [
+          "5",
+          "3",
+          "noctharis_dullahan_rider",
+          "11853"
+        ],
+        [
+          "5",
+          "4",
+          "noctharis_iron_ophanim",
+          "11853"
+        ],
+        [
+          "6",
+          "1",
+          "draconis_glacius_leviathan",
+          "11853"
+        ],
+        [
+          "6",
+          "2",
+          "draconis_ignis_hydra",
+          "11853"
+        ],
+        [
+          "6",
+          "3",
+          "draconis_obsidian_juggernaut",
+          "11853"
+        ],
+        [
+          "6",
+          "4",
+          "draconis_tempest_sovereign",
+          "11853"
+        ],
+        [
+          "7",
+          "1",
+          "aetherion_astral_sphinx",
+          "11853"
+        ],
+        [
+          "7",
+          "2",
+          "aetherion_cosmic_orrery",
+          "11853"
+        ],
+        [
+          "7",
+          "3",
+          "aetherion_fallen_archangel",
+          "11853"
+        ],
+        [
+          "7",
+          "4",
+          "aetherion_solaris_phoenix",
+          "11853"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[21:16:46 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_axes/target/AshenRPG.jar": "2fb477f6c9e90bffa9d7d2677cbd0ae8864d011f44c9743f806bc9f32dee8151",
+    ".runtime_sandbox/m4_axes/focused.log": "507c13f423d01437338f2d823ae03552d5025e926d2b7448caebb5c195b89421",
+    ".runtime_sandbox/m4_axes/regression.log": "3e0433253a6bed3ed95bd07f95da52e6760e4658ab3bb5dab0e9d6614969e90e",
+    "review/m4/probe/AxesProbe.java": "06e3b977bfa42e097d2e8ed68febdcdaf6d714245bbf43922607d221bb438c34",
+    ".runtime_sandbox/m4_axes/play/server/plugins/AxesProbe.jar": "b7a1c27c9ca6825ca90da35cbc78cf2d93950ae050b04e2e68d1c848072056f1",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_axes/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_axes/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_axes/play/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "c5e8421900b72a2b56cb0b2fdb08afc83c1753bf50c83ad879c198d71f77c0d1",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryQuestTest.java": "c26e73ab9e3b11ee65eaa0712efd742d23f7efd644362db4a8c4782a55eb7c52",
+    "src/main/resources/config/terrain_v4.json": "ee06a54b6a5c3a385288c8710961a55e63f46509f57bf93cdbad6dcc748f86a3",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "1b30a4a30a5a9d6e2d46cd74abfd1f12855e4ab5d727b46394425f302eb854f8",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "985beee157f61870ee61f02e5d1c11b23ae9eb91f2bf4a33b5fbb697e5b5f5e5",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraLairs.java": "c136d27564753dcc19b02750047a2711d9b67bd3f7ba057a5b14ac3ee0d4b97d",
+    "src/main/resources/config/arena_roads_v4.json": "9808912aa739c3b6b0d9dc4b0735e426775b88ca626074f2ba5fd51855d5d793",
+    "review/m4/arena-roads.json": "b2ec47511e8cad301a429b4afd93875e05b9ef2496447e51b140f88f848b66f8",
+    "src/main/java/com/ashenrealms/rpg/gui/ArenaRoad.java": "d26dc01dbdfad3d792d3299e6042490219e2db498a2e677247f38846d05a0dbb",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryRoadTest.java": "750e1f8a70c835f93bd4f3373d5f2cdd2909a6983e779dee8c074fdeb88a01cc",
+    ".runtime_sandbox/m4_axes/play/paper.log": "c9cb033dee4c824d2b4d33e8e2a8f3839dbc789d9b7852371dac3d2f6952cb55",
+    ".runtime_sandbox/m4_axes/play/restart.log": "74881e646b3a88069e544070decfd05e75ea4614cb813f1c2e01e4722c6beb4d"
+  }
+}

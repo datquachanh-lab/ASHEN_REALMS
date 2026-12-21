@@ -38,17 +38,23 @@ public final class PoiseManager {
     }
 
     static StaggerResult finish(State state,AppliedLoss loss,long now) {
+        return finish(state,loss,now,false);
+    }
+    static StaggerResult finish(State state,AppliedLoss loss,long now,boolean coreBreak) {
+        return finish(state,loss,now,coreBreak,false);
+    }
+    static StaggerResult finish(State state,AppliedLoss loss,long now,boolean coreBreak,boolean guardian) {
         if (state == null || state.pendingHit == null) return StaggerResult.NONE;
         PoiseInput hit = state.pendingHit;
         state.pendingHit = null;
         if (loss.status() != AppliedLoss.Status.APPLIED || !loss.crossedZero() || state.protection != null) {
             return StaggerResult.NONE;
         }
-        long duration = hit.target().staggerNanos;
+        long duration = guardian ? 2_000_000_000L : coreBreak && hit.target()==TargetKind.BOSS ? 1_500_000_000L : hit.target().staggerNanos;
         state.stagger = new CombatClock.Deadline(now, duration);
         state.protection = new CombatClock.Deadline(now, duration + IMMUNITY_NANOS);
         state.bossBreak = hit.target() == TargetKind.BOSS;
-        return new StaggerResult(true, duration, state.bossBreak ? 0.15 : 0,
+        return new StaggerResult(true, duration, guardian ? .50 : state.bossBreak ? 0.15 : 0,
                 hit.casting(), hit.casting() ? 0.5 : 0, hit.casting() ? 2_000_000_000L : 0);
     }
 

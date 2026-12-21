@@ -1,0 +1,43 @@
+{
+  "stats": {
+    "tests": 1572,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 489,
+  "xml": 177,
+  "tests": [
+    "platesBreakOncePerChargeAndExpirePrecisely",
+    "maulAndRoar",
+    "dodgeNoStunNoCounter",
+    "counterOnlyDuringCharge",
+    "chargeWindowAndSpawn"
+  ],
+  "source_manifest": "ad6d746aea7664e7678a7161638860979dd4459ef38320cd081c9c57324ec8b4",
+  "jar": "633a255b2baf19a73538ad8a46a348d6cd5b9c357849f36c1ff248e198adf96b",
+  "play": [
+    "\u001b[31;1m[21:02:18 ERROR]: Failed to request yggdrasil public key",
+    "[21:02:20 INFO]: [WarbearProbe] Loading server plugin WarbearProbe v1",
+    "[21:02:26 INFO]: [WarbearProbe] Enabling WarbearProbe v1",
+    "[21:02:30 INFO]: [WarbearProbe] warbear-lane=0 dx=9.5 wall=false plates=3 stunned=false physical=75.0 poise=250.0",
+    "[21:02:30 INFO]: [WarbearProbe] warbear-lane=1 dx=4.199999988079071 wall=true plates=2 stunned=true physical=112.5 poise=250.0",
+    "[21:02:30 INFO]: [WarbearProbe] warbear-lane=2 dx=3.5625 wall=false plates=3 stunned=false physical=75.0 poise=250.0",
+    "[21:02:30 INFO]: [WarbearProbe] warbear-verified=3",
+    "[21:02:30 INFO]: [WarbearProbe] warbear-finished",
+    "[21:02:31 INFO]: [WarbearProbe] Disabling WarbearProbe v1",
+    "[21:02:32 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_bear\\focused.log": "65b33591c91128ca8038f6499e24cd111aff25cbb97973fa36cdf1b4bf80bda3",
+    ".runtime_sandbox\\m4_valthera_bear\\regression.log": "8671fe8e431d0b443a98d59530d65b3521b9c3ace6c6ac2ad33ffd914dd0ead1",
+    "review\\m4\\probe\\WarbearProbe.java": "69873264c81497dc4ad4c21259ef89124f5027ef9f44fc14d054a8d56c5b8a29",
+    ".runtime_sandbox\\m4_valthera_bear\\play\\paper.log": "22a1ca04f56edb9ab8ce583453b33ceb7f9912881ad28d796e6c84c73298c1ca",
+    ".runtime_sandbox\\m4_valthera_bear\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_bear\\play\\server\\plugins\\AshenRPG.jar": "633a255b2baf19a73538ad8a46a348d6cd5b9c357849f36c1ff248e198adf96b",
+    ".runtime_sandbox\\m4_valthera_bear\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_bear\\play\\server\\plugins\\ValtheraVisuals.jar": "7ff6943f06bb23e93ae30175f6ca21fc8253d45c3585fe6e8df6496191e522fa",
+    ".runtime_sandbox\\m4_valthera_bear\\play\\server\\plugins\\WarbearProbe.jar": "1649be1b564d6046d4d7a3169e602a01f0fc6f16daa388ab5effb302e45f0ddf",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c"
+  }
+}

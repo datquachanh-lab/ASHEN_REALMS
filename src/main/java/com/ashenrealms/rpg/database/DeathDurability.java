@@ -734,6 +734,23 @@ public final class DeathDurability {
         return new UpgradeProof(last.txId(),last.payloadHash());
     }
 
+    /** Historical crafting milestone only. Never grants custody, equipment or revision recovery. */
+    public static boolean reachedTierTwo(ItemTransactionLedger.TxRecord row, ItemInstance item) throws SQLException {
+        return milestoneRevision(row,item,2)>0;
+    }
+
+    /** A quest milestone needs a delivered success for this instance in the same generation. */
+    public static int milestoneRevision(ItemTransactionLedger.TxRecord row, ItemInstance item,int tier) throws SQLException {
+        if(tier<2 || tier>7)throw new IllegalArgumentException("Unsupported milestone");
+        if (!"TIER_UPGRADE".equals(row.action()) || row.state()!=TxState.DELIVERED || row.attempt()!=null
+                || !row.intact() || !item.isOwnedBy(row.ownerUuid()) || row.generation()!=item.generation()
+                || item.tier().getValue()<tier) return 0;
+        var result=decodeUpgrade(row);
+        return result.succeeded() && result.tierBefore().getValue()==tier-1 && result.tierAfter().getValue()==tier
+                && item.instanceId().equals(result.instanceId()) && result.revision()>0 && result.revision()<=item.revision()
+                && (item.instanceId()+"/"+(result.revision()-1)).equals(row.requestKey()) ? result.revision() : 0;
+    }
+
     private static UpgradeResult decodeUpgrade(ItemTransactionLedger.TxRecord row) throws SQLException {
         UpgradeResult result;
         try {

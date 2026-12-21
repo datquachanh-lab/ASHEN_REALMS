@@ -1,0 +1,118 @@
+{
+  "stats": {
+    "tests": 1622,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 509,
+  "xml": 184,
+  "tests": [
+    "gateAndRewardAreAtomicEvenWithConcurrentVisits",
+    "corruptSealListRollsBackRewardAndQuest",
+    "admissionDoesNotSurviveChangedSessionOrWrongEncounter",
+    "fiveKeysIndividualReceiptsAbsentMemberAndScaling",
+    "walletOverflowRollsBackGoldAndQuest",
+    "duplicateTalkAndGeneration",
+    "chainThroughRealUpgradeAndKeyRestart",
+    "admissionRefusesMissingProofWrongWorldDuplicateOrOutside",
+    "floorFlagsCannotReplaceProofs",
+    "noRetroactiveOrDuplicateKills",
+    "cappedAndOverlevelled",
+    "emptyRollCannotReroll",
+    "legacyReceiptNeverBackfills",
+    "overflowRollsBackLedgerAndWallet",
+    "duplicateBeforeAndAfterRestart",
+    "progressionInOneReceiptAndCache",
+    "isolatedRecipientsAndConflicts"
+  ],
+  "source_manifest": "ca70b8b051952f0f0d2ec1e79bfb60da4eca1855079e88b1d7c6c0e8fb48f5ab",
+  "jar": "9778e8cfb83a694719f0805fbecec4f6736a961aa3761551e1689335a4e8f0dc",
+  "play": [
+    "\u001b[31;1m[22:14:53 ERROR]: Failed to request yggdrasil public key",
+    "[22:14:55 INFO]: [PassageProbe] Loading server plugin PassageProbe v1",
+    "[22:15:00 INFO]: [PassageProbe] Enabling PassageProbe v1",
+    "\u001b[31;1m[22:15:04 ERROR]: [PassageProbe] passage-failed java.lang.IllegalStateException: upgrade REJECTED_VALIDATION",
+    "[22:15:04 INFO]: [PassageProbe] passage-finished",
+    "[22:15:04 INFO]: [PassageProbe] Disabling PassageProbe v1",
+    "[22:15:05 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "play2": [
+    "\u001b[31;1m[22:16:27 ERROR]: Failed to request yggdrasil public key",
+    "[22:16:29 INFO]: [GateProbe] Loading server plugin GateProbe v1",
+    "[22:16:34 INFO]: [GateProbe] Enabling GateProbe v1",
+    "[22:16:38 INFO]: [GateProbe] passage-early=6 owner=4d007f57-05e6-4784-addc-367e0637ec2a",
+    "[22:16:38 INFO]: [GateProbe] passage-verified level=8 floor=1 gold=5024 encounters=13",
+    "[22:16:38 INFO]: [GateProbe] passage-finished",
+    "[22:16:38 INFO]: [GateProbe] Disabling GateProbe v1",
+    "[22:16:39 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "evidence": {
+    "before": [
+      5,
+      423,
+      1,
+      1926,
+      "[1]",
+      "[]"
+    ],
+    "after": [
+      8,
+      172,
+      1,
+      5024,
+      "[1,2]",
+      "[\"floor_01_seal\"]"
+    ],
+    "claims": 13,
+    "pages": {
+      "VALTHERA_QUEST_V1/4d007f57-05e6-4784-addc-367e0637ec2a/1/guardian": {
+        "kill": {
+          "encounter": "700c43b0-1a7b-4f40-8429-3f7c41d18b40",
+          "owner": "4d007f57-05e6-4784-addc-367e0637ec2a",
+          "generation": 1,
+          "mob": "valthera_fallen_guardian",
+          "level": 8,
+          "playerLevel": 5
+        },
+        "world": "e3c283d5-fdc6-4ed5-ab4f-71958bb76ceb",
+        "epoch": 1,
+        "life": 1,
+        "partySize": 1
+      },
+      "VALTHERA_QUEST_V1/4d007f57-05e6-4784-addc-367e0637ec2a/1/step/5": {
+        "quest": "q_world_01_05",
+        "gold": 750,
+        "stones": {},
+        "proofs": [
+          "solar_heart",
+          "floor_01_seal"
+        ]
+      }
+    },
+    "originalReceipts": 30
+  },
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_gate\\focused.log": "ebc2243d63deff215d7838b3d82d89cb5e628284b81e7ef737a18413f4403a97",
+    ".runtime_sandbox\\m4_valthera_gate\\regression.log": "58b421de60665927811fe690382dd2a9a7f285ce2c0e968479533e5d1cdd1705",
+    "review\\m4\\probe\\GateProbe.java": "c8a887c7ca5e6985f94ced41cb938d589d409d5ab7241857963f59c3c2f67684",
+    ".runtime_sandbox\\m4_valthera_gate\\play\\paper.log": "aeefde03b65a735c382f524304fe3561261b7dc9aa04fb9e1f47aa959bcc6e8e",
+    ".runtime_sandbox\\m4_valthera_gate\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_gate\\play\\server\\plugins\\AshenRPG.jar": "9778e8cfb83a694719f0805fbecec4f6736a961aa3761551e1689335a4e8f0dc",
+    ".runtime_sandbox\\m4_valthera_gate\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_gate\\play\\server\\plugins\\PassageProbe.jar": "82394185f3c7a92c2833fc262c19abec9d34801c67c99114750eeb946edcfd90",
+    ".runtime_sandbox\\m4_valthera_gate\\play\\server\\plugins\\ValtheraVisuals.jar": "7f56bc1f35e7387c69a67c84185715bd6cfe92f849c7265475d2a16e5c23cf1b",
+    ".runtime_sandbox\\m4_valthera_gate\\play2\\paper.log": "1252815d1f4f3e069ab0970a61bb21e816303f46797afa8d681c6b2e22eadd6c",
+    ".runtime_sandbox\\m4_valthera_gate\\play2\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_gate\\play2\\server\\plugins\\AshenRPG.jar": "9778e8cfb83a694719f0805fbecec4f6736a961aa3761551e1689335a4e8f0dc",
+    ".runtime_sandbox\\m4_valthera_gate\\play2\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_gate\\play2\\server\\plugins\\GateProbe.jar": "1431737b36bec2be8fc4ceb108e33e568d01813968fee7a88d07b72a8edaf5f9",
+    ".runtime_sandbox\\m4_valthera_gate\\play2\\server\\plugins\\ValtheraVisuals.jar": "761fb1458316a484f6538133dea64b1ee22fe036e3c8e1821780a656415fd227",
+    "review\\m4\\probe\\PassageProbe.java": "57a0b8e9a732ade1341f00f1788d3eeff0a63922822ac0a280c13d41c485787a",
+    "review\\m4\\probe\\GateFixture.java": "740f8be6bcb9f65e8a08f401d8dab04f936290ae965feebd419efef377e6d3cb",
+    ".runtime_sandbox\\m4_valthera_gate\\gate-input\\owner.txt": "b4aea55c1315d16b1c4a47b4e1580d6a67351e68b548e69cbc442c756a942d5b",
+    ".runtime_sandbox\\m4_valthera_gate\\gate-input\\fixture.db": "00386f22cae717fc61096019f529ef7e70247e9fd51edfbf8bb555f15009895d",
+    ".runtime_sandbox\\m4_valthera_gate\\play2\\server\\plugins\\AshenRPG\\ashen_realms.db": "5ff79158b97cbd93b88a207a4450e77aa8b570a132e0cd24eb3c375282a882d9",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c"
+  }
+}

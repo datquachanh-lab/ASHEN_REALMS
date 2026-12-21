@@ -1,0 +1,1258 @@
+{
+  "world": "floor_01_valthera",
+  "preset": "V4",
+  "jar_sha256": "f07eb5a29c3d4a01a6ebc678a9e380d7eef251f49b6eb444dc89d6431ac23368",
+  "plan_side": 2500,
+  "config_side": 2000,
+  "coast_xz": [
+    [
+      -950,
+      -823
+    ],
+    [
+      -686,
+      -950
+    ],
+    [
+      -361,
+      -940
+    ],
+    [
+      181,
+      -895
+    ],
+    [
+      530,
+      -838
+    ],
+    [
+      808,
+      -480
+    ],
+    [
+      957,
+      -74
+    ],
+    [
+      728,
+      318
+    ],
+    [
+      418,
+      671
+    ],
+    [
+      258,
+      588
+    ],
+    [
+      -98,
+      516
+    ],
+    [
+      -286,
+      431
+    ],
+    [
+      -378,
+      299
+    ],
+    [
+      -760,
+      340
+    ],
+    [
+      -981,
+      493
+    ]
+  ],
+  "bay_axis_xz": [
+    [
+      -740,
+      260
+    ],
+    [
+      -555,
+      214
+    ],
+    [
+      -359,
+      203
+    ],
+    [
+      -300,
+      278
+    ],
+    [
+      -233,
+      371
+    ],
+    [
+      -63,
+      450
+    ],
+    [
+      100,
+      464
+    ],
+    [
+      290,
+      588
+    ]
+  ],
+  "bay_drawing_width": 53,
+  "arrival_xyz": [
+    95,
+    66,
+    175
+  ],
+  "return_xyz": [
+    95,
+    66,
+    212
+  ],
+  "city": {
+    "name": "Dawnwatch Citadel (Medieval Town & Castle)",
+    "center": [
+      95,
+      66,
+      175
+    ],
+    "radius_blocks": 120,
+    "no_spawn": true,
+    "pvp_enabled": false,
+    "aggro_reset_radius": 125
+  },
+  "npc": [
+    {
+      "id": "npc_world_01_waystone",
+      "name": "Dawnwatch Waystone",
+      "role": "WAYSTONE_PORTAL",
+      "pos": [
+        95,
+        66,
+        175
+      ]
+    },
+    {
+      "id": "npc_world_01_blacksmith",
+      "name": "Master Smith Gareth",
+      "role": "BLACKSMITH",
+      "command": "/ashen blacksmith",
+      "pos": [
+        115,
+        66,
+        172
+      ]
+    },
+    {
+      "id": "npc_world_01_quest",
+      "name": "Commander Aldric",
+      "role": "MAIN_QUEST_GIVER",
+      "pos": [
+        78,
+        66,
+        172
+      ]
+    },
+    {
+      "id": "npc_world_01_merchant",
+      "name": "Merchant Elena",
+      "role": "MERCHANT",
+      "pos": [
+        110,
+        66,
+        195
+      ]
+    },
+    {
+      "id": "npc_world_01_vault",
+      "name": "Dawnwatch Quartermaster",
+      "role": "GUILD_VAULT",
+      "pos": [
+        80,
+        66,
+        195
+      ]
+    },
+    {
+      "id": "npc_world_01_gatekeeper",
+      "name": "Warden Captain Vance",
+      "role": "BOSS_GATEKEEPER",
+      "pos": [
+        95,
+        66,
+        220
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "floor": 1,
+      "zone": 1,
+      "elite": "valthera_briar_stalker",
+      "center": [
+        20,
+        -50
+      ],
+      "gate": [
+        37,
+        21
+      ],
+      "low": 1,
+      "high": 3,
+      "polygon": [
+        [
+          67,
+          -17
+        ],
+        [
+          47,
+          -12
+        ],
+        [
+          24,
+          -15
+        ],
+        [
+          1,
+          -22
+        ],
+        [
+          -21,
+          -41
+        ],
+        [
+          -25,
+          -62
+        ],
+        [
+          -19,
+          -77
+        ],
+        [
+          -8,
+          -91
+        ],
+        [
+          15,
+          -92
+        ],
+        [
+          38,
+          -76
+        ],
+        [
+          54,
+          -58
+        ],
+        [
+          68,
+          -37
+        ]
+      ],
+      "name": "Rừng thông",
+      "normal": [
+        "valthera_ash_boar",
+        "valthera_ashen_wolf",
+        "valthera_hollow_archer",
+        "valthera_moss_crawler"
+      ],
+      "elite_pct": 2,
+      "shore": {
+        "outside_coast_xz": null,
+        "bay_overlap_xz": null
+      }
+    },
+    {
+      "floor": 1,
+      "zone": 2,
+      "elite": "valthera_hollow_sharpshooter",
+      "center": [
+        297,
+        36
+      ],
+      "gate": [
+        235,
+        59
+      ],
+      "low": 1,
+      "high": 3,
+      "polygon": [
+        [
+          343,
+          15
+        ],
+        [
+          337,
+          32
+        ],
+        [
+          328,
+          48
+        ],
+        [
+          310,
+          64
+        ],
+        [
+          285,
+          71
+        ],
+        [
+          268,
+          64
+        ],
+        [
+          256,
+          55
+        ],
+        [
+          249,
+          41
+        ],
+        [
+          263,
+          23
+        ],
+        [
+          286,
+          12
+        ],
+        [
+          308,
+          5
+        ],
+        [
+          331,
+          3
+        ]
+      ],
+      "name": "Phế tích vịnh",
+      "normal": [
+        "valthera_ash_cultist",
+        "valthera_fallen_militia",
+        "valthera_hollow_archer",
+        "valthera_moss_crawler"
+      ],
+      "elite_pct": 3,
+      "shore": {
+        "outside_coast_xz": null,
+        "bay_overlap_xz": null
+      }
+    },
+    {
+      "floor": 1,
+      "zone": 3,
+      "elite": "valthera_moss_sentinel",
+      "center": [
+        -259,
+        0
+      ],
+      "gate": [
+        -200,
+        56
+      ],
+      "low": 4,
+      "high": 6,
+      "polygon": [
+        [
+          -196,
+          9
+        ],
+        [
+          -212,
+          26
+        ],
+        [
+          -232,
+          42
+        ],
+        [
+          -266,
+          47
+        ],
+        [
+          -295,
+          32
+        ],
+        [
+          -311,
+          12
+        ],
+        [
+          -324,
+          -9
+        ],
+        [
+          -316,
+          -32
+        ],
+        [
+          -285,
+          -40
+        ],
+        [
+          -254,
+          -39
+        ],
+        [
+          -221,
+          -33
+        ],
+        [
+          -196,
+          -15
+        ]
+      ],
+      "name": "Mộ cổ",
+      "normal": [
+        "valthera_pebble_golem",
+        "valthera_rotting_hound",
+        "valthera_rusted_rat",
+        "valthera_scavenger_crow"
+      ],
+      "elite_pct": 4,
+      "shore": {
+        "outside_coast_xz": null,
+        "bay_overlap_xz": null
+      }
+    },
+    {
+      "floor": 1,
+      "zone": 4,
+      "elite": "valthera_oathbreaker_knight",
+      "center": [
+        -113,
+        520
+      ],
+      "gate": [
+        -67,
+        452
+      ],
+      "low": 4,
+      "high": 6,
+      "polygon": [
+        [
+          -66,
+          487
+        ],
+        [
+          -62,
+          506
+        ],
+        [
+          -65,
+          530
+        ],
+        [
+          -90,
+          553
+        ],
+        [
+          -119,
+          561
+        ],
+        [
+          -144,
+          564
+        ],
+        [
+          -168,
+          558
+        ],
+        [
+          -171,
+          536
+        ],
+        [
+          -154,
+          512
+        ],
+        [
+          -134,
+          491
+        ],
+        [
+          -106,
+          472
+        ],
+        [
+          -78,
+          471
+        ]
+      ],
+      "name": "Bến cảng",
+      "normal": [
+        "valthera_rusted_rat",
+        "valthera_scavenger_crow",
+        "valthera_starving_brigand",
+        "valthera_timber_bear"
+      ],
+      "elite_pct": 4,
+      "shore": {
+        "outside_coast_xz": [
+          [
+            -171,
+            -64
+          ],
+          [
+            498,
+            564
+          ]
+        ],
+        "bay_overlap_xz": [
+          [
+            -80,
+            -76
+          ],
+          [
+            471,
+            473
+          ]
+        ]
+      }
+    },
+    {
+      "floor": 1,
+      "zone": 5,
+      "elite": "valthera_mercenary_halberdier",
+      "center": [
+        -475,
+        -165
+      ],
+      "gate": [
+        -373,
+        -143
+      ],
+      "low": 7,
+      "high": 8,
+      "polygon": [
+        [
+          -412,
+          -202
+        ],
+        [
+          -403,
+          -181
+        ],
+        [
+          -415,
+          -150
+        ],
+        [
+          -453,
+          -126
+        ],
+        [
+          -489,
+          -116
+        ],
+        [
+          -525,
+          -110
+        ],
+        [
+          -552,
+          -121
+        ],
+        [
+          -547,
+          -150
+        ],
+        [
+          -524,
+          -177
+        ],
+        [
+          -498,
+          -204
+        ],
+        [
+          -458,
+          -224
+        ],
+        [
+          -426,
+          -219
+        ]
+      ],
+      "name": "Rừng tuyết",
+      "normal": [
+        "valthera_ash_boar",
+        "valthera_ash_cultist",
+        "valthera_pebble_golem",
+        "valthera_rotting_hound"
+      ],
+      "elite_pct": 5,
+      "shore": {
+        "outside_coast_xz": null,
+        "bay_overlap_xz": null
+      }
+    },
+    {
+      "floor": 1,
+      "zone": 6,
+      "elite": "valthera_runic_warden_corrupt",
+      "center": [
+        0,
+        -520
+      ],
+      "gate": [
+        40,
+        -429
+      ],
+      "low": 7,
+      "high": 8,
+      "polygon": [
+        [
+          53,
+          -471
+        ],
+        [
+          37,
+          -455
+        ],
+        [
+          4,
+          -463
+        ],
+        [
+          -27,
+          -491
+        ],
+        [
+          -50,
+          -520
+        ],
+        [
+          -68,
+          -553
+        ],
+        [
+          -61,
+          -577
+        ],
+        [
+          -33,
+          -577
+        ],
+        [
+          -3,
+          -570
+        ],
+        [
+          31,
+          -553
+        ],
+        [
+          57,
+          -520
+        ],
+        [
+          59,
+          -491
+        ]
+      ],
+      "name": "Đèo cổ ngữ",
+      "normal": [
+        "valthera_ashen_wolf",
+        "valthera_fallen_militia",
+        "valthera_starving_brigand",
+        "valthera_timber_bear"
+      ],
+      "elite_pct": 6,
+      "shore": {
+        "outside_coast_xz": null,
+        "bay_overlap_xz": null
+      }
+    }
+  ],
+  "minis": [
+    {
+      "id": "valthera_armored_warbear",
+      "feet": [
+        -280,
+        72,
+        -320
+      ],
+      "base_y": 71,
+      "pad_width": 5,
+      "air_height": 4,
+      "shape": "lane",
+      "radius": 60,
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "id": "valthera_crimson_executioner",
+      "feet": [
+        340,
+        72,
+        -280
+      ],
+      "base_y": 71,
+      "pad_width": 3,
+      "air_height": 4,
+      "shape": "hook",
+      "radius": 48,
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "id": "valthera_gilded_warhound",
+      "feet": [
+        -340,
+        70,
+        260
+      ],
+      "base_y": 69,
+      "pad_width": 5,
+      "air_height": 3,
+      "shape": "lane",
+      "radius": 60,
+      "outside_coast_xz": [
+        [
+          -384,
+          -369
+        ],
+        [
+          300,
+          312
+        ]
+      ],
+      "bay_overlap_xz": [
+        [
+          -392,
+          -281
+        ],
+        [
+          200,
+          310
+        ]
+      ]
+    },
+    {
+      "id": "valthera_wardstone_colossus",
+      "feet": [
+        260,
+        72,
+        320
+      ],
+      "base_y": 71,
+      "pad_width": 5,
+      "air_height": 5,
+      "shape": "ring",
+      "radius": 52,
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    }
+  ],
+  "guardian": {
+    "id": "valthera_fallen_guardian",
+    "feet": [
+      480,
+      74,
+      480
+    ],
+    "radius": 45,
+    "outside_coast_xz": null,
+    "bay_overlap_xz": null
+  },
+  "roads_xz": [
+    {
+      "path": [
+        [
+          95,
+          175
+        ],
+        [
+          45,
+          52
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          95,
+          175
+        ],
+        [
+          205,
+          71
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          45,
+          52
+        ],
+        [
+          -152,
+          102
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          95,
+          175
+        ],
+        [
+          -27,
+          393
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          45,
+          52
+        ],
+        [
+          -198,
+          -105
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          205,
+          71
+        ],
+        [
+          115,
+          -260
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          -152,
+          102
+        ],
+        [
+          -27,
+          393
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          -152,
+          102
+        ],
+        [
+          -198,
+          -105
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          -198,
+          -105
+        ],
+        [
+          115,
+          -260
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          45,
+          52
+        ],
+        [
+          37,
+          21
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          205,
+          71
+        ],
+        [
+          235,
+          59
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          -152,
+          102
+        ],
+        [
+          -200,
+          56
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          -27,
+          393
+        ],
+        [
+          -67,
+          452
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": [
+        [
+          -67,
+          -49
+        ],
+        [
+          425,
+          452
+        ]
+      ]
+    },
+    {
+      "path": [
+        [
+          -198,
+          -105
+        ],
+        [
+          -373,
+          -143
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          115,
+          -260
+        ],
+        [
+          40,
+          -429
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          95,
+          175
+        ],
+        [
+          162,
+          170
+        ],
+        [
+          166,
+          280
+        ],
+        [
+          152,
+          353
+        ],
+        [
+          184,
+          428
+        ],
+        [
+          480,
+          411
+        ],
+        [
+          480,
+          427
+        ],
+        [
+          480,
+          472
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          37,
+          21
+        ],
+        [
+          20,
+          -50
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          235,
+          59
+        ],
+        [
+          297,
+          36
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          -200,
+          56
+        ],
+        [
+          -259,
+          0
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          -67,
+          452
+        ],
+        [
+          -113,
+          520
+        ]
+      ],
+      "outside_coast_xz": [
+        [
+          -113,
+          -107
+        ],
+        [
+          512,
+          520
+        ]
+      ],
+      "bay_overlap_xz": [
+        [
+          -80,
+          -67
+        ],
+        [
+          452,
+          471
+        ]
+      ]
+    },
+    {
+      "path": [
+        [
+          -373,
+          -143
+        ],
+        [
+          -475,
+          -165
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    },
+    {
+      "path": [
+        [
+          40,
+          -429
+        ],
+        [
+          0,
+          -520
+        ]
+      ],
+      "outside_coast_xz": null,
+      "bay_overlap_xz": null
+    }
+  ],
+  "proposed_coast_xz": [
+    [
+      -950,
+      -823
+    ],
+    [
+      -686,
+      -950
+    ],
+    [
+      -361,
+      -940
+    ],
+    [
+      181,
+      -895
+    ],
+    [
+      530,
+      -838
+    ],
+    [
+      808,
+      -480
+    ],
+    [
+      957,
+      -74
+    ],
+    [
+      728,
+      318
+    ],
+    [
+      418,
+      671
+    ],
+    [
+      258,
+      588
+    ],
+    [
+      15,
+      583
+    ],
+    [
+      -91,
+      599
+    ],
+    [
+      -187,
+      600
+    ],
+    [
+      -214,
+      550
+    ],
+    [
+      -277,
+      415
+    ],
+    [
+      -344,
+      351
+    ],
+    [
+      -440,
+      350
+    ],
+    [
+      -760,
+      340
+    ],
+    [
+      -981,
+      493
+    ]
+  ],
+  "proposed_bay_axis_xz": [
+    [
+      -740,
+      260
+    ],
+    [
+      -555,
+      214
+    ],
+    [
+      -425,
+      156
+    ],
+    [
+      -320,
+      148
+    ],
+    [
+      -228,
+      211
+    ],
+    [
+      -222,
+      333
+    ],
+    [
+      -149,
+      389
+    ],
+    [
+      -76,
+      416
+    ],
+    [
+      100,
+      464
+    ],
+    [
+      290,
+      588
+    ]
+  ],
+  "bridge_sections": [
+    {
+      "road": 13,
+      "axis": [
+        [
+          -27,
+          393
+        ],
+        [
+          -67,
+          452
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Read-only quest journal and localized lines, isolated Paper, 5 synthetic profiles, no client or player commands.",
+  "focused": 467,
+  "regression": 1797,
+  "suites": 228,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 7,
+    "player_floors": 7,
+    "item_instances": 2,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 378,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 7,
+    "material_balances": 25,
+    "pity_state": 7,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "lines": [
+    "\u001b[31;1m[15:10:45 ERROR]: Failed to request yggdrasil public key",
+    "\u001b[31;1m[15:10:58 ERROR]: [AshenRPG] Async SQLite operation failed",
+    "java.sql.SQLException: Stale or exhausted character generation",
+    "\u001b[31;1m[15:10:58 ERROR]: [AshenRPG] Async SQLite operation failed",
+    "java.sql.SQLException: Quest directory access denied",
+    "[15:10:58 INFO]: [ScrollProbe] scroll-verified samples=11 denied=2 warm=false",
+    "[15:10:58 INFO]: [ScrollProbe] scroll-finished",
+    "\u001b[31;1m[15:11:08 ERROR]: Failed to request yggdrasil public key",
+    "\u001b[31;1m[15:11:21 ERROR]: [AshenRPG] Async SQLite operation failed",
+    "java.sql.SQLException: Stale or exhausted character generation",
+    "\u001b[31;1m[15:11:21 ERROR]: [AshenRPG] Async SQLite operation failed",
+    "java.sql.SQLException: Quest directory access denied",
+    "[15:11:21 INFO]: [ScrollProbe] scroll-verified samples=11 denied=2 warm=true",
+    "[15:11:21 INFO]: [ScrollProbe] scroll-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_scroll/target/AshenRPG.jar": "0281f5559d9a0c9af9787b3f5f47b75ce9e0ba4f7f361ec6431f06fd65cbe0ee",
+    ".runtime_sandbox/m4_scroll/focused.log": "ba0652c7afa072c9eefc5cde1015c3addb0cbe55731055c55897172b5bc8e1bb",
+    ".runtime_sandbox/m4_scroll/regression.log": "b4195ce5b40067f628bc46d805ad2eae9affb01f5e817a9af022d8e587b93f0e",
+    "review/m4/probe/ScrollProbe.java": "53d8938719ac54a3bcfef8f7bbbee260f8f58b4ab0c767a59693a6821713bb1a",
+    ".runtime_sandbox/m4_scroll/play/server/plugins/ScrollProbe.jar": "a8d8c810fd2fc0337eedfc83318a467ca8af73c1b7ee2d6401dce8263d31864c",
+    "review/m4/probe/ScrollFixture.java": "1ce6f0bdbe0bab6fdc9b1649be8c92ad880bb794388bae4a143f187e0375a884",
+    ".runtime_sandbox/m4_scroll/gate-input/fixture.db": "326311938c1006fdcaa68c9aff7d20ab242080402d3ca9fde0b318b731cc6ccf",
+    ".runtime_sandbox/m4_scroll/play/after-first.db": "326311938c1006fdcaa68c9aff7d20ab242080402d3ca9fde0b318b731cc6ccf",
+    ".runtime_sandbox/m4_scroll/play/server/plugins/AshenRPG/ashen_realms.db": "326311938c1006fdcaa68c9aff7d20ab242080402d3ca9fde0b318b731cc6ccf",
+    ".runtime_sandbox/m4_scroll/play/paper.log": "3f0c8c39b94ab0bc565e5e7bfaee01d3bb377725f9c017c39f6ef866397f6615",
+    ".runtime_sandbox/m4_scroll/play/restart.log": "f502e86a53325dd4a66e519eed4055da9bfd02b294c15b52dc46507ac1391a44"
+  }
+}

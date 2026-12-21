@@ -1,0 +1,94 @@
+{
+  "scope": "Scheduled Brain, explicit visual cues and ValtheraFlight with synthetic boxes, no Player.",
+  "focused": 473,
+  "regression": 1800,
+  "suites": 228,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "changed": [
+    "sylvaris_grove_moth",
+    "khazdrumm_crystal_bat"
+  ],
+  "runs": [
+    {
+      "log": "paper.log",
+      "bindings": {
+        "sylvaris_grove_moth": "f6d67567-1e02-4915-8a65-ee1ec1f9d241",
+        "khazdrumm_crystal_bat": "e781691d-a3e0-42f7-9b31-c51cb2fb7726",
+        "sylvaris_canopy_wyvern": "b0bd825a-d388-4c95-8363-93a6c7b786bb",
+        "khazdrumm_crystal_drake": "3e0d1d34-4f4e-4c37-a5f7-eb493e388312"
+      },
+      "release": [
+        14,
+        17,
+        20
+      ],
+      "contact": [
+        18,
+        21,
+        24
+      ],
+      "walls": 12,
+      "interrupted": 4,
+      "errors": [
+        "\u001b[31;1m[15:37:41 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "bindings": {
+        "sylvaris_grove_moth": "f8ea9c1b-ef3c-4f7b-8823-f93afb7e1d94",
+        "khazdrumm_crystal_bat": "1d17ea7a-dca7-442f-9576-6bc23257fd7b",
+        "sylvaris_canopy_wyvern": "31c12174-be80-4030-becb-b48bf87fb608",
+        "khazdrumm_crystal_drake": "691dc0dc-30ef-46da-8a72-292a2481ec47"
+      },
+      "release": [
+        14,
+        17,
+        20
+      ],
+      "contact": [
+        18,
+        21,
+        24
+      ],
+      "walls": 12,
+      "interrupted": 4,
+      "errors": [
+        "\u001b[31;1m[15:38:01 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_cadence/target/AshenRPG.jar": "e55d14b52d4bd48325fbc6c75927d1faf8ed51f176710d6e0fb409834cb09287",
+    ".runtime_sandbox/m4_cadence/focused.log": "913985dfc08b79758c3d738e7186b9bdcf5d6d68c8d3f2747697e8e9ec00682f",
+    ".runtime_sandbox/m4_cadence/regression.log": "98c7319986403bdf867feb599954e6ba40578de7ddcc632004158053c1c8e7fb",
+    "review/m4/probe/CadenceProbe.java": "0e03a864e2f2a0722d1f97264a73ebb04e416c9e0bd88f73326a4a27a8e29772",
+    ".runtime_sandbox/m4_cadence/play/server/plugins/CadenceProbe.jar": "4b67ab89e30a2eaeaf63436f0283bd027ddf2307b47fd459389746053b1cbe6a",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_cadence/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_cadence/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "898fa15f2e55839b6cdade40ead3bea58dd3974901ea7d83fae6988fc30adcce",
+    ".runtime_sandbox/m4_cadence/play/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "0b62593fef49139e2e11bcdc6284b2be88253a05bc2a1ed5ef86f1b9aee4311c",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    ".runtime_sandbox/m4_cadence/play/paper.log": "1b86d0efbcc33457c0c10ff577704f5d4ac8272a35fc509ff9582b3d8323fff5",
+    ".runtime_sandbox/m4_cadence/play/restart.log": "9acb5ee2a1df716e373eaeb7de56a3a0f5979ad7d856c5d7f04071034b0d19f3"
+  }
+}

@@ -12,7 +12,13 @@ import static com.ashenrealms.rpg.skills.SkillPhase.Kind.*;
 public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Reactions {
     public record Redirect(UUID warden, double retained, double redirected) {}
     record CastBuffs(double outgoing,boolean predator) {}
-    private record Offense(Life source,double outgoing, boolean predator, double resolve, CombatClock.Deadline lifetime) {}
+    private record Offense(Life source,double outgoing, boolean predator, double resolve, double divine, CombatClock.Deadline lifetime) {}
+    static double divineBonus(String element,boolean ascended){
+        return ascended ? switch(element){
+            case "ARCANE","FIRE","FROST","HOLY","SHADOW" -> .05;
+            default -> 0;
+        } : 0;
+    }
     private final CombatClock clock;
     private final WorldPort world;
     private final Sink sink;
@@ -49,7 +55,8 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
         return support.redirect(target,incoming,alreadyRedirected);
     }
     CastBuffs snapshot(Cast c) {
-        return new CastBuffs(effects.strongest(c.life().id(),"human"),effects.strongest(c.life().id(),"predator")>0);
+        return new CastBuffs(effects.strongest(c.life().id(),"human")-effects.strongest(c.life().id(),"valthera-weaken"),
+                effects.strongest(c.life().id(),"predator")>0);
     }
     void execute(Cast c) { execute(c,snapshot(c)); }
     void execute(Cast c,CastBuffs buffs) {
@@ -60,7 +67,8 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
         world.committed(c);
         passives.register(c);
         offense.put(c.id(),new Offense(c.life(),buffs.outgoing(),buffs.predator(),
-                s.behavior()==SkillBehaviorId.HEAVY_STRIKE ? passives.consumeResolve(c) : 0,clock.deadlineAfter(nanos(30))));
+                s.behavior()==SkillBehaviorId.HEAVY_STRIKE ? passives.consumeResolve(c) : 0,
+                divineBonus(s.element(),world.ascended()),clock.deadlineAfter(nanos(30))));
         switch (s.behavior()) {
             case BASIC_VANGUARD, BASIC_ARCANIST, BASIC_RANGER, BASIC_WARDEN, SHIELD_BASH, HEAVY_STRIKE,
                     FLAME_BURST, FROST_NOVA, DRAGON_ROAR -> primary(c,s.phases().getFirst().kind(),0);
@@ -205,7 +213,7 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
         var power=new DamageInput.Power(base,stat,mult);
         var armor=new DamageInput.Armor(t.defense()*(1+effects.strongest(id,"vow-def"))*(1-effects.strongest(id,"def-down")),
                 t.resistance()*(1+effects.strongest(id,"vow-res")+effects.strongest(id,"sacred-res")),0,0);
-        var elem=new DamageInput.Element(RaceModifierResolver.fireBonus(c.actor().race(),s.element()),
+        var elem=new DamageInput.Element(RaceModifierResolver.fireBonus(c.actor().race(),s.element())+snapshot.divine(),
                 RaceModifierResolver.frostResistance(t.race(),s.element()));
         var crit=new DamageInput.Critical(phase.canCrit(),RaceModifierResolver.critChance(c.actor().stat("CRIT"),
                 snapshot.predator(),critPoints),RaceModifierResolver.critMultiplier(c.actor().race()),0);
@@ -311,8 +319,8 @@ public final class SkillExecutor implements SkillEventObserver, PassiveEngine.Re
         }
     }
     public double strongestSlow(UUID id) {
-        return Math.max(Math.max(effects.strongest(id,"chill"),effects.strongest(id,"slow-dragon_roar")),
-                Math.max(effects.strongest(id,"slow-rain_of_arrows"),effects.strongest(id,"slow-divine_sanctuary")));
+        return Math.max(effects.strongest(id,"valthera-slow"),Math.max(Math.max(effects.strongest(id,"chill"),effects.strongest(id,"slow-dragon_roar")),
+                Math.max(effects.strongest(id,"slow-rain_of_arrows"),effects.strongest(id,"slow-divine_sanctuary"))));
     }
     private void control(Cast c,Target t,Effect effect,double magnitude,double seconds) {
         if (effects.strongest(t.id(),"cc-immune")>0 || effects.strongest(t.id(),"cleanse-immunity")>0) return;

@@ -2,6 +2,8 @@ package com.ashenrealms.rpg;
 
 import com.ashenrealms.rpg.classes.PlayerClass;
 import com.ashenrealms.rpg.race.Race;
+import com.ashenrealms.rpg.world.TowerPortal;
+import com.ashenrealms.rpg.world.valthera.Heritage;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -10,9 +12,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Verifies that Race and PlayerClass definitions match MASTER_BLUEPRINT.md exactly.
+ * Preserve selection order independently of tower geography.
  */
 class RaceAndClassTest {
+    @Test
+    void fifthWorldBelongsToUmbrakinOnly() {
+        assertEquals("Tầng 5 · Noctharis", Race.UMBRAKIN.homelandLabel());
+        assertEquals("Tầng 4 · Drak’Gor", Race.BEASTFOLK.homelandLabel());
+        assertEquals(List.of(Race.UMBRAKIN), java.util.Arrays.stream(Race.values())
+                .filter(r -> r.homelandLabel().startsWith("Tầng 5 ")).toList());
+    }
 
     @Test
     void exactSevenRacesMatchBlueprint() {
@@ -24,7 +33,10 @@ class RaceAndClassTest {
         );
         for (int i = 0; i < names.size(); i++) {
             assertEquals(names.get(i), races[i].getDisplayName());
-            assertEquals(i + 1, races[i].getHomeFloor());
+            assertEquals(List.of(1,2,3,6,4,5,7).get(i), races[i].getHomeFloor());
+            String world = TowerPortal.FLOORS.get(races[i].getHomeFloor()-1);
+            assertEquals(races[i], Heritage.at(world).race);
+            assertEquals(TowerPortal.place(world).label(), races[i].homelandLabel());
             assertTrue(Race.fromId(races[i].getId()).isPresent());
             assertTrue(Race.fromId(races[i].getDisplayName()).isPresent());
         }

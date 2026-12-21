@@ -1,0 +1,164 @@
+{
+  "scope": "Synthetic profiles on Paper. Journal calls, no client input or live seasonal buffs.",
+  "results": [
+    "\u001b[31;1m[07:59:03 ERROR]: Failed to request yggdrasil public key",
+    "\u001b[m\u001b[33;1m[07:59:03 WARN]: Missing data pack file/survey",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-council player=0 added=true winner=null counts={ETERNAL_SEAL=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-council player=1 added=true winner=null counts={SHATTERED_REBIRTH=1, ETERNAL_SEAL=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-council player=2 added=true winner=ETERNAL_SEAL counts={SHATTERED_REBIRTH=1, ETERNAL_SEAL=2}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-council player=3 added=false winner=ETERNAL_SEAL counts={SHATTERED_REBIRTH=1, ETERNAL_SEAL=2}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-1 player=0 added=true winner=null counts={SHATTERED_REBIRTH=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-1 player=1 added=true winner=null counts={SHATTERED_REBIRTH=1, DIVINE_ASCENSION=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-1 player=2 added=true winner=SHATTERED_REBIRTH counts={SHATTERED_REBIRTH=2, DIVINE_ASCENSION=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-1 player=3 added=false winner=SHATTERED_REBIRTH counts={SHATTERED_REBIRTH=2, DIVINE_ASCENSION=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-2 player=0 added=true winner=null counts={DIVINE_ASCENSION=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-2 player=1 added=true winner=null counts={MORTAL_FREEDOM=1, DIVINE_ASCENSION=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-2 player=2 added=true winner=DIVINE_ASCENSION counts={MORTAL_FREEDOM=1, DIVINE_ASCENSION=2}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-2 player=3 added=false winner=DIVINE_ASCENSION counts={MORTAL_FREEDOM=1, DIVINE_ASCENSION=2}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-3 player=0 added=true winner=null counts={MORTAL_FREEDOM=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-3 player=1 added=true winner=null counts={ETERNAL_SEAL=1, MORTAL_FREEDOM=1}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-3 player=2 added=true winner=MORTAL_FREEDOM counts={ETERNAL_SEAL=1, MORTAL_FREEDOM=2}",
+    "[07:59:15 INFO]: [CouncilProbe] council-result=sandbox-3 player=3 added=false winner=MORTAL_FREEDOM counts={ETERNAL_SEAL=1, MORTAL_FREEDOM=2}"
+  ],
+  "old_receipts": 1316,
+  "added": {
+    "ETERNAL_FACTION_V1/69a248c5-00a5-4b8d-8b20-5a875401700b/1": "DAWN_COVENANT",
+    "ETERNAL_FACTION_V1/a8fc886a-f663-4328-a34b-32d33ba2c160/1": "VERDANT_CIRCLE",
+    "ETERNAL_FACTION_V1/f51a0891-de85-4593-9747-a2238a7d6cac/1": "ASHEN_CHOIR",
+    "ETERNAL_FACTION_V1/0e23733d-e8ee-45aa-9521-4384c78a526a/1": "ARCANE_CONCLAVE",
+    "ETERNAL_VOTE_V1/sandbox-council/69a248c5-00a5-4b8d-8b20-5a875401700b": {
+      "cycle": {
+        "id": "sandbox-council",
+        "quorum": 2
+      },
+      "owner": "69a248c5-00a5-4b8d-8b20-5a875401700b",
+      "generation": 1,
+      "position": 1,
+      "choice": "ETERNAL_SEAL"
+    },
+    "ETERNAL_VOTE_V1/sandbox-council/a8fc886a-f663-4328-a34b-32d33ba2c160": {
+      "cycle": {
+        "id": "sandbox-council",
+        "quorum": 2
+      },
+      "owner": "a8fc886a-f663-4328-a34b-32d33ba2c160",
+      "generation": 1,
+      "position": 2,
+      "choice": "SHATTERED_REBIRTH"
+    },
+    "ETERNAL_VOTE_V1/sandbox-council/f51a0891-de85-4593-9747-a2238a7d6cac": {
+      "cycle": {
+        "id": "sandbox-council",
+        "quorum": 2
+      },
+      "owner": "f51a0891-de85-4593-9747-a2238a7d6cac",
+      "generation": 1,
+      "position": 3,
+      "choice": "ETERNAL_SEAL"
+    },
+    "ETERNAL_VOTE_V1/sandbox-1/69a248c5-00a5-4b8d-8b20-5a875401700b": {
+      "cycle": {
+        "id": "sandbox-1",
+        "quorum": 2
+      },
+      "owner": "69a248c5-00a5-4b8d-8b20-5a875401700b",
+      "generation": 1,
+      "position": 1,
+      "choice": "SHATTERED_REBIRTH"
+    },
+    "ETERNAL_VOTE_V1/sandbox-1/a8fc886a-f663-4328-a34b-32d33ba2c160": {
+      "cycle": {
+        "id": "sandbox-1",
+        "quorum": 2
+      },
+      "owner": "a8fc886a-f663-4328-a34b-32d33ba2c160",
+      "generation": 1,
+      "position": 2,
+      "choice": "DIVINE_ASCENSION"
+    },
+    "ETERNAL_VOTE_V1/sandbox-1/f51a0891-de85-4593-9747-a2238a7d6cac": {
+      "cycle": {
+        "id": "sandbox-1",
+        "quorum": 2
+      },
+      "owner": "f51a0891-de85-4593-9747-a2238a7d6cac",
+      "generation": 1,
+      "position": 3,
+      "choice": "SHATTERED_REBIRTH"
+    },
+    "ETERNAL_VOTE_V1/sandbox-2/69a248c5-00a5-4b8d-8b20-5a875401700b": {
+      "cycle": {
+        "id": "sandbox-2",
+        "quorum": 2
+      },
+      "owner": "69a248c5-00a5-4b8d-8b20-5a875401700b",
+      "generation": 1,
+      "position": 1,
+      "choice": "DIVINE_ASCENSION"
+    },
+    "ETERNAL_VOTE_V1/sandbox-2/a8fc886a-f663-4328-a34b-32d33ba2c160": {
+      "cycle": {
+        "id": "sandbox-2",
+        "quorum": 2
+      },
+      "owner": "a8fc886a-f663-4328-a34b-32d33ba2c160",
+      "generation": 1,
+      "position": 2,
+      "choice": "MORTAL_FREEDOM"
+    },
+    "ETERNAL_VOTE_V1/sandbox-2/f51a0891-de85-4593-9747-a2238a7d6cac": {
+      "cycle": {
+        "id": "sandbox-2",
+        "quorum": 2
+      },
+      "owner": "f51a0891-de85-4593-9747-a2238a7d6cac",
+      "generation": 1,
+      "position": 3,
+      "choice": "DIVINE_ASCENSION"
+    },
+    "ETERNAL_VOTE_V1/sandbox-3/69a248c5-00a5-4b8d-8b20-5a875401700b": {
+      "cycle": {
+        "id": "sandbox-3",
+        "quorum": 2
+      },
+      "owner": "69a248c5-00a5-4b8d-8b20-5a875401700b",
+      "generation": 1,
+      "position": 1,
+      "choice": "MORTAL_FREEDOM"
+    },
+    "ETERNAL_VOTE_V1/sandbox-3/a8fc886a-f663-4328-a34b-32d33ba2c160": {
+      "cycle": {
+        "id": "sandbox-3",
+        "quorum": 2
+      },
+      "owner": "a8fc886a-f663-4328-a34b-32d33ba2c160",
+      "generation": 1,
+      "position": 2,
+      "choice": "ETERNAL_SEAL"
+    },
+    "ETERNAL_VOTE_V1/sandbox-3/f51a0891-de85-4593-9747-a2238a7d6cac": {
+      "cycle": {
+        "id": "sandbox-3",
+        "quorum": 2
+      },
+      "owner": "f51a0891-de85-4593-9747-a2238a7d6cac",
+      "generation": 1,
+      "position": 3,
+      "choice": "MORTAL_FREEDOM"
+    }
+  },
+  "focused": 265,
+  "regression": 1693,
+  "hashes": {
+    ".runtime_sandbox/m4_council/gate-input/fixture.db": "74bb68bafec046569b6620344f1d1e880dd8f32eddd0514383e2df40a254840c",
+    ".runtime_sandbox/m4_council/play/server/plugins/AshenRPG/ashen_realms.db": "6727997dd3a7839b945263158dcdf90763afeb715e305edbdc7d977a7f5496b4",
+    ".runtime_sandbox/m4_council/target/AshenRPG.jar": "1155cc9ddd534273cbc201a59ff0adc9af33ad4ce6374c6b11b3188a59e0e887",
+    ".runtime_sandbox/m4_council/play/paper.log": "8818d68dbabe56e56328de27fffe7db682b144db5bc1d5ec7dbfb7a0bdd72339",
+    ".runtime_sandbox/m4_council/play/server/plugins/AshenRPG/config.yml": "f58d881b9bd0167ae57c1a3edd58cebfd13ad0c037683e0bb3a366c376042e04",
+    ".runtime_sandbox/m4_council/play/server/plugins/CouncilProbe.jar": "6eda24bc8bea442ea6060fff2e97391490694dcd6d3bbc1b11c374d77aa4b21f",
+    "review/m4/probe/CouncilProbe.java": "a4ecefc49ad09f6a51241b5f9e054fb9b1ffd3c72c266fc00f6c10d26c2ed7e8",
+    "review/m4/probe/CouncilFixture.java": "ee4978dde75ddf2706a67956e480c13963deead62cdbe7567c9e5a8fab890813",
+    ".runtime_sandbox/m4_council/focused.log": "24979433ea03fdc5bf275ab657eaca25f669b8f0755fdffbac8ded5592346173",
+    ".runtime_sandbox/m4_council/regression.log": "6dc8e4d21d2c38d1547f73c1bb292381adb1d56334f9a6468bb5fe14e15d84dd"
+  }
+}

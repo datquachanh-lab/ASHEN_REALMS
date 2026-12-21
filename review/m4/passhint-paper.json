@@ -1,0 +1,386 @@
+{
+  "scope": "Paper scheduler with real TrainingGate and synthetic life tokens. expireGate invoked explicitly, no player, actual database delay, chunk load, teleport or client messages.",
+  "columns": [
+    "route",
+    "loading",
+    "elapsedNanos"
+  ],
+  "focused": 199,
+  "regression": 1857,
+  "suites": 248,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "samples": 100,
+      "rows": [
+        [
+          "DAWNWATCH",
+          "false",
+          "5004511400"
+        ],
+        [
+          "DAWNWATCH",
+          "true",
+          "5004511400"
+        ],
+        [
+          "DAWNWATCH_HOME",
+          "false",
+          "5004511400"
+        ],
+        [
+          "DAWNWATCH_HOME",
+          "true",
+          "5004511400"
+        ],
+        [
+          "SYLVARIS",
+          "false",
+          "5004511400"
+        ],
+        [
+          "SYLVARIS",
+          "true",
+          "5004511400"
+        ],
+        [
+          "SYLVARIS_HOME",
+          "false",
+          "5004511400"
+        ],
+        [
+          "SYLVARIS_HOME",
+          "true",
+          "5004511400"
+        ],
+        [
+          "KHAZRUND",
+          "false",
+          "5004511400"
+        ],
+        [
+          "KHAZRUND",
+          "true",
+          "5004511400"
+        ],
+        [
+          "KHAZRUND_HOME",
+          "false",
+          "5004511400"
+        ],
+        [
+          "KHAZRUND_HOME",
+          "true",
+          "5004511400"
+        ],
+        [
+          "DRAKGOR",
+          "false",
+          "5004511400"
+        ],
+        [
+          "DRAKGOR",
+          "true",
+          "5004511400"
+        ],
+        [
+          "DRAKGOR_HOME",
+          "false",
+          "5004511400"
+        ],
+        [
+          "DRAKGOR_HOME",
+          "true",
+          "5004511400"
+        ],
+        [
+          "NOCTHARIS",
+          "false",
+          "5004511400"
+        ],
+        [
+          "NOCTHARIS",
+          "true",
+          "5004511400"
+        ],
+        [
+          "NOCTHARIS_HOME",
+          "false",
+          "5004511400"
+        ],
+        [
+          "NOCTHARIS_HOME",
+          "true",
+          "5004511400"
+        ],
+        [
+          "DRACONIS",
+          "false",
+          "5004511400"
+        ],
+        [
+          "DRACONIS",
+          "true",
+          "5004511400"
+        ],
+        [
+          "DRACONIS_HOME",
+          "false",
+          "5004511400"
+        ],
+        [
+          "DRACONIS_HOME",
+          "true",
+          "5004511400"
+        ],
+        [
+          "AETHERION",
+          "false",
+          "5004511400"
+        ],
+        [
+          "AETHERION",
+          "true",
+          "5004511400"
+        ],
+        [
+          "AETHERION_HOME",
+          "false",
+          "5004511400"
+        ],
+        [
+          "AETHERION_HOME",
+          "true",
+          "5004511400"
+        ],
+        [
+          "ETERNAL",
+          "false",
+          "5004511400"
+        ],
+        [
+          "ETERNAL",
+          "true",
+          "5004511400"
+        ],
+        [
+          "ETERNAL_HOME",
+          "false",
+          "5004511400"
+        ],
+        [
+          "ETERNAL_HOME",
+          "true",
+          "5004511400"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[02:16:19 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "samples": 101,
+      "rows": [
+        [
+          "DAWNWATCH",
+          "false",
+          "5050207300"
+        ],
+        [
+          "DAWNWATCH",
+          "true",
+          "5050207300"
+        ],
+        [
+          "DAWNWATCH_HOME",
+          "false",
+          "5050207300"
+        ],
+        [
+          "DAWNWATCH_HOME",
+          "true",
+          "5050207300"
+        ],
+        [
+          "SYLVARIS",
+          "false",
+          "5050207300"
+        ],
+        [
+          "SYLVARIS",
+          "true",
+          "5050207300"
+        ],
+        [
+          "SYLVARIS_HOME",
+          "false",
+          "5050207300"
+        ],
+        [
+          "SYLVARIS_HOME",
+          "true",
+          "5050207300"
+        ],
+        [
+          "KHAZRUND",
+          "false",
+          "5050207300"
+        ],
+        [
+          "KHAZRUND",
+          "true",
+          "5050207300"
+        ],
+        [
+          "KHAZRUND_HOME",
+          "false",
+          "5050207300"
+        ],
+        [
+          "KHAZRUND_HOME",
+          "true",
+          "5050207300"
+        ],
+        [
+          "DRAKGOR",
+          "false",
+          "5050207300"
+        ],
+        [
+          "DRAKGOR",
+          "true",
+          "5050207300"
+        ],
+        [
+          "DRAKGOR_HOME",
+          "false",
+          "5050207300"
+        ],
+        [
+          "DRAKGOR_HOME",
+          "true",
+          "5050207300"
+        ],
+        [
+          "NOCTHARIS",
+          "false",
+          "5050207300"
+        ],
+        [
+          "NOCTHARIS",
+          "true",
+          "5050207300"
+        ],
+        [
+          "NOCTHARIS_HOME",
+          "false",
+          "5050207300"
+        ],
+        [
+          "NOCTHARIS_HOME",
+          "true",
+          "5050207300"
+        ],
+        [
+          "DRACONIS",
+          "false",
+          "5050207300"
+        ],
+        [
+          "DRACONIS",
+          "true",
+          "5050207300"
+        ],
+        [
+          "DRACONIS_HOME",
+          "false",
+          "5050207300"
+        ],
+        [
+          "DRACONIS_HOME",
+          "true",
+          "5050207300"
+        ],
+        [
+          "AETHERION",
+          "false",
+          "5050207300"
+        ],
+        [
+          "AETHERION",
+          "true",
+          "5050207300"
+        ],
+        [
+          "AETHERION_HOME",
+          "false",
+          "5050207300"
+        ],
+        [
+          "AETHERION_HOME",
+          "true",
+          "5050207300"
+        ],
+        [
+          "ETERNAL",
+          "false",
+          "5050207300"
+        ],
+        [
+          "ETERNAL",
+          "true",
+          "5050207300"
+        ],
+        [
+          "ETERNAL_HOME",
+          "false",
+          "5050207300"
+        ],
+        [
+          "ETERNAL_HOME",
+          "true",
+          "5050207300"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[02:16:49 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_passhint/target/AshenRPG.jar": "a0486db7091b21fa3267af0b3248ca888a9e9a140a23cf597c679a078366e505",
+    ".runtime_sandbox/m4_passhint/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_passhint/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_passhint/focused.log": "03c54490d6f3a01d36c6fa4ad2fa701bf7fbb6a71ccac21a8f8d9d7a673948c3",
+    ".runtime_sandbox/m4_passhint/regression.log": "54a39a43f14316dd18d2394a5b9fceec22ac6cd6cf629aae9b5b509a625690f8",
+    ".runtime_sandbox/m4_passhint/play/server/plugins/PasshintProbe.jar": "7a67f0e367a748b4f1c0a23ec8f308354e7d37fd87d0bbbdaf9e06b95f221963",
+    ".runtime_sandbox/m4_passhint/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/PasshintProbe.java": "4b9e6cfd4456a5e966f7795e53043f59ba99686fbd47a47eb37f8574ab6ceda2",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_passhint.py": "c9e51297bd562deff0a518df20c29cac48f6eebc2bab2a376f787a6f7bb1a2b5",
+    ".runtime_sandbox/m4_passhint/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "81a0c011c2882a2ec1acf8fb9c0c62a72545452ca88fead55f9c9603e4adc7a4",
+    ".runtime_sandbox/m4_passhint/play/paper.log": "873297ee4ce83c935dbba1fba534b5f05a763149ac8e066d08a733786ee9fc4d",
+    ".runtime_sandbox/m4_passhint/play/restart.log": "b2533f455a169009344289e4faa652ec6b420c6369b1a8d7e6f1db9cef4d01b3"
+  }
+}

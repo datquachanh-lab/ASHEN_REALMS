@@ -1,0 +1,15 @@
+# Example section for a standalone TAB backend using PlaceholderAPI.
+header-footer:
+  enabled: true
+  designs:
+    ashen:
+      display-condition: "%ashen_level%!="
+      header:
+        - "&6✦  ASHEN REALMS  ✦"
+        - "&e%ashen_location%  ·  Cấp %ashen_level%  &f·  %ashen_race% / %ashen_class%"
+      footer:
+        - "&6Bang  &f%ashen_guild%    &6✦    Tổ đội  &b%ashen_party_size%/5"
+    waiting:
+      header:
+        - "&6✦  ASHEN REALMS  ✦"
+      footer: []

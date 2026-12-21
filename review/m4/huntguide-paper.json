@@ -1,0 +1,50 @@
+{
+  "scope": "Paper inventories at 77 habitat coordinates per boot. No players, commands, particle rendering or map terrain tested.",
+  "inputs": 601,
+  "focused": 420,
+  "regression": 1777,
+  "suites": 223,
+  "tables_checked": 16,
+  "runs": [
+    [
+      "\u001b[31;1m[13:41:16 ERROR]: Failed to request yggdrasil public key",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-floor floor_01_valthera markers=11",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-floor floor_02_sylvaris markers=11",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-floor floor_03_khaz_drumm markers=11",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-floor floor_04_drakgor markers=11",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-floor floor_05_noctharis markers=11",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-floor floor_06_draconis markers=11",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-floor floor_07_aetherion markers=11",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-verified warm=false menus=77",
+      "[13:41:27 INFO]: [HuntguideProbe] huntguide-finished"
+    ],
+    [
+      "\u001b[31;1m[13:41:37 ERROR]: Failed to request yggdrasil public key",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-floor floor_01_valthera markers=11",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-floor floor_02_sylvaris markers=11",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-floor floor_03_khaz_drumm markers=11",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-floor floor_04_drakgor markers=11",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-floor floor_05_noctharis markers=11",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-floor floor_06_draconis markers=11",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-floor floor_07_aetherion markers=11",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-verified warm=true menus=77",
+      "[13:41:48 INFO]: [HuntguideProbe] huntguide-finished"
+    ]
+  ],
+  "hashes": {
+    "review/m4/probe/GuildFixture.java": "cacb0dfe961f5b83e76070da4510d69a519f8ac2b62fe0f074dd279160b40a84",
+    ".runtime_sandbox/m4_hunt_guide/target/AshenRPG.jar": "6c169e02701f1c59be64da4b1290d7aa9bd3e0316d9b0b8c4fc84a87ce4f2552",
+    ".runtime_sandbox/m4_hunt_guide/play/server/plugins/AshenRPG/ashen_realms.db": "6d6a31e5146e6d8e9847c7258a3d7f0e8fb974804383b0aacb39cae8f018be42",
+    ".runtime_sandbox/m4_hunt_guide/gate-input/fixture.db": "6d6a31e5146e6d8e9847c7258a3d7f0e8fb974804383b0aacb39cae8f018be42",
+    ".runtime_sandbox/m4_hunt_guide/focused.log": "7472eb56304e876675ca2813d1c70ddd4e8ba433583c8b16e53e94d58492a7c2",
+    ".runtime_sandbox/m4_hunt_guide/regression.log": "fe6afe7a82e812e34ffb128a71f136a0eaf62a87f57853e7d131e4288022a413",
+    ".runtime_sandbox/m4_hunt_guide/play/paper.log": "c384e63e36371b8ed9e89138bcac67b984e79c6e706f9182a1ac836c47420d8b",
+    ".runtime_sandbox/m4_hunt_guide/play/restart.log": "643780b59eddebfca0248fb865a821d3735f29e2a5c59c7776c0f63ba3ff0430",
+    ".runtime_sandbox/m4_hunt_guide/play/server/plugins/HuntguideProbe.jar": "55004ace1c5eaf9a167e44dd6a8ab95aa0df7f3e6d2ffb2af13ee8ae40853b5e",
+    ".runtime_sandbox/m4_hunt_guide/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/HuntguideProbe.java": "0c8fa70ac0aa96e720d795b65044b9a18e5166f565262a933fea6bac95705002",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_hunt_guide/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_hunt_guide/play/after-first.db": "6d6a31e5146e6d8e9847c7258a3d7f0e8fb974804383b0aacb39cae8f018be42"
+  }
+}

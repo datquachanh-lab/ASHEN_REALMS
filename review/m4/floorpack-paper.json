@@ -1,0 +1,139 @@
+{
+  "scope": "Real Paper worlds, Husk hosts and BetterModel trackers. Synthetic Player sessions and pack status callbacks. No client or pack delivery.",
+  "columns": [
+    "floor",
+    "world",
+    "host"
+  ],
+  "focused": 108,
+  "regression": 1849,
+  "suites": 247,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "1",
+          "floor_01_valthera",
+          "ca7601f3-51ba-4a66-8f97-d69abb17d663"
+        ],
+        [
+          "2",
+          "floor_02_sylvaris",
+          "6dc71c33-98d5-441b-ba20-924e2e04d588"
+        ],
+        [
+          "3",
+          "floor_03_khaz_drumm",
+          "f9e268d5-388d-4095-abc2-c0358a11b861"
+        ],
+        [
+          "4",
+          "floor_04_drakgor",
+          "80dc1bfd-fadd-432f-986f-732a1b42eb75"
+        ],
+        [
+          "5",
+          "floor_05_noctharis",
+          "b84fd8e6-6d27-4d74-851f-fc4963376d7d"
+        ],
+        [
+          "6",
+          "floor_06_draconis",
+          "f4726270-8b5e-441f-8eed-9ef76db2fbd8"
+        ],
+        [
+          "7",
+          "floor_07_aetherion",
+          "ccafd631-538f-4150-b50e-63d464621678"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[01:35:01 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "1",
+          "floor_01_valthera",
+          "155694b5-f900-49c9-b1c9-af29ba5b4876"
+        ],
+        [
+          "2",
+          "floor_02_sylvaris",
+          "91970c31-8c00-4b63-930b-1da5e7a2aff2"
+        ],
+        [
+          "3",
+          "floor_03_khaz_drumm",
+          "abc46abd-2063-4066-9832-6829a2ac0452"
+        ],
+        [
+          "4",
+          "floor_04_drakgor",
+          "cc691983-439d-4289-b3e0-3e3d7976fd0e"
+        ],
+        [
+          "5",
+          "floor_05_noctharis",
+          "6de79128-1c3f-4f93-9752-6d76450aab7d"
+        ],
+        [
+          "6",
+          "floor_06_draconis",
+          "67f578ec-2430-420f-8da7-2f2246939c87"
+        ],
+        [
+          "7",
+          "floor_07_aetherion",
+          "8d6a0e1c-187f-4c22-9aa2-d7f718050291"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[01:35:24 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_guardlevel/target/AshenRPG.jar": "f81ef7d15143b57d24f4e23c42ac336196e744b34bf740dd50c38d667b4a88d4",
+    ".runtime_sandbox/m4_guardlevel/floorpack/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardlevel/floorpack/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardlevel/focused.log": "a52f5c496d05ceb5c1ffddd6ee0c9f7de75464512110eb1f4482a3c6c524b21a",
+    ".runtime_sandbox/m4_guardlevel/regression.log": "6d28849d8fe9f98c0760fed10713a077f5658b48d0cad0e9644df0a21c368499",
+    ".runtime_sandbox/m4_guardlevel/floorpack/server/plugins/FloorpackProbe.jar": "8749d21e5a7790e1dc5c99063ffbbd4b14166e8aa3819b0d41cf1ac9cca97aef",
+    ".runtime_sandbox/m4_guardlevel/floorpack/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/FloorpackProbe.java": "0d5c4dede8c944c8de7e968a784c7b2cdd2fce888e4a7635d64e8a089ab8bdd2",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_floorpack.py": "1bd62e1f1b3eb69e8e8ae6b52ae281095ec320bb98ff273b0e1ebf8b451e5a95",
+    ".runtime_sandbox/m4_guardlevel/floorpack/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "ab582b6602e53c53f1d81a5da602767e0ac6217d7af2d01125422df37004d774",
+    "tools/m4/visuals/ValtheraVisuals.java": "77a9532ddc0184e5be2ec638e3878036d53bce5b7ccc43c012545d691d3e8335",
+    "tools/m4/visuals/build.py": "b8f28251f07ce325a287b4f99d8d9c4459fe95e27618ffe9803fa26a2284ba4c",
+    "tools/m4/visuals/plugin.yml": "f1675e5f0cdc5bd3e38b56c9ea081c33023d009ad09e747d8a2beb629fd5326f",
+    ".runtime_sandbox/m4_guardlevel/floorpack/server/plugins/ValtheraVisuals.jar": "9c0fe727782519bc7101d83df8b011879481e4d4d5f1d38ec127ea4985287d39",
+    ".runtime_sandbox/m4_guardlevel/floorpack/server/plugins/BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox/m4_guardlevel/floorpack/paper.log": "4dcc9bbcdfc38b087e13f107a9cb3e5684f9094eb6f7d4a068c12877519fbaa1",
+    ".runtime_sandbox/m4_guardlevel/floorpack/restart.log": "a67cf7cd9d1bf5b80ab7d98630b1ac3614535922380e88bcb1f7be18b26c2b17"
+  }
+}

@@ -40,6 +40,41 @@ class RecoveryPulsesTest {
         pulses.pulse(life,1,ms*1_000_000,false,false,()->ready,t->false);
     }
 
+    void seal(long ms,boolean tagged){
+        pulses.pulse(life,1,ms*1_000_000,false,tagged,()->ready,t->false,true);
+    }
+    @Test void onlyWholeOutOfCombatIntervalsGainSealAndNeverExceedCap(){
+        double base=max(HP)*.03;
+        seal(6000,false);
+        assertEquals(40+base,value(HP),1e-8);
+        seal(7000,false);
+        assertEquals(40+base*2.1,value(HP),1e-8);
+        assertEquals(20+max(MP)*.12,value(MP),1e-8);
+        seal(8000,true);
+        assertEquals(40+base*2.1,value(HP),1e-8);
+        tick(9000);
+        assertEquals(40+base*3.1,value(HP),1e-8);
+        seal(10000,false);
+        seal(90000,false);
+        assertEquals(max(HP),value(HP),1e-8);
+    }
+    @Test void sealRespectsDamageAndAdmission(){
+        seal(6000,false);
+        double before=value(HP);
+        pulses.note(life,TOOK_HIT);
+        seal(7000,false);
+        seal(8000,false);
+        assertEquals(before,value(HP));
+        ready=false;
+        seal(18000,false);
+        assertEquals(before,value(HP));
+    }
+    @Test void defenseIsProjectedForPositiveDefenseOnly(){
+        assertEquals(105,PaperCombat.incomingDefense(100,true),1e-8);
+        assertEquals(100,PaperCombat.incomingDefense(100,false));
+        assertEquals(-5,PaperCombat.incomingDefense(-5,true));
+        assertEquals(0,PaperCombat.incomingDefense(0,true));
+    }
     @Test void combatAndDodgeSettleAgainstRealPools() {
         pulses.note(life,DEALT_DAMAGE);
         pulses.note(life,DODGED);

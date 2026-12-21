@@ -1,0 +1,28 @@
+{
+  "inputs": 685,
+  "inputs_sha256": "443449c0229f505aabc6df3716dc4394ef662c2e6e49e37ce922b09e356e69e2",
+  "runs": {
+    "focused": {
+      "xml": 50,
+      "tests": 245,
+      "sha256": "2bb05707bda67ec1853fe5303041e202a27d9246a1f09dd9c81553cf65c8c632",
+      "added": [
+        "deadlineStillHoldsAcrossTickWrap",
+        "deathReconnectAndDifferentAltarInvalidateFactionConfirmation",
+        "resetPreservesOneBallotButDoesNotRevealTheOldChoice(Path)",
+        "sameWorldAndConnectionAfterRoundTripDoNotRestoreOffer"
+      ]
+    },
+    "regression": {
+      "xml": 277,
+      "tests": 1961,
+      "sha256": "e193ffda582af144562c13bebecffbac782385212cea70dcfcea86a0d4d5f78e",
+      "added": [
+        "deadlineStillHoldsAcrossTickWrap",
+        "deathReconnectAndDifferentAltarInvalidateFactionConfirmation",
+        "resetPreservesOneBallotButDoesNotRevealTheOldChoice(Path)",
+        "sameWorldAndConnectionAfterRoundTripDoNotRestoreOffer"
+      ]
+    }
+  }
+}

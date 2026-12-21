@@ -1,0 +1,38 @@
+{
+  "inputs": 665,
+  "inputsSHA256": "4a6d06fed74986fb7b050d06bbce46d66871aa237385bcbb2b2491f9b124dddf",
+  "changedFiles": {
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "13503a80e0f583f1eac2c6e26adc17df306f77bd8ecd1151af7a9e0cd7e24ea6",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianBoundary.java": "a617848ddf701b2668393e7ce05f81fe10d8f2e1f7910d577ca2a800e5c803d7",
+    "src/test/java/com/ashenrealms/rpg/listeners/GuardianBoundaryTest.java": "98d4e86a2b42aa8643d97cec7c88466a5378d33a0b8c4d471eaf0dfaf8a8fa30"
+  },
+  "focused": {
+    "path": ".runtime_sandbox/m4_townwalk14/focused.log",
+    "sha256": "090048defcaf6f56db267a52df0ebb4155c2aa9be80f2a0c7baf78b9ed7de49a",
+    "suites": 16,
+    "tests": 90,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "regression": {
+    "path": ".runtime_sandbox/m4_townwalk14/regression.log",
+    "sha256": "33548fdd37d419c6c17307cb68179aa90511226220c9b9253cd8971b49019315",
+    "suites": 263,
+    "tests": 1914,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "jar": "568624fd22cda30e3290eb86c40622204bad00a73cd82faaeed2fdc5588cf78a",
+  "pkglog": "de19a15feeb88665128b9d746fb9dbe61e309e041d12da39b187bf1fbd44423f",
+  "changedClasses": [
+    "com/ashenrealms/rpg/listeners/GuardianArena$1.class",
+    "com/ashenrealms/rpg/listeners/GuardianArena$Footprint.class",
+    "com/ashenrealms/rpg/listeners/GuardianArena.class",
+    "com/ashenrealms/rpg/listeners/GuardianBoundary$Event.class",
+    "com/ashenrealms/rpg/listeners/GuardianBoundary$Phase.class",
+    "com/ashenrealms/rpg/listeners/GuardianBoundary.class"
+  ],
+  "comparedTo": "1b3b476bc4e0f9538f859de570a4c6d72840cbfa6784c3526d5518a1b029b151"
+}

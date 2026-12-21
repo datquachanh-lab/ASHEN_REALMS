@@ -1,0 +1,202 @@
+{
+  "progression": {
+    "floor": 5,
+    "unlock_next_world": "world_06",
+    "unlock_required_level": 37,
+    "unlock_required_seal": "floor_05_seal",
+    "unlock_required_relic": "soul_prism",
+    "main_quests": [
+      {
+        "id": "q_world_05_01",
+        "step": 1,
+        "title": "Candle in the Mist",
+        "giver_npc": "npc_world_05_quest",
+        "type": "TALK_AND_PREPARE",
+        "reward_gold": 750
+      },
+      {
+        "id": "q_world_05_02",
+        "step": 2,
+        "title": "Toll of the Restless",
+        "giver_npc": "npc_world_05_quest",
+        "type": "SLAY_AND_GATHER",
+        "target_mobs": [
+          "noctharis_bell_acolyte",
+          "noctharis_chime_chandelier",
+          "noctharis_coffin_mimic",
+          "noctharis_crawling_hand"
+        ],
+        "slay_count": 16,
+        "gather_materials": {
+          "mat_floor_09": 4,
+          "mat_floor_10": 2
+        },
+        "reward_gold": 1500,
+        "reward_stones": {
+          "stone_t5": 2
+        }
+      },
+      {
+        "id": "q_world_05_03",
+        "step": 3,
+        "title": "Full Sentinel Ward",
+        "giver_npc": "npc_world_05_blacksmith",
+        "type": "BLACKSMITH_MILESTONE",
+        "target_tier": "T6",
+        "reward_gold": 1500,
+        "reward_stones": {
+          "stone_t5": 2
+        }
+      },
+      {
+        "id": "q_world_05_04",
+        "step": 4,
+        "title": "Four Wardens of the Nave",
+        "giver_npc": "npc_world_05_gatekeeper",
+        "type": "ELITE_AND_MINIBOSS_HUNT",
+        "target_elites": [
+          "noctharis_blood_mirror",
+          "noctharis_crypt_vampire",
+          "noctharis_hearse_wraith"
+        ],
+        "elite_count": 4,
+        "target_mini_bosses": [
+          "noctharis_belfry_leviathan",
+          "noctharis_cathedral_reaper",
+          "noctharis_dullahan_rider",
+          "noctharis_iron_ophanim"
+        ],
+        "mini_boss_count": 1,
+        "reward_gold": 2250,
+        "reward_item": "challenge_key_world_05"
+      },
+      {
+        "id": "q_world_05_05",
+        "step": 5,
+        "title": "Oracle of the Veiled Prophet",
+        "giver_npc": "npc_world_05_gatekeeper",
+        "type": "WORLD_GUARDIAN_BOSS",
+        "requires_item": "challenge_key_world_05",
+        "target_boss": "noctharis_veiled_prophet",
+        "reward_gold": 3750,
+        "reward_floor_seal": "floor_05_seal",
+        "reward_divine_relic": "soul_prism"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "npc_world_05_blacksmith",
+      "name": "Relic Smith Corvus",
+      "role": "BLACKSMITH",
+      "command": "/ashen blacksmith",
+      "pos": [
+        32,
+        70,
+        -18
+      ]
+    },
+    {
+      "id": "npc_world_05_quest",
+      "name": "Abbess Seraphina",
+      "role": "MAIN_QUEST_GIVER",
+      "pos": [
+        -32,
+        70,
+        -18
+      ]
+    },
+    {
+      "id": "npc_world_05_gatekeeper",
+      "name": "Belfry Watcher Malrik",
+      "role": "BOSS_GATEKEEPER",
+      "pos": [
+        0,
+        70,
+        92
+      ]
+    }
+  ],
+  "drops": {
+    "NORMAL": [
+      {
+        "item": "mat_floor_09",
+        "chance": 40.0,
+        "low": 1,
+        "high": 2
+      },
+      {
+        "item": "mat_floor_10",
+        "chance": 15.0,
+        "low": 1,
+        "high": 1
+      },
+      {
+        "item": "stone_t5",
+        "chance": 5.0,
+        "low": 1,
+        "high": 1
+      }
+    ],
+    "ELITE": [
+      {
+        "item": "mat_floor_09",
+        "chance": 80.0,
+        "low": 3,
+        "high": 5
+      },
+      {
+        "item": "mat_floor_10",
+        "chance": 50.0,
+        "low": 1,
+        "high": 3
+      },
+      {
+        "item": "stone_t5",
+        "chance": 25.0,
+        "low": 1,
+        "high": 2
+      }
+    ],
+    "MINI_BOSS": [
+      {
+        "item": "mat_floor_09",
+        "chance": 100.0,
+        "low": 10,
+        "high": 15
+      },
+      {
+        "item": "mat_floor_10",
+        "chance": 100.0,
+        "low": 5,
+        "high": 8
+      },
+      {
+        "item": "stone_t5",
+        "chance": 100.0,
+        "low": 3,
+        "high": 5
+      }
+    ],
+    "WORLD_GUARDIAN": [
+      {
+        "item": "mat_floor_09",
+        "chance": 100.0,
+        "low": 20,
+        "high": 30
+      },
+      {
+        "item": "mat_floor_10",
+        "chance": 100.0,
+        "low": 10,
+        "high": 15
+      },
+      {
+        "item": "stone_t5",
+        "chance": 100.0,
+        "low": 8,
+        "high": 12
+      }
+    ]
+  }
+}

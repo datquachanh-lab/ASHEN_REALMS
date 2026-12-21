@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đường lên tháp · Ashen Realms</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px clamp(14px,4vw,64px);max-width:1480px;background:#0c191c;color:#f3edda;font:16px/1.55 system-ui}
+header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{color:#ecc27b;letter-spacing:.14em;font-weight:bold;font-size:13px}a{color:#99dcce;letter-spacing:0}h1,h2{font-family:Georgia,serif;line-height:1.15;margin:16px 0}h1{font-size:clamp(34px,4vw,58px)}h2{font-size:29px;color:#ffdc98}
+nav{border-block:1px solid #4f574d;margin:20px 0;padding:9px 0}
+button,select{cursor:pointer;border:1px solid #495a57;border-radius:5px;background:#14272a;color:inherit;font:inherit;padding:9px 12px}
+nav button{border-color:transparent;flex:auto;white-space:nowrap}button:hover,select:hover{border-color:#f2c173}button[aria-pressed=true]{background:#f3cc86;color:#162323;font-weight:bold}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(350px,1fr);gap:clamp(18px,3vw,52px)}
+select{width:100%}small,footer,.note{color:#b4c6bf;font-size:14px}p{margin:10px 0}
+svg{display:block;width:100%;background:#102226;border:1px solid #354b4a;margin:12px 0;border-radius:9px}
+text{fill:#ecf3e7;font-family:system-ui;font-weight:700;text-anchor:middle}
+strong,b{color:#ffd280}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;border-bottom:1px solid #334b4d;padding:8px 4px}td:first-child,th:first-child{text-align:left}th{color:#bdd6ca}
+code{color:#9de6cd;font-size:15px}footer{border-top:1px solid #475450;padding:16px 0;margin-top:24px}
+@media(max-width:860px){main{grid-template-columns:1fr}nav button{font-size:14px;padding:7px}section{min-width:0}header{font-size:11px}}
+</style>
+<header>ASHEN REALMS　 /　 SUMMIT V5<a href="circuit.html">Sơ đồ cổng Nexus ↗</a></header>
+<h1>Đường lên tháp</h1>
+<nav id="floors" aria-label="Tầng"></nav>
+<main>
+<section><div class="bar"><b id="floor"></b><button id="zoom" type="button"></button></div>
+<svg id="map" role="img" aria-label="Tuyến đi từ thành"></svg>
+<small>◆ Thành　 <b>━ Đường đã đo</b>　 1–6 Bãi săn　 B Mini boss　 G Guardian</small></section>
+<section><label for="pick">Chọn đích từ thành</label><select id="pick"></select>
+<div id="detail" aria-live="polite"></div>
+</section></main>
+<footer>Paper 1.21.4 · Đường sáng đo với vị trí mô phỏng trên Summit V5. Độ dài tính theo mặt phẳng X/Z. Chỉ số cơ bản lấy từ cấu hình. Tần suất chọn loại quái khác với tỷ lệ rơi vật phẩm. Dùng <code>/ashen tower</code> để tìm đường về Nexus.</footer>
+<script>
+const floors=/*ATLAS*/;
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('vi-VN');
+const titles=['Bãi săn','Mini boss','Guardian thường','Vô Tận','Nhận và trả nhiệm vụ','Lò Rèn','Người giữ cổng'];
+const group=i=>i<6?0:i<10?1:i-8;
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let floor=0,id=0,zoom=false;
+function link(){history.replaceState(null,'','#'+[floor+1,id+1,Number(zoom)].join('-'))}
+function render(){
+ const d=floors[floor],r=d.routes[id],g=group(id);
+ el('floor').textContent='Tầng '+(floor+1)+' · '+d.name+' · Cấp '+d.routes[0].band[0]+'–'+d.routes[5].band[1];
+ el('floors').innerHTML=floors.map((t,i)=>'<button data-f="'+i+'" aria-pressed="'+(floor===i)+'">0'+(i+1)+'　'+escape(t.name)+'</button>').join('');
+ el('pick').innerHTML=d.routes.map((t,i)=>'<option value="'+i+'">'+t.tag+'　'+escape(t.title)+(t.band?' · Cấp '+t.band.join('–'):i>=12?' · '+titles[group(i)]:'')+'</option>').join('');
+ el('pick').value=id;
+ const xz=([x,z])=>'X '+x+'　Z '+z;
+ const notes=['Đường dừng ở lối vào bãi. Hãy kiểm tra mục tiêu có dấu ◆ trước khi săn.',
+ 'Dừng tại điểm chờ, kiểm tra tình trạng sân trong /ashen hunt trước khi vào.',
+ 'Đứng trên ô bên của dải đăng ký rồi dùng /ashen hunt join. Cần có chìa khóa.',
+ 'Đích là ô giữa dải đăng ký. Kiểm tra điều kiện Vô Tận tại sân trước khi tham gia.',
+ 'Nhấp phải để nhận nhiệm vụ hoặc trả bước săn và thu thập.',
+ 'Shift + nhấp phải để mở Lò Rèn. Nhấp phải để hỏi về nhiệm vụ.',
+ 'Nhấp phải để nhận chìa khóa hoặc xác nhận ấn khi đã đủ điều kiện.'];
+ const rows=r.mobs.map(([name,hp,atk,def,match])=>'<tr><td>'+(match?'<b>◆ </b>':'')+escape(name)+'</td><td>'+fmt(hp)+'</td><td>'+atk+'</td><td>'+def+'</td></tr>').join('');
+ el('detail').innerHTML='<h2>'+escape(r.title)+'</h2><p><b>'+xz(r.xz)+(r.y!==undefined?'　Y '+r.y:'')+'</b> · ≈ '+fmt(r.length)+' khối</p><p>'+notes[g]+'</p>'+
+ (r.band?'<p>Cấp '+r.band.join('–')+' · Tinh anh '+r.chance+'% · Mỗi loài thường '+fmt((100-r.chance)/4)+'%</p>':'')+
+ (rows?'<table><thead><tr><th>Đối thủ</th><th>HP</th><th>ATK</th><th>DEF</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note"><b>◆</b> Mục tiêu chính tuyến. '+(r.band?'Dòng cuối là tinh anh.':'')+'</p>':'')+
+ '<p><strong>Chính tuyến tầng '+(floor+1)+'</strong><br>Bước 2 · '+d.goals[0]+' quái thường và nguyên liệu<br>Bước 4 · '+d.goals[1]+' tinh anh, '+d.goals[2]+' mini boss</p><p><code>/ashen quest guide</code> theo tiến độ nhân vật. Dùng <code>/ashen hunt</code> để tự chọn điểm đến.</p>';
+ const extent=zoom?r.line:[[-1100,-1100],[1100,1100]];
+ const range=k=>[Math.min(...extent.map(p=>p[k])),Math.max(...extent.map(p=>p[k]))];
+ const [l,h]=range(0),[t,b]=range(1),w=Math.max(45,Math.max(h-l,b-t)*1.21),u=w/600;
+ const left=(h+l-w)/2,top=(t+b-w)/2;
+ const svg=el('map');svg.setAttribute('viewBox',[left,top,w,w].join(' '));
+ svg.setAttribute('aria-label',d.name+' · '+r.title+' · '+xz(r.xz));
+ el('zoom').textContent=zoom?'Toàn tầng':'Phóng tuyến';
+ const mark=([x,z],tag,on)=>'<circle cx="'+x+'" cy="'+z+'" r="'+u*13+'" fill="'+(on?'#ffce74':'#182d31')+'" stroke="'+(on?'#fff1bb':'#9bafa6')+'" stroke-width="'+u*1.5+'"/><text x="'+x+'" y="'+(z+4*u)+'" font-size="'+12*u+'" style="fill:'+(on?'#11201c':'#fff4cf')+'">'+tag+'</text>';
+ const line=(points,c,sw)=>'<polyline points="'+points.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+sw*u+'" stroke-linejoin="round"/>';
+ svg.innerHTML=d.border.map(a=>'<polygon points="'+a.join(' ')+'" fill="#213936" stroke="#516c61" stroke-width="'+u+'"/>').join('')+
+ d.routes.slice(0,6).map((a,i)=>'<polygon points="'+a.zone.join(' ')+'" fill="'+['#397e69','#977345','#71577d'][i>>1]+'" opacity=".85"/>').join('')+
+ d.routes.slice(0,11).map(a=>line(a.line,'#60746a',1.5)).join('')+line(r.line,'#142326',6)+line(r.line,'#ffd078',3)+
+ (zoom?'':d.routes.slice(0,11).map((a,i)=>i===id||id===11&&i===10?'':mark(a.xz,a.tag,false)).join(''))+
+ (id<12||zoom?mark(d.city,'◆',false):'')+mark(r.xz,r.tag,true)+
+ '<text x="'+(left+29*u)+'" y="'+(top+30*u)+'" font-size="'+14*u+'">↑ Bắc</text>';
+}
+function openHash(){
+ const valid=/^#[1-7](?:-(?:[1-9]|1[0-5])(?:-[01])?)?$/.test(location.hash);
+ const [f,n,z]=valid?location.hash.slice(1).split('-').map(Number):[1,1,0];
+ floor=Number.isInteger(f)&&f>=1&&f<=7?f-1:0;
+ id=Number.isInteger(n)&&n>=1&&n<=15?n-1:0;zoom=z===1||(z===undefined&&id>=12);render()
+}
+el('floors').onclick=e=>{if(e.target.dataset.f===undefined)return;floor=Number(e.target.dataset.f);link();render()};
+el('pick').onchange=e=>{id=Number(e.target.value);zoom=id>=12;link();render()};
+el('zoom').onclick=()=>{zoom=!zoom;link();render()};
+window.onhashchange=openHash;openHash()
+</script></html>

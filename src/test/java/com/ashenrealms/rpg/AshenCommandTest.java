@@ -182,9 +182,9 @@ class AshenCommandTest {
                 name -> new AshenCommand.TargetPlayer(uuid, "OfflineTarget"));
 
         command.onCommand(sender, dummyCommand(), "ashen", new String[]{"admin", "info", "OfflineTarget"});
-        awaitMessages(messages);
+        awaitMessages(messages,"OfflineTarget");
 
-        assertTrue(messages.stream().anyMatch(message -> message.contains("OfflineTarget")));
+        assertTrue(List.copyOf(messages).stream().anyMatch(message -> message.contains("OfflineTarget")));
         assertTrue(stats.getStats(uuid).isEmpty(), "Offline profile lookup must not create a stats cache entry");
     }
 
@@ -209,15 +209,17 @@ class AshenCommandTest {
                 name -> new AshenCommand.TargetPlayer(uuid, "FailureTarget"));
 
         command.onCommand(sender, dummyCommand(), "ashen", new String[]{"admin", "info", "FailureTarget"});
-        awaitMessages(messages);
+        awaitMessages(messages,"Không thể tính chỉ số");
 
-        assertTrue(messages.stream().anyMatch(message -> message.contains("Không thể tính chỉ số")));
+        assertTrue(List.copyOf(messages).stream().anyMatch(message -> message.contains("Không thể tính chỉ số")));
         assertTrue(stats.getStats(uuid).isEmpty());
     }
 
-    private static void awaitMessages(List<String> messages) {
+    private static void awaitMessages(List<String> messages,String expected) {
         long deadline = System.currentTimeMillis() + 2_000L;
-        while (messages.isEmpty() && System.currentTimeMillis() < deadline) {
+        // The sender can append multiple lines while the assertion is running.
+        while (System.currentTimeMillis() < deadline &&
+                List.copyOf(messages).stream().noneMatch(message -> message.contains(expected))) {
             try {
                 Thread.sleep(5L);
             } catch (InterruptedException ex) {

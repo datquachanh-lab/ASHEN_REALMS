@@ -1,0 +1,79 @@
+{
+  "scope": "Paper services only. Synthetic guardian trial completions with service calls. No physical combat. No player input.",
+  "inputs": 574,
+  "focused": 633,
+  "regression": 1732,
+  "prior_receipts": 2296,
+  "added": 30,
+  "awards": [
+    {
+      "stage": 1,
+      "boss": "valthera_fallen_guardian",
+      "encounter": "7f8e9fbf-55eb-4131-b89a-022baa4ac03f",
+      "world": "e0b67eb8-fc3c-4aa7-94eb-e26a8e3cd880"
+    },
+    {
+      "stage": 2,
+      "boss": "sylvaris_ancient_forest_warden",
+      "encounter": "7f382bad-7904-43ba-8c3f-b7cf1f06d7c3",
+      "world": "ab9d9485-6c92-4770-83c0-3608ee2f2453"
+    },
+    {
+      "stage": 3,
+      "boss": "khazdrumm_iron_colossus",
+      "encounter": "3f845a92-aecb-488d-8c44-6c3fb801397e",
+      "world": "396f6e3a-b1fc-48f0-8da9-e0f01a5b1913"
+    },
+    {
+      "stage": 4,
+      "boss": "drakgor_primal_behemoth",
+      "encounter": "b7933b1f-477a-49dc-97b8-d5714f7b6fce",
+      "world": "3a94ce3f-9f04-43ae-ab78-5bfe0dad6615"
+    },
+    {
+      "stage": 5,
+      "boss": "noctharis_veiled_prophet",
+      "encounter": "2938a463-b6c6-4b8d-8779-15a8d7fe17b9",
+      "world": "a61b21fa-4f61-4d8e-9cdb-fa9b25e1eb57"
+    },
+    {
+      "stage": 6,
+      "boss": "draconis_crimson_dragon_lord",
+      "encounter": "6285b00d-90f8-4bc7-9fee-daf55786d828",
+      "world": "a0cef6b1-aadf-447c-9a40-0202d87e4b73"
+    },
+    {
+      "stage": 7,
+      "boss": "aetherion_celestial_sentinel",
+      "encounter": "4bfb0f83-9a77-4fe9-9391-97e5233b1d95",
+      "world": "15305b62-6cb8-4499-a14e-2828989f8592"
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[15:29:45 ERROR]: Failed to request yggdrasil public key",
+    "[15:29:53 INFO]: [EndlessProbe] endless-step=1 world=e0b67eb8-fc3c-4aa7-94eb-e26a8e3cd880 mob=valthera_fallen_guardian encounter=7f8e9fbf-55eb-4131-b89a-022baa4ac03f hp=15295",
+    "[15:29:53 INFO]: [EndlessProbe] endless-step=2 world=ab9d9485-6c92-4770-83c0-3608ee2f2453 mob=sylvaris_ancient_forest_warden encounter=7f382bad-7904-43ba-8c3f-b7cf1f06d7c3 hp=17321",
+    "[15:29:53 INFO]: [EndlessProbe] endless-step=3 world=396f6e3a-b1fc-48f0-8da9-e0f01a5b1913 mob=khazdrumm_iron_colossus encounter=3f845a92-aecb-488d-8c44-6c3fb801397e hp=27353",
+    "[15:29:53 INFO]: [EndlessProbe] endless-step=4 world=3a94ce3f-9f04-43ae-ab78-5bfe0dad6615 mob=drakgor_primal_behemoth encounter=b7933b1f-477a-49dc-97b8-d5714f7b6fce hp=43263",
+    "[15:29:53 INFO]: [EndlessProbe] endless-step=5 world=a61b21fa-4f61-4d8e-9cdb-fa9b25e1eb57 mob=noctharis_veiled_prophet encounter=2938a463-b6c6-4b8d-8779-15a8d7fe17b9 hp=68343",
+    "[15:29:53 INFO]: [EndlessProbe] endless-step=6 world=a0cef6b1-aadf-447c-9a40-0202d87e4b73 mob=draconis_crimson_dragon_lord encounter=6285b00d-90f8-4bc7-9fee-daf55786d828 hp=108079",
+    "[15:29:53 INFO]: [EndlessProbe] endless-step=7 world=15305b62-6cb8-4499-a14e-2828989f8592 mob=aetherion_celestial_sentinel encounter=4bfb0f83-9a77-4fe9-9391-97e5233b1d95 hp=170701",
+    "[15:29:53 INFO]: [EndlessProbe] endless-verified warm=false stages=8,8,1",
+    "[15:29:53 INFO]: [EndlessProbe] endless-finished",
+    "\u001b[31;1m[15:30:01 ERROR]: Failed to request yggdrasil public key",
+    "[15:30:09 INFO]: [EndlessProbe] endless-verified warm=true stages=8,8,1",
+    "[15:30:09 INFO]: [EndlessProbe] endless-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_endless/play/server/plugins/AshenRPG/ashen_realms.db": "5bf232a05e2fe384fc7806775809d03f7c5a1145f0766779309a43f1449fecd0",
+    ".runtime_sandbox/m4_endless/target/AshenRPG.jar": "ff77c6f4803b2592de7200c260330f2d70e8fa5bd2e90681425c3767cb68fb97",
+    ".runtime_sandbox/m4_endless/play/paper.log": "1095057cb9dfdde919e3eea76c725c37ae54e3dc7f3d4e1b5af08307cd258899",
+    ".runtime_sandbox/m4_endless/play/restart.log": "1f8327fdf83db889b8e84decb009da4312d9180c49874d4176c8b96704df1d1f",
+    ".runtime_sandbox/m4_endless/play/server/plugins/AshenRPG/config.yml": "42d905ce6b59c8462d069bc26ee4594fe6d78c95435816e82748f416a67e71e2",
+    ".runtime_sandbox/m4_endless/play/server/plugins/EndlessProbe.jar": "52aaa23be9fb58aaff35735697bc04b87d8d89fb51561afc219e6ad0001af839",
+    "review/m4/probe/EndlessProbe.java": "5b32e8d02dc0de31d6117013a2fa6dddbd6710fd3e6c2b7990f95d62d65a90ae",
+    ".runtime_sandbox/m4_endless/focused.log": "790223010f5508ff676db54f6381506da68513754e1e8039c3e570071236d353",
+    ".runtime_sandbox/m4_endless/regression.log": "eacb0f60b7d859fff746ef53ec54f68dd09dc60fa543c132ec3d2297890c3152"
+  }
+}

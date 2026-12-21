@@ -30,7 +30,7 @@ import java.util.UUID;
 
 /** Owns the S4 registration and the single main-thread pump. */
 public final class PaperCombat implements AutoCloseable {
-    private static final Set<String> TOWER_WORLDS = Set.of("floor_01_valthera", "floor_02_sylvaris",
+    private static final Set<String> LEGACY_TOWER_WORLDS = Set.of("floor_01_valthera", "floor_02_sylvaris",
             "floor_03_khaz_drumm", "floor_04_drakthar", "floor_05_fenrir", "floor_06_noctharis",
             "floor_07_aurelion", "world_eternal_nexus");
     public enum DestinationDecision { ALLOW, DENY, UNKNOWN }
@@ -163,6 +163,59 @@ public final class PaperCombat implements AutoCloseable {
     public CombatLife life() { return life; }
     public CombatHits hits() { return damage.pipeline(); }
     public void dispatch(Runnable action) { mailbox.post(action); }
+    public boolean dawnwatchEnabled() {
+        return skills != null && skills.hasDawnwatch()
+                && plugin.getConfig().getBoolean("progression.nexus-dawnwatch-gate", false);
+    }
+
+    public void auction(Player player,String[] args){
+        if(dawnwatchEnabled())skills.auction.command(player,args);
+        else player.sendMessage("§eChợ chưa mở.");
+    }
+    public void trade(Player player,String[] args){
+        if(dawnwatchEnabled())skills.trade.command(player,args);
+        else player.sendMessage("§eGiao dịch chưa mở.");
+    }
+    public void guild(Player player,String[] args){
+        if(dawnwatchEnabled())skills.guild.command(player,args);
+    }
+    public void party(Player player,String[] args){
+        if(dawnwatchEnabled())skills.party.command(player,args);
+    }
+    public void quest(Player player){
+        if(dawnwatchEnabled())skills.quest(player,false);
+    }
+    public void questGuide(Player player){
+        if(dawnwatchEnabled())skills.quest(player,true);
+    }
+    public void questRewards(Player player,int floor){
+        if(dawnwatchEnabled())skills.questRewards(player,floor);
+    }
+    public void guardianReceipts(Player player,java.util.UUID encounter){
+        if(dawnwatchEnabled())skills.guardianReceipts(player,encounter);
+    }
+    public void guideEndless(Player player){
+        if(dawnwatchEnabled())skills.guideEndless(player);
+    }
+    public void joinGuardian(Player player){
+        if(dawnwatchEnabled())skills.joinGuardian(player);
+    }
+    public void huntMaterial(Player player,String id){
+        if(dawnwatchEnabled())skills.huntMaterial(player,id);
+    }
+    public void hunt(Player player,com.ashenrealms.rpg.gui.HuntDirectory guide,int slot){
+        if(dawnwatchEnabled())skills.hunt(player,guide,slot);
+    }
+    public void pointTower(Player player,com.ashenrealms.rpg.gui.TowerDirectory.Gate gate){
+        if(dawnwatchEnabled())skills.pointTower(player,gate);
+    }
+    public void towerDirectory(Player player){
+        if(dawnwatchEnabled())skills.towerDirectory(player);
+    }
+    public void enterDawnwatch(Player player) {
+        if (dawnwatchEnabled()) skills.enterDawnwatch(player);
+    }
+
     public boolean trainingGateEnabled() {
         return skills != null && plugin.getConfig().getBoolean("progression.valthera-training", false)
                 && plugin.getConfig().getBoolean("progression.nexus-training-gate", false);
@@ -172,10 +225,10 @@ public final class PaperCombat implements AutoCloseable {
         if (trainingGateEnabled()) skills.enterTraining(player);
     }
 
-    Location trainingSpawn() {
+    PracticePad trainingPad() {
         Location spawn = floorSpawn(config.getConfigurationSection("valthera-training-spawn"),
                 name -> plugin.getServer().getWorld(name));
-        return spawn != null && managed(spawn.getWorld()) && TrainingGate.safeLanding(spawn) ? spawn : null;
+        return spawn != null && managed(spawn.getWorld()) ? PracticePad.capture(spawn) : null;
     }
 
     /** The profile remains readable after training and with skills disabled. */
@@ -199,6 +252,34 @@ public final class PaperCombat implements AutoCloseable {
         return life.current(key) && (skills==null ? ticket==null
                 : ticket!=null && key.equals(ticket.session()) && skills.loading(ticket));
     }
+    void checkTowerReturn(Player player,SessionKey key,CharacterData row,java.util.function.Consumer<Boolean> resume,Runnable deny){
+        var route=com.ashenrealms.rpg.world.TowerPortal.entryFor(player.getWorld().getName());
+        if(!dawnwatchEnabled() || route==null){resume.accept(true);return;}
+        var world=player.getWorld();
+        skills.savedAccess(key,row,route).whenComplete((allowed,error)->dispatch(()->{
+            if(!life.current(key) || !player.isOnline() || plugin.getServer().getPlayer(key.uuid())!=player)return;
+            if(error!=null || allowed==null || world!=player.getWorld() || !dawnwatchEnabled()
+                    || plugin.getDatabaseManager().requiresReconciliation()
+                    || row!=null && row.generation()!=plugin.getCharacterManager().generation(key.uuid())){
+                if(error!=null)plugin.getLogger().log(java.util.logging.Level.WARNING,"Tower return "+key.uuid(),error);
+                deny.run();
+                return;
+            }
+            resume.accept(allowed);
+        }));
+    }
+    Location nexusLanding(World origin){
+        return towerRecovery(origin)?skills.sanctuary(origin,false):null;
+    }
+    boolean returnToNexus(Player player){
+        if(!dawnwatchEnabled() || player.isDead())return false;
+        var target=skills.sanctuary(player.getWorld(),false);
+        if(target==null || !com.ashenrealms.rpg.world.TowerPortal.HUB.equals(target.getWorld().getName())
+                || !sanctuaryTravel(player,target) || player.getWorld()!=target.getWorld()
+                || player.getLocation().distanceSquared(target)>.01)return false;
+        player.sendMessage("§eNhân vật chưa có quyền ở tầng đã lưu. Bạn đã trở về Nexus.");
+        return true;
+    }
     boolean finishSkillJoin(Player player,SessionKey key,com.ashenrealms.rpg.skills.SkillPorts.Life ticket,boolean showHud) {
         return joinCurrent(key,ticket) && (skills==null || skills.finishLoad(player,key,ticket,showHud));
     }
@@ -218,6 +299,12 @@ public final class PaperCombat implements AutoCloseable {
         return plugin.getCharacterManager().getCached(player.getUniqueId()).orElse(null);
     }
 
+    double incomingDefense(UUID id) {
+        return incomingDefense(stat(id,StatType.DEF),skills!=null && skills.sealed());
+    }
+    static double incomingDefense(double defense,boolean seal){
+        return seal && defense>0 ? defense*1.05 : defense;
+    }
     double stat(UUID id, StatType type) {
         return plugin.getStatManager().getStats(id).map(s -> s.getFinal(type)).orElse(0.0);
     }
@@ -227,11 +314,19 @@ public final class PaperCombat implements AutoCloseable {
     }
 
     boolean managed(World world) {
-        return managedWorld(world.getName(), config.getStringList("combat-worlds"));
+        var configured=config.getStringList("combat-worlds");
+        return managedWorld(world.getName(),configured,dawnwatchEnabled());
     }
 
     static boolean managedWorld(String name, List<String> configured) {
-        return name.equals("world_nexus") || (configured.isEmpty() ? TOWER_WORLDS.contains(name) : configured.contains(name));
+        return managedWorld(name,configured,false);
+    }
+
+    static boolean managedWorld(String name,List<String> configured,boolean towerActive){
+        if(name.equals("world_nexus"))return true;
+        if(!configured.isEmpty())return configured.contains(name);
+        if(!towerActive)return LEGACY_TOWER_WORLDS.contains(name);
+        return name.equals("world_eternal_nexus") || com.ashenrealms.rpg.world.TowerPortal.FLOORS.contains(name);
     }
 
     boolean safe(Player p) { return p.getWorld().getName().equals("world_nexus") || extensions.safe(p); }
@@ -251,8 +346,11 @@ public final class PaperCombat implements AutoCloseable {
             rejected |= safe(attacker) || from == null || !from.hasRace() || (allies && !duel);
             exempt = safe(victim) || duel || (extensions.arena(attacker) && extensions.arena(victim));
         }
-        return new CombatHits.Policy(managed(victim.getWorld()), rejected, attacker != null,
+        var policy = new CombatHits.Policy(managed(victim.getWorld()), rejected, attacker != null,
                 config.getBoolean("pvp-enabled", false), exempt);
+        if (skills == null || attacker == null || attacker == victim || !policy.managed() || rejected) return policy;
+        return policy.isolateGuardian(skills.guardianParty(skills.admittedLife(attacker)) != null,
+                skills.guardianParty(skills.admittedLife(victim)) != null);
     }
 
     private Location floorSpawn(int floor) {
@@ -272,6 +370,19 @@ public final class PaperCombat implements AutoCloseable {
         return new Location(w, s.getDouble("x"), y, s.getDouble("z"));
     }
 
+    boolean towerRecovery(World world){
+        return dawnwatchEnabled() && (com.ashenrealms.rpg.world.TowerPortal.gated(world.getName())
+                || com.ashenrealms.rpg.world.TowerPortal.HUB.equals(world.getName()));
+    }
+    Location recoveryPoint(Player player,CharacterData row){
+        var world=player.getWorld();
+        if(towerRecovery(world)){
+            boolean trained=row!=null && row.hasRace() && row.hasPlayerClass() && row.isTutorialCompleted();
+            return skills.sanctuary(world,trained);
+        }
+        return sanctuary.resolve(row.getCurrentFloor());
+    }
+
     public void aliveJoin(Player player, SessionKey key) {
         completeAliveJoin(player, key);
     }
@@ -282,13 +393,18 @@ public final class PaperCombat implements AutoCloseable {
         }
         if (plugin.getResourceManager().getCurrent(key.uuid(), com.ashenrealms.rpg.resources.ResourceType.HP) <= 0) {
             var data = data(player);
-            if (data == null || !player.teleport(sanctuary.resolve(data.getCurrentFloor()))) {
+            var point=data==null?null:recoveryPoint(player,data);
+            if (point==null || !sanctuaryTravel(player,point)) {
                 return false;
             }
             death.restore(key);
         }
         return life.alive(key)
                 && plugin.getResourceManager().getCurrent(key.uuid(), com.ashenrealms.rpg.resources.ResourceType.HP) > 0;
+    }
+
+    private boolean sanctuaryTravel(Player player,Location target){
+        return dawnwatchEnabled()?skills.cross(player,target):player.teleport(target);
     }
 
     public void notifyHudReady(com.ashenrealms.rpg.skills.SkillPorts.Life skillLife) {

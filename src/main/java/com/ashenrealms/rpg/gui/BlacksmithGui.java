@@ -131,7 +131,9 @@ public final class BlacksmithGui {
         }
 
         Object startPriceRead() {
-            if (readingPrice != null || lastAction != null || activeTab != Tab.CRAFT_T1 || selectedRecipeId == null)
+            boolean selected = activeTab == Tab.CRAFT_T1 && selectedRecipeId != null
+                    || activeTab == Tab.STONE_FUSION && !selectedFusionSourceTier.isMax();
+            if (readingPrice != null || lastAction != null || !selected)
                 return null;
             readingPrice = priceVersion;
             return priceVersion;
@@ -185,7 +187,10 @@ public final class BlacksmithGui {
         public String selectedRuneId() { return selectedRuneId; }
         public void setSelectedRuneId(String id) { this.selectedRuneId = id; }
         public Tier selectedFusionSourceTier() { return selectedFusionSourceTier; }
-        public void setSelectedFusionSourceTier(Tier tier) { this.selectedFusionSourceTier = tier; }
+        public void setSelectedFusionSourceTier(Tier tier) {
+            invalidatePrice();
+            this.selectedFusionSourceTier = Objects.requireNonNull(tier);
+        }
         public String feedback() { return feedback; }
         public void setFeedback(String feedback) { this.feedback = feedback; }
     }
@@ -337,6 +342,18 @@ public final class BlacksmithGui {
                 + (available < needed ? " • thiếu " + (needed - available) : " • đủ");
     }
 
+    static Component ingredientCost(String label,String id,long available,long needed,boolean nexus,boolean enabled){
+        Component line=Component.text(costLine(label,available,needed));
+        if(!enabled||available>=needed||id==null||!id.matches("mat_floor_(0[1-9]|1[0-4])"))return line;
+        var hunt=Component.text(" [Tìm bãi]",NamedTextColor.AQUA)
+                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen hunt "+id))
+                .hoverEvent(Component.text("Tra nguồn rơi · /ashen hunt "+id));
+        line=line.append(hunt);
+        if(nexus)line=line.append(Component.text(" [So giá]",NamedTextColor.GOLD)
+                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ah find "+id)));
+        return line;
+    }
+
     /** Does not open the smith or reconcile pending deliveries. */
     public void showCost(Player player, String templateId) {
         var recipe = recipeRegistry.findByTemplateId(templateId).orElse(null);
@@ -375,13 +392,16 @@ public final class BlacksmithGui {
                         if (data == null || data.generation() != generation) return;
                         var template = itemRegistry.findTemplate(templateId).orElse(null);
                         String name = template == null ? templateId : template.displayName();
-                        String a = itemRegistry.findMaterial(recipe.materialAId()).map(MaterialDefinition::displayName).orElse(recipe.materialAId());
-                        String b = itemRegistry.findMaterial(recipe.materialBId()).map(MaterialDefinition::displayName).orElse(recipe.materialBId());
+                        String a = materialSource(itemRegistry,recipe.materialAId());
+                        String b = materialSource(itemRegistry,recipe.materialBId());
                         player.sendMessage(MessageUtils.info(name + " [T1] • Đang có / cần"));
                         player.sendMessage(equipmentRestriction(template, data.getPlayerClass()));
                         player.sendMessage(costLine("Vàng", balance.gold(), recipe.goldCost()));
-                        player.sendMessage(costLine(a, balance.first(), recipe.materialAAmount()));
-                        player.sendMessage(costLine(b, balance.second(), recipe.materialBAmount()));
+                        boolean nexus=com.ashenrealms.rpg.world.TowerPortal.HUB.equals(player.getWorld().getName());
+                        boolean enabled=plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled()
+                                && player.hasPermission("ashenrpg.profile");
+                        player.sendMessage(ingredientCost(a,recipe.materialAId(),balance.first(),recipe.materialAAmount(),nexus,enabled));
+                        player.sendMessage(ingredientCost(b,recipe.materialBId(),balance.second(),recipe.materialBAmount(),nexus,enabled));
                         player.sendMessage("Mở /ashen blacksmith để chọn món. Chi phí sẽ được kiểm tra lại.");
                     });
                 });
@@ -863,7 +883,10 @@ public final class BlacksmithGui {
             case TIER_UPGRADE -> renderUpgradeTab(inv, player.getUniqueId(), state, forge);
             case REPAIR -> renderRepairTab(inv, player.getUniqueId(), state, forge);
             case RUNE_INFUSION -> renderRuneTab(inv, player.getUniqueId(), state, forge);
-            case STONE_FUSION -> renderFusionTab(inv, state, forge && RoyalUi.foundry(player));
+            case STONE_FUSION -> {
+                renderFusionTab(inv, state, forge && RoyalUi.foundry(player));
+                requestPrice(player, inv, state);
+            }
             case STAT_PREVIEW -> renderStatPreviewTab(inv, player.getUniqueId(), state, forge);
         }
     }
@@ -941,15 +964,33 @@ public final class BlacksmithGui {
     }
 
     private void requestPrice(Player player, Inventory inv, SessionState state) {
-        var recipe = recipeRegistry.findById(state.selectedRecipeId()).orElse(null);
-        if (recipe == null || state.generation <= 0) return;
+        if (state.generation <= 0) return;
+        String first, second;
+        if (state.activeTab() == Tab.STONE_FUSION) {
+            var src = state.selectedFusionSourceTier();
+            var input = itemRegistry.findStone(src);
+            var output = src.next().flatMap(itemRegistry::findStone);
+            if (input.isEmpty() || output.isEmpty()) {
+                state.priceUnavailable = true;
+                fusionAction(inv,state,List.of());
+                return;
+            }
+            first = input.get().id();
+            second = output.get().id();
+        } else {
+            if (state.activeTab() != Tab.CRAFT_T1 || state.selectedRecipeId() == null) return;
+            var recipe = recipeRegistry.findById(state.selectedRecipeId()).orElse(null);
+            if (recipe == null) return;
+            first = recipe.materialAId();
+            second = recipe.materialBId();
+        }
         Object version = state.startPriceRead();
         if (version == null) return;
         UUID id = player.getUniqueId();
         long life = state.generation;
         long epoch = state.epoch;
         var holder = inv.getHolder();
-        plugin.getDatabaseManager().supplyAsync(c -> CraftingBalances.read(c,id,life,recipe))
+        plugin.getDatabaseManager().supplyAsync(c -> CraftingBalances.read(c,id,life,first,second))
                 .whenComplete((result, error) -> {
                     if (!plugin.isEnabled()) return;
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
@@ -963,7 +1004,15 @@ public final class BlacksmithGui {
                             return;
                         }
                         characterManager.getCached(id).filter(c -> c.generation() == life)
-                                .ifPresent(c -> renderCraftAction(top,state,c.getPlayerClass(),top.getHolder() instanceof AshenGuiHolder gui && gui.styled() && RoyalUi.foundry(player)));
+                                .ifPresent(c -> {
+                                    if (state.activeTab() == Tab.STONE_FUSION) {
+                                        var worn = equipmentManager.getEffectiveLoadout(id).equippedItems();
+                                        fusionAction(top,state,FusionBudget.describe(id,life,worn,state.selectedFusionSourceTier(),
+                                                enhancementConfig,state.balances));
+                                    } else {
+                                        renderCraftAction(top,state,c.getPlayerClass(),top.getHolder() instanceof AshenGuiHolder gui && gui.styled() && RoyalUi.foundry(player));
+                                    }
+                                });
                     });
                 });
     }
@@ -995,7 +1044,7 @@ public final class BlacksmithGui {
                     .name(Component.text(mat.displayName()+" ×"+cost,GOLD_ACCENT))
                     .lore(List.of(held == null ? Component.text("Cần "+cost,NamedTextColor.GRAY)
                                     : balanceLine("Trong ví",held,cost),
-                            Component.text("Nguyên liệu • Tầng "+mat.floor(),NamedTextColor.GRAY)));
+                            Component.text(ForgeSources.location(mat.floor()),NamedTextColor.GRAY)));
             inv.setItem(slot,ForgeIcon.preview(icon));
         });
     }
@@ -1064,6 +1113,9 @@ public final class BlacksmithGui {
             lore.add(Component.text("Trang bị vẫn hỏng sau khi nâng bậc.", NamedTextColor.RED));
         lore.add(Component.text("Đá " + rule.stoneTier() + " ×" + rule.stoneCost() + " • "
                 + rule.goldCost() + " vàng", NamedTextColor.GOLD));
+        lore.add(Component.text(ForgeSources.stoneSource(rule.stoneTier()),NamedTextColor.AQUA));
+        registry.findStone(rule.stoneTier()).filter(s->ForgeSources.huntStone(registry,s.id()).isPresent())
+                .ifPresent(s->lore.add(Component.text("Tìm bãi · /ashen hunt "+s.id(),NamedTextColor.AQUA)));
         lore.add(Component.text("Tỉ lệ cơ bản: " + SmithFeedback.percent(rule.successRate()), NamedTextColor.YELLOW));
         if (rule.successRate() < 1) {
             lore.add(Component.text("Thất bại giữ bậc, mất vàng và đá.", NamedTextColor.RED));
@@ -1217,13 +1269,11 @@ public final class BlacksmithGui {
             inv.setItem(CONTENT_SLOTS[i], stoneCard(t,foundry)
                     .name(Component.text("5x " + t.name() + " -> 1x " + t.next().orElse(Tier.T7).name(),
                             selected ? GOLD_ACCENT : NamedTextColor.WHITE, TextDecoration.BOLD))
-                    .lore(List.of(Component.text(selected ? ">> Đang chọn <<" : "Nhấn để chọn",
-                            selected ? NamedTextColor.GREEN : NamedTextColor.GRAY)))
+                    .lore(fusionLore(t,selected))
                     .persistentString(actionKey, "fusion:" + t.name())
                     .hideFlags()
                     .build());
         }
-        List<Component> lore = new ArrayList<>();
         Tier src = state.selectedFusionSourceTier();
         src.next().ifPresent(dest -> {
             inv.setItem(FIRST_PREVIEW,ForgeIcon.preview(stoneCard(src,foundry)
@@ -1231,8 +1281,18 @@ public final class BlacksmithGui {
             inv.setItem(SECOND_PREVIEW,ForgeIcon.preview(stoneCard(dest,foundry)
                     .name(Component.text("Nhận 1 đá "+dest.name(),NamedTextColor.GREEN))));
         });
+        fusionAction(inv,state,List.of());
+    }
+
+    private void fusionAction(Inventory inv, SessionState state, List<Component> budget) {
+        Tier src = state.selectedFusionSourceTier();
+        List<Component> lore = new ArrayList<>();
         lore.add(Component.text("Dung hợp: 5x " + src.name() + " -> 1x " + src.next().orElse(Tier.T7).name(), NamedTextColor.AQUA));
         lore.add(Component.text("Chi phí: " + enhancementConfig.getStoneFusion().goldCost() + " vàng", NamedTextColor.GOLD));
+        if (state.priceUnavailable) lore.add(Component.text("Chưa xác minh được ví.",NamedTextColor.YELLOW));
+        else if (budget.isEmpty()) lore.add(Component.text("Đang kiểm tra ví…",NamedTextColor.GRAY));
+        else lore.addAll(budget);
+        lore.addAll(fusionLore(src,null));
         if (state.feedback() != null) {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
         }
@@ -1241,6 +1301,15 @@ public final class BlacksmithGui {
                 .lore(lore)
                 .hideFlags()
                 .build());
+    }
+
+    private List<Component> fusionLore(Tier tier,Boolean selected){
+        List<Component> lines=new ArrayList<>();
+        for(String hint:ForgeSources.fusionAdvice(tier,enhancementConfig))
+            lines.add(Component.text(hint,lines.isEmpty()?NamedTextColor.AQUA:NamedTextColor.YELLOW));
+        if(selected!=null)lines.add(Component.text(selected?">> Đang chọn <<":"Nhấn để chọn",
+                selected?NamedTextColor.GREEN:NamedTextColor.GRAY));
+        return lines;
     }
 
     private List<String> previewLines(UUID uuid, SessionState state) {

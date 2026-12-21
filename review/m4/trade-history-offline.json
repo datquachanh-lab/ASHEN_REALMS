@@ -1,0 +1,39 @@
+{
+  "inputs": 665,
+  "inputsSHA256": "58594c23c9ed295131aa6240178e620a7c0f273d6f0719cb2590bd6f8ea23637",
+  "changedFiles": {
+    "src/main/java/com/ashenrealms/rpg/character/TradeManager.java": "c84c16d65615c0ab42d23df17c909eee52b0074077f64b2591e666a62391d48a",
+    "src/main/java/com/ashenrealms/rpg/database/ItemTransactionLedger.java": "735d7278d8fd31795bb3755c5179f52e75c52156e58c6aca416094dde38fd047",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperTrade.java": "e5c8cbeb35432f4db33edcfb71a84e28e89253888570151c4d95e4a34ed4c262",
+    "src/test/java/com/ashenrealms/rpg/database/ValtheraTradeTest.java": "ea8b814ebc93fc14deab7c4a13aa6b139718fd76629fe82acad27377de4ebe55"
+  },
+  "focused": {
+    "path": ".runtime_sandbox/m4_townwalk15/focused.log",
+    "sha256": "c8bfa15b13f9f41c4a658767dae42a37758c54e7e01597f8485f9b5ddf097734",
+    "suites": 4,
+    "tests": 53,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "regression": {
+    "path": ".runtime_sandbox/m4_townwalk15/regression.log",
+    "sha256": "e307f62a03c9b885bbc728160ba70ebc0544c8a3d58a3a3629544ebdcf85554a",
+    "suites": 263,
+    "tests": 1917,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "jar": "c3cd7c6e940dbe3a71757cea7b48ca78fd7f31a23d802b726011a533c9d3364f",
+  "pkglog": "109f24eb1bf4f0f7603c40bf7e6c673924297e5a81a168cb8fed7e530b84782f",
+  "changedClasses": [
+    "com/ashenrealms/rpg/character/TradeManager$Offer.class",
+    "com/ashenrealms/rpg/character/TradeManager$Statement.class",
+    "com/ashenrealms/rpg/character/TradeManager.class",
+    "com/ashenrealms/rpg/database/ItemTransactionLedger.class",
+    "com/ashenrealms/rpg/listeners/PaperTrade$1.class",
+    "com/ashenrealms/rpg/listeners/PaperTrade.class"
+  ],
+  "comparedTo": "568624fd22cda30e3290eb86c40622204bad00a73cd82faaeed2fdc5588cf78a"
+}

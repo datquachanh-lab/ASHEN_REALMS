@@ -1,0 +1,107 @@
+package com.ashenrealms.rpg.gui;
+
+import com.ashenrealms.rpg.world.TowerPortal;
+import com.ashenrealms.rpg.world.TowerPortal.Route;
+import com.ashenrealms.rpg.gui.TowerDirectory.Gate;
+import java.io.*;
+import java.util.*;
+import org.bukkit.Particle;
+import org.bukkit.entity.Player;
+
+/** Separate plaza grids. Stop short of the portal so crossing stays deliberate. */
+public final class NexusWalk {
+    static final int R=60,W=121;
+    private static final Map<Route,int[]> HUB=load("/config/nexus_walk_v4.txt",
+            Arrays.stream(Gate.values()).map(g->g.route).toList());
+    private static final Map<Route,int[]> FINALE=load("/config/eternal_walk_v5.txt",List.of(Route.ETERNAL_HOME));
+    public final Route route;
+    private final String name;
+    public final long generation;
+    private final int start;
+    private int last=-1,changed;
+    public NexusWalk(Gate gate,long generation,int tick){
+        this(gate.route,gate.name,generation,tick);
+    }
+    public static NexusWalk fromFinale(long generation,int tick){
+        return new NexusWalk(Route.ETERNAL_HOME,"Về Nexus",generation,tick);
+    }
+    private NexusWalk(Route route,String name,long generation,int tick){
+        this.route=route;this.name=name;this.generation=generation;start=changed=tick;
+    }
+    static int key(int x,int z){
+        return x < -R || x>R || z < -R || z>R?-1:(z+R)*W+x+R;
+    }
+    static int x(int k){return k%W-R;}
+    static int z(int k){return k/W-R;}
+    private static Map<Route,int[]> load(String resource,List<Route> routes){
+        var paths=new EnumMap<Route,int[]>(Route.class);
+        var input=NexusWalk.class.getResourceAsStream(resource);
+        if(input==null)return Map.of();
+        try(var r=new BufferedReader(new InputStreamReader(input,java.nio.charset.StandardCharsets.UTF_8))){
+            var lines=r.lines().toList();
+            if(lines.size()!=W || lines.stream().anyMatch(s->!s.matches("[.#]{121}")))return Map.of();
+            boolean[] free=new boolean[W*W];
+            for(int k=0;k<free.length;k++){
+                free[k]=lines.get(k/W).charAt(k%W)=='.';
+                for(var g:routes){
+                    var a=g.origin;
+                    if(Math.abs(x(k)-a.x())<=2 && Math.abs(z(k)-a.z())<=2)free[k]=false;
+                }
+            }
+            for(var g:routes){
+                var a=g.origin;
+                int goal=key(a.x(),a.z()-3*Integer.signum(a.z()));
+                if(goal<0 || !free[goal])continue;
+                int[] toward=new int[free.length],q=new int[free.length],offsets={1,-1,W,-W};
+                Arrays.fill(toward,-1);
+                toward[goal]=q[0]=goal;
+                int n=1;
+                for(int j=0;j<n;j++)for(int d:offsets){
+                    int i=q[j]+d;
+                    if(i<0 || i>=free.length || !free[i] || toward[i]>=0 || Math.abs(x(i)-x(q[j]))>1)continue;
+                    toward[i]=q[j];
+                    q[n++]=i;
+                }
+                paths.put(g,toward);
+            }
+        }catch(IOException e){return Map.of();}
+        return Map.copyOf(paths);
+    }
+    static int next(Gate g,int bx,int bz){
+        return next(g.route,bx,bz);
+    }
+    static int next(Route route,int bx,int bz){
+        var path=(route==Route.ETERNAL_HOME?FINALE:HUB).get(route);
+        int k=key(bx,bz);
+        if(k<0 || path==null || path[k]<0)return -1;
+        int step=path[k]-k;
+        for(int i=0;i<6 && path[k]!=k && path[k]-k==step;i++)k=path[k];
+        return k;
+    }
+    public boolean advance(Player p,int tick){
+        var origin=route.origin;
+        if(!origin.world().equals(p.getWorld().getName()))return false;
+        var at=p.getLocation();
+        int here=key(at.getBlockX(),at.getBlockZ());
+        int to=next(route,at.getBlockX(),at.getBlockZ());
+        if(to<0 || Math.abs(at.getY()-origin.y())>1){
+            p.sendMessage("§e"+name+" · X "+origin.x()+" Y "+origin.y()+" Z "+origin.z()+" · Trở lại quảng trường để bật đường sáng.");
+            return false;
+        }
+        if(here==to){
+            p.sendMessage("§6"+name+" · Bước về phía "+(z(to)>0?"Nam":"Bắc")+" qua cổng để kiểm tra điều kiện.");
+            return false;
+        }
+        if(last!=here){changed=tick;last=here;}
+        if(tick-changed>=1200 || tick-start>=6000){
+            p.sendMessage("§7Đã dừng dẫn đường. Mở /ashen tower để chọn lại.");
+            return false;
+        }
+        var delta=new org.bukkit.util.Vector(x(to)+.5-at.getX(),0,z(to)+.5-at.getZ());
+        int n=(int)Math.ceil(delta.length()*2);
+        delta.multiply(1d/n);
+        at.add(0,.55,0);
+        for(int i=0;i<n;i++)p.spawnParticle(Particle.END_ROD,at.add(delta),1,0,0,0,0);
+        return true;
+    }
+}

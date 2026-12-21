@@ -1,0 +1,43 @@
+{
+  "scope": "Offline only. No client, live combat or floor activation.",
+  "sandbox": "m4_frontier_clips_02",
+  "focused": 252,
+  "regression": 1680,
+  "inputs": 547,
+  "proof": [
+    "allSevenWorldsAndAllModelPairs",
+    "districtsAndLairsKeepNativeLevels",
+    "nativeClipsNeverResolveAcrossFloors",
+    "rejectRenamedFilesUnknownSpeciesAndSwappedGuardians(Path)"
+  ],
+  "floors": {
+    "4": {
+      "models": 23,
+      "clips": 71
+    },
+    "5": {
+      "models": 23,
+      "clips": 71
+    },
+    "6": {
+      "models": 23,
+      "clips": 71
+    },
+    "7": {
+      "models": 23,
+      "clips": 71
+    }
+  },
+  "sha256": {
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "5de90ce7c5d3b6a7374a827256c1e4909963209bcd4f9f3db1354bfa1a034c25",
+    "src/main/java/com/ashenrealms/rpg/listeners/ValtheraAgent.java": "a699ad1f62ca0c49625dc2dcd25d0c9fd659050203251cf466c8f3a0311c42bc",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/Frontier.java": "aee6a042c41cb63be9b87b11a8a736dce5f0e000bf9dedca6991890034c9f92c",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/UpperHunts.java": "fc5b3387263299c2b1476cd3873d5b5686be3b329da797ed52a57096a1828c73",
+    "src/main/resources/config/frontier_moves.json": "b6eca9160e5b0d50da8da347467e6aad00cae4ea40c9f8d0c3bf952ceba3504f",
+    "src/main/resources/config/mob_models.sha256": "ec13611d808c219e2ea4f26aa3fff3a57a1a4360658e4afdd511121da90730a3",
+    "src/test/java/com/ashenrealms/rpg/listeners/ValtheraModelOwnershipTest.java": "558c0784eebc91128dbc411aed6a656359eb3bc1e93a782272abf9de3888bbc3",
+    "src/test/java/com/ashenrealms/rpg/world/valthera/ValtheraFrontierTest.java": "018d589e8b5e6df588708a7e1576d616f9c9ae5f9c29b20b0a7559223878ec77",
+    "focused.log": "17cc9d2af8c2c01acbbc71edcfe5df255fc6ef4b197e3ad4858881491d7bf178",
+    "regression.log": "5aad1e7fef48ab36eda3e6d7dc438a2373a3815127d2c3cbc1b45d9bbf86cb54"
+  }
+}

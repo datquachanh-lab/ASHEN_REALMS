@@ -1,0 +1,154 @@
+{
+  "stats": {
+    "tests": 1633,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 516,
+  "xml": 188,
+  "tests": [
+    "onlyDirectsToHuntWhileStillNeeded",
+    "directsPlayerBackToAldricWithActualProgress"
+  ],
+  "source_manifest": "764137d8f14e22f4034e929f020cbcb8e7918af4eecbc9b0818cc0c4cdde187d",
+  "jar": "390fea1a89c4af7a18a602493bd2a894c3a77fb9f8a3a3e4a521ad1cc9dda364",
+  "paper": [
+    "\u001b[31;1m[22:48:59 ERROR]: Failed to request yggdrasil public key",
+    "[22:49:01 INFO]: [TalkProbe] Loading server plugin TalkProbe v1",
+    "[22:49:06 INFO]: [TalkProbe] Enabling TalkProbe v1",
+    "[22:49:10 INFO]: [TalkProbe] talk-npc=npc_world_01_quest id=615bd609-9574-4f4d-adf9-6d5df63a9976",
+    "[22:49:10 INFO]: [TalkProbe] talk-npc=npc_world_01_blacksmith id=1470e171-4b3f-43c7-b4b7-11874c356824",
+    "[22:49:10 INFO]: [TalkProbe] talk-npc=npc_world_01_gatekeeper id=5bbdfdec-f614-4dd1-a149-9fcebdd0b3df",
+    "[22:49:10 INFO]: [TalkProbe] talk-events=18 admissions=3 retired=3",
+    "[22:49:10 INFO]: [TalkProbe] talk-finished",
+    "[22:49:10 INFO]: [TalkProbe] Disabling TalkProbe v1",
+    "[22:49:11 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "walk": {
+    "steps": 270,
+    "sample": [
+      [
+        95,
+        66,
+        175
+      ],
+      [
+        91,
+        66,
+        164
+      ],
+      [
+        91,
+        66,
+        149
+      ],
+      [
+        91,
+        66,
+        134
+      ],
+      [
+        91,
+        66,
+        119
+      ],
+      [
+        91,
+        66,
+        104
+      ],
+      [
+        91,
+        66,
+        89
+      ],
+      [
+        91,
+        66,
+        74
+      ],
+      [
+        81,
+        66,
+        69
+      ],
+      [
+        66,
+        66,
+        69
+      ],
+      [
+        51,
+        66,
+        69
+      ],
+      [
+        36,
+        66,
+        69
+      ],
+      [
+        21,
+        66,
+        69
+      ],
+      [
+        6,
+        66,
+        69
+      ],
+      [
+        -5,
+        66,
+        65
+      ],
+      [
+        -10,
+        66,
+        55
+      ],
+      [
+        -10,
+        66,
+        40
+      ],
+      [
+        -10,
+        66,
+        25
+      ],
+      [
+        -10,
+        66,
+        10
+      ]
+    ]
+  },
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_talk2\\focused.log": "9556dea382e44a61eac794b7af70280c5399770317b9000f8dda8e4bdc48fd33",
+    ".runtime_sandbox\\m4_valthera_talk2\\regression.log": "4ec48aeec36efb1203e994977937fd9899aeb837068ca483ca209ac84b80c23c",
+    "review\\m4\\probe\\TalkProbe.java": "4f4a559d106eb0050e40a73d593b60608eceb66a1f77cecf170c25178861c03b",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\plugins\\AshenRPG.jar": "390fea1a89c4af7a18a602493bd2a894c3a77fb9f8a3a3e4a521ad1cc9dda364",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\plugins\\TalkProbe.jar": "571a1fb41d9b4a60d53759c28811ee509df3be86d3cf15090a7eec0fcb3ea1db",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\plugins\\ValtheraVisuals.jar": "75e0c7dfa28de1e5cfd9f47bef0a50ad3e3e1916549bb8fe2f597bfec0ee42bb",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\level.dat": "528e2acd92d35a86bb374d721410c4950865b1ba9884517f4822226e0f1f75c4",
+    "review\\m4\\map-paper.json": "fff3310b1e044f606f92722b024860e36444198ef47c2bba85042813511b98db",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\paper.log": "6a250f737259c922482f1241e736201b1c05d0ec67a4fe718ec96d723d9e51a9",
+    "tools\\m4\\survey_routes.py": "af69c718a5d82a80470b6651fbec9820c693cce7850d29ee9b901a300c3820ec",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.-1.-1.mca": "d3de6099a4c61115b9f127c196ca62998d73a5142f3fd3cfc1a573b760638a3a",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.-1.-2.mca": "774c87ee5b4dac6cbff4aeaad20eb09b49ae174c0635c1abfbe68d3855ddd7bb",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.-1.0.mca": "323bb9273d3b40520fd8033196d041884ecdcb2b9c4a6d289ddb92f541d2430b",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.-1.1.mca": "f6e1de6a00d267e2e95da2c7a4c4c6758ce017f560b45b56b6ca0cdc3abd3931",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.-2.0.mca": "15713fff5457f6aabc77fdfd5acdb96fa4f6544f07d40d7b26b72582b38458e6",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.0.-1.mca": "50cf77e5fc308bdd356a079e59fda9d6b9a0d7071e8507bc4e6a2073cb2eacd3",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.0.0.mca": "1cdd0f3c96e3d20e1f3ff0e23b4d21214f0947d63f4cebb2d1d2ff69302e3bce",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.0.1.mca": "ce0fb918a06181d430991891234802eca9552cff7bdde26af5d6cab30d85785b",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.1.-1.mca": "9a6ab1dd994395b84a9fdee926bb39e2651051684e122b78f6cece216d9520ab",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.1.0.mca": "099dce73b643ecd6decf3d70b2d9ba93d2c89d5d27ed4b3ca2f39611e14f556f",
+    ".runtime_sandbox\\m4_valthera_talk2\\play\\server\\floor_01_valthera\\region\\r.1.1.mca": "e420a67ce5489a4067f43c26d512bfa6f37919fdd6bb326e6709c3ec88c407bc"
+  }
+}

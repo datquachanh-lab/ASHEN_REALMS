@@ -1,0 +1,770 @@
+{
+  "scope": "Manual RenderPipeline.tick x2 per tick on idle Paper trackers. No client or network send. Repeated clip names cannot prove restart.",
+  "focused": 108,
+  "regression": 1849,
+  "suites": 247,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "framesPerRun": 2150,
+  "runs": [
+    {
+      "log": "paper.log",
+      "stats": {
+        "valthera_ashen_wolf/skill_1": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 78,
+          "entriesAfter": 46,
+          "entriesAtCue": 11
+        },
+        "valthera_briar_stalker/skill_1": {
+          "next": "skill_2",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 89,
+          "entriesAfter": 78,
+          "entriesAtCue": 11
+        },
+        "valthera_crimson_executioner/guillotine_verdict": {
+          "next": "crimson_tempest",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 98,
+          "entriesAfter": 83,
+          "entriesAtCue": 3
+        },
+        "valthera_fallen_guardian/p2_radiant_pillars": {
+          "next": "p1_solaris_combo",
+          "switchFrame": 58,
+          "distinct": true,
+          "entriesBefore": 110,
+          "entriesAfter": 72,
+          "entriesAtCue": 9
+        },
+        "valthera_gilded_warhound/gilded_jaw_rend": {
+          "next": "tail_halberd_drift",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 67,
+          "entriesAfter": 121,
+          "entriesAtCue": 11
+        },
+        "valthera_mercenary_halberdier/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 67,
+          "entriesAfter": 67,
+          "entriesAtCue": 10
+        },
+        "valthera_moss_sentinel/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 100,
+          "entriesAfter": 100,
+          "entriesAtCue": 10
+        },
+        "valthera_moss_sentinel/skill_1": {
+          "next": "skill_2",
+          "switchFrame": 60,
+          "distinct": true,
+          "entriesBefore": 102,
+          "entriesAfter": 38,
+          "entriesAtCue": 10
+        },
+        "valthera_moss_sentinel/skill_2": {
+          "next": "attack",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 68,
+          "entriesAfter": 98,
+          "entriesAtCue": 10
+        },
+        "valthera_pebble_golem/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 100,
+          "entriesAfter": 100,
+          "entriesAtCue": 10
+        },
+        "valthera_pebble_golem/skill_1": {
+          "next": "attack",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 122,
+          "entriesAfter": 98,
+          "entriesAtCue": 10
+        },
+        "valthera_rotting_hound/skill_1": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 78,
+          "entriesAfter": 46,
+          "entriesAtCue": 11
+        },
+        "valthera_rusted_rat/skill_1": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 110,
+          "entriesAfter": 41,
+          "entriesAtCue": 10
+        },
+        "valthera_starving_brigand/skill_1": {
+          "next": "attack",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 113,
+          "entriesAfter": 55,
+          "entriesAtCue": 4
+        },
+        "valthera_wardstone_colossus/cathedral_bell_quake": {
+          "next": "furnace_brazier_crash",
+          "switchFrame": 60,
+          "distinct": true,
+          "entriesBefore": 99,
+          "entriesAfter": 36,
+          "entriesAtCue": 9
+        },
+        "valthera_wardstone_colossus/furnace_brazier_crash": {
+          "next": "attack",
+          "switchFrame": 70,
+          "distinct": true,
+          "entriesBefore": 128,
+          "entriesAfter": 27,
+          "entriesAtCue": 9
+        },
+        "valthera_wardstone_colossus/obelisk_ruin_sweep": {
+          "next": "cathedral_bell_quake",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 93,
+          "entriesAfter": 67,
+          "entriesAtCue": 4
+        },
+        "sylvaris_elder_treant/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 78,
+          "entriesAfter": 78,
+          "entriesAtCue": 8
+        },
+        "sylvaris_grove_sentinel/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 76,
+          "entriesAfter": 76,
+          "entriesAtCue": 11
+        },
+        "sylvaris_mycelium_brute/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 78,
+          "entriesAfter": 78,
+          "entriesAtCue": 8
+        },
+        "sylvaris_snaptrap_flora/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 78,
+          "entriesAfter": 78,
+          "entriesAtCue": 8
+        },
+        "khazdrumm_magma_elemental/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 53,
+          "entriesAfter": 53,
+          "entriesAtCue": 5
+        },
+        "khazdrumm_runesmith_guard/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 55,
+          "entriesAfter": 55,
+          "entriesAtCue": 8
+        },
+        "khazdrumm_slag_slime/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 53,
+          "entriesAfter": 53,
+          "entriesAtCue": 5
+        },
+        "khazdrumm_steam_juggernaut/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 78,
+          "entriesAfter": 78,
+          "entriesAtCue": 8
+        }
+      },
+      "states": {
+        "valthera_ashen_wolf/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "20": "skill_1",
+          "24": "attack"
+        },
+        "valthera_briar_stalker/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "20": "skill_1",
+          "24": "skill_2"
+        },
+        "valthera_crimson_executioner/guillotine_verdict": {
+          "0": "-",
+          "4": "guillotine_verdict",
+          "25": "guillotine_verdict",
+          "29": "crimson_tempest"
+        },
+        "valthera_fallen_guardian/p2_radiant_pillars": {
+          "0": "-",
+          "4": "p2_radiant_pillars",
+          "29": "p2_radiant_pillars",
+          "33": "p1_solaris_combo"
+        },
+        "valthera_gilded_warhound/gilded_jaw_rend": {
+          "0": "-",
+          "4": "gilded_jaw_rend",
+          "20": "gilded_jaw_rend",
+          "24": "tail_halberd_drift"
+        },
+        "valthera_mercenary_halberdier/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "valthera_moss_sentinel/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "valthera_moss_sentinel/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "30": "skill_1",
+          "34": "skill_2"
+        },
+        "valthera_moss_sentinel/skill_2": {
+          "0": "-",
+          "4": "skill_2",
+          "25": "skill_2",
+          "29": "attack"
+        },
+        "valthera_pebble_golem/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "valthera_pebble_golem/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "25": "skill_1",
+          "29": "attack"
+        },
+        "valthera_rotting_hound/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "20": "skill_1",
+          "24": "attack"
+        },
+        "valthera_rusted_rat/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "20": "skill_1",
+          "24": "attack"
+        },
+        "valthera_starving_brigand/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "25": "skill_1",
+          "29": "attack"
+        },
+        "valthera_wardstone_colossus/cathedral_bell_quake": {
+          "0": "-",
+          "4": "cathedral_bell_quake",
+          "30": "cathedral_bell_quake",
+          "34": "furnace_brazier_crash"
+        },
+        "valthera_wardstone_colossus/furnace_brazier_crash": {
+          "0": "-",
+          "4": "furnace_brazier_crash",
+          "35": "furnace_brazier_crash",
+          "39": "attack"
+        },
+        "valthera_wardstone_colossus/obelisk_ruin_sweep": {
+          "0": "-",
+          "4": "obelisk_ruin_sweep",
+          "25": "obelisk_ruin_sweep",
+          "29": "cathedral_bell_quake"
+        },
+        "sylvaris_elder_treant/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "sylvaris_grove_sentinel/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "sylvaris_mycelium_brute/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "sylvaris_snaptrap_flora/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "khazdrumm_magma_elemental/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "khazdrumm_runesmith_guard/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "khazdrumm_slag_slime/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "khazdrumm_steam_juggernaut/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        }
+      },
+      "errors": [
+        "\u001b[31;1m[01:29:34 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "stats": {
+        "valthera_ashen_wolf/skill_1": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 78,
+          "entriesAfter": 46,
+          "entriesAtCue": 11
+        },
+        "valthera_briar_stalker/skill_1": {
+          "next": "skill_2",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 89,
+          "entriesAfter": 78,
+          "entriesAtCue": 11
+        },
+        "valthera_crimson_executioner/guillotine_verdict": {
+          "next": "crimson_tempest",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 98,
+          "entriesAfter": 83,
+          "entriesAtCue": 3
+        },
+        "valthera_fallen_guardian/p2_radiant_pillars": {
+          "next": "p1_solaris_combo",
+          "switchFrame": 58,
+          "distinct": true,
+          "entriesBefore": 110,
+          "entriesAfter": 72,
+          "entriesAtCue": 9
+        },
+        "valthera_gilded_warhound/gilded_jaw_rend": {
+          "next": "tail_halberd_drift",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 67,
+          "entriesAfter": 121,
+          "entriesAtCue": 11
+        },
+        "valthera_mercenary_halberdier/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 67,
+          "entriesAfter": 67,
+          "entriesAtCue": 10
+        },
+        "valthera_moss_sentinel/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 100,
+          "entriesAfter": 100,
+          "entriesAtCue": 10
+        },
+        "valthera_moss_sentinel/skill_1": {
+          "next": "skill_2",
+          "switchFrame": 60,
+          "distinct": true,
+          "entriesBefore": 102,
+          "entriesAfter": 38,
+          "entriesAtCue": 10
+        },
+        "valthera_moss_sentinel/skill_2": {
+          "next": "attack",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 68,
+          "entriesAfter": 98,
+          "entriesAtCue": 10
+        },
+        "valthera_pebble_golem/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 100,
+          "entriesAfter": 100,
+          "entriesAtCue": 10
+        },
+        "valthera_pebble_golem/skill_1": {
+          "next": "attack",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 122,
+          "entriesAfter": 98,
+          "entriesAtCue": 10
+        },
+        "valthera_rotting_hound/skill_1": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 78,
+          "entriesAfter": 46,
+          "entriesAtCue": 11
+        },
+        "valthera_rusted_rat/skill_1": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": true,
+          "entriesBefore": 110,
+          "entriesAfter": 41,
+          "entriesAtCue": 10
+        },
+        "valthera_starving_brigand/skill_1": {
+          "next": "attack",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 113,
+          "entriesAfter": 55,
+          "entriesAtCue": 4
+        },
+        "valthera_wardstone_colossus/cathedral_bell_quake": {
+          "next": "furnace_brazier_crash",
+          "switchFrame": 60,
+          "distinct": true,
+          "entriesBefore": 99,
+          "entriesAfter": 36,
+          "entriesAtCue": 9
+        },
+        "valthera_wardstone_colossus/furnace_brazier_crash": {
+          "next": "attack",
+          "switchFrame": 70,
+          "distinct": true,
+          "entriesBefore": 128,
+          "entriesAfter": 27,
+          "entriesAtCue": 9
+        },
+        "valthera_wardstone_colossus/obelisk_ruin_sweep": {
+          "next": "cathedral_bell_quake",
+          "switchFrame": 50,
+          "distinct": true,
+          "entriesBefore": 93,
+          "entriesAfter": 67,
+          "entriesAtCue": 4
+        },
+        "sylvaris_elder_treant/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 78,
+          "entriesAfter": 78,
+          "entriesAtCue": 8
+        },
+        "sylvaris_grove_sentinel/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 76,
+          "entriesAfter": 76,
+          "entriesAtCue": 11
+        },
+        "sylvaris_mycelium_brute/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 78,
+          "entriesAfter": 78,
+          "entriesAtCue": 8
+        },
+        "sylvaris_snaptrap_flora/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 78,
+          "entriesAfter": 78,
+          "entriesAtCue": 8
+        },
+        "khazdrumm_magma_elemental/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 53,
+          "entriesAfter": 53,
+          "entriesAtCue": 5
+        },
+        "khazdrumm_runesmith_guard/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 55,
+          "entriesAfter": 55,
+          "entriesAtCue": 8
+        },
+        "khazdrumm_slag_slime/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 53,
+          "entriesAfter": 53,
+          "entriesAtCue": 5
+        },
+        "khazdrumm_steam_juggernaut/attack": {
+          "next": "attack",
+          "switchFrame": 40,
+          "distinct": false,
+          "entriesBefore": 78,
+          "entriesAfter": 78,
+          "entriesAtCue": 8
+        }
+      },
+      "states": {
+        "valthera_ashen_wolf/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "20": "skill_1",
+          "24": "attack"
+        },
+        "valthera_briar_stalker/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "20": "skill_1",
+          "24": "skill_2"
+        },
+        "valthera_crimson_executioner/guillotine_verdict": {
+          "0": "-",
+          "4": "guillotine_verdict",
+          "25": "guillotine_verdict",
+          "29": "crimson_tempest"
+        },
+        "valthera_fallen_guardian/p2_radiant_pillars": {
+          "0": "-",
+          "4": "p2_radiant_pillars",
+          "29": "p2_radiant_pillars",
+          "33": "p1_solaris_combo"
+        },
+        "valthera_gilded_warhound/gilded_jaw_rend": {
+          "0": "-",
+          "4": "gilded_jaw_rend",
+          "20": "gilded_jaw_rend",
+          "24": "tail_halberd_drift"
+        },
+        "valthera_mercenary_halberdier/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "valthera_moss_sentinel/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "valthera_moss_sentinel/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "30": "skill_1",
+          "34": "skill_2"
+        },
+        "valthera_moss_sentinel/skill_2": {
+          "0": "-",
+          "4": "skill_2",
+          "25": "skill_2",
+          "29": "attack"
+        },
+        "valthera_pebble_golem/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "valthera_pebble_golem/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "25": "skill_1",
+          "29": "attack"
+        },
+        "valthera_rotting_hound/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "20": "skill_1",
+          "24": "attack"
+        },
+        "valthera_rusted_rat/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "20": "skill_1",
+          "24": "attack"
+        },
+        "valthera_starving_brigand/skill_1": {
+          "0": "-",
+          "4": "skill_1",
+          "25": "skill_1",
+          "29": "attack"
+        },
+        "valthera_wardstone_colossus/cathedral_bell_quake": {
+          "0": "-",
+          "4": "cathedral_bell_quake",
+          "30": "cathedral_bell_quake",
+          "34": "furnace_brazier_crash"
+        },
+        "valthera_wardstone_colossus/furnace_brazier_crash": {
+          "0": "-",
+          "4": "furnace_brazier_crash",
+          "35": "furnace_brazier_crash",
+          "39": "attack"
+        },
+        "valthera_wardstone_colossus/obelisk_ruin_sweep": {
+          "0": "-",
+          "4": "obelisk_ruin_sweep",
+          "25": "obelisk_ruin_sweep",
+          "29": "cathedral_bell_quake"
+        },
+        "sylvaris_elder_treant/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "sylvaris_grove_sentinel/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "sylvaris_mycelium_brute/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "sylvaris_snaptrap_flora/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "khazdrumm_magma_elemental/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "khazdrumm_runesmith_guard/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "khazdrumm_slag_slime/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        },
+        "khazdrumm_steam_juggernaut/attack": {
+          "0": "-",
+          "4": "attack",
+          "20": "attack",
+          "24": "attack"
+        }
+      },
+      "errors": [
+        "\u001b[31;1m[01:29:59 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_guardlevel/target/AshenRPG.jar": "f81ef7d15143b57d24f4e23c42ac336196e744b34bf740dd50c38d667b4a88d4",
+    ".runtime_sandbox/m4_guardlevel/focused.log": "a52f5c496d05ceb5c1ffddd6ee0c9f7de75464512110eb1f4482a3c6c524b21a",
+    ".runtime_sandbox/m4_guardlevel/regression.log": "6d28849d8fe9f98c0760fed10713a077f5658b48d0cad0e9644df0a21c368499",
+    "review/m4/probe/FramesProbe.java": "9ab33ff81e0fd50793df0915059969f9f9fc1c13632d55487b01572ad914e1b7",
+    ".runtime_sandbox/m4_guardlevel/frames/server/plugins/FramesProbe.jar": "2f663f8fd07dfa04470782a2bb455667dade17461d7eb75e579409054799fc72",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardlevel/frames/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardlevel/frames/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_guardlevel/frames/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    "tools/m4/combo_windows.json": "658e1590e12a1eb79e3c743397a5e5f6f3d1f3a62fe0eedaf020328ccf881119",
+    "tools/m4/ComboClock.java": "d68f375a71d29cf1e3884bd71da7c27aadfed10c0a9ec1572c9c8886658dda63",
+    ".runtime_sandbox/m4_guardlevel/frames/server/pairs.txt": "b5afa5b7ce89215e9fa1da8e3496436ee31a91c725226a0776ab423024cb87bc",
+    ".runtime_sandbox/m4_guardlevel/frames/server/plugins/BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox/m4_guardlevel/frames/server/plugins/ValtheraVisuals.jar": "1171ceb6933b167d99298a0bf86d959114d4fef9e1b3437e4cf4ba678c99e912",
+    "tools/m4/run_surge.py": "ea0828850137dbd5826eac3e04f22c0672e81dc0de6f8690e59acac0366bfd48",
+    "tools/m4/audit_frames.py": "7fec4cb66dc3393406712780fa5f351786543c424127fcfe88190a73cd3d9d6b",
+    ".runtime_sandbox/m4_guardlevel/frames/paper.log": "1d4b57980f6e8c364d212c5ca6a8fab82cb4086541fee2d7500cca5912b2b6bd",
+    ".runtime_sandbox/m4_guardlevel/frames/restart.log": "a5fe43143944ec61eaa9db04cc5c3467a6138b12cca5cac4d232d3d19f0f55ea"
+  }
+}

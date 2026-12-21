@@ -14,7 +14,11 @@ public final class SkillPorts {
         public UUID id() { return session.uuid(); }
     }
     public record Actor(Life life, String profession, String race, int level, double preRacialMp,
-                        double maxHp, double cdr, Map<String,Double> stats) {
+                        double maxHp, double cdr, Map<String,Double> stats, long characterGeneration) {
+        public Actor(Life life, String profession, String race, int level, double preRacialMp,
+                     double maxHp, double cdr, Map<String,Double> stats) {
+            this(life,profession,race,level,preRacialMp,maxHp,cdr,stats,0);
+        }
         public Actor { stats = Map.copyOf(stats); }
         public double stat(String stat) { return stats.getOrDefault(stat, 0.0); }
     }
@@ -24,6 +28,7 @@ public final class SkillPorts {
         boolean valid() { return lineOfSight && boxClear && sameWorldAndArena && Math.abs(height) <= 1.5; }
     }
     public interface WorldPort {
+        default boolean ascended(){return false;}
         default void committed(Cast cast) {}
         default long nonPlayerGeneration(UUID id) { return -1; }
         boolean current(Life life);
@@ -35,6 +40,8 @@ public final class SkillPorts {
         Target self(Actor actor);
         boolean partyAvailable(Life owner);
         List<Target> partyMembers(Life owner);
+        /** Encounter-bound links must not cross a roster reset. Solo worlds have no encounter. */
+        default UUID encounter(Life owner,UUID target){return null;}
         double distance(UUID first, UUID second);
         double hpFraction(UUID id);
         double critRoll();

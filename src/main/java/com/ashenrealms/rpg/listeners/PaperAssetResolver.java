@@ -203,6 +203,20 @@ public final class PaperAssetResolver {
                 !Long.valueOf(life).equals(tags.get(LIFE, PersistentDataType.LONG)));
     }
 
+    static boolean isSentinelArmor(ItemStack stack) {
+        String template=switch(stack.getType()) {
+            case IRON_HELMET -> "armor_ashen_helmet";
+            case IRON_CHESTPLATE -> "armor_ashen_chestplate";
+            case IRON_LEGGINGS -> "armor_ashen_leggings";
+            case IRON_BOOTS -> "armor_ashen_boots";
+            default -> null;
+        };
+        if (template==null) return false;
+        var tags=stack.getPersistentDataContainer();
+        return !tags.has(PROTECTED) && tags.has(INSTANCE,PersistentDataType.STRING)
+                && template.equals(tags.get(TEMPLATE,PersistentDataType.STRING));
+    }
+
     static WeaponCustody readUnique(Player p, int slot, long epoch, ItemRegistry registry) {
         return !WeaponCustody.weaponSlot(slot) ? null : readEquipment(p,slot,epoch,registry);
     }

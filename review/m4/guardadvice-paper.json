@@ -1,0 +1,172 @@
+{
+  "scope": "Paper GuardianTrial.prepare on synthetic members, mixed roster rejection and solo success. Advice formatting only, no client or player interaction.",
+  "columns": [
+    "floor",
+    "npc",
+    "x",
+    "y",
+    "z"
+  ],
+  "focused": 106,
+  "regression": 1847,
+  "suites": 247,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "1",
+          "npc_world_01_gatekeeper",
+          "95",
+          "66",
+          "220"
+        ],
+        [
+          "2",
+          "npc_world_02_gatekeeper",
+          "0",
+          "70",
+          "92"
+        ],
+        [
+          "3",
+          "npc_world_03_gatekeeper",
+          "0",
+          "62",
+          "92"
+        ],
+        [
+          "4",
+          "npc_world_04_gatekeeper",
+          "0",
+          "66",
+          "92"
+        ],
+        [
+          "5",
+          "npc_world_05_gatekeeper",
+          "0",
+          "70",
+          "92"
+        ],
+        [
+          "6",
+          "npc_world_06_gatekeeper",
+          "0",
+          "80",
+          "92"
+        ],
+        [
+          "7",
+          "npc_world_07_gatekeeper",
+          "0",
+          "108",
+          "92"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[00:31:15 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "1",
+          "npc_world_01_gatekeeper",
+          "95",
+          "66",
+          "220"
+        ],
+        [
+          "2",
+          "npc_world_02_gatekeeper",
+          "0",
+          "70",
+          "92"
+        ],
+        [
+          "3",
+          "npc_world_03_gatekeeper",
+          "0",
+          "62",
+          "92"
+        ],
+        [
+          "4",
+          "npc_world_04_gatekeeper",
+          "0",
+          "66",
+          "92"
+        ],
+        [
+          "5",
+          "npc_world_05_gatekeeper",
+          "0",
+          "70",
+          "92"
+        ],
+        [
+          "6",
+          "npc_world_06_gatekeeper",
+          "0",
+          "80",
+          "92"
+        ],
+        [
+          "7",
+          "npc_world_07_gatekeeper",
+          "0",
+          "108",
+          "92"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[00:31:37 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_guardadvice/target/AshenRPG.jar": "bbf8edcc563031e16262ed1721a1f7496e460be74efbffea12f3b85fc0c685e6",
+    ".runtime_sandbox/m4_guardadvice/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardadvice/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardadvice/focused.log": "6485672f2ae1e0af73ec52b54bda399ee639052cbbe3138663d11d86dce6e74d",
+    ".runtime_sandbox/m4_guardadvice/regression.log": "9722cd12a9ee83ad22d51a7186e80e71b9bafe5368e848ba54687d409aeae850",
+    ".runtime_sandbox/m4_guardadvice/play/server/plugins/GuardadviceProbe.jar": "1f7ee3c80bd672f5af59d58a51339e7696bb2c5b29abd98f562ab4a7f49afa9d",
+    ".runtime_sandbox/m4_guardadvice/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/GuardadviceProbe.java": "d4c8ac62eef3a7ad68c54a6705d6f67e927c2e8be5c0dba4e62d1f131a21a230",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_guardadvice.py": "c3dffff7a22f14a1bc3f5a7f211e261e13f0466dc443cb6fdc3bd850f293146e",
+    "src/main/resources/config/valthera.yml": "f1f81f0e5739bd410a041d29b25635bf23861f6a2ee3ac1926bfe444e1df0791",
+    "src/main/resources/config/sylvaris_quests.yml": "c877495781232386522bada660477c0080a617f4ad3e95c9fb76d4acfb36f29d",
+    "src/main/resources/config/khazrund_quests.yml": "0c6853792ed3b66cb2ea5deaf37e12fb4d501b9cb093663e48b36904b3d6a634",
+    "src/main/resources/config/world_04_hunts.json": "821149b265237615b529d96c724ee1e7e181604f73b3d64eccfbec11cc2eccc7",
+    "src/main/resources/config/world_05_hunts.json": "00d1d889f5d9c1c76c8b2b9a46d567bb921ce30db38ac4e339a1331a095b148d",
+    "src/main/resources/config/world_06_hunts.json": "eebaf2ef39e8e78e7786b05efa21b359f22afe168d0c5f3f044991ee13f7c100",
+    "src/main/resources/config/world_07_hunts.json": "4a65437d493e2e32cffc34060dce513dbd15841e3999d5684868385f773ea448",
+    ".runtime_sandbox/m4_guardadvice/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    ".runtime_sandbox/m4_guardadvice/play/server/unkeyed.txt": "99aba2deb1988b9c9d3a7945cfa51ed2f522d7a824a62f8575d4462c6612665e",
+    "tools/m4/run_surge.py": "188c37af4bb5d7814ec70641dbb6a668de1469847ba233ed7f84c5d9463d1b9e",
+    ".runtime_sandbox/m4_guardadvice/play/paper.log": "c468515e019f94e8847bf4ecdd0d850b671be6e3261b8c685b1afb73cda612e1",
+    ".runtime_sandbox/m4_guardadvice/play/restart.log": "40386efa8528458a658c84b5eef6f4707a98789544e59bd6c80babd8c93b142a"
+  }
+}

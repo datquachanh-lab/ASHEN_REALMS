@@ -1,0 +1,59 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đường săn · Ashen Realms</title>
+<style>
+*{box-sizing:border-box}body{background:#101819;color:#f9f0dc;max-width:1220px;margin:0 auto;padding:26px 4%;font:16px/1.55 system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{letter-spacing:2px;font-size:13px}h1{font:clamp(32px,5vw,60px) 'Times New Roman',serif;margin:16px 0}nav{justify-content:start}a,header,output{color:#f9c170}button,select{font:inherit;padding:9px 12px;border:1px solid #496062;border-radius:5px;background:#1b292a;color:inherit;cursor:pointer}button[aria-pressed=true]{color:#261511;background:#ffcb7c}main{margin:18px 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:26px}article,section{min-width:0}canvas,img,select,input{width:100%;display:block}canvas{background:#0c1216;border:1px solid #324240;border-radius:8px}select{margin:5px 0 12px}input{margin:19px 0;accent-color:#ffc46e}img{border-radius:6px;margin:20px 0 6px;aspect-ratio:16/9;object-fit:cover}small,footer,label{color:#bad0cb;font-size:14px}output{font-weight:700;font-variant-numeric:tabular-nums}footer{border-top:1px solid #475657;padding:18px 0}#here{font-size:20px}#read{padding-top:10px}@media(max-width:775px){main{display:flex;flex-direction:column;gap:12px}section{display:contents}article{order:1}#read{order:2}#pic{order:3}nav button{font-size:14px}}
+</style>
+<header>ASHEN REALMS　 /　 V5 <a id="back" href="index.html">Đường Guardian ↗</a></header>
+<h1>Đường săn trên hai tầng cao</h1>
+<nav><button id="fire">06 · Draconis</button><button id="sky">07 · Aetherion</button></nav>
+<main><article><canvas width="1500" height="1500" id="map" aria-label="Sơ đồ đường đi, hướng Bắc ở trên"></canvas>
+<small>C · Thành　 1–6 · Bãi săn　 B · Mini boss　 G · Guardian</small></article>
+<section><div><label>Xuất phát từ<select id="start"></select></label><label>Đi đến<select id="end"></select></label></div>
+<div id="read"><div class="line"><output id="here"></output><span id="step"></span></div>
+<input id="slider" type="range" min="0" value="0" aria-label="Bước trên đường">
+<div class="line"><button id="prev">− 25</button><button id="next">+ 25</button><button id="last">Tới đích</button></div></div>
+<div id="pic"><img id="art" alt="Cảnh dựng tại khu vực đích"><small id="desc"></small></div></section></main>
+<footer>Kéo thanh để xem X / Y / Z theo từng bước khối. Tuyến vàng đi từ thành, tâm bãi hoặc điểm chờ mini boss đến thành, cửa bãi, điểm chờ mini boss hoặc điểm tập kết Guardian. Bản đồ thể hiện đường và biên địa hình thiết kế. Độ dài đo trên khối đã lưu sau khi khởi động lại Paper, chưa đo bằng client. Dùng /ashen hunt rồi chọn đèn về thành hoặc sao Guardian. Tuyến vàng minh họa một lối đi, chỉ dẫn trong game có thể chọn nhánh khác. Cảnh đích dựng từ bản 04. <a href="routes.json">Dữ liệu</a></footer>
+<script>
+const data=/*ROUTES*/,el=id=>document.getElementById(id),ctx=el('map').getContext('2d'),s=el('start'),e=el('end'),bar=el('slider'),tag=i=>i===0?'C':i===11?'G':i>6?'B'+(i-6):i
+let n,d,path
+function choose(i){
+ n=i;d=data[i];el('fire').setAttribute('aria-pressed',!i);el('sky').setAttribute('aria-pressed',!!i);el('back').href='index.html#'+(6+n)
+ s.replaceChildren(...d.labels.slice(0,11).map((v,j)=>new Option(j?tag(j)+' · '+v:v,j)))
+ destinations(5)
+}
+function destinations(preferred){
+ e.replaceChildren(...d.labels.map((v,j)=>new Option(tag(j)+' · '+v,j)).filter(o=>d.tracks[s.value+'-'+o.value]))
+ if(d.tracks[s.value+'-'+preferred])e.value=preferred
+ route()
+}
+function route(){
+ const [[x,y,z],steps]=d.tracks[s.value+'-'+e.value]
+ path=[[x,y,z]]
+ for(const c of steps){
+ let k='NESWnesw0123'.indexOf(c),[i,h,j]=path.at(-1)
+ path.push([i+[0,1,0,-1][k%4],h+[0,1,-1][k>>2],j+[-1,0,1,0][k%4]])}
+ const q=+e.value
+ bar.max=path.length-1;bar.value=0
+ el('art').src='../'+(n?'aetherion':'draconis')+'/frame04/'+(q===0?'court':q<7?'zone'+q:q<11?tag(q):'warden')+'.png'
+ el('desc').textContent=(q===11&&+s.value!==0?'Qua thành · ':'')+d.labels[q]+' · '+path.at(-1).join(' / ')
+ draw()
+}
+function draw(){
+ const k=+bar.value,[x,y,z]=path[k]
+ el('here').textContent=[x,y,z].join(' / ');el('step').textContent=k+' / '+bar.max+' bước'
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,1500,1500);ctx.translate(750,750);ctx.scale(.69,.69)
+ function line(p,w,c,fill){ctx.beginPath();p.forEach(([i,j])=>ctx.lineTo(i,j));if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+ for(const p of d.border)line(p,4,n?'#5488aa':'#956652',n?'#1d364a':'#392729')
+ for(const p of d.roads)line(p,7,'#79878a')
+ for(const p of d.zones)line(p,5,'#88c3a9','#275349')
+ line(path.map(([a,b,c])=>[a,c]),14,'#ffbe58')
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 47px system-ui';ctx.fillStyle='#fff';ctx.fillText('↑ −Z',-950,-985)
+ d.pins.forEach(([a,b],i)=>{ctx.beginPath();ctx.arc(a,b,50,0,7);ctx.fillStyle=i==e.value?'#ffd188':i>6?'#732c39':'#16413c';ctx.fill();ctx.strokeStyle='#f5d6ae';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle=i==e.value?'#151616':'white';ctx.fillText(tag(i),a,b)})
+ ctx.beginPath();ctx.arc(x,z,25,0,7);ctx.strokeStyle='#08252e';ctx.lineWidth=20;ctx.stroke();ctx.strokeStyle='#64ffee';ctx.lineWidth=11;ctx.stroke()
+}
+el('fire').onclick=()=>choose(0);el('sky').onclick=()=>choose(1)
+s.onchange=()=>destinations(e.value);e.onchange=route;bar.oninput=draw
+for(const [key,delta] of [['prev',-25],['next',25],['last',1e6]])el(key).onclick=()=>{bar.value=+bar.value+delta;draw()}
+choose(location.hash==='#7'?1:0)
+</script></html>

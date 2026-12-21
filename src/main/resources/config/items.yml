@@ -6,7 +6,7 @@ schema-version: 1
 # ==============================================================================
 
 # 14 World Materials (7 Worlds x 2 Materials per World; M3-Q04: Dual-Material T1 Crafting)
-# Worlds: 1=Valthera, 2=Sylvaris, 3=Khaz Drumm, 4=Drak'Thar, 5=Fenrir, 6=Noctharis, 7=Aurelion
+# Worlds: 1=Valthera, 2=Sylvaris, 3=Khazrund, 4=Drak’Gor, 5=Noctharis, 6=Draconis, 7=Aetherion
 materials:
   - id: mat_floor_01
     display-name: "Ashen Iron Shard"
@@ -17,51 +17,51 @@ materials:
     floor: 1
     asset: { placeholder-key: "FLINT", model-key: "ashen:mat/floor_02" }
   - id: mat_floor_03
-    display-name: "Crypt Bone Fragment"
+    display-name: "Gỗ Cổ Thụ"
     floor: 2
     asset: { placeholder-key: "BONE_MEAL", model-key: "ashen:mat/floor_03" }
   - id: mat_floor_04
-    display-name: "Sunken Copper Ingot"
+    display-name: "Tinh Thể Linh Hồn"
     floor: 2
     asset: { placeholder-key: "COPPER_INGOT", model-key: "ashen:mat/floor_04" }
   - id: mat_floor_05
-    display-name: "Blighted Resin"
+    display-name: "Hợp Kim Hắc Luyện"
     floor: 3
     asset: { placeholder-key: "SLIME_BALL", model-key: "ashen:mat/floor_05" }
   - id: mat_floor_06
-    display-name: "Ember Cinder"
+    display-name: "Lõi Cổ Ngữ"
     floor: 3
     asset: { placeholder-key: "BLAZE_POWDER", model-key: "ashen:mat/floor_06" }
   - id: mat_floor_07
-    display-name: "Frostbitten Crystal"
+    display-name: "Ancient Beastbone"
     floor: 4
     asset: { placeholder-key: "PRISMARINE_CRYSTALS", model-key: "ashen:mat/floor_07" }
   - id: mat_floor_08
-    display-name: "Obsidian Plate"
+    display-name: "Primal Essence"
     floor: 4
     asset: { placeholder-key: "NETHERITE_SCRAP", model-key: "ashen:mat/floor_08" }
   - id: mat_floor_09
-    display-name: "Stormforged Coil"
+    display-name: "Grave Metal"
     floor: 5
     asset: { placeholder-key: "AMETHYST_SHARD", model-key: "ashen:mat/floor_09" }
   - id: mat_floor_10
-    display-name: "Abyssal Pearl"
+    display-name: "Soul Fragment"
     floor: 5
     asset: { placeholder-key: "ENDER_PEARL", model-key: "ashen:mat/floor_10" }
   - id: mat_floor_11
-    display-name: "Solar Brass"
+    display-name: "Draconic Scale"
     floor: 6
     asset: { placeholder-key: "GOLD_INGOT", model-key: "ashen:mat/floor_11" }
   - id: mat_floor_12
-    display-name: "Voidtouched Silk"
+    display-name: "Elemental Heart"
     floor: 6
     asset: { placeholder-key: "PHANTOM_MEMBRANE", model-key: "ashen:mat/floor_12" }
   - id: mat_floor_13
-    display-name: "Starsteel Alloy"
+    display-name: "Astral Alloy"
     floor: 7
     asset: { placeholder-key: "DIAMOND", model-key: "ashen:mat/floor_13" }
   - id: mat_floor_14
-    display-name: "Eternal Aether Heart"
+    display-name: "Divine Essence"
     floor: 7
     asset: { placeholder-key: "NETHER_STAR", model-key: "ashen:mat/floor_14" }
 

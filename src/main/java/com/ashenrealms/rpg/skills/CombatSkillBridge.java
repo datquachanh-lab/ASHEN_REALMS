@@ -10,8 +10,12 @@ import static com.ashenrealms.rpg.skills.SkillPorts.*;
 /** Single owner-thread entry point for RPG skill impacts. Scene supplies immutable geometry and life snapshots. */
 public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoCloseable {
     public interface Scene {
+        default boolean ascended(){return false;}
         Life lifeOf(UUID id);
+        default void supported(Cast c,UUID target,double gain) {}
         default void watchBash(NonPlayerTarget target, Runnable onInterrupt) {}
+        default boolean chestContact(Cast c,NonPlayerTarget target) { return false; }
+        default boolean frontContact(Cast c,NonPlayerTarget target) { return false; }
         CombatTarget target(UUID id);
         Target playerView(PlayerTarget player);
         List<CombatCandidate> candidates(Cast c,SkillPhase.Kind phase,int n,double range,double radius,double angle);
@@ -22,6 +26,7 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
         double roll();
         boolean partyAvailable(Life life);
         List<Target> partyMembers(Life life);
+        default UUID encounter(Life owner,UUID target){return null;}
         boolean insideZone(Cast c,UUID recipient,int n);
         boolean stunned(UUID id);
         void effect(Cast c,UUID id,Effect effect,double amount,double seconds);
@@ -94,7 +99,8 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
                 for (String name:List.of("wall","mountain","sanctuary","unbreakable")) reductions.add(effects.strongest(id,name));
                 var outgoing=new ArrayList<>(input.outgoingBonuses());
                 boolean redirect=c.skill().equals("redirected_bond");
-                if (c.source()!=null && !redirect) outgoing.add(effects.strongest(c.source(),"human"));
+                if (c.source()!=null && !redirect) outgoing.add(effects.strongest(c.source(),"human")
+                        -effects.strongest(c.source(),"valthera-weaken"));
                 var armor=input.armor();
                 var effective=new DamageInput.Armor(armor.defense()*(1+effects.strongest(id,"vow-def"))*(1-effects.strongest(id,"def-down")),
                         armor.resistance()*(1+effects.strongest(id,"vow-res")+effects.strongest(id,"sacred-res")),armor.penetrationPct(),armor.penetrationFlat());
@@ -131,6 +137,7 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
             }
         };
     }
+    @Override public boolean ascended(){return !closed && scene.ascended();}
     public boolean current(Life owner) { return !closed && life.alive(owner.session()) && owner.equals(scene.lifeOf(owner.id())); }
     public Life lifeOf(UUID id) { return scene.lifeOf(id); }
     public long nonPlayerGeneration(UUID id) {
@@ -182,6 +189,7 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     public Target self(Actor actor) { return scene.playerView(new PlayerTarget(actor.life().session(),actor.life().world().toString())); }
     public boolean partyAvailable(Life owner) { return scene.partyAvailable(owner); }
     public List<Target> partyMembers(Life owner) { return List.copyOf(scene.partyMembers(owner)); }
+    public UUID encounter(Life owner,UUID target){return scene.encounter(owner,target);}
     public double distance(UUID a,UUID b) { return scene.distance(a,b); }
     public double hpFraction(UUID id) {
         if (scene.target(id) instanceof PlayerTarget && resources.hasActiveEntry(id))
@@ -227,6 +235,15 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
             return castId.equals(impact.castId()) && decisions.getOrDefault(impact,true);
         }
     }
+    private HitReport publishingHit;
+    private Cast publishingCast;
+
+    /** Exact synchronous publication only. Covers hits inside start(), before Paper tracks the cast. */
+    public Optional<Cast> publishingMobCast(HitReport report) {
+        return report != null && report == publishingHit && current(publishingCast.life())
+                ? Optional.of(publishingCast) : Optional.empty();
+    }
+
     /** Cosmetic only. Consume from the live hit observer, including hits published inside start(). */
     public Optional<Cast> claimContactCue(HitReport report) {
         if (!report.landed() || report.parried() || !(report.appliedHp()>0)) return Optional.empty();
@@ -271,10 +288,24 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
         } else {
             var mob=(NonPlayerTarget)pin.target;
             boolean dot=i.id().phase()==SkillPhase.Kind.DOT;
-            var loss=mobs.apply(mob,i.damage(),dot?0:i.poise(),i.interruptCast());
+            var phase=i.id().phase();
+            boolean chest=(phase==SkillPhase.Kind.MELEE || phase==SkillPhase.Kind.PROJECTILE)
+                    && registry.coreOpen(mob) && scene.chestContact(f.cast,mob);
+            boolean direct=phase==SkillPhase.Kind.MELEE || phase==SkillPhase.Kind.PROJECTILE;
+            boolean front=direct && registry.guarding(mob) && scene.frontContact(f.cast,mob);
+            var loss=mobs.apply(mob,i.damage(),dot?0:i.poise(),i.interruptCast(),"PHYSICAL".equals(i.element()),!dot && i.crit(),chest,
+                    context.source(),front,context.basic(),direct);
             r=new HitReport(i.id(),context.skill(),context.basic(),context.source(),mob.kind(),i.element(),false,false,
                     false,!dot && i.crit(),loss.hp(),loss.poise(),loss.stagger(),loss.interrupted());
-            writer.mob(r);
+            HitReport previousHit = publishingHit;
+            Cast previousCast = publishingCast;
+            publishingHit = r;
+            publishingCast = f.cast;
+            try { writer.mob(r); }
+            finally {
+                publishingHit = previousHit;
+                publishingCast = previousCast;
+            }
             if (mob.kind()==TargetKind.MOB && i.interruptCast() && !r.castInterrupted()
                     && r.landed() && r.appliedHp()>0 && registry.alive(mob)
                     && i.cast().skill().behavior()==SkillBehaviorId.SHIELD_BASH) {
@@ -336,7 +367,15 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     }
     public void effect(Cast c,UUID id,Effect effect,double amount,double seconds) {
         CombatTarget t=recipient(c,id); if (t==null) return;
-        if (effect==Effect.HEAL && t instanceof PlayerTarget) resources.restore(id,ResourceType.HP,amount);
+        if (effect==Effect.DEF && t instanceof NonPlayerTarget mob && amount<0 && seconds>0) registry.breakAegis(mob);
+        if (effect==Effect.HEAL && t instanceof PlayerTarget) {
+            double before=resources.getCurrent(id,ResourceType.HP);
+            var restored=resources.restore(id,ResourceType.HP,amount*(1-casts.executor().effects().strongest(id,"valthera-wound")));
+            if(restored.isSuccess() && !id.equals(c.life().id())){
+                double gain=resources.getCurrent(id,ResourceType.HP)-before;
+                if(gain>0)scene.supported(c,id,gain);
+            }
+        }
         else if (effect==Effect.SLOW) {
             var input=new CcInput(CcInput.Kind.SLOW,ActiveEffectRegistry.nanos(seconds),t.kind()==TargetKind.BOSS,amount,0);
             if (t instanceof PlayerTarget player) life.applyControl(player.session(),input);
@@ -347,8 +386,9 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     public void shield(Cast c,UUID id,UUID correlation,double amount,double seconds) {
         if (recipient(c,id) instanceof PlayerTarget player && amount>0) {
             var grant=new ShieldGrant(c.life().id()+"/"+c.skill().id(),amount,ActiveEffectRegistry.nanos(seconds));
-            life.shields().grant(player.session(),grant,resources.getMax(id,ResourceType.HP),life.clock.monotonicNanos(),
+            double gain=life.shields().grant(player.session(),grant,resources.getMax(id,ResourceType.HP),life.clock.monotonicNanos(),
                     correlation,c.life().id(),c.skill().id());
+            if(gain>0 && !id.equals(c.life().id()))scene.supported(c,id,gain);
         }
     }
     @Override public boolean tryCleanse(Cast c,UUID target,ActiveEffectRegistry effects,int limit) {
@@ -361,6 +401,16 @@ public final class CombatSkillBridge implements WorldPort,Ledger,Sink,AutoClosea
     public void cleanse(Cast c,UUID target,List<String> removed) {
         CombatTarget recipient = recipient(c,target);
         if (recipient != null) finishCleanse(c,target,recipient,removed);
+    }
+    void mobControl(Life receiver,String name,double seconds) {
+        if (!current(receiver)) return;
+        var effects=casts.executor().effects();
+        var kind=name.equals("control-ROOT") ? CcInput.Kind.ROOT : CcInput.Kind.HARD_CC;
+        var deadline=life.acceptSkillControl(receiver.session(),new CcInput(kind,ActiveEffectRegistry.nanos(seconds),false,0,0));
+        if (deadline==null) return;
+        var key=new ActiveEffectRegistry.Key(receiver,receiver.id(),ActiveEffectRegistry.Kind.MARK,name);
+        effects.extendMark(key,deadline);
+        syncControl(receiver,effects);
     }
     private void syncControl(Life receiver, ActiveEffectRegistry effects) {
         life.syncSkillControl(receiver.session(), effects.remainingStun(receiver), effects.remainingRoot(receiver));

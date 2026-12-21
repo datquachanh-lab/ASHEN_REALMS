@@ -1,0 +1,247 @@
+{
+  "scope": "Paper synthetic viewer, temporary stone support plus two air blocks then restoration. No player or click, no full path.",
+  "columns": [
+    "world",
+    "npc",
+    "feet",
+    "original"
+  ],
+  "focused": 202,
+  "regression": 1860,
+  "suites": 249,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_blacksmith",
+          "32,70,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_quest",
+          "-32,70,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_gatekeeper",
+          "0,70,92",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_blacksmith",
+          "32,62,-18",
+          "DIRT, DIRT, DIRT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_quest",
+          "-32,62,-18",
+          "DIRT, DIRT, DIRT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_gatekeeper",
+          "0,62,92",
+          "DIRT, DIRT, DIRT"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_blacksmith",
+          "32,70,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_quest",
+          "-32,70,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_gatekeeper",
+          "0,70,92",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_blacksmith",
+          "32,80,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_quest",
+          "-32,80,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_gatekeeper",
+          "0,80,92",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_blacksmith",
+          "32,108,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_quest",
+          "-32,108,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_gatekeeper",
+          "0,108,92",
+          "AIR, AIR, AIR"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[02:59:57 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_blacksmith",
+          "32,70,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_quest",
+          "-32,70,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_gatekeeper",
+          "0,70,92",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_blacksmith",
+          "32,62,-18",
+          "DIRT, DIRT, DIRT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_quest",
+          "-32,62,-18",
+          "DIRT, DIRT, DIRT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_gatekeeper",
+          "0,62,92",
+          "DIRT, DIRT, DIRT"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_blacksmith",
+          "32,70,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_quest",
+          "-32,70,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_gatekeeper",
+          "0,70,92",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_blacksmith",
+          "32,80,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_quest",
+          "-32,80,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_gatekeeper",
+          "0,80,92",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_blacksmith",
+          "32,108,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_quest",
+          "-32,108,-18",
+          "AIR, AIR, AIR"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_gatekeeper",
+          "0,108,92",
+          "AIR, AIR, AIR"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[03:00:16 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_sealroute/target/AshenRPG.jar": "182d6790449af71ef17be6e978232e1b670ed0d3cd913500b4ae0bbe0822d00b",
+    ".runtime_sandbox/m4_sealroute/giverpad/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_sealroute/giverpad/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_sealroute/focused.log": "a99bf40a69b08c634d9530c9715a47e622517a54727cabd38d52a3319c23bb5d",
+    ".runtime_sandbox/m4_sealroute/regression.log": "97069060522d00edbc349cb735d8dde710d081a03a592edba82a6ee434983d1f",
+    ".runtime_sandbox/m4_sealroute/giverpad/server/plugins/GiverpadProbe.jar": "d051519e78b0785aca72d00511f58cb056ff884ccdac9568655bb6fef4d1a6ba",
+    ".runtime_sandbox/m4_sealroute/giverpad/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/GiverpadProbe.java": "5c413340bbf52833294c62bd581920eec4f964e2b6bb50955641149ef02c79e1",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_giverpad.py": "7700f3fea9136d95b0622ef9289ef0a731a14123b6ae978dae593eb2a580a224",
+    ".runtime_sandbox/m4_sealroute/giverpad/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "a29d8e4424ae97c0c04da4be6ef939bd0b1d2724cca6b4cb39b0eda17a38236c",
+    "review/m4/grade-book.json": "cbbb16ace26c73662e6d422bd3f6633e16435975560fdfd44e7c65aff9548219",
+    "review/m4/giverwalk-paper.json": "042d97d524f2ca5cabccb0e172e40c5e0f654d1d28f5b69a8fc05d3712e468a4",
+    ".runtime_sandbox/m4_sealroute/giverpad/paper.log": "e98acdeca9f5b2d00f0486fccf23d5953d8b9aedfbdc68b8f96f4ece9954048d",
+    ".runtime_sandbox/m4_sealroute/giverpad/restart.log": "64a9714ca5b475d6b3fbd7d1765c29f4f619b6bc990f5fece63303143d149ffc"
+  }
+}

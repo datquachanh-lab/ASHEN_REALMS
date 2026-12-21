@@ -7,6 +7,14 @@ authors:
   - AshenRealms Team
 
 commands:
+  ah:
+    description: Chợ nguyên liệu Thất Giới tại Nexus
+    usage: /ah [mine|page|find|wallet|sell|history]
+    permission: ashenrpg.profile
+  trade:
+    description: Trao đổi nguyên liệu, đá và vàng giữa hai người chơi
+    usage: /trade <người> <mã đưa> <số> <mã nhận> <số>
+    permission: ashenrpg.profile
   ashen:
     description: Lệnh chính của plugin AshenRPG
     usage: /ashen <profile|skills|race|gender|class|blacksmith|admin>

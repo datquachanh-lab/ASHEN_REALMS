@@ -1,0 +1,193 @@
+{
+  "scope": "Paper star item lore for six constructed states per world and Trail.advance with proxy locations, synthetic ticks, no player session or terrain traversal",
+  "columns": [
+    "floor",
+    "samples",
+    "x",
+    "y",
+    "z",
+    "particles"
+  ],
+  "focused": 318,
+  "regression": 1833,
+  "suites": 243,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "summary": [
+        [
+          1,
+          344,
+          480,
+          74,
+          472,
+          2727
+        ],
+        [
+          2,
+          447,
+          0,
+          72,
+          842,
+          3548
+        ],
+        [
+          3,
+          467,
+          0,
+          62,
+          852,
+          3705
+        ],
+        [
+          4,
+          494,
+          0,
+          66,
+          842,
+          3922
+        ],
+        [
+          5,
+          560,
+          0,
+          70,
+          846,
+          4280
+        ],
+        [
+          6,
+          478,
+          0,
+          82,
+          846,
+          3793
+        ],
+        [
+          7,
+          481,
+          0,
+          110,
+          865,
+          3819
+        ]
+      ],
+      "notices": 42,
+      "arrival": "fighting",
+      "errors": [
+        "\u001b[31;1m[23:16:16 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "summary": [
+        [
+          1,
+          344,
+          480,
+          74,
+          472,
+          2727
+        ],
+        [
+          2,
+          447,
+          0,
+          72,
+          842,
+          3548
+        ],
+        [
+          3,
+          467,
+          0,
+          62,
+          852,
+          3705
+        ],
+        [
+          4,
+          494,
+          0,
+          66,
+          842,
+          3922
+        ],
+        [
+          5,
+          560,
+          0,
+          70,
+          846,
+          4280
+        ],
+        [
+          6,
+          478,
+          0,
+          82,
+          846,
+          3793
+        ],
+        [
+          7,
+          481,
+          0,
+          110,
+          865,
+          3819
+        ]
+      ],
+      "notices": 42,
+      "arrival": "free",
+      "errors": [
+        "\u001b[31;1m[23:16:37 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_notice/target/AshenRPG.jar": "4c0a1ddcc2e6eba343ac30fb9f658980a52e09da72981795fe30e9ba9ac414be",
+    ".runtime_sandbox/m4_notice/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_notice/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_notice/focused.log": "b52705307d18cfcdafdd623b8faadc21fac2db75de5dbe1587312d8d8a5df937",
+    ".runtime_sandbox/m4_notice/regression.log": "d9a3112f1c8bd9f174171d5a70246ca573c974f8a28c70d811d3ded7abed271a",
+    ".runtime_sandbox/m4_notice/play/server/plugins/NoticeProbe.jar": "891032bef2656626df8299ac68911307209cf352863cfed9205688eb94f737ff",
+    ".runtime_sandbox/m4_notice/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/NoticeProbe.java": "918643641b1949ddca9b4c3cccee35586295691cc3a478b6ab663882f08b0aac",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_notice/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "tools/m4/audit_notice.py": "16e1bb6ca2532360ca98467666b3f7f77ee103f211d0700edd7c2821fe0e5d66",
+    "tools/m4/run_surge.py": "28d659bee09f2eefe5266c6521fe273d4ae999cd18c37d0cf7cf613e284a5cdb",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "19e08ac7a5b32118f4315e9f2856c5fbfbda45c3a879b37e0239acc964a76f84",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianSignup.java": "1e2de878b86a8fa112f8f158fe6d1cac75af2dc396573f25ac083e1dfecb4652",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperParty.java": "990d58903892fdf66e2d35cbcd94ff76e29807adca60078f4e0d8d89d7de2e00",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "0b34d40cb3164a258a54a5156b3bd474a34c1d28220bbbc152ce8b0bed5f7a92",
+    "src/main/resources/config/guardian_roads_v4.json": "0f699ce4622163d33b007613cac0f4f76511fe98ea353389f6ff1eba03eab5f0",
+    "review/m4/arena-roads.json": "b2ec47511e8cad301a429b4afd93875e05b9ef2496447e51b140f88f848b66f8",
+    "src/main/java/com/ashenrealms/rpg/gui/GuardianRoad.java": "cf201d79badabfc14825df4ae1fec91cf95965a70c9eabeecda0f395465da974",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryGuardianTest.java": "9cc166526acc1a74265db44335478770150504e14d4f366b194cd5d8e07311a9",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "8e90b5e15f15c7e464ca69affc3fbada92e92c4282db24befa4bf9c5d5a6ca48",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "62b2b2a2edf106bbf60cc181596600fde48848f4ab2a028618687704b4eeb8a6",
+    ".runtime_sandbox/m4_notice/play/paper.log": "d78e4e8e2c32cd7aa494c87412df1284da172765f19e3693f1a953521177d45c",
+    ".runtime_sandbox/m4_notice/play/restart.log": "0bdd4384d0b4fef17a928cf3d5beb962d239195f6fdd74a202525a2c777a9aa2"
+  }
+}

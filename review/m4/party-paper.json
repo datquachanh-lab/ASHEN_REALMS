@@ -1,0 +1,105 @@
+{
+  "scope": "Paper roster and Guardian key checks, synthetic seats. No client, queue events or combat.",
+  "inputs": 579,
+  "focused": 649,
+  "regression": 1741,
+  "suites": 213,
+  "tables_preserved": 16,
+  "scale": {
+    "1": [
+      1,
+      1
+    ],
+    "2": [
+      1.65,
+      1.15
+    ],
+    "3": [
+      2.3,
+      1.3
+    ],
+    "4": [
+      2.95,
+      1.45
+    ],
+    "5": [
+      3.6,
+      1.6
+    ]
+  },
+  "hp": {
+    "1": [
+      5320,
+      8778,
+      12236,
+      15694,
+      19152
+    ],
+    "2": [
+      8398,
+      13857,
+      19315,
+      24774,
+      30233
+    ],
+    "3": [
+      13262,
+      21882,
+      30503,
+      39123,
+      47743
+    ],
+    "4": [
+      20976,
+      34610,
+      48245,
+      61879,
+      75514
+    ],
+    "5": [
+      33136,
+      54674,
+      76213,
+      97751,
+      119290
+    ],
+    "6": [
+      52402,
+      86463,
+      120525,
+      154586,
+      188647
+    ],
+    "7": [
+      82764,
+      136561,
+      190357,
+      244154,
+      297950
+    ]
+  },
+  "runs": [
+    [
+      "\u001b[31;1m[15:59:24 ERROR]: Failed to request yggdrasil public key",
+      "[15:59:32 INFO]: [PartyProbe] party-verified warm=false cases=35"
+    ],
+    [
+      "\u001b[31;1m[15:59:40 ERROR]: Failed to request yggdrasil public key",
+      "[15:59:49 INFO]: [PartyProbe] party-verified warm=true cases=35"
+    ]
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_party/target/AshenRPG.jar": "e3d3b4e39d1190931992fe6546ff54a17867ce25ab834df4c533830e9f26abcf",
+    ".runtime_sandbox/m4_party/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_party/focused.log": "f27d281940bccbe71f2e9fe922bbfe36dbee71ee50a6e7298762310146b15ddb",
+    ".runtime_sandbox/m4_party/regression.log": "d13eb2227b7816c295116d6fd551e2dd0569545aad6b06fda92599570347410a",
+    ".runtime_sandbox/m4_party/play/paper.log": "bf7e75b8bce794066a704340d71de076dedb0070c57c217aa15ec2635b9dbaeb",
+    ".runtime_sandbox/m4_party/play/restart.log": "c996989110a113f75dc17ef749a069da703f25722a58fb12876098874c1f0584",
+    ".runtime_sandbox/m4_party/play/server/plugins/PartyProbe.jar": "8df5787956c4152cd49c81e14e91b95a356e34cefa701b8662c9a185137d9f8d",
+    ".runtime_sandbox/m4_party/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/PartyProbe.java": "943340688871f0d9e0a4c1cd5af82676165195062ff2a600c96ca161c554ec0b",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_party/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc"
+  }
+}

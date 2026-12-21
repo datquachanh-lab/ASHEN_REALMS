@@ -1,0 +1,472 @@
+{
+  "stats": {
+    "tests": 1661,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 534,
+  "xml": 196,
+  "tests": [
+    "gateAndRewardAreAtomicEvenWithConcurrentVisits",
+    "corruptSealListRollsBackRewardAndQuest",
+    "admissionDoesNotSurviveChangedSessionOrWrongEncounter",
+    "fiveKeysIndividualReceiptsAbsentMemberAndScaling",
+    "sylvarisSettlementNeedsProofAndSurvivesReplay",
+    "floorFlagsAloneCannotPassTheSylvarisGate",
+    "walletOverflowRollsBackGoldAndQuest",
+    "duplicateTalkAndGeneration",
+    "chainThroughRealUpgradeAndKeyRestart",
+    "admissionRefusesMissingProofWrongWorldDuplicateOrOutside",
+    "floorFlagsCannotReplaceProofs",
+    "noRetroactiveOrDuplicateKills",
+    "noFloorUnlockMeansNoGrant",
+    "staleSessionOrGenerationGetsNoGrant",
+    "dawnwatchRequiresTrainingClassAndCurrentSession",
+    "secondMaterialIgnoredRollsBackFirstAndGold",
+    "restrictsFloorAndStage",
+    "goldOverflowCannotCreatePartialGrant",
+    "staleEpochOrGenerationCannotSubmit",
+    "invalidFloorDataCannotPublish",
+    "entryOnlyReadsUnlockedProgressForTheAdmittedGeneration",
+    "missingOrMalformedUnlockNeverGrantsTravel",
+    "grantCommitsOnceAcrossTwoSubmissionsToggleAndRestart",
+    "questWriteFailureRollsBackBothMaterialsAndGold",
+    "adminAndDisabledTrainingNeverPayOrBackfill",
+    "activeGenerationAndOneCompletionAcrossRestart",
+    "dawnwatchRejectsStaleCacheAndMissingUnlock",
+    "timeoutAndRetirementRevokeTicketsEvenWithSameTimestamp",
+    "oldLifeCannotRetireNewSession",
+    "singleRequestNoDuplicateOrStaleCompletion",
+    "gateFollowsWaystoneAndStaysInsideCity",
+    "protectOtherSettings",
+    "absentFilePreservesDefault",
+    "duplicateKeysFailClosed",
+    "relocationChangesGameplayAndDialogueTogether",
+    "allSevenWorldsAndAllModelPairs",
+    "rejectRenamedFilesUnknownSpeciesAndSwappedGuardians(Path)",
+    "routesAreDirectionalAndNoArrivalTriggersASecondJump",
+    "worldsAreIndependentAndEnterOnlyThroughTheirOwnArch",
+    "dawnwatchArrivalIsOutsideReturnTrigger",
+    "allZonesHaveLocalSkillsLevelsAndSharedCap",
+    "rewardsNeverLeakOtherFloors"
+  ],
+  "source_manifest": "95aaa1be8e8829f5f00e465f5d36ee239271d8c5bcda5a74e87f7ab4d2e92821",
+  "jar": "7617ac18e36982ef9cc348461cd318d9d06b65ca8f7ae50835a415e329913130",
+  "models": {
+    "sylvaris_grove_moth": 120,
+    "sylvaris_lantern_wisp": 113,
+    "sylvaris_blossom_mantis": 107,
+    "sylvaris_amber_beetle": 121,
+    "sylvaris_antler_alpha": 4,
+    "sylvaris_canopy_owl": 126,
+    "sylvaris_bloom_weaver": 110,
+    "sylvaris_canopy_wyvern": 6,
+    "sylvaris_spore_crawler": 125,
+    "sylvaris_moss_tortoise": 121,
+    "sylvaris_silk_weaver": 113,
+    "sylvaris_snaptrap_flora": 121,
+    "sylvaris_grove_sentinel": 8,
+    "sylvaris_vine_serpent": 110,
+    "sylvaris_wild_stag": 104,
+    "sylvaris_mycelium_brute": 7,
+    "sylvaris_elder_treant": 10,
+    "sylvaris_spirit_fox": 14
+  },
+  "hashes": {
+    ".runtime_sandbox/m4_sylvaris_sample/play/server/plugins/AshenRPG.jar": "7617ac18e36982ef9cc348461cd318d9d06b65ca8f7ae50835a415e329913130",
+    ".runtime_sandbox/m4_sylvaris_sample/play/paper.log": "4b34201348573c6f2458e2adc317c598358e55e798396c2876e52d99dbaf30e7",
+    "src/main/resources/config/hunting_atlas.yml": "4e7629e9f48b7b2448a8a35b6cb1f19e69acf802182876122db2fd9b64d412ac",
+    "review/m4/probe/ForestSample.java": "68fcba9b8e7be6c32b5fff579485f7c28268e7d1bf217762d28633402b9bc5e3",
+    ".runtime_sandbox/m4_sylvaris_sample/play/server/plugins/ForestSample.jar": "1c535e256645918d77cac0af945b4b63d6a467a66a01c30ef1b86aa042893ce4"
+  },
+  "zones": [
+    {
+      "zone": "Trảng đom đóm",
+      "normal": 236,
+      "elite": 4,
+      "mixed": 3,
+      "expectedPct": 2
+    },
+    {
+      "zone": "Tán hoa",
+      "normal": 234,
+      "elite": 6,
+      "mixed": 6,
+      "expectedPct": 3
+    },
+    {
+      "zone": "Đầm bào tử",
+      "normal": 232,
+      "elite": 8,
+      "mixed": 7,
+      "expectedPct": 4
+    },
+    {
+      "zone": "Lạch rễ",
+      "normal": 233,
+      "elite": 7,
+      "mixed": 7,
+      "expectedPct": 4
+    },
+    {
+      "zone": "Rừng thiêng",
+      "normal": 230,
+      "elite": 10,
+      "mixed": 10,
+      "expectedPct": 5
+    },
+    {
+      "zone": "Hốc cây mục",
+      "normal": 226,
+      "elite": 14,
+      "mixed": 13,
+      "expectedPct": 6
+    }
+  ],
+  "elites": [
+    [
+      "0",
+      "10",
+      "0c359d31-582d-460c-a197-ab1759867a9e",
+      "sylvaris_antler_alpha",
+      "11"
+    ],
+    [
+      "0",
+      "10",
+      "d6b401ee-c4f6-4434-8103-df0b155b8302",
+      "sylvaris_antler_alpha",
+      "11"
+    ],
+    [
+      "0",
+      "24",
+      "4c42da8c-33f5-4493-b3c2-913224f505a3",
+      "sylvaris_antler_alpha",
+      "11"
+    ],
+    [
+      "0",
+      "26",
+      "2a478502-0f0d-4901-8eb6-d3719c0d98b1",
+      "sylvaris_antler_alpha",
+      "11"
+    ],
+    [
+      "1",
+      "47",
+      "80f0253a-7172-42e7-97d7-5d31b3c787a9",
+      "sylvaris_canopy_wyvern",
+      "11"
+    ],
+    [
+      "1",
+      "48",
+      "459610d7-4a94-4e8d-bc11-9f98bfb69dda",
+      "sylvaris_canopy_wyvern",
+      "11"
+    ],
+    [
+      "1",
+      "61",
+      "550d7a55-26ed-4047-a055-d14c5ee55e3c",
+      "sylvaris_canopy_wyvern",
+      "11"
+    ],
+    [
+      "1",
+      "62",
+      "4d6f8c50-36be-4064-8d48-a764a5a90611",
+      "sylvaris_canopy_wyvern",
+      "11"
+    ],
+    [
+      "1",
+      "74",
+      "d012b777-b238-46a1-8c93-98cb994246c3",
+      "sylvaris_canopy_wyvern",
+      "11"
+    ],
+    [
+      "1",
+      "75",
+      "19f60f64-cb0b-40ae-b813-d1a74dfa50ca",
+      "sylvaris_canopy_wyvern",
+      "11"
+    ],
+    [
+      "2",
+      "84",
+      "1e917a06-c91d-4e90-b1d3-6a691b98bf46",
+      "sylvaris_grove_sentinel",
+      "14"
+    ],
+    [
+      "2",
+      "86",
+      "b79903d3-baa7-46c8-acc1-d1150118a406",
+      "sylvaris_grove_sentinel",
+      "14"
+    ],
+    [
+      "2",
+      "92",
+      "4d31bb9e-3456-4f5d-b23b-058fae1c0f12",
+      "sylvaris_grove_sentinel",
+      "14"
+    ],
+    [
+      "2",
+      "93",
+      "491c8084-d1aa-4eeb-802d-b093ad5b48e6",
+      "sylvaris_grove_sentinel",
+      "12"
+    ],
+    [
+      "2",
+      "98",
+      "4c35c6a1-fca1-4ccb-90dc-88e16e3efcc2",
+      "sylvaris_grove_sentinel",
+      "14"
+    ],
+    [
+      "2",
+      "98",
+      "7e9be55c-0b63-4ee9-9021-571e37f5d425",
+      "sylvaris_grove_sentinel",
+      "11"
+    ],
+    [
+      "2",
+      "112",
+      "8276264a-fba1-469c-a66c-6608da38caef",
+      "sylvaris_grove_sentinel",
+      "11"
+    ],
+    [
+      "2",
+      "113",
+      "0d446879-34b4-437b-bab1-ed32dfc628dc",
+      "sylvaris_grove_sentinel",
+      "11"
+    ],
+    [
+      "3",
+      "139",
+      "c18cfd64-6486-4c41-aff5-38289b3a0a9e",
+      "sylvaris_mycelium_brute",
+      "14"
+    ],
+    [
+      "3",
+      "141",
+      "049fa881-549a-4a7b-afd1-f1175efe36b9",
+      "sylvaris_mycelium_brute",
+      "14"
+    ],
+    [
+      "3",
+      "143",
+      "d0eb4ee8-c10d-4fcd-b8a9-bc7b81412603",
+      "sylvaris_mycelium_brute",
+      "11"
+    ],
+    [
+      "3",
+      "146",
+      "2484e9a7-d5a3-4177-9bb9-7daa72981112",
+      "sylvaris_mycelium_brute",
+      "14"
+    ],
+    [
+      "3",
+      "149",
+      "25e87b2b-123c-400d-8b91-f6a2b52aec20",
+      "sylvaris_mycelium_brute",
+      "13"
+    ],
+    [
+      "3",
+      "154",
+      "db4a9c34-4bd4-4295-81c7-63298d233d81",
+      "sylvaris_mycelium_brute",
+      "14"
+    ],
+    [
+      "3",
+      "157",
+      "832b3fd0-ae7d-42a5-bc63-66b27ca4d898",
+      "sylvaris_mycelium_brute",
+      "14"
+    ],
+    [
+      "4",
+      "162",
+      "2c573a71-2dea-49e0-a577-edc93d8ed24a",
+      "sylvaris_elder_treant",
+      "16"
+    ],
+    [
+      "4",
+      "163",
+      "94034c80-610a-41b8-a9a4-9ae9dc8ae959",
+      "sylvaris_elder_treant",
+      "13"
+    ],
+    [
+      "4",
+      "167",
+      "4dc4cdf3-5e76-4e37-be01-673be2b1971c",
+      "sylvaris_elder_treant",
+      "13"
+    ],
+    [
+      "4",
+      "172",
+      "fbd02d03-89c6-4c52-ae08-d81503b9b43c",
+      "sylvaris_elder_treant",
+      "14"
+    ],
+    [
+      "4",
+      "174",
+      "29c6e2b4-9fc7-42d6-8ea1-4121f33efa2d",
+      "sylvaris_elder_treant",
+      "16"
+    ],
+    [
+      "4",
+      "178",
+      "9f46c6b6-e43e-4ffd-8b61-c00af2903ebe",
+      "sylvaris_elder_treant",
+      "13"
+    ],
+    [
+      "4",
+      "191",
+      "3484c76f-e5be-4dd8-b9d0-8d45b9b33eaa",
+      "sylvaris_elder_treant",
+      "15"
+    ],
+    [
+      "4",
+      "193",
+      "3f8fe10c-6250-4964-99b1-cb6440cfdee2",
+      "sylvaris_elder_treant",
+      "13"
+    ],
+    [
+      "4",
+      "194",
+      "0169a80f-cec4-4b2a-9287-4eb9d4ed3031",
+      "sylvaris_elder_treant",
+      "14"
+    ],
+    [
+      "4",
+      "197",
+      "87c41a4a-8ebb-4d4e-9773-d4a57aae1fc9",
+      "sylvaris_elder_treant",
+      "13"
+    ],
+    [
+      "5",
+      "205",
+      "d1243815-81ce-4f1b-9975-e8af43872c59",
+      "sylvaris_spirit_fox",
+      "14"
+    ],
+    [
+      "5",
+      "206",
+      "c28d00eb-dae6-483b-813f-34d1fe185de3",
+      "sylvaris_spirit_fox",
+      "14"
+    ],
+    [
+      "5",
+      "207",
+      "c68509ac-3ae9-487c-8f49-9d8f45e90307",
+      "sylvaris_spirit_fox",
+      "16"
+    ],
+    [
+      "5",
+      "210",
+      "c6963121-5487-47f6-bf49-a647c5af3157",
+      "sylvaris_spirit_fox",
+      "14"
+    ],
+    [
+      "5",
+      "212",
+      "3fa3bef7-0f80-423e-b9c9-616f8a10db2d",
+      "sylvaris_spirit_fox",
+      "15"
+    ],
+    [
+      "5",
+      "213",
+      "cdc7d83e-1984-46c3-8a24-0087bf3eb490",
+      "sylvaris_spirit_fox",
+      "15"
+    ],
+    [
+      "5",
+      "214",
+      "673ad3e7-7a92-47e5-aa39-2f20333b367f",
+      "sylvaris_spirit_fox",
+      "15"
+    ],
+    [
+      "5",
+      "215",
+      "0c06bfbd-8590-4bb8-b97c-13b08244b460",
+      "sylvaris_spirit_fox",
+      "15"
+    ],
+    [
+      "5",
+      "219",
+      "d14630b9-aa5d-46e0-a59c-01b4c869a11e",
+      "sylvaris_spirit_fox",
+      "16"
+    ],
+    [
+      "5",
+      "220",
+      "9bd217a3-8df5-4e36-88fd-b425cb2c6acc",
+      "sylvaris_spirit_fox",
+      "16"
+    ],
+    [
+      "5",
+      "220",
+      "c3e92214-5f56-4672-a55b-ead7ad4ec38c",
+      "sylvaris_spirit_fox",
+      "13"
+    ],
+    [
+      "5",
+      "225",
+      "54084275-8ec6-4a25-b6e1-e8650e225a3a",
+      "sylvaris_spirit_fox",
+      "13"
+    ],
+    [
+      "5",
+      "228",
+      "57657943-eea8-4687-a83f-66ab243bbf14",
+      "sylvaris_spirit_fox",
+      "13"
+    ],
+    [
+      "5",
+      "236",
+      "de981d0d-da7c-4360-86d7-f2edbfba8682",
+      "sylvaris_spirit_fox",
+      "14"
+    ]
+  ]
+}

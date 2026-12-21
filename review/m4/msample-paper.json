@@ -1,0 +1,548 @@
+{
+  "stats": {
+    "tests": 1669,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 540,
+  "xml": 197,
+  "tests": [
+    "gateAndRewardAreAtomicEvenWithConcurrentVisits",
+    "corruptSealListRollsBackRewardAndQuest",
+    "admissionDoesNotSurviveChangedSessionOrWrongEncounter",
+    "fiveKeysIndividualReceiptsAbsentMemberAndScaling",
+    "forestJournalSeparateProofsAndT3AfterRestart",
+    "sylvarisSettlementNeedsProofAndSurvivesReplay",
+    "floorFlagsAloneCannotPassTheSylvarisGate",
+    "walletOverflowRollsBackGoldAndQuest",
+    "duplicateTalkAndGeneration",
+    "khazrundSettlementRequiresBothFloorsAndSurvivesReplay",
+    "chainThroughRealUpgradeAndKeyRestart",
+    "admissionRefusesMissingProofWrongWorldDuplicateOrOutside",
+    "floorFlagsCannotReplaceProofs",
+    "noRetroactiveOrDuplicateKills",
+    "noFloorUnlockMeansNoGrant",
+    "staleSessionOrGenerationGetsNoGrant",
+    "dawnwatchRequiresTrainingClassAndCurrentSession",
+    "secondMaterialIgnoredRollsBackFirstAndGold",
+    "restrictsFloorAndStage",
+    "goldOverflowCannotCreatePartialGrant",
+    "staleEpochOrGenerationCannotSubmit",
+    "invalidFloorDataCannotPublish",
+    "entryOnlyReadsUnlockedProgressForTheAdmittedGeneration",
+    "missingOrMalformedUnlockNeverGrantsTravel",
+    "grantCommitsOnceAcrossTwoSubmissionsToggleAndRestart",
+    "questWriteFailureRollsBackBothMaterialsAndGold",
+    "adminAndDisabledTrainingNeverPayOrBackfill",
+    "activeGenerationAndOneCompletionAcrossRestart",
+    "dawnwatchRejectsStaleCacheAndMissingUnlock",
+    "timeoutAndRetirementRevokeTicketsEvenWithSameTimestamp",
+    "oldLifeCannotRetireNewSession",
+    "singleRequestNoDuplicateOrStaleCompletion",
+    "gateFollowsWaystoneAndStaysInsideCity",
+    "protectOtherSettings",
+    "absentFilePreservesDefault",
+    "duplicateKeysFailClosed",
+    "relocationChangesGameplayAndDialogueTogether",
+    "allSevenWorldsAndAllModelPairs",
+    "rejectRenamedFilesUnknownSpeciesAndSwappedGuardians(Path)",
+    "routesAreDirectionalAndNoArrivalTriggersASecondJump",
+    "profileFollowsWorldWithoutChangingGameplayOrGrantingAccess",
+    "worldsAreIndependentAndEnterOnlyThroughTheirOwnArch",
+    "dawnwatchArrivalIsOutsideReturnTrigger",
+    "independentMaterialRollsAndPenalty",
+    "nativeRosterAndLevelBands"
+  ],
+  "source_manifest": "31a10dd541378036f76063826c07a39bfd79d45125ce59d3a1d53844d5cef8bb",
+  "jar": "2fdecf92d4d8fd1af0361148381957195e4cfc43920b90a8fc90e98fadf8253a",
+  "reward": "Result[receipt=74b1fdc8-775a-3427-9ddc-6ebdde35c207, creditedNow=true, materials={mat_floor_05=3, mat_floor_06=2}, xp=170, gold=83]",
+  "models": {
+    "khazdrumm_crystal_bat": 112,
+    "khazdrumm_magma_worm": 117,
+    "khazdrumm_basalt_crab": 133,
+    "khazdrumm_forge_imp": 105,
+    "khazdrumm_clockwork_valkyrie": 4,
+    "khazdrumm_ember_salamander": 107,
+    "khazdrumm_clockwork_scarab": 120,
+    "khazdrumm_crystal_drake": 9,
+    "khazdrumm_slag_slime": 113,
+    "khazdrumm_rune_sentry": 117,
+    "khazdrumm_pickaxe_revenant": 113,
+    "khazdrumm_runic_wisp": 116,
+    "khazdrumm_obsidian_gargoyle": 11,
+    "khazdrumm_tunnel_mole": 109,
+    "khazdrumm_steam_hound": 123,
+    "khazdrumm_runesmith_guard": 8,
+    "khazdrumm_magma_elemental": 6,
+    "khazdrumm_steam_juggernaut": 17
+  },
+  "species": [
+    "khazdrumm_basalt_crab",
+    "khazdrumm_clockwork_scarab",
+    "khazdrumm_clockwork_valkyrie",
+    "khazdrumm_crystal_bat",
+    "khazdrumm_crystal_drake",
+    "khazdrumm_ember_salamander",
+    "khazdrumm_forge_imp",
+    "khazdrumm_magma_elemental",
+    "khazdrumm_magma_worm",
+    "khazdrumm_obsidian_gargoyle",
+    "khazdrumm_pickaxe_revenant",
+    "khazdrumm_rune_sentry",
+    "khazdrumm_runesmith_guard",
+    "khazdrumm_runic_wisp",
+    "khazdrumm_slag_slime",
+    "khazdrumm_steam_hound",
+    "khazdrumm_steam_juggernaut",
+    "khazdrumm_tunnel_mole"
+  ],
+  "total": 1440,
+  "level_histogram": {
+    "17": 153,
+    "18": 152,
+    "19": 327,
+    "20": 158,
+    "21": 319,
+    "22": 151,
+    "23": 180
+  },
+  "hashes": {
+    ".runtime_sandbox/m4_mine_hunts/play/server/plugins/AshenRPG.jar": "2fdecf92d4d8fd1af0361148381957195e4cfc43920b90a8fc90e98fadf8253a",
+    ".runtime_sandbox/m4_mine_hunts/play/paper.log": "8b9e34c89c75ecd8f812a5862f58119536130997bd3a56aecac4df9bb7cccd7f",
+    "src/main/resources/config/hunting_atlas.yml": "4e7629e9f48b7b2448a8a35b6cb1f19e69acf802182876122db2fd9b64d412ac",
+    "review/m4/probe/MineSample.java": "9ae6b51fbc86bc672d3a7fa2bae2a88ea40bbc3af9c672d801e148e04c80a607",
+    ".runtime_sandbox/m4_mine_hunts/play/server/plugins/MineSample.jar": "0aa045ba9f522480660c601e90322e7947d92d8da51fd57afb2b881255f07f57"
+  },
+  "zones": [
+    {
+      "zone": "Mỏ nhiệt",
+      "normal": 236,
+      "elite": 4,
+      "mixed": 4,
+      "expectedPct": 2
+    },
+    {
+      "zone": "Hang pha lê",
+      "normal": 231,
+      "elite": 9,
+      "mixed": 9,
+      "expectedPct": 3
+    },
+    {
+      "zone": "Xưởng bánh răng",
+      "normal": 229,
+      "elite": 11,
+      "mixed": 10,
+      "expectedPct": 4
+    },
+    {
+      "zone": "Kênh xỉ",
+      "normal": 232,
+      "elite": 8,
+      "mixed": 8,
+      "expectedPct": 4
+    },
+    {
+      "zone": "Hầm cổ ngữ",
+      "normal": 234,
+      "elite": 6,
+      "mixed": 6,
+      "expectedPct": 5
+    },
+    {
+      "zone": "Thành máy",
+      "normal": 223,
+      "elite": 17,
+      "mixed": 14,
+      "expectedPct": 6
+    }
+  ],
+  "elites": [
+    [
+      "0",
+      "10",
+      "fa92fc5b-372e-4cee-9446-9af10c809681",
+      "khazdrumm_clockwork_valkyrie",
+      "19"
+    ],
+    [
+      "0",
+      "17",
+      "2754fbb3-8219-4050-a82a-abc54ab86e11",
+      "khazdrumm_clockwork_valkyrie",
+      "19"
+    ],
+    [
+      "0",
+      "29",
+      "2d54ff7f-50a1-4e37-a90b-c846faf3dab6",
+      "khazdrumm_clockwork_valkyrie",
+      "19"
+    ],
+    [
+      "0",
+      "30",
+      "aa81d551-fb1e-4fb6-85d1-691f836cc17f",
+      "khazdrumm_clockwork_valkyrie",
+      "19"
+    ],
+    [
+      "1",
+      "45",
+      "460a8758-bc99-4b37-b119-5f1d950378fe",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "1",
+      "47",
+      "8bb4fd2e-100e-45c7-9d24-e41dc4a9e906",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "1",
+      "50",
+      "9620a029-1fae-47f4-b892-7387e33348fc",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "1",
+      "52",
+      "cd628e92-e71f-4efd-94d1-20545ecf7f64",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "1",
+      "66",
+      "fdc93f82-0812-4183-b6b5-3d909802a6a4",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "1",
+      "70",
+      "11f9c151-8554-45f9-a7a3-6c13de934a49",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "1",
+      "71",
+      "cd1423b7-6a4f-4dae-8f75-b63bf64f6507",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "1",
+      "75",
+      "4def4ca0-5a47-4f72-92b2-6e843527c2e3",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "1",
+      "78",
+      "b3ca7dc5-7372-45fc-91f1-f76a27db25dc",
+      "khazdrumm_crystal_drake",
+      "19"
+    ],
+    [
+      "2",
+      "84",
+      "e55a3f92-ead9-4e13-8413-66ea68135a45",
+      "khazdrumm_obsidian_gargoyle",
+      "19"
+    ],
+    [
+      "2",
+      "84",
+      "d8d2a07c-1f4a-4226-8494-d8ca05a0289e",
+      "khazdrumm_obsidian_gargoyle",
+      "19"
+    ],
+    [
+      "2",
+      "88",
+      "2ec57ea8-aeba-49bb-a910-8ee25d60d331",
+      "khazdrumm_obsidian_gargoyle",
+      "19"
+    ],
+    [
+      "2",
+      "90",
+      "312e0abf-12b8-45a6-ada3-05779664c790",
+      "khazdrumm_obsidian_gargoyle",
+      "21"
+    ],
+    [
+      "2",
+      "91",
+      "cc3abfd5-b979-4d73-afbb-cf70fb44d895",
+      "khazdrumm_obsidian_gargoyle",
+      "21"
+    ],
+    [
+      "2",
+      "95",
+      "8c47769d-9132-4df7-bbcb-23d354abb78c",
+      "khazdrumm_obsidian_gargoyle",
+      "19"
+    ],
+    [
+      "2",
+      "97",
+      "63160dd4-3381-4871-bd6b-4bc0f9cc3b17",
+      "khazdrumm_obsidian_gargoyle",
+      "21"
+    ],
+    [
+      "2",
+      "99",
+      "b69ee7df-fb83-4c22-994a-a8d8d201d0ac",
+      "khazdrumm_obsidian_gargoyle",
+      "21"
+    ],
+    [
+      "2",
+      "104",
+      "563fd6d9-75b5-4b54-ade8-28f9229f8be2",
+      "khazdrumm_obsidian_gargoyle",
+      "20"
+    ],
+    [
+      "2",
+      "107",
+      "aedaf83e-b6a8-4fe6-bc16-915fdb9fe4ff",
+      "khazdrumm_obsidian_gargoyle",
+      "19"
+    ],
+    [
+      "2",
+      "114",
+      "fc87bd77-df38-4b6e-94bf-68a0309c4224",
+      "khazdrumm_obsidian_gargoyle",
+      "19"
+    ],
+    [
+      "3",
+      "124",
+      "b2b040d3-55d0-4b27-ba3e-3803072e8a8d",
+      "khazdrumm_runesmith_guard",
+      "19"
+    ],
+    [
+      "3",
+      "129",
+      "b568007b-be69-43fa-831d-4d3104b85508",
+      "khazdrumm_runesmith_guard",
+      "19"
+    ],
+    [
+      "3",
+      "134",
+      "75296fc3-c7db-4348-8dfa-6a4abe7abd09",
+      "khazdrumm_runesmith_guard",
+      "19"
+    ],
+    [
+      "3",
+      "141",
+      "05ae15eb-ede8-46ba-9b11-3c37ac3591b4",
+      "khazdrumm_runesmith_guard",
+      "20"
+    ],
+    [
+      "3",
+      "143",
+      "3a6697aa-e650-4ecb-a002-d826331c61b6",
+      "khazdrumm_runesmith_guard",
+      "20"
+    ],
+    [
+      "3",
+      "145",
+      "7af50b47-d63e-49b1-8abf-b8141dc24037",
+      "khazdrumm_runesmith_guard",
+      "19"
+    ],
+    [
+      "3",
+      "149",
+      "48d10585-4a15-432f-8012-b7f0ef9e4db8",
+      "khazdrumm_runesmith_guard",
+      "20"
+    ],
+    [
+      "3",
+      "155",
+      "060f45a8-7778-4d71-b8bc-662522c4422a",
+      "khazdrumm_runesmith_guard",
+      "20"
+    ],
+    [
+      "4",
+      "160",
+      "bc141156-d2dc-4179-8829-bd2f265eb48c",
+      "khazdrumm_magma_elemental",
+      "22"
+    ],
+    [
+      "4",
+      "165",
+      "4c5a8788-e37b-4b6e-95a8-b9c117f4694f",
+      "khazdrumm_magma_elemental",
+      "22"
+    ],
+    [
+      "4",
+      "171",
+      "987ae6d6-89bb-40dd-a752-dc09049a51d7",
+      "khazdrumm_magma_elemental",
+      "22"
+    ],
+    [
+      "4",
+      "172",
+      "cec9b26e-abab-4cf2-85e0-28e007fd3f0c",
+      "khazdrumm_magma_elemental",
+      "22"
+    ],
+    [
+      "4",
+      "182",
+      "fcd79722-42c3-46cf-a39a-ff9eed3a3f6e",
+      "khazdrumm_magma_elemental",
+      "21"
+    ],
+    [
+      "4",
+      "183",
+      "6852fee5-9ed4-4fca-b78e-35dd1c133976",
+      "khazdrumm_magma_elemental",
+      "23"
+    ],
+    [
+      "5",
+      "201",
+      "cdb3be8d-c714-4b23-91ee-0dc875be311d",
+      "khazdrumm_steam_juggernaut",
+      "23"
+    ],
+    [
+      "5",
+      "201",
+      "83f9aae0-19aa-410f-a612-eb027e16aa7d",
+      "khazdrumm_steam_juggernaut",
+      "21"
+    ],
+    [
+      "5",
+      "203",
+      "535fedb4-68b5-458a-871e-166eb6ad1150",
+      "khazdrumm_steam_juggernaut",
+      "23"
+    ],
+    [
+      "5",
+      "212",
+      "a33f2d42-645a-490f-9f75-2268a6354e8f",
+      "khazdrumm_steam_juggernaut",
+      "21"
+    ],
+    [
+      "5",
+      "213",
+      "33090a33-c341-4a18-b3e4-a5d3ca905e78",
+      "khazdrumm_steam_juggernaut",
+      "21"
+    ],
+    [
+      "5",
+      "213",
+      "37c6dce8-1a6d-44c3-858e-23f067ba2b32",
+      "khazdrumm_steam_juggernaut",
+      "23"
+    ],
+    [
+      "5",
+      "214",
+      "675e2579-c7d4-4108-a4c8-f5bfe5732451",
+      "khazdrumm_steam_juggernaut",
+      "22"
+    ],
+    [
+      "5",
+      "217",
+      "145fb703-c242-422d-9760-cdf7e11d3dae",
+      "khazdrumm_steam_juggernaut",
+      "21"
+    ],
+    [
+      "5",
+      "219",
+      "a4a328f5-a323-4fdc-9f29-495fd71ec37c",
+      "khazdrumm_steam_juggernaut",
+      "21"
+    ],
+    [
+      "5",
+      "222",
+      "dde92fe3-1cd6-4a18-8bef-79d28337c7aa",
+      "khazdrumm_steam_juggernaut",
+      "23"
+    ],
+    [
+      "5",
+      "223",
+      "5b1ad325-2151-47eb-8598-1c049169ebce",
+      "khazdrumm_steam_juggernaut",
+      "22"
+    ],
+    [
+      "5",
+      "228",
+      "4a8c9cc0-f946-44d1-9fab-6ded9a1d9c15",
+      "khazdrumm_steam_juggernaut",
+      "22"
+    ],
+    [
+      "5",
+      "231",
+      "a6a4b31a-cca1-4877-bd77-d2f498ff0357",
+      "khazdrumm_steam_juggernaut",
+      "23"
+    ],
+    [
+      "5",
+      "232",
+      "382878d5-f841-4e11-97b8-190d80aa5bf5",
+      "khazdrumm_steam_juggernaut",
+      "22"
+    ],
+    [
+      "5",
+      "235",
+      "420f6f1f-b458-4f2d-96fd-72898a28b988",
+      "khazdrumm_steam_juggernaut",
+      "22"
+    ],
+    [
+      "5",
+      "235",
+      "045bf4e4-3fc4-410a-8919-ff5100fc9be8",
+      "khazdrumm_steam_juggernaut",
+      "21"
+    ],
+    [
+      "5",
+      "239",
+      "0f740f1d-0f4b-4767-a7ba-6dcc12a3cf8a",
+      "khazdrumm_steam_juggernaut",
+      "22"
+    ]
+  ]
+}

@@ -12,7 +12,8 @@ final class SupportKits {
     private final PassiveEngine passives;
     private final CastCooldowns cooldowns;
     private final SoloTargetResolver targets;
-    private final Map<UUID,Cast> bonds = new HashMap<>();
+    private record Bond(Cast cast,UUID encounter) {}
+    private final Map<UUID,Bond> bonds = new HashMap<>();
 
     SupportKits(WorldPort world, Sink sink, ActiveEffectRegistry effects, PassiveEngine passives, CastCooldowns cooldowns) {
         this.world = world; this.sink = sink; this.effects = effects; this.passives = passives;
@@ -103,24 +104,26 @@ final class SupportKits {
         if (bonds.containsKey(target)) return;
         for (UUID id=c.life().id(); id!=null; ) {
             if (id.equals(target)) return;
-            Cast incoming=bonds.get(id);
-            id=incoming==null?null:incoming.life().id();
+            Bond incoming=bonds.get(id);
+            id=incoming==null?null:incoming.cast().life().id();
         }
-        bonds.put(target,c);
+        bonds.put(target,new Bond(c,world.encounter(c.life(),target)));
         buff(c,target,"bond",Effect.BOND,c.param("redirect-ratio"),c.skill().durationSec());
     }
     Optional<SkillExecutor.Redirect> redirect(UUID target,double damage,boolean redirected) {
         prune();
-        Cast c=bonds.get(target);
-        if (c==null || redirected) return Optional.empty();
+        Bond link=bonds.get(target);
+        if (link==null || redirected) return Optional.empty();
+        Cast c=link.cast();
         double share=damage*c.param("redirect-ratio");
         return Optional.of(new SkillExecutor.Redirect(c.life().id(),damage-share,share));
     }
     void prune() {
         bonds.entrySet().removeIf(entry -> {
-            Cast c=entry.getValue(); UUID target=entry.getKey();
+            Cast c=entry.getValue().cast(); UUID target=entry.getKey();
             boolean expired=effects.value(key(c,target,Kind.TEMP_BUFF,"bond"))==0
                     || !world.liveTarget(target,c.life().world()) || world.distance(c.life().id(),target)>16
+                    || !Objects.equals(entry.getValue().encounter(),world.encounter(c.life(),target))
                     || world.hpFraction(c.life().id())<.20;
             if (expired) effects.remove(key(c,target,Kind.TEMP_BUFF,"bond"));
             return expired;

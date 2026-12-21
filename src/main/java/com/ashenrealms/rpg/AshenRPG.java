@@ -79,8 +79,10 @@ public final class AshenRPG extends JavaPlugin {
     private EquipmentRepository equipmentRepository;
     private TransactionCoordinator transactionCoordinator;
     private BlacksmithGui blacksmithGui;
+    private EnhancementConfig enhancementConfig;
+    public EnhancementConfig getEnhancementConfig(){return enhancementConfig;}
     private PaperCombat combat;
-    private com.ashenrealms.rpg.listeners.PaperSkills skills;
+    private volatile com.ashenrealms.rpg.listeners.PaperSkills skills;
     private com.ashenrealms.rpg.listeners.PaperHudBridge hud;
     private AutoCloseable durabilityExtensionHandle;
 
@@ -167,7 +169,7 @@ public final class AshenRPG extends JavaPlugin {
 
             this.itemRegistry = ItemConfigLoader.loadFromPaths(itemsFile.toPath(), runesFile.toPath());
             CraftingRecipeRegistry recipeRegistry = CraftingConfigLoader.loadRecipes(recipesFile.toPath());
-            EnhancementConfig enhancementConfig = CraftingConfigLoader.loadEnhancement(enhancementFile.toPath());
+            this.enhancementConfig = CraftingConfigLoader.loadEnhancement(enhancementFile.toPath());
 
             this.equipmentManager = new EquipmentManager(itemRegistry);
             this.equipmentManager.bindGeneration(characterManager::generation);
@@ -251,6 +253,7 @@ public final class AshenRPG extends JavaPlugin {
         }
 
         registerListeners();
+        getServer().getPluginManager().registerEvents(new com.ashenrealms.rpg.world.TowerMaps(this), this);
         registerCommands();
         appearance = R4Appearance.start(this);
         if (appearance!=null) identity.attach(appearance);
@@ -280,6 +283,11 @@ public final class AshenRPG extends JavaPlugin {
         String pluginVersion = getPluginMeta().getVersion();
 
         getLogger().info("Disabling " + pluginName + " v" + pluginVersion + "...");
+        try {
+            if (weapons!=null) weapons.retireVisuals();
+        } catch (RuntimeException error) {
+            getLogger().log(Level.WARNING, "Regalia shutdown failed", error);
+        }
         try {
             if (identity!=null) identity.close();
             if (appearance != null) appearance.close();
@@ -327,6 +335,12 @@ public final class AshenRPG extends JavaPlugin {
 
     public DatabaseManager getDatabaseManager() {
         return databaseManager;
+    }
+
+    /** Asynchronous consumers only read an immutable, short-lived display snapshot. */
+    public String displayPlaceholder(org.bukkit.OfflinePlayer viewer,String field){
+        var current=skills;
+        return current==null?"":current.displayPlaceholder(viewer,field);
     }
 
     public CharacterManager getCharacterManager() {
@@ -401,5 +415,21 @@ public final class AshenRPG extends JavaPlugin {
         executor.attachBlacksmithGui(blacksmithGui);
         ashenCommand.setExecutor(executor);
         ashenCommand.setTabCompleter(executor);
+        PluginCommand auction=getCommand("ah");
+        if(auction!=null){
+            auction.setExecutor((sender,command,label,args)->{
+                if(sender instanceof org.bukkit.entity.Player player && combat!=null)combat.auction(player,args);
+                return true;
+            });
+            auction.setTabCompleter((sender,command,label,args)->java.util.List.of());
+        }
+        PluginCommand trade=getCommand("trade");
+        if(trade!=null){
+            trade.setExecutor((sender,command,label,args)->{
+                if(sender instanceof org.bukkit.entity.Player player && combat!=null)combat.trade(player,args);
+                return true;
+            });
+            trade.setTabCompleter((sender,command,label,args)->java.util.List.of());
+        }
     }
 }

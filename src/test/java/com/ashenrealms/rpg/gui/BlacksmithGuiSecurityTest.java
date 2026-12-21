@@ -30,6 +30,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -150,6 +151,37 @@ class BlacksmithGuiSecurityTest {
     }
 
     @Test
+    void profileShowsOnlyAppliedBonusesAndRejectsOldSnapshots() {
+        var empty = statManager.calculateSnapshotOnly(character);
+        assertTrue(ProfileSet.lines(character,eqManager,empty).isEmpty());
+        eqManager.equip(character, EquipmentSlot.CHESTPLATE, t1Chest);
+        var one = statManager.calculateSnapshotOnly(character);
+        assertTrue(ProfileSet.lines(character,eqManager,one).getFirst().endsWith("1/6"));
+        var helm = eqManager.getRegistry().requireTemplate("armor_ashen_helmet");
+        var item = ItemInstance.createNew(UUID.randomUUID(), playerUuid, helm, Rarity.COMMON);
+        eqManager.equip(character, EquipmentSlot.HELMET, item);
+        assertTrue(ProfileSet.lines(character,eqManager,one).isEmpty());
+        var two = statManager.calculateSnapshotOnly(character);
+        var before = eqManager.getLoadout(playerUuid);
+        var live = ProfileSet.lines(character,eqManager,two);
+        assertTrue(live.get(1).startsWith("2 món đang dùng"));
+        assertNotNull(ProfileSet.summary(live).hoverEvent());
+        assertEquals(before,eqManager.getLoadout(playerUuid));
+        var broken = item.withDurability(item.durability().withDamage(item.durability().current()));
+        assertTrue(broken.isBroken());
+        eqManager.syncUpdatedItemInLoadout(playerUuid,broken);
+        assertTrue(ProfileSet.lines(character,eqManager,two).isEmpty());
+        assertTrue(ProfileSet.lines(character,eqManager,statManager.calculateSnapshotOnly(character))
+                .get(1).startsWith("2 món chưa đủ"));
+    }
+
+    @Test
+    void profilePortraitOnlyUsesTheTwoLeftColumnsOfTheUpperInventory() {
+        for (int n=-1;n<91;n++) assertEquals(java.util.Set.of(0,1,9,10,18,19,27,28,36,37,45,46).contains(n),
+                ProfileSet.portrait(n));
+    }
+
+    @Test
     void setThresholdsFollowEffectivePiecesEvenWithMaxTierWeapon() {
         eqManager.equip(character, EquipmentSlot.WEAPON, sword.withTier(Tier.T7));
         assertTrue(BlacksmithGui.setPreview(character, eqManager).isEmpty());
@@ -166,6 +198,7 @@ class BlacksmithGuiSecurityTest {
             assertTrue(lines.get(1).contains("DEF +8"));
             assertTrue(lines.get(2).contains("STR +6"));
             assertTrue(lines.get(3).contains("VIT +12"));
+            assertEquals(lines,ProfileSet.lines(character,eqManager,statManager.calculateSnapshotOnly(character)));
         }
     }
 

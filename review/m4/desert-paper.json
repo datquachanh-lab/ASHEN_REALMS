@@ -1,0 +1,187 @@
+{
+  "stats": {
+    "tests": 1681,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 552,
+  "xml": 199,
+  "tests": [
+    "gateAndRewardAreAtomicEvenWithConcurrentVisits",
+    "desertDropsAndQuestRequireThreeVerifiedPassages",
+    "corruptSealListRollsBackRewardAndQuest",
+    "admissionDoesNotSurviveChangedSessionOrWrongEncounter",
+    "fiveKeysIndividualReceiptsAbsentMemberAndScaling",
+    "forestJournalSeparateProofsAndT3AfterRestart",
+    "sylvarisSettlementNeedsProofAndSurvivesReplay",
+    "colossusVictoryStaysInKhazrundAndProjectsOnlyAfterLevel23",
+    "floorFlagsAloneCannotPassTheSylvarisGate",
+    "walletOverflowRollsBackGoldAndQuest",
+    "duplicateTalkAndGeneration",
+    "khazrundSettlementRequiresBothFloorsAndSurvivesReplay",
+    "miningJournalRequiresTierFourAndNativeKills",
+    "chainThroughRealUpgradeAndKeyRestart",
+    "admissionRefusesMissingProofWrongWorldDuplicateOrOutside",
+    "floorFlagsCannotReplaceProofs",
+    "noRetroactiveOrDuplicateKills",
+    "noFloorUnlockMeansNoGrant",
+    "staleSessionOrGenerationGetsNoGrant",
+    "dawnwatchRequiresTrainingClassAndCurrentSession",
+    "secondMaterialIgnoredRollsBackFirstAndGold",
+    "restrictsFloorAndStage",
+    "goldOverflowCannotCreatePartialGrant",
+    "staleEpochOrGenerationCannotSubmit",
+    "invalidFloorDataCannotPublish",
+    "entryOnlyReadsUnlockedProgressForTheAdmittedGeneration",
+    "missingOrMalformedUnlockNeverGrantsTravel",
+    "grantCommitsOnceAcrossTwoSubmissionsToggleAndRestart",
+    "questWriteFailureRollsBackBothMaterialsAndGold",
+    "adminAndDisabledTrainingNeverPayOrBackfill",
+    "activeGenerationAndOneCompletionAcrossRestart",
+    "dawnwatchRejectsStaleCacheAndMissingUnlock",
+    "timeoutAndRetirementRevokeTicketsEvenWithSameTimestamp",
+    "oldLifeCannotRetireNewSession",
+    "singleRequestNoDuplicateOrStaleCompletion",
+    "gateFollowsWaystoneAndStaysInsideCity",
+    "protectOtherSettings",
+    "absentFilePreservesDefault",
+    "duplicateKeysFailClosed",
+    "relocationChangesGameplayAndDialogueTogether",
+    "allSevenWorldsAndAllModelPairs",
+    "rejectRenamedFilesUnknownSpeciesAndSwappedGuardians(Path)",
+    "routesAreDirectionalAndNoArrivalTriggersASecondJump",
+    "activeTowerUsesOnlyCanonicalNamesUnlessExplicitlyConfigured",
+    "profileFollowsWorldWithoutChangingGameplayOrGrantingAccess",
+    "worldsAreIndependentAndEnterOnlyThroughTheirOwnArch",
+    "sunfangRequiresEveryPriorGateAndReservesAnExit",
+    "dawnwatchArrivalIsOutsideReturnTrigger"
+  ],
+  "source_manifest": "88b47850faeab0f4c9af8086757cfa24b8d8cbf7f2b152cec6a2f8d7a6101d6d",
+  "jar": "aaea9ee54f5ef253aaeabaaf1ef27655281293c948d9e51a67d42d3625ef9bd3",
+  "groups": [
+    {
+      "zone": "C\u1ed3n b\u1ecd c\u1ea1p",
+      "count": 240,
+      "elite": 6,
+      "models": [
+        "drakgor_bone_vulture",
+        "drakgor_dune_hyena",
+        "drakgor_dune_scarab",
+        "drakgor_fossil_centipede",
+        "drakgor_mammoth_brute"
+      ]
+    },
+    {
+      "zone": "\u0110\u1ed3i h\u00f3a th\u1ea1ch",
+      "count": 240,
+      "elite": 9,
+      "models": [
+        "drakgor_desert_raptor",
+        "drakgor_dune_mantis",
+        "drakgor_dune_scarab",
+        "drakgor_fossil_centipede",
+        "drakgor_sand_basilisk"
+      ]
+    },
+    {
+      "zone": "Khe x\u01b0\u01a1ng",
+      "count": 240,
+      "elite": 7,
+      "models": [
+        "drakgor_horned_lizard",
+        "drakgor_razor_boar",
+        "drakgor_sand_cobra",
+        "drakgor_sand_rhino",
+        "drakgor_totem_wisp"
+      ]
+    },
+    {
+      "zone": "Tr\u1ea1i s\u0103n",
+      "count": 240,
+      "elite": 8,
+      "models": [
+        "drakgor_sand_cobra",
+        "drakgor_sun_chieftain",
+        "drakgor_totem_wisp",
+        "drakgor_tribal_shaman",
+        "drakgor_tribal_spearman"
+      ]
+    },
+    {
+      "zone": "\u0110\u1ea5t t\u1ebf",
+      "count": 240,
+      "elite": 17,
+      "models": [
+        "drakgor_bone_vulture",
+        "drakgor_desert_raptor",
+        "drakgor_horned_lizard",
+        "drakgor_razor_boar",
+        "drakgor_sand_golem"
+      ]
+    },
+    {
+      "zone": "V\u00e1ch m\u00e1u",
+      "count": 240,
+      "elite": 17,
+      "models": [
+        "drakgor_dune_hyena",
+        "drakgor_dune_mantis",
+        "drakgor_tribal_berserker",
+        "drakgor_tribal_shaman",
+        "drakgor_tribal_spearman"
+      ]
+    }
+  ],
+  "observations": [
+    "[07:05:10 INFO]: [DesertProbe] desert-npc=npc_world_04_blacksmith uuid=ed101a48-cf53-4eb3-8e96-fa875a83c1f4 xyz=32,66,-18",
+    "[07:05:10 INFO]: [DesertProbe] desert-npc=npc_world_04_quest uuid=a10c35e8-77ce-46b2-b4d7-d4c6efec75e0 xyz=-32,66,-18",
+    "[07:05:10 INFO]: [DesertProbe] desert-npc=npc_world_04_gatekeeper uuid=7a49abca-65b0-4074-9800-ecf5d5c10ff7 xyz=0,66,92",
+    "[07:05:11 INFO]: [DesertProbe] desert-verified=e1ca6f86-bfc4-449d-9f36-835c3833adc2 gen=1 hunt=14 first=15769 total=16246"
+  ],
+  "scope": "Paper NPC refresh with synthetic positions on flat terrain, synthetic kills via settlement, no client",
+  "receipts": [
+    "0639f4fc-a2b7-31e8-b703-ecd369d687fb",
+    "1eb88bf3-89c3-3d0c-8fe4-dfc89c8460c1",
+    "2d221ab4-4e74-3e86-aa29-f5853fbed749",
+    "2de84913-b9ba-3b66-936a-819dfe8d3054",
+    "3aa70fbe-bae3-3c5e-82e7-c16cf922af67",
+    "3fd33920-3748-3174-87e2-00d07b692340",
+    "5feddf54-2852-3812-b57a-f7338e0fa408",
+    "76ef55bf-1a56-31fd-9fa2-0ae2ed635e3f",
+    "84e62718-89c1-3e78-9a0f-b5daf13b610f",
+    "87eec401-ff67-3619-a805-7ee86f9d523f",
+    "9e10fedb-bc24-380b-a17a-4872c8fdb951",
+    "9f2a764d-d44a-311c-b11f-301608e56341",
+    "a399e9d5-7c60-31c5-b9fb-af246553d35d",
+    "ad4c16b7-5c14-399f-a785-579ddd2078f4",
+    "b4ac1277-4ed2-3e58-a86e-14b86911267f",
+    "b83da5a2-f916-30ea-b470-6a278e04a799",
+    "bd08d399-fd53-30e9-bd92-945730f9c47a",
+    "c0024b02-3070-3ed6-9153-7e4bce7c754a",
+    "c8f55b1d-5540-35ec-9ebf-f9bd727b8eb0",
+    "cb357572-2073-3826-90c7-4feca0612e64",
+    "cc2fb306-0676-33cf-9a46-eed1803736d5",
+    "ce222b47-7bde-3435-959d-96451b3c60fb",
+    "cedec24b-caf0-3235-840c-c0bc698de711",
+    "cefa1731-191b-33c3-abd5-d86113f3ec94",
+    "d112d99f-690e-3fb4-b0f6-de8a949e2f66",
+    "d5caea49-cb68-36e0-afe7-a0309948597f",
+    "e54c5dee-b06c-3c26-b4dc-070890b6d016",
+    "e96355d4-0511-379c-85ba-19e64f7b86b0",
+    "f0c42306-2711-3023-bf76-37ae15531db5",
+    "f0c6ceb2-00f5-3ffa-83fa-0426cefaf58d",
+    "fa8ac273-04ad-3a8f-8a11-7e794bf01e03"
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m4_desert\\play\\server\\plugins\\AshenRPG.jar": "aaea9ee54f5ef253aaeabaaf1ef27655281293c948d9e51a67d42d3625ef9bd3",
+    ".runtime_sandbox\\m4_desert\\play\\paper.log": "dd1bd82821754f40b70e00c7c75d46a547c9e78838e59cd94c77eae6c0a0dc58",
+    "review\\m4\\probe\\DesertProbe.java": "544db8deafa0ae68134bc7f09257e65ff9a7509060431c5923ea229dd9571bc4",
+    ".runtime_sandbox\\m4_desert\\play\\server\\plugins\\DesertProbe.jar": "b469965c09a37e18d2c12e03bc24258cf1ccb72f8e5abcef3bb3a15581c32f5b",
+    ".runtime_sandbox\\m4_desert\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_desert\\focused.log": "ead5ad0b92020c3ca6469ff8d6ce48251dce79cbc3ebf253669f3e43c443695a",
+    ".runtime_sandbox\\m4_desert\\regression.log": "8b83a369ad47190ba229777311f7fcef3744d05198a911e4921b25dba0c3bb7e",
+    ".runtime_sandbox\\m4_sunfang_gate\\gate-input\\fixture.db": "a3c2f620f30f74f8ec3a38154ead2c9ecb2716a4cb0629bb049a5bb0835b6d0e",
+    ".runtime_sandbox\\m4_desert\\play\\server\\plugins\\AshenRPG\\ashen_realms.db": "ffd8bd08095af29474446a87800f46920ef6b0ae591b22893315f01ec5d6d2a7"
+  }
+}

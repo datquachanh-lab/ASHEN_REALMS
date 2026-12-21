@@ -1,0 +1,37 @@
+{
+  "jar": "1116cb243205c69b098441ae044febed578096a8c8b9368fee8fb8add7ac5df2",
+  "probe": "9dc12f5d7ba61f397deb9ac80fa513b3e6c14bd3e9b04d4d95c2319016c9bb19",
+  "tests": {
+    "focused-reports": 66,
+    "target/surefire-reports": 1923
+  },
+  "classes": 754,
+  "inputHash": "6bb85e5b289ae5a238f574d374b350a4e3bef7cfbd6fa35f8c2f8d079334e9dc",
+  "receipts": [
+    "30728c76-f3d2-3c78-b1cb-5b7a439a6f3c",
+    "943bce3d-4a20-3d7c-95ca-109513a66567"
+  ],
+  "checks": [
+    {
+      "source": ".runtime_sandbox/m4_vault/gate-input/fixture.db",
+      "sha": "4b2260bee24bf3e96e9bee96245959d4180f6a485f183d7748e9bba017bcbbbb",
+      "logicalHash": "712c58c7729543fbb1df0a76d2d032a33fc8fcf0ef100bf1dbe03077f4c35be8",
+      "lookups": 60,
+      "log": "c504cacf5b5830e5b4deed17d4fe91d1e02bdf1de944cc5a2a55b23d5a4c4d0f"
+    },
+    {
+      "source": ".runtime_sandbox/m4_vault/play/after-first.db",
+      "sha": "4a79ab44aff58338bb1d32845f3f2bf181068de7a6f60e082ba961f42e2ac8ff",
+      "logicalHash": "4fa3d051c66b655159836eab2a5b2cc805fe33e2025ecd546b7361c5eaf4caab",
+      "lookups": 60,
+      "log": "df4dd38516aa3f56c92af34d35379763c8c91ee2e7570a6488ce3b22b4bd9a31"
+    },
+    {
+      "source": ".runtime_sandbox/m4_vault/play/server/plugins/AshenRPG/ashen_realms.db",
+      "sha": "5c76735a1cc30ef70617d5d8ba29ae8b279b30d04a06fc5fe99ab727985b4487",
+      "logicalHash": "e4f19a04880877a27525f368c7bb50f47205714d1c423b509b1c007d85ea3327",
+      "lookups": 60,
+      "log": "104e64b83ed7e83eff85a5224e81d269f0439d9df964cdecc8feb6c5ccbba252"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<template id="spawnTemplate">
+<details id="spawnPanel">
+<summary>Chọn điểm đứng và xem vùng sinh quái · 18–44 khối</summary>
+<div class="links"><label>Bãi <select id="patchPick"></select></label><button id="toCenter">Về tâm bãi</button><button id="toGate">Lối vào</button></div>
+<div class="ground">
+<canvas id="spot" width="640" height="540" tabindex="0" aria-label="Chọn vị trí bằng cách nhấp hoặc dùng phím mũi tên"></canvas>
+<div><strong id="location"></strong><p id="eligible" aria-live="polite"></p>
+<p><b style="color:#73e2c4">■</b> Có thể chọn theo X/Z<br><b style="color:#517486">■</b> Phần còn lại của bãi<br><b style="color:#fdcf79">✛</b> Điểm đứng · Bắc ở trên<br><b style="color:#ffae8a">◆</b> Lối vào ngoài vùng kích hoạt</p>
+<p>Nhấp vào sơ đồ hoặc dùng phím mũi tên để di chuyển từng khối. Giữ Shift để đi 5 khối.</p>
+<small>Đếm tâm khối cùng bãi trong vành 18–44 tính từ tâm ô đang đứng. Chưa xét nền, trần, biên thế giới, chunk, kích thước từng loài, mật độ hay người khác. Số ô không phải tỷ lệ sinh quái.</small></div></div>
+</details>
+</template>
+<style>
+#spawnPanel{margin-top:18px;border-top:1px solid #806c47;padding-top:14px}
+#spawnPanel summary{cursor:pointer;color:#ffda95;font-weight:bold}
+#spawnPanel .links{margin:14px 0}
+#spawnPanel button{font:inherit;color:#ffda95;background:#172022;padding:8px;border:1px solid #8d754b;cursor:pointer}
+#spawnPanel button:hover{background:#355052}
+#spawnPanel .ground{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,1fr);gap:20px}
+#spawnPanel #spot{width:100%;height:auto;cursor:crosshair;outline:1px solid #526e70}
+#spawnPanel #spot:focus{outline:2px solid #fdcf79}
+#spawnPanel strong{color:#ffda95;font-size:1.15em}
+#spawnPanel #eligible{color:#73e2c4}
+@media(max-width:740px){#spawnPanel .ground{grid-template-columns:1fr}#patchPick{max-width:72vw}}
+</style>
+<script>
+(()=>{
+const spans=@@CELLS@@;
+get('pace').before(get('spawnTemplate').content.cloneNode(true));
+const c=get('spot'),g=c.getContext('2d'),sel=get('patchPick');
+let x,z,ox,oz,s,currentFloor=0;
+const entry=()=>rates[+sel.value];
+function render(){
+ const rows=spans[+sel.value],inside=rows.some(([j,l,r])=>z===j&&x>=l&&x<=r);
+ g.fillStyle='#111f24';g.fillRect(0,0,c.width,c.height);
+ g.fillStyle='#26383d';
+ for(let a=0;a<c.width;a+=10*s)g.fillRect(a,0,1,c.height);
+ for(let a=0;a<c.height;a+=10*s)g.fillRect(0,a,c.width,1);
+ let count=0;
+ for(const [j,l,r] of rows){
+   g.fillStyle='#517486';g.fillRect((l-ox)*s,(j-oz)*s,(r-l+1)*s,s);
+   if(!inside)continue;
+   g.fillStyle='#73e2c4';
+   for(let i=l;i<=r;i++){
+     const d=(j-z)**2+(i-x)**2;
+     if(d>=324&&d<=1936){count++;g.fillRect((i-ox)*s,(j-oz)*s,s,s)}
+   }
+ }
+ const [gx,gz]=entry().gate;
+ g.save();g.translate((gx-ox+.5)*s,(gz-oz+.5)*s);g.rotate(Math.PI/4);
+ g.fillStyle='#ffae8a';g.fillRect(-7,-7,14,14);g.restore();
+ const px=(x-ox+.5)*s,pz=(z-oz+.5)*s;
+ g.strokeStyle='#fff0ca';g.lineWidth=1.5;g.setLineDash([6,4]);
+ for(const r of [18,44]){g.beginPath();g.arc(px,pz,r*s,0,Math.PI*2);g.stroke()}
+ g.setLineDash([]);g.strokeStyle='#fdcf79';g.lineWidth=4;g.beginPath();
+ g.moveTo(px-10,pz);g.lineTo(px+10,pz);g.moveTo(px,pz-10);g.lineTo(px,pz+10);g.stroke();
+ g.font='bold 18px sans-serif';g.fillStyle='#ffda95';g.fillText('↑ BẮC',16,27);
+ g.fillRect(16,513,s*20,3);g.fillText('20 khối',16,505);
+ get('location').textContent='X '+x+'　Z '+z;
+ get('eligible').dataset.count=count;
+ get('eligible').textContent=inside?count.toLocaleString('vi-VN')+' ô trong vành sinh quái.':'Đang ngoài bãi. Đi vào vùng màu xanh để kích hoạt bãi này.';
+}
+function reset(){
+ const a=entry(),rows=spans[+sel.value];
+ const halfX=Math.max(...rows.flatMap(([,l,r])=>[Math.abs(l-a.center[0]),Math.abs(r-a.center[0])]),Math.abs(a.gate[0]-a.center[0]));
+ const halfZ=Math.max(...rows.map(([j])=>Math.abs(j-a.center[1])),Math.abs(a.gate[1]-a.center[1]));
+ s=Math.max(1,Math.floor(Math.min(320/(halfX+15),270/(halfZ+15))));
+ [x,z]=a.center;ox=x-Math.floor(320/s);oz=z-Math.floor(270/s);render();
+}
+function sync(){
+ const f=rates.find(r=>r.low<=+get('lv').value&&+get('lv').value<=r.high).floor;
+ if(f!==currentFloor){
+   currentFloor=f;sel.replaceChildren();
+   rates.forEach((r,i)=>{if(r.floor===f)sel.add(new Option(r.zone+' · '+r.name,i))});
+ }
+ sel.value=rates.findIndex(r=>r.low<=+get('lv').value&&+get('lv').value<=r.high);
+ reset();
+}
+sel.onchange=reset;get('toCenter').onclick=reset;
+get('toGate').onclick=()=>{[x,z]=entry().gate;render()};
+c.onclick=e=>{let b=c.getBoundingClientRect();x=ox+Math.floor((e.clientX-b.left)*c.width/b.width/s);z=oz+Math.floor((e.clientY-b.top)*c.height/b.height/s);render()};
+c.onkeydown=e=>{
+ const step={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(!step)return;
+ e.preventDefault();const n=e.shiftKey?5:1;
+ x=Math.min(ox+Math.floor(c.width/s)-1,Math.max(ox,x+n*step[0]));
+ z=Math.min(oz+Math.floor(c.height/s)-1,Math.max(oz,z+n*step[1]));render()
+};
+get('lv').addEventListener('change',sync);sync();
+})();
+</script>

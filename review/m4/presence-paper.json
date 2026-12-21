@@ -1,0 +1,51 @@
+{
+  "stats": {
+    "tests": 1641,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 519,
+  "xml": 190,
+  "tests": [
+    "spectatorAndDistantVisitorDoNotRetainAcrossTickWrap",
+    "firstAbsentSampleStartsFullTimeout",
+    "returnAtBoundaryCancelsRetirement",
+    "cityAndPursuitBuffer"
+  ],
+  "source_manifest": "0b2443826d912f6c6c844fc8b99849d6011ccefb398e334efd5a464ea7885482",
+  "jar": "8cc9d904d8b0032751c18fb3fac96a6d8e9387f21eff963b4f64960325c875fb",
+  "paper": [
+    "\u001b[31;1m[22:59:45 ERROR]: Failed to request yggdrasil public key",
+    "[22:59:49 INFO]: [PresenceProbe] Loading server plugin PresenceProbe v1",
+    "[22:59:55 INFO]: [PresenceProbe] Enabling PresenceProbe v1",
+    "[23:00:00 INFO]: [PresenceProbe] presence-x=-25.0 city=true deny=true",
+    "[23:00:00 INFO]: [PresenceProbe] presence-x=-25.01 city=false deny=true",
+    "[23:00:00 INFO]: [PresenceProbe] presence-x=-30.0 city=false deny=true",
+    "[23:00:00 INFO]: [PresenceProbe] presence-x=-30.01 city=false deny=false",
+    "[23:00:00 INFO]: [PresenceProbe] presence-spawn=5b808b2a-1694-42eb-a04a-16ddce077895 start=59",
+    "[23:00:01 INFO]: [PresenceProbe] presence-vacant=99",
+    "[23:00:03 INFO]: [PresenceProbe] presence-return=-35.79213357062777 ticks=74",
+    "[23:01:31 INFO]: [PresenceProbe] presence-alive=1799",
+    "[23:01:31 INFO]: [PresenceProbe] presence-expired=1899 elapsed=1800",
+    "[23:01:31 INFO]: [PresenceProbe] presence-finished",
+    "[23:01:31 INFO]: [PresenceProbe] Disabling PresenceProbe v1",
+    "[23:01:32 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "vacant": 99,
+  "expired": 1899,
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_presence\\focused.log": "ff66ab4b7159070830c3bd2fc82d948c53c7e2a729572aabdbd7d95f2b06a684",
+    ".runtime_sandbox\\m4_valthera_presence\\regression.log": "c6f3a9b678191f175ff18c375c58d2a46cf1ef291333e7f1972d4bdb8d69ae99",
+    "review\\m4\\probe\\PresenceProbe.java": "321388a1bbcf80a90f4bc58e9036577619e398476fdbcb9ae576dc2d9c4a3539",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox\\m4_valthera_presence\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_presence\\play\\server\\plugins\\AshenRPG.jar": "8cc9d904d8b0032751c18fb3fac96a6d8e9387f21eff963b4f64960325c875fb",
+    ".runtime_sandbox\\m4_valthera_presence\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_presence\\play\\server\\plugins\\PresenceProbe.jar": "9a2e0095ff61fd3db36a238a1005be530c405141874d1d9856e817fcecd5a6fe",
+    ".runtime_sandbox\\m4_valthera_presence\\play\\server\\plugins\\ValtheraVisuals.jar": "0c2eb74b959a117ce162d3a44f1cab7aa4465cc74df8b57c4de833ddbeae59c7",
+    ".runtime_sandbox\\m4_valthera_presence\\play\\server\\floor_01_valthera\\level.dat": "dea8e1b1a1e65ebea81401078470b92e7bd9c83e12fd81c28e5f102f846d2467",
+    "review\\m4\\map-paper.json": "fff3310b1e044f606f92722b024860e36444198ef47c2bba85042813511b98db",
+    ".runtime_sandbox\\m4_valthera_presence\\play\\paper.log": "3b42afa6de9ef04c55b911ff686ce75f812757686a78c7830b8a3c6a4024531a"
+  }
+}

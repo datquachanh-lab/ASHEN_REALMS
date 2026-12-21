@@ -1,0 +1,41 @@
+{
+  "inputs": 665,
+  "inputsSHA256": "aed5c51d1b13209eb1c7f797c9f7fe35ad941149e86526f203f55a6fc0c35331",
+  "changedFiles": {
+    "src/main/java/com/ashenrealms/rpg/character/AuctionManager.java": "ecfddd49b02896f102f9e1243809d0a53fba1afeda8b2dd4ddd8a3998797d6e6",
+    "src/main/java/com/ashenrealms/rpg/database/ItemTransactionLedger.java": "37b98e078a5bd0dbe5a03ae92c0218f1a34e29b400d5ef5db85cbb153d256aa0",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperAuction.java": "eec067ff47703f9ae105e470c606a6e5e6ee061c7255832ecdfebb8ba2bc79a4",
+    "src/test/java/com/ashenrealms/rpg/database/ValtheraAuctionTest.java": "cc6a8a70df9d3138e482af8714675948d7da8ed5c704f603bbf73f145ed0dd91"
+  },
+  "focused": {
+    "path": ".runtime_sandbox/m4_townwalk16/focused.log",
+    "sha256": "8334e024ba327ebe9073dc9394ca4edd3d847a96500f8177958008ce47b57dcd",
+    "suites": 4,
+    "tests": 56,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "regression": {
+    "path": ".runtime_sandbox/m4_townwalk16/regression.log",
+    "sha256": "00b8b0c8b613509374b9a41ce144728d9640b9035c662b7296738f6c3d280a91",
+    "suites": 263,
+    "tests": 1920,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "jar": "3f577bf487267b3937f4415ca3f8c3cee6f83f9ef31a3a30dd606589e9505d77",
+  "pkglog": "2cd8409034eb048b747e3f6f269ca4ff798ab37708ce78f0cd07dc6f7c7634cc",
+  "changedClasses": [
+    "com/ashenrealms/rpg/character/AuctionManager$Completion.class",
+    "com/ashenrealms/rpg/character/AuctionManager$Lot.class",
+    "com/ashenrealms/rpg/character/AuctionManager$Statement.class",
+    "com/ashenrealms/rpg/character/AuctionManager$Status.class",
+    "com/ashenrealms/rpg/character/AuctionManager.class",
+    "com/ashenrealms/rpg/database/ItemTransactionLedger.class",
+    "com/ashenrealms/rpg/listeners/PaperAuction$1.class",
+    "com/ashenrealms/rpg/listeners/PaperAuction.class"
+  ],
+  "comparedTo": "c3cd7c6e940dbe3a71757cea7b48ca78fd7f31a23d802b726011a533c9d3364f"
+}

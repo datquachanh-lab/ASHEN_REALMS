@@ -1,0 +1,48 @@
+{
+  "stats": {
+    "tests": 1596,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 497,
+  "xml": 181,
+  "tests": [
+    "flankChainPaysWindupAndCooldown",
+    "counterDoesNotBleed",
+    "explicitCleanseOpensWindowAndCancelsDot",
+    "otherPreyAndOldLifeCannotExpose",
+    "dodgeOpensOnlyOnBite",
+    "interruptHowl",
+    "naturalEndKeepsScentUntilSixSeconds",
+    "meleeBiteThenFrenzyExpires"
+  ],
+  "source_manifest": "deab3d37d60289407b2ed1b3e47601c4e580b2ece525bd1bfef54d1d5fe9b8ff",
+  "jar": "f249f1212698eef3079ee9e8af2357fdacae4b427fab47574bf39da0ff0412b8",
+  "play": [
+    "\u001b[31;1m[21:26:19 ERROR]: Failed to request yggdrasil public key",
+    "[21:26:21 INFO]: [WarhoundProbe] Loading server plugin WarhoundProbe v1",
+    "[21:26:27 INFO]: [WarhoundProbe] Enabling WarhoundProbe v1",
+    "[21:26:31 INFO]: [WarhoundProbe] warhound-lane=0 dx=7.5 dz=0.0 height=0.75 side=0.0 contact=1 tick=6 complete=true",
+    "[21:26:31 INFO]: [WarhoundProbe] warhound-lane=1 dx=3.75 dz=0.0 height=0.75 side=0.0 contact=1 tick=3 complete=false",
+    "[21:26:31 INFO]: [WarhoundProbe] warhound-lane=2 dx=4.25 dz=0.0 height=0.0 side=1.3161526814454625 contact=1 tick=7 complete=true",
+    "[21:26:31 INFO]: [WarhoundProbe] warhound-lane=3 dx=0.0 dz=-4.0 height=0.0 side=4.0 contact=1 tick=6 complete=true",
+    "[21:26:31 INFO]: [WarhoundProbe] warhound-lane=4 dx=7.5 dz=0.0 height=0.7199999999999989 side=0.0 contact=1 tick=5 complete=true",
+    "[21:26:31 INFO]: [WarhoundProbe] warhound-verified=5",
+    "[21:26:31 INFO]: [WarhoundProbe] warhound-finished",
+    "[21:26:31 INFO]: [WarhoundProbe] Disabling WarhoundProbe v1",
+    "[21:26:32 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_hound\\focused.log": "e24ce4e8f193437954ffdf4441096ba3693d41e2e181be5b717ddd4ed0f35382",
+    ".runtime_sandbox\\m4_valthera_hound\\regression.log": "73080a68cd44818f45f2a37ed7513a80f744b8f23409e87084d7ee21fa15ea1a",
+    "review\\m4\\probe\\WarhoundProbe.java": "7c8c3c656e9b55f0d8b6e143554b5a63f89e69874265c5e0785e4913eae52c51",
+    ".runtime_sandbox\\m4_valthera_hound\\play\\paper.log": "f652bc225cb165c6994b1806040a60a47d07bc4e63435120ff8facc9c5e04a94",
+    ".runtime_sandbox\\m4_valthera_hound\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_hound\\play\\server\\plugins\\AshenRPG.jar": "f249f1212698eef3079ee9e8af2357fdacae4b427fab47574bf39da0ff0412b8",
+    ".runtime_sandbox\\m4_valthera_hound\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_hound\\play\\server\\plugins\\ValtheraVisuals.jar": "6b96286071f03f937e8500301d5d26a0ddd48581d1eba16599dd5a1c6a1c0ac4",
+    ".runtime_sandbox\\m4_valthera_hound\\play\\server\\plugins\\WarhoundProbe.jar": "735438b9f45510a5af0048c6bea935824816bd874b616923de41891ed3b30db8",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c"
+  }
+}

@@ -6,6 +6,7 @@ import com.ashenrealms.rpg.resources.ResourceSnapshot;
 import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.stats.CharacterStats;
 import com.ashenrealms.rpg.stats.StatType;
+import com.ashenrealms.rpg.world.TowerPortal.Place;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -52,6 +53,12 @@ public final class MessageUtils {
      * Produces plain-text profile lines for both chat rendering and deterministic unit testing.
      */
     public static List<String> buildProfileLines(CharacterData data, BasicStats stats) {
+        return basicLinesAt(data,stats,null);
+    }
+    private static String locationLine(CharacterData data,Place place){
+        return (place==null?"Tầng đã lưu: "+data.getCurrentFloor():"Vị trí: "+place.label())+" | Gold: "+data.getGold();
+    }
+    private static List<String> basicLinesAt(CharacterData data,BasicStats stats,Place place){
         String raceDisplay = data.hasRace() ? data.getRace().getDisplayName() : "Chưa chọn";
         String classDisplay = data.hasPlayerClass()
                 ? data.getPlayerClass().getDisplayName() + " (" + data.getPlayerClass().getArchetype() + ")"
@@ -64,7 +71,7 @@ public final class MessageUtils {
         lines.add("Chủng tộc (Race): " + raceDisplay);
         lines.add("Class: " + classDisplay);
         lines.add("Cấp độ (Level): " + data.getLevel() + " | XP: " + data.getXp());
-        lines.add("Tầng hiện tại: Tầng " + data.getCurrentFloor() + " | Gold: " + data.getGold());
+        lines.add(locationLine(data,place));
         lines.add("Hướng dẫn Tầng 1: " + tutorialDisplay);
         lines.add("Tài nguyên: HP " + stats.maxHp() + " | MP " + stats.maxMp()
                 + " | STA " + stats.maxSta() + " | Poise " + stats.poise());
@@ -83,6 +90,9 @@ public final class MessageUtils {
             CharacterStats stats,
             ResourceSnapshot resources
     ) {
+        return fullLinesAt(data,stats,resources,null);
+    }
+    private static List<String> fullLinesAt(CharacterData data,CharacterStats stats,ResourceSnapshot resources,Place place){
         String raceDisplay = data.hasRace() ? data.getRace().getDisplayName() : "Chưa chọn";
         String classDisplay = data.hasPlayerClass()
                 ? data.getPlayerClass().getDisplayName() + " (" + data.getPlayerClass().getArchetype() + ")"
@@ -99,7 +109,7 @@ public final class MessageUtils {
         lines.add("Chủng tộc (Race): " + raceDisplay);
         lines.add("Class: " + classDisplay);
         lines.add("Cấp độ (Level): " + data.getLevel() + " | XP: " + data.getXp());
-        lines.add("Tầng hiện tại: Tầng " + data.getCurrentFloor() + " | Gold: " + data.getGold());
+        lines.add(locationLine(data,place));
         lines.add("Hướng dẫn Tầng 1: " + tutorialDisplay);
         lines.add("Tài nguyên: HP " + pool(resources, ResourceType.HP)
                 + " | MP " + pool(resources, ResourceType.MP)
@@ -136,6 +146,12 @@ public final class MessageUtils {
         return toProfileComponents(buildProfileLines(data, stats, resources));
     }
 
+    public static List<Component> basicProfileAt(CharacterData data,BasicStats stats,Place place){
+        return toProfileComponents(basicLinesAt(data,stats,place));
+    }
+    public static List<Component> buildProfileComponents(CharacterData data,CharacterStats stats,ResourceSnapshot resources,Place place){
+        return toProfileComponents(fullLinesAt(data,stats,resources,place));
+    }
     private static List<Component> toProfileComponents(List<String> rawLines) {
         List<Component> components = new ArrayList<>(rawLines.size());
         for (int i = 0; i < rawLines.size(); i++) {

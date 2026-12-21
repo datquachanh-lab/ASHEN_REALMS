@@ -1,0 +1,41 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chỉ đường trong thành · Ashen Realms</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:3vh 4%;background:#111a20;color:#f9ebd7;font:16px/1.5 system-ui}h1,h2{font-family:Georgia,serif;line-height:1.14;margin:.4em 0}h1{font-size:clamp(29px,4vw,44px)}h2{font-size:26px}small,a{color:#edc786}header{border-bottom:1px solid #856337;padding-bottom:13px}header small{letter-spacing:.16em;font-weight:bold}nav{display:flex;flex-wrap:wrap;gap:6px}button,select,input{background:#20343a;color:inherit;border:1px solid #47605e;border-radius:4px;font:inherit;padding:6px 10px}button,select{cursor:pointer}button:hover{border-color:#ffd690}button[aria-pressed=true]{background:#eec385;color:#231b12;border-color:#eec385}main{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin:18px 0}figure{margin:0}canvas{display:block;width:100%;border:1px solid #8c724f}p,figcaption{margin:7px 0 12px;color:#c3d1ce;font-size:14px}#places button{display:flex;width:100%;justify-content:space-between;gap:8px;font-size:14px;text-align:left;margin-bottom:5px}#places span{font-weight:650}#where{font-weight:bold;color:#ffda91}section{border-top:1px solid #856337;padding-top:10px}label{display:inline-block;font-size:14px;color:#ecce9e;margin:5px 10px 5px 0}input,select{display:block;color:#fff;width:100px;margin-top:3px}select{width:155px}output{display:block;margin-top:10px;color:#a2e5cf}footer{padding:16px 0;font-size:13px}@media(max-width:720px){main{display:block}figure{max-width:460px;margin:auto}button{font-size:14px}#places button{flex-wrap:wrap}}
+</style>
+<header><small>ASHEN REALMS　/　CẨM NANG</small><h1>Chỉ đường trong thành</h1><nav id="towns" aria-label="Chọn thành"></nav></header>
+<main><figure><canvas width="960" height="960" id="map" aria-label="Sơ đồ đường đi từ tâm thành đến NPC"></canvas><figcaption>Bắc ↑ −Z　·　Đông → +X　·　Ô đỏ là vùng chuyển cổng. Vùng tối chưa xác nhận đi được ở cao độ này.</figcaption></figure>
+<article><small id="city"></small><h2 id="person"></h2><div id="where"></div><p id="hint"></p><div id="places"></div><p id="start"></p></article></main>
+<section><small>VALTHERA　/　VŨ KHÍ T1</small><h2>Đủ để rèn món đầu tiên chưa?</h2>
+<p>Gặp Aldric ở (78, 66, 172) để nhận nhiệm vụ trước khi săn. Đủ 8 lượt hạ theo nhiệm vụ, 4 mảnh sắt và 2 lõi đá thì quay lại gặp ông trước khi rèn. Dùng số dư hiện tại của bạn để tính riêng chi phí rèn.</p>
+<label>Lớp<select id="job"></select></label><label>Mảnh sắt<input id="iron" type="number" min="0" value="0"></label><label>Lõi đá<input id="moss" type="number" min="0" value="0"></label><label>Vàng<input id="gold" type="number" min="0" value="0"></label>
+<output id="cost" aria-live="polite"></output><p>Chỉ xét tài nguyên. Các giá trị theo cấu hình sandbox, chưa chốt cân bằng. Dùng /ashen blacksmith để mở Lò Rèn.</p></section>
+<footer><a href="README.md">Phạm vi kiểm chứng</a>　·　<a href="residents.json">Dữ liệu Paper</a>　·　<a href="../index.html">Bảy tầng</a></footer>
+<script>
+const [towns,items]=/*DATA*/;
+const el=id=>document.getElementById(id),ctx=el('map').getContext('2d');
+function buttons(id,rows,index,fn){
+ const parent=el(id);parent.replaceChildren();
+ rows.forEach((row,i)=>{let b=document.createElement('button');b.setAttribute('aria-pressed',String(i===index));b.textContent=row[0];if(row[1]){let t=document.createElement('span');t.textContent=row[1];b.append(t)}b.onclick=()=>{fn(i);parent.children[i].focus({preventScroll:true})};parent.append(b)})
+}
+function show(n,k=0){
+ const d=towns[n],f=d.npc[k],L=960/d.tiles.length;
+ buttons('towns',towns.map(t=>[t.city]),n,i=>show(i));
+ buttons('places',d.npc.map((v,i)=>[(i+1)+' · '+v.role,v.name]),k,j=>show(n,j));
+ el('person').textContent=f.name;el('city').textContent=d.city.toUpperCase()+'　/　'+f.role;
+ el('where').textContent='X '+f.x+'　Y '+d.start[1]+'　Z '+f.z;
+ el('start').textContent='Từ tâm thành ('+d.start.join(', ')+') đi '+(f.path.length-1)+' bước theo đường vàng. Số trên bản đồ tương ứng danh sách NPC.';
+ el('hint').textContent=n&&f.role==='Lò Rèn'?'Giữ Shift và nhấp phải để mở Lò Rèn. Nhấp phải bình thường để hỏi nhiệm vụ.':'Nhấp phải để tương tác. Một số dịch vụ yêu cầu mở khóa.';
+ const p=(x,z)=>[(x-d.a+.5)*L,(z-d.b+.5)*L];
+ d.tiles.forEach((row,j)=>[...row].forEach((v,i)=>{ctx.fillStyle=['#16232a','#3a5957','#ad4e44'][v];ctx.fillRect(i*L,j*L,L+1,L+1)}));
+ ctx.beginPath();f.path.forEach(([x,z])=>ctx.lineTo(...p(x,z)));ctx.strokeStyle='#ffcc70';ctx.lineWidth=8;ctx.lineJoin='round';ctx.stroke();
+ function mark(x,z,s,color){const [i,j]=p(x,z);ctx.beginPath();ctx.arc(i,j,23,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#111a20';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#111a20';ctx.font='bold 26px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,i,j)}
+ mark(d.start[0],d.start[2],'C','#92edcb');d.npc.forEach((v,i)=>mark(v.x,v.z,i+1,k===i?'#ffcc70':'#fff0d1'))
+}
+items.forEach(([name],i)=>el('job').add(new Option(name,i)));
+function calc(){const [job,name,...need]=items[Number(el('job').value)],keys=['iron','moss','gold'],labels=['mảnh sắt','lõi đá','vàng'];
+ const fmt=a=>a.map((v,i)=>v>0?v+' '+labels[i]:'').filter(Boolean).join(', ');
+ const diff=fmt(need.map((v,i)=>v-Math.max(0,Math.floor(Number(el(keys[i]).value)||0))));
+ el('cost').textContent=name+' cần '+fmt(need)+'. '+(diff?'Còn thiếu '+diff+'.':'Đã đủ tài nguyên.')}
+document.querySelector('section').oninput=calc;show(1);calc()
+</script></html>

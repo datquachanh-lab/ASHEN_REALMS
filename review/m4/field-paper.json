@@ -1,0 +1,565 @@
+{
+  "scope": "Paper real field mobs and proxy player locations. Direct boundary predicates and host displacement, no player admission or damage.",
+  "columns": [
+    "zone",
+    "mob",
+    "tier",
+    "host",
+    "outsideDistance",
+    "aggro"
+  ],
+  "focused": 308,
+  "regression": 1823,
+  "suites": 241,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "cases": [
+        [
+          "1",
+          "valthera_ash_boar",
+          "NORMAL",
+          "5056db3d-0a3f-4ebb-8d0a-5f9f767bc09f",
+          "0.43940948269621205",
+          "13"
+        ],
+        [
+          "1",
+          "valthera_ashen_wolf",
+          "NORMAL",
+          "281bb1be-a4d7-4f68-b704-236e55a5f56d",
+          "0.43940948269621205",
+          "14"
+        ],
+        [
+          "1",
+          "valthera_hollow_archer",
+          "NORMAL",
+          "12443ca6-817b-471d-b200-613c485cf96b",
+          "0.43940948269621205",
+          "18"
+        ],
+        [
+          "1",
+          "valthera_moss_crawler",
+          "NORMAL",
+          "35e16f98-070a-42bd-894f-46a920be8382",
+          "0.43940948269621205",
+          "12"
+        ],
+        [
+          "1",
+          "valthera_briar_stalker",
+          "ELITE",
+          "0b96cfe6-2706-4c28-8812-75d9ed00cfe4",
+          "0.43940948269621205",
+          "16"
+        ],
+        [
+          "2",
+          "valthera_ash_cultist",
+          "NORMAL",
+          "453378f8-5ed0-4d27-b734-fa62730eedaa",
+          "2.0135302535463953",
+          "16"
+        ],
+        [
+          "2",
+          "valthera_fallen_militia",
+          "NORMAL",
+          "d7a3339f-4561-4d02-8e49-b2194861cb0a",
+          "2.0135302535463953",
+          "14"
+        ],
+        [
+          "2",
+          "valthera_hollow_archer",
+          "NORMAL",
+          "75bcf010-9249-4cc5-998a-c35a50cf42e1",
+          "2.0135302535463953",
+          "18"
+        ],
+        [
+          "2",
+          "valthera_moss_crawler",
+          "NORMAL",
+          "6e214570-a318-4051-b06d-a10c3e3d71a2",
+          "2.0135302535463953",
+          "12"
+        ],
+        [
+          "2",
+          "valthera_hollow_sharpshooter",
+          "ELITE",
+          "4025c7f8-de78-43eb-ab68-2ca54719f195",
+          "2.0135302535463953",
+          "20"
+        ],
+        [
+          "3",
+          "valthera_pebble_golem",
+          "NORMAL",
+          "54d9086f-992d-4786-b5d4-1229dc100668",
+          "2.114260266062522",
+          "12"
+        ],
+        [
+          "3",
+          "valthera_rotting_hound",
+          "NORMAL",
+          "62d20008-5e56-45ce-b8e9-f7b034949feb",
+          "2.114260266062522",
+          "14"
+        ],
+        [
+          "3",
+          "valthera_rusted_rat",
+          "NORMAL",
+          "4bb55d1a-ceef-4a83-b09b-34004e1ceb27",
+          "2.114260266062522",
+          "12"
+        ],
+        [
+          "3",
+          "valthera_scavenger_crow",
+          "NORMAL",
+          "e255a608-08fa-44e4-a3b2-36fbf2d8a766",
+          "2.114260266062522",
+          "16"
+        ],
+        [
+          "3",
+          "valthera_moss_sentinel",
+          "ELITE",
+          "33307759-3ed0-4501-8bae-8c7ec311c2e7",
+          "2.114260266062522",
+          "14"
+        ],
+        [
+          "4",
+          "valthera_rusted_rat",
+          "NORMAL",
+          "c4367614-e5ae-4abe-9841-0e2c7e078625",
+          "0.6544574142047738",
+          "12"
+        ],
+        [
+          "4",
+          "valthera_scavenger_crow",
+          "NORMAL",
+          "cb863b87-b615-440f-8c93-5e33b147f861",
+          "0.6544574142047738",
+          "16"
+        ],
+        [
+          "4",
+          "valthera_starving_brigand",
+          "NORMAL",
+          "a2ab1b1f-54cd-4b8b-84e8-bbf3fca3c9d5",
+          "0.6544574142047738",
+          "14"
+        ],
+        [
+          "4",
+          "valthera_timber_bear",
+          "NORMAL",
+          "33fb914c-04cb-46a3-9bbe-eeb782dcc2c5",
+          "0.6544574142047738",
+          "14"
+        ],
+        [
+          "4",
+          "valthera_oathbreaker_knight",
+          "ELITE",
+          "43113ccf-a1af-4780-9e3e-76606b5e88a3",
+          "0.6544574142047738",
+          "16"
+        ],
+        [
+          "5",
+          "valthera_ash_boar",
+          "NORMAL",
+          "145e5d8b-489f-4a56-b098-0121037545fd",
+          "0.1029348817271139",
+          "13"
+        ],
+        [
+          "5",
+          "valthera_ash_cultist",
+          "NORMAL",
+          "546ba91c-5e5d-4b7e-a998-fc6d46c900e5",
+          "0.1029348817271139",
+          "16"
+        ],
+        [
+          "5",
+          "valthera_pebble_golem",
+          "NORMAL",
+          "fc00a4b4-b6a6-484f-962b-0046fdf316e6",
+          "0.1029348817271139",
+          "12"
+        ],
+        [
+          "5",
+          "valthera_rotting_hound",
+          "NORMAL",
+          "28033c88-97e0-48ad-8232-02bb81779c4b",
+          "0.1029348817271139",
+          "14"
+        ],
+        [
+          "5",
+          "valthera_mercenary_halberdier",
+          "ELITE",
+          "59e47641-9741-4643-ad49-796bb0e43c9e",
+          "0.1029348817271139",
+          "16"
+        ],
+        [
+          "6",
+          "valthera_ashen_wolf",
+          "NORMAL",
+          "e0e42ca0-e613-478b-b83d-e9eb35d51631",
+          "0.4785205801882408",
+          "14"
+        ],
+        [
+          "6",
+          "valthera_fallen_militia",
+          "NORMAL",
+          "f5164b84-230e-4154-8204-ead7d7052e96",
+          "0.4785205801882408",
+          "14"
+        ],
+        [
+          "6",
+          "valthera_starving_brigand",
+          "NORMAL",
+          "5ccc3d17-60b9-4070-9db9-b0eaa106c624",
+          "0.4785205801882408",
+          "14"
+        ],
+        [
+          "6",
+          "valthera_timber_bear",
+          "NORMAL",
+          "fc68c6d5-51f3-4c3f-9db6-099632afa8d0",
+          "0.4785205801882408",
+          "14"
+        ],
+        [
+          "6",
+          "valthera_runic_warden_corrupt",
+          "ELITE",
+          "6769ed32-9c2e-496a-9a2d-12c19e2f1966",
+          "0.4785205801882408",
+          "16"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[22:48:29 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "cases": [
+        [
+          "1",
+          "valthera_ash_boar",
+          "NORMAL",
+          "d4f1d0a5-cf14-4b8e-87e9-cfaa0c0ea3f1",
+          "0.43940948269621205",
+          "13"
+        ],
+        [
+          "1",
+          "valthera_ashen_wolf",
+          "NORMAL",
+          "4c38bc2e-e06b-4274-9b15-66320a565025",
+          "0.43940948269621205",
+          "14"
+        ],
+        [
+          "1",
+          "valthera_hollow_archer",
+          "NORMAL",
+          "50c5e04b-2c9e-48bd-9da9-6ddfb6a55ac5",
+          "0.43940948269621205",
+          "18"
+        ],
+        [
+          "1",
+          "valthera_moss_crawler",
+          "NORMAL",
+          "a5d8261f-9261-4819-bc29-f427b8e53013",
+          "0.43940948269621205",
+          "12"
+        ],
+        [
+          "1",
+          "valthera_briar_stalker",
+          "ELITE",
+          "6135bc81-8fdc-4880-8085-58aac6da61ba",
+          "0.43940948269621205",
+          "16"
+        ],
+        [
+          "2",
+          "valthera_ash_cultist",
+          "NORMAL",
+          "5803e104-f824-4ed8-972c-d2243a832a60",
+          "2.0135302535463953",
+          "16"
+        ],
+        [
+          "2",
+          "valthera_fallen_militia",
+          "NORMAL",
+          "9f2d44b3-8c35-402d-a9ad-ac333336eb8e",
+          "2.0135302535463953",
+          "14"
+        ],
+        [
+          "2",
+          "valthera_hollow_archer",
+          "NORMAL",
+          "d0b91b5b-22d0-4f8d-87c1-7ef6b663c3a4",
+          "2.0135302535463953",
+          "18"
+        ],
+        [
+          "2",
+          "valthera_moss_crawler",
+          "NORMAL",
+          "abd83614-c152-4019-a8ca-9614bfd24724",
+          "2.0135302535463953",
+          "12"
+        ],
+        [
+          "2",
+          "valthera_hollow_sharpshooter",
+          "ELITE",
+          "9af22c8b-aa13-48bb-bcf0-02484b787b00",
+          "2.0135302535463953",
+          "20"
+        ],
+        [
+          "3",
+          "valthera_pebble_golem",
+          "NORMAL",
+          "b03a8459-c263-493f-9d20-1e9f79f90306",
+          "2.114260266062522",
+          "12"
+        ],
+        [
+          "3",
+          "valthera_rotting_hound",
+          "NORMAL",
+          "81dc8683-853b-4e53-84a2-7e6d0511fcbc",
+          "2.114260266062522",
+          "14"
+        ],
+        [
+          "3",
+          "valthera_rusted_rat",
+          "NORMAL",
+          "a9f4a0d5-a04a-46ba-8f61-c7295cf6a9d0",
+          "2.114260266062522",
+          "12"
+        ],
+        [
+          "3",
+          "valthera_scavenger_crow",
+          "NORMAL",
+          "a8adec43-5976-4347-9c8b-90e6468db134",
+          "2.114260266062522",
+          "16"
+        ],
+        [
+          "3",
+          "valthera_moss_sentinel",
+          "ELITE",
+          "204320f6-3c20-4c00-8489-16bb93adfd24",
+          "2.114260266062522",
+          "14"
+        ],
+        [
+          "4",
+          "valthera_rusted_rat",
+          "NORMAL",
+          "e00b1dbf-620c-4cc1-a4e0-508453db75db",
+          "0.6544574142047738",
+          "12"
+        ],
+        [
+          "4",
+          "valthera_scavenger_crow",
+          "NORMAL",
+          "25685fa1-1ae1-4490-93bb-2e9a538c0e32",
+          "0.6544574142047738",
+          "16"
+        ],
+        [
+          "4",
+          "valthera_starving_brigand",
+          "NORMAL",
+          "9503541e-0c3b-4b83-a7c8-c9ef2e4b8469",
+          "0.6544574142047738",
+          "14"
+        ],
+        [
+          "4",
+          "valthera_timber_bear",
+          "NORMAL",
+          "350bd481-3f06-4707-8f3c-312538a194eb",
+          "0.6544574142047738",
+          "14"
+        ],
+        [
+          "4",
+          "valthera_oathbreaker_knight",
+          "ELITE",
+          "e2b70a9d-b1aa-494c-a6cc-06afdd2cb6c9",
+          "0.6544574142047738",
+          "16"
+        ],
+        [
+          "5",
+          "valthera_ash_boar",
+          "NORMAL",
+          "fba90a94-f186-4ced-a891-6785fc6625bf",
+          "0.1029348817271139",
+          "13"
+        ],
+        [
+          "5",
+          "valthera_ash_cultist",
+          "NORMAL",
+          "5b87efdc-b24b-4a72-8e33-820cdd6f3ea3",
+          "0.1029348817271139",
+          "16"
+        ],
+        [
+          "5",
+          "valthera_pebble_golem",
+          "NORMAL",
+          "a82a3f4f-920f-4f25-bce3-2bf970bc5b3d",
+          "0.1029348817271139",
+          "12"
+        ],
+        [
+          "5",
+          "valthera_rotting_hound",
+          "NORMAL",
+          "e297d76f-7c89-4487-b711-3d4fd249f7a6",
+          "0.1029348817271139",
+          "14"
+        ],
+        [
+          "5",
+          "valthera_mercenary_halberdier",
+          "ELITE",
+          "20318428-61e1-43c6-b6e3-d4a2a3723a65",
+          "0.1029348817271139",
+          "16"
+        ],
+        [
+          "6",
+          "valthera_ashen_wolf",
+          "NORMAL",
+          "d0ed509d-123a-4415-942d-6ab72b042c98",
+          "0.4785205801882408",
+          "14"
+        ],
+        [
+          "6",
+          "valthera_fallen_militia",
+          "NORMAL",
+          "fd2e0fef-b4fb-40f8-91f7-7b5e6fab40a0",
+          "0.4785205801882408",
+          "14"
+        ],
+        [
+          "6",
+          "valthera_starving_brigand",
+          "NORMAL",
+          "df10b0b2-5c89-448e-b26a-e7063898adae",
+          "0.4785205801882408",
+          "14"
+        ],
+        [
+          "6",
+          "valthera_timber_bear",
+          "NORMAL",
+          "df54d848-2258-4bfd-89b8-614adcca2ec3",
+          "0.4785205801882408",
+          "14"
+        ],
+        [
+          "6",
+          "valthera_runic_warden_corrupt",
+          "ELITE",
+          "d41a8ae8-5d53-4654-8db3-039814999329",
+          "0.4785205801882408",
+          "16"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[22:48:53 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_field_final/target/AshenRPG.jar": "238374c483e196d7d7fc89fa3b8242253dc1176e211ca69e9b1608bc22b915a8",
+    ".runtime_sandbox/m4_field_final/focused.log": "65557faa0b567294bf7e935ebcc56fffd4e1d9a0ff528eef22bd5aaf59c2c5ff",
+    ".runtime_sandbox/m4_field_final/regression.log": "0176bc040edce8664f15dcad3283d649071835cc7b7de3fdf91fda245e371a4c",
+    "review/m4/probe/FieldProbe.java": "9643342aac33120765a950a47dddc5cb857d20e3a121823dfbba45f52ee332fa",
+    ".runtime_sandbox/m4_field_final/play/server/plugins/FieldProbe.jar": "fb9ed6ee4a71ab2ef54aa9606ee4e6ed8c5449995037e1a56b211a8955e54671",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_field_final/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_field_final/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_field_final/play/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "fa0ea31a69024a872396de1bda5149456bf6db79c18d6bb7ae3db2e62fd2b038",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryQuestTest.java": "c26e73ab9e3b11ee65eaa0712efd742d23f7efd644362db4a8c4782a55eb7c52",
+    "src/main/resources/config/terrain_v4.json": "ee06a54b6a5c3a385288c8710961a55e63f46509f57bf93cdbad6dcc748f86a3",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "2702b8309da6aedf6deae5a68d0a13b1e128983c4a72f77bb6d0b7dbfdc24ed5",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "6480c81ff4f29bd536ba9229a9eb60ad234c548ff829da9e5baae22efb18c6c4",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraLairs.java": "c136d27564753dcc19b02750047a2711d9b67bd3f7ba057a5b14ac3ee0d4b97d",
+    "src/main/resources/config/farm_roads_v4.json": "8d074be151ce1afda0fa4dc98e84b332d964370b62b594ab2be324e0b1e9c7fb",
+    "review/m4/arena-roads.json": "b2ec47511e8cad301a429b4afd93875e05b9ef2496447e51b140f88f848b66f8",
+    "src/main/java/com/ashenrealms/rpg/gui/FarmRoad.java": "f96605be35accd4c4340fc421b3906c9e59227706c44db51af43f03302284dc2",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryArenaTrailTest.java": "6e7f61ac202a2cd408c0a66a391238e752dd262649ead0edd61df5cc08a21129",
+    "src/main/resources/config/arena_roads_v4.json": "9808912aa739c3b6b0d9dc4b0735e426775b88ca626074f2ba5fd51855d5d793",
+    ".runtime_sandbox/m4_field_final/package.log": "017c45bad97e0beea942fb41b5b4a67e1c85826eb2d59e20a70ad1751878e087",
+    ".runtime_sandbox/m4_field_final/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "tools/m4/run_surge.py": "9d4d1edf539fc51f9974efdf9adad1c09e301397ae7084ba8e1a07edf7d4304c",
+    "src/main/java/com/ashenrealms/rpg/gui/GuardianRoad.java": "cf201d79badabfc14825df4ae1fec91cf95965a70c9eabeecda0f395465da974",
+    "src/main/java/com/ashenrealms/rpg/listeners/ValtheraAgent.java": "a8fc21b4c94e8b319c345f37371880080457a2fd7abd97f1c8f36ca005425b84",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/Valthera.java": "0f42878b601dc958d182e793b281d294fc34fc385de2866d971fca4b5e9e3db0",
+    "src/test/java/com/ashenrealms/rpg/world/valthera/ValtheraRoamingFieldTest.java": "13c4f8bf9b3f443de9b5567aad081e2fb596e19e22643d85fccdafe3f4f487f8",
+    "review/m4/valthera-build.json": "4ed0873834b71d6f6c6128c772d723ebc550f830a59a6c501cff36ad85e28711",
+    ".runtime_sandbox/m4_field_final/play/paper.log": "5da28fa9e8c00842d9e769f1a629a497e7bc02fbd716a3fed254c6e7f897552f",
+    ".runtime_sandbox/m4_field_final/play/restart.log": "57d28dfff5b97bf781bdb0c9b45b903bc59ad44a962f2d6675bd16364970352b"
+  }
+}

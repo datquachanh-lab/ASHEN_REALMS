@@ -1,10 +1,104 @@
 # ASHEN REALMS · Báo cáo tiến độ SCALE-04B
 
-**17/12/2026 · RELEASE HOLD · Nhánh `codex/scale-04b-review` · Mã DX `7e80db4` · Mốc gốc `532814d`**
+**17/12/2026 · RELEASE HOLD · Nhánh thử `codex/scale-04b-dx-review` · HEAD `bec9192` và thay đổi cục bộ · Mã DX lịch sử `7e80db4` · Mốc gốc `532814d`**
 
-## Mốc dừng Owner · Trước M4
+## M4 · Valthera · Đã mở theo quyết định mới của Đạt
 
-Đạt yêu cầu hoàn thiện M3 rồi dừng và thông báo trước khi bắt đầu M4. Chưa mở M4. RELEASE HOLD.
+[Báo cáo Valthera](review/m4/VALTHERA.md) · Kiểm thử offline đạt. Chưa bật Paper. RELEASE HOLD.
+
+## Mốc dừng lịch sử · Trước M4
+
+Đạt yêu cầu dừng ở M3. Không triển khai M4 trong nhánh thử này. RELEASE HOLD.
+
+**Nghiệm thu lịch sử** · Biên bản `design_workspace/M3_MIXED_ITEMS_AND_BLACKSMITH/M3_CLOSURE_AND_M4_UNLOCK_AUTHORIZATION.md` tại `9c1a7eda0d6a45f1c2d44b999f1019ed4dd6ccb1` trên `codex/scale-04b-review` ghi nhận Owner đã đóng M3 và RC-19B PASS cho Foundry, SHA-1 `96ddbcc27c53323862be476318cc2402d3f41e7b`. Các ghi chú KS trở về trước phản ánh thời điểm trước nghiệm thu. Kết quả Foundry không chứng nhận Grip07.
+
+## M3 · Grip09 HUD · Paper và client PARTIAL
+
+[Phiên thử Grip09](review/scale-04b/regalia/armature/grip09/client/README.md) · Hai đòn trúng, RES x1 và x2 rõ khi tay về nghỉ. Đã kiểm F5 trước và sau. Thiếu ảnh giữa nhịp vung và khi đi liên tục. Paper đã dừng, Owner tự đóng client.
+
+[So sánh](review/scale-04b/regalia/armature/grip09/comparison.png) · [Phép đo](review/scale-04b/regalia/armature/grip09/measurements.json) · [Bằng chứng Maven và HTTP](review/scale-04b/regalia/armature/grip09/verified.json).
+
+Thay riêng tư thế góc thứ nhất của hai tay trên Greatsword T3 Human Vanguard, tăng tỷ lệ theo trục dài 20% và điều chỉnh góc, khoảng cách. Giữ F5, giáp, hình học, texture, các bậc khác và dữ liệu gameplay. Ở 1080×680 GUI 2, mức hạ tay 100%, số tư thế có toàn bộ phần kiếm trong khung bị vùng thanh nhanh che từ 17/61 xuống 0/61. Mẫu thấp nhất chỉ còn 23 pixel bên ngoài, chưa đủ xác nhận nhìn rõ. Khi đứng, CD + RES cách kiếm 3 px, COMBAT + CD còn chồng 23 px. Chưa kiểm tra khi chạy liên tục.
+
+Gói cục bộ `.runtime_sandbox/m35_armature/grip09_qa/Sentinel-M3-Grip09-HUD-localhost-QA.zip` ghép JAR và pack đúng mã băm. 1.509/1.509 ca Maven đạt, 0 bỏ qua. Đã đối chiếu 463 đầu vào, 588 khóa model, 12 công thức và nội dung HTTP của Grip09, Grip08, Grip07, Grip06 và Slate. Giữ Grip08 làm bản đối chiếu đã chạy.
+
+## M3 · Grip08 HUD · Paper và client PARTIAL
+
+### Kiếm khuất ở pha thấp · Đối chiếu sau phiên
+
+[Kết quả](review/scale-04b/regalia/armature/grip08/hotbar.json) · [Mã đo](ui/royal/armature/hotbar_occlusion.py) · [Ảnh khi đánh trúng](review/scale-04b/regalia/armature/grip08/client/hit1.jpg)
+
+Số liệu cũ 0/61 khung trống chỉ xét hình học trong khung hình trước khi vẽ HUD. Với 1080×680, GUI 2, vùng thanh nhanh x=[358,722), y=[636,680), ở mẫu 20/60 với mức hạ tay tối đa, toàn bộ 164 pixel còn lại nằm tại x=[467,487), y=[663,680). Mẫu này không có pixel nào bên ngoài thanh nhanh.
+
+| Mức hạ tay cố định | Kiếm sắt Vanilla | Grip08 T3 |
+|---|---:|---:|
+| 0%, 60%, 80% (mỗi mức) | 0/61 | 0/61 |
+| 90% | 4/61 | 9/61 |
+| 95% | 7/61 | 13/61 |
+| 100% | 13/61 | 17/61 |
+
+Hai cột cùng đếm tư thế có toàn bộ hình chiếu nằm trong vùng thanh nhanh hoặc dưới màn hình. Kiếm sắt dùng biến đổi handheld và biên điểm ảnh có alpha từ client 1.21.4 trong cache. Grip08 dùng khối model trong ZIP. Vùng thanh nhanh gồm cả pixel bán trong suốt. Không coi bảng là thời lượng biến mất, không suy ra mức hạ tay thực tế, và chưa loại trừ các nguyên nhân khác. Mốc đối chiếu cho tư thế tiếp theo là giảm số pha bị che mà vẫn giữ khoảng hở chữ Poise và tư thế F5.
+
+### Bản sửa sau phiên thử · Chỉ kiểm tra offline
+
+Sau khi CD kết thúc, ActionBarPublisher trước đây trả về khoảng cách đầy đủ dù RES vẫn hiện. Bản mới giữ cách trình bày gọn cho đến khi hết cả RES và GRC. Không đổi màu hoặc giá trị, không sửa pack. [Đối chiếu hai JAR](review/scale-04b/regalia/armature/grip08/stacks.json) bằng [công cụ đo](ui/royal/armature/check_stack_hud.py) trên 18 cấu hình, 7 dòng HUD. Với kiếm đứng yên ở 1080×680 GUI 2, RES x1 sau hồi chiêu và GRC x2 riêng lẻ chuyển từ chồng 28 px sang hở 12 px. CD cùng RES vẫn chồng 28 px, COMBAT cùng CD chồng 54 px theo mô phỏng. Chưa xử lý pha kiếm khuất khi chém.
+
+[Kết quả Maven và gói localhost](review/scale-04b/regalia/armature/grip08/verified-stacks.json) · 1.508/1.508 ca đạt, không bỏ qua. Bản `.runtime_sandbox/m35_armature/grip08_hud_stacks/Sentinel-M3-Grip08-HUD-stacks-localhost-QA.zip` chưa chạy Paper hay Minecraft. Các ảnh client dưới đây thuộc JAR trước khi sửa.
+
+[Phiên 17/12/2026](review/scale-04b/regalia/armature/grip08/client/README.md) · Đã xác minh kiếm T3 và F5 trên Minecraft 1.21.4. Khi đánh trúng vẫn có khung hình khuất kiếm và chữ RES x1 chạm chắn tay. Dữ liệu offline bên dưới có trước phiên Paper.
+
+### Bản HUD rút gọn khi có CD
+
+[Số đo từ JAR](review/scale-04b/regalia/armature/grip08/compact.json) · [Kiểm thử và mã băm](review/scale-04b/regalia/armature/grip08/verified-hud.json). Bản riêng `.runtime_sandbox/m35_armature/grip08_hud/Sentinel-M3-Grip08-HUD-localhost-QA.zip` giữ nguyên pack Grip08. ActionBarPublisher thu gọn dấu phân cách và khoảng trống sau nhãn tài nguyên khi có CD, áp dụng cả khi chơi không pack. Không đổi dữ liệu, màu tài nguyên, khóa điều tiết hoặc phép tính. Maven offline đạt 1.507/1.507 ca trong 167 bộ. Đã kiểm tra 12 công thức, 588 khóa và 4 gói localhost bằng JAR mới.
+
+HudLineCheck lấy chuỗi từ lớp đóng gói để đo offline. Ở 1080×680 GUI 2, khoảng trống cơ bản giữ 16 px, khi có CD tăng từ −30 lên 10 px, khi có cả COMBAT và CD tăng từ −100 lên −54 px. Tương ứng 13/18, 13/18 và 8/18 cấu hình không giao vùng. Vẫn phải quan sát khi chạy, vung và hiển thị nhiều trạng thái. Chưa chạy Paper hoặc client cho bản này.
+
+### Grip08 trước khi rút gọn HUD
+
+[Khoảng trống HUD Grip08](review/scale-04b/regalia/armature/grip08/hud.json) · [Đối chứng Grip07](review/scale-04b/regalia/armature/grip08/hud-grip07.json) · [Công cụ](ui/royal/armature/hud_clearance.py)
+
+Đo trên 18 tổ hợp của 5 độ phân giải và các mức GUI nguyên hợp lệ. Chiều rộng chữ lấy từ font ASCII trong client 1.21.4 có sẵn. So cạnh phải vùng HUD gồm bóng chữ với mép trái kiếm tay phải đứng yên ở FOV 70°. Số âm cho biết hai vùng giao nhau, chưa chứng minh chữ khó đọc. Cột cuối là mẫu giả định có đồng thời trạng thái combat và hồi chiêu.
+
+| Số tổ hợp không giao vùng | Tài nguyên | Thêm CD 0.9s | Thêm COMBAT 5.0s và CD 0.9s |
+|---|---:|---:|---:|
+| Grip07 | 8/18 | 8/18 | 7/18 |
+| Grip08 | 13/18 | 9/18 | 8/18 |
+
+Ở 1080×680 GUI 2, [ảnh F2 Grip07](review/scale-04b/regalia/armature/grip07/client/first.png) có chữ màu từ x=256 đến 821. Dự tính bề rộng 284 đơn vị GUI, cạnh phải bảo thủ x=826 sau khi tính bóng. Với Grip08, mép kiếm x=842, khoảng trống 16 px so với 17 px của khung mẫu trước đó. Khi thêm CD, ước tính lấn 30 px. Ở 1920×1080 GUI 2, ba khoảng trống là 206, 160 và 90 px. Khi thử client, ưu tiên giữ 1080×680 GUI 2 để đối chiếu màn hình cũ, chụp cả nhịp tay về vị trí nghỉ trong khi CD còn hiện. Không thay đổi thiết lập người chơi, định dạng HUD hoặc logic hồi chiêu.
+
+[Kiểm chứng plugin và pack](review/scale-04b/regalia/armature/grip08/verified.json) · Maven offline đạt 1.504/1.504 ca trong 166 bộ, không bỏ qua ca nào. Đã đối chiếu 462 tệp đầu vào với bản sao biên dịch. R4Appearance.loadRegalia nhận Grip08 theo kích thước, SHA-256 và SHA-1, chặn gói giả cùng kích thước và hai kích thước lân cận. ArchiveLoadCheck dùng lớp từ JAR mới và đối chiếu từng byte qua HTTP 127.0.0.1 cho Grip08, Grip07, Grip06 và Slate. Đã xác minh 12 công thức T1 và 588 khóa ngoại hình. Kiểm tra này chưa xác nhận Minecraft nhận gói hay hiển thị đúng khi chạy.
+
+Bản thử cô lập `.runtime_sandbox/m35_armature/grip08_verified/Sentinel-M3-Grip08-localhost-QA.zip` chứa đúng `plugins/AshenRPG.jar` và `plugins/AshenRPG/AshenRoyalRegalia.zip`. Dùng cùng cặp vì JAR Grip07 từ chối gói mới. Không cài vào production. Chưa thay đổi sandbox Grip07.
+
+[So sánh tư thế](review/scale-04b/regalia/armature/grip08/comparison.png) · [Số đo](review/scale-04b/regalia/armature/grip08/analysis.json) · [Công cụ dựng lại](ui/royal/armature/grip08.py)
+
+Chỉ đổi vị trí và góc xoay ở góc thứ nhất của Human Vanguard Greatsword T3 cho hai tay. So sánh nội dung ZIP xác nhận giữ nguyên F5, hình học, texture, giáp và các mẫu khác. Dựng lại hai lần từ Grip07 cho cùng SHA-256 `66f696d994b573e5ce8966e2046a26aede5b58ba3f73cf59d487bdeaaa0a7a21`. Chạy `python -B ui/royal/armature/grip08.py <Grip07.zip> <thư_mục_mới>` với Python thường, bật assertion.
+
+Mô phỏng 1080×680, FOV 70°, vùng HUD cơ bản theo ảnh first.png ở GUI scale 2. Khoảng cách khi đứng từ chồng 37 px thành hở 17 px. Lấy 61 mẫu tay phải ở mỗi mức hạ tay cố định 0%, 60%, 100% theo phép tịnh tiến Y của glt trong client 1.21.4. Hai mức đầu đều không có khung trống. Ở 100%, số khung trống giảm từ 12 xuống 0 nhưng pha thấp nhất chỉ còn 164 pixel kiếm. Khung vàng biểu thị vùng chữ mẫu. Đây là các tổ hợp thử độc lập, chưa đo đường chuyển động theo tick, rung khi chạy, HUD mở rộng hoặc các tỉ lệ GUI khác trên client. Giữ Grip07 làm mốc đã chạy.
+
+## M3 · Grip07 · 17/12/2026 · Paper và client PARTIAL
+
+[Ảnh và đối soát Grip07](review/scale-04b/regalia/armature/grip07/client/README.md). Greatsword T3 dựng lên ở F5. Chắn tay kiếm chạm chữ Poise ở góc thứ nhất, có khung hình khi đánh không thấy kiếm. Đã xác nhận di chuyển, chưa xác nhận trọn nhịp vung khi chạy. Đã đóng phiên thử.
+
+### Kết quả offline trước phiên Paper
+
+[So sánh 12 dòng vũ khí](review/scale-04b/regalia/armature/grip07/compare.png) · [Hình học](review/scale-04b/regalia/armature/grip07/offline.json) · [JAR, pack và kiểm thử](review/scale-04b/regalia/armature/grip07/verified.json)
+
+1.503/1.503 ca Maven đạt. Đã đối chiếu 12 công thức T1 trong JAR và 588 khóa ngoại hình theo tộc, vũ khí và bậc với bộ chọn, model và texture. Đã so từng byte qua HTTP localhost cho Grip07, Grip06 và Slate. Chỉ thay tư thế góc thứ nhất so với Grip06, giữ F5 và giáp. Paper và Minecraft Grip07 **NOT_RUN**, chưa xác nhận khi vung vũ khí hoặc đổi trang bị trong phiên.
+
+[Giáp và phụ kiện Grip07](review/scale-04b/regalia/armature/grip07/gear.json) · Sáu công thức T1 còn lại khớp 1.176 khóa biểu tượng. Kiểm offline bằng JAR đã đóng gói, 7 tộc × 4 lớp × 2 giới tính × 7 bậc × 4 vị trí giáp. Cả 1.568 mẫu chọn đúng lớp khi revision khớp và từ chối revision cũ. Hai giới tính dùng chung 196 bộ với 392 texture thân và chân. Nhẫn, dây chuyền có biểu tượng riêng, không thêm lớp giáp F5. Phép kiểm chỉ xác minh khóa, tài nguyên và điều kiện chọn lớp trên dữ liệu tổng hợp. Chưa đo chuyển động, thao tác mặc/tháo, đổi bậc trực tiếp, packet hay góc nhìn người chơi khác.
+
+[So sánh 5 thời điểm vung kiếm](review/scale-04b/regalia/armature/grip07/swing.png) · [Giới hạn mô phỏng](review/scale-04b/regalia/armature/grip07/swing.json) · [Hướng dẫn dựng lại](ui/royal/armature/GRIP07.md) · [Đối chiếu byte](review/scale-04b/regalia/armature/grip07/rebuild.json)
+
+Bản bàn giao khớp 461 tệp trong `src` và `pom.xml` của lần đóng gói. Đối chiếu từng testcase trong Surefire XML cho kết quả 1.503 đạt, 0 lỗi, 0 bỏ qua. SHA-256 của hai tệp trong ZIP thử khớp JAR và pack đã kiểm. Pack dựng lại trong thư mục sạch trùng từng byte với Grip07.
+
+Mô phỏng 147 mẫu kiếm × 2 tay × 61 thời điểm, khung 4:3 ở FOV 70°. Không phát hiện hộp bao nào nằm hoàn toàn ngoài khung. Phép đo không chứng minh mọi điểm trên kiếm đều hiện rõ, không bao gồm chuyển động camera khi chạy hoặc đổi đồ. Cần Đạt cho phép kiểm client sau khi xem ảnh. Giữ M3 và RELEASE HOLD.
+
+## M3 · Grip06 · 17/12/2026
+
+[So sánh hai tay, 7 tộc, 3 dòng kiếm, T1–T7](review/scale-04b/regalia/armature/grip06/index.html) · [Human T3](review/scale-04b/regalia/armature/grip06/vanilla.png) · [Hash và QA](review/scale-04b/regalia/armature/grip06/verified.json)
+
+Grip04 → Grip06 chỉ thay góc cầm thứ nhất của 147 kiếm. Giữ F5 và giáp. Kiểm offline 294 tổ hợp, 588 ảnh. Minecraft Grip06 **NOT_RUN**. Chưa xác minh khi vung kiếm.
 
 ## KS · M3 · Nguồn nguyên liệu, đá nâng cấp và phiên kiểm Foundry
 

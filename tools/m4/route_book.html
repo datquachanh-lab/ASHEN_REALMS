@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashen Realms · Đường săn bảy tầng</title>
+<style>
+*{box-sizing:border-box}body{--ink:#e9e4cf;--gold:#f3c476;--quiet:#a2b8b5;--line:#354b4c;margin:0;background:#101b20;color:var(--ink);font:15px/1.5 'Segoe UI',sans-serif}
+main{max-width:1300px;margin:auto;padding:18px 30px}header,footer,.bar,nav,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:17px}strong{letter-spacing:.17em;font:700 17px Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+small,label,.eyebrow{font-size:12px;letter-spacing:.09em;font-weight:600;color:var(--quiet)}nav{border-block:1px solid var(--line);gap:0;display:grid;grid-template-columns:repeat(7,1fr)}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);cursor:pointer;background:#17282e;padding:9px 14px;border-radius:3px}
+button:hover,select:hover{border-color:var(--gold);color:var(--gold)}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+nav button{border:none;border-radius:0;padding:12px 6px;white-space:nowrap;background:none;font-weight:600;color:var(--quiet)}
+nav i{font:13px Consolas,monospace;margin-right:9px;color:#c3955f}
+nav [aria-pressed=true]{background:#2f3431;box-shadow:inset 0 -3px var(--gold);color:#ffda95}
+.bar{margin:19px 0 14px}h1,h2,p{margin:0}h1{font:normal 38px Georgia,serif}h2{font:normal 25px Georgia,serif;margin:6px 0 11px}
+code,output{font:14px Consolas,monospace;color:var(--gold)}section{display:grid;grid-template-columns:minmax(0,1fr) 366px;border:1px solid var(--line);background:#142329}
+figure{margin:0;position:relative;min-width:0;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#1a3540,#0a161e)}
+#map{display:block;width:100%;height:clamp(550px,72vh,820px);touch-action:manipulation}
+.controls{position:absolute;top:15px;left:15px;display:flex;gap:6px}.controls button{font-size:13px;background:#101b20e8;padding:7px 11px}
+.controls [aria-pressed=true]{color:var(--gold);border-color:#9a7847}
+#xy{position:absolute;right:16px;bottom:12px;background:#0a161ec9;padding:6px 9px;color:#c8ded8}
+.rose{pointer-events:none;position:absolute;right:17px;top:16px;width:52px}
+aside{min-width:0;padding:22px;border-left:1px solid var(--line)}
+label{display:block;margin-bottom:5px}select{width:100%;margin-bottom:13px;padding:10px;background:#0e1a20;font-weight:600}
+.message{color:#c8dad4;padding-bottom:14px;font-size:14px}#pin{border-block:1px solid var(--line);padding:14px 0;margin-bottom:13px}#pin code{font-size:16px;display:block;margin-bottom:6px}
+#steps{overflow:auto;max-height:236px;scrollbar-color:#587071 #122027;margin:7px -6px 10px;padding:0 6px}
+#steps button{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:6px;width:100%;background:transparent;text-align:left;border:0;border-bottom:1px solid #2c4146;border-radius:0;padding:10px 6px;font-size:14px}
+#steps i{font:13px Consolas;color:var(--quiet)}#steps code{font-size:13px;color:#bfd3cb}
+#steps [aria-pressed=true]{background:#2c3c3f;color:#ffd99a}
+#save{width:100%;font-weight:600;background:#eec47f;color:#211b14;border:1px solid #ffdfaa}#save:hover{background:#ffdc9e}
+.key{justify-content:flex-start;padding:11px 0;gap:8px 20px;color:#bfcec9;font-size:13px}.key b{padding-right:4px}
+footer{border-top:1px solid var(--line);padding:13px 0;color:var(--quiet);font-size:13px}
+#map text{font-family:Consolas,monospace;font-weight:bold;text-anchor:middle;dominant-baseline:central}
+#map .target{cursor:pointer}#map .target:hover circle,#map .target:focus-visible circle{stroke:white;stroke-width:5}
+@media(max-width:990px){main{padding:15px}section{grid-template-columns:minmax(0,1fr) 314px}nav i{display:block;margin:0}nav button{font-size:13px}aside{padding:16px}}
+@media(max-width:760px){section{display:flex;flex-direction:column}aside{border:0;border-top:1px solid var(--line)}#map{height:100vw;max-height:600px}nav{grid-template-columns:repeat(4,1fr)}nav button{font-size:12px;padding:6px 1px}header small{display:none}h1{font-size:31px}.rose{width:33px;right:10px;top:9px}.bar{margin:10px 0;gap:6px}.controls{left:8px;top:8px}.controls button{padding:5px 7px;font-size:12px}#xy{font-size:11px;bottom:5px;right:5px}main{padding:10px}#steps{max-height:190px}}
+#pager{position:absolute;bottom:13px;left:12px;display:flex;align-items:center;gap:6px;color:var(--gold);font:14px Consolas,monospace;background:#101b20ea;border:1px solid var(--line);padding:3px;border-radius:5px}
+#pager button{font-size:18px;padding:4px 11px;line-height:1.25}button:disabled{opacity:.38;cursor:default}
+#pager span{min-width:60px;text-align:center}
+@media(max-width:760px){#pager{left:8px;bottom:8px;font-size:12px;gap:2px}#pager span{min-width:52px}#xy{bottom:11px;right:7px}#pager button{padding:4px 9px}}
+</style>
+<main><header><strong>✦　ASHEN REALMS</strong><small>ĐƯỜNG SĂN　 /　 BẢY TẦNG　 /　 M4</small></header>
+<nav aria-label="Chọn tầng"></nav>
+<div class="bar"><h1></h1><div id="theme"></div></div>
+<section>
+<figure>
+<svg id="map" aria-label="Bản đồ đường săn" viewBox="-1100 -1100 2200 2200"></svg>
+<div class="controls"><button id="fit">Theo tuyến</button><button id="all">Toàn tầng</button></div>
+<svg class="rose" viewBox="0 0 60 82"><text x="30" y="12" fill="#e9d3ab" text-anchor="middle" font-size="12">BẮC</text><g stroke="#f0ca86" fill="none"><circle cx="30" cy="50" r="18"/><path d="M3 50H57M30 22L37 57L30 52L23 57Z M30 52V77"/><path d="M30 22L30 52L23 57Z" fill="#f0ca86"/></g></svg>
+<div id="pager"><button id="previous" aria-label="Mốc trước">←</button><span></span><button id="next" aria-label="Mốc tiếp theo">→</button></div>
+<output id="xy">X → Đông　 Z ↓ Nam</output>
+</figure>
+<aside>
+<label for="origin">ĐI TỪ</label><select id="origin"></select>
+<label for="destination">ĐIỂM ĐẾN</label><select id="destination"></select>
+<div aria-live="polite"><div class="message" id="note"></div>
+<div id="pin"><div class="eyebrow" id="kind"></div><h2 id="name"></h2><code id="coords"></code><span id="context"></span></div></div>
+<div class="bar" style="margin:0"><label for="steps">CÁC MỐC ĐƯỜNG</label><output id="dist"></output></div>
+<div id="steps"></div><button id="save">Lưu tuyến CSV ↓</button>
+</aside>
+</section>
+<div class="key"><span><b style="color:#f6d287">━</b> Tuyến đã chọn</span><span><b style="color:#83d8bd">1–6</b> Bãi săn</span><span><b style="color:#ffa28a">B</b> Mini boss</span><span><b style="color:#d3adf9">G</b> Guardian</span><span><b style="color:#ff8154">▧</b> Nền cần đỡ</span></div>
+<footer><span>Đồ án V4 · Khoảng cách qua các mốc X/Z, chưa đo độ dốc. Mỗi tầng là một world riêng.</span><code id="world"></code></footer>
+</main>
+<script>
+const worlds=__MAPS__,sha='__HASH__';
+const $=s=>document.querySelector(s),svg=$('#map'),originPicker=$('#origin'),destination=$('#destination');
+const xz=p=>[p[0],p[2]],col=['#85dcc1','#eac579','#d7a4d0'];
+let f,src,dst,path,pins,mode='fit',mark=-1;
+function chooseFloor(idx){
+ f=worlds[idx];src=0;dst=1;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx));
+ $('h1').textContent=f.name;$('#theme').textContent=f.theme;$('#world').textContent=f.world;
+ originPicker.replaceChildren(new Option('C  ·  Thành',0),...f.zones.map(b=>new Option(b.zone+'  ·  '+b.name,b.zone)));
+ pins=[{name:'Thành',xy:xz(f.city),key:'C',color:'#e8e0c2'},
+ ...f.zones.map(b=>({name:b.name,xy:b.gate,key:b.zone,color:col[(b.zone-1)>>1],label:b.zone+'  ·  '+b.name+'  /  Cấp '+b.low+'–'+b.high})),
+ ...f.minis.map((b,i)=>({name:b.name,xy:xz(b.stand),key:'B'+(i+1),color:'#ffa28a',label:'B'+(i+1)+'  ·  '+b.name})),
+ {name:f.guardian.name,xy:xz(f.guardian.rally),key:'G',color:'#d3adf9',label:'G  ·  '+f.guardian.name}];
+ destination.replaceChildren(...pins.slice(1).map((b,i)=>new Option(b.label,i+1)));
+ update();
+}
+function update(){
+ mark=-1;
+ if(src===dst)dst=src===1?2:1;
+ if(src&&dst===11)dst=1===src?2:1;
+ originPicker.value=src;destination.value=dst;
+ [...destination.options].forEach(o=>o.disabled=+o.value===src || (!!src && +o.value===11));
+ path=f.paths[src+'-'+dst];
+ const field=dst<=6,star=dst===11,b=field?f.zones[dst-1]:star?f.guardian:f.minis[dst-7],p=pins[dst];
+ $('#kind').textContent=field?'LỐI VÀO BÃI '+dst:star?'ĐIỂM ĐĂNG KÝ GUARDIAN':'ĐIỂM CHỜ MINI BOSS '+(dst-6);
+ $('#name').textContent=p.name;
+ $('#coords').textContent='X '+p.xy[0]+(field?'':'　Y '+(star?b.rally:b.stand)[1])+'　Z '+p.xy[1];
+ $('#context').textContent=field?'Cấp '+b.low+'–'+b.high+' · '+b.elite_pct+'% tinh anh mỗi lượt chọn loài.': 'Nền '+b.pad_width+' × '+b.pad_width+' tại Y '+b.base_y+' · Chừa cao '+b.air+' khối ở tâm sân.';
+ $('#note').textContent=field?'Chọn ô bản đồ '+dst+' trong /ashen hunt. Đường sáng dừng ở lối vào bãi.':star?'Chọn ngôi sao trong /ashen hunt từ thành. Người chơi tự đăng ký khi tới nơi.':'Chọn rìu B'+(dst-6)+' trong /ashen hunt. Mốc chờ nằm trong sân, có thể bị tấn công.';
+ if(f.floor===1&&['4-5','4-7','5-4','5-9','5-10','6-9'].includes(src+'-'+dst)){
+   const warn=document.createElement('div');
+   warn.style.cssText='color:#ffbe95;margin-top:6px';
+   warn.textContent='Đi sát Mộ cổ. Kiểm tra tầm nhìn của quái tại bãi 3.';
+   $('#note').append(warn);
+ }
+ let distance=0;
+ $('#steps').replaceChildren(...path.map(([x,z],i)=>{
+  const b=document.createElement('button'),prev=path[i-1];
+  if(i)distance+=Math.hypot(x-prev[0],z-prev[1]);
+  const text=i===0?(src?'Tâm bãi '+src:'Thành'):i===path.length-1?'Đích':'Rẽ';
+  b.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i><span>'+text+' · '+Math.round(distance)+' khối</span><code>X '+x+'　Z '+z+'</code>';
+  b.onclick=()=>{focusStep(i);if(innerWidth<=760)$('figure').scrollIntoView({block:'center'})};return b;
+ }));
+ $('#steps').scrollTop=0;
+ $('#dist').textContent='≈ '+Math.round(distance).toLocaleString('vi-VN')+' khối';
+ mode='fit';paint();
+}
+function focusStep(i){
+ if(i<0||i>=path.length)return;
+ mark=i;mode='pin';paint();
+ let steps=$('#steps'),b=steps.children[i];
+ steps.scrollTop=b.getBoundingClientRect().top-steps.getBoundingClientRect().top+steps.scrollTop-steps.clientHeight/2+b.offsetHeight/2;
+}
+$('#previous').onclick=()=>focusStep(mark-1);
+$('#next').onclick=()=>focusStep(mark+1);
+function paint(){
+ $('#pager span').textContent=mark===-1?'Mốc  →':(mark+1)+' / '+path.length;
+ $('#previous').disabled=mark<=0;
+ $('#next').disabled=mark===path.length-1;
+ const x=path.map(p=>p[0]),z=path.map(p=>p[1]),lowX=Math.min(...x),hiX=Math.max(...x),lowZ=Math.min(...z),hiZ=Math.max(...z);
+ let span=Math.max(hiX-lowX,hiZ-lowZ,210)*1.35+130;
+ let midX=(lowX+hiX)/2,midZ=(lowZ+hiZ)/2;
+ if(mode==='all'){midX=midZ=0;span=2210}
+ if(mode==='pin'){[midX,midZ]=path[mark];span=210}
+ let u=span/650;
+ const aspect=svg.clientWidth/(svg.clientHeight||1);
+ const w=span*Math.max(1,aspect),h=span/Math.min(1,aspect||1);
+ svg.setAttribute('viewBox',[midX-w/2,midZ-h/2,w,h].join(' '));
+ $('#all').setAttribute('aria-pressed',mode==='all');$('#fit').setAttribute('aria-pressed',mode==='fit');
+ [...$('#steps').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mark));
+ let body='<defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" stroke="#d2ece9" stroke-opacity=".12" fill="none" stroke-width="'+u+'"/></pattern><pattern id="waves" width="62" height="46" patternUnits="userSpaceOnUse"><path d="M0 15q7 -6 14 0t14 0m6 21q7 -6 14 0t14 0" fill="none" stroke="#7da7b4" stroke-width="1.3" opacity=".16"/></pattern></defs>';
+ body+='<rect x="-1200" y="-1200" width="2400" height="2400" fill="url(#waves)"/>';
+ const line=(points,color,width,more='')=>'<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" points="'+points.join(' ')+'" '+more+'/>';
+ const dot=([a,b],r,color,fill='none',width=u)=>'<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+fill+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+ for(let ring of f.border_xz){
+   body+='<polygon points="'+ring.join(' ')+'" stroke="#67a4a1" stroke-opacity=".22" stroke-width="21" fill="#213b39"/><polygon points="'+ring.join(' ')+'" fill="#243e39" stroke="#719585" stroke-width="3"/>';
+ }
+ if(f.feature_xz.length)body+=line(f.feature_xz,f.floor===4?'#0b1b26':f.floor===1?'#214a5c':'#3b504a',f.ravine_width||53);
+ body+='<rect x="-1000" y="-1000" width="2000" height="2000" fill="url(#grid)" stroke="#778984" stroke-opacity=".4" stroke-dasharray="10 8"/>';
+ body+=dot(xz(f.city),f.reset,'#d1be8655','#c9c5820f');
+ for(const b of f.zones){
+   const color=col[(b.zone-1)>>1];
+   body+='<polygon points="'+b.polygon.join(' ')+'" fill="'+color+'" fill-opacity="'+(dst===b.zone?'.38':'.16')+'" stroke="'+color+'" stroke-width="'+u*1.4+'"/>';
+ }
+ for(const b of [...f.minis,f.guardian])body+=dot(xz(b.boss||b.center),b.radius,'#e89879','#643e3d');
+ for(const r of f.roads_xz)body+=line(r,'#09181e',Math.max(9,3*u))+line(r,'#8fa89e',Math.max(3,1.6*u));
+ body+='<path stroke="#ff8154" stroke-width="1.6" opacity=".85" d="'+f.support_z_x1_x2.map(([k,a,b])=>'M'+a+' '+k+'H'+(b+1)).join('')+'"/>';
+ body+=line(path,'#2c251a',9*u)+line(path,'#f6ce7c',4*u);
+ for(let i=1;i<path.length;i++){
+   let [a,b]=path[i-1],[c,d]=path[i];
+   if(Math.hypot(c-a,d-b)>55*u)body+='<path d="M-6 -6L3 0L-6 6" fill="none" stroke="#fff8cd" stroke-width="3" transform="translate('+[(a+c)/2,(b+d)/2]+') rotate('+Math.atan2(d-b,c-a)*180/Math.PI+') scale('+u+')"/>';
+   if(i<path.length-1)body+=dot(path[i],4*u,'#493d2d','#fff6c9',1.5*u)
+ }
+ const used=[];
+ function pin(i,pt,focus){
+   let b=pins[i],color=focus?'#ffd581':b.color;
+   const size=(focus?16:13)*u;
+   if(!focus&&used.some(q=>Math.hypot(pt[0]-q[0],pt[1]-q[1])<34*u))return;
+   used.push(pt);
+   const click=(i!==src && (i!==11||!src))||!i;
+   body+='<g '+(click?'class="target" data-pin="'+i+'"':'')+'><title>'+b.name+'</title>';
+   if(focus)body+=dot(pt,size+6*u,color,'none',1.6*u);
+   body+=dot(pt,size,color,focus?'#ffda8f':'#14252a',1.8*u);
+   body+='<text x="'+pt[0]+'" y="'+pt[1]+'" font-size="'+(focus?17:15)*u+'" fill="'+(focus?'#28251e':color)+'">'+b.key+'</text></g>';
+ }
+ pin(dst,path.at(-1),true);pin(src,path[0],true);
+ pins.forEach((p,i)=>{if(i!==src&&i!==dst)pin(i,p.xy,false)});
+ if(mark>=0)body+=dot(path[mark],27*u,'#fff6de','none',2*u);
+ svg.innerHTML=body;
+ svg.querySelectorAll('[data-pin]').forEach(m=>m.onclick=()=>{const i=+m.dataset.pin;if(i)dst=i;else src=0;update()});
+ resetCoords();
+}
+function resetCoords(){$('#xy').textContent=mark>=0?'X '+path[mark][0]+'   Z '+path[mark][1]:'X → Đông　 Z ↓ Nam'}
+svg.onmouseleave=resetCoords;
+svg.onmousemove=e=>{if(mark>=0)return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());$('#xy').textContent='X '+Math.round(p.x)+'　 Z '+Math.round(p.y)};
+originPicker.onchange=()=>{src=+originPicker.value;update()};
+destination.onchange=()=>{dst=+destination.value;update()};
+for(const m of ['all','fit'])$('#'+m).onclick=()=>{mode=m;mark=-1;paint()};
+function csv(){
+ return '\ufeffworld,from,to,step,x,y,z,jar_sha256\r\n'+path.map(([x,z],i)=>{
+ let y='';
+ if(i===0&&!src)y=f.city[1];
+ if(i===path.length-1&&dst>=7)y=dst===11?f.guardian.rally[1]:f.minis[dst-7].stand[1];
+ return [f.world,pins[src].key,pins[dst].key,i+1,x,y,z,sha].join(',');
+ }).join('\r\n');
+}
+$('#save').onclick=()=>{
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));link.download=f.world+'-'+pins[src].key+'-'+pins[dst].key+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+worlds.forEach((v,i)=>{let b=document.createElement('button');b.innerHTML='<i>0'+v.floor+'</i>'+v.name;b.onclick=()=>chooseFloor(i);$('nav').append(b)});
+chooseFloor(0);window.addEventListener('resize',()=>paint());
+</script></html>

@@ -1,0 +1,73 @@
+{
+  "scope": "Paper services only. Synthetic profiles, explicit refresh and deterministic loot RNG. No player input.",
+  "inputs": 570,
+  "focused": 406,
+  "regression": 1721,
+  "prior_receipts": 2296,
+  "added": 5,
+  "awards": [
+    {
+      "tx": "9d2be740-3c43-30f1-be0a-024c0976f53a",
+      "kill": {
+        "encounter": "11a04f2c-40d1-4528-88d5-43cee49c4919",
+        "owner": "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+        "generation": 1,
+        "mob": "aetherion_astral_stag",
+        "level": 50,
+        "playerLevel": 50
+      },
+      "materials": {},
+      "xp": 0,
+      "gold": 108
+    },
+    {
+      "tx": "ab2bc649-8b60-3b15-9218-f2209f63706e",
+      "kill": {
+        "encounter": "46387406-9445-4dec-a9d5-5cb0e874e4bf",
+        "owner": "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+        "generation": 1,
+        "mob": "aetherion_astral_stag",
+        "level": 50,
+        "playerLevel": 50
+      },
+      "materials": {
+        "stone_t6": 1
+      },
+      "xp": 0,
+      "gold": 108
+    },
+    {
+      "tx": "18e32539-94a6-32d1-8abd-ee4de6292023",
+      "kill": {
+        "encounter": "8ca397ff-0e78-43cc-84c2-bf670ff91419",
+        "owner": "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+        "generation": 1,
+        "mob": "aetherion_astral_stag",
+        "level": 50,
+        "playerLevel": 50
+      },
+      "materials": {},
+      "xp": 0,
+      "gold": 108
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[15:11:13 ERROR]: Failed to request yggdrasil public key",
+    "[15:11:21 INFO]: [SurgeProbe] surge-pass=0 active=false owner=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e Result[receipt=9d2be740-3c43-30f1-be0a-024c0976f53a, creditedNow=true, materials={}, xp=0, gold=108]",
+    "[15:11:21 INFO]: [SurgeProbe] surge-pass=1 active=true owner=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e Result[receipt=ab2bc649-8b60-3b15-9218-f2209f63706e, creditedNow=true, materials={stone_t6=1}, xp=0, gold=108]",
+    "[15:11:21 INFO]: [SurgeProbe] surge-pass=2 active=true owner=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e Result[receipt=18e32539-94a6-32d1-8abd-ee4de6292023, creditedNow=true, materials={}, xp=0, gold=108]",
+    "[15:11:21 INFO]: [SurgeProbe] surge-verified",
+    "[15:11:21 INFO]: [SurgeProbe] surge-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_ashfall/play/server/plugins/AshenRPG/ashen_realms.db": "873ef7b005c9629fc350ffc03ac18d1db6f7378f843c3a37840a78ff13805b87",
+    ".runtime_sandbox/m4_ashfall/target/AshenRPG.jar": "c90041d0bcdfc7d5ba79af155436f34187a4dbfbdce592bd57bda1a6d1e7379a",
+    ".runtime_sandbox/m4_ashfall/play/paper.log": "f8092ebd60fc9596c92e85a7d9d8650be53f4242d6430d68004043af6f1b7a3c",
+    ".runtime_sandbox/m4_ashfall/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    ".runtime_sandbox/m4_ashfall/play/server/plugins/SurgeProbe.jar": "77e5239c55d5eae65f09b197ca3f36229e0e9bc39bfe8cd7cc11027f353c6d33",
+    "review/m4/probe/SurgeProbe.java": "27e074172e6d3a6335ebb7626e372a638943df13825f0ca622ff46508e4b9d97",
+    ".runtime_sandbox/m4_ashfall/focused.log": "5ba8fe8e18554027fb5359ad3c4bcbc8b12821fc7c6553cee9cb5725046909dd",
+    ".runtime_sandbox/m4_ashfall/regression.log": "9c112a52e09e4c88aed3297e128c78fdacd0ec9092b30dc996786593ce6e1d8f"
+  }
+}

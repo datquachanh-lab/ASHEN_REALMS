@@ -3,6 +3,8 @@
 
 **16/12/2026 · Minecraft Java 1.21.4 · Paper 232 · Java 21 · SQLite V4 · RELEASE HOLD**
 
+> **Cập nhật phát triển 20/12/2026.** Các nhãn kế hoạch và “Chờ mở M4” phía dưới ghi mốc 16/12. Đạt đã mở M4 cho Paper sandbox. Xem [bản đồ bảy thế giới](review/m4/MAP_HANDOFF.md), [quái từng tầng](review/m4/HUNTING_ATLAS.md), [điều kiện Guardian](review/m4/GUARDIAN_CONTRIBUTION.md), [Nexus](review/m4/NEXUS.md) và [Hội đồng](review/m4/COUNCIL.md). Các chức năng [đội](review/m4/PARTY.md), [bang](review/m4/GUILD.md), [trao đổi](review/m4/TRADE.md), [đấu giá](review/m4/AUCTION.md) và [danh vọng](review/m4/REPUTATION.md) có bằng chứng thử riêng. Chưa nghiệm thu toàn bộ M4–M6, tích hợp plugin ngoài, cân bằng trên client hay tải 100 người. Mỗi phép đo chỉ áp dụng cho bản ghi trong hồ sơ tương ứng.
+
 **Lời hứa với người chơi.** Từ Nexus, người chơi xây dựng một nhân vật bằng lựa chọn tộc, lớp chiến đấu và trang bị. Mỗi tầng của tháp đặt ra một thử thách mới. Các Thánh Tích thu được trên đường đi dẫn đến quyết định chung về số phận Elarion.
 
 **Đọc nhanh.** [Hành trình đầu game](#1-hành-trình-đầu-game) · [Bảy tầng](#2-elarion-và-bảy-tầng) · [Nhân vật](#3-nhân-vật) · [Chiến đấu](#4-chiến-đấu) · [Thợ Rèn](#5-trang-bị-và-thợ-rèn) · [Quyết định còn mở](#9-quyết-định-còn-mở)
@@ -141,6 +143,10 @@ GateQA tạo môi trường thử và phát năm sự kiện chọn ô trên men
 
 ### Khả năng rèn vũ khí đầu tiên theo lớp
 
+**Kết quả M4 trên Valthera V4, 21/12/2026.** [28 hành trình thử](review/m4/TOWER_JOURNEY.md#vũ-khí-đầu-tiên-tại-valthera) đi từ số dư 0 đến rèn T1 và nâng T2 bằng thưởng nhiệm vụ và săn quái. Cả bốn lớp đều có nguồn bù vàng khi đi chính tuyến. Sáu hồ sơ phải săn thêm sau khi nâng hụt. Đây là kết quả dịch vụ Core và SQLite với lượt hạ mô phỏng. Chưa chứng minh đủ bốn lớp có thể rèn ngay sau tập luyện hoặc đã thao tác được trên client. Giữ nguyên P07 về rèn ngay và giá hiện hành.
+
+#### Hồ sơ M3 trước khi mở săn và thưởng chính tuyến
+
 **[GZ ngoại tuyến](review/scale-04b/gz.json) · Chờ Owner P07.** Với số dư đầu 0 và thưởng thử GO, chỉ 4/12 công thức vũ khí dùng cả hai nguyên liệu thuộc Valthera. Tám công thức khác cần ít nhất một nguyên liệu được cấu hình ở tầng cao hơn. T1 là cấp trang bị, không đảm bảo mọi công thức đều làm được ở Tầng 1.
 
 | Lớp | Vũ khí | Shard / Core cần | Vàng cần | Còn thiếu sau thưởng |
@@ -189,7 +195,7 @@ Nếu mục tiêu là cả bốn lớp đều có thể rèn ngay, cần quyết
 
 ## 7. Xã hội và giao diện
 
-**Kế hoạch M5–M6.** Quest chính tuyến và theo tộc, Sanctuary an toàn, Party tối đa 5 người với XP và HUD nhóm, Guild có chat và kho chung. Dự kiến trao đổi trực tiếp qua `/trade` và đấu giá tại Nexus qua `/ah`. Chưa công bố hai lệnh này khả dụng.
+**M5–M6 trong sandbox.** Đã có [nhiệm vụ di sản](review/m5/HOMELANDS.md), nhóm, bang hội, `/trade` và `/ah` ở bản phát triển. Tình trạng nghiệm thu từng phần nằm ở mục 8. Chưa mở dịch vụ công khai.
 
 | Phe phái | Động cơ |
 |---|---|
@@ -215,12 +221,12 @@ Nếu mục tiêu là cả bốn lớp đều có thể rèn ngay, cần quyết
 |---|---|---|
 | M1 · Foundation | Đã triển khai, đã kiểm thử mẫu | Tài khoản online, chuyển dữ liệu thật và tải production chưa duyệt |
 | M2.1 · Stat, Resource | Đã triển khai, đã kiểm thử mẫu | Chưa bao phủ mọi tổ hợp tộc, lớp, trang bị |
-| M2.2 · Combat, Skill | Một phần | [Ma trận Vanguard](review/scale-04b/MATRIX.md) 35 PASS và 3 PARTIAL qua nhiều phiên bản. DMG-05 giữ chuột nhiều tick, CC-04 né thật trước hạn choáng cũ, ADM-03 callback tự nhiên qua phiên |
+| M2.2 · Combat, Skill | [Owner chấp nhận đóng với ngoại lệ](review/m2-close/README.md) | ADM-03 PARTIAL, callback cũ không quan sát được tự nhiên |
 | M3 · Items, Blacksmith | Đang nghiệm thu | SCALE-04A được chấp nhận tại sandbox với ngoại lệ. RT-11 PAPER NOT_RUN cho thất bại có commit, INT-02 PARTIAL, INT-05/08/09/10 PAPER NOT_RUN tại mốc 04A. Không quy đổi sang chứng nhận toàn bộ 04B |
 | M3 UX | Một phần | R4 có mẫu hai client localhost. Cần chứng minh identity, fallback nhiều viewer và tải. Giữ tùy chọn tắt hiển thị |
-| M4 · Boss, Loot | Kế hoạch | Challenge Key, scaling, điều kiện loot cá nhân, P08 |
-| M5 · Eternal Tower | Kế hoạch | Nhiệm vụ, mở tầng, Thánh Tích, Sanctuary, endgame |
-| M6 · Social, Economy | Kế hoạch | Party, Guild, giao dịch, đấu giá, phe phái |
+| M4 · Boss, Loot | [Bản thử Paper](review/m4/README.md) | Nghiệm thu chiến đấu, nhịp săn và loot theo đội thật |
+| M5 · Eternal Tower | [Chín world đã qua thử nạp và khởi động lại](review/m5/nexus04/COLD_START.md) | Chưa nghiệm thu hành trình thật qua cổng, nhiệm vụ, Sanctuary và các kết cục |
+| M6 · Social, Economy | [Party](review/m4/PARTY.md), [Guild](review/m4/GUILD.md), [trao đổi](review/m4/TRADE.md), [đấu giá](review/m4/AUCTION.md), [phe phái](review/m4/COUNCIL.md) có bản phát triển | Kiểm người chơi thật, tải và đối soát vận hành |
 
 Năm nhóm quản lý đề xuất gồm Core RPG, trang bị và kinh tế, mỹ thuật và trải nghiệm, PvE và thế giới, xã hội và endgame. Chúng không đổi thứ tự milestone. [Báo cáo tiến độ](SCALE_04B_PROGRESS.md) ghi phạm vi từng lượt. Không dùng tỷ lệ test hoặc số model làm phần trăm hoàn thành dự án.
 

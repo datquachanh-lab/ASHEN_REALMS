@@ -1,0 +1,66 @@
+{
+  "feet": [
+    45,
+    66,
+    52
+  ],
+  "scope": "Paper practice chunk load and marker checks, synthetic admission token. No player, training, authorization or teleport.",
+  "focused": 224,
+  "regression": 1867,
+  "suites": 251,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "unloaded": false,
+      "ms": 11,
+      "errors": [
+        "\u001b[31;1m[03:12:17 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "unloaded": false,
+      "ms": 11,
+      "errors": [
+        "\u001b[31;1m[03:12:32 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_practiceload/target/AshenRPG.jar": "b216963a61ebc7a16e369776264287368ebea0f28394883860ffaefa55a966d2",
+    ".runtime_sandbox/m4_practiceload/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_practiceload/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_practiceload/focused.log": "6c7547e308a1a4b3983e716ec2efee8380bceecac2ba5586cabb95b7f642a9ee",
+    ".runtime_sandbox/m4_practiceload/regression.log": "32e03f0fef82bf1e9f4e67a081870ad1b311f6794472da874bd3576d993c4ebe",
+    ".runtime_sandbox/m4_practiceload/play/server/plugins/PracticeloadProbe.jar": "43e7055f60989c3ba054135708aa12e2fb4dfa0fa1084cec414df04aeff99fbc",
+    ".runtime_sandbox/m4_practiceload/play/server/plugins/AshenRPG/config.yml": "9550bd02a9d1fde69a5197f8eb7be12c7c386dc1b97124e447d109bea6bdca52",
+    "review/m4/probe/PracticeloadProbe.java": "dbc06a5006e8bec59d49f55412b365e33be71dd9f851088bc47087e0985273c4",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_practiceload.py": "6db4a74653e0d4c524ea1b8cfb0e3472cf714c293d5e1cb62ea9a70192226905",
+    ".runtime_sandbox/m4_practiceload/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "4aa9b1011b79bda486ace16e0dafabb0e8a661349e7d64e2fd876242f314c6f7",
+    ".runtime_sandbox/m4_practiceload/play/paper.log": "19022d4d7f238fed0e957b34373e25bf6d91fc0f3233e790daf7bf1dcf08b63d",
+    ".runtime_sandbox/m4_practiceload/play/restart.log": "ab9e6f7eb1866125d8710271f55d8fbbbabf09333915ec287aa9471ab7f2899c",
+    ".runtime_sandbox/m4_practiceload/play/server/plugins/AshenRPG/combat.yml": "6adc5883954f015381c363265ad30fbcb1fa2c5f75cbfbe60eacf01d7c15f147",
+    ".runtime_sandbox/m4_practiceload/play/server/floor_01_valthera/region/r.0.0.mca": "597b0b660529d12af2a9e762de324fead2c1b8f2b46cde5915dd6fd0f6c297b6"
+  }
+}

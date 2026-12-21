@@ -1,0 +1,158 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashen Realms · Cao độ tầng 01–07</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101919;color:#ecf0df;font:15px/1.5 system-ui}main{max-width:1340px;margin:auto;padding:22px}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;letter-spacing:2px;color:#ecbc72;font-size:12px}button,a,select,input{font:inherit;background:#172624;border:1px solid #41554e;color:inherit;border-radius:6px;padding:7px 10px}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#efc07a;color:#18201f}nav{margin:16px 0}nav button{flex:auto}section{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}article,aside{border:1px solid #40504b;background:#182525;border-radius:12px;overflow:hidden}aside{padding:18px}h1{font:600 36px Georgia;margin:0;color:#ffdb9e}h2{font-size:16px;margin:17px 0 7px}p{margin:6px 0;color:#c3d2c6}svg{display:block;background:#0e171c;width:100%;cursor:crosshair}svg[viewBox$="120 120"] text{display:none}svg text{font:700 37px system-ui;text-anchor:middle;stroke:#101719;stroke-width:10;paint-order:stroke;fill:#fff}code,output{color:#99e1cd;overflow-wrap:anywhere;font-size:14px}article .row{padding:10px 14px}input{width:92px}select{max-width:100%;width:100%}#detail{min-height:92px;overflow-wrap:anywhere}#readout{margin-left:auto}small{color:#b4c5bc}strong{color:#ff8e6b}footer{padding:18px 0}hr{border:0;border-top:1px solid #3d4d48;margin:14px 0} @media(max-width:860px){section{grid-template-columns:1fr}main{padding:10px}}
+
+#section{padding:14px;background:#12201e;margin:0 14px 14px;border-radius:8px}
+#section .row{padding:0}#section output{display:block;min-height:45px;margin:10px 0 0}
+#section svg{background:transparent;cursor:default}#section svg text{font:12px system-ui;stroke:none;fill:#e5ede7}
+#csv{background:#ffd693;color:#222b22;font-weight:650}#section input{min-width:0;flex:1}
+#cross{max-height:200px;overflow:auto;margin-top:10px;color:#e9e3d3;font:14px/1.8 monospace}
+#cross button{font:inherit;padding:1px 7px;width:100%;margin:2px 0;display:flex;justify-content:space-between;gap:8px}
+#cross button span{color:#eebb74}#cross button:hover span{color:#18201f}
+#map{max-height:680px}#elevation{height:auto}#detail{min-height:0}
+@media(max-width:530px){#section{margin:0 6px 6px;padding:10px}#section .row{gap:4px}#readout{font-size:12px}}
+#map[viewBox$="470 470"] text{font-size:18px;stroke-width:4px}
+#map[viewBox$="2140 2140"] .back{display:none}
+#map [data-index]{cursor:pointer}
+@media(max-width:600px){#map[viewBox$="2140 2140"] text{font-size:65px;stroke-width:16px}#map[viewBox$="470 470"] text{font-size:22px}}
+</style>
+<main><header><b>ASHEN REALMS　/　M4　/　V4</b><span>CAO ĐỘ ĐƯỜNG SĂN　·　BẢN ĐỀ XUẤT</span></header><nav></nav>
+<section><article><svg id="map" viewBox="-1070 -1070 2140 2140" aria-label="Sơ đồ các tuyến đi và nền cần bổ sung"></svg>
+<div class="row"><button id="all">Toàn cảnh</button><button id="near">Phóng gần</button><output id="readout">Bắc −Z　·　Đông +X</output></div>
+<div class="row"><small>①–⑥ Bãi săn　 B Sân phụ　 G Guardian　 C Thành　 ↩ Cổng về</small></div><div id="section">
+<div class="row"><label for="x">X</label><input id="x" type="number" min="-1000" max="1000" value="0">
+<label for="z">Z</label><input id="z" min="-1000" max="1000" type="number" value="0">
+<button id="look">Tra ô</button></div>
+<output id="height" aria-live="polite"></output>
+<svg id="elevation" viewBox="0 0 320 85" role="img" aria-label="Mặt cắt đứng của ô"></svg>
+<div id="cross"></div></div></article>
+<aside><h1></h1><p id="theme"></p><code id="world"></code><hr>
+<div id="portal"></div><h2>Tra cứu mốc và đường</h2><select aria-label="Chọn mốc" id="sites"></select><p id="detail"></p>
+<hr><h2 style="margin-top:0">Nền đỡ cần bổ sung</h2><p id="total"></p>
+<div class="row"><small>Tới hàng có nền đỡ</small><button id="prev">Trước</button><button id="next">Sau</button></div>
+<p id="ranges"></p><div class="row"><button id="csv">Tải cao độ CSV ↓</button><button id="download">Dữ liệu JSON ↓</button></div>
+<hr><h2>Đọc mặt cắt</h2><p>Chọn mốc hoặc nhấp vào bản đồ. Các dải bên dưới hình cắt nằm trên cùng hàng Z. Chọn dải để đến tâm.</p>
+<p>Y chân là vị trí đứng. Xây khối nền ngay bên dưới. Màu cam đánh dấu phần cần bắc cầu hoặc kê bệ, màu vàng là cổng và điểm đáp. Nền tím tại điểm đăng ký Guardian dùng crying_obsidian.</p>
+<small>Đây là cao độ đề xuất trên hành lang, bãi và sân. Giữ lối đi thông thoáng khi bổ sung chi tiết địa hình. Các ô ngoài phạm vi để người dựng tự thiết kế.</small>
+</aside></section>
+<footer><p>Nhấp bản đồ để tra một hàng Z. Đường chính rộng tối thiểu 9 khối, chừa chỗ rẽ. Màu cam chỉ phần cầu hoặc bệ cần thêm, tính cả hai đầu dải X. Các đường qua rễ, ray, ngõ phố và sống núi vẫn cần kiểm cao độ thực tế.</p>
+<small>XYZ tính ở chân. Nền cổng về bằng vàng 3 × 3 tại Y−1, điểm đáp có vàng ở tâm, chừa AIR tại Y và Y+1. Từng tầng là world độc lập. Dữ liệu tải về dành cho người dựng, không cài vào plugin. Kiểm tra trên lưới XZ, chưa xác nhận di chuyển trong Minecraft.</small></footer></main>
+<script>
+const plans=__PLANS__;
+const $=s=>document.querySelector(s),map=$('#map'),sites=$('#sites'),z=$('#z');
+let f,cx,cz,runs,choices,byZ;
+const xInput=$('#x');
+const points=p=>p.join(' '),line=(p,c,w)=>'<polyline points="'+points(p)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+function select(i){
+ f=plans.floors[i];document.querySelectorAll('nav button').forEach((e,k)=>e.setAttribute('aria-pressed',i==k));
+ $('h1').textContent=f.name;$('#theme').textContent=f.theme;$('#world').textContent=f.world;
+ $('#portal').innerHTML='Từ Nexus　<code>'+f.nexus.join(' ')+'</code><br>Điểm đáp　<code>'+f.city.join(' ')+'</code><br>Cổng về　<code>'+f.back.join(' ')+'</code>';
+ byZ=new Map();
+ for(const r of f.cross_sections){if(!byZ.has(r[0]))byZ.set(r[0],[]);byZ.get(r[0]).push(r)}
+ runs=f.support_z_x1_x2;
+ $('#total').innerHTML='<strong>'+runs.reduce((n,[k,a,b])=>n+b-a+1,0).toLocaleString('vi-VN')+' ô</strong> ngoài nền dự kiến. '+({1:'Vịnh chữ C · Bố trí cầu ở R13 và hai lối đến B3, B4 (R25, R26).',3:'Đã tính phần mở rộng bờ nam.',4:'Chừa nền thành và cầu qua khe rộng 99 khối.',7:'Bổ sung mặt cầu giữa các đảo.'}[f.floor]||'Kiểm tra mặt đất khi dựng.');
+ choices=[];let markers='';
+ function add(label,p,desc,key,color){
+ choices.push([label,p,desc]);
+ if(key) markers+='<g data-index="'+(choices.length-1)+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="16" fill="'+color+'"/><text x="'+p[0]+'" y="'+(p[1]-28)+'">'+key+'</text></g>';
+ }
+ const xz=p=>[p[0],p[2]];
+ let content='<defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#aec3bf" stroke-opacity=".1" stroke-width="2"/></pattern></defs>';
+ for(const p of f.border_xz)content+='<polygon points="'+points(p)+'" fill="#273f39" stroke="#668477" stroke-width="3"/>';
+ if(f.feature_xz.length)content+=line(f.feature_xz,f.floor==4?'#0e171c':f.floor==1?'#237396':'#48645c',f.ravine_width||53);
+ content+='<rect x="-1000" y="-1000" width="2000" height="2000" fill="url(#grid)"/>';
+ add('Thành · Cổng đi và về',xz(f.city),'Vùng an toàn bán kính '+f.reset+' khối. Giữ lối từ điểm đáp tới cổng về.','C','#fff6c1');
+ markers+='<text class="back" x="'+f.back[0]+'" y="'+(f.back[2]+20)+'">↩</text>';
+ for(const b of f.zones){
+ const col=['#76c9ae','#efc074','#daa5d7'][Math.floor((b.zone-1)/2)];
+ content+='<polygon points="'+points(b.polygon)+'" fill="'+col+'" fill-opacity=".28" stroke="'+col+'" stroke-width="4"/>';
+ add(b.zone+' · '+b.name+' · Lv '+b.low+'–'+b.high,b.center,'Cổng XZ '+b.gate.join(' ')+' · Tâm XZ '+b.center.join(' ')+' · Chừa nền phẳng '+b.spawn_width+' × '+b.spawn_width+' và cao thoáng '+b.spawn_air+' khối ở nhiều hướng, cách tâm 18–44 khối. Tinh anh '+b.elite_pct+'% khi chọn loài. '+b.elite+' cần '+b.elite_width+' × '+b.elite_width+', cao '+b.elite_air+'.',b.zone,col);
+ }
+ for(const [j,b] of [...f.minis,f.guardian].entries()){
+ const id=j==4?'G':'B'+(j+1),p=xz(b.boss||b.center);
+ content+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+b.radius+'" stroke="#dea266" stroke-width="4" fill="#634433"/>';
+ add(id+' · '+b.id,p,'Tâm '+(b.boss||b.center).join(' ')+' · Bán kính '+b.radius+' · Điểm chờ '+(b.stand||b.rally).join(' ')+(j===4?' · Đặt crying_obsidian tại Y '+b.base_y:'')+' · Nền tối thiểu '+b.pad_width+' × '+b.pad_width+', cao trống '+b.air+'.',id,'#ffdb99');
+ }
+ for(const [j,p] of f.roads_xz.entries()){
+ let key='R'+(j+1),n=f.roads_xz.length;
+ content+=line(p,j+1==f.guardian_road?'#ffda89':'#aad4dc',8);
+ add(key+(j+1==f.guardian_road?' · Guardian':j==n-1?' · Cổng về':j>=n-5?' · B'+(j-n+6):''),p[0],'Trục XZ　'+p.map(v=>v.join(' ')).join(' → ')+' · '+(f.support_by_area[key]||0)+' ô cần đỡ trên nhánh.',null);
+ }
+ for(const n of f.npc)add('NPC · '+n.name,xz(n.pos),'XYZ '+n.pos.join(' ')+' · '+n.role+' '+(n.command||'')+' · Từ thành theo X/Z '+n.via.map(pt=>pt.join(' ')).join(' → '),null);
+ map.innerHTML=content+'<path stroke="#ff7140" stroke-width="2" d="'+runs.map(([k,a,b])=>'M'+a+' '+k+'H'+(b+1)).join('')+'"/>'+markers+'<g id="focus"></g><path stroke="#fff" stroke-width="2" id="row"/><g id="pin"/>';
+ sites.replaceChildren(...choices.map(([label],j)=>new Option(label,j)));
+ $('#all').click();sites.onchange();
+ for(let id of ['prev','next'])$('#'+id).disabled=!runs.length;
+}
+function inspectCell(){
+ const x=xInput.valueAsNumber,k=z.valueAsNumber;
+ const valid=[x,k].every(v=>Number.isInteger(v)&&Math.abs(v)<=1000);
+ const bands=valid?byZ.get(k)||[]:[];
+ const active=bands.find(([,a,b])=>a<=x&&x<=b);
+ $('#pin').innerHTML=valid?'<circle cx="'+x+'" cy="'+k+'" r="9" stroke="#fff" stroke-width="3" fill="#df5936"/>':'';
+ $('#cross').replaceChildren(...bands.map(r=>{
+   let [,a,b,y,h,m]=r;
+   let btn=document.createElement('button');
+   btn.innerHTML='X '+a+' … '+b+'<span>Y '+y+(m&4?' · G':m&2?' · Vàng':m&1?' · Đỡ':'')+'</span>';
+   btn.setAttribute('aria-pressed',r===active);
+   btn.onclick=()=>{xInput.value=cx=Math.floor((a+b)/2);cz=k;inspectCell();$('#near').click()};
+   return btn;
+ }));
+ const el=$('#elevation');
+ el.replaceChildren();
+ el.style.display=active?'block':'none';
+ if(!active){
+   $('#height').textContent=valid?'Chưa ấn định cao độ cho ô này.':'Nhập X và Z nguyên từ −1.000 tới 1.000.';
+   return;
+ }
+ const [,,,y,h,m]=active;
+ $('#height').textContent='Y chân '+y+' · Nền '+(y-1)+' · Chừa '+h+' khối'+(m&4?' · crying_obsidian':m&2?' · Khối vàng':'')+(m&1?' · Cần nền đỡ':'');
+ el.innerHTML='<rect x="5" y="5" width="100" height="52" rx="3" fill="#233e3d"/><path d="M5 57H105" stroke="#aee1cf" stroke-width="2"/><rect x="5" y="60" width="100" height="20" fill="'+(m&4?'#bd93f9':m&2?'#ffc453':m&1?'#e48561':'#647e70')+'"/><text x="55" y="34">'+h+' khối</text><text x="213" y="22">Trống từ '+y+' đến '+(y+h-1)+'</text><text x="213" y="54">Chân · '+y+'</text><text x="213" y="75">Mặt nền · '+(y-1)+'</text>';
+}
+function exportCSV(){
+ return ['world,z,x_start,x_end,feet_y,top_block_y,air_from,air_to,support,gold_block,crying_obsidian',...f.cross_sections.map(([k,a,b,y,h,m])=>[f.world,k,a,b,y,y-1,y,y+h-1,m&1,(m>>1)&1,m>>2].join(','))].join('\r\n')
+}
+$('#csv').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportCSV()],{type:'text/csv'}));a.download=f.world+'-grades.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+function row(){
+ inspectCell();
+ const v=Number(z.value),a=runs.filter(([k])=>k===v);
+ $('#ranges').textContent=a.length?'X　'+a.map(([,x,y])=>x+' … '+y).join('　·　'):'Không có dải bổ sung ở hàng này.';
+ $('#row').setAttribute('d','M-1000 '+v+' H1000');
+}
+sites.onchange=()=>{
+ let [label,p,msg]=choices[+sites.value];[cx,cz]=p;$('#detail').textContent=msg;
+ $('#focus').innerHTML=label.startsWith('R')?line(f.roads_xz[parseInt(label.slice(1))-1],'#fff',5):'<circle cx="'+cx+'" cy="'+cz+'" r="62" stroke="#fff" stroke-width="4" fill="none"/>';
+ if(label.startsWith('NPC')) {
+   const npc=f.npc[+sites.value-12-f.roads_xz.length];
+   $('#focus').innerHTML=line(npc.via,'#fff1ab',3)+'<circle cx="'+cx+'" cy="'+cz+'" r="5" fill="#fff" stroke="#ef8e35" stroke-width="2"/>';
+   map.setAttribute('viewBox',[Math.min(cx,f.city[0])-12,Math.min(cz,f.city[2])-12,120,120].join(' '));
+ }else if(map.viewBox.baseVal.width<470)$('#all').click();
+ xInput.value=cx;z.value=cz;row();if(!label.startsWith('NPC')&&map.viewBox.baseVal.width<2140)$('#near').click();
+};
+$('#all').onclick=()=>map.setAttribute('viewBox','-1070 -1070 2140 2140');
+$('#near').onclick=()=>map.setAttribute('viewBox',[cx-235,cz-235,470,470].join(' '));
+function at(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());return [Math.round(p.x),Math.round(p.y)]}
+map.onmousemove=e=>{let [x,y]=at(e);$('#readout').textContent='X '+x+'　Z '+y};
+map.onclick=e=>{
+ const target=e.target.closest('[data-index]');
+ if(target){sites.value=target.dataset.index;sites.onchange();$('#near').click();return}
+ [cx,cz]=at(e);xInput.value=cx;z.value=cz;row()};
+z.oninput=row;xInput.oninput=inspectCell;$('#look').onclick=()=>{
+ const a=xInput.valueAsNumber,b=z.valueAsNumber;
+ if([a,b].every(v=>Number.isInteger(v)&&Math.abs(v)<=1000)){cx=a;cz=b;$('#near').click()}
+ row()
+};
+for(let id of ['prev','next'])$('#'+id).onclick=()=>{
+ let d=id=='next'?1:-1,sorted=d==1?runs:[...runs].reverse();
+ let [k,x,b]=sorted.find(([v])=>(v-Number(z.value))*d>0)||sorted[0];
+ z.value=cz=k;xInput.value=cx=Math.floor((x+b)/2);row();if(map.viewBox.baseVal.width<2140)$('#near').click();
+};
+$('#download').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({jar_sha256:plans.jar_sha256,npc_jar_sha256:plans.npc_jar_sha256,...f},null,2)],{type:'application/json'}));a.download=f.world+'-build.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+plans.floors.forEach((v,i)=>{let b=document.createElement('button');b.textContent='0'+v.floor+'　'+v.name;b.onclick=()=>select(i);$('nav').append(b)});
+select(0);
+</script></html>

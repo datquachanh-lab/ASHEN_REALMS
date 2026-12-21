@@ -20,10 +20,16 @@ public record CraftingBalances(long gold, long first, long second) {
 
     public static Optional<CraftingBalances> read(Connection db, UUID owner, long generation,
                                                    CraftingRecipe recipe) throws SQLException {
-        if (generation <= 0) return Optional.empty();
+        return read(db, owner, generation, recipe.materialAId(), recipe.materialBId());
+    }
+
+    /** For fusion, first is the source stone and second is the resulting tier. */
+    public static Optional<CraftingBalances> read(Connection db, UUID owner, long generation,
+                                                  String firstId, String secondId) throws SQLException {
+        if (generation <= 0 || firstId == null || secondId == null) return Optional.empty();
         try (var statement = db.prepareStatement(QUERY)) {
-            statement.setString(1, recipe.materialAId());
-            statement.setString(2, recipe.materialBId());
+            statement.setString(1, firstId);
+            statement.setString(2, secondId);
             statement.setString(3, owner.toString());
             statement.setLong(4, generation);
             try (var rows = statement.executeQuery()) {

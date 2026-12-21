@@ -1,0 +1,55 @@
+{
+  "stats": {
+    "tests": 1616,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 508,
+  "xml": 184,
+  "tests": [
+    "armorStunAndDodge",
+    "staggerResetsChargesAndPoiseAndUsesOneMultiplier",
+    "geometryAndPartySeals",
+    "solarisHitsOnlyAtScheduledTicks",
+    "thresholdsCannotSkipAwakeningOrSummonTwice",
+    "shieldCountsSameAttackerFrontOnlyAndCounterHasWindup",
+    "shieldExpiresOrBreaksOnControl",
+    "cycloneStatusStopsOnExit",
+    "distinctSealAndBlastZones",
+    "tenUniqueTicksBeforeDetonation",
+    "leapMatchesEclipseWindow",
+    "interruptedSamplesAndReconnect",
+    "noSharingOrLateDisarm"
+  ],
+  "source_manifest": "6084564e5a7bff9a3efec073da128703271c48e5536fd9863280f0c2b4b5ad83",
+  "jar": "59dc36f86275bd819dccff4f87c602fd354eb42a3ac5384144a04c1384555708",
+  "play": [
+    "\u001b[31;1m[22:03:21 ERROR]: Failed to request yggdrasil public key",
+    "[22:03:23 INFO]: [SolarProbe] Loading server plugin SolarProbe v1",
+    "[22:03:28 INFO]: [SolarProbe] Enabling SolarProbe v1",
+    "[22:03:32 INFO]: [SolarProbe] solar-lane=0 x=6.5 y=74.0 peak=1.25 landed=true contact=true",
+    "[22:03:32 INFO]: [SolarProbe] solar-lane=1 x=0.0 y=74.0 peak=0.0 landed=false contact=false",
+    "[22:03:32 INFO]: [SolarProbe] solar-lane=2 x=0.0 y=74.0 peak=0.0 landed=false contact=false",
+    "[22:03:32 INFO]: [SolarProbe] solar-lane=3 x=0.0 y=74.0 peak=0.0 landed=false contact=false",
+    "[22:03:32 INFO]: [SolarProbe] solar-lane=4 x=0.0 y=74.0 peak=0.0 landed=false contact=false",
+    "[22:03:32 INFO]: [SolarProbe] solar-lane=5 x=2.1666666666666856 y=74.0 peak=1.1111111111111143 landed=false contact=false",
+    "[22:03:32 INFO]: [SolarProbe] solar-lane=6 x=2.1666666666666856 y=74.0 peak=1.1111111111111143 landed=false contact=false",
+    "[22:03:32 INFO]: [SolarProbe] solar-verified=7",
+    "[22:03:32 INFO]: [SolarProbe] solar-finished",
+    "[22:03:32 INFO]: [SolarProbe] Disabling SolarProbe v1",
+    "[22:03:33 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_solar\\focused.log": "34f407d7e484ce713a7f2fa3afb85a4cd5b8682e09ed9aff741c1513ee3c39e7",
+    ".runtime_sandbox\\m4_valthera_solar\\regression.log": "b63fe471ae7f9712d7461bf68aaaf90a879c78d86511e3607ca7de2e2333fbc1",
+    "review\\m4\\probe\\SolarProbe.java": "e2ffd755fbf4a3a7ac02f3eb8cec4ced4a3a18039311a923b1b2299d1626db90",
+    ".runtime_sandbox\\m4_valthera_solar\\play\\paper.log": "7860912807229a62e3ec7a300e159cba261940b853cb832a64aa92e419e2de64",
+    ".runtime_sandbox\\m4_valthera_solar\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_solar\\play\\server\\plugins\\AshenRPG.jar": "59dc36f86275bd819dccff4f87c602fd354eb42a3ac5384144a04c1384555708",
+    ".runtime_sandbox\\m4_valthera_solar\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_solar\\play\\server\\plugins\\SolarProbe.jar": "08423ef7d11b30fd39c87c16a753f3edc44e2cbe15315b198c5b68ed3f861f44",
+    ".runtime_sandbox\\m4_valthera_solar\\play\\server\\plugins\\ValtheraVisuals.jar": "b0f57f36260664683462cd95f7cf0e6d653dc6fbeb74541a88e9e4ff6720de99",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c"
+  }
+}

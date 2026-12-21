@@ -1,0 +1,141 @@
+{
+  "scope": "Ground collision and refusal only. Real Paper blocks, offline Player proxy. No client or live admission.",
+  "focused": 292,
+  "regression": 1892,
+  "unchangedTables": 16,
+  "runs": [
+    {
+      "menuStates": 42,
+      "completions": 14,
+      "log": "paper.log",
+      "pads": [
+        [
+          1,
+          480,
+          74,
+          472
+        ],
+        [
+          2,
+          0,
+          72,
+          842
+        ],
+        [
+          3,
+          0,
+          62,
+          852
+        ],
+        [
+          4,
+          0,
+          66,
+          842
+        ],
+        [
+          5,
+          0,
+          70,
+          846
+        ],
+        [
+          6,
+          0,
+          82,
+          846
+        ],
+        [
+          7,
+          0,
+          110,
+          865
+        ]
+      ],
+      "materials": 21,
+      "refused": 63,
+      "errors": [
+        "\u001b[31;1m[05:49:59 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "menuStates": 42,
+      "completions": 14,
+      "log": "restart.log",
+      "pads": [
+        [
+          1,
+          480,
+          74,
+          472
+        ],
+        [
+          2,
+          0,
+          72,
+          842
+        ],
+        [
+          3,
+          0,
+          62,
+          852
+        ],
+        [
+          4,
+          0,
+          66,
+          842
+        ],
+        [
+          5,
+          0,
+          70,
+          846
+        ],
+        [
+          6,
+          0,
+          82,
+          846
+        ],
+        [
+          7,
+          0,
+          110,
+          865
+        ]
+      ],
+      "materials": 21,
+      "refused": 63,
+      "errors": [
+        "\u001b[31;1m[05:50:16 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_rallyjoin/target/AshenRPG.jar": "cea2b0d9b3c05758cdc7ec1dd1d51a62a6dd644a8020acd119701fe93bd611a5",
+    ".runtime_sandbox/m4_rallyjoin/package.log": "85e3dec765406102a233da6a1854c9730df65e8697b075a9ac6f08ec314f27ea",
+    "review/m4/probe/GroundjoinProbe.java": "633a9fdc2b1bc99de67d02ebac8900ecfce413389f4ec770748d3c55554167c8",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/run_surge.py": "3fd7030401e0d15eb2358a359369cc575418be67dff8004fb93a4486f278cbb0",
+    "tools/m4/audit_groundjoin.py": "db1dd0add0b1fc9bed269ffabd81afe13167d0d1ce6fe2c21fd77354bbd7cf29",
+    "src/main/java/com/ashenrealms/rpg/commands/AshenCommand.java": "f461bc7374f07b8a170be65bbaa0a5c1f330f4e5ac22df0c1b6a624a0204d653",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "c252b92669cc40faf00e69621bff321c9803869abc6a509cfc4008b3112bd16b",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianSignup.java": "6c0fdd491ef330bf4425454058e62cd9c0699e41054f2b44a46b4f75284f73b8",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperCombat.java": "7af26d2b95784510e4d5041a855b8a38408e99f374b8f9b3b757afeb33ebfbe4",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "ead10a4c9526ff696dcb1eea84a45479d918669f7acb64cdbf47bd2554ae9eb8",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "d2ec0f0fb9b1ec44a94ae54d9376344c99fa996bb636a14c04ecff6bdb73af2d",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/Frontier.java": "ca646d057fe352dae4819992be828442e631b5168d86e685229afc82cda45196",
+    "src/test/java/com/ashenrealms/rpg/listeners/ValtheraGuardianSignupTest.java": "40cc819ce492746132b43e4c200e7e136a6856b5d56a6a9364375051479ab652",
+    ".runtime_sandbox/m4_rallyjoin/focused.log": "e96f1ed40927fbe111aa644d6de57a1e8e7a342f1169ff3685afc1b28a677c42",
+    ".runtime_sandbox/m4_rallyjoin/regression.log": "2bec7fee77a4062edc5f714d95379a63495c1ccb6dd45087a5049a5f25a1078c",
+    ".runtime_sandbox/m4_rallyjoin/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_rallyjoin/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_rallyjoin/play/server/plugins/GroundjoinProbe.jar": "90a5992de831c80f6aa2ba5ad6f8d6aa829b120326123498604de7112d356103",
+    ".runtime_sandbox/m4_rallyjoin/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_rallyjoin/play/paper.log": "9bfafe1d83de166093939d1cad4ad63d399e92fcbdcd2152d5edd0a00a1c0fa8",
+    ".runtime_sandbox/m4_rallyjoin/play/restart.log": "7988d21ca44e06c8db97a1961d670a3e27fb128b918d9434f03de69d048e7809"
+  }
+}

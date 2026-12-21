@@ -121,7 +121,17 @@ public final class DeathPenaltyListener implements Listener {
         if (op == null) {
             // Reconnect while already dead has no in-memory callback or claim to replay.
             // completeAliveJoin owns recovery once the saved stack passes receipt and custody checks.
-            if (combat.plugin.getResourceManager().isCustodyPending(key.uuid())) return;
+            if (combat.plugin.getResourceManager().isCustodyPending(key.uuid())) {
+                // Resolve the body only. Admission and HP restoration stay behind custody.
+                var row=combat.data(p);
+                if(combat.towerRecovery(p.getWorld()) && row!=null && combat.life.current(key)
+                        && combat.plugin.getServer().getPlayer(key.uuid())==p && combat.managed(p.getWorld())
+                        && e.getRespawnReason()==PlayerRespawnEvent.RespawnReason.DEATH){
+                    var point=combat.recoveryPoint(p,row);
+                    if(point!=null)e.setRespawnLocation(point);
+                }
+                return;
+            }
             if (!combat.life.current(key) || !combat.managed(p.getWorld()) || combat.data(p)==null
                     || combat.plugin.getServer().getPlayer(key.uuid())!=p
                     || combat.plugin.getResourceManager().getCurrent(key.uuid(),
@@ -130,7 +140,16 @@ public final class DeathPenaltyListener implements Listener {
         delivery.observed(key);
         var data = combat.data(p);
         if (data == null) return;
-        e.setRespawnLocation(combat.sanctuary.resolve(data.getCurrentFloor()));
+        var point=combat.recoveryPoint(p,data);
+        if(point==null){
+            combat.plugin.getLogger().warning("No safe tower landing for "+key.uuid());
+            combat.plugin.getServer().getScheduler().runTask(combat.plugin,()->{
+                if(combat.life.current(key) && combat.plugin.getServer().getPlayer(key.uuid())==p)
+                    p.kickPlayer("Chưa có điểm hồi sinh an toàn. Vui lòng báo quản trị viên.");
+            });
+            return;
+        }
+        e.setRespawnLocation(point);
         respawning.put(key,p);
         restore(key);
     }

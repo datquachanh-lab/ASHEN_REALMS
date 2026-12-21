@@ -19,6 +19,7 @@ public final class ActiveEffectRegistry {
         long next, period, ends;
         int ordinal, count;
         boolean cleanseable;
+        Runnable onCleanse;
         boolean recipientOwned;
         IntConsumer action;
     }
@@ -93,24 +94,44 @@ public final class ActiveEffectRegistry {
     }
 
     public void remove(Key key) { entries.remove(key); }
+
+    /** Encounter marks have no player caster. The recipient life owns their entire lifetime. */
+    public boolean encounterCastLocked(Life receiver) {
+        return value(new Key(receiver,receiver.id(),Kind.MARK,"control-STUN"))>0
+                || value(new Key(receiver,receiver.id(),Kind.MARK,"control-STAGGER"))>0;
+    }
+
+    void extendMark(Key key,CombatClock.Deadline accepted) {
+        Entry old=entries.get(key);
+        long until=accepted.startedAt()+accepted.durationNanos();
+        if (old==null || until-old.ends>0) putBuff(key,1,until,true);
+    }
     public void remove(UUID target, String name) {
         entries.keySet().removeIf(k -> target.equals(k.target()) && name.equals(k.name()));
     }
     public List<String> cleanse(UUID target, int limit) {
         List<String> removed = new ArrayList<>();
+        List<Runnable> callbacks = new ArrayList<>();
         var iterator = entries.entrySet().iterator();
         long now = clock.monotonicNanos();
         while (iterator.hasNext() && removed.size() < limit) {
             var item = iterator.next();
             if (item.getValue().cleanseable && target.equals(item.getKey().target())) {
-                if (now - item.getValue().ends < 0 && valid(item.getKey(), item.getValue())) removed.add(item.getKey().name());
+                if (now - item.getValue().ends < 0 && valid(item.getKey(), item.getValue())) {
+                    removed.add(item.getKey().name());
+                    if (item.getValue().onCleanse!=null) callbacks.add(item.getValue().onCleanse);
+                }
                 iterator.remove();
             }
         }
+        callbacks.forEach(Runnable::run);
         return removed;
     }
 
     public void schedule(Key key, double delay, double interval, int count, boolean cleanseable, IntConsumer action) {
+        schedule(key,delay,interval,count,cleanseable,action,null);
+    }
+    void schedule(Key key, double delay, double interval, int count, boolean cleanseable, IntConsumer action, Runnable onCleanse) {
         if (count < 1 || delay < 0 || interval <= 0) throw new IllegalArgumentException("Invalid phase schedule");
         if (cleanseable && strongest(key.target(), "cleanse-immunity") > 0) return;
         Entry entry = new Entry();
@@ -122,6 +143,7 @@ public final class ActiveEffectRegistry {
         entry.count = count;
         entry.value = 1;
         entry.action = action;
+        entry.onCleanse = onCleanse;
         entry.cleanseable = cleanseable;
         entries.remove(key);
         entries.put(key, entry);

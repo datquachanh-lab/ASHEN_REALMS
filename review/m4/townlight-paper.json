@@ -1,0 +1,990 @@
+{
+  "scope": "Paper V4. Real server inventory, holder, lamp, compass, star, guide selection and synthetic first quest at 42 field centers. Offline simulated walks. No client or live click.",
+  "columns": [
+    "world",
+    "zone",
+    "fieldXZ_cityXZ",
+    "questContact"
+  ],
+  "focused": 243,
+  "regression": 1871,
+  "suites": 253,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "floor_01_valthera",
+          1,
+          [
+            20,
+            -50,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          2,
+          [
+            297,
+            36,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          3,
+          [
+            -259,
+            0,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          4,
+          [
+            -113,
+            520,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          5,
+          [
+            -475,
+            -165,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          6,
+          [
+            0,
+            -520,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          1,
+          [
+            70,
+            -228,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          2,
+          [
+            224,
+            -72,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          3,
+          [
+            350,
+            178,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          4,
+          [
+            -297,
+            271,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          5,
+          [
+            -190,
+            -619,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          6,
+          [
+            581,
+            -358,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          1,
+          [
+            211,
+            -55,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          2,
+          [
+            -232,
+            28,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          3,
+          [
+            -374,
+            -206,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          4,
+          [
+            371,
+            216,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          5,
+          [
+            -682,
+            -236,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          6,
+          [
+            178,
+            -672,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          1,
+          [
+            -218,
+            102,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          2,
+          [
+            192,
+            -145,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          3,
+          [
+            -369,
+            259,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          4,
+          [
+            352,
+            -266,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          5,
+          [
+            -550,
+            451,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          6,
+          [
+            510,
+            -440,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          1,
+          [
+            203,
+            -69,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          2,
+          [
+            63,
+            -233,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          3,
+          [
+            -347,
+            176,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          4,
+          [
+            -360,
+            -213,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          5,
+          [
+            193,
+            -655,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          6,
+          [
+            -147,
+            -722,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          1,
+          [
+            134,
+            188,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          2,
+          [
+            -160,
+            180,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          3,
+          [
+            -370,
+            -168,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          4,
+          [
+            319,
+            257,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          5,
+          [
+            179,
+            -690,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          6,
+          [
+            -631,
+            -306,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          1,
+          [
+            -228,
+            -43,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          2,
+          [
+            132,
+            -195,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          3,
+          [
+            385,
+            -176,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          4,
+          [
+            -289,
+            316,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          5,
+          [
+            541,
+            438,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          6,
+          [
+            -208,
+            -705,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[03:28:17 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "floor_01_valthera",
+          1,
+          [
+            20,
+            -50,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          2,
+          [
+            297,
+            36,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          3,
+          [
+            -259,
+            0,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          4,
+          [
+            -113,
+            520,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          5,
+          [
+            -475,
+            -165,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_01_valthera",
+          6,
+          [
+            0,
+            -520,
+            95,
+            175
+          ],
+          "Commander Aldric · X 78  Z 172 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          1,
+          [
+            70,
+            -228,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          2,
+          [
+            224,
+            -72,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          3,
+          [
+            350,
+            178,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          4,
+          [
+            -297,
+            271,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          5,
+          [
+            -190,
+            -619,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_02_sylvaris",
+          6,
+          [
+            581,
+            -358,
+            0,
+            0
+          ],
+          "Elder Lyra · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          1,
+          [
+            211,
+            -55,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          2,
+          [
+            -232,
+            28,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          3,
+          [
+            -374,
+            -206,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          4,
+          [
+            371,
+            216,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          5,
+          [
+            -682,
+            -236,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          6,
+          [
+            178,
+            -672,
+            0,
+            0
+          ],
+          "Forgemaster Borin · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          1,
+          [
+            -218,
+            102,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          2,
+          [
+            192,
+            -145,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          3,
+          [
+            -369,
+            259,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          4,
+          [
+            352,
+            -266,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          5,
+          [
+            -550,
+            451,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_04_drakgor",
+          6,
+          [
+            510,
+            -440,
+            0,
+            0
+          ],
+          "Chieftain Krag · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          1,
+          [
+            203,
+            -69,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          2,
+          [
+            63,
+            -233,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          3,
+          [
+            -347,
+            176,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          4,
+          [
+            -360,
+            -213,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          5,
+          [
+            193,
+            -655,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_05_noctharis",
+          6,
+          [
+            -147,
+            -722,
+            0,
+            0
+          ],
+          "Abbess Seraphina · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          1,
+          [
+            134,
+            188,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          2,
+          [
+            -160,
+            180,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          3,
+          [
+            -370,
+            -168,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          4,
+          [
+            319,
+            257,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          5,
+          [
+            179,
+            -690,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_06_draconis",
+          6,
+          [
+            -631,
+            -306,
+            0,
+            0
+          ],
+          "Dragonknight Vaelor · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          1,
+          [
+            -228,
+            -43,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          2,
+          [
+            132,
+            -195,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          3,
+          [
+            385,
+            -176,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          4,
+          [
+            -289,
+            316,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          5,
+          [
+            541,
+            438,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ],
+        [
+          "floor_07_aetherion",
+          6,
+          [
+            -208,
+            -705,
+            0,
+            0
+          ],
+          "Herald Solis · X -32  Z -18 ·"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[03:28:33 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_townlight/target/AshenRPG.jar": "0d649547426133c77f43f7d51a1aef766ab73b45179ace060f89cc29ad5db7a1",
+    ".runtime_sandbox/m4_townlight/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_townlight/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_townlight/focused.log": "452af024483b3169b0e8016b12a571b12327c44eec090e0eb1f777f0572c890c",
+    ".runtime_sandbox/m4_townlight/regression.log": "31280556ef1d6bd77a7afce4e0a286241f3510e101bb2a7c92f4c9a07687ace9",
+    ".runtime_sandbox/m4_townlight/play/server/plugins/TownlightProbe.jar": "50fd305a1eb10fa32fbf79c0fe91fe3d5bd0c898a934655af0cc82be31ffaa49",
+    ".runtime_sandbox/m4_townlight/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/TownlightProbe.java": "1814fc234295b98b8d0298e57de287a6a7fd41167726442756bc928fc22619bf",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_townlight.py": "67c954752fa3185e5f3d1ea17a0c3942ec7b3ad90b3a31729f5190698442d957",
+    ".runtime_sandbox/m4_townlight/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "f78c1c03eb57022c6a5455a3318979e9ba5ab2ff79365dc8a295426bbc16da7d",
+    "review/m4/grade-book.json": "cbbb16ace26c73662e6d422bd3f6633e16435975560fdfd44e7c65aff9548219",
+    ".runtime_sandbox/m4_townlight/play/paper.log": "6a5b52a6ce0fc57e94002068a1bf791a007f885019f5a5e531fdc57e5879ba39",
+    ".runtime_sandbox/m4_townlight/play/restart.log": "33e3276ad94a9fbf4c08990ec24bc9554f29875738bc85673659bf14f43e2d09"
+  }
+}

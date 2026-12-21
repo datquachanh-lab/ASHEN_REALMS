@@ -1,0 +1,471 @@
+revision: 8e9c0727119b4cce42716903985d58aa2031283b
+source: asset_workspace/m4_mobs/world_01_valthera/scripts/upgrade_world_01_movement_and_skills.py
+profiles:
+  valthera_ashen_wolf:
+    movement:
+      walk_speed: 0.24
+      run_speed: 0.38
+      aggro_range: 14
+      leash_range: 28
+      poise: 35
+      ai_style: Pack Flanker (circles target, lunges when ally attacks)
+    attack: q_bite
+    skills:
+    - clip: skill_1
+      tpl: q_lunge_pounce
+      name: Hamstring Lunge
+      windup_ms: 300
+      active_ms: 220
+      recovery_ms: 380
+      cd_s: 6.0
+      dmg_mult: 1.35
+      shape: Dash 4.5m
+      status: Slow I (2.5s)
+      vfx_sfx: Ash dust trail + wolf snarl
+      counterplay: Sidestep/Dodge during crouch telegraph -> punish recovery
+  valthera_starving_brigand:
+    movement:
+      walk_speed: 0.22
+      run_speed: 0.34
+      aggro_range: 14
+      leash_range: 26
+      poise: 30
+      ai_style: Skirmisher (rushes in, steps back after 2 swings)
+    attack: h_slash
+    skills:
+    - clip: skill_1
+      tpl: h_overhead_cleave
+      name: Rusty Cleaver Chop
+      windup_ms: 380
+      active_ms: 180
+      recovery_ms: 420
+      cd_s: 6.5
+      dmg_mult: 1.4
+      shape: Cone 2.8m / 70°
+      status: Bleed (3s)
+      vfx_sfx: Iron spark + leather grunt
+      counterplay: Interruptible with Shield Bash or Roll behind back
+  valthera_fallen_militia:
+    movement:
+      walk_speed: 0.2
+      run_speed: 0.3
+      aggro_range: 14
+      leash_range: 26
+      poise: 45
+      ai_style: Disciplined Footman (holds front line, raises shield)
+    attack: h_slash
+    skills:
+    - clip: skill_1
+      tpl: h_shield_bash
+      name: Militia Shield Shove
+      windup_ms: 320
+      active_ms: 180
+      recovery_ms: 380
+      cd_s: 7.0
+      dmg_mult: 1.15
+      shape: Front 2.4m
+      status: Knockback + 0.6s Stagger
+      vfx_sfx: Wood-iron clank + dust burst
+      counterplay: Roll diagonally past shield arm during windup
+  valthera_ash_boar:
+    movement:
+      walk_speed: 0.22
+      run_speed: 0.37
+      aggro_range: 13
+      leash_range: 26
+      poise: 55
+      ai_style: Charger (paws ground, commits to linear charge)
+    attack: q_bite
+    skills:
+    - clip: skill_1
+      tpl: q_gore_charge
+      name: Iron-Tusk Rush
+      windup_ms: 360
+      active_ms: 320
+      recovery_ms: 440
+      cd_s: 7.5
+      dmg_mult: 1.5
+      shape: Line 6.0m × 1.8m
+      status: Knockup
+      vfx_sfx: Hoof dust cloud + boar squeal
+      counterplay: Sidestep perpendicular -> boar overshoots & exposes flank
+  valthera_moss_crawler:
+    movement:
+      walk_speed: 0.18
+      run_speed: 0.28
+      aggro_range: 12
+      leash_range: 22
+      poise: 60
+      ai_style: Stalker Tank (slow crawl, sudden lunge)
+    attack: q_bite
+    skills:
+    - clip: skill_1
+      tpl: q_rear_slam
+      name: Moss Shell Slam
+      windup_ms: 420
+      active_ms: 200
+      recovery_ms: 480
+      cd_s: 8.0
+      dmg_mult: 1.45
+      shape: Radius 3.0m
+      status: Root (1.2s)
+      vfx_sfx: Moss/stone particles + thud
+      counterplay: Back-dodge out of 3m moss ring
+  valthera_timber_bear:
+    movement:
+      walk_speed: 0.2
+      run_speed: 0.34
+      aggro_range: 14
+      leash_range: 28
+      poise: 70
+      ai_style: Territorial Bruiser (lumbering pursuit, heavy claw slam)
+    attack: q_bite
+    skills:
+    - clip: skill_1
+      tpl: q_rear_slam
+      name: Timber Maul Slam
+      windup_ms: 440
+      active_ms: 220
+      recovery_ms: 500
+      cd_s: 7.5
+      dmg_mult: 1.6
+      shape: Cone 3.2m / 110°
+      status: Armor Break (-10% DEF, 4s)
+      vfx_sfx: Dirt shockwave + bear roar
+      counterplay: Roll through hind legs as bear rears upright
+  valthera_scavenger_crow:
+    movement:
+      walk_speed: 0.28
+      run_speed: 0.42
+      aggro_range: 16
+      leash_range: 30
+      poise: 20
+      ai_style: Aerial Harasser (hovers 2.2m high, dives in arcs)
+    attack: a_peck_strike
+    skills:
+    - clip: skill_1
+      tpl: a_dive_swoop
+      name: Iron-Beak Dive
+      windup_ms: 280
+      active_ms: 240
+      recovery_ms: 380
+      cd_s: 6.0
+      dmg_mult: 1.35
+      shape: Dive Line 5.5m
+      status: Bleed (2.5s)
+      vfx_sfx: Dark feathers + sharp screech
+      counterplay: Any hit during hover interrupts dive; dodge laterally
+  valthera_rotting_hound:
+    movement:
+      walk_speed: 0.25
+      run_speed: 0.39
+      aggro_range: 14
+      leash_range: 26
+      poise: 28
+      ai_style: Feral Pack Rusher (darts in for quick snaps)
+    attack: q_bite
+    skills:
+    - clip: skill_1
+      tpl: q_lunge_pounce
+      name: Feral Throat Snap
+      windup_ms: 280
+      active_ms: 200
+      recovery_ms: 360
+      cd_s: 6.0
+      dmg_mult: 1.3
+      shape: Dash 4.0m
+      status: Wound (-15% Heal, 3s)
+      vfx_sfx: Bone rattle + feral bark
+      counterplay: 'Low poise: 1 Heavy Strike staggers mid-pounce'
+  valthera_hollow_archer:
+    movement:
+      walk_speed: 0.22
+      run_speed: 0.32
+      aggro_range: 18
+      leash_range: 30
+      poise: 28
+      ai_style: Ranged Kiter (maintains 8–12m spacing, backpedals)
+    attack: h_ranged_shot
+    skills:
+    - clip: skill_1
+      tpl: h_volley_barrage
+      name: Watchtower Twin-Shot
+      windup_ms: 420
+      active_ms: 300
+      recovery_ms: 400
+      cd_s: 7.5
+      dmg_mult: 1.45
+      shape: 2 Arrows (16m)
+      status: Slow I (2s)
+      vfx_sfx: Bowstring twang + arrow whoosh
+      counterplay: Strafe laterally or close gap with Dash to force melee cancel
+  valthera_pebble_golem:
+    movement:
+      walk_speed: 0.17
+      run_speed: 0.25
+      aggro_range: 12
+      leash_range: 22
+      poise: 75
+      ai_style: Slow Juggernaut (marches steadily, ignores light hits)
+    attack: c_heavy_smash
+    skills:
+    - clip: skill_1
+      tpl: c_seismic_quake
+      name: Cobblestone Stomp
+      windup_ms: 480
+      active_ms: 200
+      recovery_ms: 520
+      cd_s: 8.5
+      dmg_mult: 1.55
+      shape: Radius 3.2m
+      status: Stagger (0.5s)
+      vfx_sfx: Stone cracks + granite slam
+      counterplay: 'Slow telegraph: easy roll-out + free 2-hit punish'
+  valthera_ash_cultist:
+    movement:
+      walk_speed: 0.2
+      run_speed: 0.3
+      aggro_range: 16
+      leash_range: 28
+      poise: 26
+      ai_style: Mid-Range Censer Caster (7–10m orbit, channels chants)
+    attack: h_ranged_shot
+    skills:
+    - clip: skill_1
+      tpl: h_rally_shout
+      name: Ashen Bell Toll
+      windup_ms: 450
+      active_ms: 260
+      recovery_ms: 420
+      cd_s: 9.0
+      dmg_mult: 1.3
+      shape: Radius 4.5m
+      status: Weaken (-10% ATK, 4s)
+      vfx_sfx: Low bronze bell + ash smoke ring
+      counterplay: Interruptible during chant windup -> grants Resolve
+  valthera_rusted_rat:
+    movement:
+      walk_speed: 0.26
+      run_speed: 0.4
+      aggro_range: 12
+      leash_range: 22
+      poise: 18
+      ai_style: Swarm Scurrier (zig-zag rush in packs of 2–3)
+    attack: q_bite
+    skills:
+    - clip: skill_1
+      tpl: q_lunge_pounce
+      name: Trench Gnaw Leap
+      windup_ms: 240
+      active_ms: 180
+      recovery_ms: 340
+      cd_s: 5.5
+      dmg_mult: 1.25
+      shape: Dash 3.5m
+      status: Poison I (3s)
+      vfx_sfx: Rat squeak + mud splash
+      counterplay: Cleave/AoE kills pack cleanly during leap telegraph
+  valthera_oathbreaker_knight:
+    movement:
+      walk_speed: 0.21
+      run_speed: 0.33
+      aggro_range: 16
+      leash_range: 32
+      poise: 110
+      ai_style: Armored Duelist (advances behind guard, punishes spam)
+    attack: h_slash
+    skills:
+    - clip: skill_1
+      tpl: h_shield_bash
+      name: Oathbreaker Shield Charge
+      windup_ms: 360
+      active_ms: 260
+      recovery_ms: 420
+      cd_s: 8.0
+      dmg_mult: 1.55
+      shape: Line 5.0m
+      status: Stun (0.8s)
+      vfx_sfx: Heavy steel clang + ground scrape
+      counterplay: Dodge sideways; leaves back exposed for 0.8s
+    - clip: skill_2
+      tpl: h_overhead_cleave
+      name: Broken Vow Cleave
+      windup_ms: 480
+      active_ms: 200
+      recovery_ms: 500
+      cd_s: 10.0
+      dmg_mult: 1.85
+      shape: Cone 3.5m / 100°
+      status: Armor Break (-15% DEF, 5s)
+      vfx_sfx: Gold-steel arc + heavy impact
+      counterplay: Roll into weapon arm at peak overhead raise
+  valthera_briar_stalker:
+    movement:
+      walk_speed: 0.25
+      run_speed: 0.41
+      aggro_range: 16
+      leash_range: 32
+      poise: 85
+      ai_style: Apex Ambush Stalker (flanks rapidly, calls nearby wolves)
+    attack: q_bite
+    skills:
+    - clip: skill_1
+      tpl: q_lunge_pounce
+      name: Briar-Thorn Pounce
+      windup_ms: 320
+      active_ms: 240
+      recovery_ms: 380
+      cd_s: 7.0
+      dmg_mult: 1.65
+      shape: Leap 6.0m
+      status: Bleed II (4s)
+      vfx_sfx: Thorn burst + alpha snarl
+      counterplay: I-frame dodge at takeoff -> punish landing
+    - clip: skill_2
+      tpl: q_howl_roar
+      name: Pack Hunter's Howl
+      windup_ms: 450
+      active_ms: 400
+      recovery_ms: 400
+      cd_s: 14.0
+      dmg_mult: 0.0
+      shape: Aura 8.0m
+      status: +15% Speed/ATK buff (6s)
+      vfx_sfx: Echoing wolf howl + gold ring
+      counterplay: Interruptible with Stun/Poise break during howl
+  valthera_runic_warden_corrupt:
+    movement:
+      walk_speed: 0.2
+      run_speed: 0.31
+      aggro_range: 16
+      leash_range: 32
+      poise: 120
+      ai_style: Battlefield Commander (anchors squad, buffs nearby mobs)
+    attack: h_slash
+    skills:
+    - clip: skill_1
+      tpl: h_rally_shout
+      name: Valthera War-Banner Rally
+      windup_ms: 480
+      active_ms: 360
+      recovery_ms: 440
+      cd_s: 13.0
+      dmg_mult: 1.2
+      shape: Radius 6.0m
+      status: Ally +15% DEF (6s) + Push
+      vfx_sfx: War-horn + crimson-gold banner wave
+      counterplay: Interrupt chant or burst Banneret first
+    - clip: skill_2
+      tpl: h_overhead_cleave
+      name: Flanged Mace Judgment
+      windup_ms: 460
+      active_ms: 220
+      recovery_ms: 480
+      cd_s: 9.0
+      dmg_mult: 1.75
+      shape: Cone 3.4m / 90°
+      status: Poise Crush
+      vfx_sfx: Mace crunch + shock dust
+      counterplay: Dodge left (away from mace hand) during overhead windup
+  valthera_mercenary_halberdier:
+    movement:
+      walk_speed: 0.22
+      run_speed: 0.34
+      aggro_range: 16
+      leash_range: 32
+      poise: 95
+      ai_style: Polearm Zoner (controls 3.5–4.5m reach, sweeps flankers)
+    attack: h_halberd_sweep
+    skills:
+    - clip: skill_1
+      tpl: h_halberd_sweep
+      name: Halberd Crescent Sweep
+      windup_ms: 380
+      active_ms: 220
+      recovery_ms: 440
+      cd_s: 7.5
+      dmg_mult: 1.6
+      shape: Arc 4.2m / 180°
+      status: Bleed (3.5s)
+      vfx_sfx: Wide steel crescent + metallic ring
+      counterplay: Roll inward inside halberd shaft dead-zone
+    - clip: skill_2
+      tpl: h_whirlwind
+      name: Mercenary Polearm Tempest
+      windup_ms: 420
+      active_ms: 540
+      recovery_ms: 500
+      cd_s: 12.0
+      dmg_mult: 2.1
+      shape: 360° Radius 3.8m (2 hits)
+      status: Knockback
+      vfx_sfx: Double wind-blade vortex + steel hiss
+      counterplay: Disengage out of 3.8m ring -> punish dizzy recovery
+  valthera_moss_sentinel:
+    movement:
+      walk_speed: 0.17
+      run_speed: 0.26
+      aggro_range: 14
+      leash_range: 28
+      poise: 140
+      ai_style: Relic Fortress Guard (unflinching advance, heavy ground slams)
+    attack: c_heavy_smash
+    skills:
+    - clip: skill_1
+      tpl: c_seismic_quake
+      name: Sanctuary Tremor
+      windup_ms: 520
+      active_ms: 260
+      recovery_ms: 540
+      cd_s: 9.5
+      dmg_mult: 1.8
+      shape: Radius 4.5m
+      status: Slow II (3s)
+      vfx_sfx: Stone ring eruption + deep rumble
+      counterplay: Jump/Dodge on arm-impact frame or kite outside 4.5m
+    - clip: skill_2
+      tpl: c_pillar_sweep
+      name: Boulder Backhand
+      windup_ms: 440
+      active_ms: 220
+      recovery_ms: 480
+      cd_s: 8.0
+      dmg_mult: 1.65
+      shape: Arc 3.8m / 150°
+      status: Heavy Knockback
+      vfx_sfx: Granite swoosh + impact thud
+      counterplay: Roll beneath sweeping shoulder into back
+  valthera_hollow_sharpshooter:
+    movement:
+      walk_speed: 0.22
+      run_speed: 0.34
+      aggro_range: 20
+      leash_range: 36
+      poise: 75
+      ai_style: Tactical Marksman (holds high ground/12m range, sidesteps)
+    attack: h_ranged_shot
+    skills:
+    - clip: skill_1
+      tpl: h_volley_barrage
+      name: Triple Crossbow Barrage
+      windup_ms: 440
+      active_ms: 420
+      recovery_ms: 440
+      cd_s: 8.5
+      dmg_mult: 1.75
+      shape: 3-Bolt Fan (18m)
+      status: Armor Pierce
+      vfx_sfx: 3x heavy crossbow crank + whistle
+      counterplay: Use terrain cover or i-frame through center bolt
+    - clip: skill_2
+      tpl: h_ranged_shot
+      name: Gale-Eye Snipe
+      windup_ms: 620
+      active_ms: 140
+      recovery_ms: 460
+      cd_s: 11.0
+      dmg_mult: 2.15
+      shape: Piercing Line 22m
+      status: Stagger + Bleed
+      vfx_sfx: Taut steel click + wind-line telegraph
+      counterplay: 'Clear laser-like wind cue: dodge at 0.55s mark'

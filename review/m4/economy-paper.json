@@ -1,0 +1,47 @@
+{
+  "scope": "Paper 1.21.4 isolated services with five synthetic sessions. No client or command dispatch.",
+  "jar": "1116cb243205c69b098441ae044febed578096a8c8b9368fee8fb8add7ac5df2",
+  "paper": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+  "seed": "afee6479fa2bc70c7d783864a3de402806159134a9b9a17a3faa76fd300f7157",
+  "probe": "797419699557d196d3071940c39d7c18b25440d8a13bb65fca61593ba833230b",
+  "runs": [
+    {
+      "label": "fresh",
+      "db": "e45d0dc9d6195ed25a88f7f8a8a49ed2667d87180c0b37d3dab35c885fd8c68e",
+      "log": "21583851314abb2e909ebefadc541d7995add259b5116185772ce893c2cbf22c",
+      "history": 29,
+      "receipts": 7,
+      "openLots": 0,
+      "walletKeys": 8
+    },
+    {
+      "label": "warm",
+      "db": "96c82d629eac5d52eedd98ae319a36c48e7fa4b5f8da68a4f34783fdd79419a6",
+      "log": "9898cb59e1964a2339c2a58548dbf76ea2e0afb39bd55cce4292d58fbc85b91f",
+      "history": 29,
+      "receipts": 7,
+      "openLots": 0,
+      "walletKeys": 8
+    }
+  ],
+  "ownerIds": [
+    "f093bc27-c261-4458-b6e0-0014e71ec4e2",
+    "af1e5fe4-0c17-4727-a8e9-2212fba49740",
+    "7f057997-02fb-4793-8be5-336c7b20b935",
+    "4e7d3363-9f75-42a2-a682-f841578f4814",
+    "7badee5b-d248-436e-b2ae-9719da66a200"
+  ],
+  "transfers": [
+    "e887b24d-e0ef-4ad4-afd0-64a2b1ccb393",
+    "9f208758-05a2-4b4e-9e9f-299a617e185b",
+    "cf41a41a-e67b-45a7-b78f-615dd436e174",
+    "54fc9f89-358a-4a1a-92ab-7772de16b1fa"
+  ],
+  "balances": {
+    "sellerGold": 150,
+    "buyerGold": 0,
+    "sellerStone": 1,
+    "buyerStone": 8,
+    "reserveStone": 1
+  }
+}

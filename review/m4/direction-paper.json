@@ -1,0 +1,398 @@
+{
+  "scope": "Journal inspect and V4 questRoute on Paper, simulated positions, no client",
+  "focused": 477,
+  "regression": 1804,
+  "suites": 231,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 7,
+    "player_floors": 7,
+    "item_instances": 2,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 378,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 7,
+    "material_balances": 26,
+    "pity_state": 7,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "journal": [
+        [
+          "0",
+          "1",
+          "[]"
+        ],
+        [
+          "1",
+          "1",
+          "[§6Còn 8 quái · Ash Boar / Ashen Wolf, §bBãi 1 · Lối vào · Rừng thông · X 37  Z 21 · Bắc ~164 khối]"
+        ],
+        [
+          "2",
+          "1",
+          "[§aĐủ mục tiêu bước 2 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "3",
+          "1",
+          "[]"
+        ],
+        [
+          "4",
+          "1",
+          "[]"
+        ],
+        [
+          "5",
+          "2",
+          "[]"
+        ],
+        [
+          "6",
+          "3",
+          "[]"
+        ],
+        [
+          "7",
+          "4",
+          "[]"
+        ],
+        [
+          "8",
+          "5",
+          "[]"
+        ],
+        [
+          "9",
+          "6",
+          "[]"
+        ],
+        [
+          "10",
+          "7",
+          "[]"
+        ]
+      ],
+      "synthetic": [
+        [
+          "1",
+          "0",
+          "[§6Còn 1 tinh anh · Mercenary Halberdier, §bBãi 5 · Lối vào · Rừng tuyết · X -373  Z -143 · Tây ~399 khối]"
+        ],
+        [
+          "1",
+          "1",
+          "[§6Còn 1 mini boss · Wardstone Colossus · Cấp 8, §bTâm sân · X 260  Z 320 · Đông Nam ~413 khối]"
+        ],
+        [
+          "1",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "2",
+          "0",
+          "[§6Còn 1 tinh anh · Elder Treant, §bBãi 5 · Lối vào · Rừng thiêng · X -170  Z -530 · Bắc ~556 khối]"
+        ],
+        [
+          "2",
+          "1",
+          "[§6Còn 1 mini boss · Heartwood Hydra · Cấp 16, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "2",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "3",
+          "0",
+          "[§6Còn 1 tinh anh · Magma Elemental, §bBãi 5 · Lối vào · Hầm cổ ngữ · X -583  Z -220 · Tây ~622 khối]"
+        ],
+        [
+          "3",
+          "1",
+          "[§6Còn 1 mini boss · Forge Scorpion · Cấp 23, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "3",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "4",
+          "0",
+          "[§6Còn 1 tinh anh · Sand Golem, §bBãi 5 · Lối vào · Đất tế · X -475  Z 371 · Tây Nam ~603 khối]"
+        ],
+        [
+          "4",
+          "1",
+          "[§6Còn 1 mini boss · Sabretooth Alpha · Cấp 30, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "4",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "5",
+          "0",
+          "[§6Còn 1 tinh anh · Hearse Wraith, §bBãi 5 · Lối vào · Giáo đường · X 168  Z -573 · Bắc ~597 khối]"
+        ],
+        [
+          "5",
+          "1",
+          "[§6Còn 1 mini boss · Dullahan Rider · Cấp 37, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "5",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "6",
+          "0",
+          "[§6Còn 1 tinh anh · Magma Behemoth, §bBãi 5 · Lối vào · Thung lũng lửa · X 160  Z -596 · Bắc ~617 khối]"
+        ],
+        [
+          "6",
+          "1",
+          "[§6Còn 1 mini boss · Obsidian Juggernaut · Cấp 45, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "6",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "7",
+          "0",
+          "[§6Còn 1 tinh anh · Radiant Paladin, §bBãi 5 · Lối vào · Vành hoàng đạo · X 463  Z 366 · Đông Nam ~591 khối]"
+        ],
+        [
+          "7",
+          "1",
+          "[§6Còn 2 mini boss · Fallen Archangel · Cấp 50, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "7",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ]
+      ],
+      "denied": [
+        "Stale or exhausted character generation",
+        "Quest directory access denied"
+      ],
+      "errors": [
+        "\u001b[31;1m[16:15:10 ERROR]: Failed to request yggdrasil public key",
+        "\u001b[31;1m[16:15:19 ERROR]: [AshenRPG] Async SQLite operation failed",
+        "\u001b[31;1m[16:15:19 ERROR]: [AshenRPG] Async SQLite operation failed"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "journal": [
+        [
+          "0",
+          "1",
+          "[]"
+        ],
+        [
+          "1",
+          "1",
+          "[§6Còn 8 quái · Ash Boar / Ashen Wolf, §bBãi 1 · Lối vào · Rừng thông · X 37  Z 21 · Bắc ~164 khối]"
+        ],
+        [
+          "2",
+          "1",
+          "[§aĐủ mục tiêu bước 2 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "3",
+          "1",
+          "[]"
+        ],
+        [
+          "4",
+          "1",
+          "[]"
+        ],
+        [
+          "5",
+          "2",
+          "[]"
+        ],
+        [
+          "6",
+          "3",
+          "[]"
+        ],
+        [
+          "7",
+          "4",
+          "[]"
+        ],
+        [
+          "8",
+          "5",
+          "[]"
+        ],
+        [
+          "9",
+          "6",
+          "[]"
+        ],
+        [
+          "10",
+          "7",
+          "[]"
+        ]
+      ],
+      "synthetic": [
+        [
+          "1",
+          "0",
+          "[§6Còn 1 tinh anh · Mercenary Halberdier, §bBãi 5 · Lối vào · Rừng tuyết · X -373  Z -143 · Tây ~399 khối]"
+        ],
+        [
+          "1",
+          "1",
+          "[§6Còn 1 mini boss · Wardstone Colossus · Cấp 8, §bTâm sân · X 260  Z 320 · Đông Nam ~413 khối]"
+        ],
+        [
+          "1",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "2",
+          "0",
+          "[§6Còn 1 tinh anh · Elder Treant, §bBãi 5 · Lối vào · Rừng thiêng · X -170  Z -530 · Bắc ~556 khối]"
+        ],
+        [
+          "2",
+          "1",
+          "[§6Còn 1 mini boss · Heartwood Hydra · Cấp 16, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "2",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "3",
+          "0",
+          "[§6Còn 1 tinh anh · Magma Elemental, §bBãi 5 · Lối vào · Hầm cổ ngữ · X -583  Z -220 · Tây ~622 khối]"
+        ],
+        [
+          "3",
+          "1",
+          "[§6Còn 1 mini boss · Forge Scorpion · Cấp 23, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "3",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "4",
+          "0",
+          "[§6Còn 1 tinh anh · Sand Golem, §bBãi 5 · Lối vào · Đất tế · X -475  Z 371 · Tây Nam ~603 khối]"
+        ],
+        [
+          "4",
+          "1",
+          "[§6Còn 1 mini boss · Sabretooth Alpha · Cấp 30, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "4",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "5",
+          "0",
+          "[§6Còn 1 tinh anh · Hearse Wraith, §bBãi 5 · Lối vào · Giáo đường · X 168  Z -573 · Bắc ~597 khối]"
+        ],
+        [
+          "5",
+          "1",
+          "[§6Còn 1 mini boss · Dullahan Rider · Cấp 37, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "5",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "6",
+          "0",
+          "[§6Còn 1 tinh anh · Magma Behemoth, §bBãi 5 · Lối vào · Thung lũng lửa · X 160  Z -596 · Bắc ~617 khối]"
+        ],
+        [
+          "6",
+          "1",
+          "[§6Còn 1 mini boss · Obsidian Juggernaut · Cấp 45, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "6",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ],
+        [
+          "7",
+          "0",
+          "[§6Còn 1 tinh anh · Radiant Paladin, §bBãi 5 · Lối vào · Vành hoàng đạo · X 463  Z 366 · Đông Nam ~591 khối]"
+        ],
+        [
+          "7",
+          "1",
+          "[§6Còn 2 mini boss · Fallen Archangel · Cấp 50, §bTâm sân · X -640  Z 120 · Tây ~651 khối]"
+        ],
+        [
+          "7",
+          "2",
+          "[§aĐủ mục tiêu bước 4 · Quay lại gặp NPC giao nhiệm vụ.]"
+        ]
+      ],
+      "denied": [
+        "Stale or exhausted character generation",
+        "Quest directory access denied"
+      ],
+      "errors": [
+        "\u001b[31;1m[16:15:26 ERROR]: Failed to request yggdrasil public key",
+        "\u001b[31;1m[16:15:35 ERROR]: [AshenRPG] Async SQLite operation failed",
+        "\u001b[31;1m[16:15:35 ERROR]: [AshenRPG] Async SQLite operation failed"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_direction/target/AshenRPG.jar": "a074f95efe8813cc33c22eca5029dd94a9815790e438c2b3c632629f94530d5e",
+    ".runtime_sandbox/m4_direction/focused.log": "e84e08fe32710aeb914de6421b6348405f9f955a4b5ea0178461612287612e56",
+    ".runtime_sandbox/m4_direction/regression.log": "703921ed889fee975987b28fa6b4f1c4b34a1e0ff13488b35b21e4a99d15dcf8",
+    "review/m4/probe/DirectionProbe.java": "9a60afcb029e037892b973b1dbef732d27778f6332b147ae58261a2a6f6b944e",
+    ".runtime_sandbox/m4_direction/play/server/plugins/DirectionProbe.jar": "1343adbfa6bd5b259b2fe9d0dd69a661af7ff1efc0f21c170028282292e685a6",
+    ".runtime_sandbox/m4_direction/gate-input/fixture.db": "3cf9dfb6813e93583376f8b82e4d6e60872c033180cf097f22e0d1e4c4c4da6c",
+    ".runtime_sandbox/m4_direction/play/after-first.db": "3cf9dfb6813e93583376f8b82e4d6e60872c033180cf097f22e0d1e4c4c4da6c",
+    ".runtime_sandbox/m4_direction/play/server/plugins/AshenRPG/ashen_realms.db": "3cf9dfb6813e93583376f8b82e4d6e60872c033180cf097f22e0d1e4c4c4da6c",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_direction/play/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    "review/m4/probe/ScrollFixture.java": "1ce6f0bdbe0bab6fdc9b1649be8c92ad880bb794388bae4a143f187e0375a884",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "631f0fdfeb46b13af49323d2db3ec1f60e5274b1283c2963a0e619f6dea66c85",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "e28ab2ec70fad8397b6b7837781d107b0ddbfb15ae1c00c170950b837b885f77",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryQuestTest.java": "cc0805aec469751e10b57a87330a192f9efa93817adae45ace67c6c6ee0e1283",
+    ".runtime_sandbox/m4_direction/play/paper.log": "1a93b979c4155c1ea3b456d64beb0c6d1fc7e9579ad626f484b94c7af9c88b47",
+    ".runtime_sandbox/m4_direction/play/restart.log": "8820991abe600cc38a5b70874c7c774a4e34920c1c8381b903ec7cce22960e8a"
+  }
+}

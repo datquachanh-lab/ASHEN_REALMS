@@ -1,0 +1,35 @@
+# Trao đổi trực tiếp
+
+## Xem giao dịch cũ hơn
+
+Trong bản phát triển, gõ `/trade history` rồi nhấn **Xem giao dịch cũ hơn**. Nút có thể xuất hiện cả khi trang hiện tại trống vì phần thưởng đi săn cũng tạo biên nhận. Mỗi lần đọc tối đa 64 dòng tiêu đề và một dòng để kiểm tra còn dữ liệu. Nếu đủ năm kết quả trước khi hết trang, lần tiếp theo bắt đầu ngay sau biên nhận thứ năm được hiển thị.
+
+Nút dùng `/trade history before <mã biên nhận>` và chỉ hoạt động với biên nhận đã giao của đúng tài khoản, đúng đời nhân vật. Mã biên nhận khác mã đề nghị. Khi chưa chắc giao dịch đã hoàn tất, hãy tra mã đề nghị trước khi tạo đề nghị mới.
+
+## Tra cứu khi mất kết nối
+
+Mã đề nghị hiển thị ngay trước nút xác nhận. Khi vào lại, dùng `/trade history` để xem tối đa 5 giao dịch trong 64 biên nhận đã giao gần nhất của tài khoản, lọc theo đời nhân vật hiện tại. Những hoạt động khác cũng chiếm chỗ trong cửa sổ này. Dùng `/trade history <mã đề nghị>` để tìm chính xác kể cả khi giao dịch đã ra ngoài cửa sổ.
+
+Mỗi bên chỉ thấy mã giao dịch, loại và số lượng mình đã đưa và nhận. Cần đủ hai biên nhận đã giao, khớp từng chủ, đời, mã, nội dung và checksum. Nếu bị thiếu bằng chứng hoặc không thấy giao dịch, giữ nguyên tài sản và báo quản trị viên kèm mã. Không gửi lại chỉ vì lịch sử trống. Tra cứu không xác nhận, hủy hay thực hiện lại đề nghị.
+
+[Kiểm thử](trade-history-offline.json) · [Đối chiếu dữ liệu cũ](trade-readback.json) · [Công cụ](../../tools/m4/trade_readback.py). JAR `c3cd7c6e940dbe3a71757cea7b48ca78fd7f31a23d802b726011a533c9d3364f`. Ngoại tuyến đạt 53/53 tập trung, 1.917/1.917 hồi quy. Đã thử giao dịch thiếu một biên nhận, đổi phiên, sai đời và mã cũ ngoài cửa sổ sau 66 lần chuyển.
+
+60 lượt đọc dịch vụ trên bản sao ba mốc từ QA cũ, mỗi mốc gồm hai lần mở DB × năm nhân vật × hai kiểu tra. Trước giao dịch không ai thấy kết quả. Sau khi đổi và sau restart, một bên đưa 2 đá T3 nhận 150 vàng, bên kia thấy chiều ngược lại. Ba hồ sơ khác không thấy giao dịch. Nội dung SQLite từng bản sao và SHA-256 ba nguồn giữ nguyên. Chưa kiểm chat hoặc thao tác đăng nhập thực trên JAR này.
+
+Hai người đã hoàn thành hướng dẫn và chọn lớp, nhìn thấy nhau trong phạm vi 8 khối, cùng thế giới và ngoài trận Guardian.
+
+1. Ví dụ `/trade An stone_t3 2 gold 150` đề nghị đưa An hai đá T3 và nhận về 150 vàng. Dùng mã `gold`, `mat_floor_01` đến `mat_floor_14` hoặc `stone_t1` đến `stone_t7`. Mỗi bên đưa một loại, từ 1 đến 999.999 đơn vị. Hai loại phải khác nhau.
+2. Đọc hai dòng “Bạn đưa” và “Bạn nhận”. Hai bên nhấn xác nhận trên cùng đề nghị trong 600 tick. `/trade cancel` hủy trước khi đủ xác nhận. Không khóa ví lúc xem trước.
+3. Máy chủ kiểm lại phiên, khoảng cách và quyền khi đủ xác nhận. Giao dịch trên luồng SQLite kiểm lại phiên, đời nhân vật, số dư và giới hạn. Sau khi chuyển sang xử lý, rời game không tương đương hủy giao dịch. Đối soát theo mã hiển thị nếu chưa rõ kết quả.
+
+Không nhận trang bị, ấn tầng, số dư kho bang hoặc vật phẩm trong túi. Hai lượt ghi ví và hai biên nhận cùng một giao dịch SQLite V4. Chỉ đồng bộ vàng sau commit. Bản ghi thiếu một phía hoặc lệch nội dung sẽ bị từ chối.
+
+## Phạm vi kiểm chứng
+
+[TradeManager](../../src/main/java/com/ashenrealms/rpg/character/TradeManager.java) · [PaperTrade](../../src/main/java/com/ashenrealms/rpg/listeners/PaperTrade.java) · [Bộ kiểm thử](../../src/test/java/com/ashenrealms/rpg/database/ValtheraTradeTest.java)
+
+Các ca ngoại tuyến bao gồm xác nhận thiếu hoặc trùng, hết hạn, hủy, đổi phiên, sai đời, thiếu số dư, trùng mã khác người nhận và lỗi ghi biên nhận thứ hai. Cần hai client thật để nghiệm thu chat, thao tác bấm và di chuyển trong lúc xác nhận.
+
+[Đối soát Paper](trade-paper.json) · [Công cụ đọc bằng chứng](../../tools/m4/audit_trade.py). Bản `m4_trade` đạt 702/702 tập trung, 1.756/1.756 hồi quy. Hai phiên localhost dùng 5 hồ sơ tổng hợp. Chặn khi chỉ một bên xác nhận. Đổi 2 đá T3 lấy 150 vàng và kiểm cache. Sau restart lặp yêu cầu cũ trả REPLAY. Đối chiếu 16 bảng, đá 10/0 thành 8/2 và vàng 0/150 thành 150/0. Hai biên nhận giữ nguyên. Đã bỏ trường báo cáo bang không liên quan khi xuất JSON. Chưa đo xác thực online.
+
+RELEASE HOLD.

@@ -1,0 +1,50 @@
+{
+  "scope": "Paper services only. Synthetic profiles. Explicit cold refresh and automatic warm verification. No player input.",
+  "inputs": 572,
+  "focused": 631,
+  "regression": 1730,
+  "prior_receipts": 2296,
+  "added": 2,
+  "votes": [
+    {
+      "cycle": {
+        "id": "sandbox-council",
+        "quorum": 2
+      },
+      "owner": "bcfca660-23be-4c9a-bf35-22d00af0f774",
+      "generation": 1,
+      "position": 1,
+      "choice": "DIVINE_ASCENSION"
+    },
+    {
+      "cycle": {
+        "id": "sandbox-council",
+        "quorum": 2
+      },
+      "owner": "995cda5b-526b-4d98-a486-d43edf17d000",
+      "generation": 1,
+      "position": 2,
+      "choice": "DIVINE_ASCENSION"
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[15:22:45 ERROR]: Failed to request yggdrasil public key",
+    "[15:22:54 INFO]: [DivineProbe] divine-verified warm=false base=140.0 effective=140.0 surge=false bridge=true votedTitle=true spectatorTitle=false",
+    "[15:22:54 INFO]: [DivineProbe] divine-finished",
+    "\u001b[31;1m[15:23:01 ERROR]: Failed to request yggdrasil public key",
+    "[15:23:09 INFO]: [DivineProbe] divine-verified warm=true base=140.0 effective=140.0 surge=false bridge=true votedTitle=true spectatorTitle=false",
+    "[15:23:09 INFO]: [DivineProbe] divine-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_divine2/play/server/plugins/AshenRPG/ashen_realms.db": "f57a43e7488062485958d56d8f6e2c1078e6153f9377f4542e6d84869aab60db",
+    ".runtime_sandbox/m4_divine2/target/AshenRPG.jar": "5a4a19d684f1b8aacd28b5e407c917047ba807954e894a96b6f168a9287cb054",
+    ".runtime_sandbox/m4_divine2/play/paper.log": "49fe21ed8a55e845b9b633f0bfb3ac48817db6ea53f8aecbbf10286ddbcae87d",
+    ".runtime_sandbox/m4_divine2/play/restart.log": "3174b6d1b57f213220265f66f0ba35bb1013e326e9f19f10378e78fb8acddade",
+    ".runtime_sandbox/m4_divine2/play/server/plugins/AshenRPG/config.yml": "09369368d026b9c2ee5869d94e788a918cb8f1b4c26d526ee74ececbd02dd91c",
+    ".runtime_sandbox/m4_divine2/play/server/plugins/DivineProbe.jar": "ade78bb61270104081b88e77e6aeb99fda6dac090fc47e619cbe2fc43fe93beb",
+    "review/m4/probe/DivineProbe.java": "65c50c53f759dc42561e88ee3c859bb85d4e1964571639b22c4cf5c89ca04f22",
+    ".runtime_sandbox/m4_divine2/focused.log": "8f243158baaa2985ceb2bfa11ec1f23326267d4926f10a861cad53aa684d4857",
+    ".runtime_sandbox/m4_divine2/regression.log": "da481d25647a6476bb945f192a1d31a56e91dddbd0dd3bb247b3a6bf2c527594"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "scope": "Actual Paper Husk counts, activityAt and inventory lore. Direct calls, synthetic viewers. No login or client.",
+  "focused": 259,
+  "regression": 1880,
+  "suites": 254,
+  "fields": 42,
+  "menuSamples": 336,
+  "slotsChecked": 2016,
+  "loreLengths": {
+    "16": 320,
+    "15": 16
+  },
+  "observations": [
+    [
+      "0",
+      "10",
+      "0",
+      "16",
+      "Vành sinh 18–44 khối · Xét mỗi 5 giây ở 20 TPS"
+    ],
+    [
+      "0",
+      "10",
+      "1",
+      "16",
+      "Vành sinh 18–44 khối · Xét mỗi 5 giây ở 20 TPS"
+    ],
+    [
+      "0",
+      "10",
+      "2",
+      "16",
+      "Vành sinh 18–44 khối · Xét mỗi 5 giây ở 20 TPS"
+    ],
+    [
+      "0",
+      "10",
+      "3",
+      "16",
+      "Vành sinh 18–44 khối · Xét mỗi 5 giây ở 20 TPS"
+    ],
+    [
+      "0",
+      "10",
+      "4",
+      "16",
+      "Vành sinh 18–44 khối · Xét mỗi 5 giây ở 20 TPS"
+    ],
+    [
+      "0",
+      "10",
+      "5",
+      "16",
+      "Vành sinh 18–44 khối · Xét mỗi 5 giây ở 20 TPS"
+    ],
+    [
+      "0",
+      "10",
+      "6",
+      "16",
+      "Đã chạm giới hạn quái gần bạn hoặc trong tầng"
+    ],
+    [
+      "0",
+      "10",
+      "0",
+      "16",
+      "Vành sinh 18–44 khối · Xét mỗi 5 giây ở 20 TPS"
+    ]
+  ],
+  "tables": 16,
+  "errors": [
+    "\u001b[31;1m[05:03:11 ERROR]: Failed to request yggdrasil public key"
+  ],
+  "sha256": {
+    ".runtime_sandbox/m4_bossbook/course/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_activity/target/AshenRPG.jar": "08e4e6fdc155474867ad80c03641d90e06a276da43370b3849ae24b28b97cdf6",
+    ".runtime_sandbox/m4_activity/package.log": "d8ec034e43420e0300531338e22d47b851ae26e5fc8b93699c2e3e02e5eed910",
+    "review/m4/probe/ActivityProbe.java": "0eec4296158fd1b83c20488d5d7e97ba4c46808928babe4a41de9d8e1ce32340",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/run_meadow.py": "d4a165c49da90379da3be835ab8dcb404e7c026577776e735bb795fc59824a30",
+    "tools/m4/audit_activity.py": "0bc12840048c844e4b9722fb1da3ffdc33df5221160347f0013b496617618889",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "9b4759c1f7dad052bf3a12f6b7feabd39e78bb968213c9b30b02e03486bd7aa4",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "105e5e30858c6b084b2cedc1e867dc31f07766cc73a878bf3b69b73439ed8b3c",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "d35665aca4821138e87f4fa304fa77d15d7c2413e8b897f9f1c4170700528d4d",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntActivityTest.java": "0f745f1ca262b2ba37ee6165a8ba02be1f46dc3846fcfc1c9a1ded53cb05730c",
+    ".runtime_sandbox/m4_activity/focused.log": "91156f0901300041afe7512cb61a831e5096fb03b47ee60a48b041b76558c693",
+    ".runtime_sandbox/m4_activity/regression.log": "1747944b0d9be616868b5f4340be990dd7235cb69c45e1a457883fe9ab8b5171",
+    ".runtime_sandbox/m4_bossbook/activity/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_bossbook/activity/paper.log": "821a33548a264f3a918e75ee5d7e5873a5e4a3bb777ce27e74fba58ebc3620c4",
+    ".runtime_sandbox/m4_bossbook/activity/server/plugins/ActivityProbe.jar": "7dac0dd25642c54ba2d17075a8de273293e12b5f0094631d88a5ce452e9110b3",
+    ".runtime_sandbox/m4_bossbook/activity/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_bossbook/activity/server/meadow.tsv": "ed4863a9bbc4e3ca51061278e1a2879739d694613316d4495ef80f21c7d3d027",
+    ".runtime_sandbox/m4_bossbook/activity/server/plugins/AshenRPG/config.yml": "9550bd02a9d1fde69a5197f8eb7be12c7c386dc1b97124e447d109bea6bdca52"
+  }
+}

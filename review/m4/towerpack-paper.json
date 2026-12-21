@@ -1,0 +1,80 @@
+{
+  "scope": "Paper localhost HTTP bytes vs generated BetterModel pack. Player callbacks synthetic. No Minecraft client.",
+  "parts": 6683,
+  "sha1": "f6051cf41d1f01c8f055444913352e9a67c2bcac",
+  "focused": 108,
+  "regression": 1849,
+  "suites": 247,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        "DECLINED",
+        "FAILED_DOWNLOAD",
+        "INVALID_URL",
+        "FAILED_RELOAD",
+        "DISCARDED"
+      ],
+      "errors": [
+        "\u001b[31;1m[01:39:07 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        "DECLINED",
+        "FAILED_DOWNLOAD",
+        "INVALID_URL",
+        "FAILED_RELOAD",
+        "DISCARDED"
+      ],
+      "errors": [
+        "\u001b[31;1m[01:39:33 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_guardlevel/target/AshenRPG.jar": "f81ef7d15143b57d24f4e23c42ac336196e744b34bf740dd50c38d667b4a88d4",
+    ".runtime_sandbox/m4_guardlevel/towerpack/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardlevel/towerpack/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardlevel/focused.log": "a52f5c496d05ceb5c1ffddd6ee0c9f7de75464512110eb1f4482a3c6c524b21a",
+    ".runtime_sandbox/m4_guardlevel/regression.log": "6d28849d8fe9f98c0760fed10713a077f5658b48d0cad0e9644df0a21c368499",
+    ".runtime_sandbox/m4_guardlevel/towerpack/server/plugins/TowerpackProbe.jar": "023e20422b93bb5515ec285413782ac8e2dbaeba829f0d6a93cb77e322a95d82",
+    ".runtime_sandbox/m4_guardlevel/towerpack/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/TowerpackProbe.java": "bb0f0a81c266f4b62589d75f0afc0c7b3ca6c6061c8abdf70bf2d9ea322a4b85",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_towerpack.py": "272a20d2f85e70213a5cd833c11794dab86e0ba3f52716cb1ff4bd640229c1cb",
+    ".runtime_sandbox/m4_guardlevel/towerpack/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "6acdae114a4502395fd62a8d4f4be8a847aec734e7b03af64c014b6f6b8e864f",
+    "tools/m4/visuals/ValtheraVisuals.java": "9e0a65e251b3f4d316d11d38f10cf404e0e9c07bae229cd8252fb2aa4a87c861",
+    "tools/m4/visuals/build.py": "0635a27bdd14da6056296941c61f2047948dfa7ed9bc8274830a4c11fd5c130e",
+    "tools/m4/visuals/plugin.yml": "9193e0b3e8f300c93da1bf2adcb7a8d16d249edd2bda5c41d19d4f6754a30bab",
+    ".runtime_sandbox/m4_guardlevel/towerpack/server/plugins/ValtheraVisuals.jar": "f27ad916d0f88e702679ef931dbdd923cababc94c4bed161bbab80209ec32042",
+    ".runtime_sandbox/m4_guardlevel/towerpack/server/plugins/BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    "tools/m4/visuals/TowerPack.java": "a112cde5de4ef1bc931d7a3c6313bed4a067c8c8ae8675de1889e5db27d2745c",
+    ".runtime_sandbox/m4_guardlevel/towerpack/server/plugins/BetterModel/build.zip": "80e3f8b337088b83ce2f917fc9f5a026016a616394a73bda321df5f3465640de",
+    ".runtime_sandbox/m4_guardlevel/tower-check/check.log": "b977a085f0544f5b6dddd8f7f84252d10b4886a7f2fd4624af5f1e22dd747a08",
+    "review/m4/probe/TowerPackCheck.java": "e60d0930941abf5b1d6b1cd979d8f219d5547c49d5865d9cf46b032772caf310",
+    ".runtime_sandbox/m4_guardlevel/towerpack/paper.log": "bfc28f429099de7d2579d192eb8a8d6518f4cde33b673dc8eb7d3a8d14b0cbd3",
+    ".runtime_sandbox/m4_guardlevel/towerpack/restart.log": "e8781496171bef05147453797c96a4490eb0d93548aba6fcfd878b10cb894710"
+  }
+}

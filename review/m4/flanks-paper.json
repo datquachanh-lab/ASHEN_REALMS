@@ -1,0 +1,343 @@
+{
+  "scope": "Paper V4 GuardianArena.spawn and summon invoked directly with real entities, no players",
+  "columns": [
+    "floor",
+    "guardian",
+    "reinforcement",
+    "guardian_radius",
+    "add_radius",
+    "min_guardian_gap",
+    "add_gap"
+  ],
+  "focused": 481,
+  "regression": 1808,
+  "suites": 233,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": ".runtime_sandbox/m4_dens/flanks/paper.log",
+      "sites": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "valthera_fallen_militia",
+          "2",
+          "1",
+          "1",
+          "7"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "sylvaris_amber_beetle",
+          "4",
+          "1",
+          "-1",
+          "7"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "khazdrumm_clockwork_scarab",
+          "4",
+          "1",
+          "-1",
+          "7"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "drakgor_bone_vulture",
+          "11",
+          "2",
+          "-9",
+          "5"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "noctharis_bell_acolyte",
+          "7",
+          "1",
+          "-4",
+          "7"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "draconis_ash_cobra",
+          "27",
+          "1",
+          "-24",
+          "7"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "aetherion_astral_stag",
+          "28",
+          "1",
+          "-25",
+          "7"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[20:07:45 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": ".runtime_sandbox/m4_flanks/flanks/paper.log",
+      "sites": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "valthera_fallen_militia",
+          "2",
+          "1",
+          "1",
+          "7"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "sylvaris_amber_beetle",
+          "4",
+          "1",
+          "0",
+          "9"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "khazdrumm_clockwork_scarab",
+          "4",
+          "1",
+          "0",
+          "9"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "drakgor_bone_vulture",
+          "11",
+          "2",
+          "0",
+          "23"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "noctharis_bell_acolyte",
+          "7",
+          "1",
+          "0",
+          "15"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "draconis_ash_cobra",
+          "27",
+          "1",
+          "0",
+          "55"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "aetherion_astral_stag",
+          "28",
+          "1",
+          "0",
+          "57"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[20:11:29 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": ".runtime_sandbox/m4_dens/flanks/restart.log",
+      "sites": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "valthera_fallen_militia",
+          "2",
+          "1",
+          "-1",
+          "9"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "sylvaris_amber_beetle",
+          "4",
+          "1",
+          "-3",
+          "9"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "khazdrumm_clockwork_scarab",
+          "4",
+          "1",
+          "-3",
+          "9"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "drakgor_bone_vulture",
+          "11",
+          "2",
+          "-10",
+          "8"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "noctharis_bell_acolyte",
+          "7",
+          "1",
+          "-6",
+          "9"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "draconis_ash_cobra",
+          "27",
+          "1",
+          "-26",
+          "9"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "aetherion_astral_stag",
+          "28",
+          "1",
+          "-27",
+          "9"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[20:08:06 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": ".runtime_sandbox/m4_flanks/flanks/restart.log",
+      "sites": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "valthera_fallen_militia",
+          "2",
+          "1",
+          "0",
+          "10"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "sylvaris_amber_beetle",
+          "4",
+          "1",
+          "0",
+          "12"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "khazdrumm_clockwork_scarab",
+          "4",
+          "1",
+          "0",
+          "12"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "drakgor_bone_vulture",
+          "11",
+          "2",
+          "0",
+          "23"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "noctharis_bell_acolyte",
+          "7",
+          "1",
+          "0",
+          "15"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "draconis_ash_cobra",
+          "27",
+          "1",
+          "0",
+          "55"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "aetherion_astral_stag",
+          "28",
+          "1",
+          "0",
+          "57"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[20:11:49 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_flanks/target/AshenRPG.jar": "11e16d8fad244cad467780e868d5fa7f01e618dc4596b837e5b3db2a9531f8a4",
+    ".runtime_sandbox/m4_flanks/focused.log": "893210cf8ea0f9c6153afd9f31e8aec252738fae73ab04d5df2bdd9668481448",
+    ".runtime_sandbox/m4_flanks/regression.log": "c667f9a12986066d924d918b93d7723dd9cbff600789a7216cec521d7fb4c62d",
+    "review/m4/probe/FlanksProbe.java": "5c58e39e0a5e2f5709a5b0a5f074c7dc15458a96932fe591280f1d15f7fd677f",
+    ".runtime_sandbox/m4_flanks/flanks/server/plugins/FlanksProbe.jar": "afa485080246a7b5f2fcd7231c96d23778f6cc2259431eb22edd54f9eeb6c78c",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_flanks/flanks/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_flanks/flanks/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_flanks/flanks/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "5f578a3802acedfbfd585550153a9a3c98098ca2f5385fd3cfd3f935cea09a38",
+    "src/test/java/com/ashenrealms/rpg/listeners/GuardianFlanksTest.java": "64b44dec66cffc235c4813b03d388f03c2b08ad01722e9c313196760aaa64cd3",
+    ".runtime_sandbox/m4_dens/flanks/server/plugins/AshenRPG.jar": "ee2695864041b974e8a4d1342d1cd67e506219423ce7322d8a97b2e614f4269e",
+    ".runtime_sandbox/m4_dens/flanks/server/plugins/FlanksProbe.jar": "8335e5c367f5329a81521332a8fd626c634544b8e978bfec7968ae1df1289232",
+    ".runtime_sandbox/m4_dens/flanks/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_dens/flanks/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_dens/flanks/paper.log": "2b169e09078644ebfd5298dde9e7d358ac995be259828928c3d20827974c51ba",
+    ".runtime_sandbox/m4_flanks/flanks/paper.log": "3be01b9f4cbf564db0b1a7d7e3dca14ce5598609d3b55cfe7ba1fa7a01555a63",
+    ".runtime_sandbox/m4_dens/flanks/restart.log": "216ce10634b7f0c4861a9013fd8057e121b5ea567de9ade541c39e5ad090e36f",
+    ".runtime_sandbox/m4_flanks/flanks/restart.log": "027ccda9bcecf55f7956f5857e43cb7e8bfb5d7d57ef68a4a572bee137038cfa"
+  }
+}

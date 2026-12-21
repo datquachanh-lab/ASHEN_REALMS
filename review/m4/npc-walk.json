@@ -1,0 +1,774 @@
+{
+  "scope": "V4 design coordinates only. No NPC entity, interaction or runtime check.",
+  "book_sha256": "cbbb16ace26c73662e6d422bd3f6633e16435975560fdfd44e7c65aff9548219",
+  "witnesses": 7,
+  "total": 24,
+  "worlds": {
+    "floor_01_valthera": [
+      {
+        "npc": "npc_world_01_waystone",
+        "goal": [
+          95,
+          66,
+          175
+        ],
+        "status": "WITNESS",
+        "steps": 0,
+        "rises": 0,
+        "finish": [
+          95,
+          66,
+          175
+        ],
+        "planned_column": [
+          "minecraft:gold_block",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "path_sha256": "df9305ccde6b5c6926ac67fc014c9ecda8eec03c162409f0b075d13bc4275320"
+      },
+      {
+        "npc": "npc_world_01_blacksmith",
+        "goal": [
+          115,
+          66,
+          172
+        ],
+        "status": "CHECK_ROAD",
+        "last": [
+          114,
+          66,
+          172
+        ],
+        "next": [
+          115,
+          172
+        ],
+        "column": [
+          "minecraft:deepslate_bricks",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:deepslate_bricks",
+          "minecraft:anvil",
+          "minecraft:air"
+        ],
+        "site": "NEARBY",
+        "candidate": [
+          114,
+          66,
+          171
+        ],
+        "alternative": {
+          "status": "WITNESS",
+          "steps": 23,
+          "rises": 1,
+          "finish": [
+            114,
+            66,
+            171
+          ]
+        }
+      },
+      {
+        "npc": "npc_world_01_quest",
+        "goal": [
+          78,
+          66,
+          172
+        ],
+        "status": "WITNESS",
+        "steps": 20,
+        "rises": 0,
+        "finish": [
+          78,
+          66,
+          172
+        ],
+        "planned_column": [
+          "minecraft:cobblestone",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "EXACT",
+        "candidate": [
+          78,
+          66,
+          172
+        ],
+        "path_sha256": "47f72868a456c94c3ee920a1c8b58309ea5b5b86d9dcafaf4149b7748db63366"
+      },
+      {
+        "npc": "npc_world_01_merchant",
+        "goal": [
+          110,
+          66,
+          195
+        ],
+        "status": "WITNESS",
+        "steps": 35,
+        "rises": 0,
+        "finish": [
+          110,
+          66,
+          195
+        ],
+        "planned_column": [
+          "minecraft:grass_block",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "EXACT",
+        "candidate": [
+          110,
+          66,
+          195
+        ],
+        "path_sha256": "c6f6743724513231568256c1b6cf2a83ca1c79d4a091f96262d37b3048699bd7"
+      },
+      {
+        "npc": "npc_world_01_vault",
+        "goal": [
+          80,
+          66,
+          195
+        ],
+        "status": "WITNESS",
+        "steps": 35,
+        "rises": 0,
+        "finish": [
+          80,
+          66,
+          195
+        ],
+        "planned_column": [
+          "minecraft:grass_block",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "EXACT",
+        "candidate": [
+          80,
+          66,
+          195
+        ],
+        "path_sha256": "f5250c58552bb89b76279d4896f3d846290ffcd8c503c225762fa162ff81e462"
+      },
+      {
+        "npc": "npc_world_01_gatekeeper",
+        "goal": [
+          95,
+          66,
+          220
+        ],
+        "status": "WITNESS",
+        "steps": 65,
+        "rises": 0,
+        "finish": [
+          95,
+          66,
+          220
+        ],
+        "planned_column": [
+          "minecraft:stone_bricks",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "EXACT",
+        "candidate": [
+          95,
+          66,
+          220
+        ],
+        "path_sha256": "86e151f7c8be9565d39de409335b7a09247b538d85e802ba220e9794f8116ea0"
+      }
+    ],
+    "floor_02_sylvaris": [
+      {
+        "npc": "npc_world_02_blacksmith",
+        "goal": [
+          32,
+          70,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          70,
+          0
+        ],
+        "next": [
+          32,
+          -18
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_02_quest",
+        "goal": [
+          -32,
+          70,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          70,
+          0
+        ],
+        "next": [
+          -32,
+          -18
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_02_gatekeeper",
+        "goal": [
+          0,
+          70,
+          92
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          70,
+          0
+        ],
+        "next": [
+          8,
+          60
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      }
+    ],
+    "floor_03_khaz_drumm": [
+      {
+        "npc": "npc_world_03_blacksmith",
+        "goal": [
+          32,
+          62,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          62,
+          0
+        ],
+        "next": [
+          32,
+          -18
+        ],
+        "column": [
+          "minecraft:dirt",
+          "minecraft:dirt",
+          "minecraft:dirt"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:dirt",
+          "minecraft:dirt",
+          "minecraft:dirt"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_03_quest",
+        "goal": [
+          -32,
+          62,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          62,
+          0
+        ],
+        "next": [
+          -32,
+          -18
+        ],
+        "column": [
+          "minecraft:dirt",
+          "minecraft:dirt",
+          "minecraft:dirt"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:dirt",
+          "minecraft:dirt",
+          "minecraft:dirt"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_03_gatekeeper",
+        "goal": [
+          0,
+          62,
+          92
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          62,
+          0
+        ],
+        "next": [
+          8,
+          60
+        ],
+        "column": [
+          "minecraft:dirt",
+          "minecraft:dirt",
+          "minecraft:dirt"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:dirt",
+          "minecraft:dirt",
+          "minecraft:dirt"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      }
+    ],
+    "floor_04_drakgor": [
+      {
+        "npc": "npc_world_04_blacksmith",
+        "goal": [
+          32,
+          66,
+          -18
+        ],
+        "status": "WITNESS",
+        "steps": 50,
+        "rises": 0,
+        "finish": [
+          32,
+          66,
+          -18
+        ],
+        "planned_column": [
+          "minecraft:grass_block",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "EXACT",
+        "candidate": [
+          32,
+          66,
+          -18
+        ],
+        "path_sha256": "b23d367e451e76a89c57019fea242fd189f4d73ecd7ed106323c29b0594bd2c6"
+      },
+      {
+        "npc": "npc_world_04_quest",
+        "goal": [
+          -32,
+          66,
+          -18
+        ],
+        "status": "WITNESS",
+        "steps": 50,
+        "rises": 0,
+        "finish": [
+          -32,
+          66,
+          -18
+        ],
+        "planned_column": [
+          "minecraft:grass_block",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "EXACT",
+        "candidate": [
+          -32,
+          66,
+          -18
+        ],
+        "path_sha256": "5ca92ebfd6080ae943a385930fe4aba6064185d9d6e2d6e2935b5708a0b08482"
+      },
+      {
+        "npc": "npc_world_04_gatekeeper",
+        "goal": [
+          0,
+          66,
+          92
+        ],
+        "status": "CHECK_ROAD",
+        "last": [
+          8,
+          66,
+          71
+        ],
+        "next": [
+          8,
+          92
+        ],
+        "column": [
+          "minecraft:grass_block",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:grass_block",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "EXACT",
+        "candidate": [
+          0,
+          66,
+          92
+        ]
+      }
+    ],
+    "floor_05_noctharis": [
+      {
+        "npc": "npc_world_05_blacksmith",
+        "goal": [
+          32,
+          70,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          70,
+          0
+        ],
+        "next": [
+          32,
+          -18
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_05_quest",
+        "goal": [
+          -32,
+          70,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          70,
+          0
+        ],
+        "next": [
+          -32,
+          -18
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_05_gatekeeper",
+        "goal": [
+          0,
+          70,
+          92
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          70,
+          0
+        ],
+        "next": [
+          8,
+          60
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      }
+    ],
+    "floor_06_draconis": [
+      {
+        "npc": "npc_world_06_blacksmith",
+        "goal": [
+          32,
+          80,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          80,
+          0
+        ],
+        "next": [
+          32,
+          -18
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_06_quest",
+        "goal": [
+          -32,
+          80,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          80,
+          0
+        ],
+        "next": [
+          -32,
+          -18
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_06_gatekeeper",
+        "goal": [
+          0,
+          80,
+          92
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          80,
+          0
+        ],
+        "next": [
+          8,
+          60
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      }
+    ],
+    "floor_07_aetherion": [
+      {
+        "npc": "npc_world_07_blacksmith",
+        "goal": [
+          32,
+          108,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          108,
+          0
+        ],
+        "next": [
+          32,
+          -18
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_07_quest",
+        "goal": [
+          -32,
+          108,
+          -18
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          108,
+          0
+        ],
+        "next": [
+          -32,
+          -18
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      },
+      {
+        "npc": "npc_world_07_gatekeeper",
+        "goal": [
+          0,
+          108,
+          92
+        ],
+        "status": "CHECK_START",
+        "last": [
+          0,
+          108,
+          0
+        ],
+        "next": [
+          8,
+          60
+        ],
+        "column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "unknown_chunks": 0,
+        "example": null,
+        "planned_column": [
+          "minecraft:air",
+          "minecraft:air",
+          "minecraft:air"
+        ],
+        "site": "CHECK_SITE",
+        "candidate": null
+      }
+    ]
+  }
+}

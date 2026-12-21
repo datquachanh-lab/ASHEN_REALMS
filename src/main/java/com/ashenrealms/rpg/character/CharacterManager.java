@@ -339,6 +339,19 @@ public final class CharacterManager {
         });
     }
 
+    public static boolean dawnwatchEligible(CharacterData row, long generation) {
+        return row != null && generation > 0 && row.generation() == generation && row.hasRace()
+                && row.getCurrentFloor() == 1 && row.hasPlayerClass() && row.isTutorialCompleted();
+    }
+
+    public CompletableFuture<Boolean> mayEnterDawnwatch(UUID id, long generation, long epoch) {
+        if (!sessions.isCurrent(id, epoch) || !dawnwatchEligible(cache.get(id), generation))
+            return CompletableFuture.completedFuture(false);
+        return databaseManager.forGeneration(id, generation, conn ->
+                dawnwatchEligible(repository.findByUuid(conn, id).orElse(null), generation)
+                && repository.hasValtheraAccess(conn, id) && sessions.isCurrent(id, epoch));
+    }
+
     public static boolean trainingEligible(CharacterData row, long generation) {
         return row != null && generation > 0 && row.generation() == generation && row.hasRace()
                 && row.getCurrentFloor() == 1 && !row.hasPlayerClass() && !row.isTutorialCompleted();
@@ -414,6 +427,49 @@ public final class CharacterManager {
     private static XpResult unchanged(Status status, CharacterData data, long epoch, Long deathId) {
         return XpResult.unchanged(status, data == null ? 0 : data.getLevel(), data == null ? 0 : data.getXp(),
                 epoch, deathId);
+    }
+
+    /** Staged on the generation-fenced DB worker. Publish only after the enclosing loot commit. */
+    public final class EncounterGain {
+        private final CharacterData row;
+        private final int previousLevel;
+        private final long xp;
+        private EncounterGain(CharacterData row,int previousLevel,long xp) {
+            this.row=row;
+            this.previousLevel=previousLevel;
+            this.xp=xp;
+        }
+        public long xp(){return xp;}
+        public void publish() {
+            UUID owner=row.getUuid();
+            long epoch;
+            synchronized (sessions) {
+                epoch=sessions.currentEpoch(owner);
+                var current=cache.get(owner);
+                if(epoch<=0 || current==null || current.generation()!=row.generation()
+                        || com.ashenrealms.rpg.database.GenerationFence.expected(owner)!=row.generation())return;
+                cache.put(owner,row);
+            }
+            if(previousLevel!=row.getLevel())notifyLevelChange(row,epoch);
+        }
+    }
+
+    public EncounterGain stageEncounter(Connection c,UUID owner,long generation,long xp,long gold) throws SQLException {
+        if(c.getAutoCommit() || generation<=0 || xp<0 || gold<0 ||
+                com.ashenrealms.rpg.database.GenerationFence.expected(owner)!=generation)
+            throw new SQLException("Unfenced encounter reward");
+        var row=repository.findByUuid(c,owner).orElseThrow(()->new SQLException("Missing recipient"));
+        if(row.generation()!=generation)throw new SQLException("Stale recipient");
+        var change=XpProgression.gain(row.getLevel(),row.getXp(),xp);
+        if(change.status()!=Status.COMMITTED && change.status()!=Status.NO_CHANGE || change.delta()<0)
+            throw new SQLException("Invalid encounter XP");
+        var next=row.copy();
+        next.setGold(Math.addExact(row.getGold(),gold));
+        next.setLevel(change.level());
+        next.setXp(change.xp());
+        next.setUpdatedAt(Instant.now().toEpochMilli());
+        if(!repository.update(c,next))throw new SQLException("Encounter reward update rejected");
+        return new EncounterGain(next,row.getLevel(),change.delta());
     }
 
     public long deathXpBalance(Connection conn, UUID owner, long generation) throws SQLException {
@@ -594,6 +650,15 @@ public final class CharacterManager {
         });
     }
 
+    void publishGuild(UUID id,long generation,String guild){
+        if(com.ashenrealms.rpg.database.GenerationFence.expected(id)!=generation)return;
+        cache.computeIfPresent(id,(ignored,old)->{
+            if(old.generation()!=generation)return old;
+            var updated=old.copy();
+            updated.setGuildId(guild);
+            return updated;
+        });
+    }
     public long generation(UUID uuid) { return databaseManager.generation(uuid); }
 
     public CompletableFuture<Boolean> adminResetCharacter(UUID uuid) {
@@ -612,8 +677,11 @@ public final class CharacterManager {
     private final Map<UUID,IssuedReview> reviews = new ConcurrentHashMap<>();
 
     public record ResetReview(UUID id, long generation, long gold, int instances, int unresolved,
-                              int offers, int legacy, String balances, String pity) {
-        public boolean blocked() { return instances!=0 || unresolved!=0 || offers!=0 || legacy!=0; }
+                              int offers, int legacy, String balances, String pity, boolean guildMember) {
+        public ResetReview(UUID id,long generation,long gold,int instances,int unresolved,int offers,int legacy,String balances,String pity){
+            this(id,generation,gold,instances,unresolved,offers,legacy,balances,pity,false);
+        }
+        public boolean blocked() { return guildMember || instances!=0 || unresolved!=0 || offers!=0 || legacy!=0; }
     }
 
     public CompletableFuture<ResetReview> reviewReset(UUID id) {
@@ -646,14 +714,14 @@ public final class CharacterManager {
                   (SELECT group_concat(hex(material_id)||'='||quantity,',') FROM material_balances
                      WHERE owner_uuid=p.uuid AND owner_generation_id=g.generation_id),
                   (SELECT group_concat(target_tier||'='||fail_count,',') FROM pity_state
-                     WHERE owner_uuid=p.uuid AND owner_generation_id=g.generation_id)
+                     WHERE owner_uuid=p.uuid AND owner_generation_id=g.generation_id), p.guild_id IS NOT NULL
                 FROM players p JOIN character_generations g ON p.uuid=g.uuid WHERE p.uuid=? AND g.generation_id=?
                 """)) {
             q.setString(1,id.toString());
             q.setLong(2,life);
             try (var r=q.executeQuery()) {
                 return r.next()?new ResetReview(id,life,r.getLong(1),r.getInt(2),r.getInt(3),r.getInt(4),
-                        r.getInt(5),r.getString(6),r.getString(7)):null;
+                        r.getInt(5),r.getString(6),r.getString(7),r.getBoolean(8)):null;
             }
         }
     }

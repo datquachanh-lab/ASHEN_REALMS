@@ -1,6 +1,11 @@
 package com.ashenrealms.rpg.combat;
 
 import java.util.*;
+import com.ashenrealms.rpg.world.valthera.Warbear;
+import com.ashenrealms.rpg.world.valthera.Executioner;
+import com.ashenrealms.rpg.world.valthera.Colossus;
+import com.ashenrealms.rpg.world.valthera.Warhound;
+import com.ashenrealms.rpg.world.valthera.FallenGuardian;
 import com.ashenrealms.rpg.combat.CombatTarget.NonPlayerTarget;
 
 /** Each spawn owns its pools, DR window and stagger deadlines. No player state is allocated. */
@@ -12,7 +17,12 @@ public final class NonPlayerCombatRegistry {
         final PoiseManager.State breaks=new PoiseManager.State();
         double hp,poise;
         boolean casting;
-        CombatClock.Deadline stunned,rooted;
+        CombatClock.Deadline stunned,rooted,ward;
+        Warbear bear;
+        Executioner executioner;
+        Colossus colossus;
+        Warhound hound;
+        FallenGuardian guardian;
         Pool(NonPlayerTarget target,double maxHp,double maxPoise,double armor,double resistance) {
             this.target=target; this.maxHp=hp=maxHp; this.maxPoise=poise=maxPoise;
             this.armor=armor; this.resistance=resistance;
@@ -61,13 +71,57 @@ public final class NonPlayerCombatRegistry {
         return p;
     }
     public boolean alive(NonPlayerTarget target) { Pool p=pool(target); return p!=null && p.hp>0; }
+    private Pool unboundBoss(NonPlayerTarget target) {
+        Pool p=pool(target);
+        if (p==null || p.hp<=0 || target.kind()!=TargetKind.BOSS || p.bear!=null || p.executioner!=null || p.colossus!=null || p.hound!=null || p.guardian!=null)
+            throw new IllegalStateException("Invalid boss binding");
+        return p;
+    }
+    public FallenGuardian bindGuardian(NonPlayerTarget target,int size) {
+        var p=unboundBoss(target);
+        if (p.maxPoise!=420) throw new IllegalStateException("Invalid Guardian Poise");
+        return p.guardian=new FallenGuardian(size);
+    }
+    public void breakAegis(NonPlayerTarget target) {
+        Pool p=pool(target);
+        if (p!=null && p.guardian!=null) p.guardian.breakGuard();
+    }
+    public boolean guarding(NonPlayerTarget target) {
+        var p=pool(target);
+        return p!=null && p.guardian!=null && p.guardian.guarding();
+    }
+    public Warbear bindWarbear(NonPlayerTarget target) {
+        return unboundBoss(target).bear=new Warbear(clock);
+    }
+    public Warhound bindWarhound(NonPlayerTarget target) {
+        return unboundBoss(target).hound=new Warhound(clock);
+    }
+    public Executioner bindExecutioner(NonPlayerTarget target) {
+        return unboundBoss(target).executioner=new Executioner();
+    }
+    public Colossus bindColossus(NonPlayerTarget target) {
+        Pool p=unboundBoss(target);
+        return p.colossus=new Colossus(p.maxHp);
+    }
+    public boolean coreOpen(NonPlayerTarget target) {
+        Pool p=pool(target);
+        return p!=null && p.hp>0 && p.colossus!=null && p.colossus.hot();
+    }
     public void casting(NonPlayerTarget target,boolean casting) {
         Pool p=pool(target); if (p!=null && p.hp>0) p.casting=casting;
     }
+    /** Valthera War-Banner refreshes one temporary defense bonus on this spawn. */
+    public void warBanner(NonPlayerTarget target) {
+        Pool p=pool(target);
+        if (p!=null && p.hp>0) p.ward=clock.deadlineAfter(6_000_000_000L);
+    }
     public Optional<Snapshot> snapshot(NonPlayerTarget target) {
         Pool p=pool(target); if (p==null) return Optional.empty();
-        return Optional.of(new Snapshot(p.hp,p.maxHp,p.poise,p.maxPoise,p.armor,p.resistance,p.hp>0,p.breaks.stagger!=null,
-                p.breaks.stagger!=null && p.breaks.bossBreak?.15:0,CcDrTracker.slow(p.cc,clock.monotonicNanos()),
-                p.stunned!=null && p.stunned.isActiveAt(clock.monotonicNanos()),p.rooted!=null && p.rooted.isActiveAt(clock.monotonicNanos())));
+        double armor=p.ward!=null && p.ward.isActiveAt(clock.monotonicNanos()) ? p.armor*1.15 : p.armor;
+        if (p.bear!=null) armor=Math.max(armor,p.armor*p.bear.armor());
+        if (p.hound!=null && p.hound.exposed()) armor=0;
+        return Optional.of(new Snapshot(p.hp,p.maxHp,p.poise,p.maxPoise,armor,p.resistance,p.hp>0,p.breaks.stagger!=null,
+                p.breaks.stagger!=null && p.breaks.bossBreak?(p.guardian==null?.15:.5):0,CcDrTracker.slow(p.cc,clock.monotonicNanos()),
+                (p.bear!=null && p.bear.stunned()) || (p.stunned!=null && p.stunned.isActiveAt(clock.monotonicNanos())),p.rooted!=null && p.rooted.isActiveAt(clock.monotonicNanos())));
     }
 }

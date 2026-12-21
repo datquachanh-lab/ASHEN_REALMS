@@ -1,0 +1,67 @@
+{
+  "scope": "Paper services, synthetic roster and boss damage. CombatHits with synthetic bond hook. No client.",
+  "focused": 294,
+  "regression": 1712,
+  "models": 161,
+  "rejected": 181286,
+  "prior_receipts": 2296,
+  "added": 3,
+  "results": [
+    {
+      "id": "bcfca660-23be-4c9a-bf35-22d00af0f774",
+      "role": "killer",
+      "encounter": "b6f72fb0-7979-45d5-9c65-d26b0720448a",
+      "gold": 4789,
+      "materials": {
+        "mat_floor_13": 24,
+        "mat_floor_14": 15,
+        "stone_t6": 9
+      }
+    },
+    {
+      "id": "995cda5b-526b-4d98-a486-d43edf17d000",
+      "role": "damage",
+      "encounter": "b6f72fb0-7979-45d5-9c65-d26b0720448a",
+      "gold": 5030,
+      "materials": {
+        "mat_floor_13": 30,
+        "mat_floor_14": 11,
+        "stone_t6": 8
+      }
+    },
+    {
+      "id": "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+      "role": "protector",
+      "encounter": "b6f72fb0-7979-45d5-9c65-d26b0720448a",
+      "gold": 4170,
+      "materials": {
+        "mat_floor_13": 28,
+        "mat_floor_14": 14,
+        "stone_t6": 12
+      }
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[08:32:28 ERROR]: Failed to request yggdrasil public key",
+    "\u001b[m\u001b[33;1m[08:32:28 WARN]: Missing data pack file/survey",
+    "[08:32:41 INFO]: [ProtectionProbe] protection-models=161 denied=181286",
+    "[08:32:41 INFO]: [ProtectionProbe] protection-intercept=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e ally=995cda5b-526b-4d98-a486-d43edf17d000 hp=15+5",
+    "[08:32:41 INFO]: [ProtectionProbe] protection-award=bcfca660-23be-4c9a-bf35-22d00af0f774 encounter=b6f72fb0-7979-45d5-9c65-d26b0720448a receipt=91761e0d-9df0-3f1a-88ec-2546a5bf21e3",
+    "[08:32:41 INFO]: [ProtectionProbe] protection-award=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e encounter=b6f72fb0-7979-45d5-9c65-d26b0720448a receipt=299417a0-67bc-3966-8354-bce449f35430",
+    "[08:32:41 INFO]: [ProtectionProbe] protection-award=995cda5b-526b-4d98-a486-d43edf17d000 encounter=b6f72fb0-7979-45d5-9c65-d26b0720448a receipt=4e6d70bd-7e57-3958-94ce-d58f47549ed9",
+    "[08:32:41 INFO]: [ProtectionProbe] protection-verified",
+    "[08:32:41 INFO]: [ProtectionProbe] protection-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_protect/play/server/plugins/AshenRPG/ashen_realms.db": "e540263e7cf76a9086e19de245085209c560c26ef28ef58b33fe011cb9c49eb7",
+    ".runtime_sandbox/m4_protect/target/AshenRPG.jar": "e2f76bd8d022dadcdc3d33d25b51e1542445847919345a1790922059468d45fd",
+    ".runtime_sandbox/m4_protect/play/paper.log": "95cea02a00fdada5c58aac34ed2757d1ddc1eaeaf48894d7cc081271d43bb246",
+    ".runtime_sandbox/m4_protect/play/server/plugins/AshenRPG/config.yml": "1617e84624bd21245fe4cd935e3998cf57792f8ad06eaf54b10d7166362f3361",
+    ".runtime_sandbox/m4_protect/play/server/plugins/ProtectionProbe.jar": "b3ee501a14944d01d79a68bbb606f825af27ef6d3026dbb16f5a30385219e746",
+    "review/m4/probe/ProtectionProbe.java": "75c2e494bb5ca5282040454cd384f46dafbd515bf8ed91537efbb305bf0df3d5",
+    ".runtime_sandbox/m4_protect/focused.log": "4bb8159c6eb436a3efd89e96a77ac28a98dc290c819df149b02de03ff346a5b7",
+    ".runtime_sandbox/m4_protect/regression.log": "34ed76b41c527f70cedd565a6345e4ffc0451df743588d3673c8af90632131a3",
+    "src/main/resources/config/mob_models.sha256": "ec13611d808c219e2ea4f26aa3fff3a57a1a4360658e4afdd511121da90730a3"
+  }
+}

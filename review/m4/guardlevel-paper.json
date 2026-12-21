@@ -1,0 +1,164 @@
+{
+  "scope": "Paper GuardianTrial with synthetic member levels 49 to 50 and actual key queries. No real XP, client, combat, HUD or award writes.",
+  "columns": [
+    "floor",
+    "boss",
+    "minimum",
+    "castLevel",
+    "winners"
+  ],
+  "focused": 108,
+  "regression": 1849,
+  "suites": 247,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "88",
+          "49",
+          "2"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "139",
+          "49",
+          "2"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "219",
+          "49",
+          "2"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "347",
+          "49",
+          "2"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "547",
+          "49",
+          "2"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "865",
+          "49",
+          "2"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "1366",
+          "49",
+          "2"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[01:22:44 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "1",
+          "valthera_fallen_guardian",
+          "88",
+          "50",
+          "2"
+        ],
+        [
+          "2",
+          "sylvaris_ancient_forest_warden",
+          "139",
+          "50",
+          "2"
+        ],
+        [
+          "3",
+          "khazdrumm_iron_colossus",
+          "219",
+          "50",
+          "2"
+        ],
+        [
+          "4",
+          "drakgor_primal_behemoth",
+          "347",
+          "50",
+          "2"
+        ],
+        [
+          "5",
+          "noctharis_veiled_prophet",
+          "547",
+          "50",
+          "2"
+        ],
+        [
+          "6",
+          "draconis_crimson_dragon_lord",
+          "865",
+          "50",
+          "2"
+        ],
+        [
+          "7",
+          "aetherion_celestial_sentinel",
+          "1366",
+          "50",
+          "2"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[01:23:05 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_guardlevel/target/AshenRPG.jar": "f81ef7d15143b57d24f4e23c42ac336196e744b34bf740dd50c38d667b4a88d4",
+    ".runtime_sandbox/m4_guardlevel/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardlevel/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guardlevel/focused.log": "a52f5c496d05ceb5c1ffddd6ee0c9f7de75464512110eb1f4482a3c6c524b21a",
+    ".runtime_sandbox/m4_guardlevel/regression.log": "6d28849d8fe9f98c0760fed10713a077f5658b48d0cad0e9644df0a21c368499",
+    ".runtime_sandbox/m4_guardlevel/play/server/plugins/GuardlevelProbe.jar": "662c20b1dd21050c53fcef1a69572137a7418b0b813d14d206b54b663785f926",
+    ".runtime_sandbox/m4_guardlevel/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/GuardlevelProbe.java": "b855ac57feba637f3e7a0137fa2663fa43779979d9d531fd0f5d0907c23e4f5a",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_guardlevel.py": "06698d82f33fb4d7dd307b14ca8a199d0b2aa534cd9aebb677b9aaf16b100f4f",
+    ".runtime_sandbox/m4_guardlevel/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "552bc2c789e90d040fc10f11faee53a56da639ee8d7a296a06760ed71ff6b20a",
+    ".runtime_sandbox/m4_guardlevel/play/paper.log": "f608d80ff1172a235d7bbd00a756eb6ca4b88b594f7f410f92f9b1204188d6b0",
+    ".runtime_sandbox/m4_guardlevel/play/restart.log": "7e7d851312befc48ce2324775146cc5d5ef61f83536aad73025d5d5e184ca521"
+  }
+}

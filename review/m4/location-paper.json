@@ -1,0 +1,133 @@
+{
+  "scope": "Paper world names, profile inventory, title glyphs, chat and directory with synthetic character. No client or travel.",
+  "columns": [
+    "world",
+    "compact"
+  ],
+  "focused": 38,
+  "regression": 1845,
+  "suites": 246,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "floor_01_valthera",
+          "1"
+        ],
+        [
+          "floor_02_sylvaris",
+          "2"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "3"
+        ],
+        [
+          "floor_04_drakgor",
+          "4"
+        ],
+        [
+          "floor_05_noctharis",
+          "5"
+        ],
+        [
+          "floor_06_draconis",
+          "6"
+        ],
+        [
+          "floor_07_aetherion",
+          "7"
+        ],
+        [
+          "world_nexus",
+          "Nexus"
+        ],
+        [
+          "world_eternal_nexus",
+          "E. Nexus"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[00:01:26 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "floor_01_valthera",
+          "1"
+        ],
+        [
+          "floor_02_sylvaris",
+          "2"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "3"
+        ],
+        [
+          "floor_04_drakgor",
+          "4"
+        ],
+        [
+          "floor_05_noctharis",
+          "5"
+        ],
+        [
+          "floor_06_draconis",
+          "6"
+        ],
+        [
+          "floor_07_aetherion",
+          "7"
+        ],
+        [
+          "world_nexus",
+          "Nexus"
+        ],
+        [
+          "world_eternal_nexus",
+          "E. Nexus"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[00:01:44 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_location2/target/AshenRPG.jar": "2cc30a34c691513829b29f427bf9c939358c78e848912855d799ea934ec32c9d",
+    ".runtime_sandbox/m4_location2/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_location2/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_location2/focused.log": "d58adc26fd2a693b5a74cad4b149856f170ced43db70543dc519adc20ecdf947",
+    ".runtime_sandbox/m4_location2/regression.log": "0442165677c292875ccc3d7015ce8ff6dcc3bdd702d0fc09f77520d3b7c5291c",
+    ".runtime_sandbox/m4_location2/play/server/plugins/LocationProbe.jar": "fdae2e6c9ff0c5d6e29efdd39e1a5aaee3667a04fe36ea74f1ceb81b2ad573f2",
+    ".runtime_sandbox/m4_location2/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/LocationProbe.java": "ede0446d59cd4d68453deafddff4d0121e7c18c025382cdcebcc8e2b5e318b37",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_location.py": "eea8738c137c4a91f5179b2583ab48209c57d0b3507dbb9285c4203d54128a8c",
+    ".runtime_sandbox/m4_location2/play/paper.log": "076332ad235f33322c5dd5744a607ee163f647d0198964350808d078a39da1a2",
+    ".runtime_sandbox/m4_location2/play/restart.log": "ab963a7591be700a49323a1787cc26ef29b69346bc06d3cef2a2309693a7890a"
+  }
+}

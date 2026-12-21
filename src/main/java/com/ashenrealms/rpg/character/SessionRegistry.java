@@ -12,6 +12,18 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class SessionRegistry {
     private static final AtomicLong sequence = new AtomicLong();
     private final Map<UUID, Long> active = new HashMap<>();
+    // Only outstanding management previews retain stamps. A single login invalidates them, even after quit.
+    static final class OfflineStamp { private OfflineStamp() {} }
+    private final Map<OfflineStamp,UUID> offline=new java.util.WeakHashMap<>();
+    synchronized OfflineStamp watchOffline(UUID id){
+        if(active.containsKey(id)||resetting.contains(id))return null;
+        var stamp=new OfflineStamp();
+        offline.put(stamp,id);
+        return stamp;
+    }
+    synchronized boolean stillOffline(UUID id,OfflineStamp stamp){
+        return !active.containsKey(id)&&!resetting.contains(id)&&id.equals(offline.get(stamp));
+    }
 
     private final java.util.Set<UUID> resetting = new java.util.HashSet<>();
 
@@ -25,6 +37,7 @@ public final class SessionRegistry {
         if (resetting.contains(uuid)) throw new IllegalStateException("Character reset in progress");
         Objects.requireNonNull(uuid);
         long epoch = sequence.updateAndGet(Math::incrementExact);
+        offline.values().removeIf(uuid::equals);
         active.put(uuid, epoch);
         return new SessionKey(uuid, epoch);
     }
@@ -44,5 +57,6 @@ public final class SessionRegistry {
 
     synchronized void clear() {
         active.clear();
+        offline.clear();
     }
 }

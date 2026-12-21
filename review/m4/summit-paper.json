@@ -1,0 +1,395 @@
+{
+  "stats": {
+    "tests": 1684,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 552,
+  "xml": 199,
+  "tests": [
+    "gateAndRewardAreAtomicEvenWithConcurrentVisits",
+    "desertDropsAndQuestRequireThreeVerifiedPassages",
+    "corruptSealListRollsBackRewardAndQuest",
+    "admissionDoesNotSurviveChangedSessionOrWrongEncounter",
+    "fiveKeysIndividualReceiptsAbsentMemberAndScaling",
+    "sevenSealsOnOneGenerationNeverCreateAnEighthFloor",
+    "forestJournalSeparateProofsAndT3AfterRestart",
+    "sylvarisSettlementNeedsProofAndSurvivesReplay",
+    "colossusVictoryStaysInKhazrundAndProjectsOnlyAfterLevel23",
+    "floorFlagsAloneCannotPassTheSylvarisGate",
+    "walletOverflowRollsBackGoldAndQuest",
+    "duplicateTalkAndGeneration",
+    "khazrundSettlementRequiresBothFloorsAndSurvivesReplay",
+    "miningJournalRequiresTierFourAndNativeKills",
+    "behemothTrialRequiresT5AndProjectsOnlyAfterLevel30",
+    "chainThroughRealUpgradeAndKeyRestart",
+    "admissionRefusesMissingProofWrongWorldDuplicateOrOutside",
+    "floorFlagsCannotReplaceProofs",
+    "noRetroactiveOrDuplicateKills",
+    "noFloorUnlockMeansNoGrant",
+    "staleSessionOrGenerationGetsNoGrant",
+    "dawnwatchRequiresTrainingClassAndCurrentSession",
+    "secondMaterialIgnoredRollsBackFirstAndGold",
+    "restrictsFloorAndStage",
+    "goldOverflowCannotCreatePartialGrant",
+    "staleEpochOrGenerationCannotSubmit",
+    "invalidFloorDataCannotPublish",
+    "entryOnlyReadsUnlockedProgressForTheAdmittedGeneration",
+    "missingOrMalformedUnlockNeverGrantsTravel",
+    "grantCommitsOnceAcrossTwoSubmissionsToggleAndRestart",
+    "questWriteFailureRollsBackBothMaterialsAndGold",
+    "adminAndDisabledTrainingNeverPayOrBackfill",
+    "activeGenerationAndOneCompletionAcrossRestart",
+    "dawnwatchRejectsStaleCacheAndMissingUnlock",
+    "timeoutAndRetirementRevokeTicketsEvenWithSameTimestamp",
+    "oldLifeCannotRetireNewSession",
+    "singleRequestNoDuplicateOrStaleCompletion",
+    "gateFollowsWaystoneAndStaysInsideCity",
+    "protectOtherSettings",
+    "absentFilePreservesDefault",
+    "duplicateKeysFailClosed",
+    "relocationChangesGameplayAndDialogueTogether",
+    "allSevenWorldsAndAllModelPairs",
+    "rejectRenamedFilesUnknownSpeciesAndSwappedGuardians(Path)",
+    "routesAreDirectionalAndNoArrivalTriggersASecondJump",
+    "activeTowerUsesOnlyCanonicalNamesUnlessExplicitlyConfigured",
+    "profileFollowsWorldWithoutChangingGameplayOrGrantingAccess",
+    "worldsAreIndependentAndEnterOnlyThroughTheirOwnArch",
+    "sunfangRequiresEveryPriorGateAndReservesAnExit",
+    "dawnwatchArrivalIsOutsideReturnTrigger"
+  ],
+  "source_manifest": "6e8f938dff977a08da00bed3572f8809efa18be64cddbbce5ade3ec40d6e17d7",
+  "jar": "2c90433b11a1b5d912bea82d0f8724a1152815a32f685488a25db3207dc9d6f5",
+  "groups": [
+    {
+      "floor": 5,
+      "zone": "Ngh\u0129a \u0111\u1ecba chu\u00f4ng",
+      "count": 240,
+      "elite": 10,
+      "models": [
+        "noctharis_bell_acolyte",
+        "noctharis_blood_mirror",
+        "noctharis_coffin_mimic",
+        "noctharis_crypt_ghoul",
+        "noctharis_gargoyle_imp"
+      ]
+    },
+    {
+      "floor": 5,
+      "zone": "M\u1ed9 th\u1ea5t",
+      "count": 240,
+      "elite": 10,
+      "models": [
+        "noctharis_chime_chandelier",
+        "noctharis_crawling_hand",
+        "noctharis_crypt_ghoul",
+        "noctharis_crypt_vampire",
+        "noctharis_gargoyle_imp"
+      ]
+    },
+    {
+      "floor": 5,
+      "zone": "Ph\u1ed1 s\u01b0\u01a1ng",
+      "count": 240,
+      "elite": 9,
+      "models": [
+        "noctharis_grave_bell_crawler",
+        "noctharis_grimoire_mimic",
+        "noctharis_hourglass_phantom",
+        "noctharis_iron_executioner",
+        "noctharis_lantern_wraith"
+      ]
+    },
+    {
+      "floor": 5,
+      "zone": "H\u1ebbm linh h\u1ed3n",
+      "count": 240,
+      "elite": 10,
+      "models": [
+        "noctharis_hourglass_phantom",
+        "noctharis_iron_maiden",
+        "noctharis_lantern_wraith",
+        "noctharis_soul_leech",
+        "noctharis_weeping_banshee"
+      ]
+    },
+    {
+      "floor": 5,
+      "zone": "Gi\u00e1o \u0111\u01b0\u1eddng",
+      "count": 240,
+      "elite": 18,
+      "models": [
+        "noctharis_bell_acolyte",
+        "noctharis_chime_chandelier",
+        "noctharis_grave_bell_crawler",
+        "noctharis_grimoire_mimic",
+        "noctharis_hearse_wraith"
+      ]
+    },
+    {
+      "floor": 5,
+      "zone": "Th\u00e1p t\u1eed th\u1ea7n",
+      "count": 240,
+      "elite": 12,
+      "models": [
+        "noctharis_coffin_mimic",
+        "noctharis_crawling_hand",
+        "noctharis_pendulum_wraith",
+        "noctharis_soul_leech",
+        "noctharis_weeping_banshee"
+      ]
+    },
+    {
+      "floor": 6,
+      "zone": "S\u01b0\u1eddn dung nham",
+      "count": 240,
+      "elite": 6,
+      "models": [
+        "draconis_ash_cobra",
+        "draconis_cinder_imp",
+        "draconis_elemental_archon",
+        "draconis_ember_drakeling",
+        "draconis_flame_jelly"
+      ]
+    },
+    {
+      "floor": 6,
+      "zone": "H\u1ed3 tro",
+      "count": 240,
+      "elite": 6,
+      "models": [
+        "draconis_basalt_tortoise",
+        "draconis_crystal_crab",
+        "draconis_ember_drakeling",
+        "draconis_flame_jelly",
+        "draconis_frost_drake"
+      ]
+    },
+    {
+      "floor": 6,
+      "zone": "V\u00e1ch b\u0103ng",
+      "count": 240,
+      "elite": 9,
+      "models": [
+        "draconis_frost_basilisk",
+        "draconis_obsidian_salamander",
+        "draconis_obsidian_warden",
+        "draconis_prism_moth",
+        "draconis_rune_obelisk"
+      ]
+    },
+    {
+      "floor": 6,
+      "zone": "Tr\u1ee5 s\u00e9t",
+      "count": 240,
+      "elite": 22,
+      "models": [
+        "draconis_prism_moth",
+        "draconis_rune_obelisk",
+        "draconis_scale_sentinel",
+        "draconis_storm_serpent",
+        "draconis_volt_wyrmling"
+      ]
+    },
+    {
+      "floor": 6,
+      "zone": "Thung l\u0169ng l\u1eeda",
+      "count": 240,
+      "elite": 16,
+      "models": [
+        "draconis_ash_cobra",
+        "draconis_basalt_tortoise",
+        "draconis_frost_basilisk",
+        "draconis_magma_behemoth",
+        "draconis_obsidian_salamander"
+      ]
+    },
+    {
+      "floor": 6,
+      "zone": "\u0110\u1ec9nh b\u00e3o",
+      "count": 240,
+      "elite": 12,
+      "models": [
+        "draconis_cinder_imp",
+        "draconis_crystal_crab",
+        "draconis_scale_sentinel",
+        "draconis_volcanic_wyvern",
+        "draconis_volt_wyrmling"
+      ]
+    },
+    {
+      "floor": 7,
+      "zone": "\u0110\u1ea3o sao",
+      "count": 240,
+      "elite": 6,
+      "models": [
+        "aetherion_astral_pegasus",
+        "aetherion_astral_stag",
+        "aetherion_celestial_owl",
+        "aetherion_fallen_acolyte",
+        "aetherion_ivory_sentinel"
+      ]
+    },
+    {
+      "floor": 7,
+      "zone": "V\u01b0\u1eddn thi\u00ean gi\u1edbi",
+      "count": 240,
+      "elite": 7,
+      "models": [
+        "aetherion_astrolabe_wisp",
+        "aetherion_eclipse_ophanim",
+        "aetherion_fallen_acolyte",
+        "aetherion_fallen_seraph",
+        "aetherion_ivory_sentinel"
+      ]
+    },
+    {
+      "floor": 7,
+      "zone": "\u0110\u00e0i quan s\u00e1t",
+      "count": 240,
+      "elite": 6,
+      "models": [
+        "aetherion_lunar_moth",
+        "aetherion_marble_lion",
+        "aetherion_nebula_manta",
+        "aetherion_prism_harp",
+        "aetherion_star_leviathan"
+      ]
+    },
+    {
+      "floor": 7,
+      "zone": "Th\u1ec1m tr\u0103ng",
+      "count": 240,
+      "elite": 9,
+      "models": [
+        "aetherion_nebula_manta",
+        "aetherion_prism_harp",
+        "aetherion_solar_phoenix",
+        "aetherion_starlight_cherub",
+        "aetherion_valkyrie_justicar"
+      ]
+    },
+    {
+      "floor": 7,
+      "zone": "V\u00e0nh ho\u00e0ng \u0111\u1ea1o",
+      "count": 240,
+      "elite": 7,
+      "models": [
+        "aetherion_astral_stag",
+        "aetherion_astrolabe_wisp",
+        "aetherion_lunar_moth",
+        "aetherion_marble_lion",
+        "aetherion_radiant_paladin"
+      ]
+    },
+    {
+      "floor": 7,
+      "zone": "C\u1ed5ng nh\u1eadt th\u1ef1c",
+      "count": 240,
+      "elite": 19,
+      "models": [
+        "aetherion_celestial_owl",
+        "aetherion_eclipse_ophanim",
+        "aetherion_solar_phoenix",
+        "aetherion_starlight_cherub",
+        "aetherion_zodiac_arbiter"
+      ]
+    }
+  ],
+  "observations": [
+    "[07:34:22 INFO]: [SummitProbe] summit-landing=world_nexus y=100 uuid=020287f9-149b-47d7-8a71-d22fb47145d7",
+    "[07:34:22 INFO]: [SummitProbe] summit-landing=floor_05_noctharis y=70 uuid=c71a5ff0-354d-4393-a643-62f14cae7d77",
+    "[07:34:22 INFO]: [SummitProbe] summit-npc=npc_world_05_blacksmith uuid=2e712073-b906-42e8-ba9d-6d0a6a8701b6 xyz=32,70,-18",
+    "[07:34:22 INFO]: [SummitProbe] summit-npc=npc_world_05_quest uuid=ac6a5542-b161-49e3-a220-4a54d9231074 xyz=-32,70,-18",
+    "[07:34:22 INFO]: [SummitProbe] summit-npc=npc_world_05_gatekeeper uuid=3fb4c24b-2b20-412a-8a56-0b20fd06f625 xyz=0,70,92",
+    "[07:34:46 INFO]: [SummitProbe] summit-landing=floor_06_draconis y=80 uuid=5a95aebf-06f6-4bcd-abd1-4a72d475f9cf",
+    "[07:34:46 INFO]: [SummitProbe] summit-npc=npc_world_06_blacksmith uuid=0ba83e9b-6f02-44dc-8865-242c379788ca xyz=32,80,-18",
+    "[07:34:46 INFO]: [SummitProbe] summit-npc=npc_world_06_quest uuid=775d8972-1074-4159-9440-bb1be002ac1a xyz=-32,80,-18",
+    "[07:34:46 INFO]: [SummitProbe] summit-npc=npc_world_06_gatekeeper uuid=68e2f458-9738-404b-bc00-b897a4ac3c06 xyz=0,80,92",
+    "[07:35:10 INFO]: [SummitProbe] summit-landing=floor_07_aetherion y=108 uuid=cd4d4c6f-8cce-4c84-87e4-39e97ffc76ce",
+    "[07:35:10 INFO]: [SummitProbe] summit-npc=npc_world_07_blacksmith uuid=d29ddab5-90da-4615-9cd2-aac1cfdb97df xyz=32,108,-18",
+    "[07:35:10 INFO]: [SummitProbe] summit-npc=npc_world_07_quest uuid=59105a8b-86db-4890-b1a9-420033b1d518 xyz=-32,108,-18",
+    "[07:35:10 INFO]: [SummitProbe] summit-npc=npc_world_07_gatekeeper uuid=eba11886-ce1b-4107-b8b4-2346f8d08af5 xyz=0,108,92",
+    "[07:35:34 INFO]: [SummitProbe] summit-proof=5 owner=a6325b1a-de32-43b1-a3d4-c88497cf84ea gen=1 reads=2 receipt=1d10d8ee-b9c9-350c-91aa-5c1ce1848fe3",
+    "[07:35:34 INFO]: [SummitProbe] summit-proof=6 owner=a6325b1a-de32-43b1-a3d4-c88497cf84ea gen=1 reads=2 receipt=32277b9d-35e7-3841-9241-bc5501d3e851",
+    "[07:35:34 INFO]: [SummitProbe] summit-proof=7 owner=a6325b1a-de32-43b1-a3d4-c88497cf84ea gen=1 reads=2 receipt=3d81aa19-d938-3dfb-9ac5-ebfce10baa92",
+    "[07:35:34 INFO]: [SummitProbe] summit-verified"
+  ],
+  "scope": "Paper flat worlds, synthetic viewer positions, temporary NPC supports, synthetic kills via settlement, no client or live teleport.",
+  "drops": [
+    {
+      "kill": {
+        "encounter": "a78e6776-078c-41a5-9624-a27693bfef18",
+        "owner": "a6325b1a-de32-43b1-a3d4-c88497cf84ea",
+        "generation": 1,
+        "mob": "aetherion_astral_sphinx",
+        "level": 50,
+        "playerLevel": 50
+      },
+      "materials": {
+        "stone_t6": 5,
+        "mat_floor_13": 10,
+        "mat_floor_14": 5
+      },
+      "xp": 0,
+      "gold": 1053
+    },
+    {
+      "kill": {
+        "encounter": "dd132457-1dfc-4a52-8904-b849cafacfa9",
+        "owner": "a6325b1a-de32-43b1-a3d4-c88497cf84ea",
+        "generation": 1,
+        "mob": "draconis_glacius_leviathan",
+        "level": 45,
+        "playerLevel": 50
+      },
+      "materials": {
+        "stone_t6": 5,
+        "mat_floor_12": 7
+      },
+      "xp": 0,
+      "gold": 613
+    },
+    {
+      "kill": {
+        "encounter": "8b1c92c6-e29d-4e4f-baa2-845abd7ab719",
+        "owner": "a6325b1a-de32-43b1-a3d4-c88497cf84ea",
+        "generation": 1,
+        "mob": "noctharis_belfry_leviathan",
+        "level": 37,
+        "playerLevel": 50
+      },
+      "materials": {},
+      "xp": 0,
+      "gold": 25
+    }
+  ],
+  "receipts": [
+    "1d10d8ee-b9c9-350c-91aa-5c1ce1848fe3",
+    "32277b9d-35e7-3841-9241-bc5501d3e851",
+    "3d81aa19-d938-3dfb-9ac5-ebfce10baa92"
+  ],
+  "prior_rejected_fixture": {
+    "reason": "level 50 with nonzero XP",
+    "hashes": {
+      ".runtime_sandbox\\m4_summit\\play\\paper.log": "956af4d0170741484867e7dab7e235cd1dbceb9b03fa9bde42086a9927a58918",
+      ".runtime_sandbox\\m4_summit\\gate-input\\fixture.db": "4dc9c71042af8aa5f1b9e379edf855dffdb4c90eaea3ab2eb76d2a24e83701e6"
+    }
+  },
+  "hashes": {
+    ".runtime_sandbox\\m4_summit2\\play\\server\\plugins\\AshenRPG.jar": "2c90433b11a1b5d912bea82d0f8724a1152815a32f685488a25db3207dc9d6f5",
+    ".runtime_sandbox\\m4_summit2\\play\\paper.log": "2b4031cf433f56170a16af087acf5aa49353a77e7fc0d28a5d88daef8a1132ff",
+    "review\\m4\\probe\\SummitProbe.java": "1732f941797c388fb99dd25da2dfc27d57626698c0723a5ba788093eba0d06ba",
+    ".runtime_sandbox\\m4_summit2\\play\\server\\plugins\\SummitProbe.jar": "d372158b5a0c3d22889af112fb1ee49bfbda79420568cbdb3ea3a945317e2255",
+    ".runtime_sandbox\\m4_summit2\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_summit2\\focused.log": "bffdc5a16600eee176e7dec90f052e5ddfa1e3dc52b81790bbb4ac6ce3429315",
+    ".runtime_sandbox\\m4_summit2\\regression.log": "7b043550d6eb1eacf4e25e007dc1b9d014a03690aeaffe86c34186dfe7cd6a1d",
+    "review\\m4\\probe\\SummitFixture.java": "007056ada30c8dabb48653472d99f278f27566f06a8618c685147a91aced299a",
+    ".runtime_sandbox\\m4_summit2\\fixture.log": "1a5606f68ec4abd621315baf9f50f51b5804264c6db0bf39261052abf0490051",
+    ".runtime_sandbox\\m4_summit2\\play\\server\\plugins\\ValtheraVisuals.jar": "20c65b9d01d26d4f78ac2b94dbfabe6940846a807bd565965149b7a04f9c2e1c",
+    ".runtime_sandbox\\m4_summit2\\play\\server\\plugins\\AshenRPG\\config.yml": "3ef73671d698000c6ac392b2b25151a13469e0c26c35889ced82eb764acede5f",
+    ".runtime_sandbox\\m4_summit2\\gate-input\\fixture.db": "2483e50a5f41496079cf074e129aff67ec7c7896908cfdb32e0e2142d947ee16",
+    ".runtime_sandbox\\m4_summit2\\play\\server\\plugins\\AshenRPG\\ashen_realms.db": "0d5d2a1352e9878da2c23634cc2817cda7d2f15af8cfc92a4323e174c0449089"
+  }
+}

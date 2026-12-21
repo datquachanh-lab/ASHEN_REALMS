@@ -1,0 +1,29 @@
+{
+  "scope": "Offline classpath on copies. No client, no live command dispatch.",
+  "probe": "fb6507b00437bd81df105c4617d31d4c4e1f032f45ea96ff54f022817781c47c",
+  "tests": {
+    "focused-reports": 69,
+    "target/surefire-reports": 1926
+  },
+  "classes": {
+    "AuctionManager.class": "b5ab185f592971612caf2e0443230b185625abb8e32e34e90c3f0cf88d96dc1b",
+    "PaperAuction.class": "8836e9ebd43f9c78e1fd0ba1fda9733443c368e51555798c929591f658c51235"
+  },
+  "checks": [
+    {
+      "snapshot": "4470e6fe38227116fbbffae1b89fe302948a8466b2562306769d59a7554ea338",
+      "reads": 210,
+      "log": "e52e16864b46ca751b670cdc74b429a5e687f90be1ba965c95f6dfbafdfc2958"
+    },
+    {
+      "snapshot": "02700332295377db0cadd981a7a7b0e12e12bc2f829062c9cc8b2d12d1c656c9",
+      "reads": 210,
+      "log": "e52e16864b46ca751b670cdc74b429a5e687f90be1ba965c95f6dfbafdfc2958"
+    },
+    {
+      "snapshot": "e83cfdd33713b0311a5eab111016d248bea0e25a2ee5afb5ed1e3180bb47643f",
+      "reads": 210,
+      "log": "e52e16864b46ca751b670cdc74b429a5e687f90be1ba965c95f6dfbafdfc2958"
+    }
+  ]
+}

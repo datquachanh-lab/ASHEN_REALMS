@@ -1,0 +1,54 @@
+{
+  "scope": "No clients. Paper map load, safeLanding, gate settings, model policy and synthetic profile admission only.",
+  "results": [
+    "\u001b[31;1m[07:51:55 ERROR]: Failed to request yggdrasil public key",
+    "\u001b[m\u001b[33;1m[07:51:55 WARN]: Missing data pack file/survey",
+    "[07:52:03 INFO]: [AshenRPG] Tower map ready floor_01_valthera e0b67eb8-fc3c-4aa7-94eb-e26a8e3cd880",
+    "[07:52:03 INFO]: [AshenRPG] Tower map ready floor_02_sylvaris ab9d9485-6c92-4770-83c0-3608ee2f2453",
+    "[07:52:03 INFO]: [AshenRPG] Tower map ready floor_03_khaz_drumm 396f6e3a-b1fc-48f0-8da9-e0f01a5b1913",
+    "[07:52:03 INFO]: [AshenRPG] Tower map ready floor_04_drakgor 3a94ce3f-9f04-43ae-ab78-5bfe0dad6615",
+    "[07:52:03 INFO]: [AshenRPG] Tower map ready floor_05_noctharis a61b21fa-4f61-4d8e-9cdb-fa9b25e1eb57",
+    "[07:52:03 INFO]: [AshenRPG] Tower map ready floor_06_draconis a0cef6b1-aadf-447c-9a40-0202d87e4b73",
+    "[07:52:03 INFO]: [AshenRPG] Tower map ready floor_07_aetherion 15305b62-6cb8-4499-a14e-2828989f8592",
+    "[07:52:03 INFO]: [AshenRPG] Tower map ready world_eternal_nexus 293ddea8-a0f9-4abd-99bc-31c30ed92329",
+    "[07:52:06 INFO]: [EternalProbe] eternal-landing=world_eternal_nexus uuid=293ddea8-a0f9-4abd-99bc-31c30ed92329 void=false gold=true obstructed=false",
+    "[07:52:06 INFO]: [EternalProbe] eternal-landing=world_nexus uuid=020287f9-149b-47d7-8a71-d22fb47145d7 void=false gold=true obstructed=false",
+    "[07:52:06 INFO]: [EternalProbe] eternal-verified owner=a6325b1a-de32-43b1-a3d4-c88497cf84ea gen=1 level=50 staleEpoch=false staleGen=false reads=2 forbiddenModels=161",
+    "[07:52:06 INFO]: [EternalProbe] eternal-finished"
+  ],
+  "excluded": [
+    "players.updated_at"
+  ],
+  "changed_tables": [],
+  "unchanged": {
+    "schema_migrations": 4,
+    "players": 2,
+    "player_floors": 2,
+    "item_instances": 1,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 329,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 2,
+    "material_balances": 20,
+    "pity_state": 6,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "focused": 262,
+  "regression": 1690,
+  "hashes": {
+    ".runtime_sandbox/m4_summit2/gate-input/fixture.db": "2483e50a5f41496079cf074e129aff67ec7c7896908cfdb32e0e2142d947ee16",
+    ".runtime_sandbox/m4_eternal/play/server/plugins/AshenRPG/ashen_realms.db": "042e5701378d96f18177c71db4f9d121857d01c3d306f7c32256dd2c2b83323d",
+    ".runtime_sandbox/m4_eternal/target/AshenRPG.jar": "626054189fb08cc6c31c79f2be141970fe4532c1e84ca293600bc52c9323bed2",
+    ".runtime_sandbox/m4_eternal/play/paper.log": "cb44ffff2164b179c2ac0e028243742d05331bf858cc01560fe10ee826ff3ba7",
+    ".runtime_sandbox/m4_eternal/play/server/plugins/AshenRPG/config.yml": "fcfa9febcc8cfa0cb80c689a370034de99f0ce60082a6e9bc6af9f21611d379a",
+    ".runtime_sandbox/m4_eternal/play/server/plugins/EternalProbe.jar": "3d71b089fe79f3311b69eac8ec6a23cac5b3b1dbbd677a66b3b4d8333bd0ca1d",
+    "review/m4/probe/EternalProbe.java": "4ab96633735cc9b8d060e51ddeec49fbb0d665866d7cd00001768a5513a88d83",
+    ".runtime_sandbox/m4_eternal/focused.log": "0a5dfd51a9fff60a4cea14651bceca61ea0048836a8a80fce43558145426b4b6",
+    ".runtime_sandbox/m4_eternal/regression.log": "ff83caad769836799244e4d6baf14081e8f60a4943e7c6691ce2580654c9b299"
+  }
+}

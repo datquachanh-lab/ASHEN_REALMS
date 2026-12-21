@@ -1,0 +1,120 @@
+{
+  "scope": "Paper tick decisions and separate Guardian key checks, synthetic seats. No client, queue events or combat.",
+  "inputs": 634,
+  "focused": 316,
+  "regression": 1831,
+  "suites": 243,
+  "tables_preserved": 16,
+  "scale": {
+    "1": [
+      1,
+      1
+    ],
+    "2": [
+      1.65,
+      1.15
+    ],
+    "3": [
+      2.3,
+      1.3
+    ],
+    "4": [
+      2.95,
+      1.45
+    ],
+    "5": [
+      3.6,
+      1.6
+    ]
+  },
+  "hp": {
+    "1": [
+      5320,
+      8778,
+      12236,
+      15694,
+      19152
+    ],
+    "2": [
+      8398,
+      13857,
+      19315,
+      24774,
+      30233
+    ],
+    "3": [
+      13262,
+      21882,
+      30503,
+      39123,
+      47743
+    ],
+    "4": [
+      20976,
+      34610,
+      48245,
+      61879,
+      75514
+    ],
+    "5": [
+      33136,
+      54674,
+      76213,
+      97751,
+      119290
+    ],
+    "6": [
+      52402,
+      86463,
+      120525,
+      154586,
+      188647
+    ],
+    "7": [
+      82764,
+      136561,
+      190357,
+      244154,
+      297950
+    ]
+  },
+  "runs": [
+    [
+      "\u001b[31;1m[23:09:17 ERROR]: Failed to request yggdrasil public key",
+      "[23:09:27 INFO]: [SignupProbe] signup-start 59",
+      "[23:09:32 INFO]: [SignupProbe] signup-clock 159 REMIND REMIND WAIT",
+      "[23:09:37 INFO]: [SignupProbe] signup-clock 258 WAIT WAIT WAIT",
+      "[23:09:37 INFO]: [SignupProbe] signup-clock 259 VERIFY INCOMPLETE VERIFY",
+      "[23:09:37 INFO]: [SignupProbe] signup-verified warm=false cases=35"
+    ],
+    [
+      "\u001b[31;1m[23:09:46 ERROR]: Failed to request yggdrasil public key",
+      "[23:09:56 INFO]: [SignupProbe] signup-start 59",
+      "[23:10:01 INFO]: [SignupProbe] signup-clock 159 REMIND REMIND WAIT",
+      "[23:10:06 INFO]: [SignupProbe] signup-clock 258 WAIT WAIT WAIT",
+      "[23:10:06 INFO]: [SignupProbe] signup-clock 259 VERIFY INCOMPLETE VERIFY",
+      "[23:10:06 INFO]: [SignupProbe] signup-verified warm=true cases=35"
+    ]
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_signup/target/AshenRPG.jar": "fe28930124e0cff4c6ff82f5bca2e852b7687fe69cf800ffa026637ab41451c0",
+    ".runtime_sandbox/m4_signup/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_signup/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "tools/m4/audit_signup.py": "d085e4088f78232d172ef0d320d89b3a41f3dcb941fe137c3f0b6c91848c7e80",
+    "tools/m4/run_surge.py": "5462045af216f00423fa02bd22831408294a578944e94bc6ed7a3b5f89da459f",
+    ".runtime_sandbox/m4_signup/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "58f5a7e5af0ee85b0f07221b507e83d1ce9d905995f38e4af6c60fafa33a2d46",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianSignup.java": "46a5d78fe74b2e4c55e62207bdd78cfa3c5ed3cff06de4fb4bd4b650a97ae398",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperParty.java": "8faee20f477f4ca801e0587b1213d4bfae18d1a14ebdc91825e11c1fe9f35f27",
+    ".runtime_sandbox/m4_signup/focused.log": "820d8291f92a358a10032dab5f45f701c3817a17d3ba6bbdf33e6cd8acb933f9",
+    ".runtime_sandbox/m4_signup/regression.log": "33311b32e8bd45a0ba115f4fee8ff8bfd1277b1c39533be1220358599d394a52",
+    ".runtime_sandbox/m4_signup/play/paper.log": "5373edb55693673b54e8701bd0959b1685f686a3d0fbd049161c8ad5acbade94",
+    ".runtime_sandbox/m4_signup/play/restart.log": "278cad24a72945bcd53adf1b7ba3ac131f4b6ed30c70fd25197b4085f08fe53c",
+    ".runtime_sandbox/m4_signup/play/server/plugins/SignupProbe.jar": "bf4838ef3255d9650b73263d36c91784159291268a36446c435577e41c34812d",
+    ".runtime_sandbox/m4_signup/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/SignupProbe.java": "e7f7b0612b87edd15baf286760e4b1fa80c35a3365d2f45b0ab75e11353ce016",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_signup/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc"
+  }
+}

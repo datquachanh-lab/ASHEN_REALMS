@@ -1,0 +1,462 @@
+{
+  "revision": "8e9c0727119b4cce42716903985d58aa2031283b",
+  "path": "asset_workspace/m4_mobs/world_01_valthera/scripts/upgrade_world_01_boss_mechanics.py",
+  "design": {
+    "world": "world_01_valthera",
+    "dynamic_boss_scaling_blueprint": {
+      "players_1": {
+        "hp_mult": 1.0,
+        "dmg_mult": 1.0,
+        "extra_aoe": false,
+        "summon_adds": false
+      },
+      "players_2": {
+        "hp_mult": 1.65,
+        "dmg_mult": 1.15,
+        "extra_aoe": false,
+        "summon_adds": false
+      },
+      "players_3": {
+        "hp_mult": 2.3,
+        "dmg_mult": 1.3,
+        "extra_aoe": true,
+        "summon_adds": true
+      },
+      "players_4": {
+        "hp_mult": 2.95,
+        "dmg_mult": 1.45,
+        "extra_aoe": true,
+        "summon_adds": true
+      },
+      "players_5": {
+        "hp_mult": 3.6,
+        "dmg_mult": 1.6,
+        "extra_aoe": true,
+        "summon_adds": true
+      }
+    },
+    "minibosses": [
+      {
+        "num": 19,
+        "mob_id": "valthera_wardstone_colossus",
+        "name": "Mossbound Wardstone Colossus",
+        "archetype": "Siege Ruin Construct",
+        "poise": 260,
+        "walk_speed": 0.16,
+        "run_speed": 0.25,
+        "signature_mechanic": {
+          "name": "Furnace Core Overheat & Cathedral Bell Resonance",
+          "rules": [
+            "Mặc định lớp đá phế tích giảm 15% sát thương vật lý; nhưng sau khi tung 'furnace_brazier_crash', song sắt lò lửa giữa ngực mở hé 2.2s (Overheat).",
+            "Đánh vào lõi ngực lúc Overheat gây 1.75x sát thương và gấp đôi sát thương Poise (dễ kích hoạt Stagger 1.5s).",
+            "Tại mốc 50% HP, Boss rung Chuông Thánh Đường sau lưng ('wardstone_aegis_resonance'): nếu không phá vỡ 120 Poise trong 0.95s tụ lực, Boss nhận khiên Đá Cổ Ngữ (12% Max HP) trong 10s."
+          ]
+        },
+        "skills": [
+          {
+            "clip": "obelisk_ruin_sweep",
+            "name": "Obelisk Ruin Sweep",
+            "windup_ms": 460,
+            "active_ms": 220,
+            "recovery_ms": 420,
+            "cd_s": 7.5,
+            "dmg_mult": 1.95,
+            "shape": "Arc 5.5m / 180°",
+            "status": "Heavy Knockback",
+            "counterplay": "Lăn i-frame vào sát chân trụ ngược chiều quét"
+          },
+          {
+            "clip": "cathedral_bell_quake",
+            "name": "Cathedral Bell-Quake",
+            "windup_ms": 550,
+            "active_ms": 360,
+            "recovery_ms": 460,
+            "cd_s": 12.0,
+            "dmg_mult": 2.35,
+            "shape": "2 Vòng đồng tâm (3.5m trong -> 7.0m ngoài)",
+            "status": "Stun 1.0s vòng trong",
+            "counterplay": "Né sóng vòng trong ở 0.55s rồi bước vào trong khi sóng ngoài lan ra"
+          },
+          {
+            "clip": "furnace_brazier_crash",
+            "name": "Furnace Brazier Crash",
+            "windup_ms": 580,
+            "active_ms": 260,
+            "recovery_ms": 620,
+            "cd_s": 14.0,
+            "dmg_mult": 2.6,
+            "shape": "Khe nứt thẳng 8.5m × 2.5m",
+            "status": "Burn (4s) + Mở yếu điểm Overheat 2.2s",
+            "counterplay": "Né ngang khe nứt -> dồn sát thương vào lõi lò lửa đang mở"
+          },
+          {
+            "clip": "wardstone_aegis_resonance",
+            "name": "Wardstone Aegis Resonance",
+            "windup_ms": 950,
+            "active_ms": 300,
+            "recovery_ms": 450,
+            "cd_s": 24.0,
+            "dmg_mult": 1.4,
+            "shape": "Vòng chấn 6.0m + Khiên 12% Max HP",
+            "status": "Shield + Knockback",
+            "counterplay": "Ngắt bằng Shield Bash / Heavy Strike phá Poise trước 0.95s"
+          }
+        ]
+      },
+      {
+        "num": 20,
+        "mob_id": "valthera_crimson_executioner",
+        "name": "Dreadlord Varek (Executioner)",
+        "archetype": "Relentless Armored Warlord",
+        "poise": 220,
+        "walk_speed": 0.21,
+        "run_speed": 0.34,
+        "signature_mechanic": {
+          "name": "Executioner's Mark & Bloodied War-Standards",
+          "rules": [
+            "Mỗi đòn trúng của Varek cộng 1 tầng 'Executioner's Mark' (tối đa 3 tầng, tồn tại 8s). Ở 3 tầng, đòn 'guillotine_verdict' gây +35% sát thương hành quyết.",
+            "Tại mốc 55% HP, Varek hô 'dreadlord_banner_decree' tạo vùng Bloodied Ground bán kính 7m tăng +20% tốc đánh & ATK trong 12s.",
+            "Kéo Varek ra khỏi vùng cờ hoặc ngắt chiêu hô lệnh sẽ tước buff và mở 1.2s phản công."
+          ]
+        },
+        "skills": [
+          {
+            "clip": "guillotine_verdict",
+            "name": "Guillotine Verdict",
+            "windup_ms": 480,
+            "active_ms": 200,
+            "recovery_ms": 440,
+            "cd_s": 8.0,
+            "dmg_mult": 2.25,
+            "shape": "Đường bổ thẳng 5.0m × 2.0m",
+            "status": "Execute (+35% khi đủ 3 Mark)",
+            "counterplay": "Lăn ngang ở đỉnh giơ rìu; không bao giờ lăn lùi"
+          },
+          {
+            "clip": "crimson_tempest",
+            "name": "Crimson Tempest",
+            "windup_ms": 360,
+            "active_ms": 760,
+            "recovery_ms": 440,
+            "cd_s": 11.5,
+            "dmg_mult": 2.45,
+            "shape": "Xoay 360° bán kính 4.5m (3 hit)",
+            "status": "Bleed II + 1 Mark/hit",
+            "counterplay": "Dash ra ngoài 4.5m -> phản công vào nhịp dừng 0.44s"
+          },
+          {
+            "clip": "shield_hook_drag",
+            "name": "Shield-Hook & Cleave",
+            "windup_ms": 280,
+            "active_ms": 380,
+            "recovery_ms": 460,
+            "cd_s": 9.0,
+            "dmg_mult": 1.9,
+            "shape": "Đập khiên 3.0m -> Chém nối 3.8m",
+            "status": "Stagger 0.5s + Bleed",
+            "counterplay": "Cẩn thận đòn 2 nhịp: né cú đập khiên rồi né tiếp nhát bổ ngang"
+          },
+          {
+            "clip": "dreadlord_banner_decree",
+            "name": "Dreadlord Banner Decree",
+            "windup_ms": 420,
+            "active_ms": 500,
+            "recovery_ms": 480,
+            "cd_s": 22.0,
+            "dmg_mult": 1.65,
+            "shape": "Vòng 7.0m Bloodied Ground (12s)",
+            "status": "Self +20% ATK/Speed + Slow địch",
+            "counterplay": "Ngắt bằng CC hoặc kéo Boss rời khỏi vùng cờ"
+          }
+        ]
+      },
+      {
+        "num": 21,
+        "mob_id": "valthera_armored_warbear",
+        "name": "Ironclad War-Bear",
+        "archetype": "Armored Siege Beast",
+        "poise": 250,
+        "walk_speed": 0.2,
+        "run_speed": 0.35,
+        "signature_mechanic": {
+          "name": "3-Layer Siege Barding & Wall-Crash Stagger",
+          "rules": [
+            "Khởi đầu trận với 3 lớp Giáp Công Thành (giảm 25% sát thương vật lý; không giảm sát thương phép).",
+            "Khi gấu dùng 'siege_barding_trample', nếu người chơi dụ gấu húc vào tường/cột đá hoặc chặn bằng kỹ năng Counter, gấu tự kích hoạt 'barding_shatter_stagger' (choáng 1.65s) và rớt vĩnh viễn 1 lớp giáp.",
+            "Khi bung hết 3 lớp giáp, gấu tăng +15% tốc chạy nhưng nhận đủ 100% sát thương vật lý + 1.25x sát thương chí mạng."
+          ]
+        },
+        "skills": [
+          {
+            "clip": "ironclad_earth_maul",
+            "name": "Ironclad Earth-Maul",
+            "windup_ms": 460,
+            "active_ms": 220,
+            "recovery_ms": 540,
+            "cd_s": 7.5,
+            "dmg_mult": 2.15,
+            "shape": "Nón 4.5m / 130°",
+            "status": "Armor Break (-20% DEF, 5s)",
+            "counterplay": "Lăn qua chân sau khi gấu chồm thẳng đứng"
+          },
+          {
+            "clip": "siege_barding_trample",
+            "name": "Siege Barding Trample",
+            "windup_ms": 420,
+            "active_ms": 380,
+            "recovery_ms": 540,
+            "cd_s": 10.5,
+            "dmg_mult": 2.35,
+            "shape": "Đường húc 9.5m × 2.8m",
+            "status": "Knockup + Stun 0.8s",
+            "counterplay": "Đứng trước vật cản rồi né vuông góc để gấu húc tường tự choáng"
+          },
+          {
+            "clip": "fortress_war_roar",
+            "name": "Fortress War-Roar",
+            "windup_ms": 380,
+            "active_ms": 540,
+            "recovery_ms": 440,
+            "cd_s": 16.0,
+            "dmg_mult": 1.6,
+            "shape": "Vòng 6.5m",
+            "status": "Self +20% DEF (6s) + Đẩy lùi",
+            "counterplay": "Chuyển sang sát thương phép hoặc giữ khoảng cách chờ hết 6s"
+          },
+          {
+            "clip": "barding_shatter_stagger",
+            "name": "Barding Shatter (Mechanic State)",
+            "windup_ms": 0,
+            "active_ms": 1650,
+            "recovery_ms": 0,
+            "cd_s": 0.0,
+            "dmg_mult": 0.0,
+            "shape": "Self Vulnerability Window",
+            "status": "-1 Lớp Giáp Barding + 1.5x DMG nhận vào",
+            "counterplay": "Dồn toàn bộ burst skill & Ultimate trong 1.65s gấu ngã choáng"
+          }
+        ]
+      },
+      {
+        "num": 22,
+        "mob_id": "valthera_gilded_warhound",
+        "name": "Blighted Maw Alpha",
+        "archetype": "Hyper-Agile Apex Hunter",
+        "poise": 190,
+        "walk_speed": 0.26,
+        "run_speed": 0.43,
+        "signature_mechanic": {
+          "name": "Predator's Scent & Chain-Tether Hunt",
+          "rules": [
+            "Mục tiêu dính Bleed từ Alpha sẽ bị đánh dấu 'Marked Prey' trong 6s — Alpha tự động ưu tiên đổi mục tiêu sang người bị đánh dấu và tăng +15% tốc độ lao.",
+            "Alpha có chuỗi né ngang 'predator_stalk_dash' để vòng ra sau lưng người chơi đánh tầm xa/healer.",
+            "Nếu người chơi thanh tẩy Bleed hoặc né chuẩn (i-frame) cú 'gilded_jaw_rend', Alpha mất dấu Prey và lộ bụng không giáp trong 1.2s."
+          ]
+        },
+        "skills": [
+          {
+            "clip": "gilded_jaw_rend",
+            "name": "Gilded Jaw-Rend",
+            "windup_ms": 300,
+            "active_ms": 260,
+            "recovery_ms": 380,
+            "cd_s": 6.5,
+            "dmg_mult": 2.0,
+            "shape": "Nhảy vồ 7.5m",
+            "status": "Deep Bleed (5s) + Marked Prey",
+            "counterplay": "Canh né 0.30s ngay lúc cất nhảy -> phản công khi chạm đất"
+          },
+          {
+            "clip": "tail_halberd_drift",
+            "name": "Tail-Halberd Drift Slash",
+            "windup_ms": 320,
+            "active_ms": 280,
+            "recovery_ms": 420,
+            "cd_s": 9.0,
+            "dmg_mult": 2.15,
+            "shape": "Lướt 4m + Quét đuôi 360° (3.8m)",
+            "status": "Slow II (3s) + Bleed",
+            "counterplay": "Không áp sát sớm ngay sau khi Alpha lướt ngang — chờ hết vòng đuôi"
+          },
+          {
+            "clip": "chain_snap_frenzy",
+            "name": "Chain-Snap Alpha Frenzy",
+            "windup_ms": 360,
+            "active_ms": 500,
+            "recovery_ms": 400,
+            "cd_s": 16.0,
+            "dmg_mult": 1.5,
+            "shape": "Vòng 7.0m",
+            "status": "Self +25% Speed/ATK (7s)",
+            "counterplay": "Ngắt tiếng hú bằng CC/Stun để triệt tiêu trạng thái cuồng nộ"
+          },
+          {
+            "clip": "predator_stalk_dash",
+            "name": "Predator Flank-Dash",
+            "windup_ms": 240,
+            "active_ms": 320,
+            "recovery_ms": 360,
+            "cd_s": 8.0,
+            "dmg_mult": 1.25,
+            "shape": "Lướt vòng cung 5.5m ra sau lưng",
+            "status": "Tái định vị + Nối ngay Jaw-Rend",
+            "counterplay": "Xoay camera theo hướng lướt và giữ sẵn 25 STA cho cú vồ nối tiếp"
+          }
+        ]
+      }
+    ],
+    "world_guardian": {
+      "num": 23,
+      "mob_id": "valthera_fallen_guardian",
+      "name": "The Fallen Guardian",
+      "title": "World Guardian — Boss Cuối Tầng 1 (Valthera)",
+      "scale_blocks": "4.4–5.1 blocks (169 sculpted elements)",
+      "poise": 420,
+      "walk_speed": 0.2,
+      "run_speed": 0.33,
+      "enrage_seconds": 480,
+      "entry_requirement": "Challenge Key Tầng 1 (Solo hoặc Party 1–5 người)",
+      "victory_reward": "Floor Seal Tầng 1 + Tiến trình Thánh Tích Solar Heart + Loot cá nhân",
+      "core_mechanics": [
+        {
+          "name": "1. Aegis Guard Stance (Thế Thủ Đại Khiên — Phase 1 & 2)",
+          "detail": "Mỗi 18s, Boss giơ Đại Khiên Aegis of Valthera trong 2.5s (giảm 60% sát thương từ phía trước). Nếu người chơi đánh thường liên tiếp 2 lần vào mặt khiên, Boss phản công tức thì bằng 'p1_aegis_counter_thrust' (2.10× xuyên giáp). Cách phá: đánh vòng sau lưng hoặc dùng kỹ năng phá giáp/Stun."
+        },
+        {
+          "name": "2. Solar Heart Resonance (Cộng Hưởng Trái Tim Mặt Trời — Phase 2 & 3)",
+          "detail": "Từ 65% HP trở xuống, lõi Solar Heart giữa ngực bừng sáng. Sau mỗi kỹ năng lớn, trên sàn đấu trường xuất hiện Solar Seals (1 ấn khi Solo, 2–3 ấn khi Party 3–5 người) phát nổ sau 2.8s. Phá hoặc né sạch Solar Seals giúp Boss không tích tầng Solar Charge (tối đa 3 tầng = +30% sát thương Ultimate)."
+        },
+        {
+          "name": "3. Sovereign Poise Break & Riposte Window (Vỡ Thế 420 Poise)",
+          "detail": "Phá đủ 420 Poise kích hoạt 'stagger' trong 2.0s: Boss quỳ gối hạ đại khiên, nhận 1.50× sát thương và reset toàn bộ tầng Solar Charge."
+        },
+        {
+          "name": "4. Dynamic Boss Scaling (1–5 Người Chơi)",
+          "detail": "Áp dụng đúng công thức Blueprint: 1 người (1.00× HP / 1.00× DMG) → 3 người (2.30× HP / 1.30× DMG + mở thêm Solar Seals & triệu hồi 2 Fallen Valthera Militia ở Phase 2) → 5 người (3.60× HP / 1.60× DMG)."
+        }
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "hp_range": "100% – 65%",
+          "title": "The Oathbound Knight (Hiệp Sĩ Giữ Lời Thề)",
+          "behavior": "Di chuyển đĩnh đạc, xen kẽ kiếm-khiên có nhịp rõ ràng, dùng Aegis Guard để trừng phạt spam đánh thường.",
+          "skills": [
+            {
+              "clip": "p1_solaris_combo",
+              "name": "Solaris Oathbreaker Combo",
+              "windup_ms": 320,
+              "active_ms": 720,
+              "recovery_ms": 520,
+              "cd_s": 7.0,
+              "dmg_mult": 2.35,
+              "shape": "2 Nhịp: Chém ngang 5.5m -> Bổ dọc 6.0m",
+              "status": "Armor Sundering (-20% DEF, 6s)",
+              "counterplay": "Né nhịp 1 ngang, né nhịp 2 vào phía tay kiếm -> mở 1.0s phản công"
+            },
+            {
+              "clip": "p1_aegis_fortress_slam",
+              "name": "Aegis Fortress Slam",
+              "windup_ms": 420,
+              "active_ms": 240,
+              "recovery_ms": 520,
+              "cd_s": 9.5,
+              "dmg_mult": 2.2,
+              "shape": "Nón 5.5m + Sóng chấn địa 6.5m",
+              "status": "Stun 1.0s + Knockback",
+              "counterplay": "Không đỡ trực diện; lăn i-frame vượt qua tay khiên"
+            },
+            {
+              "clip": "p1_aegis_counter_thrust",
+              "name": "Aegis Counter-Thrust (Phản đòn)",
+              "windup_ms": 360,
+              "active_ms": 200,
+              "recovery_ms": 460,
+              "cd_s": 6.0,
+              "dmg_mult": 2.1,
+              "shape": "Đâm thẳng xuyên giáp 6.5m × 1.8m",
+              "status": "Heavy Bleed + Phá Block",
+              "counterplay": "Ngừng spam đánh khi khiên giơ lên; né ngang nếu lỡ kích hoạt"
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "hp_range": "65% – 30%",
+          "title": "Solar Heart Awakened (Thức Tỉnh Trái Tim Mặt Trời)",
+          "behavior": "Kích hoạt chuyển pha ở 65% HP, mở khóa chiêu diện rộng & Solar Seals trên sàn; Party 3–5 người triệu hồi 2 Fallen Militia hỗ trợ.",
+          "skills": [
+            {
+              "clip": "p2_solar_heart_awakening",
+              "name": "Solar Heart Awakening (Chuyển Phase 2)",
+              "windup_ms": 840,
+              "active_ms": 440,
+              "recovery_ms": 470,
+              "cd_s": 999.0,
+              "dmg_mult": 2.5,
+              "shape": "Sóng đấu trường 9.5m",
+              "status": "Knockback + Boss bật Solar Aura",
+              "counterplay": "Quỳ tụ lực 0.84s rất rõ -> chạy/Dash ra ngoài vòng 9.5m"
+            },
+            {
+              "clip": "p2_sovereign_sun_cyclone",
+              "name": "Sovereign Sun-Cyclone",
+              "windup_ms": 420,
+              "active_ms": 880,
+              "recovery_ms": 460,
+              "cd_s": 13.0,
+              "dmg_mult": 2.75,
+              "shape": "Xoay 360° bán kính 5.5m (3 hit)",
+              "status": "Burn + Bleed",
+              "counterplay": "Rút ra ngoài 5.5m trong 0.88s xoay -> dồn sát thương vào nhịp dừng"
+            },
+            {
+              "clip": "p2_radiant_pillars",
+              "name": "Radiant Pillar Consecration",
+              "windup_ms": 480,
+              "active_ms": 480,
+              "recovery_ms": 420,
+              "cd_s": 14.0,
+              "dmg_mult": 2.3,
+              "shape": "Cắm kiếm tạo 3–5 cột sáng Solar Seals (r=2.5m)",
+              "status": "Burn + Tích Solar Charge nếu trúng",
+              "counterplay": "Di chuyển khỏi vòng sáng trên mặt đất trong 1.2s trước khi cột nổ"
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "hp_range": "< 30%",
+          "title": "Twilight of Valthera (Hoàng Hôn Valthera)",
+          "behavior": "Hào quang 9 tia chuyển sắc đỏ-vàng, giảm 20% cooldown toàn bộ chiêu, bỏ Aegis Guard để dồn toàn lực liên hoàn & tung tuyệt chiêu.",
+          "skills": [
+            {
+              "clip": "p3_eclipse_breaker_combo",
+              "name": "Eclipse Breaker 3-Hit Combo",
+              "windup_ms": 280,
+              "active_ms": 900,
+              "recovery_ms": 570,
+              "cd_s": 11.0,
+              "dmg_mult": 2.95,
+              "shape": "Chém trái -> Quét ngược -> Nhảy bổ 6.5m",
+              "status": "Poise Crush + Burn",
+              "counterplay": "Né đúng nhịp 3 lần (tốn STA chuẩn Soulslike) -> thưởng 1.2s phản công"
+            },
+            {
+              "clip": "p3_judgment_of_valthera",
+              "name": "Judgment of Valthera (Tuyệt Chiêu Boss Cuối)",
+              "windup_ms": 920,
+              "active_ms": 400,
+              "recovery_ms": 730,
+              "cd_s": 20.0,
+              "dmg_mult": 3.5,
+              "shape": "Đường kiếm xé đất 11.5m × 3.5m + 3 khe sáng chữ thập",
+              "status": "Heavy Burn + Poise Shatter",
+              "counterplay": "Nạp đại kiếm giơ cao 0.92s: né vuông góc 2 nhịp tránh khe chữ thập -> cửa sổ phản công lớn 1.5s"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

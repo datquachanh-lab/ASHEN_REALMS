@@ -9,11 +9,53 @@ r4-local:
   enabled: false
   port: 25644
 
+# Sandbox only, world_nexus primary. List Paper uid.dat UUIDs in order from floor 1.
+# Use only independent, trusted copies. Empty leaves world loading to the server.
+tower-map-uuids: []
+eternal-nexus-uuid: ""
+eternal-council:
+  enabled: false
+  # Only for a verified Shattered Rebirth cycle. One extra stone chance on a miss.
+  ashen-surge: false
+  # Requires progression.passive-recovery and verified Eternal Seal votes.
+  eternal-seal: false
+  divine-ascension: false
+  endless-tower: false
+  reputation: false
+  cycle: "sandbox-01"
+  quorum: 5
+
 progression:
+  # Sandbox opt-in. Share field XP only for recent damage, interception or effective assistance.
+  active-party-hunt: false
+  # Sandbox opt-in. Require 1% of scaled Guardian HP in damage or eligible support.
+  guardian-minimum-contribution: false
+  # M6. Publish display snapshots. Render native header/footer only without TAB.
+  player-directory: false
+  heritage-quests: false
   # Theo MASTER_BLUEPRINT.md: Người chơi chọn Class sau khi hoàn thành hướng dẫn tại Tầng 1.
   require-tutorial-for-class: true
   # Optional Valthera practice on floor_01_valthera. Disabled until gameplay approval.
   valthera-training: false
+  # Isolated World 01 testing only. Requires the Valthera map on floor_01_valthera.
+  valthera-encounters: false
+  # Sandbox only. Existing Dawnwatch gold marker, completed training and selected class.
+  nexus-dawnwatch-gate: false
+  # Sandbox only. Open Nexus arch 2 after Vance confirms the Guardian proof and seal.
+  nexus-sylvaris-gate: false
+  # Sandbox only. Requires both portal routes and world_02 proof on each life.
+  sylvaris-hunts: false
+  khazrund-hunts: false
+  nexus-sunfang-gate: false
+  drakgor-hunts: false
+  nexus-noctharis-gate: false
+  noctharis-hunts: false
+  nexus-draconis-gate: false
+  draconis-hunts: false
+  nexus-aetherion-gate: false
+  aetherion-hunts: false
+  eternal-nexus-gate: false
+  nexus-ironhearth-gate: false
   # Sandbox only. Requires both loaded worlds and combat.yml valthera-training-spawn.
   nexus-training-gate: false
   # Sandbox proposal only. Completing both Valthera actions grants 150 gold and 4/2 materials once per generation.

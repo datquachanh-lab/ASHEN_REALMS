@@ -1,3 +1,117 @@
+## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
+
+Townwalk42 · [So chặng Vô Tận trong tổ đội](review/m4/PARTY.md#so-chặng-vô-tận-trước-khi-qua-cổng). Lệnh `/ashen party endless` và `/ashen party list`. Đạt 325/325 tập trung, 1.982/1.982 hồi quy. Kiểm 21 cặp trên bản sao mùa cũ, chưa thử lệnh bằng người chơi thật.
+
+Townwalk41 · [Dẫn đường Vô Tận](review/m4/COUNCIL.md#tìm-ô-tháp-vô-tận) cho người mở hàng chờ bằng `/ashen hunt endless`. Đã chặn ô giữa chọn nhầm trận thường khi Vô Tận tắt. 321/321 tập trung, 1.978/1.978 hồi quy. Hai lượt Paper đo 70 quyết định chọn chế độ trên bảy tầng, chưa kiểm client.
+
+Townwalk40 · [Lịch sử giao dịch qua hai lượt Paper](review/m4/ECONOMY_CONTINUITY.md#nút-lịch-sử-qua-hai-lượt-paper). 24 mục, 7 trang, 8 nút qua Adventure JSON và 42 biên nhận giữ nguyên sau restart. 319/319 tập trung, 1.976/1.976 hồi quy. Phiên mô phỏng, chưa kiểm client.
+
+Townwalk39 · [Tra cứu qua nhiều trang](review/m4/ECONOMY_CONTINUITY.md#lịch-sử-cá-nhân-qua-nhiều-trang) cho trao đổi, chợ và kho bang. Đạt 317/317 tập trung, 1.974/1.974 hồi quy. Chín bản lưu Paper cũ cho kết quả khớp khi đọc ngoại tuyến. Chưa kiểm nút lật trang trên client.
+
+| Mốc | Đã có | Phần còn mở |
+|---|---|---|
+| M1–M2 | Nền tảng, chỉ số và chiến đấu. Owner đã đóng M2 với ngoại lệ [ADM-03](review/m2-close/README.md). | Chưa quan sát callback cũ tự chạy ở ADM-03. |
+| M3 và UX | Vũ khí, giáp, Lò Rèn, kỹ năng và giao diện đã có mẫu thử. | Nghiệm thu ngoại hình nhiều người xem, các ngoại lệ về giao dịch và phục hồi. |
+| M4 | [42 bãi, 23 mẫu quái và boss riêng mỗi tầng](review/m4/README.md). | Đánh theo đội và kiểm nhịp nhận thưởng trên client thật. |
+| M5 | [Chín world, 16 chiều qua cổng](review/m5/summit05/README.md), [105 điểm đến từ thành](review/m5/summit05/journey.html). | Hành trình thật qua cổng, nhiệm vụ và kết cục. |
+| M6 | Party, bang hội, phe phái, [trao đổi](review/m4/TRADE.md) và [đấu giá](review/m4/AUCTION.md). | Kiểm nhiều người chơi và đối soát khi vận hành. |
+
+Townwalk38 bổ sung nút xem lịch sử cũ sau 66 giao dịch khác. [Kết quả offline](review/m4/history-pages-offline.json) đạt 314/314 tập trung và 1.971/1.971 hồi quy. Lượt 37 dừng ở biên dịch vì thiếu khai báo ngoại lệ trong bài kiểm mới. Lượt 38 đã sửa khai báo, chưa kiểm nút qua client. Xác thực công khai, tải 100 người và triển khai thật chưa được duyệt.
+
+## Các mốc kiểm chứng trước đó
+
+> [Báo sẵn sàng Guardian thường](review/m4/PARTY.md#báo-sẵn-sàng-trước-trận-guardian-thường) · `/ashen party ready`. Townwalk36 đạt 306/306 tập trung, 1.970/1.970 hồi quy. [Paper](review/m5/summit05/party-keys.json) xác minh quyền chìa khóa ở bảy tầng trên bản sao Ranger và bảy lần từ chối sai đời. Chưa kiểm tin nhắn qua client.
+
+> [Bản đồ hành trình bảy tầng](review/m5/summit05/journey.html) · 105 đích từ thành, phân biệt quái nhiệm vụ, tỷ lệ tinh anh và ô đăng ký Guardian. [126 tuyến đi săn](review/m5/summit05/README.md#tra-đường-từ-thành) khớp bản lưu V5 qua vị trí mô phỏng trên Paper.
+
+> [Dẫn đường nhiệm vụ](review/m4/QUEST_ROUTE.md#dẫn-đường-theo-nhiệm-vụ) · `/ashen quest guide` chọn đích theo sổ hiện tại. Townwalk35 đạt 263/263 tập trung và 1.966/1.966 hồi quy. [196 tuyến NPC](review/m5/summit05/objective-columns.json) khớp địa hình Summit V5 với vị trí mô phỏng. Chưa kiểm client.
+
+> [La bàn và cổng khóa](review/m4/TOWER_RETURN.md#la-bàn-tại-nexus) · Townwalk34 đạt 258/258 tập trung và 1.966/1.966 hồi quy. [Paper](review/m5/summit05/compass.json) kiểm 144 lựa chọn và 74 lần gọi trình xử lý nhấp mô phỏng. Chưa kiểm client.
+
+> [Quyền vào tầng giữa hành trình](review/m4/TOWER_RETURN.md#tiến-độ-giữa-hành-trình) · Paper Summit V5 kiểm 224 ô cổng và 196 lượt tra quyền theo ấn. Ranger sau tầng 4 mở năm cổng, sai phiên bị từ chối cả tám. Chưa kiểm đăng nhập thật.
+
+> [Bản đồ qua cổng](review/m5/summit05/circuit.html) · [Paper Summit V5](review/m5/summit05/README.md#qua-chín-thế-giới) kiểm 16 chiều, 144 ô vàng, 877 bước và 949 cột khối. Core xác nhận vị trí đáp và bốn lối rời ở mỗi chặng. Chưa thử người chơi thật bước qua cổng.
+
+> [Lịch sử thưởng chính tuyến](review/m4/QUEST_ROUTE.md#tra-lại-thưởng-chính-tuyến) · `/ashen quest rewards [1-7]`. Townwalk33 đạt 256/256 tập trung, 1.964/1.964 hồi quy. [Paper](review/m5/summit05/quest-rewards.json) kiểm 245 bước và 49 tổng theo tầng trên bảy hồ sơ. Chưa kiểm nhập lệnh hoặc chat trên client.
+
+> [Xác nhận tại bục theo lượt ghé](review/m4/COUNCIL.md#hiệu-lực-xác-nhận-tại-bục) · townwalk32 đạt 245/245 và 1.961/1.961 offline. SQLite V4 giữ một phiếu qua reset, tách phe và lựa chọn cá nhân theo đời. Chưa thử đổi world trong khi chờ trên client.
+
+> [Sổ Hội đồng tại Eternal Nexus](review/m4/COUNCIL.md#tra-cứu-tại-eternal-nexus) · townwalk31 đạt 211/211 và 1.957/1.957 offline. [Paper](review/m5/summit05/council-read.json) xác minh bốn bục và bảy hồ sơ mùa đã chốt. Đối chiếu 16 bảng SQLite giữ nguyên, chưa kiểm client.
+
+> [Đường về từ Eternal Nexus](review/m4/NEXUS.md#từ-eternal-nexus-về-quảng-trường) · townwalk30 đạt 164/164 và 1.953/1.953 offline. [25 tuyến trên Paper](review/m5/summit05/plaza-paper.json) với vị trí mô phỏng. Chưa kiểm client.
+
+> [Về Nexus trên Summit V5](review/m4/PORTAL_HANDOFF.md#kiểm-tra-126-tuyến-về) · townwalk29 sửa mất dấu khi rẽ tại Sylvaris. Offline 162/162 và 1.951/1.951. Paper với người chơi mô phỏng và [đối chiếu địa hình](review/m5/summit05/return-columns.json) đạt 126/126. Chưa đo bằng client thật.
+
+> [Dẫn đường về Nexus](review/m4/PORTAL_HANDOFF.md#theo-đường-sáng-về-nexus) · `/ashen tower` trong bảy tầng. Kiểm 49 tuyến mô phỏng và 73.109 ô đường trên bản lưu Summit. Offline townwalk28 đạt 161/161 và 1.950/1.950, không bỏ qua. Chưa thử lệnh trên client.
+
+> [Liên lạc tổ đội và bang trên Paper](review/m4/PARTY.md#kiểm-chứng-dịch-vụ-liên-lạc-trên-paper) · Năm phiên tổng hợp, 16 tổ hợp người nhận, 81 cặp thế giới và sĩ số bang 3 → 4 → 3. Sau shutdown 16 bảng khớp ngoại trừ thời gian cập nhật hồ sơ. Chưa đo nhận tin trên client.
+
+> [Chat đội và điểm tập hợp](review/m4/PARTY.md#liên-lạc-khi-đi-săn) · `/ashen party chat` và `/ashen party rally`. Offline townwalk27 đạt 125/125 (29 XML) và 1.947/1.947 (271 XML), không bỏ qua. Đã đối chiếu src và pom.xml. [Năm ca mới](src/test/java/com/ashenrealms/rpg/listeners/PartyMessagesTest.java) kiểm hướng, tách thế giới, lọc nội dung, thời hạn và đổi đội. Chưa kiểm gửi nhận trực tiếp trên client.
+
+> [Lời mời bang](review/m4/GUILD.md#lời-mời-trong-chat) và [tổ đội](review/m4/PARTY.md#trả-lời-từ-chat) · Hai nút chat có mã riêng cho từng lời mời. Offline townwalk26 đạt 120/120 (28 XML) và 1.942/1.942 (270 XML), 0 bỏ qua. Đã đối chiếu src và pom.xml, gồm [ba ca mới](src/test/java/com/ashenrealms/rpg/listeners/GuildPartyInviteTest.java). Chưa kiểm nút trên Paper hoặc client.
+
+> [Đổi hướng và tự về bãi](review/m5/summit05/turns.html) · Bãi 3 của mỗi tầng, 42/42 quái ra ngoài 3 khối và quay lại trong 3 khối. Tọa độ đích giả lập, chưa đo khóa mục tiêu người thật. [Phạm vi](review/m5/summit05/README.md#đổi-hướng-và-quay-về-bãi).
+
+> [Tầm tìm đường trên Paper V5](review/m5/summit05/README.md#giới-hạn-tìm-đường-trên-paper) · Cùng 252 UUID, khi đổi tạm giới hạn 35 → 56 → 35, số đường hoàn chỉnh là 131 → 252 → 131. Cả 121 đường một phần vẫn giúp quái tiến lên. Chưa đo truy đuổi người chơi.
+
+> [Bang hội · Xác nhận kho và loại thành viên](review/m4/GUILD.md#xác-nhận-kho-và-loại-thành-viên) · Nút cũ không làm mất phiếu mới. Offline 108/108 tập trung, 1.939/1.939 hồi quy. Chưa thử thay đổi này trên Paper hoặc client. RELEASE HOLD.
+
+> [Chợ Nexus · Phiếu cũ và lô cuối](review/m4/AUCTION.md#nút-xác-nhận-cũ-và-lô-cuối) · Sửa nút cũ làm mất phiếu mới. 95/95 tập trung, 1.936/1.936 hồi quy. Tám thứ tự mua và rút khớp khi mở lại SQLite. Chưa thử nút chat trên client.
+
+> [Quái trên V5](review/m5/summit05/README.md#quái-di-chuyển-trên-thế-giới-v5) · Paper xác nhận 252/252 tiến về tâm trong phép thử đường gần và 72/72 tự quay về ở Draconis và Aetherion. Đích xa 144/252. Chưa thử truy đuổi người chơi.
+
+> [Tìm đá theo bậc từ Lò Rèn](review/m4/QUEST_ROUTE.md#tìm-đá-theo-bậc) · 82/82 tập trung, 1.933/1.933 hồi quy. Paper kiểm 7 bản xem trước và 350 tổ hợp bãi theo tầng và cấp với vị trí giả lập. Chưa nhập lệnh trên client.
+
+> [Tìm đá từ 28 mini boss](review/m4/REFORGE.md) · 74/74 tập trung, 1.932/1.932 hồi quy. Paper kiểm 2.800 ô rìu với trạng thái sân giả lập. Chưa đăng nhập client. [So sánh 1.600 hành trình đổi kiếm](review/m4/REFORGE.md#khi-có-thể-xen-kẽ-mini-boss).
+
+> [Đổi vũ khí ở cấp 50](review/m4/REFORGE.md) · [Đá và vật liệu tại 42 bãi](review/m4/FIELD_ROLL.md). Mô phỏng offline 400 hành trình, T5 → T6 là bước tốn nhiều lượt hạ nhất theo trung vị. Chưa chỉnh cân bằng.
+
+> [Lò Rèn và Chợ Nexus trên Paper](review/m4/QUEST_ROUTE.md#đối-chiếu-đường-săn-và-ví-chợ-trên-paper) · 700 gợi ý, 24 tuyến mô phỏng, 5 ví thử. Đối chiếu riêng 24 đường trên region V5. Chưa mở client.
+
+> [Lò Rèn · Tìm bãi và so giá](review/m4/QUEST_ROUTE.md#tìm-nguyên-liệu-theo-công-thức) · [14 nguồn nguyên liệu](review/m4/FORGE_SOURCES.md). Đã sửa dải cấp tại bãi, kiểm 700 tổ hợp cấp và nguyên liệu. 1.931/1.931 hồi quy ngoại tuyến. Chưa kiểm nhấp chat trên client.
+
+> [M6 · Ví cá nhân tại chợ](review/m4/AUCTION.md#từ-ví-đến-lô-bán) · 72/72 tập trung, 1.929/1.929 hồi quy. Đối chiếu 65 số dư trên 13 bản sao, chưa kiểm lệnh ví bằng client.
+
+> [M6 · Paper kiểm Chợ Nexus](review/m4/AUCTION.md) · 7 lô, 1 lần mua thành công trong 2 yêu cầu, 6 lô rút sau restart. 15 biên nhận đã đối chiếu, chưa kiểm chat bằng client.
+
+> [M6 · Tìm hàng và so giá Chợ Nexus](review/m4/AUCTION.md#so-sánh-trước-khi-mua) · 69/69 tập trung, 1.926/1.926 hồi quy và 630 lượt tra ngoại tuyến. Chưa kiểm giao diện bằng client.
+
+> [M6 · Ba luồng trên cùng năm hồ sơ](review/m4/ECONOMY_CONTINUITY.md) · Paper 58 lượt tra trước và sau restart, 7 biên nhận. Đối chiếu 16 bảng. Chưa kiểm bằng client.
+
+> [M6 · Tra phiếu kho bang](review/m4/GUILD.md#tra-cứu-phiếu-kho) · `.runtime_sandbox/m4_townwalk17` · Sau khi bổ sung khai báo ngoại lệ cho test mới, 66/66 tập trung, 1.923/1.923 hồi quy offline. Chưa kiểm lệnh trên Paper hoặc client.
+
+> [M6 · Đối chiếu tài sản sau restart](review/m4/ECONOMY_CONTINUITY.md) · 9 bản lưu Paper lịch sử và 27 sai lệch thử trong bộ nhớ.
+
+> [M6 · Tra lô Chợ Nexus](review/m4/AUCTION.md) · Hồi quy 1.920/1.920, 60 lượt tra trên bản sao dữ liệu Paper cũ. Chưa kiểm chat bằng client.
+
+> [M6 · Tra biên nhận trao đổi](review/m4/TRADE.md) · 1.917/1.917 hồi quy, 60 lượt đọc trên bản sao lịch sử. Chưa kiểm chat trên client.
+
+> [M4 · Nhắc thành viên ở ngoài sân Guardian](review/m4/GUARDIAN_CONTRIBUTION.md) · 90/90 tập trung, 1.914/1.914 hồi quy. Chưa kiểm tin nhắn trên client.
+
+> [M4–M5 · Dẫn đường Guardian qua thành](review/m5/summit05/README.md#chọn-sao-guardian-từ-xa) · Hồi quy 1.911/1.911. Paper xác minh 140 đích với tọa độ mô phỏng. Chưa đăng nhập client.
+
+> [M4 · Nhắc đá trước khi qua cổng](review/m4/QUEST_ROUTE.md) · 56 lần đối chiếu ngoại tuyến, 1.910/1.910 hồi quy. Chưa kiểm chat trên client.
+
+> [Lò Rèn · Cảnh báo giữ đá nâng đồ](review/m4/QUEST_ROUTE.md) · Hồi quy 1.908/1.908, Paper 48 mẫu với dữ liệu thử. Chưa kiểm tooltip bằng client.
+
+> [M4 · Kinh tế bảy món T7](review/m4/ARSENAL_COSTS.md) · Đối chiếu 24 lần tử trận và 112 lần sửa đồ trên tám bản sao SQLite. Chưa đo bằng client.
+
+> [M4 · Tiến trình 12 vũ khí](review/m4/ARSENAL.md) · Bốn lớp hoàn tất bảy tầng ngoại tuyến, chưa đo thời gian săn bằng client.
+
+> [M5 · Đường lên đỉnh V5](review/m5/summit05/README.md) · [So sánh ngày và đêm](review/m5/summit05/index.html) · Paper đã kiểm 55.698 khối và 8.544 vị trí qua hai lần nạp. Chưa kiểm bằng client. RELEASE HOLD.
+
+> [Nexus V4 · Chọn cổng trong /ashen tower](review/m4/NEXUS.md) · Đã kiểm 80 tuyến trên Paper bằng tọa độ mô phỏng. [Hồ sơ kiểm tra](review/m5/arrival01/nexus-paper.json)
+
+> [M4–M5 · Kiểm tra 35 sân boss](review/m5/arrival01/ARENAS.md) · 49 thực thể đúng vị trí trên Paper. Chưa kiểm giao chiến bằng client.
+
+> [M4–M5 · Quái trên 42 bãi V4](review/m5/arrival01/NAVIGATION.md) · 250/252 quái tiến gần mục tiêu thử. Mẫu riêng 42/42 tự quay về khi không có người chơi.
+
+> [M4–M5 · Dẫn đường trong game](review/m5/arrival01/README.md) · [Tra 30 NPC và chi phí rèn](review/m5/arrival01/index.html) · 1.895/1.895 hồi quy. Đã kiểm 23 nút Paper trên bảy tầng V4, chưa kiểm hành trình bằng client.
+
+> [M5 · Chín world](review/m5/nexus04/index.html) · [Kiểm nạp từ ZIP](review/m5/nexus04/COLD_START.md) · [Bảy tầng](review/m5/index.html) · [19 mốc di sản](review/m5/HOMELANDS.md) · RELEASE HOLD
+
+> [M4 · Tiến độ và bằng chứng](review/m4/README.md) · [Tầng 1 Valthera](review/m4/01-VALTHERA.html) · [Thiết kế bảy tầng](review/m4/MAP_BUILDER.html) · RELEASE HOLD
+
 > [Thiết kế gameplay V2](ASHEN_REALMS_MASTER_GAME_DESIGN_V2.md) · Trạng thái từng cơ chế, quyết định còn mở và bằng chứng sandbox
 
 ### Trang bị và giao diện · RELEASE HOLD

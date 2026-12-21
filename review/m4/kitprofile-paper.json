@@ -1,0 +1,168 @@
+{
+  "scope": "Paper inventory and item lore, synthetic in-memory equipment and proxy capturing openInventory. No real player, pack, click, custody or login.",
+  "previous": [
+    "First focused fixture damaged a 120 durability helmet by only 100.",
+    "First Paper probe supplied a generation 1 amulet at unchanged revision. Guard rejected update."
+  ],
+  "columns": [
+    "step",
+    "effectivePieces",
+    "loreLines",
+    "savedSlots"
+  ],
+  "focused": 150,
+  "regression": 1851,
+  "suites": 247,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "4",
+          "1"
+        ],
+        [
+          "2",
+          "2",
+          "4",
+          "2"
+        ],
+        [
+          "3",
+          "3",
+          "4",
+          "3"
+        ],
+        [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        [
+          "5",
+          "5",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "6",
+          "4",
+          "6"
+        ],
+        [
+          "7",
+          "5",
+          "4",
+          "6"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[01:59:22 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "4",
+          "1"
+        ],
+        [
+          "2",
+          "2",
+          "4",
+          "2"
+        ],
+        [
+          "3",
+          "3",
+          "4",
+          "3"
+        ],
+        [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        [
+          "5",
+          "5",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "6",
+          "4",
+          "6"
+        ],
+        [
+          "7",
+          "5",
+          "4",
+          "6"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[01:59:47 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_kitprofile2/target/AshenRPG.jar": "63766496f22fa0909ad41a74b3fb9e9f2350b530b2cfb779df59e3ed02aabb7e",
+    ".runtime_sandbox/m4_kitprofile2/kitprofile/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_kitprofile2/kitprofile/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_kitprofile2/focused.log": "3416e179903d111e3d803d7ed1a90c922d4c2138c85a4b07643520479bb1ca70",
+    ".runtime_sandbox/m4_kitprofile2/regression.log": "b0fb9a0558c57f81cdac279f7dd37b821df9807801d5ea32e1cf13c02c12f48f",
+    ".runtime_sandbox/m4_kitprofile2/kitprofile/server/plugins/KitprofileProbe.jar": "0c30964072910400d0824766e919996b3b04bfc4977f60883dec612b60628fd7",
+    ".runtime_sandbox/m4_kitprofile2/kitprofile/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/KitprofileProbe.java": "9dd2fd3126b4ba6bab236d8cbc38be4583027459e739346c577a212b1b773eb7",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_kitprofile.py": "285b4b584d48d2c500bb2d3fc485922f83d5d76e72397eeb95357a484f57e8d3",
+    ".runtime_sandbox/m4_kitprofile2/kitprofile/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "665496d8efb7817a5aaf572082768db8b1870a9d21f7a0cfa80b87dbf0661b43",
+    ".runtime_sandbox/m4_kitprofile/focused.log": "ca43db05e5e30e8390cd8f4625fd97018212052c06c323b94f9fb9e5604e7f15",
+    ".runtime_sandbox/m4_kitprofile2/play/paper.log": "51c14fb5ae2047d077947255ba480138403bde2fa753f6c2fc045a6fba215a3f",
+    ".runtime_sandbox/m4_kitprofile2/play/server/plugins/KitprofileProbe.jar": "166119d762374e360bb73e0914c84353077f5a5d29362e716e55362528abc2b0",
+    ".runtime_sandbox/m4_kitprofile2/kitprofile/paper.log": "3868b5a2ddf4f43f26b5f8eac9b87bf4e22cd5dee74691179722db89266f0c4c",
+    ".runtime_sandbox/m4_kitprofile2/kitprofile/restart.log": "b88561cfc5cfae3e911847f61d1cf8e942a705af65dafc54205ca63018b79597"
+  }
+}

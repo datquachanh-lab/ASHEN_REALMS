@@ -19,6 +19,8 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
+import org.bukkit.Location;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -33,6 +35,15 @@ import java.util.logging.Level;
 public final class PlayerConnectionListener implements Listener {
 
     private static final long UNBOUND_SESSION_EPOCH = Long.MIN_VALUE;
+    private final TowerResetRespawn<Player,Location> resetRespawn=new TowerResetRespawn<>();
+
+    @EventHandler(priority=EventPriority.HIGH)
+    public void resetLanding(PlayerRespawnEvent event){
+        if(event.getRespawnReason()!=PlayerRespawnEvent.RespawnReason.DEATH)return;
+        Player player=event.getPlayer();
+        var target=resetRespawn.claim(plugin.getCombat().key(player),player);
+        if(target!=null)event.setRespawnLocation(target.clone());
+    }
 
     public enum JoinOutcome {
         LOADED, CUSTODY_PENDING,
@@ -144,9 +155,45 @@ public final class PlayerConnectionListener implements Listener {
                         boolean deferred = result.outcome() == JoinOutcome.CUSTODY_PENDING;
                         BooleanSupplier currentConnection = () -> plugin.isEnabled() && isCurrentSession(uuid,joinEpoch)
                                 && plugin.getServer().getPlayer(uuid)==player && player.isOnline();
+                        var savedWorld=online.getWorld();
+                        Runnable denyReturn=()->{
+                            if(currentConnection.getAsBoolean())online.kick(net.kyori.adventure.text.Component.text(
+                                    "Chưa thể xác minh tầng đã lưu hoặc điểm đáp Nexus. Vui lòng báo quản trị viên."));
+                        };
+                        combat.checkTowerReturn(online,key,data,allowed->{
+                        if(!currentConnection.getAsBoolean() || !combat.joinCurrent(key,skillLife))return;
                         Runnable admit = () -> {
                             if (!currentConnection.getAsBoolean() || !combat.joinCurrent(key,skillLife)) return;
                             boolean established = data != null && data.hasRace();
+                            if(combat.dawnwatchEnabled() && online.getWorld()!=savedWorld &&
+                                    com.ashenrealms.rpg.world.TowerPortal.gated(online.getWorld().getName())){
+                                denyReturn.run();
+                                return;
+                            }
+                            if(data==null && managedDeadJoin && online.isDead() && combat.towerRecovery(savedWorld)){
+                                long generation=characterManager.generation(uuid);
+                                BooleanSupplier current=()->currentConnection.getAsBoolean() && combat.joinCurrent(key,skillLife)
+                                        && generation<=0 && generation==characterManager.generation(uuid)
+                                        && combat.data(online)==null && resourceManager.hasActiveEntry(uuid)
+                                        && !resourceManager.isCustodyPending(uuid) && !plugin.getDatabaseManager().requiresReconciliation();
+                                try{
+                                    var target=combat.nexusLanding(savedWorld);
+                                    if(target==null || !com.ashenrealms.rpg.world.TowerPortal.HUB.equals(target.getWorld().getName())
+                                            || !resetRespawn.run(key,online,target,current,online::isDead,()->online.spigot().respawn(),
+                                            ()->online.getWorld()==target.getWorld() && online.getLocation().distanceSquared(target)<=.01)){
+                                        denyReturn.run();
+                                        return;
+                                    }
+                                }catch(RuntimeException error){
+                                    plugin.getLogger().log(Level.WARNING,"Tower reset respawn "+uuid,error);
+                                    denyReturn.run();
+                                    return;
+                                }
+                            }else if(!allowed && (!combat.returnToNexus(online) || !currentConnection.getAsBoolean()
+                                    || !combat.joinCurrent(key,skillLife))){
+                                denyReturn.run();
+                                return;
+                            }
                             // Restoration may teleport synchronously. Resolve the destination life only afterwards.
                             if (resourceManager.isCustodyPending(uuid) || !resourceManager.hasActiveEntry(uuid)
                                     || (data!=null && data.generation()!=characterManager.generation(uuid))
@@ -208,6 +255,13 @@ public final class PlayerConnectionListener implements Listener {
                             }, 200L);
                             // Vanilla may have saved a dead body before the committed revision reached its stack.
                             // Keep custody closed across synchronous Paper respawn and recheck its session.
+                            if(managedDeadJoin && player.isDead() && combat.towerRecovery(player.getWorld())
+                                    && (!currentGate.getAsBoolean() || data.generation()!=characterManager.generation(uuid)
+                                    || combat.recoveryPoint(player,data)==null)){
+                                if(currentConnection.getAsBoolean())online.kick(net.kyori.adventure.text.Component.text(
+                                        "Chưa có điểm hồi sinh an toàn. Vui lòng báo quản trị viên."));
+                                return;
+                            }
                             if (!prepareBody(managedDeadJoin, combat.managed(player.getWorld()), currentGate,
                                     player::isDead, () -> player.spigot().respawn())) {
                                 deny.run();
@@ -221,6 +275,7 @@ public final class PlayerConnectionListener implements Listener {
                                         plugin.getWeapons().verifyJoin(gate,valid,admit,deny);
                                     }));
                         } catch (RuntimeException unsafe) { deny.run(); }
+                        },denyReturn);
                     });
                 });
     }

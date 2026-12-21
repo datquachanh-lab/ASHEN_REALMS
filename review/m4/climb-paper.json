@@ -1,0 +1,127 @@
+{
+  "scope": "Read-only Paper service checks on a copy of the offline journey. No gameplay or portal traversal.",
+  "tables": {
+    "schema_migrations": 4,
+    "players": 1,
+    "player_floors": 1,
+    "item_instances": 1,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 10673,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 1,
+    "material_balances": 20,
+    "pity_state": 6,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "exits": 7,
+      "finale": true,
+      "firstGuardian": [
+        [
+          "1",
+          "c5ab8799-baf6-376e-bdff-cf1d03f77bab",
+          "533369"
+        ],
+        [
+          "2",
+          "4f74f851-c215-3e29-9357-f246f7990857",
+          "533369"
+        ],
+        [
+          "3",
+          "39e2a9ab-9001-3934-9bb5-afd992a218f1",
+          "533369"
+        ],
+        [
+          "4",
+          "d00dcee3-13d6-3141-9c1a-dfd0a15bf99a",
+          "533369"
+        ],
+        [
+          "5",
+          "3fbf975d-3d0b-375e-a6f6-b1cbaf724c69",
+          "533369"
+        ],
+        [
+          "6",
+          "0bb888f0-7ace-3ec1-a6e9-00f7928f1315",
+          "533369"
+        ],
+        [
+          "7",
+          "81c2a9c1-000c-3302-b994-13ae59c14c8c",
+          "533369"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[23:52:47 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "exits": 7,
+      "finale": true,
+      "firstGuardian": [
+        [
+          "1",
+          "c5ab8799-baf6-376e-bdff-cf1d03f77bab",
+          "533369"
+        ],
+        [
+          "2",
+          "4f74f851-c215-3e29-9357-f246f7990857",
+          "533369"
+        ],
+        [
+          "3",
+          "39e2a9ab-9001-3934-9bb5-afd992a218f1",
+          "533369"
+        ],
+        [
+          "4",
+          "d00dcee3-13d6-3141-9c1a-dfd0a15bf99a",
+          "533369"
+        ],
+        [
+          "5",
+          "3fbf975d-3d0b-375e-a6f6-b1cbaf724c69",
+          "533369"
+        ],
+        [
+          "6",
+          "0bb888f0-7ace-3ec1-a6e9-00f7928f1315",
+          "533369"
+        ],
+        [
+          "7",
+          "81c2a9c1-000c-3302-b994-13ae59c14c8c",
+          "533369"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[23:53:11 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    "review/m4/climb-sqlite.json": "65c6babd171b5d578961d97f529777d4d8546a62464a71595f60f4711481806d",
+    ".runtime_sandbox/m4_forgeproof/climb-b/run/floor-7.db": "fd0148c6ca9aaaba68eee56b37b379d9b8689b778db3f5cc9a8b4ef8aa858bb2",
+    ".runtime_sandbox/m4_forgeproof/climb/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_forgeproof/climb/server/plugins/AshenRPG.jar": "067c1ae4b924e8f20adf77c7ca40a8f56077275e28a740db2eebcb575c6061f8",
+    ".runtime_sandbox/m4_forgeproof/climb/server/plugins/ClimbProbe.jar": "a0a3605b4978485b7497f159020570c2f5fc8df0d9e47d847c9913264b8a25ec",
+    "review/m4/probe/ClimbProbe.java": "7f90e8ebfc8207b5021abb28e410d29c4e16043f0505524c3b80dd5c019f879d",
+    "tools/m4/run_surge.py": "c408ce930277664ce702dd839a2b3fc7b1c59ffb93c7b64e76a3722db05f0feb",
+    "tools/m4/audit_climb_paper.py": "cbd709f615651ad807102c7015c7557f02a699138bec277c64ed1db8db04a292",
+    ".runtime_sandbox/m4_forgeproof/climb/after-first.db": "fd0148c6ca9aaaba68eee56b37b379d9b8689b778db3f5cc9a8b4ef8aa858bb2",
+    ".runtime_sandbox/m4_forgeproof/climb/paper.log": "624672700f3ffc93973577250e714d331d47d3c16886c6f753c80cc24b5b5222",
+    ".runtime_sandbox/m4_forgeproof/climb/server/plugins/AshenRPG/ashen_realms.db": "fd0148c6ca9aaaba68eee56b37b379d9b8689b778db3f5cc9a8b4ef8aa858bb2",
+    ".runtime_sandbox/m4_forgeproof/climb/restart.log": "0c00ce9e3b2b74dde3316fa173f321d69224bd584cb6a58c5a52cb1b0a379fc4"
+  }
+}

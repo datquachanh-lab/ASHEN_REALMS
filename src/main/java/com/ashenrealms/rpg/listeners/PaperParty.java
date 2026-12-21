@@ -1,0 +1,279 @@
+package com.ashenrealms.rpg.listeners;
+
+import com.ashenrealms.rpg.combat.SessionKey;
+import com.ashenrealms.rpg.skills.SkillPorts.Life;
+import com.ashenrealms.rpg.listeners.PartyManager.*;
+import com.ashenrealms.rpg.resources.ResourceType;
+import com.ashenrealms.rpg.commands.AshenCommand;
+import com.ashenrealms.rpg.world.TowerPortal;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.boss.*;
+import org.bukkit.entity.Player;
+import java.util.*;
+
+final class PaperParty {
+    final PartyManager manager=new PartyManager();
+    private final PartyMessages messages=new PartyMessages();
+    private final PartyReadiness readiness=new PartyReadiness();
+    private final PaperCombat combat;
+    private final PaperSkills skills;
+    private final Map<Seat,BossBar> bars=new HashMap<>();
+    PaperParty(PaperCombat combat,PaperSkills skills){this.combat=combat;this.skills=skills;}
+    Seat seat(Player p){
+        if(p==null || !p.isOnline() || p.isDead())return null;
+        var data=combat.data(p);
+        var life=skills.admittedLife(p);
+        if(life==null || data==null || !data.hasPlayerClass() || data.generation()<=0
+                || combat.plugin.getResourceManager().isCustodyPending(p.getUniqueId()))return null;
+        return new Seat(life.session(),data.generation());
+    }
+    Player resolve(Seat s){
+        Player p=Bukkit.getPlayer(s.id());
+        return s.equals(seat(p))?p:null;
+    }
+    UUID supportLink(Life owner,Player ally){
+        Player caster=Bukkit.getPlayer(owner.id());
+        var a=seat(caster);
+        var b=seat(ally);
+        if(a==null || b==null || caster==ally || caster.getWorld()!=ally.getWorld()
+                || !caster.canSee(ally) || !ally.canSee(caster))return null;
+        var to=skills.admittedLife(ally);
+        if(!skills.fieldSupport(caster,owner) || !skills.fieldSupport(ally,to)
+                || combat.extensions().duel(caster,ally) || combat.extensions().duel(ally,caster))return null;
+        return manager.supportLink(a,owner,b,to);
+    }
+    List<Life> fieldAllies(Life owner){
+        var a=seat(Bukkit.getPlayer(owner.id()));
+        var r=a==null?null:manager.roster(a);
+        if(r==null)return List.of();
+        List<Life> result=new ArrayList<>();
+        for(var member:r.members()){
+            if(member.equals(a))continue;
+            var p=resolve(member);
+            if(supportLink(owner,p)!=null)result.add(skills.admittedLife(p));
+        }
+        return List.copyOf(result);
+    }
+    private static boolean visible(Player sender,Player viewer){
+        return viewer!=null && viewer.hasPermission(AshenCommand.PERM_PROFILE)
+                && sender.canSee(viewer) && viewer.canSee(sender);
+    }
+    private void broadcast(Player sender,Roster group,String msg){
+        if(group==null)return;
+        for(var s:group.members()){
+            var p=resolve(s);
+            if(p!=sender && visible(sender,p))p.sendMessage("§6✦ Tổ đội §f· "+msg);
+        }
+    }
+    private void share(Player p,Seat actor,Roster group,String text){
+        if(group==null || group.members().size()<2){p.sendMessage("§eCần có đồng đội để gửi tin.");return;}
+        if(text!=null && !PartyMessages.valid(text)){p.sendMessage("§eNhập tin nhắn một dòng, tối đa 160 ký tự, không kèm mã màu.");return;}
+        var at=p.getLocation();
+        var point=new PartyMessages.Rally(p.getWorld().getName(),at.getBlockX(),at.getBlockY(),at.getBlockZ());
+        if(text==null && TowerPortal.place(point.world())==null){p.sendMessage("§eChỉ gửi điểm tập hợp trong Tháp và Nexus.");return;}
+        var audience=PartyMessages.audience(manager,actor,group,this::resolve,viewer->visible(p,viewer)
+                && (text!=null || TowerPortal.place(viewer.getWorld().getName())!=null));
+        if(audience.isEmpty()){p.sendMessage("§eChưa có đồng đội sẵn sàng nhận tin.");return;}
+        if(!messages.allow(actor,Bukkit.getCurrentTick())){p.sendMessage("§eĐợi một giây trước khi gửi tiếp.");return;}
+        var prefix=Component.text("[Tổ đội] "+p.getName()+" › ",NamedTextColor.GOLD);
+        for(var viewer:audience){
+            var loc=viewer.getLocation();
+            var body=text!=null?text:point.describe(viewer.getWorld().getName(),loc.getBlockX(),loc.getBlockY(),loc.getBlockZ());
+            viewer.sendMessage(prefix.append(Component.text(body,text==null?NamedTextColor.AQUA:NamedTextColor.WHITE)));
+        }
+        p.sendMessage(prefix.append(Component.text(text!=null?text:"Đã báo điểm tập hợp cho "+audience.size()+" đồng đội.",NamedTextColor.WHITE)));
+    }
+    private void announceReady(Player player,Seat actor,Roster group){
+        if(group==null){player.sendMessage("§eCần có tổ đội để báo sẵn sàng.");return;}
+        var life=skills.admittedLife(player);
+        var arena=skills.readinessArena(player,life);
+        if(arena==null){
+            player.sendMessage("§eHãy kiểm tra tại tầng muốn đánh Guardian thường, ngoài giao tranh và trước khi đăng ký.");
+            return;
+        }
+        var request=readiness.begin(actor,life,group,Bukkit.getCurrentTick());
+        if(request==null){player.sendMessage("§eChờ 5 giây giữa hai lần kiểm tra.");return;}
+        skills.checkPartyKey(arena,request,(ok,error)->{
+            if(resolve(actor)!=player || skills.readinessArena(player,life)!=arena)return;
+            boolean verified=error==null && Boolean.TRUE.equals(ok);
+            if(!readiness.finish(request,seat(player),skills.admittedLife(player),manager.roster(actor),
+                    Bukkit.getCurrentTick(),verified))return;
+            if(error!=null || ok==null){player.sendMessage("§eChưa đọc được sổ chìa khóa. Hãy thử lại sau.");return;}
+            if(!verified){player.sendMessage(arena.missingKey());return;}
+            player.sendMessage("§aCó chìa khóa Guardian thường · Đã báo sẵn sàng trong 60 giây. Vẫn cần tự đăng ký tại sân.");
+            for(var other:PartyMessages.audience(manager,actor,group,this::resolve,
+                    p->p.getWorld()==player.getWorld() && visible(player,p)))
+                other.sendMessage("§6✦ Tổ đội §f· "+player.getName()+" sẵn sàng đánh Guardian thường. Kiểm tra bằng /ashen party list.");
+        });
+    }
+    private void announceStage(Player player,Seat actor,Roster group){
+        if(group==null){player.sendMessage("§eCần có tổ đội để báo chặng.");return;}
+        if(!skills.endlessActive()){player.sendMessage("§eTháp Vô Tận chưa mở.");return;}
+        var life=skills.admittedLife(player);
+        if(!skills.canReportStage(player,life)){
+            player.sendMessage("§eCần cấp 50, chế độ Sinh tồn và ngoài giao tranh tại Nexus hoặc một tầng Tháp.");
+            return;
+        }
+        var request=readiness.begin(actor,life,group,Bukkit.getCurrentTick(),true);
+        if(request==null){player.sendMessage("§eChờ 5 giây giữa hai lần kiểm tra.");return;}
+        skills.checkPartyStage(request,(step,error)->{
+            if(resolve(actor)!=player || !skills.canReportStage(player,life))return;
+            Long stage=error==null && step!=null?step.number():null;
+            if(!readiness.finishStage(request,seat(player),skills.admittedLife(player),manager.roster(actor),
+                    Bukkit.getCurrentTick(),stage))return;
+            if(stage==null){
+                player.sendMessage("§eChưa xác minh được chặng. Kiểm tra đủ bảy ấn và tiến độ tại Eternal Nexus.");
+                return;
+            }
+            String world=TowerPortal.FLOORS.get(step.floor()-1);
+            player.sendMessage("§d"+step.label()+" · "+TowerPortal.place(world).label());
+            player.sendMessage(world.equals(player.getWorld().getName())?"§b/ashen hunt endless để tìm ô giữa.":
+                    "§bDùng /ashen tower để tìm cổng tại Nexus. Tới đúng tầng rồi gõ /ashen hunt endless.");
+            for(var other:PartyMessages.audience(manager,actor,group,this::resolve,
+                    p->p.getWorld()==player.getWorld() && visible(player,p)))
+                other.sendMessage("§6✦ Tổ đội §f· "+player.getName()+" · "+step.label()+" · /ashen party list");
+        });
+    }
+    private static final String HELP="§e/ashen party create | invite <tên> | accept <tên> | decline <tên> | leave | list | chat <tin> | rally | ready | endless";
+    void command(Player p,String[] args){
+        var actor=seat(p);
+        if(actor==null){p.sendMessage("§eChọn lớp và đợi nhân vật sẵn sàng.");return;}
+        var group=manager.roster(actor);
+        String action=args.length==1?"list":args[1].toLowerCase(Locale.ROOT);
+        if(action.equals("chat") && args.length>=3){
+            share(p,actor,group,String.join(" ",Arrays.copyOfRange(args,2,args.length)));return;
+        }
+        if(action.equals("rally") && args.length==2){share(p,actor,group,null);return;}
+        if(action.equals("ready") && args.length==2){announceReady(p,actor,group);return;}
+        if(action.equals("endless") && args.length==2){announceStage(p,actor,group);return;}
+        if(action.equals("list") && args.length<=2){
+            if(group==null){p.sendMessage(HELP);return;}
+            p.sendMessage("§6Tổ đội "+group.members().size()+"/5 · Mỗi người phải tự đăng ký tại sân Guardian.");
+            p.sendMessage("§7/ashen party chat <tin> · /ashen party rally để báo điểm tập hợp");
+            p.sendMessage("§7/ashen party ready · Kiểm chìa khóa và báo sẵn sàng cùng tầng trong 60 giây.");
+            boolean seasonal=skills.endlessActive();
+            if(seasonal)p.sendMessage("§7/ashen party endless · Chia sẻ chặng Vô Tận trong 60 giây thay cho báo sẵn sàng thường.");
+            var stages=new ArrayList<Long>();
+            for(var s:group.members()){
+                var member=resolve(s);
+                String label="Đang vắng";
+                if(member==p || visible(p,member)){
+                    label=member.getName();
+                    if(member.getWorld()!=p.getWorld())label+=" §7· Khác thế giới";
+                    else if(readiness.reported(s,skills.admittedLife(member),group,Bukkit.getCurrentTick()))
+                        label+=" §a· Đã báo sẵn sàng";
+                    else if(seasonal){
+                        var stage=readiness.stage(s,skills.admittedLife(member),group,Bukkit.getCurrentTick());
+                        if(stage!=null){
+                            stages.add(stage);
+                            label+=" §d· Vô Tận · Vòng "+((stage-1)/7+1)+" · Tầng "+((stage-1)%7+1);
+                        }
+                    }
+                }
+                p.sendMessage((s.equals(group.leader())?"§6★ ":"§f• ")+label);
+            }
+            if(!stages.isEmpty())p.sendMessage(PartyReadiness.comparison(group.members().size(),stages));
+            return;
+        }
+        if(skills.guardianParty(skills.admittedLife(p))!=null){
+            p.sendMessage("§eĐợi trận Guardian kết thúc để đổi đội.");return;
+        }
+        Result result;
+        if(args.length==2 && action.equals("create")){
+            result=manager.create(actor);
+            if(result==Result.OK)p.sendMessage("§aĐã lập đội riêng. Dùng /ashen party invite <tên> hoặc đăng ký một mình.");
+        }else if(args.length==2 && action.equals("leave")){
+            result=manager.leave(actor);
+            if(result==Result.OK){
+                p.sendMessage("§eĐã rời tổ đội.");
+                broadcast(p,group,p.getName()+" đã rời đội. Xem đội trưởng bằng /ashen party.");
+            }
+        }else if((args.length==3 && action.equals("invite"))
+                || ((args.length==3 || args.length==4) && (action.equals("accept") || action.equals("decline")))){
+            var other=Bukkit.getPlayerExact(args[2]);
+            if(other==null || other==p || !p.canSee(other) || !other.canSee(p) || other.getWorld()!=p.getWorld()
+                    || !other.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)){
+                p.sendMessage("§eCần một người chơi khác trong cùng thế giới.");return;
+            }
+            var target=seat(other);
+            if(target==null || skills.guardianParty(skills.admittedLife(other))!=null){
+                p.sendMessage("§eNgười chơi chưa sẵn sàng.");return;
+            }
+            int now=Bukkit.getCurrentTick();
+            if(action.equals("invite")){
+                result=manager.invite(actor,target,now);
+                if(result==Result.OK){
+                    p.sendMessage("§aĐã mời "+other.getName()+".");
+                    other.sendMessage(InviteMessage.party(p.getName(),manager.tokenFor(target)));
+                }
+            }else{
+                boolean accept=action.equals("accept");
+                result=manager.answer(actor,target,now,accept,args.length==4?args[3]:null);
+                if(result==Result.OK){
+                    if(accept){
+                        p.sendMessage("§aĐã vào đội. Dùng /ashen party chat <tin> hoặc /ashen party rally.");
+                        broadcast(p,manager.roster(actor),p.getName()+" đã vào đội.");
+                    }
+                    else p.sendMessage("§eĐã từ chối lời mời.");
+                }
+            }
+        }else{p.sendMessage(HELP);return;}
+        if(result!=Result.OK)p.sendMessage("§e"+switch(result){
+            case NOT_LEADER -> "Chỉ đội trưởng được mời. Tạo đội bằng /ashen party create.";
+            case FULL -> "Đội đã đủ năm người.";
+            case EXPIRED -> "Không có lời mời hợp lệ từ người này.";
+            case BUSY -> "Đã có đội hoặc đang có lời mời khác.";
+            default -> "Bạn chưa có đội.";
+        });
+    }
+    static int percent(double hp,double max){
+        if(!Double.isFinite(hp)||!Double.isFinite(max)||max<=0||hp<0)return -1;
+        return hp==0?0:Math.clamp((int)Math.round(hp/max*100),1,100);
+    }
+    void tick(int tick){
+        if(tick%10!=0)return;
+        manager.prune(tick);
+        readiness.prune(tick);
+        var resources=combat.plugin.getResourceManager();
+        var visible=new HashSet<Seat>();
+        for(var roster:manager.teams()){
+            if(roster.members().size()<2)continue;
+            for(var s:roster.members()){
+                Player viewer=resolve(s);
+                if(viewer==null)continue;
+                var line=new StringJoiner("  ");
+                int lowest=100;
+                for(var mate:roster.members()){
+                    if(mate.equals(s))continue;
+                    Player p=resolve(mate);
+                    if(p==null || viewer.getWorld()!=p.getWorld() || !visible(p,viewer) || !resources.hasActiveEntry(mate.id()))continue;
+                    int hp=percent(resources.getCurrent(mate.id(),ResourceType.HP),resources.getMax(mate.id(),ResourceType.HP));
+                    if(hp<0)continue;
+                    lowest=Math.min(lowest,hp);
+                    String name=p.getName();
+                    line.add((hp<30?"§c":hp<60?"§e":"§a")+name.substring(0,Math.min(6,name.length()))+" "+hp+"%");
+                }
+                if(line.length()==0)continue;
+                visible.add(s);
+                String title="§6✦ "+line;
+                BossBar bar=bars.computeIfAbsent(s,k->Bukkit.createBossBar(title,BarColor.GREEN,BarStyle.SOLID));
+                if(!title.equals(bar.getTitle()))bar.setTitle(title);
+                var color=lowest<30?BarColor.RED:lowest<60?BarColor.YELLOW:BarColor.GREEN;
+                if(bar.getColor()!=color)bar.setColor(color);
+                if(bar.getProgress()!=lowest/100.0)bar.setProgress(lowest/100.0);
+                if(!bar.getPlayers().contains(viewer))bar.addPlayer(viewer);
+            }
+        }
+        bars.entrySet().removeIf(e->{if(visible.contains(e.getKey()))return false;e.getValue().removeAll();return true;});
+    }
+    void signed(SessionKey key){readiness.quit(key);}
+    void quit(SessionKey key){
+        readiness.quit(key);
+        messages.quit(key);
+        manager.quit(key);
+        bars.entrySet().removeIf(e->{if(!e.getKey().session().equals(key))return false;e.getValue().removeAll();return true;});
+    }
+    void close(){bars.values().forEach(BossBar::removeAll);bars.clear();manager.clear();messages.clear();readiness.clear();}
+}

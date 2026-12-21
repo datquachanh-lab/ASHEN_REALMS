@@ -1,0 +1,84 @@
+# M4 · Từ Valthera đến Aetherion với một thanh kiếm
+
+[Mở rộng · Bốn lớp rèn đủ 12 vũ khí](ARSENAL.md) · Phép thử riêng qua bảy tầng, bổ sung tám công thức ngoài nhóm khởi đầu.
+
+[Thiết kế bãi theo cấp](TERRAIN_V4.md) · [Bảng 56 trường hợp](tower-journey.tsv) · [Mô phỏng](../../tools/m4/TowerJourney.java) · [Kiểm tra](../../tools/m4/tower_journey.py)
+
+## Vũ khí đầu tiên tại Valthera
+
+**Lộ trình cho người chơi.** Nhận nhiệm vụ trước khi săn. Hạ đủ tám mục tiêu và gom đủ vật liệu rồi giao bước 2 trước khi tiêu nguyên liệu tại Lò Rèn. Rèn T1 theo lớp. Dùng hai đá T1 và 200 vàng cho mỗi lần thử nâng T2. Nếu nâng hụt, giữ vũ khí vừa rèn, kiểm tra số thiếu trong `/ashen quest` và săn thêm. Khi đã lên T2, gặp Thợ Rèn để xác nhận bước 3.
+
+| Lớp | Vũ khí | Giá rèn | Lượt hạ tới T1 | Vàng trước rèn | Tổng lượt hạ tới T2 |
+|---|---|---:|---:|---:|---:|
+| Vanguard | Greatsword | 150 | 10–21 | 570–688 | 10–69 |
+| Arcanist | Staff | 160 | 15–32 | 612–826 | 15–32 |
+| Ranger | Longbow | 155 | 15–33 | 636–833 | 15–71 |
+| Warden | Tower Mace | 165 | 11–38 | 616–858 | 11–38 |
+
+Mỗi dòng là khoảng quan sát của bảy hồ sơ riêng, mỗi tộc một hồ sơ. Không dùng để xếp hạng hoặc dự đoán tỷ lệ thành công. Tất cả bắt đầu cấp 1, đã đặt cờ hướng dẫn và lớp, 0 XP, 0 vàng, ví trống. Bước 1 cấp 150 vàng, bước 2 cấp 300 vàng và hai đá T1. Vàng săn tính riêng. 28/28 đủ rèn ngay sau bước 2, không bù tài nguyên. Greatsword cần 4/2 nguyên liệu, ba món khác cần 3/2. Không khảo sát tám công thức khác.
+
+**Đối chiếu.** 767 lượt hạ tổng hợp, 1.138 dòng ledger, 28 lượt rèn, 35 lượt nâng (28 thành công, 7 thất bại). 22 nhân vật lên T2 ở lượt đầu. Sáu nhân vật săn thêm 8–48 lượt. Dwarf Arcanist nâng hụt hai lần trước khi thành công. Sau khi đóng và mở lại SQLite ở T1 và T2, cả 28 hồ sơ có đúng một instance cùng chủ, đời 1, revision theo số lần nâng. Bước 3 yêu cầu T2. Lượt thăm dò 01 dừng do công cụ kỳ vọng T1 được tính. Đã giữ log lỗi và sửa riêng kỳ vọng của phép đo ở lượt 02.
+
+[28 hồ sơ và SHA-256](first-forge.json) · [Mã thử](probe/FirstForgeJourney.java) · [Trình chạy](../../tools/m4/first_forge.py) · [Đối chiếu](../../tools/m4/first_forge_report.py). Bản biên dịch `m4_townwalk07`, log và SQLite tại `.runtime_sandbox/m4_townwalk07/first-forge-02/`. Dùng dịch vụ Core, chọn quái và ghi lượt hạ tổng hợp, xác nhận giao vào túi mô phỏng. Không kiểm tra combat, stack vật lý, tương tác GUI hay thời gian chơi thực. Không thay đổi công thức hoặc phê duyệt giá.
+
+## Một hành trình qua dịch vụ Core và SQLite V4
+
+[Sổ thu chi](climb-sqlite.json) · [Đối chiếu sau restart Paper](climb-paper.json) · [Kịch bản](probe/ClimbFixture.java) · [Đối chiếu SQLite](../../tools/m4/audit_climb.py) · [Kiểm tra Paper](../../tools/m4/audit_climb_paper.py)
+
+Mẫu riêng trên JAR `067C1AE4B924E8F20ADF77C7CA40A8F56077275E28A740DB2EEBCB575C6061F8`. Khởi đầu Human Vanguard cấp 1, đã chọn class và hoàn thành cờ hướng dẫn. Không có vàng, XP, vật liệu hoặc trang bị. Dùng dịch vụ Core, không cấp thêm số dư hoặc đá. Mỗi lần sang tầng, xác minh quyền truy cập qua sổ nhiệm vụ. Đóng và mở lại SQLite sau mỗi tầng. Bãi chọn ngẫu nhiên trong nhóm phù hợp cấp và mục tiêu. Trong mẫu này người chơi không cần quay về tầng cũ để rèn.
+
+| Tầng | Lượt hạ tới mốc rèn | Lượt hạ tới chìa | Tổng lượt hạ | Cấp ra | Lượt nâng | Bậc kiếm | Vàng còn |
+|---|---:|---:|---:|---:|---:|---|---:|
+| Valthera | 20 | 63 | 310 | 8 | 1 | T2 | 5.960 |
+| Sylvaris | 35 | 133 | 1.262 | 16 | 1 | T3 | 32.032 |
+| Khazrund | 22 | 67 | 1.647 | 23 | 1 | T4 | 79.226 |
+| Drak’gor | 70 | 182 | 1.929 | 30 | 2 | T5 | 152.646 |
+| Noctharis | 303 | 375 | 1.938 | 37 | 4 | T6 | 250.296 |
+| Draconis | 690 | 769 | 2.193 | 45 | 4 | T7 | 395.983 |
+| Aetherion | 41 | 403 | 1.206 | 50 | 0 | T7 | 533.369 |
+
+Các mốc đếm từ đầu từng tầng. Tổng cộng 10.485 lượt hạ. Kiếm Greatsword duy nhất có 13 lần nâng, 6 thành công, 7 thất bại, revision 13. Kiểm lại 10.673 dòng giao dịch theo thứ tự ghi. Vàng thu 573.919, chi 40.550, còn 533.369. Ví, XP, cấp, bậc, revision, chủ, đời 1, dấu ấn và chuỗi 35 phần thưởng khớp từng bản lưu. Tầng 6 cần thêm 1.424 lần hạ sau khi lấy chìa, gồm cả Guardian. Không dùng một mẫu để kết luận cân bằng hoặc thay đổi giá.
+
+Hai lượt Paper 1.21.4 build 232 trên bản sao cuối xác nhận cổng Eternal khả dụng, 7 lần thắng Guardian đầu khớp mã giao dịch và sổ đủ quyền tới Eternal Nexus. So sánh đủ 16 bảng với đầu vào, không đổi dữ liệu. Cả hai lượt dừng sạch. Lỗi lấy khóa Yggdrasil trong sandbox offline ghi trong JSON.
+
+Giới hạn. Lượt hạ và chiến thắng giả lập, nhận kiếm qua hàm xác nhận thử. Không đo thời gian chờ sinh quái, đánh thật, tử vong, sửa đồ, mua bán, giáp hoặc tổ đội. Paper chỉ đọc hồ sơ cuối. Chưa thử di chuyển qua cổng hay inventory trên client. RELEASE HOLD.
+
+## Quyết định thiết kế đề xuất
+
+Giữ các cặp bãi 1–2, 3–4, 5–6. Đặt chỉ dẫn về lò rèn ngay khi người chơi đã giao đủ nguyên liệu ở bước 2. Sau khi rèn xong, ưu tiên bãi có đúng tinh anh được yêu cầu rồi chỉ tới một trong bốn sân mini boss. Nếu đi săn trước khi nhận bước 4, người chơi vẫn nhận chiến lợi phẩm nhưng phải săn lại để lấy chìa khóa. Không bắt người chơi cấp thấp hạ mini boss để mua được lần nâng đầu.
+
+Với XP hiện tại, chưa có lý do tăng đồng loạt tỷ lệ rơi đá cho mục tiêu một vũ khí. Ở Draconis, ghép đá dư từ Noctharis đưa trung vị mốc rèn T7 từ lượt hạ thứ 810 về 291. Người chơi vẫn phải săn tới khoảng lượt 2.230 mới đủ cấp. Nên đo thời gian đánh thực tế ở bãi sâu trước khi điều chỉnh XP. Chưa áp dụng thay đổi cân bằng.
+
+## Kết quả theo tầng
+
+Số lượt hạ trung vị trong từng tầng, tính cả Guardian. Mốc rèn là số lượt kể từ lúc vào tầng tới khi qua bước 3. Tầng 7 chỉ kiểm tra T7 đã có. Từng cột trung vị lấy riêng, không cộng các trung vị làm tổng tuyến.
+
+| Tầng | Cấp đích | Mốc rèn cơ bản | Mốc rèn có ghép đá | Tổng cơ bản | Tổng có ghép đá |
+|---|---:|---:|---:|---:|---:|
+| Valthera | 8 | 18 | 18 | 319 | 319 |
+| Sylvaris | 16 | 80 | 22 | 1.244 | 1.245 |
+| Khazrund | 23 | 126 | 25 | 1.663 | 1.663 |
+| Drak’Gor | 30 | 224 | 30 | 1.946 | 1.946 |
+| Noctharis | 37 | 68 | 32 | 1.973 | 1.974 |
+| Draconis | 45 | 810 | 291 | 2.227 | 2.233 |
+| Aetherion | 50 | 41 | 41 | 1.185 | 1.184 |
+
+## Nếu đẩy nhanh XP
+
+Chỉ trong mô phỏng, budget 80 đặt sàn XP mỗi lần hạ quái thường hoặc tinh anh bằng XP cần lên cấp chia 80 làm tròn lên, tới cấp đích của tầng. Mini boss và Guardian vẫn giữ XP gốc. Budget 0 dùng hoàn toàn XP gốc.
+
+| Cách chơi | Tổng tuyến XP gốc P50 / P90 | Tổng tuyến XP nhanh P50 / P90 | Draconis XP nhanh P50 / P90 | Rèn trễ / nhận chìa trễ trong 200 lượt Draconis XP nhanh |
+|---|---:|---:|---:|---:|
+| 0 · Chỉ săn theo nhiệm vụ và cấp | 10.553 / 10.623 | 3.745 / 4.543 | 910 / 1.811 | 121 / 141 |
+| 1 · Ghép đá khi thiếu | 10.557 / 10.645 | 3.629 / 4.323 | 761 / 1.598 | 102 / 111 |
+| 2 · Ghép và săn mini boss từ bước rèn | 10.489 / 10.573 | 3.480 / 3.526 | 614 / 666 | 7 / 48 |
+| 3 · Ghép và chỉ săn thêm khi đạt cấp bãi sâu | 10.557 / 10.645 | 3.545 / 3.765 | 704 / 975 | 96 / 111 |
+
+Trễ nghĩa là hoàn thành sau lần đầu đạt cấp đích. Hai nhóm có thể trùng nhau. Khi tăng XP, phương án 3 giảm số quái ở P90 Draconis nhưng vẫn có 96/200 hành trình rèn sau cấp 45. Phương án 2 phụ thuộc vào khả năng thắng mini boss sớm, chỉ dùng để so sánh. Mỗi 40 lượt săn ở bước rèn đủ điều kiện, thử thêm một mini boss. Không giả định có thể gọi ngay boss trong game. Thời gian chờ sân, tranh quái và thời gian di chuyển chưa đo.
+
+## Phạm vi bằng chứng
+
+- Chạy từ gốc worktree bằng `python -B tools/m4/tower_journey.py`. JAR m4_compass khóa SHA-256 `2ddac7e1c617e94b1b9efa9675dabde8d55c07da95af8a6eb8ace731a55e78df`. Dùng cấu hình trong bản đóng gói và [preset V4](terrain-v4). Hai lần chạy độc lập trùng SHA-256 dữ liệu thô chuẩn hóa xuống dòng LF `bf7346e6e96581571aa59625855f29c715af5dffa2d0f2a96efe442c049b2b6b`.
+- 200 mẫu cho mỗi tổ hợp, 1.600 hành trình, 11.200 lượt qua tầng. Cùng chuỗi thành bại nâng cấp giữa các phương án. Cấp 1, ví và XP ban đầu bằng 0. Mang tiếp cấp, XP, vàng, vật liệu, đá và bậc kiếm. Dùng giá rèn Greatsword, pity, tỷ lệ ghép 5:1 và phí 100 vàng mỗi viên. Chỉ ghép từ bậc liền trước khi đủ bù phần thiếu và trả phí nâng. Bảng ghi tổng số viên ghép và số mini boss phụ trên 200 mẫu.
+- Dùng ValtheraQuests.evaluate cho 35 bước. Xóa đếm sau từng bước theo phạm vi ValtheraJournal.countKill. Kiểm vật liệu trước khi chế tạo, chọn bãi gần cấp nhất có đúng loài khi cần, vẫn quay xác suất quái của bãi. Đủ cấp và chìa mới hạ Guardian. Kiểm seal và relic qua unlocksNext.
+- Mô phỏng độc lập các khoản thu chi theo cấu hình, giả định hạ được mục tiêu, vật phẩm và giao dịch hợp lệ. Chưa đo kiểm chứng sổ giao dịch, NPC, cổng, nhịp sinh thực tế, tử vong, sửa đồ, tổ đội, sự kiện hoặc chi phí nâng đủ bộ giáp. Không có lượt Paper hay client mới. RELEASE HOLD.

@@ -276,6 +276,140 @@ public final class ItemTransactionLedger {
         }
     }
 
+    /** A cycle is shared by every voter. Read history including earlier generations to prevent repeat votes. */
+    public List<TxRecord> councilBallots(Connection c,String cycle)throws SQLException{
+        if(!cycle.matches("[a-z0-9_-]{1,32}"))throw new IllegalArgumentException("Invalid cycle");
+        var result=new ArrayList<TxRecord>();
+        try(var q=c.prepareStatement("""
+                SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action,
+                       payload_json, payload_hash, state, created_at, updated_at FROM item_tx_ledger
+                WHERE action=?
+                """)){
+            q.setString(1,"ETERNAL_VOTE_V1/"+cycle);
+            try(var rows=q.executeQuery()){while(rows.next())result.add(mapRow(rows));}
+        }
+        return List.copyOf(result);
+    }
+
+    public List<TxRecord> endlessHistory(Connection c,UUID owner,String cycle)throws SQLException{
+        if(!cycle.matches("[a-z0-9_-]{1,32}"))throw new IllegalArgumentException("Invalid cycle");
+        var records=new ArrayList<TxRecord>();
+        try(var q=c.prepareStatement("""
+                SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action,
+                       payload_json, payload_hash, state, created_at, updated_at FROM item_tx_ledger
+                WHERE owner_uuid=? AND owner_generation_id=ashen_expected(owner_uuid) AND action=?
+                """)){
+            q.setString(1,owner.toString());
+            q.setString(2,"ENDLESS_V1/"+cycle);
+            try(var rows=q.executeQuery()){while(rows.next())records.add(mapRow(rows));}
+        }
+        return records;
+    }
+    /** Owner-local window, before collapsing the opening and closing entries of each lot. */
+    public record HistoryPage<T>(List<T> entries, UUID before) {
+        public HistoryPage { entries = List.copyOf(entries); }
+    }
+
+    /** At most 64 delivered headers plus one lookahead. Never read unrelated payloads. */
+    private record Header(UUID id, String action) {}
+    private List<Header> historyWindow(Connection c, UUID owner, UUID before) throws SQLException {
+        long boundary = 0;
+        if (before != null) {
+            try (var anchor = c.prepareStatement("""
+                    SELECT rowid FROM item_tx_ledger WHERE tx_id=? AND owner_uuid=?
+                      AND owner_generation_id=ashen_expected(owner_uuid) AND state='DELIVERED'
+                    """)) {
+                anchor.setString(1, before.toString());
+                anchor.setString(2, owner.toString());
+                try (var rs = anchor.executeQuery()) {
+                    if (!rs.next()) throw new SQLException("Unavailable history cursor");
+                    boundary = rs.getLong(1);
+                }
+            }
+        }
+        var result = new ArrayList<Header>();
+        String sql = "SELECT tx_id, action FROM item_tx_ledger INDEXED BY idx_item_tx_ledger_generation "
+                + "WHERE owner_uuid=? AND owner_generation_id=ashen_expected(?) "
+                + "AND state='DELIVERED' " + (before == null ? "" : "AND rowid<? ")
+                + "ORDER BY rowid DESC LIMIT 65";
+        try (var query = c.prepareStatement(sql)) {
+            query.setString(1, owner.toString());
+            query.setString(2, owner.toString());
+            if (before != null) query.setLong(3, boundary);
+            try (var rs = query.executeQuery()) {
+                while (rs.next()) result.add(new Header(UUID.fromString(rs.getString(1)),rs.getString(2)));
+            }
+        }
+        return result;
+    }
+
+    @FunctionalInterface
+    public interface HistoryReader<T> {
+        Optional<T> verify(TxRecord row) throws SQLException;
+    }
+
+    /** Advance on every examined header, including those filtered out by the reader. */
+    public <T> HistoryPage<T> personalPage(Connection c, UUID owner, UUID before,
+            java.util.Set<String> actions, HistoryReader<T> reader) throws SQLException {
+        var headers = historyWindow(c, owner, before);
+        List<T> entries = new ArrayList<>(5);
+        UUID next = null;
+        for (int i = 0; i < Math.min(64, headers.size()); i++) {
+            Header header = headers.get(i);
+            next = i + 1 < headers.size() ? header.id() : null;
+            if (!actions.contains(header.action())) continue;
+            var row = findByTxId(c, header.id()).orElseThrow(() -> new SQLException("Missing receipt"));
+            if (!owner.equals(row.ownerUuid()) || !header.action().equals(row.action())
+                    || row.state() != TxState.DELIVERED) throw new SQLException("Changed receipt");
+            reader.verify(row).ifPresent(entries::add);
+            if (entries.size() == 5) break;
+        }
+        return new HistoryPage<>(entries, next);
+    }
+
+
+    /** Read at most one window via the V3 owner/state index. Never scan all past kills to find a boss. */
+    public List<TxRecord> recentHuntReceipts(Connection c,UUID owner)throws SQLException{
+        return findByOwnerAndSql(c,owner,"""
+                SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action,
+                       payload_json, payload_hash, state, created_at, updated_at FROM (
+                    SELECT rowid AS seq, * FROM item_tx_ledger
+                    WHERE owner_uuid=? AND state='DELIVERED' ORDER BY rowid DESC LIMIT 64
+                ) WHERE owner_generation_id=ashen_expected(owner_uuid) AND action='VALTHERA_MATERIALS_V1'
+                ORDER BY seq DESC
+                """);
+    }
+    /** Includes reserved attempts, which must never be treated as a fresh start. */
+    public boolean hasUnsettledForge(Connection c,UUID owner)throws SQLException{
+        try(var stmt=c.prepareStatement("""
+                SELECT 1 FROM item_tx_ledger
+                WHERE owner_uuid=? AND owner_generation_id=ashen_expected(owner_uuid)
+                AND action IN ('CRAFT_T1','TIER_UPGRADE')
+                AND (state='COMMITTED_PENDING_DELIVERY' OR delivery_attempt IS NOT NULL)
+                LIMIT 1
+                """)){
+            stmt.setString(1,owner.toString());
+            try(var rows=stmt.executeQuery()){return rows.next();}
+        }
+    }
+    /** Quest evidence only. Do not load kill, trade or other unrelated payloads. */
+    public List<TxRecord> deliveredForgeHistory(Connection c,UUID owner)throws SQLException{
+        return findByOwnerAndSql(c,owner,"""
+                SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action,
+                       payload_json, payload_hash, state, created_at, updated_at FROM item_tx_ledger
+                WHERE owner_uuid=? AND owner_generation_id=ashen_expected(owner_uuid)
+                  AND delivery_attempt IS NULL AND state='DELIVERED' AND action IN ('CRAFT_T1','TIER_UPGRADE')
+                ORDER BY created_at ASC
+                """);
+    }
+    public List<TxRecord> reputationHistory(Connection c,UUID owner)throws SQLException{
+        return findByOwnerAndSql(c,owner,"""
+                SELECT owner_generation_id, request_key, delivery_attempt, tx_id, owner_uuid, action,
+                       payload_json, payload_hash, state, created_at, updated_at FROM item_tx_ledger
+                WHERE owner_uuid=? AND owner_generation_id=ashen_expected(owner_uuid) AND action='FACTION_REPUTATION_V1'
+                """);
+    }
+
     private static TxRecord mapRow(ResultSet rs) throws SQLException {
         return new TxRecord(
                 UUID.fromString(rs.getString("tx_id")),

@@ -1,0 +1,41 @@
+{
+  "stats": {
+    "tests": 1567,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 487,
+  "xml": 176,
+  "tests": [
+    "externalChangeUsesFractionAndNoFalseLethal",
+    "everySpeciesKeepsRealPoolUntilLastFraction"
+  ],
+  "source_manifest": "6203398312d5cf1f1ead2d35ae9e5892367de549ec94835f396c2400eaec44a0",
+  "jar": "0db85c448ff56a47394a6e1cd4169511cece1060f24d3f830dce2f34f475b9fe",
+  "play": [
+    "\u001b[31;1m[20:54:17 ERROR]: Failed to request yggdrasil public key",
+    "[20:54:20 INFO]: [BossHealthProbe] Loading server plugin BossHealthProbe v1",
+    "[20:54:25 INFO]: [BossHealthProbe] Enabling BossHealthProbe v1",
+    "[20:54:28 INFO]: [BossHealthProbe] boss-health valthera_armored_warbear 394b7deb-3e1a-431c-8cfb-ec4d84315a96 logical=1750 body=[1024.0, 424.813720703125, 0.07314285635948181, 0.0] deaths=1",
+    "[20:54:28 INFO]: [BossHealthProbe] boss-health valthera_crimson_executioner df96aed9-4537-4707-8c82-997295aa1d84 logical=1450 body=[1024.0, 300.8441467285156, 0.08827586472034454, 0.0] deaths=1",
+    "[20:54:28 INFO]: [BossHealthProbe] boss-health valthera_gilded_warhound e6397aaf-b492-4650-bb79-249c06508278 logical=1300 body=[1024.0, 217.403076171875, 0.09846153855323792, 0.0] deaths=1",
+    "[20:54:28 INFO]: [BossHealthProbe] boss-health valthera_wardstone_colossus b9e61e92-4e61-4345-8717-040666fa3322 logical=1940 body=[1024.0, 483.4969177246094, 0.06597938388586044, 0.0] deaths=1",
+    "[20:54:28 INFO]: [BossHealthProbe] boss-health valthera_fallen_guardian 01e6381b-6b5e-4972-9b9c-50537034d227 logical=5320 body=[1024.0, 826.8992309570312, 0.024060150608420372, 0.0] deaths=1",
+    "[20:54:28 INFO]: [BossHealthProbe] boss-health-verified=5",
+    "[20:54:28 INFO]: [BossHealthProbe] boss-health-finished",
+    "[20:54:28 INFO]: [BossHealthProbe] Disabling BossHealthProbe v1",
+    "[20:54:30 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_bosshp\\focused.log": "bd90b8038bc6bafdf97cffc4c1f0f17b1ca9e3afd67ad32f921e196ce14e90df",
+    ".runtime_sandbox\\m4_valthera_bosshp\\regression.log": "cb970a6bf1cd73f621f4aa17a8ea4fff1c756127fa4af1117d2ada02e5c069e5",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox\\m4_valthera_bosshp\\play\\paper.log": "486718c60d4b866535e9f4315ac68b727740cc748e4a43d5de29625d379110fb",
+    ".runtime_sandbox\\m4_valthera_bosshp\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_bosshp\\play\\server\\plugins\\AshenRPG.jar": "0db85c448ff56a47394a6e1cd4169511cece1060f24d3f830dce2f34f475b9fe",
+    ".runtime_sandbox\\m4_valthera_bosshp\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_bosshp\\play\\server\\plugins\\BossHealthProbe.jar": "c5e2e26b456373cf258320a5c8f72c4528b8ca1371bf80dbe28fbd188e0e3c8a",
+    ".runtime_sandbox\\m4_valthera_bosshp\\play\\server\\plugins\\ValtheraVisuals.jar": "1d10a5fd7d039274ab02404552c523054ceabfb62a5d5b968bd88d05b9c361f8"
+  }
+}

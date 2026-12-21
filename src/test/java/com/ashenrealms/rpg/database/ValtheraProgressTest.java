@@ -20,6 +20,32 @@ class ValtheraProgressTest {
         f.manager.loadPlayer(f.u, "QA", epoch).join();
     }
 
+    @Test void dawnwatchRequiresTrainingClassAndCurrentSession() {
+        assertFalse(f.manager.mayEnterDawnwatch(f.u,1,epoch).join());
+        assertTrue(f.manager.completeValtheraTraining(f.u,1,epoch).join());
+        assertFalse(f.manager.mayEnterDawnwatch(f.u,1,epoch).join());
+        assertTrue(f.manager.selectClass(f.u,PlayerClass.VANGUARD).join().isSuccess());
+        assertTrue(f.manager.mayEnterDawnwatch(f.u,1,epoch).join());
+        assertFalse(f.manager.mayEnterTraining(f.u,1,epoch).join());
+        assertFalse(f.manager.mayEnterDawnwatch(f.u,2,epoch).join());
+        f.manager.sessions().beginSession(f.u);
+        assertFalse(f.manager.mayEnterDawnwatch(f.u,1,epoch).join());
+    }
+
+    @Test void dawnwatchRejectsStaleCacheAndMissingUnlock() throws Exception {
+        assertTrue(f.manager.completeValtheraTraining(f.u,1,epoch).join());
+        var cached=f.manager.getCached(f.u).orElseThrow();
+        cached.setPlayerClass(PlayerClass.VANGUARD);
+        assertFalse(f.manager.mayEnterDawnwatch(f.u,1,epoch).join());
+        cached.setPlayerClass(null);
+        assertTrue(f.manager.selectClass(f.u,PlayerClass.VANGUARD).join().isSuccess());
+        f.db.forCharacter(f.u,c->{
+            try(var q=c.createStatement()){return q.executeUpdate("DELETE FROM player_floors");}
+        }).join();
+        assertFalse(f.manager.mayEnterDawnwatch(f.u,1,epoch).join());
+        assertEquals(0,f.scalar("SELECT count(*) FROM player_floors"));
+    }
+
     @Test void entryOnlyReadsUnlockedProgressForTheAdmittedGeneration() {
         assertTrue(f.manager.mayEnterTraining(f.u, 1, epoch).join());
         assertFalse(f.manager.mayEnterTraining(f.u, 2, epoch).join());

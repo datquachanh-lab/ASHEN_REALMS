@@ -61,6 +61,27 @@ class GenerationIdentityTest {
         return manager.reviewReset(id,expected).thenCompose(review->manager.resetConfirmed(id,expected,review));
     }
 
+    @Test void receiptPagesExcludePriorLifeEvenWithSameOwnerAndCreationTime(){
+        create();
+        UUID old=UUID.randomUUID();
+        db.forGeneration(u,1,c->{
+            assertTrue(ledger.recordPendingDelivery(c,old,u,"QA_HISTORY","{}"));
+            assertTrue(ledger.markDelivered(c,old));
+            return null;
+        }).join();
+        assertTrue(confirmPreview(u,1).join());
+        create();
+        assertThrows(CompletionException.class,()->db.forGeneration(u,2,c->
+                ledger.personalPage(c,u,old,Set.of("QA_HISTORY"),row->Optional.of(row.txId()))).join());
+        UUID current=UUID.randomUUID();
+        var page=db.forGeneration(u,2,c->{
+            assertTrue(ledger.recordPendingDelivery(c,current,u,"QA_HISTORY","{}"));
+            assertTrue(ledger.markDelivered(c,current));
+            return ledger.personalPage(c,u,null,Set.of("QA_HISTORY"),row->Optional.of(row.txId()));
+        }).join();
+        assertEquals(List.of(current),page.entries());
+        assertNull(page.before());
+    }
     @Test void g01NullIsNeverInferred() {
         create();
         assertNull(row().gender());

@@ -15,6 +15,11 @@ public final class CombatHits {
     public enum Outcome { UNTOUCHED, BLOCKED, APPLIED }
     public record Policy(boolean managed, boolean rejected, boolean pvp, boolean pvpEnabled, boolean exempt) {
         public boolean denied() { return rejected || (pvp && !pvpEnabled && !exempt); }
+        /** A Guardian encounter excludes hostile player contact in either direction, including duels. */
+        public Policy isolateGuardian(boolean attackerInTrial, boolean victimInTrial) {
+            if (!managed || !pvp || rejected || !(attackerInTrial || victimInTrial)) return this;
+            return new Policy(true, true, true, pvpEnabled, exempt);
+        }
     }
     public record Attack(DamageType type, DamageInput.Power power, DamageInput.Critical critical, double roll,
                          double basePoise, int level, boolean hyperArmor, boolean casting, CcInput control) {}
@@ -58,6 +63,13 @@ public final class CombatHits {
     public interface DefensePort { Defense capture(SessionKey target); }
     private static final Defense EMPTY=new Defense() {};
     private final List<Consumer<HitReport>> observers=new ArrayList<>();
+    /** One synchronous mob impact, with the original two session keys preserved. */
+    public record Protection(SessionKey ally,SessionKey protector,HitReport primary,HitReport redirected) {}
+    private final List<Consumer<Protection>> protections=new ArrayList<>();
+    public Runnable observeProtection(Consumer<Protection> observer){
+        protections.add(Objects.requireNonNull(observer));
+        return ()->protections.remove(observer);
+    }
     private DefensePort defensePort=key -> EMPTY;
     public interface SkillWriter extends AutoCloseable {
         HitReport player(SessionKey victim,Impact impact,Policy policy);
@@ -97,13 +109,28 @@ public final class CombatHits {
                        boolean alreadyCancelled, Attack hit, double fallDistance) {
         if (alreadyCancelled || !policy.managed()) return Outcome.UNTOUCHED;
         if (attacker != null && outgoingPending(attacker.uuid())) return Outcome.BLOCKED;
+        return resolve(target,attacker,cause,policy,hit,fallDistance,null,0).landed() ? Outcome.APPLIED : Outcome.BLOCKED;
+    }
+
+    /** The exact primary receipt, even if bond, lethal or parry callbacks publish nested hits. */
+    public HitReport mobHit(UUID source, SessionKey target, Cause cause, Policy policy, Attack hit, double pierce) {
+        if (cause!=Cause.DIRECT && cause!=Cause.PROJECTILE && cause!=Cause.DOT)
+            throw new IllegalArgumentException("Invalid mob damage source");
+        if (!(pierce>=0 && pierce<=1) || hit.control()!=null)
+            throw new IllegalArgumentException("Apply mob controls only after confirming a landed hit");
+        return resolve(target,null,cause,policy,hit,0,Objects.requireNonNull(source),pierce);
+    }
+
+    private HitReport resolve(SessionKey target,SessionKey attacker,Cause cause,Policy policy,Attack hit,
+                              double fallDistance,UUID mob,double pierce) {
         boolean direct=cause==Cause.DIRECT || cause==Cause.PROJECTILE;
         SkillPhase.Kind phase=switch(cause) {
             case PROJECTILE -> SkillPhase.Kind.PROJECTILE; case DOT -> SkillPhase.Kind.DOT;
             case DIRECT -> SkillPhase.Kind.MELEE; default -> SkillPhase.Kind.UTILITY;
         };
         var c=new HitContext(new HitReport.ImpactId(UUID.randomUUID(),phase,0,target.uuid()),"legacy_"+cause.name(),
-                false,attacker==null?null:attacker.uuid(),cause==Cause.LAVA?"FIRE":hit.type().name(),direct,false,false);
+                false,attacker==null?mob:attacker.uuid(),cause==Cause.LAVA?"FIRE":hit.type().name(),direct,false,false);
+        if (mob!=null && (!policy.managed() || resources.isCustodyPending(target.uuid()))) return deny(c,false);
         if (attacker!=null && !life.alive(attacker)) return deny(c,false);
         if (direct) life.attack(attacker);
         if (policy.denied() || !life.alive(target) || !resources.hasActiveEntry(target.uuid())) return deny(c,false);
@@ -121,18 +148,23 @@ public final class CombatHits {
         boolean parried=direct && (hooks.consumeParry(target) || defense.parry(c));
         double fraction=parried?.25:1;
         SessionKey recipient=direct?bond(target,defense):null;
+        HitReport redirected=null;
         life.shields.begin();
         try {
             if (recipient!=null && !target.equals(recipient) && life.alive(recipient) && resources.hasActiveEntry(recipient.uuid())) {
                 var bond=new HitContext(new HitReport.ImpactId(c.id.castId(),SkillPhase.Kind.UTILITY,0,recipient.uuid()),
                         "legacy_BOND",false,c.source,c.element,false,false,false);
-                legacyApply(recipient,Cause.BOND,hit,base,fraction*.25,policy.exempt(),bond,false,defensePort.capture(recipient));
+                redirected=legacyApply(recipient,Cause.BOND,hit,base,fraction*.25,policy.exempt(),bond,false,defensePort.capture(recipient),0);
                 fraction*=.75;
             }
-            legacyApply(target,cause,hit,base,fraction,policy.exempt(),c,parried,defense);
+            var result=legacyApply(target,cause,hit,base,fraction,policy.exempt(),c,parried,defense,pierce);
             life.tag(attacker);
+            if(mob!=null && redirected!=null && redirected.appliedHp()>0 && !protections.isEmpty()){
+                var event=new Protection(target,recipient,result,redirected);
+                for(var observer:List.copyOf(protections))observer.accept(event);
+            }
+            return result;
         } finally { life.shields.end(); }
-        return Outcome.APPLIED;
     }
     private SessionKey bond(SessionKey target,Defense defense) {
         SessionKey recipient=hooks.bondRecipient(target);
@@ -140,16 +172,23 @@ public final class CombatHits {
         return recipient!=null && !recipient.equals(target) && life.alive(recipient)
                 && resources.hasActiveEntry(recipient.uuid())?recipient:null;
     }
-    private Outcome deny(HitContext c,boolean evaded) { publish(rejected(c,TargetKind.PLAYER,evaded)); return Outcome.BLOCKED; }
+    private HitReport deny(HitContext c,boolean evaded) {
+        var result=rejected(c,TargetKind.PLAYER,evaded);
+        publish(result);
+        return result;
+    }
 
-    private void legacyApply(SessionKey key,Cause cause,Attack hit,double base,double fraction,boolean exempt,
-                             HitContext c,boolean parried,Defense defense) {
+    private HitReport legacyApply(SessionKey key,Cause cause,Attack hit,double base,double fraction,boolean exempt,
+                             HitContext c,boolean parried,Defense defense,double pierce) {
         var power=new DamageInput.Power(base*fraction,hit.power().stat(),hit.power().scalingRate(),hit.power().multiplier());
         var elem=cause==Cause.LAVA?hooks.fireElement(key):new DamageInput.Element(0,0);
-        var input=new DamageInput(hit.type(),power,hooks.armor(key),elem,hit.critical(),List.of(),List.of(),false,false,false);
+        var armor=hooks.armor(key);
+        if (pierce>0) armor=new DamageInput.Armor(armor.defense(),armor.resistance(),
+                1-(1-armor.penetrationPct())*(1-pierce),armor.penetrationFlat());
+        var input=new DamageInput(hit.type(),power,armor,elem,hit.critical(),List.of(),List.of(),false,false,false);
         var damage=calculator.calculate(defense.modifiers(c,hooks.modifiers(c,key,input)),hit.roll());
         boolean poise=cause!=Cause.BOND && cause!=Cause.DOT;
-        commit(key,c,damage.finalDamage(),damage.critical(),parried,poise,hit.basePoise(),hit.level(),hit.hyperArmor(),
+        return commit(key,c,damage.finalDamage(),damage.critical(),parried,poise,hit.basePoise(),hit.level(),hit.hyperArmor(),
                 hit.casting(),poise?hit.control():null,cause==Cause.VOID,exempt,defense);
     }
 

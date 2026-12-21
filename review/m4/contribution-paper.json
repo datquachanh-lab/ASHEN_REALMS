@@ -1,0 +1,66 @@
+{
+  "scope": "Paper services, five synthetic participants. Injected damage and support amounts, no live skill cast. Idle and departed excluded. No client.",
+  "focused": 292,
+  "regression": 1710,
+  "models": 161,
+  "rejected": 181286,
+  "prior_receipts": 2296,
+  "added": 3,
+  "results": [
+    {
+      "id": "bcfca660-23be-4c9a-bf35-22d00af0f774",
+      "role": "killer",
+      "encounter": "f846a7a3-0fcc-421a-b7ab-3662c600d258",
+      "gold": 4703,
+      "materials": {
+        "mat_floor_13": 28,
+        "mat_floor_14": 10,
+        "stone_t6": 11
+      }
+    },
+    {
+      "id": "995cda5b-526b-4d98-a486-d43edf17d000",
+      "role": "damage",
+      "encounter": "f846a7a3-0fcc-421a-b7ab-3662c600d258",
+      "gold": 5032,
+      "materials": {
+        "mat_floor_13": 21,
+        "mat_floor_14": 14,
+        "stone_t6": 10
+      }
+    },
+    {
+      "id": "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+      "role": "support",
+      "encounter": "f846a7a3-0fcc-421a-b7ab-3662c600d258",
+      "gold": 4593,
+      "materials": {
+        "mat_floor_13": 22,
+        "mat_floor_14": 12,
+        "stone_t6": 10
+      }
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[08:25:49 ERROR]: Failed to request yggdrasil public key",
+    "\u001b[m\u001b[33;1m[08:25:49 WARN]: Missing data pack file/survey",
+    "[08:26:03 INFO]: [ContributionProbe] contribution-models=161 denied=181286",
+    "[08:26:03 INFO]: [ContributionProbe] contribution-award=bcfca660-23be-4c9a-bf35-22d00af0f774 encounter=f846a7a3-0fcc-421a-b7ab-3662c600d258 receipt=c3dcfed3-ab24-38d7-8254-68786ad7db1a",
+    "[08:26:03 INFO]: [ContributionProbe] contribution-award=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e encounter=f846a7a3-0fcc-421a-b7ab-3662c600d258 receipt=ad48883d-ba37-3699-8970-ff9244d4ae4b",
+    "[08:26:03 INFO]: [ContributionProbe] contribution-award=995cda5b-526b-4d98-a486-d43edf17d000 encounter=f846a7a3-0fcc-421a-b7ab-3662c600d258 receipt=2910490a-43dc-3e8b-b88f-2947048e5337",
+    "[08:26:03 INFO]: [ContributionProbe] contribution-verified",
+    "[08:26:03 INFO]: [ContributionProbe] contribution-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_contrib2/play/server/plugins/AshenRPG/ashen_realms.db": "6f587b1f4a57f563474d05620aad86832f1c25c891e13d9ebadb514e6bebc18c",
+    ".runtime_sandbox/m4_contrib2/target/AshenRPG.jar": "1cf6d07ac1c967e82beb77d36997e6818bbca6e95ae0a027272656f686bb864b",
+    ".runtime_sandbox/m4_contrib2/play/paper.log": "e6dce7808fd222705813c620f6cd16360f762bf036b28fc2cb437ae1d8d68144",
+    ".runtime_sandbox/m4_contrib2/play/server/plugins/AshenRPG/config.yml": "1617e84624bd21245fe4cd935e3998cf57792f8ad06eaf54b10d7166362f3361",
+    ".runtime_sandbox/m4_contrib2/play/server/plugins/ContributionProbe.jar": "59f1a91eb269741c4fc2e1f80a38f3acf1df5334586548ff6b5d1b420a83178e",
+    "review/m4/probe/ContributionProbe.java": "8441777024b533b25f800bafbd48a4fbbb7ad4f4d8389eacc7ae50df9a73aacc",
+    ".runtime_sandbox/m4_contrib2/focused.log": "45952b9f663b2b7ff5614a9b3063e974a8a063eeb570690d9b120dad85660961",
+    ".runtime_sandbox/m4_contrib2/regression.log": "d6edd79e90d717ff526d619f32888d630491dafc97a39653f5b18103b87d26ef",
+    "src/main/resources/config/mob_models.sha256": "ec13611d808c219e2ea4f26aa3fff3a57a1a4360658e4afdd511121da90730a3"
+  }
+}

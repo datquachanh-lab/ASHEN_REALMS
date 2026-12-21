@@ -1,0 +1,250 @@
+{
+  "stats": {
+    "tests": 1627,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 513,
+  "xml": 186,
+  "tests": [
+    "refuseInvalidAndRetainYawClearance",
+    "dimensionsUseArtAndHost",
+    "hoverAndContactCurve",
+    "staggerKeepsCooldownAndPeck",
+    "diveKeepsDamageAndDodgeWindow",
+    "exclusionsAndCooldown",
+    "canonicalDropsSeparateFromProgression",
+    "guardianRequiresArenaPartyAndKey",
+    "questChain",
+    "everySpawnTicket",
+    "antiFarmBoundaries"
+  ],
+  "source_manifest": "bc502548269128677290443110e49151af05aa19b3c49036b8982b9ca793f0c0",
+  "jar": "929605e5360db1d596f848a85e1562132161ce39d5c9303446a47badb85e93d1",
+  "play": {
+    "functions": 64,
+    "commands": 4688,
+    "steps": {
+      "npc_world_01_quest": 20,
+      "npc_world_01_blacksmith": 23,
+      "npc_world_01_gatekeeper": 45,
+      "south": 115,
+      "north": 117,
+      "guardian": null,
+      "valthera_armored_warbear": 28,
+      "valthera_crimson_executioner": 27,
+      "valthera_gilded_warhound": 28,
+      "valthera_wardstone_colossus": 28
+    },
+    "log": [
+      "\u001b[31;1m[22:29:01 ERROR]: Failed to request yggdrasil public key",
+      "[22:29:04 INFO]: [MapProbe] Loading server plugin MapProbe v1",
+      "[22:29:09 INFO]: [MapProbe] Enabling MapProbe v1",
+      "[22:29:19 INFO]: [MapProbe] survey-built=64 chunks=252",
+      "[22:29:19 INFO]: [MapProbe] survey-npc=npc_world_01_quest site=78,66,172",
+      "[22:29:19 INFO]: [MapProbe] survey-npc=npc_world_01_blacksmith site=114,66,171",
+      "[22:29:19 INFO]: [MapProbe] survey-npc=npc_world_01_gatekeeper site=95,66,220",
+      "[22:29:19 INFO]: [MapProbe] survey-guardian=474,74,479",
+      "[22:29:19 INFO]: [MapProbe] survey-lair=valthera_armored_warbear site=-283,72,-320",
+      "[22:29:19 INFO]: [MapProbe] survey-lair=valthera_crimson_executioner site=338,72,-280",
+      "[22:29:19 INFO]: [MapProbe] survey-lair=valthera_gilded_warhound site=-343,70,260",
+      "[22:29:19 INFO]: [MapProbe] survey-lair=valthera_wardstone_colossus site=257,72,320",
+      "[22:29:19 INFO]: [MapProbe] survey-verified=8",
+      "[22:29:19 INFO]: [MapProbe] survey-finished",
+      "[22:29:20 INFO]: [MapProbe] Disabling MapProbe v1",
+      "[22:29:22 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+    ]
+  },
+  "play2": {
+    "functions": 70,
+    "commands": 4770,
+    "steps": {
+      "npc_world_01_quest": 20,
+      "npc_world_01_blacksmith": 23,
+      "npc_world_01_gatekeeper": 45,
+      "south": 115,
+      "north": 117,
+      "guardian": 68,
+      "valthera_armored_warbear": 28,
+      "valthera_crimson_executioner": 27,
+      "valthera_gilded_warhound": 28,
+      "valthera_wardstone_colossus": 28
+    },
+    "log": [
+      "\u001b[31;1m[22:31:37 ERROR]: Failed to request yggdrasil public key",
+      "[22:31:39 INFO]: [MapProbe] Loading server plugin MapProbe v1",
+      "[22:31:44 INFO]: [MapProbe] Enabling MapProbe v1",
+      "[22:31:54 INFO]: [MapProbe] survey-built=70 chunks=308",
+      "[22:31:55 INFO]: [MapProbe] survey-npc=npc_world_01_quest site=78,66,172",
+      "[22:31:55 INFO]: [MapProbe] survey-npc=npc_world_01_blacksmith site=114,66,171",
+      "[22:31:55 INFO]: [MapProbe] survey-npc=npc_world_01_gatekeeper site=95,66,220",
+      "[22:31:55 INFO]: [MapProbe] survey-guardian=474,74,479",
+      "[22:31:55 INFO]: [MapProbe] survey-lair=valthera_armored_warbear site=-283,72,-320",
+      "[22:31:55 INFO]: [MapProbe] survey-lair=valthera_crimson_executioner site=338,72,-280",
+      "[22:31:55 INFO]: [MapProbe] survey-lair=valthera_gilded_warhound site=-343,70,260",
+      "[22:31:55 INFO]: [MapProbe] survey-lair=valthera_wardstone_colossus site=257,72,320",
+      "[22:31:55 INFO]: [MapProbe] survey-verified=8",
+      "[22:31:55 INFO]: [MapProbe] survey-finished",
+      "[22:31:55 INFO]: [MapProbe] Disabling MapProbe v1",
+      "[22:31:57 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+    ]
+  },
+  "route": [
+    [
+      [
+        95,
+        66,
+        175
+      ],
+      [
+        95,
+        66,
+        290
+      ],
+      115
+    ],
+    [
+      [
+        95,
+        66,
+        290
+      ],
+      [
+        95,
+        66,
+        370
+      ],
+      80
+    ],
+    [
+      [
+        95,
+        66,
+        370
+      ],
+      [
+        195,
+        66,
+        370
+      ],
+      100
+    ],
+    [
+      [
+        195,
+        66,
+        370
+      ],
+      [
+        295,
+        66,
+        370
+      ],
+      100
+    ],
+    [
+      [
+        295,
+        66,
+        370
+      ],
+      [
+        395,
+        66,
+        370
+      ],
+      100
+    ],
+    [
+      [
+        395,
+        66,
+        370
+      ],
+      [
+        480,
+        66,
+        370
+      ],
+      85
+    ],
+    [
+      [
+        480,
+        66,
+        370
+      ],
+      [
+        480,
+        66,
+        417
+      ],
+      47
+    ],
+    [
+      [
+        480,
+        66,
+        417
+      ],
+      [
+        474,
+        74,
+        479
+      ],
+      68
+    ]
+  ],
+  "geometry": "6a70a663fd0551c6107ef310bad3ebdc239b92a36be4ab6db576c909a1e510b2",
+  "hashes": {
+    "review\\m4\\probe\\MapProbe.java": "b796ab91b607692d76c6dde06518332eb7bd083216aaff2421ac948e37b34626",
+    "review\\m4\\DAWNWATCH.png": "aa673ea06f9b90cbb482e45182e6e7ce63abc3c371a77f784597ee908f970d6d",
+    ".runtime_sandbox\\m4_valthera_map2\\focused.log": "ba643f1c89137fe0e3349db74e30644092d789aef151334007dac1d7814e3ce1",
+    ".runtime_sandbox\\m4_valthera_map2\\regression.log": "d98fc56e7fab48e4d0b1c3184fe77c72c1fe9cea1469fbb680bdc98eb6bcd3b8",
+    ".runtime_sandbox\\m4_valthera_map\\focused.log": "e89c5b15b7c67e0e1b67f1f1ca2ec1b5de452f411ce8e1245dc504e42fff5ee8",
+    "tools\\m4\\survey_routes.py": "af69c718a5d82a80470b6651fbec9820c693cce7850d29ee9b901a300c3820ec",
+    "tools\\m4\\stage_dawnwatch.py": "fc519153146a5687171ce7f0980de865a21b778625199997bfc4468d3f7e2c02",
+    "tools\\m4\\draw_survey.py": "dc9ef8d26f69859fc91cf8f9588d573d166fccef7efadde6e62fcada85dcbb43",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\paper.log": "9a635d8cb8313dfc565ff7bc002693cad79532d361f72b0430bf2c76d54b6016",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\plugins\\AshenRPG.jar": "929605e5360db1d596f848a85e1562132161ce39d5c9303446a47badb85e93d1",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\plugins\\MapProbe.jar": "25b13d6f62d67f310c933aba42d1ab25fa4d4da5e889a57a767515e35b5992a9",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\plugins\\ValtheraVisuals.jar": "c19ab78cff2e27e2388834474fbe877b3c9b3e0b8bffa3302e1ed421bc50868c",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.-1.-1.mca": "0f48ad908c1fe62755298565b0dd80677343b61af907cb21a432e5e7ec6434cb",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.-1.-2.mca": "436682bfdbce77cb43dd7985e370493f523426c0eb10c3c3bbdd861064c74ef3",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.-1.0.mca": "1b682e7c22ebd5d503ddea80ef2ef83d4841612881243ab0afc84f5ee932426d",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.-2.0.mca": "6ff04fdebade79f8b43ad11916f03a1844c0db0e7f4e71dbe1cc3c4a24e1b16a",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.0.-1.mca": "2fb7f78ff3ee880272d404f4c7928cc6162ea09a943aad5626b4a5f362a51a60",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.0.0.mca": "7f049c10fcb268e448ae5a86db26100175b4e6529852fe83e03e05fc814fdae0",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.0.1.mca": "c3af1197ad2edcc07e23f9a386fb700228575dea7a6007aacaf59cb2c6f82ce7",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.1.-1.mca": "3646957a8b31d20da07966ef9f9a0f6ab7d5f151f2ebc18bb77d459671ec5f62",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.1.0.mca": "95a3b85e9767e5ab0d19d2734f6a26cc2e20f405d2c949221981e6230df18603",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\region\\r.1.1.mca": "8eaeb53cd73379beeb788da0ca75e724eaeff97d8528d9e5ec3c7eda8a430cac",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\datapacks\\survey\\sources.json": "5cfe5b35ec75daafe62faf91733036183323c2c5d1ba291aaab6723a2f951b9d",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\datapacks\\survey\\plan.txt": "aba0bd65118ff38b8b0808562e2585d1447808aaff3076a491a68893413b9f60",
+    ".runtime_sandbox\\m4_valthera_map2\\play\\server\\floor_01_valthera\\datapacks\\survey\\lairs.txt": "cb9918fc6a8ff0d0f1ff8c110867473c5ae40871bff6a8d2510f7fb3dd59aef9",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\paper.log": "514a3315033c04313b5e4869a550cd513cf3e25c2119b0db67c28965679da1bc",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\plugins\\AshenRPG.jar": "929605e5360db1d596f848a85e1562132161ce39d5c9303446a47badb85e93d1",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\plugins\\MapProbe.jar": "545b783a6cf74b32c72cedba496aea677d29fedfdc7223c977394e56e34d0ca2",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\plugins\\ValtheraVisuals.jar": "8c2fd66342b98557e3a2f882c0e051ce8849177e6839def8f20d56ab705427e1",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.-1.-1.mca": "efea68b1691f9b7bb08d325038f9923584915b450eed4db4811fe6a4ea5ff2dc",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.-1.-2.mca": "774c87ee5b4dac6cbff4aeaad20eb09b49ae174c0635c1abfbe68d3855ddd7bb",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.-1.0.mca": "9ff331059b75454a38bcb7ded9f526489a8a7b2fafacfc5063a321087203d4d0",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.-1.1.mca": "f6e1de6a00d267e2e95da2c7a4c4c6758ce017f560b45b56b6ca0cdc3abd3931",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.-2.0.mca": "15713fff5457f6aabc77fdfd5acdb96fa4f6544f07d40d7b26b72582b38458e6",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.0.-1.mca": "618e87a81b28fb3a7d7a09bcb35ce51967bca2726251ce6c1fa38681a67598a3",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.0.0.mca": "0efc32fc6a12287a125f4f2a2b74b5e447ceff2f1215c5a741ce8358d67d44c0",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.0.1.mca": "ce0fb918a06181d430991891234802eca9552cff7bdde26af5d6cab30d85785b",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.1.-1.mca": "9a6ab1dd994395b84a9fdee926bb39e2651051684e122b78f6cece216d9520ab",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.1.0.mca": "099dce73b643ecd6decf3d70b2d9ba93d2c89d5d27ed4b3ca2f39611e14f556f",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\region\\r.1.1.mca": "e420a67ce5489a4067f43c26d512bfa6f37919fdd6bb326e6709c3ec88c407bc",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\datapacks\\survey\\sources.json": "5cfe5b35ec75daafe62faf91733036183323c2c5d1ba291aaab6723a2f951b9d",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\datapacks\\survey\\plan.txt": "8c804d375f4bf76215f6924f307d98c169071db9ce4f65351ba7429d8d84cade",
+    ".runtime_sandbox\\m4_valthera_map2\\play2\\server\\floor_01_valthera\\datapacks\\survey\\lairs.txt": "cb9918fc6a8ff0d0f1ff8c110867473c5ae40871bff6a8d2510f7fb3dd59aef9",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c"
+  }
+}

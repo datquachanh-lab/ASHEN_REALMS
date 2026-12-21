@@ -18,6 +18,23 @@ class ValtheraTrainingTest {
     private final ValtheraTraining training = new ValtheraTraining();
     private final Life life = new Life(new SessionKey(UUID.randomUUID(), 1), 1, UUID.randomUUID());
 
+    @Test void directionsRetireWithLifeWithoutAwardingAnObjective(){
+        String road="Test trail";
+        String first=training.fieldHint(life,1,true,road);
+        assertTrue(first.contains("0/2") && first.contains(road) && first.contains("an toàn"));
+        assertEquals(STARTED,training.advance(life,1,INTRO));
+        assertEquals(NEED_BLADE,training.advance(life,1,DODGE));
+        assertTrue(training.fieldHint(life,1,false,road).contains(road));
+        assertNull(training.fieldHint(life,2,false,road));
+        training.retire(life);
+        Life revived=new Life(life.session(),2,life.world());
+        assertEquals(first,training.fieldHint(revived,1,true,road));
+        assertEquals(NEED_DODGE,training.advance(revived,1,BLADE));
+        assertFalse(training.fieldHint(revived,1,true,road).contains(road));
+        assertEquals(SUBMIT,training.advance(revived,1,DODGE));
+        assertEquals(training.hint(revived,1),training.fieldHint(revived,1,true,road));
+    }
+
     @ParameterizedTest @ValueSource(booleans = {true, false})
     void eitherOrderAndNoRepeat(boolean dodgeFirst) {
         var a = dodgeFirst ? DODGE : BLADE;

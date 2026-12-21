@@ -1,0 +1,46 @@
+{
+  "scope": "Real Paper services, SQLite key checks, synthetic trial membership passed to policy and skill candidate. No player login, attack events or PvP client.",
+  "focused": 271,
+  "regression": 1883,
+  "suites": 255,
+  "runs": [
+    {
+      "log": "paper.log",
+      "cases": 35,
+      "contacts": 770,
+      "errors": [
+        "\u001b[31;1m[05:10:00 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "cases": 35,
+      "contacts": 770,
+      "errors": [
+        "\u001b[31;1m[05:10:22 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "tables": 16,
+  "sha256": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_trialguard/target/AshenRPG.jar": "c963d7f5f8975139f96e799526ce737c6c5c1ba041d0e787ee3fbd3cd1ea3756",
+    ".runtime_sandbox/m4_trialguard/package.log": "1e30227104e7565f3e0f5cdc9f4fd8bcba5609d6ee202a5248c2b57a900cbbcf",
+    "review/m4/probe/TrialguardProbe.java": "bad48811fafdbcc3fed6d75a6a502d4acb8d437b7e4e511c6e3fcb3837287a1a",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/run_surge.py": "05a1070e2ee0e4ce637a7ff0270ba0ecb8ef1ea2bdd42cf075bfebafecc0dd19",
+    "tools/m4/audit_trialguard.py": "da82b62382ede8b9a688fe01a73f5b39577fb53e3d9bb401342a0a860e1f6c77",
+    "src/main/java/com/ashenrealms/rpg/combat/CombatHits.java": "f23b87b243bfc5fdfabc6f031d2079b6203e03e3299853cb1667c4e633a90762",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperCombat.java": "f62ec861484b61bf2d63e531534667fc9c010d9736eecc9461efb8cc0a952596",
+    "src/test/java/com/ashenrealms/rpg/combat/GuardianIsolationTest.java": "7e5f03134885cdf3eb6830c328f31d42d1fe606b16475673ff253533f4188cb9",
+    ".runtime_sandbox/m4_trialguard/focused.log": "479d557d203fa3c6609bd712aee546ff42b1e187d27e47b1a779a49ec2642980",
+    ".runtime_sandbox/m4_trialguard/regression.log": "5114b03a9847976178dc2018679a02ac6215cc136b99c5fb413f55779be2602e",
+    ".runtime_sandbox/m4_trialguard/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_trialguard/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_trialguard/play/server/plugins/TrialguardProbe.jar": "556311f35fa22e43e0b2566d7e88811e9447fde9a48bfa29d16ad68895590f10",
+    ".runtime_sandbox/m4_trialguard/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_trialguard/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    ".runtime_sandbox/m4_trialguard/play/paper.log": "702a9b72e9878dcee8713d9aa0fbaa391a19aaa3c07d7986366689fee85e67a5",
+    ".runtime_sandbox/m4_trialguard/play/restart.log": "99fc3728cea8fd61167c36bee14c8093281982979d3e5d53f348066ff4bf84ac"
+  }
+}

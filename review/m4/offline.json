@@ -1,0 +1,32 @@
+{
+  "inputs": 469,
+  "inputs_sha256": "2a142b745c89d3ff44557a225d2c19ba248a02431b5bf35086b4ec1144bcc14b",
+  "suites": 169,
+  "counts": [
+    1519,
+    0,
+    0,
+    0
+  ],
+  "logs": {
+    ".runtime_sandbox\\m4_valthera_wallet\\focused.log": "7bae2acf9f85fb2566a7c1a3cbf8495754ffe1d344b40f614fdef3d869023528",
+    ".runtime_sandbox\\m4_valthera_wallet\\regression.log": "30b295e6e8f03698013584a7ac6d4d86188ba4208d6ae31d5b7aa2abe226c083"
+  },
+  "valthera": {
+    "TEST-com.ashenrealms.rpg.database.ValtheraProgressTest.xml": "c9b7872b8ded254a22093e08dc98980e1b79ece021e5a893f38e669735356554",
+    "TEST-com.ashenrealms.rpg.listeners.ValtheraTrainingTest.xml": "40618ddb7a40880039f83634907389b07a0e1182628c4054ffb4b20c8ffb5b39",
+    "TEST-com.ashenrealms.rpg.world.valthera.ValtheraLootTest.xml": "cf973f09041bb37a0f16a6bdbf2baa135a7539c69f30051bd529ee84dcf8062c",
+    "TEST-com.ashenrealms.rpg.world.valthera.ValtheraTest.xml": "23ed75de33d76e1c4e05b61ebb2933524d4d615d68a07db0628605651fe43f6c"
+  },
+  "sources": {
+    "src/main/java/com/ashenrealms/rpg/listeners/ValtheraTraining.java": "353f23c4e945f08ea8ae80b8ca0804d37997d5e40ffe60920d34fe1c3ae08aa9",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/Valthera.java": "fbe59041daa8ba4c26fd6aaaf3117e0c5003934429a5392652c84001aaf2629e",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraLoot.java": "4c8bb4801a776a666dd30659fa6f305c0720e34ba79db9af6e5703c85274795b",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraQuests.java": "559dc33073b69d4463f269a5060f9f6205aa51d50130a2436994dcf35ef435ed",
+    "src/main/resources/config/valthera.yml": "f1f81f0e5739bd410a041d29b25635bf23861f6a2ee3ac1926bfe444e1df0791",
+    "src/test/java/com/ashenrealms/rpg/database/ValtheraProgressTest.java": "90698f699dd0d84c8fd0472f6a530d61011c74a66c31060d4f2bc5c0668f3df5",
+    "src/test/java/com/ashenrealms/rpg/listeners/ValtheraTrainingTest.java": "95c3772f5033d67395a45e84089160a2592b90836f46ed9165a216948768364b",
+    "src/test/java/com/ashenrealms/rpg/world/valthera/ValtheraLootTest.java": "2d2adef4af4ccac111da682e978d10f44607df3fc9cce70d658ed9cd7d55f1aa",
+    "src/test/java/com/ashenrealms/rpg/world/valthera/ValtheraTest.java": "423181d753cb5559b47ed3d31eb25a7bce411d9ed2f67bf6451fdd22e417a998"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "scope": "Paper service and inventory creation, seven synthetic owners, one disabled menu. No client, click or teleport.",
+  "inputs": 565,
+  "focused": 308,
+  "regression": 1716,
+  "unchanged_tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "lines": [
+    "\u001b[31;1m[08:40:44 ERROR]: Failed to request yggdrasil public key",
+    "\u001b[m\u001b[33;1m[08:40:44 WARN]: Missing data pack file/survey",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-owner=bcfca660-23be-4c9a-bf35-22d00af0f774 gates=8",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-owner=995cda5b-526b-4d98-a486-d43edf17d000 gates=8",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-owner=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e gates=8",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-owner=bee3c2bb-abf5-45dc-885a-42dd2b916702 gates=8",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-owner=1715d752-8aa8-40ce-9ea8-4043f753928a gates=8",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-owner=caaa7e1a-ce34-4500-b4b4-68e509290fa5 gates=8",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-owner=886d3858-bf91-407c-81c5-8d5efc5be7a7 gates=8",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-verified",
+    "[08:40:56 INFO]: [DirectoryProbe] directory-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_directory3/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_directory3/target/AshenRPG.jar": "29fa474ec020168b757b1cc5006a4a9bc6e828c1bb0e44033c1d1c7e282ebe1f",
+    ".runtime_sandbox/m4_directory3/play/paper.log": "7610d99ffb2cfe28f54229eec17e72ab69174a5e8f864107d19cd5b45fddd598",
+    ".runtime_sandbox/m4_directory3/play/server/plugins/AshenRPG/config.yml": "1617e84624bd21245fe4cd935e3998cf57792f8ad06eaf54b10d7166362f3361",
+    ".runtime_sandbox/m4_directory3/play/server/plugins/DirectoryProbe.jar": "fe3a08a40569a66ec6c3e530dae9c5920799240cb8fc660cf3a4b8faa2e396df",
+    "review/m4/probe/DirectoryProbe.java": "c5548aee4030953ad9567f49ccc9882eafe33b97314b5d2385b6ac445d799dae",
+    ".runtime_sandbox/m4_directory3/focused.log": "c94123924cca27c0f27f1099fa31c42de84e5b35dcb79d3a0c7ab86242339a42",
+    ".runtime_sandbox/m4_directory3/regression.log": "5788da4bafad5efe7e1fd7e7bb8e93d81ac04340b153496342ba84c787c9862c"
+  }
+}

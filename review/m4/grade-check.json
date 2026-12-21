@@ -1,0 +1,4196 @@
+{
+  "design": [
+    {
+      "world": "floor_01_valthera",
+      "columns": 165871,
+      "support": 2260,
+      "gold": 10,
+      "routes": 65,
+      "arena": {
+        "world": "floor_01_valthera",
+        "guardian": "valthera_fallen_guardian",
+        "marker": [
+          480,
+          73,
+          472
+        ],
+        "spawn": [
+          480,
+          74,
+          480
+        ],
+        "diameter": 5,
+        "height": 6,
+        "issues": [],
+        "status": "OK",
+        "flanks": [
+          [
+            475,
+            74,
+            480
+          ],
+          [
+            485,
+            74,
+            480
+          ]
+        ]
+      },
+      "npcs": [
+        {
+          "id": "npc_world_01_waystone",
+          "name": "Dawnwatch Waystone",
+          "role": "WAYSTONE_PORTAL",
+          "pos": [
+            95,
+            66,
+            175
+          ],
+          "via": [
+            [
+              95,
+              175
+            ],
+            [
+              95,
+              175
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_01_blacksmith",
+          "name": "Master Smith Gareth",
+          "role": "BLACKSMITH",
+          "command": "/ashen blacksmith",
+          "pos": [
+            115,
+            66,
+            172
+          ],
+          "via": [
+            [
+              95,
+              175
+            ],
+            [
+              115,
+              172
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_01_quest",
+          "name": "Commander Aldric",
+          "role": "MAIN_QUEST_GIVER",
+          "pos": [
+            78,
+            66,
+            172
+          ],
+          "via": [
+            [
+              95,
+              175
+            ],
+            [
+              78,
+              172
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_01_merchant",
+          "name": "Merchant Elena",
+          "role": "MERCHANT",
+          "pos": [
+            110,
+            66,
+            195
+          ],
+          "via": [
+            [
+              95,
+              175
+            ],
+            [
+              110,
+              195
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_01_vault",
+          "name": "Dawnwatch Quartermaster",
+          "role": "GUILD_VAULT",
+          "pos": [
+            80,
+            66,
+            195
+          ],
+          "via": [
+            [
+              95,
+              175
+            ],
+            [
+              80,
+              195
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_01_gatekeeper",
+          "name": "Warden Captain Vance",
+          "role": "BOSS_GATEKEEPER",
+          "pos": [
+            95,
+            66,
+            220
+          ],
+          "via": [
+            [
+              95,
+              175
+            ],
+            [
+              103,
+              196
+            ],
+            [
+              103,
+              220
+            ],
+            [
+              95,
+              220
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        {
+          "zone": 1,
+          "center": [
+            20,
+            66,
+            -50
+          ],
+          "referenceFeet": 66,
+          "columns": 3722,
+          "status": "WITNESS",
+          "openColumns": 3722,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "valthera_ash_boar",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3722,
+              "unknown": 0,
+              "example": [
+                7,
+                66,
+                -92
+              ]
+            },
+            {
+              "id": "valthera_ashen_wolf",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3722,
+              "unknown": 0,
+              "example": [
+                7,
+                66,
+                -92
+              ]
+            },
+            {
+              "id": "valthera_hollow_archer",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3722,
+              "unknown": 0,
+              "example": [
+                7,
+                66,
+                -92
+              ]
+            },
+            {
+              "id": "valthera_moss_crawler",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3722,
+              "unknown": 0,
+              "example": [
+                7,
+                66,
+                -92
+              ]
+            },
+            {
+              "id": "valthera_briar_stalker",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 2,
+              "valid": 3722,
+              "unknown": 0,
+              "example": [
+                7,
+                66,
+                -92
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 2,
+          "center": [
+            297,
+            66,
+            36
+          ],
+          "referenceFeet": 66,
+          "columns": 3004,
+          "status": "WITNESS",
+          "openColumns": 3004,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "valthera_ash_cultist",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3004,
+              "unknown": 0,
+              "example": [
+                325,
+                66,
+                3
+              ]
+            },
+            {
+              "id": "valthera_fallen_militia",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3004,
+              "unknown": 0,
+              "example": [
+                325,
+                66,
+                3
+              ]
+            },
+            {
+              "id": "valthera_hollow_archer",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3004,
+              "unknown": 0,
+              "example": [
+                325,
+                66,
+                3
+              ]
+            },
+            {
+              "id": "valthera_moss_crawler",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3004,
+              "unknown": 0,
+              "example": [
+                325,
+                66,
+                3
+              ]
+            },
+            {
+              "id": "valthera_hollow_sharpshooter",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 3,
+              "valid": 3004,
+              "unknown": 0,
+              "example": [
+                325,
+                66,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 3,
+          "center": [
+            -259,
+            66,
+            0
+          ],
+          "referenceFeet": 66,
+          "columns": 4934,
+          "status": "WITNESS",
+          "openColumns": 4934,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "valthera_pebble_golem",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4934,
+              "unknown": 0,
+              "example": [
+                -277,
+                66,
+                -40
+              ]
+            },
+            {
+              "id": "valthera_rotting_hound",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4934,
+              "unknown": 0,
+              "example": [
+                -277,
+                66,
+                -40
+              ]
+            },
+            {
+              "id": "valthera_rusted_rat",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4934,
+              "unknown": 0,
+              "example": [
+                -277,
+                66,
+                -40
+              ]
+            },
+            {
+              "id": "valthera_scavenger_crow",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4934,
+              "unknown": 0,
+              "example": [
+                -277,
+                66,
+                -40
+              ]
+            },
+            {
+              "id": "valthera_moss_sentinel",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 3,
+              "valid": 4934,
+              "unknown": 0,
+              "example": [
+                -277,
+                66,
+                -40
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 4,
+          "center": [
+            -113,
+            66,
+            520
+          ],
+          "referenceFeet": 66,
+          "columns": 4456,
+          "status": "WITNESS",
+          "openColumns": 4456,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "valthera_rusted_rat",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4456,
+              "unknown": 0,
+              "example": [
+                -113,
+                66,
+                476
+              ]
+            },
+            {
+              "id": "valthera_scavenger_crow",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4456,
+              "unknown": 0,
+              "example": [
+                -113,
+                66,
+                476
+              ]
+            },
+            {
+              "id": "valthera_starving_brigand",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4456,
+              "unknown": 0,
+              "example": [
+                -113,
+                66,
+                476
+              ]
+            },
+            {
+              "id": "valthera_timber_bear",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4456,
+              "unknown": 0,
+              "example": [
+                -113,
+                66,
+                476
+              ]
+            },
+            {
+              "id": "valthera_oathbreaker_knight",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 3,
+              "valid": 4456,
+              "unknown": 0,
+              "example": [
+                -113,
+                66,
+                476
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 5,
+          "center": [
+            -475,
+            66,
+            -165
+          ],
+          "referenceFeet": 66,
+          "columns": 5057,
+          "status": "WITNESS",
+          "openColumns": 5057,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "valthera_ash_boar",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5057,
+              "unknown": 0,
+              "example": [
+                -475,
+                66,
+                -209
+              ]
+            },
+            {
+              "id": "valthera_ash_cultist",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5057,
+              "unknown": 0,
+              "example": [
+                -475,
+                66,
+                -209
+              ]
+            },
+            {
+              "id": "valthera_pebble_golem",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5057,
+              "unknown": 0,
+              "example": [
+                -475,
+                66,
+                -209
+              ]
+            },
+            {
+              "id": "valthera_rotting_hound",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5057,
+              "unknown": 0,
+              "example": [
+                -475,
+                66,
+                -209
+              ]
+            },
+            {
+              "id": "valthera_mercenary_halberdier",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 3,
+              "valid": 5057,
+              "unknown": 0,
+              "example": [
+                -475,
+                66,
+                -209
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 6,
+          "center": [
+            0,
+            66,
+            -520
+          ],
+          "referenceFeet": 66,
+          "columns": 4914,
+          "status": "WITNESS",
+          "openColumns": 4914,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "valthera_ashen_wolf",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4914,
+              "unknown": 0,
+              "example": [
+                0,
+                66,
+                -564
+              ]
+            },
+            {
+              "id": "valthera_fallen_militia",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4914,
+              "unknown": 0,
+              "example": [
+                0,
+                66,
+                -564
+              ]
+            },
+            {
+              "id": "valthera_starving_brigand",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4914,
+              "unknown": 0,
+              "example": [
+                0,
+                66,
+                -564
+              ]
+            },
+            {
+              "id": "valthera_timber_bear",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4914,
+              "unknown": 0,
+              "example": [
+                0,
+                66,
+                -564
+              ]
+            },
+            {
+              "id": "valthera_runic_warden_corrupt",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 3,
+              "valid": 4914,
+              "unknown": 0,
+              "example": [
+                0,
+                66,
+                -564
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "floor_02_sylvaris",
+      "columns": 174594,
+      "support": 0,
+      "gold": 10,
+      "routes": 65,
+      "arena": {
+        "world": "floor_02_sylvaris",
+        "guardian": "sylvaris_ancient_forest_warden",
+        "marker": [
+          0,
+          71,
+          842
+        ],
+        "spawn": [
+          0,
+          72,
+          850
+        ],
+        "diameter": 9,
+        "height": 9,
+        "issues": [],
+        "status": "OK",
+        "flanks": [
+          [
+            -6,
+            72,
+            850
+          ],
+          [
+            6,
+            72,
+            850
+          ]
+        ]
+      },
+      "npcs": [
+        {
+          "id": "npc_world_02_blacksmith",
+          "name": "Sylvan Forger Theren",
+          "role": "BLACKSMITH",
+          "command": "/ashen blacksmith",
+          "pos": [
+            32,
+            70,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_02_quest",
+          "name": "Elder Lyra",
+          "role": "MAIN_QUEST_GIVER",
+          "pos": [
+            -32,
+            70,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              -32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_02_gatekeeper",
+          "name": "Grove Keeper Faelar",
+          "role": "BOSS_GATEKEEPER",
+          "pos": [
+            0,
+            70,
+            92
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              60
+            ],
+            [
+              8,
+              92
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        {
+          "zone": 1,
+          "center": [
+            70,
+            70,
+            -228
+          ],
+          "referenceFeet": 70,
+          "columns": 3966,
+          "status": "WITNESS",
+          "openColumns": 3966,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "sylvaris_amber_beetle",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3966,
+              "unknown": 0,
+              "example": [
+                73,
+                70,
+                -268
+              ]
+            },
+            {
+              "id": "sylvaris_blossom_mantis",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3966,
+              "unknown": 0,
+              "example": [
+                73,
+                70,
+                -268
+              ]
+            },
+            {
+              "id": "sylvaris_grove_moth",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3966,
+              "unknown": 0,
+              "example": [
+                73,
+                70,
+                -268
+              ]
+            },
+            {
+              "id": "sylvaris_lantern_wisp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3966,
+              "unknown": 0,
+              "example": [
+                73,
+                70,
+                -268
+              ]
+            },
+            {
+              "id": "sylvaris_antler_alpha",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 4,
+              "valid": 3966,
+              "unknown": 0,
+              "example": [
+                73,
+                70,
+                -268
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 2,
+          "center": [
+            224,
+            70,
+            -72
+          ],
+          "referenceFeet": 70,
+          "columns": 3150,
+          "status": "WITNESS",
+          "openColumns": 3150,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "sylvaris_bloom_weaver",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3150,
+              "unknown": 0,
+              "example": [
+                230,
+                70,
+                -104
+              ]
+            },
+            {
+              "id": "sylvaris_canopy_owl",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3150,
+              "unknown": 0,
+              "example": [
+                230,
+                70,
+                -104
+              ]
+            },
+            {
+              "id": "sylvaris_grove_moth",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3150,
+              "unknown": 0,
+              "example": [
+                230,
+                70,
+                -104
+              ]
+            },
+            {
+              "id": "sylvaris_lantern_wisp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3150,
+              "unknown": 0,
+              "example": [
+                230,
+                70,
+                -104
+              ]
+            },
+            {
+              "id": "sylvaris_canopy_wyvern",
+              "tier": "ELITE",
+              "width": 7,
+              "air": 3,
+              "valid": 3150,
+              "unknown": 0,
+              "example": [
+                230,
+                70,
+                -104
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 3,
+          "center": [
+            350,
+            70,
+            178
+          ],
+          "referenceFeet": 70,
+          "columns": 4883,
+          "status": "WITNESS",
+          "openColumns": 4883,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "sylvaris_moss_tortoise",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4883,
+              "unknown": 0,
+              "example": [
+                341,
+                70,
+                135
+              ]
+            },
+            {
+              "id": "sylvaris_silk_weaver",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4883,
+              "unknown": 0,
+              "example": [
+                341,
+                70,
+                135
+              ]
+            },
+            {
+              "id": "sylvaris_snaptrap_flora",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4883,
+              "unknown": 0,
+              "example": [
+                341,
+                70,
+                135
+              ]
+            },
+            {
+              "id": "sylvaris_spore_crawler",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4883,
+              "unknown": 0,
+              "example": [
+                341,
+                70,
+                135
+              ]
+            },
+            {
+              "id": "sylvaris_grove_sentinel",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 4883,
+              "unknown": 0,
+              "example": [
+                341,
+                70,
+                135
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 4,
+          "center": [
+            -297,
+            70,
+            271
+          ],
+          "referenceFeet": 70,
+          "columns": 5061,
+          "status": "WITNESS",
+          "openColumns": 5061,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "sylvaris_snaptrap_flora",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5061,
+              "unknown": 0,
+              "example": [
+                -297,
+                70,
+                227
+              ]
+            },
+            {
+              "id": "sylvaris_spore_crawler",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5061,
+              "unknown": 0,
+              "example": [
+                -297,
+                70,
+                227
+              ]
+            },
+            {
+              "id": "sylvaris_vine_serpent",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5061,
+              "unknown": 0,
+              "example": [
+                -297,
+                70,
+                227
+              ]
+            },
+            {
+              "id": "sylvaris_wild_stag",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 3,
+              "valid": 5061,
+              "unknown": 0,
+              "example": [
+                -297,
+                70,
+                227
+              ]
+            },
+            {
+              "id": "sylvaris_mycelium_brute",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 5061,
+              "unknown": 0,
+              "example": [
+                -297,
+                70,
+                227
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 5,
+          "center": [
+            -190,
+            70,
+            -619
+          ],
+          "referenceFeet": 70,
+          "columns": 5072,
+          "status": "WITNESS",
+          "openColumns": 5072,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "sylvaris_amber_beetle",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -190,
+                70,
+                -663
+              ]
+            },
+            {
+              "id": "sylvaris_bloom_weaver",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -190,
+                70,
+                -663
+              ]
+            },
+            {
+              "id": "sylvaris_moss_tortoise",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -190,
+                70,
+                -663
+              ]
+            },
+            {
+              "id": "sylvaris_silk_weaver",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -190,
+                70,
+                -663
+              ]
+            },
+            {
+              "id": "sylvaris_elder_treant",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -190,
+                70,
+                -663
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 6,
+          "center": [
+            581,
+            70,
+            -358
+          ],
+          "referenceFeet": 70,
+          "columns": 4920,
+          "status": "WITNESS",
+          "openColumns": 4920,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "sylvaris_blossom_mantis",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4920,
+              "unknown": 0,
+              "example": [
+                572,
+                70,
+                -401
+              ]
+            },
+            {
+              "id": "sylvaris_canopy_owl",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4920,
+              "unknown": 0,
+              "example": [
+                572,
+                70,
+                -401
+              ]
+            },
+            {
+              "id": "sylvaris_vine_serpent",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4920,
+              "unknown": 0,
+              "example": [
+                572,
+                70,
+                -401
+              ]
+            },
+            {
+              "id": "sylvaris_wild_stag",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 3,
+              "valid": 4920,
+              "unknown": 0,
+              "example": [
+                572,
+                70,
+                -401
+              ]
+            },
+            {
+              "id": "sylvaris_spirit_fox",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 2,
+              "valid": 4920,
+              "unknown": 0,
+              "example": [
+                572,
+                70,
+                -401
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "floor_03_khaz_drumm",
+      "columns": 153210,
+      "support": 0,
+      "gold": 10,
+      "routes": 65,
+      "arena": {
+        "world": "floor_03_khaz_drumm",
+        "guardian": "khazdrumm_iron_colossus",
+        "marker": [
+          0,
+          61,
+          852
+        ],
+        "spawn": [
+          0,
+          62,
+          860
+        ],
+        "diameter": 9,
+        "height": 11,
+        "issues": [],
+        "status": "OK",
+        "flanks": [
+          [
+            -6,
+            62,
+            860
+          ],
+          [
+            6,
+            62,
+            860
+          ]
+        ]
+      },
+      "npcs": [
+        {
+          "id": "npc_world_03_blacksmith",
+          "name": "Runesmith Dain",
+          "role": "BLACKSMITH",
+          "command": "/ashen blacksmith",
+          "pos": [
+            32,
+            62,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_03_quest",
+          "name": "Forgemaster Borin",
+          "role": "MAIN_QUEST_GIVER",
+          "pos": [
+            -32,
+            62,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              -32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_03_gatekeeper",
+          "name": "Anvil Guard Torin",
+          "role": "BOSS_GATEKEEPER",
+          "pos": [
+            0,
+            62,
+            92
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              60
+            ],
+            [
+              8,
+              92
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        {
+          "zone": 1,
+          "center": [
+            211,
+            62,
+            -55
+          ],
+          "referenceFeet": 62,
+          "columns": 3568,
+          "status": "WITNESS",
+          "openColumns": 3568,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "khazdrumm_basalt_crab",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3568,
+              "unknown": 0,
+              "example": [
+                225,
+                62,
+                -92
+              ]
+            },
+            {
+              "id": "khazdrumm_crystal_bat",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3568,
+              "unknown": 0,
+              "example": [
+                225,
+                62,
+                -92
+              ]
+            },
+            {
+              "id": "khazdrumm_forge_imp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3568,
+              "unknown": 0,
+              "example": [
+                225,
+                62,
+                -92
+              ]
+            },
+            {
+              "id": "khazdrumm_magma_worm",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3568,
+              "unknown": 0,
+              "example": [
+                225,
+                62,
+                -92
+              ]
+            },
+            {
+              "id": "khazdrumm_clockwork_valkyrie",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 4,
+              "valid": 3568,
+              "unknown": 0,
+              "example": [
+                225,
+                62,
+                -92
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 2,
+          "center": [
+            -232,
+            62,
+            28
+          ],
+          "referenceFeet": 62,
+          "columns": 3487,
+          "status": "WITNESS",
+          "openColumns": 3487,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "khazdrumm_clockwork_scarab",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3487,
+              "unknown": 0,
+              "example": [
+                -234,
+                62,
+                -4
+              ]
+            },
+            {
+              "id": "khazdrumm_ember_salamander",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3487,
+              "unknown": 0,
+              "example": [
+                -234,
+                62,
+                -4
+              ]
+            },
+            {
+              "id": "khazdrumm_forge_imp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3487,
+              "unknown": 0,
+              "example": [
+                -234,
+                62,
+                -4
+              ]
+            },
+            {
+              "id": "khazdrumm_magma_worm",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3487,
+              "unknown": 0,
+              "example": [
+                -234,
+                62,
+                -4
+              ]
+            },
+            {
+              "id": "khazdrumm_crystal_drake",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 2,
+              "valid": 3487,
+              "unknown": 0,
+              "example": [
+                -234,
+                62,
+                -4
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 3,
+          "center": [
+            -374,
+            62,
+            -206
+          ],
+          "referenceFeet": 62,
+          "columns": 4712,
+          "status": "WITNESS",
+          "openColumns": 4712,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "khazdrumm_pickaxe_revenant",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4712,
+              "unknown": 0,
+              "example": [
+                -383,
+                62,
+                -249
+              ]
+            },
+            {
+              "id": "khazdrumm_rune_sentry",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4712,
+              "unknown": 0,
+              "example": [
+                -383,
+                62,
+                -249
+              ]
+            },
+            {
+              "id": "khazdrumm_runic_wisp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4712,
+              "unknown": 0,
+              "example": [
+                -383,
+                62,
+                -249
+              ]
+            },
+            {
+              "id": "khazdrumm_slag_slime",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4712,
+              "unknown": 0,
+              "example": [
+                -383,
+                62,
+                -249
+              ]
+            },
+            {
+              "id": "khazdrumm_obsidian_gargoyle",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 3,
+              "valid": 4712,
+              "unknown": 0,
+              "example": [
+                -383,
+                62,
+                -249
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 4,
+          "center": [
+            371,
+            62,
+            216
+          ],
+          "referenceFeet": 62,
+          "columns": 4268,
+          "status": "WITNESS",
+          "openColumns": 4268,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "khazdrumm_runic_wisp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4268,
+              "unknown": 0,
+              "example": [
+                358,
+                62,
+                174
+              ]
+            },
+            {
+              "id": "khazdrumm_slag_slime",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4268,
+              "unknown": 0,
+              "example": [
+                358,
+                62,
+                174
+              ]
+            },
+            {
+              "id": "khazdrumm_steam_hound",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4268,
+              "unknown": 0,
+              "example": [
+                358,
+                62,
+                174
+              ]
+            },
+            {
+              "id": "khazdrumm_tunnel_mole",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4268,
+              "unknown": 0,
+              "example": [
+                358,
+                62,
+                174
+              ]
+            },
+            {
+              "id": "khazdrumm_runesmith_guard",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 4268,
+              "unknown": 0,
+              "example": [
+                358,
+                62,
+                174
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 5,
+          "center": [
+            -682,
+            62,
+            -236
+          ],
+          "referenceFeet": 62,
+          "columns": 5072,
+          "status": "WITNESS",
+          "openColumns": 5072,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "khazdrumm_basalt_crab",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -682,
+                62,
+                -280
+              ]
+            },
+            {
+              "id": "khazdrumm_clockwork_scarab",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -682,
+                62,
+                -280
+              ]
+            },
+            {
+              "id": "khazdrumm_pickaxe_revenant",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -682,
+                62,
+                -280
+              ]
+            },
+            {
+              "id": "khazdrumm_rune_sentry",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -682,
+                62,
+                -280
+              ]
+            },
+            {
+              "id": "khazdrumm_magma_elemental",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -682,
+                62,
+                -280
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 6,
+          "center": [
+            178,
+            62,
+            -672
+          ],
+          "referenceFeet": 62,
+          "columns": 4758,
+          "status": "WITNESS",
+          "openColumns": 4758,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "khazdrumm_crystal_bat",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                186,
+                62,
+                -713
+              ]
+            },
+            {
+              "id": "khazdrumm_ember_salamander",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                186,
+                62,
+                -713
+              ]
+            },
+            {
+              "id": "khazdrumm_steam_hound",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                186,
+                62,
+                -713
+              ]
+            },
+            {
+              "id": "khazdrumm_tunnel_mole",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                186,
+                62,
+                -713
+              ]
+            },
+            {
+              "id": "khazdrumm_steam_juggernaut",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 3,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                186,
+                62,
+                -713
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "floor_04_drakgor",
+      "columns": 170038,
+      "support": 8919,
+      "gold": 10,
+      "routes": 65,
+      "arena": {
+        "world": "floor_04_drakgor",
+        "guardian": "drakgor_primal_behemoth",
+        "marker": [
+          0,
+          65,
+          842
+        ],
+        "spawn": [
+          0,
+          66,
+          860
+        ],
+        "diameter": 23,
+        "height": 11,
+        "issues": [],
+        "status": "OK",
+        "flanks": [
+          [
+            -14,
+            66,
+            860
+          ],
+          [
+            14,
+            66,
+            860
+          ]
+        ]
+      },
+      "npcs": [
+        {
+          "id": "npc_world_04_blacksmith",
+          "name": "Bonecrafter Zul",
+          "role": "BLACKSMITH",
+          "command": "/ashen blacksmith",
+          "pos": [
+            32,
+            66,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_04_quest",
+          "name": "Chieftain Krag",
+          "role": "MAIN_QUEST_GIVER",
+          "pos": [
+            -32,
+            66,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              -32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_04_gatekeeper",
+          "name": "Bloodhorn Sentinel",
+          "role": "BOSS_GATEKEEPER",
+          "pos": [
+            0,
+            66,
+            92
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              60
+            ],
+            [
+              8,
+              92
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        {
+          "zone": 1,
+          "center": [
+            -218,
+            66,
+            102
+          ],
+          "referenceFeet": 66,
+          "columns": 3381,
+          "status": "WITNESS",
+          "openColumns": 3381,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "drakgor_bone_vulture",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3381,
+              "unknown": 0,
+              "example": [
+                -195,
+                66,
+                66
+              ]
+            },
+            {
+              "id": "drakgor_dune_hyena",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3381,
+              "unknown": 0,
+              "example": [
+                -195,
+                66,
+                66
+              ]
+            },
+            {
+              "id": "drakgor_dune_scarab",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3381,
+              "unknown": 0,
+              "example": [
+                -195,
+                66,
+                66
+              ]
+            },
+            {
+              "id": "drakgor_fossil_centipede",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3381,
+              "unknown": 0,
+              "example": [
+                -195,
+                66,
+                66
+              ]
+            },
+            {
+              "id": "drakgor_mammoth_brute",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 3,
+              "valid": 3381,
+              "unknown": 0,
+              "example": [
+                -195,
+                66,
+                66
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 2,
+          "center": [
+            192,
+            66,
+            -145
+          ],
+          "referenceFeet": 66,
+          "columns": 4079,
+          "status": "WITNESS",
+          "openColumns": 4079,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "drakgor_desert_raptor",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4079,
+              "unknown": 0,
+              "example": [
+                179,
+                66,
+                -187
+              ]
+            },
+            {
+              "id": "drakgor_dune_mantis",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 3,
+              "valid": 4079,
+              "unknown": 0,
+              "example": [
+                179,
+                66,
+                -187
+              ]
+            },
+            {
+              "id": "drakgor_dune_scarab",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4079,
+              "unknown": 0,
+              "example": [
+                179,
+                66,
+                -187
+              ]
+            },
+            {
+              "id": "drakgor_fossil_centipede",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4079,
+              "unknown": 0,
+              "example": [
+                179,
+                66,
+                -187
+              ]
+            },
+            {
+              "id": "drakgor_sand_basilisk",
+              "tier": "ELITE",
+              "width": 7,
+              "air": 2,
+              "valid": 4079,
+              "unknown": 0,
+              "example": [
+                179,
+                66,
+                -187
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 3,
+          "center": [
+            -369,
+            66,
+            259
+          ],
+          "referenceFeet": 66,
+          "columns": 5072,
+          "status": "WITNESS",
+          "openColumns": 5072,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "drakgor_horned_lizard",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -369,
+                66,
+                215
+              ]
+            },
+            {
+              "id": "drakgor_razor_boar",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -369,
+                66,
+                215
+              ]
+            },
+            {
+              "id": "drakgor_sand_cobra",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -369,
+                66,
+                215
+              ]
+            },
+            {
+              "id": "drakgor_totem_wisp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -369,
+                66,
+                215
+              ]
+            },
+            {
+              "id": "drakgor_sand_rhino",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -369,
+                66,
+                215
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 4,
+          "center": [
+            352,
+            66,
+            -266
+          ],
+          "referenceFeet": 66,
+          "columns": 4938,
+          "status": "WITNESS",
+          "openColumns": 4938,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "drakgor_sand_cobra",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4938,
+              "unknown": 0,
+              "example": [
+                352,
+                66,
+                -310
+              ]
+            },
+            {
+              "id": "drakgor_totem_wisp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4938,
+              "unknown": 0,
+              "example": [
+                352,
+                66,
+                -310
+              ]
+            },
+            {
+              "id": "drakgor_tribal_shaman",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4938,
+              "unknown": 0,
+              "example": [
+                352,
+                66,
+                -310
+              ]
+            },
+            {
+              "id": "drakgor_tribal_spearman",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 4,
+              "valid": 4938,
+              "unknown": 0,
+              "example": [
+                352,
+                66,
+                -310
+              ]
+            },
+            {
+              "id": "drakgor_sun_chieftain",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 4938,
+              "unknown": 0,
+              "example": [
+                352,
+                66,
+                -310
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 5,
+          "center": [
+            -550,
+            66,
+            451
+          ],
+          "referenceFeet": 66,
+          "columns": 5072,
+          "status": "WITNESS",
+          "openColumns": 5072,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "drakgor_bone_vulture",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -550,
+                66,
+                407
+              ]
+            },
+            {
+              "id": "drakgor_desert_raptor",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -550,
+                66,
+                407
+              ]
+            },
+            {
+              "id": "drakgor_horned_lizard",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -550,
+                66,
+                407
+              ]
+            },
+            {
+              "id": "drakgor_razor_boar",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -550,
+                66,
+                407
+              ]
+            },
+            {
+              "id": "drakgor_sand_golem",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -550,
+                66,
+                407
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 6,
+          "center": [
+            510,
+            66,
+            -440
+          ],
+          "referenceFeet": 66,
+          "columns": 4915,
+          "status": "WITNESS",
+          "openColumns": 4915,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "drakgor_dune_hyena",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4915,
+              "unknown": 0,
+              "example": [
+                510,
+                66,
+                -484
+              ]
+            },
+            {
+              "id": "drakgor_dune_mantis",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 3,
+              "valid": 4915,
+              "unknown": 0,
+              "example": [
+                510,
+                66,
+                -484
+              ]
+            },
+            {
+              "id": "drakgor_tribal_shaman",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4915,
+              "unknown": 0,
+              "example": [
+                510,
+                66,
+                -484
+              ]
+            },
+            {
+              "id": "drakgor_tribal_spearman",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 4,
+              "valid": 4915,
+              "unknown": 0,
+              "example": [
+                510,
+                66,
+                -484
+              ]
+            },
+            {
+              "id": "drakgor_tribal_berserker",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 4915,
+              "unknown": 0,
+              "example": [
+                510,
+                66,
+                -484
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "floor_05_noctharis",
+      "columns": 161463,
+      "support": 0,
+      "gold": 10,
+      "routes": 65,
+      "arena": {
+        "world": "floor_05_noctharis",
+        "guardian": "noctharis_veiled_prophet",
+        "marker": [
+          0,
+          69,
+          846
+        ],
+        "spawn": [
+          0,
+          70,
+          860
+        ],
+        "diameter": 15,
+        "height": 13,
+        "issues": [],
+        "status": "OK",
+        "flanks": [
+          [
+            -9,
+            70,
+            860
+          ],
+          [
+            9,
+            70,
+            860
+          ]
+        ]
+      },
+      "npcs": [
+        {
+          "id": "npc_world_05_blacksmith",
+          "name": "Relic Smith Corvus",
+          "role": "BLACKSMITH",
+          "command": "/ashen blacksmith",
+          "pos": [
+            32,
+            70,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_05_quest",
+          "name": "Abbess Seraphina",
+          "role": "MAIN_QUEST_GIVER",
+          "pos": [
+            -32,
+            70,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              -32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_05_gatekeeper",
+          "name": "Belfry Watcher Malrik",
+          "role": "BOSS_GATEKEEPER",
+          "pos": [
+            0,
+            70,
+            92
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              60
+            ],
+            [
+              8,
+              92
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        {
+          "zone": 1,
+          "center": [
+            203,
+            70,
+            -69
+          ],
+          "referenceFeet": 70,
+          "columns": 3842,
+          "status": "WITNESS",
+          "openColumns": 3842,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "noctharis_bell_acolyte",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3842,
+              "unknown": 0,
+              "example": [
+                201,
+                70,
+                -106
+              ]
+            },
+            {
+              "id": "noctharis_coffin_mimic",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3842,
+              "unknown": 0,
+              "example": [
+                201,
+                70,
+                -106
+              ]
+            },
+            {
+              "id": "noctharis_crypt_ghoul",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3842,
+              "unknown": 0,
+              "example": [
+                201,
+                70,
+                -106
+              ]
+            },
+            {
+              "id": "noctharis_gargoyle_imp",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 3,
+              "valid": 3842,
+              "unknown": 0,
+              "example": [
+                201,
+                70,
+                -106
+              ]
+            },
+            {
+              "id": "noctharis_blood_mirror",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 3842,
+              "unknown": 0,
+              "example": [
+                201,
+                70,
+                -106
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 2,
+          "center": [
+            63,
+            70,
+            -233
+          ],
+          "referenceFeet": 70,
+          "columns": 2938,
+          "status": "WITNESS",
+          "openColumns": 2938,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "noctharis_chime_chandelier",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 2938,
+              "unknown": 0,
+              "example": [
+                35,
+                70,
+                -263
+              ]
+            },
+            {
+              "id": "noctharis_crawling_hand",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 2938,
+              "unknown": 0,
+              "example": [
+                35,
+                70,
+                -263
+              ]
+            },
+            {
+              "id": "noctharis_crypt_ghoul",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 2938,
+              "unknown": 0,
+              "example": [
+                35,
+                70,
+                -263
+              ]
+            },
+            {
+              "id": "noctharis_gargoyle_imp",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 3,
+              "valid": 2938,
+              "unknown": 0,
+              "example": [
+                35,
+                70,
+                -263
+              ]
+            },
+            {
+              "id": "noctharis_crypt_vampire",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 2938,
+              "unknown": 0,
+              "example": [
+                35,
+                70,
+                -263
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 3,
+          "center": [
+            -347,
+            70,
+            176
+          ],
+          "referenceFeet": 70,
+          "columns": 4263,
+          "status": "WITNESS",
+          "openColumns": 4263,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "noctharis_grave_bell_crawler",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4263,
+              "unknown": 0,
+              "example": [
+                -350,
+                70,
+                140
+              ]
+            },
+            {
+              "id": "noctharis_grimoire_mimic",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4263,
+              "unknown": 0,
+              "example": [
+                -350,
+                70,
+                140
+              ]
+            },
+            {
+              "id": "noctharis_hourglass_phantom",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4263,
+              "unknown": 0,
+              "example": [
+                -350,
+                70,
+                140
+              ]
+            },
+            {
+              "id": "noctharis_lantern_wraith",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4263,
+              "unknown": 0,
+              "example": [
+                -350,
+                70,
+                140
+              ]
+            },
+            {
+              "id": "noctharis_iron_executioner",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 4263,
+              "unknown": 0,
+              "example": [
+                -350,
+                70,
+                140
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 4,
+          "center": [
+            -360,
+            70,
+            -213
+          ],
+          "referenceFeet": 70,
+          "columns": 4965,
+          "status": "WITNESS",
+          "openColumns": 4965,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "noctharis_hourglass_phantom",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4965,
+              "unknown": 0,
+              "example": [
+                -360,
+                70,
+                -257
+              ]
+            },
+            {
+              "id": "noctharis_lantern_wraith",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4965,
+              "unknown": 0,
+              "example": [
+                -360,
+                70,
+                -257
+              ]
+            },
+            {
+              "id": "noctharis_soul_leech",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4965,
+              "unknown": 0,
+              "example": [
+                -360,
+                70,
+                -257
+              ]
+            },
+            {
+              "id": "noctharis_weeping_banshee",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4965,
+              "unknown": 0,
+              "example": [
+                -360,
+                70,
+                -257
+              ]
+            },
+            {
+              "id": "noctharis_iron_maiden",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 4965,
+              "unknown": 0,
+              "example": [
+                -360,
+                70,
+                -257
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 5,
+          "center": [
+            193,
+            70,
+            -655
+          ],
+          "referenceFeet": 70,
+          "columns": 5068,
+          "status": "WITNESS",
+          "openColumns": 5068,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "noctharis_bell_acolyte",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5068,
+              "unknown": 0,
+              "example": [
+                193,
+                70,
+                -699
+              ]
+            },
+            {
+              "id": "noctharis_chime_chandelier",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5068,
+              "unknown": 0,
+              "example": [
+                193,
+                70,
+                -699
+              ]
+            },
+            {
+              "id": "noctharis_grave_bell_crawler",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5068,
+              "unknown": 0,
+              "example": [
+                193,
+                70,
+                -699
+              ]
+            },
+            {
+              "id": "noctharis_grimoire_mimic",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5068,
+              "unknown": 0,
+              "example": [
+                193,
+                70,
+                -699
+              ]
+            },
+            {
+              "id": "noctharis_hearse_wraith",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 3,
+              "valid": 5068,
+              "unknown": 0,
+              "example": [
+                193,
+                70,
+                -699
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 6,
+          "center": [
+            -147,
+            70,
+            -722
+          ],
+          "referenceFeet": 70,
+          "columns": 5072,
+          "status": "WITNESS",
+          "openColumns": 5072,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "noctharis_coffin_mimic",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -147,
+                70,
+                -766
+              ]
+            },
+            {
+              "id": "noctharis_crawling_hand",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -147,
+                70,
+                -766
+              ]
+            },
+            {
+              "id": "noctharis_soul_leech",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -147,
+                70,
+                -766
+              ]
+            },
+            {
+              "id": "noctharis_weeping_banshee",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -147,
+                70,
+                -766
+              ]
+            },
+            {
+              "id": "noctharis_pendulum_wraith",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 4,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -147,
+                70,
+                -766
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "floor_06_draconis",
+      "columns": 179229,
+      "support": 0,
+      "gold": 10,
+      "routes": 65,
+      "arena": {
+        "world": "floor_06_draconis",
+        "guardian": "draconis_crimson_dragon_lord",
+        "marker": [
+          0,
+          81,
+          846
+        ],
+        "spawn": [
+          0,
+          82,
+          880
+        ],
+        "diameter": 55,
+        "height": 20,
+        "issues": [],
+        "status": "OK",
+        "flanks": [
+          [
+            -29,
+            82,
+            880
+          ],
+          [
+            29,
+            82,
+            880
+          ]
+        ]
+      },
+      "npcs": [
+        {
+          "id": "npc_world_06_blacksmith",
+          "name": "Obsidian Smith Ignis",
+          "role": "BLACKSMITH",
+          "command": "/ashen blacksmith",
+          "pos": [
+            32,
+            80,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_06_quest",
+          "name": "Dragonknight Vaelor",
+          "role": "MAIN_QUEST_GIVER",
+          "pos": [
+            -32,
+            80,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              -32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_06_gatekeeper",
+          "name": "Wyrmgate Commander",
+          "role": "BOSS_GATEKEEPER",
+          "pos": [
+            0,
+            80,
+            92
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              60
+            ],
+            [
+              8,
+              92
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        {
+          "zone": 1,
+          "center": [
+            134,
+            80,
+            188
+          ],
+          "referenceFeet": 80,
+          "columns": 3850,
+          "status": "WITNESS",
+          "openColumns": 3850,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "draconis_ash_cobra",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3850,
+              "unknown": 0,
+              "example": [
+                114,
+                80,
+                149
+              ]
+            },
+            {
+              "id": "draconis_cinder_imp",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3850,
+              "unknown": 0,
+              "example": [
+                114,
+                80,
+                149
+              ]
+            },
+            {
+              "id": "draconis_ember_drakeling",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3850,
+              "unknown": 0,
+              "example": [
+                114,
+                80,
+                149
+              ]
+            },
+            {
+              "id": "draconis_flame_jelly",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3850,
+              "unknown": 0,
+              "example": [
+                114,
+                80,
+                149
+              ]
+            },
+            {
+              "id": "draconis_elemental_archon",
+              "tier": "ELITE",
+              "width": 3,
+              "air": 3,
+              "valid": 3850,
+              "unknown": 0,
+              "example": [
+                114,
+                80,
+                149
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 2,
+          "center": [
+            -160,
+            80,
+            180
+          ],
+          "referenceFeet": 80,
+          "columns": 3351,
+          "status": "WITNESS",
+          "openColumns": 3351,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "draconis_basalt_tortoise",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3351,
+              "unknown": 0,
+              "example": [
+                -158,
+                80,
+                149
+              ]
+            },
+            {
+              "id": "draconis_crystal_crab",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 3351,
+              "unknown": 0,
+              "example": [
+                -158,
+                80,
+                149
+              ]
+            },
+            {
+              "id": "draconis_ember_drakeling",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3351,
+              "unknown": 0,
+              "example": [
+                -158,
+                80,
+                149
+              ]
+            },
+            {
+              "id": "draconis_flame_jelly",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3351,
+              "unknown": 0,
+              "example": [
+                -158,
+                80,
+                149
+              ]
+            },
+            {
+              "id": "draconis_frost_drake",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 3,
+              "valid": 3351,
+              "unknown": 0,
+              "example": [
+                -158,
+                80,
+                149
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 3,
+          "center": [
+            -370,
+            80,
+            -168
+          ],
+          "referenceFeet": 80,
+          "columns": 5044,
+          "status": "WITNESS",
+          "openColumns": 5044,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "draconis_frost_basilisk",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5044,
+              "unknown": 0,
+              "example": [
+                -370,
+                80,
+                -212
+              ]
+            },
+            {
+              "id": "draconis_obsidian_salamander",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5044,
+              "unknown": 0,
+              "example": [
+                -370,
+                80,
+                -212
+              ]
+            },
+            {
+              "id": "draconis_prism_moth",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5044,
+              "unknown": 0,
+              "example": [
+                -370,
+                80,
+                -212
+              ]
+            },
+            {
+              "id": "draconis_rune_obelisk",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5044,
+              "unknown": 0,
+              "example": [
+                -370,
+                80,
+                -212
+              ]
+            },
+            {
+              "id": "draconis_obsidian_warden",
+              "tier": "ELITE",
+              "width": 9,
+              "air": 4,
+              "valid": 5044,
+              "unknown": 0,
+              "example": [
+                -370,
+                80,
+                -212
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 4,
+          "center": [
+            319,
+            80,
+            257
+          ],
+          "referenceFeet": 80,
+          "columns": 4332,
+          "status": "WITNESS",
+          "openColumns": 4332,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "draconis_prism_moth",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4332,
+              "unknown": 0,
+              "example": [
+                310,
+                80,
+                214
+              ]
+            },
+            {
+              "id": "draconis_rune_obelisk",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4332,
+              "unknown": 0,
+              "example": [
+                310,
+                80,
+                214
+              ]
+            },
+            {
+              "id": "draconis_scale_sentinel",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 4332,
+              "unknown": 0,
+              "example": [
+                310,
+                80,
+                214
+              ]
+            },
+            {
+              "id": "draconis_volt_wyrmling",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4332,
+              "unknown": 0,
+              "example": [
+                310,
+                80,
+                214
+              ]
+            },
+            {
+              "id": "draconis_storm_serpent",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 2,
+              "valid": 4332,
+              "unknown": 0,
+              "example": [
+                310,
+                80,
+                214
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 5,
+          "center": [
+            179,
+            80,
+            -690
+          ],
+          "referenceFeet": 80,
+          "columns": 4758,
+          "status": "WITNESS",
+          "openColumns": 4758,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "draconis_ash_cobra",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                179,
+                80,
+                -734
+              ]
+            },
+            {
+              "id": "draconis_basalt_tortoise",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                179,
+                80,
+                -734
+              ]
+            },
+            {
+              "id": "draconis_frost_basilisk",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                179,
+                80,
+                -734
+              ]
+            },
+            {
+              "id": "draconis_obsidian_salamander",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                179,
+                80,
+                -734
+              ]
+            },
+            {
+              "id": "draconis_magma_behemoth",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 4,
+              "valid": 4758,
+              "unknown": 0,
+              "example": [
+                179,
+                80,
+                -734
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 6,
+          "center": [
+            -631,
+            80,
+            -306
+          ],
+          "referenceFeet": 80,
+          "columns": 5072,
+          "status": "WITNESS",
+          "openColumns": 5072,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "draconis_cinder_imp",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -631,
+                80,
+                -350
+              ]
+            },
+            {
+              "id": "draconis_crystal_crab",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -631,
+                80,
+                -350
+              ]
+            },
+            {
+              "id": "draconis_scale_sentinel",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -631,
+                80,
+                -350
+              ]
+            },
+            {
+              "id": "draconis_volt_wyrmling",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -631,
+                80,
+                -350
+              ]
+            },
+            {
+              "id": "draconis_volcanic_wyvern",
+              "tier": "ELITE",
+              "width": 9,
+              "air": 4,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -631,
+                80,
+                -350
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "floor_07_aetherion",
+      "columns": 177876,
+      "support": 33697,
+      "gold": 10,
+      "routes": 65,
+      "arena": {
+        "world": "floor_07_aetherion",
+        "guardian": "aetherion_celestial_sentinel",
+        "marker": [
+          0,
+          109,
+          865
+        ],
+        "spawn": [
+          0,
+          110,
+          900
+        ],
+        "diameter": 57,
+        "height": 26,
+        "issues": [],
+        "status": "OK",
+        "flanks": [
+          [
+            -30,
+            110,
+            900
+          ],
+          [
+            30,
+            110,
+            900
+          ]
+        ]
+      },
+      "npcs": [
+        {
+          "id": "npc_world_07_blacksmith",
+          "name": "Astral Artificer Aurel",
+          "role": "BLACKSMITH",
+          "command": "/ashen blacksmith",
+          "pos": [
+            32,
+            108,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_07_quest",
+          "name": "Herald Solis",
+          "role": "MAIN_QUEST_GIVER",
+          "pos": [
+            -32,
+            108,
+            -18
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              -32,
+              -18
+            ]
+          ]
+        },
+        {
+          "id": "npc_world_07_gatekeeper",
+          "name": "Archon of the Spire",
+          "role": "BOSS_GATEKEEPER",
+          "pos": [
+            0,
+            108,
+            92
+          ],
+          "via": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              60
+            ],
+            [
+              8,
+              92
+            ],
+            [
+              0,
+              92
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        {
+          "zone": 1,
+          "center": [
+            -228,
+            108,
+            -43
+          ],
+          "referenceFeet": 108,
+          "columns": 3506,
+          "status": "WITNESS",
+          "openColumns": 3506,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "aetherion_astral_stag",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3506,
+              "unknown": 0,
+              "example": [
+                -223,
+                108,
+                -74
+              ]
+            },
+            {
+              "id": "aetherion_celestial_owl",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3506,
+              "unknown": 0,
+              "example": [
+                -223,
+                108,
+                -74
+              ]
+            },
+            {
+              "id": "aetherion_fallen_acolyte",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3506,
+              "unknown": 0,
+              "example": [
+                -223,
+                108,
+                -74
+              ]
+            },
+            {
+              "id": "aetherion_ivory_sentinel",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3506,
+              "unknown": 0,
+              "example": [
+                -223,
+                108,
+                -74
+              ]
+            },
+            {
+              "id": "aetherion_astral_pegasus",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 3,
+              "valid": 3506,
+              "unknown": 0,
+              "example": [
+                -223,
+                108,
+                -74
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 2,
+          "center": [
+            132,
+            108,
+            -195
+          ],
+          "referenceFeet": 108,
+          "columns": 3689,
+          "status": "WITNESS",
+          "openColumns": 3689,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "aetherion_astrolabe_wisp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3689,
+              "unknown": 0,
+              "example": [
+                110,
+                108,
+                -233
+              ]
+            },
+            {
+              "id": "aetherion_eclipse_ophanim",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 3689,
+              "unknown": 0,
+              "example": [
+                110,
+                108,
+                -233
+              ]
+            },
+            {
+              "id": "aetherion_fallen_acolyte",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3689,
+              "unknown": 0,
+              "example": [
+                110,
+                108,
+                -233
+              ]
+            },
+            {
+              "id": "aetherion_ivory_sentinel",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 3689,
+              "unknown": 0,
+              "example": [
+                110,
+                108,
+                -233
+              ]
+            },
+            {
+              "id": "aetherion_fallen_seraph",
+              "tier": "ELITE",
+              "width": 7,
+              "air": 2,
+              "valid": 3689,
+              "unknown": 0,
+              "example": [
+                110,
+                108,
+                -233
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 3,
+          "center": [
+            385,
+            108,
+            -176
+          ],
+          "referenceFeet": 108,
+          "columns": 4868,
+          "status": "WITNESS",
+          "openColumns": 4868,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "aetherion_lunar_moth",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4868,
+              "unknown": 0,
+              "example": [
+                365,
+                108,
+                -215
+              ]
+            },
+            {
+              "id": "aetherion_marble_lion",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 4868,
+              "unknown": 0,
+              "example": [
+                365,
+                108,
+                -215
+              ]
+            },
+            {
+              "id": "aetherion_nebula_manta",
+              "tier": "NORMAL",
+              "width": 7,
+              "air": 2,
+              "valid": 4868,
+              "unknown": 0,
+              "example": [
+                365,
+                108,
+                -215
+              ]
+            },
+            {
+              "id": "aetherion_prism_harp",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 4868,
+              "unknown": 0,
+              "example": [
+                365,
+                108,
+                -215
+              ]
+            },
+            {
+              "id": "aetherion_star_leviathan",
+              "tier": "ELITE",
+              "width": 7,
+              "air": 2,
+              "valid": 4868,
+              "unknown": 0,
+              "example": [
+                365,
+                108,
+                -215
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 4,
+          "center": [
+            -289,
+            108,
+            316
+          ],
+          "referenceFeet": 108,
+          "columns": 5012,
+          "status": "WITNESS",
+          "openColumns": 5012,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "aetherion_nebula_manta",
+              "tier": "NORMAL",
+              "width": 7,
+              "air": 2,
+              "valid": 5012,
+              "unknown": 0,
+              "example": [
+                -289,
+                108,
+                272
+              ]
+            },
+            {
+              "id": "aetherion_prism_harp",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5012,
+              "unknown": 0,
+              "example": [
+                -289,
+                108,
+                272
+              ]
+            },
+            {
+              "id": "aetherion_solar_phoenix",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5012,
+              "unknown": 0,
+              "example": [
+                -289,
+                108,
+                272
+              ]
+            },
+            {
+              "id": "aetherion_starlight_cherub",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5012,
+              "unknown": 0,
+              "example": [
+                -289,
+                108,
+                272
+              ]
+            },
+            {
+              "id": "aetherion_valkyrie_justicar",
+              "tier": "ELITE",
+              "width": 9,
+              "air": 4,
+              "valid": 5012,
+              "unknown": 0,
+              "example": [
+                -289,
+                108,
+                272
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 5,
+          "center": [
+            541,
+            108,
+            438
+          ],
+          "referenceFeet": 108,
+          "columns": 5072,
+          "status": "WITNESS",
+          "openColumns": 5072,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "aetherion_astral_stag",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                541,
+                108,
+                394
+              ]
+            },
+            {
+              "id": "aetherion_astrolabe_wisp",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                541,
+                108,
+                394
+              ]
+            },
+            {
+              "id": "aetherion_lunar_moth",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                541,
+                108,
+                394
+              ]
+            },
+            {
+              "id": "aetherion_marble_lion",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                541,
+                108,
+                394
+              ]
+            },
+            {
+              "id": "aetherion_radiant_paladin",
+              "tier": "ELITE",
+              "width": 7,
+              "air": 4,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                541,
+                108,
+                394
+              ]
+            }
+          ]
+        },
+        {
+          "zone": 6,
+          "center": [
+            -208,
+            108,
+            -705
+          ],
+          "referenceFeet": 108,
+          "columns": 5072,
+          "status": "WITNESS",
+          "openColumns": 5072,
+          "unknownColumns": 0,
+          "mobs": [
+            {
+              "id": "aetherion_celestial_owl",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 3,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -208,
+                108,
+                -749
+              ]
+            },
+            {
+              "id": "aetherion_eclipse_ophanim",
+              "tier": "NORMAL",
+              "width": 5,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -208,
+                108,
+                -749
+              ]
+            },
+            {
+              "id": "aetherion_solar_phoenix",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -208,
+                108,
+                -749
+              ]
+            },
+            {
+              "id": "aetherion_starlight_cherub",
+              "tier": "NORMAL",
+              "width": 3,
+              "air": 2,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -208,
+                108,
+                -749
+              ]
+            },
+            {
+              "id": "aetherion_zodiac_arbiter",
+              "tier": "ELITE",
+              "width": 5,
+              "air": 4,
+              "valid": 5072,
+              "unknown": 0,
+              "example": [
+                -208,
+                108,
+                -749
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "portal_columns": 153,
+  "zip_sha256": "7804285346cba1a533bd7a5e9bb19dc436fadddf6f5e9c8920856dc82c0a247a"
+}

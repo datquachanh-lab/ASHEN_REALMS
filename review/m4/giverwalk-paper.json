@@ -1,0 +1,275 @@
+{
+  "scope": "Paper NPC refresh twice then viewer departure. Synthetic viewer positions and actual villagers. ABSENT is not a pass. No client or interaction.",
+  "columns": [
+    "world",
+    "npc",
+    "feet"
+  ],
+  "focused": 202,
+  "regression": 1860,
+  "suites": 249,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "floor_01_valthera",
+          "npc_world_01_blacksmith",
+          "114,66,171"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_quest",
+          "78,66,172"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_gatekeeper",
+          "95,66,220"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_gatekeeper",
+          "ABSENT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_gatekeeper",
+          "ABSENT"
+        ],
+        [
+          "floor_04_drakgor",
+          "npc_world_04_blacksmith",
+          "32,66,-18"
+        ],
+        [
+          "floor_04_drakgor",
+          "npc_world_04_quest",
+          "-32,66,-18"
+        ],
+        [
+          "floor_04_drakgor",
+          "npc_world_04_gatekeeper",
+          "0,66,92"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_gatekeeper",
+          "ABSENT"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_gatekeeper",
+          "ABSENT"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_gatekeeper",
+          "ABSENT"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[02:58:09 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "floor_01_valthera",
+          "npc_world_01_blacksmith",
+          "114,66,171"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_quest",
+          "78,66,172"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_gatekeeper",
+          "95,66,220"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_02_sylvaris",
+          "npc_world_02_gatekeeper",
+          "ABSENT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_03_khaz_drumm",
+          "npc_world_03_gatekeeper",
+          "ABSENT"
+        ],
+        [
+          "floor_04_drakgor",
+          "npc_world_04_blacksmith",
+          "32,66,-18"
+        ],
+        [
+          "floor_04_drakgor",
+          "npc_world_04_quest",
+          "-32,66,-18"
+        ],
+        [
+          "floor_04_drakgor",
+          "npc_world_04_gatekeeper",
+          "0,66,92"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_05_noctharis",
+          "npc_world_05_gatekeeper",
+          "ABSENT"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_06_draconis",
+          "npc_world_06_gatekeeper",
+          "ABSENT"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_blacksmith",
+          "ABSENT"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_quest",
+          "ABSENT"
+        ],
+        [
+          "floor_07_aetherion",
+          "npc_world_07_gatekeeper",
+          "ABSENT"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[02:58:27 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_sealroute/target/AshenRPG.jar": "182d6790449af71ef17be6e978232e1b670ed0d3cd913500b4ae0bbe0822d00b",
+    ".runtime_sandbox/m4_sealroute/giverwalk/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_sealroute/giverwalk/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_sealroute/focused.log": "a99bf40a69b08c634d9530c9715a47e622517a54727cabd38d52a3319c23bb5d",
+    ".runtime_sandbox/m4_sealroute/regression.log": "97069060522d00edbc349cb735d8dde710d081a03a592edba82a6ee434983d1f",
+    ".runtime_sandbox/m4_sealroute/giverwalk/server/plugins/GiverwalkProbe.jar": "6c2425585777c79581ad07edf81339cf6838e83e04d20e70a8ca505f54bfdd8d",
+    ".runtime_sandbox/m4_sealroute/giverwalk/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/GiverwalkProbe.java": "ef452a52a805271cac254f39468f3bca9cbf77810b894c45b33c727f54564bad",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_giverwalk.py": "04c52d9dcb9905b5a119d0317389ed680ac4b32d0c33bb83cba33a8f489c5cbf",
+    ".runtime_sandbox/m4_sealroute/giverwalk/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "53d45defbb03f38a9f80ad11963ec3197ae15cb2b70dfbcf6440dcd8b11a45fb",
+    "review/m4/grade-book.json": "cbbb16ace26c73662e6d422bd3f6633e16435975560fdfd44e7c65aff9548219",
+    ".runtime_sandbox/m4_sealroute/giverwalk/paper.log": "d9c01e5953bf6c5b62720c1a39902c9a8da48e4562cc0781e45c2578f752f91d",
+    ".runtime_sandbox/m4_sealroute/giverwalk/restart.log": "5d1c6463a9b1cd74fcb3707e9c47fd543ab0ae30a0ce0cddc56fddef38338bd7"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Paper sanctuary lookup only, zero players, first harness stopped on dirt",
+  "worlds": [
+    "floor_01_valthera",
+    "floor_02_sylvaris",
+    "floor_03_khaz_drumm",
+    "floor_04_drakgor",
+    "floor_05_noctharis",
+    "floor_06_draconis",
+    "floor_07_aetherion",
+    "world_eternal_nexus"
+  ],
+  "delta": "no SQLite row changes",
+  "runs": [
+    {
+      "log": ".runtime_sandbox/m4_return/refuge-flat/paper.log",
+      "cases": 96,
+      "restored": 27,
+      "errors": [
+        "\u001b[31;1m[20:38:45 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": ".runtime_sandbox/m4_return/refuge-flat/restart.log",
+      "cases": 96,
+      "restored": 27,
+      "errors": [
+        "\u001b[31;1m[20:39:03 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_return/refuge-flat/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_return/refuge-flat/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_return/target/AshenRPG.jar": "d3e31b2b0411597eadc6f4f3de3d89b46feabd557c337ecc9352308171779acd",
+    ".runtime_sandbox/m4_return/refuge/paper.log": "206945fd80cba37e3bfb9ee27c59fc42aad4392bcb872350822e61812b47847f",
+    ".runtime_sandbox/m4_return/refuge-flat/server/plugins/RefugeProbe.jar": "4d7b801ccba2538247cb0949a163c57463d99079f8b01905003e9253cb2ee7a4",
+    "review/m4/probe/RefugeProbe.java": "59f9044353eb7c56d5febcdbfc8b2e0aedd470c268c866361df0d7ea2e042e10",
+    ".runtime_sandbox/m4_return/refuge-flat/paper.log": "ff5c89ac78c0ad25d1f5514fb97b64fcee47521a48ef0294395943738449a542",
+    ".runtime_sandbox/m4_return/refuge-flat/restart.log": "d9c03ebd036e3419f9ec820fe4029b624d602db0fff61be62c5a3471bb617002"
+  }
+}

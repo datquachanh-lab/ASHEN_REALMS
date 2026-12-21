@@ -1,0 +1,107 @@
+{
+  "encounters": {
+    "log": ".runtime_sandbox\\m4_valthera_encounters\\play\\paper.log",
+    "sha256": "6b5401dad8236ba61e6a771233cef7283e0c632ab337c95034a7f2d62618d5ea",
+    "quick": [
+      "ok"
+    ],
+    "migrations": [
+      [
+        1,
+        "Initial schema: players, player_floors, item_instances, auction_listings",
+        1797510605515
+      ],
+      [
+        2,
+        "Add character_resources table for persistent current HP, MP, STA, and Poise",
+        1797510605517
+      ],
+      [
+        3,
+        "Add M3 item_instances columns and equipment, ledger, material, pity, and death-idempotency tables",
+        1797510605519
+      ],
+      [
+        4,
+        "Character identity and generation-scoped ownership",
+        1797510605535
+      ]
+    ],
+    "tables": {
+      "players": 0,
+      "item_tx_ledger": 0,
+      "material_balances": 0,
+      "item_instances": 0
+    },
+    "events": [
+      "[19:29:56 ERROR]: Failed to request yggdrasil public key",
+      "[19:29:57 ERROR]: No key layers in MapLike[{}]",
+      "[19:30:00 INFO]: Starting Minecraft server on 127.0.0.1:25741",
+      "[19:30:00 INFO]: [ValtheraProbe] Loading server plugin ValtheraProbe v1.0",
+      "[19:30:00 ERROR]: No key layers in MapLike[{}]",
+      "[19:30:01 ERROR]: No key layers in MapLike[{}]",
+      "[19:30:01 ERROR]: No key layers in MapLike[{}]",
+      "[19:30:06 ERROR]: [AshenRPG] Failed to open combat skill admission",
+      "java.lang.IllegalArgumentException: No implementation of the random number generator algorithm \"L32X64MixRandom\" is available",
+      "[19:30:06 INFO]: [AshenRPG] AshenRPG v1.0.0-SNAPSHOT disabled cleanly. Resources released.",
+      "[19:30:06 INFO]: [ValtheraProbe] Enabling ValtheraProbe v1.0",
+      "[19:30:08 INFO]: [ValtheraProbe] death-handlers=[] players=0",
+      "[19:30:08 INFO]: [ValtheraProbe] unregistered-husk=c881bc8c-1627-421a-a3e5-664bb07ab7cb",
+      "[19:30:08 INFO]: [ValtheraProbe] control-death cancelled=false xp=7 paper=3",
+      "[19:30:08 INFO]: [ValtheraProbe] dead=true",
+      "[19:30:23 INFO]: [ValtheraProbe] elapsed=340 players=0 named-husks=0",
+      "[19:30:23 INFO]: [ValtheraProbe] Disabling ValtheraProbe v1.0",
+      "[19:30:24 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+    ]
+  },
+  "provider": {
+    "log": ".runtime_sandbox\\m4_valthera_provider\\play\\paper.log",
+    "sha256": "b804aa153b573af0e7a9dc23fb85394068599ed389fb5dd82e01e58f28642db7",
+    "quick": [
+      "ok"
+    ],
+    "migrations": [
+      [
+        1,
+        "Initial schema: players, player_floors, item_instances, auction_listings",
+        1797510793351
+      ],
+      [
+        2,
+        "Add character_resources table for persistent current HP, MP, STA, and Poise",
+        1797510793353
+      ],
+      [
+        3,
+        "Add M3 item_instances columns and equipment, ledger, material, pity, and death-idempotency tables",
+        1797510793356
+      ],
+      [
+        4,
+        "Character identity and generation-scoped ownership",
+        1797510793371
+      ]
+    ],
+    "tables": {
+      "players": 0,
+      "item_tx_ledger": 0,
+      "material_balances": 0,
+      "item_instances": 0
+    },
+    "events": [
+      "[19:33:03 ERROR]: Failed to request yggdrasil public key",
+      "[19:33:07 INFO]: Starting Minecraft server on 127.0.0.1:25741",
+      "[19:33:07 INFO]: [ValtheraProbe] Loading server plugin ValtheraProbe v1.0",
+      "[19:33:14 INFO]: [AshenRPG] AshenRPG v1.0.0-SNAPSHOT enabled successfully.",
+      "[19:33:14 INFO]: [ValtheraProbe] Enabling ValtheraProbe v1.0",
+      "[19:33:16 INFO]: [ValtheraProbe] death-handlers=[HIGHEST, MONITOR] players=0",
+      "[19:33:16 INFO]: [ValtheraProbe] unregistered-husk=2b13b10f-73d3-4a48-9a18-c69f9a79de5a",
+      "[19:33:16 INFO]: [ValtheraProbe] control-death cancelled=false xp=7 paper=3",
+      "[19:33:16 INFO]: [ValtheraProbe] dead=true",
+      "[19:33:31 INFO]: [ValtheraProbe] elapsed=340 players=0 named-husks=0",
+      "[19:33:31 INFO]: [ValtheraProbe] Disabling ValtheraProbe v1.0",
+      "[19:33:31 INFO]: [AshenRPG] AshenRPG v1.0.0-SNAPSHOT disabled cleanly. Resources released.",
+      "[19:33:32 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+    ]
+  }
+}

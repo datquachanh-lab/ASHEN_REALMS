@@ -1,0 +1,63 @@
+{
+  "scope": "Explicit tracker cues, no live players or visual acceptance.",
+  "focused": 473,
+  "regression": 1800,
+  "suites": 228,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "modelsChanged": 75,
+  "loops": 74,
+  "emptyRepaired": 6,
+  "runs": [
+    {
+      "log": "paper.log",
+      "hosts": 161,
+      "requests": 1463,
+      "rejected": [],
+      "errors": [
+        "\u001b[31;1m[15:31:19 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "hosts": 161,
+      "requests": 1463,
+      "rejected": [],
+      "errors": [
+        "\u001b[31;1m[15:31:45 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_motion/target/AshenRPG.jar": "5eb8704c83083695007ba355d5fbfd8103d3731d4b0fd6cc2d425a1675b610b2",
+    ".runtime_sandbox/m4_motion/focused.log": "6725f76c67760b51b938e62e7ad9099d59bb916ca45aa05590490731daeab6ea",
+    ".runtime_sandbox/m4_motion/regression.log": "70a961a824b5f19555b52ba844e33f1302a1beb22e6ee2b6ce04b803f8f6010a",
+    "review/m4/probe/MotionProbe.java": "0c82a01abb54180a5e87537db942754c4775620ddba6a9e4e00b3aedc8445cd0",
+    ".runtime_sandbox/m4_motion/play/server/plugins/MotionProbe.jar": "d9a5b6c9d60e1f8aca54b6eb9aeeb074e59800c365b8f5842cd7ee38809e98bc",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_motion/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_motion/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "e2d72c46a2ab5358ec90b33652784fda87e4b7839b32d2df19aecad1814c9857",
+    ".runtime_sandbox/m4_motion/play/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "dc329b794b7d3e3e65ae18ccbdfcd1ba83d329e3d12407abda9d8f2655bbb74a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    ".runtime_sandbox/m4_motion/play/paper.log": "4fabae92f05e2192ed8d2065370f366acb49d8b1df06166001bf76051ac79975",
+    ".runtime_sandbox/m4_motion/play/restart.log": "5730d6d2e5313fbfa83abd367f2a2b927530b1c95ad2c4482dea076af8a0ad6e"
+  }
+}

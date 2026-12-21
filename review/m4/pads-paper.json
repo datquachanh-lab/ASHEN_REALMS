@@ -1,0 +1,139 @@
+{
+  "scope": "Temporary pads and pass checks independently. No Player teleport, movement or client.",
+  "focused": 473,
+  "regression": 1800,
+  "suites": 228,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 7,
+    "player_floors": 7,
+    "item_instances": 2,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 378,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 7,
+    "material_balances": 25,
+    "pity_state": 7,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "lines": [
+    "\u001b[31;1m[15:19:48 ERROR]: Failed to request yggdrasil public key",
+    "[15:19:57 INFO]: [PadsProbe] pads-verified routes=16 columns=153 negative=459 restored=459 allowed=7 denied=28 warm=false",
+    "[15:19:57 INFO]: [PadsProbe] pads-finished",
+    "\u001b[31;1m[15:20:05 ERROR]: Failed to request yggdrasil public key",
+    "[15:20:16 INFO]: [PadsProbe] pads-verified routes=16 columns=153 negative=459 restored=459 allowed=7 denied=28 warm=true",
+    "[15:20:16 INFO]: [PadsProbe] pads-finished"
+  ],
+  "sitesCompared": 24,
+  "flatChunkCompleted": {
+    "world": "world_nexus",
+    "uid": "020287f9-149b-47d7-8a71-d22fb47145d7",
+    "site": "world_eternal_nexus",
+    "feet": [
+      0,
+      100,
+      -50
+    ],
+    "issues": [
+      {
+        "xyz": [
+          -1,
+          99,
+          -51
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      },
+      {
+        "xyz": [
+          -1,
+          99,
+          -50
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      },
+      {
+        "xyz": [
+          -1,
+          99,
+          -49
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      },
+      {
+        "xyz": [
+          0,
+          99,
+          -51
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      },
+      {
+        "xyz": [
+          0,
+          99,
+          -50
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      },
+      {
+        "xyz": [
+          0,
+          99,
+          -49
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      },
+      {
+        "xyz": [
+          1,
+          99,
+          -51
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      },
+      {
+        "xyz": [
+          1,
+          99,
+          -50
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      },
+      {
+        "xyz": [
+          1,
+          99,
+          -49
+        ],
+        "actual": "minecraft:air",
+        "expected": "minecraft:gold_block"
+      }
+    ],
+    "status": "FIX"
+  },
+  "hashes": {
+    ".runtime_sandbox/m4_transit/target/AshenRPG.jar": "7643c955eaadb1a30316ceae43db72a69923b004e7590da88f75725a61f38f32",
+    ".runtime_sandbox/m4_transit/focused.log": "f0fcad0dc8720f1ae27d2b5f65fea5395a7d303671618d9beb34e3520850b4d4",
+    ".runtime_sandbox/m4_transit/regression.log": "9e848d1f32cbc785514f99b4fdb650445f315e6ad7c1a3d9891148c55ae5ce54",
+    "review/m4/probe/PadsProbe.java": "e69071a665289621c5b5ef08eef248c6594280d5349117841265c73a951c76ed",
+    ".runtime_sandbox/m4_transit/pads/server/plugins/PadsProbe.jar": "dd79ec401c600b8ab663c5769546ed2bbc4040c5fd45f8b7a7b6e71fbd7c41f0",
+    ".runtime_sandbox/m4_scroll/gate-input/fixture.db": "326311938c1006fdcaa68c9aff7d20ab242080402d3ca9fde0b318b731cc6ccf",
+    ".runtime_sandbox/m4_transit/pads/after-first.db": "326311938c1006fdcaa68c9aff7d20ab242080402d3ca9fde0b318b731cc6ccf",
+    ".runtime_sandbox/m4_transit/pads/server/plugins/AshenRPG/ashen_realms.db": "326311938c1006fdcaa68c9aff7d20ab242080402d3ca9fde0b318b731cc6ccf",
+    ".runtime_sandbox/m4_transit/pads/paper.log": "3e8a9c4ddff8dbdf5c474ce1932bcba8f26f4652a490de1dc4fd885f646bd775",
+    ".runtime_sandbox/m4_transit/pads/restart.log": "bf162dca7e518379ee53d2a5401568af280468cde8ac035e31ec95a0c0c4f6ea"
+  }
+}

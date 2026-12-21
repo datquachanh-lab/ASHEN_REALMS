@@ -59,4 +59,14 @@ final class ValtheraTraining {
     }
 
     void retire(Life life) { attempts.remove(life); }
+
+    String fieldHint(Life life,long generation,boolean safe,String direction){
+        String progress=hint(life,generation);
+        if(progress==null)return null;
+        Attempt attempt=attempts.get(life);
+        if(attempt!=null && attempt.blade && attempt.dodge)return progress;
+        if(safe)progress+=" Ra khỏi vùng an toàn để luyện tập.";
+        if((attempt==null||!attempt.blade)&&direction!=null)progress+="\n"+direction+" · /ashen hunt để tra lại.";
+        return progress;
+    }
 }

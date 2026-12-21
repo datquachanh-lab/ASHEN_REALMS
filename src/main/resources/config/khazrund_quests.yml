@@ -1,0 +1,91 @@
+# world_03 from 8e9c072 m4_quests_progression.yml and m4_npcs_cities.yml
+progression:
+  floor: 3
+  unlock_next_world: world_04
+  unlock_required_level: 23
+  unlock_required_seal: floor_03_seal
+  unlock_required_relic: tidal_crown
+  main_quests:
+  - id: q_world_03_01
+    step: 1
+    title: Hammer of the Mountain
+    giver_npc: npc_world_03_quest
+    type: TALK_AND_PREPARE
+    reward_gold: 450
+  - id: q_world_03_02
+    step: 2
+    title: Blackforge & Cinder
+    giver_npc: npc_world_03_quest
+    type: SLAY_AND_GATHER
+    target_mobs:
+    - khazdrumm_basalt_crab
+    - khazdrumm_clockwork_scarab
+    - khazdrumm_crystal_bat
+    - khazdrumm_ember_salamander
+    slay_count: 12
+    gather_materials:
+      mat_floor_05: 4
+      mat_floor_06: 2
+    reward_gold: 900
+    reward_stones:
+      stone_t3: 2
+  - id: q_world_03_03
+    step: 3
+    title: Five-to-One Fusion
+    giver_npc: npc_world_03_blacksmith
+    type: BLACKSMITH_MILESTONE
+    target_tier: T4
+    reward_gold: 900
+    reward_stones:
+      stone_t3: 2
+  - id: q_world_03_04
+    step: 4
+    title: Engines of the Deep
+    giver_npc: npc_world_03_gatekeeper
+    type: ELITE_AND_MINIBOSS_HUNT
+    target_elites:
+    - khazdrumm_clockwork_valkyrie
+    - khazdrumm_crystal_drake
+    - khazdrumm_magma_elemental
+    elite_count: 3
+    target_mini_bosses:
+    - khazdrumm_clockwork_sovereign
+    - khazdrumm_crystal_wyrm
+    - khazdrumm_forge_scorpion
+    - khazdrumm_furnace_behemoth
+    mini_boss_count: 1
+    reward_gold: 1350
+    reward_item: challenge_key_world_03
+  - id: q_world_03_05
+    step: 5
+    title: The Gem-Forged Colossus
+    giver_npc: npc_world_03_gatekeeper
+    type: WORLD_GUARDIAN_BOSS
+    requires_item: challenge_key_world_03
+    target_boss: khazdrumm_iron_colossus
+    reward_gold: 2250
+    reward_floor_seal: floor_03_seal
+    reward_divine_relic: tidal_crown
+npcs:
+- id: npc_world_03_blacksmith
+  name: Runesmith Dain
+  role: BLACKSMITH
+  command: /ashen blacksmith
+  pos:
+  - 32
+  - 62
+  - -18
+- id: npc_world_03_quest
+  name: Forgemaster Borin
+  role: MAIN_QUEST_GIVER
+  pos:
+  - -32
+  - 62
+  - -18
+- id: npc_world_03_gatekeeper
+  name: Anvil Guard Torin
+  role: BOSS_GATEKEEPER
+  pos:
+  - 0
+  - 62
+  - 92

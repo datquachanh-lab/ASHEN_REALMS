@@ -1,0 +1,92 @@
+{
+  "scope": "Read only on copies. No live client.",
+  "probe": "d160d3dcde37e6230e4f3522e2cedf9efb6c21213f7dc8a2de6dba820e9c001c",
+  "tests": {
+    "focused-reports": 72,
+    "target/surefire-reports": 1929
+  },
+  "classes": {
+    "AuctionManager.class": "7fd78f94caa303d3bafda917b798d23c4684500169f35d299e3042fd536637e7",
+    "PaperAuction.class": "9105f2fb39f6d00f61a6b180ee2096c6d080d4eaa07ff3b8dec62d5aa4b8c224"
+  },
+  "checks": [
+    {
+      "source": ".runtime_sandbox/m4_auction2/play/server/plugins/AshenRPG/ashen_realms.db",
+      "sha": "e83cfdd33713b0311a5eab111016d248bea0e25a2ee5afb5ed1e3180bb47643f",
+      "log": "f94fa0fa624a98367ecdc4e10387955d8bc4280663db090ff45f5eb39d21861f",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_auction2/gate-input/fixture.db",
+      "sha": "4470e6fe38227116fbbffae1b89fe302948a8466b2562306769d59a7554ea338",
+      "log": "695de8dfdf349df630e5c8ce8068cc74130db74352d300119b44a789a9252950",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_auction2/play/after-first.db",
+      "sha": "02700332295377db0cadd981a7a7b0e12e12bc2f829062c9cc8b2d12d1c656c9",
+      "log": "98ba0f62c70082118350a1134b00dcb8aba12fbc808db717718498986e434ace",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_vault/play/server/plugins/AshenRPG/ashen_realms.db",
+      "sha": "5c76735a1cc30ef70617d5d8ba29ae8b279b30d04a06fc5fe99ab727985b4487",
+      "log": "8c125e1f2b9051349876dfb725339c57d073712d874a46a1b04fc7899dbeb710",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_vault/gate-input/fixture.db",
+      "sha": "4b2260bee24bf3e96e9bee96245959d4180f6a485f183d7748e9bba017bcbbbb",
+      "log": "e98ef8ed012640d8724467205985a38e2c8165de9f94f6bc8e90d0e9981b6f54",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_vault/play/after-first.db",
+      "sha": "4a79ab44aff58338bb1d32845f3f2bf181068de7a6f60e082ba961f42e2ac8ff",
+      "log": "8c125e1f2b9051349876dfb725339c57d073712d874a46a1b04fc7899dbeb710",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_trade/play/server/plugins/AshenRPG/ashen_realms.db",
+      "sha": "15b453e3ce15edc3b301683f09ac4fbefe2f786b99895715dd862a0866fec8e6",
+      "log": "a26fa8f30b6029019ab1df124b29fc5ca07af8df3e5049bdb759ef04b2aa10d4",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_trade/gate-input/fixture.db",
+      "sha": "afee6479fa2bc70c7d783864a3de402806159134a9b9a17a3faa76fd300f7157",
+      "log": "f683b9ba88a7c2cfac2fba95f144332822812fda9124ad62d196c9134e4f8c84",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_trade/play/after-first.db",
+      "sha": "9f3bb29fe08c53659d8103886a4691bcf05445e150c563c6f573eefd719231dc",
+      "log": "a26fa8f30b6029019ab1df124b29fc5ca07af8df3e5049bdb759ef04b2aa10d4",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_townwalk17/economy/fresh/after.db",
+      "sha": "e45d0dc9d6195ed25a88f7f8a8a49ed2667d87180c0b37d3dab35c885fd8c68e",
+      "log": "5c22a38ce20582c16ba53167a5126099e7fe87266a280c085f288ffea9cd731a",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_townwalk17/economy/warm/after.db",
+      "sha": "96c82d629eac5d52eedd98ae319a36c48e7fa4b5f8da68a4f34783fdd79419a6",
+      "log": "5c22a38ce20582c16ba53167a5126099e7fe87266a280c085f288ffea9cd731a",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_townwalk18/paper-01/fresh/after.db",
+      "sha": "0c12acf3fa461aa3ee3eb7b6c2d849cf76402dc9a978f2e356dbd317cfc2c200",
+      "log": "c52170d0a93405da9ac0699d689d2bce8ee92ee256356f9b0ee54ad75474776c",
+      "owners": 5
+    },
+    {
+      "source": ".runtime_sandbox/m4_townwalk18/paper-01/warm/after.db",
+      "sha": "a2d9620f9d165c134e30fec839138f90fcde2d4358f6feeb4b52ab08d33c9b1e",
+      "log": "dae2e9e40070fc01b854220e6b7c1733e246dacd461322f4a39f9e1790ff9669",
+      "owners": 5
+    }
+  ]
+}

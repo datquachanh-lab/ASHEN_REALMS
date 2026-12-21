@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đường về bãi · ASHEN REALMS</title>
+<style>
+body{background:#101d21;color:#faeed9;margin:4vw;font:16px/1.55 system-ui}main{max-width:1120px;margin:auto}
+h1{font: bold clamp(32px,5vw,56px) Georgia;margin:12px 0}small,b,a{color:#f6c47e}p{max-width:80ch;color:#c9d6d5}
+header{background:#101d21;position:sticky;top:0;padding:12px 0;z-index:1}input{width:100%;accent-color:#ffbc6a}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+article{background:#192c31;border:1px solid #304348;padding:15px;border-radius:10px}
+button{font:inherit;color:inherit;background:#273b40;border:0;border-radius:6px;padding:5px 12px;cursor:pointer}
+svg{width:100%;display:block;margin:8px 0}output{font-variant-numeric:tabular-nums}footer{margin-top:25px}
+</style><main><small>ASHEN REALMS　/　M5　/　PAPER 1.21.4</small>
+<h1>Đường về bãi</h1>
+<p>42 quái tại bãi số 3 của bảy tầng. Mỗi biểu đồ đặt điểm sinh ở vòng tròn bên trái, hướng tâm bãi sang phải. Mỗi ô lưới rộng 2 khối. Đường vàng ghi chuyển động theo tọa độ giả lập, đường xanh ghi chuyển động tự do sau khi ngừng cấp tọa độ. Chấm trắng là vị trí đo.</p>
+<header><b id="stamp"></b>　<button data-n="40">40 · Đi thẳng</button> <button data-n="80">80 · Rẽ</button> <button data-n="240">240 · Về bãi</button>
+<input type="range" min="5" max="240" value="240" step="5" id="time" aria-label="Tick quan sát"></header>
+<div id="fields"></div>
+<footer><a href="turns.csv">Bảng số liệu</a>　<a href="turns.json">Mã kiểm chứng</a>
+<p>Đo mỗi 5 tick theo cùng UUID. Đã xoay hệ trục từng con về cùng hướng để đối chiếu. Khoảng cách tới điểm sinh tính cả độ cao. Không có người chơi hoặc giao tranh trong lượt đo.</p></footer></main>
+<script>
+const paths=__PATHS__,time=document.querySelector('#time'),fields=document.querySelector('#fields');
+const pos=([x,y])=>[42+12*x,151-12*y].join(',');
+for(const [i,name] of ['Valthera','Sylvaris','Khazrund','Drak’Gor','Noctharis','Draconis','Aetherion'].entries()){
+ const rows=paths.filter(p=>p.floor===i+1);
+ fields.insertAdjacentHTML('beforeend','<h2>0'+(i+1)+'　'+name+'</h2><section>'+rows.map(p=>'<article title="'+p.id+'"><b>'+p.name.replaceAll('_',' ')+'</b><svg viewBox="0 0 300 216"><defs><pattern id="g'+p.id+'" width="24" height="24" x="18" y="7" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="#385056" fill="none"/></pattern></defs><rect width="300" height="216" fill="url(#g'+p.id+')"/><circle cx="42" cy="151" r="36" fill="#91e2c011" stroke="#7aaba0" stroke-dasharray="3 4"/><g fill="none" stroke-width="2.5"><polyline stroke="#ffc56d"/><polyline stroke="#56ddbf"/></g><circle r="4" fill="white"/></svg><output></output>　<small>'+p.id.slice(0,8)+'</small></article>').join('')+'</section>');
+}
+function draw(){
+ let n=Number(time.value)/5;
+ document.querySelector('#stamp').textContent='Tick '+time.value;
+ document.querySelectorAll('article').forEach((el,i)=>{
+ const p=paths[i].points.slice(0,n),last=p.at(-1),lines=el.querySelectorAll('polyline');
+ lines[0].setAttribute('points',p.slice(0,16).map(pos).join(' '));
+ lines[1].setAttribute('points',p.slice(15).map(pos).join(' '));
+ el.querySelector('circle:last-child').setAttribute('transform','translate('+pos(last)+')');
+ el.querySelector('output').textContent=last[2].toFixed(2)+' khối tới điểm sinh';
+ });
+}
+time.oninput=draw;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{time.value=b.dataset.n;draw()});
+draw();
+</script></html>

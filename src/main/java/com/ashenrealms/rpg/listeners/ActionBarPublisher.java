@@ -141,7 +141,7 @@ public final class ActionBarPublisher implements AutoCloseable {
             return decision;
         }
 
-        Component component = palette(decision.text());
+        Component component = palette(decision.text(), decision.text().equals(key.text()));
         componentAllocations++;
         player.sendActionBar(component);
         actionBarSends++;
@@ -153,8 +153,12 @@ public final class ActionBarPublisher implements AutoCloseable {
         return decision;
     }
 
-    static Component palette(String text) {
+    // Stack counters can outlive the cooldown. Keep the same spacing until both
+    // disappear so the rightmost counter doesn't jump onto the sword guard.
+    static Component palette(String text, boolean background) {
         if (text.isEmpty()) return Component.empty();
+        boolean compact = background && (text.contains(" | CD ")
+                || text.contains(" | RES x") || text.contains(" | GRC x"));
         var result=Component.text();
         int start=0;
         while (start<text.length()) {
@@ -162,7 +166,12 @@ public final class ActionBarPublisher implements AutoCloseable {
             String part=text.substring(start,end<0?text.length():end);
             int color=part.startsWith("HP ")?0xff6861:part.startsWith("MP ")?0x66baff:
                     part.startsWith("STA ")?0xa1e969:part.startsWith("POISE ")?0xde9eff:0xffd77b;
-            if (start>0) result.append(Component.text(" | ",net.kyori.adventure.text.format.TextColor.color(0xb59062)));
+            if (compact && (part.startsWith("HP ") || part.startsWith("MP ")
+                    || part.startsWith("STA ") || part.startsWith("POISE "))) {
+                int space = part.indexOf(' ');
+                part = part.substring(0, space) + part.substring(space + 1);
+            }
+            if (start>0) result.append(Component.text(compact ? " " : " | ",net.kyori.adventure.text.format.TextColor.color(0xb59062)));
             result.append(Component.text(part,net.kyori.adventure.text.format.TextColor.color(color)));
             if (end<0) break;
             start=end+3;

@@ -1,0 +1,38 @@
+{
+  "scope": "Sandbox Bukkit inventories with synthetic location, XP and level. No client, clicks or portal traversal.",
+  "focused": 465,
+  "regression": 1795,
+  "suites": 228,
+  "lines": [
+    "\u001b[31;1m[14:48:02 ERROR]: Failed to request yggdrasil public key",
+    "[14:48:14 INFO]: [CompassProbe] compass-transition=2 level=8",
+    "[14:48:14 INFO]: [CompassProbe] compass-transition=3 level=16",
+    "[14:48:14 INFO]: [CompassProbe] compass-transition=4 level=23",
+    "[14:48:14 INFO]: [CompassProbe] compass-transition=5 level=30",
+    "[14:48:14 INFO]: [CompassProbe] compass-transition=6 level=37",
+    "[14:48:14 INFO]: [CompassProbe] compass-transition=7 level=45",
+    "[14:48:14 INFO]: [CompassProbe] compass-verified samples=56 warm=false",
+    "[14:48:14 INFO]: [CompassProbe] compass-finished",
+    "\u001b[31;1m[14:48:26 ERROR]: Failed to request yggdrasil public key",
+    "[14:48:39 INFO]: [CompassProbe] compass-transition=2 level=8",
+    "[14:48:39 INFO]: [CompassProbe] compass-transition=3 level=16",
+    "[14:48:39 INFO]: [CompassProbe] compass-transition=4 level=23",
+    "[14:48:39 INFO]: [CompassProbe] compass-transition=5 level=30",
+    "[14:48:39 INFO]: [CompassProbe] compass-transition=6 level=37",
+    "[14:48:39 INFO]: [CompassProbe] compass-transition=7 level=45",
+    "[14:48:39 INFO]: [CompassProbe] compass-verified samples=56 warm=true",
+    "[14:48:39 INFO]: [CompassProbe] compass-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_compass/target/AshenRPG.jar": "2ddac7e1c617e94b1b9efa9675dabde8d55c07da95af8a6eb8ace731a55e78df",
+    ".runtime_sandbox/m4_compass/focused.log": "4cb4e29b216e4d0d472ff0305a7ccb4e56e642bdc31ddd80fe7154e3405ed562",
+    ".runtime_sandbox/m4_compass/regression.log": "5e6669434237022f89b1fd8975bb173183d35f2fb888fca298d188c06208e29d",
+    "review/m4/probe/CompassProbe.java": "1fec9f1613b1d9cbe7410597f0b7d3abfcb0e86895eba6078653f3cedfe86b20",
+    ".runtime_sandbox/m4_compass/play/server/plugins/CompassProbe.jar": "5f5749199f8d05b16c512920e4c8898c17489b21560dc061a73fd5bfaa42d848",
+    "review/m4/farm-journey.tsv": "c7db139b0ef5971dfd7af0df1b8d1bcaee7f1ea1e469cdc56bb00401c3ebc83c",
+    "tools/m4/FarmJourney.java": "737606400d84be6440272996b470918b9a5b6d81e6545e4d69846424715c7603",
+    "tools/m4/farm_journey.py": "71fa5fb47ba902afa379776a8cc38a82ad573eefeb1f0cfd38df8f8c1ccb497b",
+    ".runtime_sandbox/m4_compass/play/paper.log": "e9d27da06e31268e233446ecb20e66efae26489ec1800e927d2c60471b751831",
+    ".runtime_sandbox/m4_compass/play/restart.log": "4d00f6f4a02c56388afdc2946106b04aebbf3af4329082b85f2752d68ef65768"
+  }
+}

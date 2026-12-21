@@ -1,0 +1,147 @@
+{
+  "scope": "Paper party and reward services with simulated activity on five synthetic characters. No player events, physical combat or client input.",
+  "inputs": 604,
+  "focused": 456,
+  "regression": 1786,
+  "suites": 225,
+  "tables_checked": 16,
+  "receipts": [
+    {
+      "owner": "29d780e4-2a34-4a97-a484-185a784ae416",
+      "tx": "04e3a819-71be-354b-98f1-77e0aa7936ec",
+      "payload": {
+        "source": "26d63745-60fb-34f6-aaec-e261351757fb",
+        "kill": {
+          "encounter": "f1f4cf0a-244b-3e56-ad2d-a8aae1fca78f",
+          "owner": "f5c2c80b-16a4-43e5-89c5-79aa6bf521ba",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 1,
+          "playerLevel": 1
+        },
+        "recipient": {
+          "id": "29d780e4-2a34-4a97-a484-185a784ae416",
+          "generation": 1,
+          "level": 1
+        },
+        "xp": 12
+      },
+      "checksum": "770e4eda7ae4f9e7c4b26f44aee92b37537d8e6e6e094632587e6c019fd80aa8"
+    },
+    {
+      "owner": "29d780e4-2a34-4a97-a484-185a784ae416",
+      "tx": "1872eccb-c6c8-35ac-a272-f6eece125735",
+      "payload": {
+        "source": "7e1aab5a-aae5-3952-bed4-0a46d7af3e9a",
+        "kill": {
+          "encounter": "ab2a220d-494a-34a9-9b46-604a7a3b3ebb",
+          "owner": "f5c2c80b-16a4-43e5-89c5-79aa6bf521ba",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 1,
+          "playerLevel": 1
+        },
+        "recipient": {
+          "id": "29d780e4-2a34-4a97-a484-185a784ae416",
+          "generation": 1,
+          "level": 1
+        },
+        "xp": 8
+      },
+      "checksum": "607f1e19f60b5da8050a144e4bf6ba6a32d7f171ec9ebd0318ec49d281863661"
+    },
+    {
+      "owner": "f5c2c80b-16a4-43e5-89c5-79aa6bf521ba",
+      "tx": "26d63745-60fb-34f6-aaec-e261351757fb",
+      "payload": {
+        "kill": {
+          "encounter": "f1f4cf0a-244b-3e56-ad2d-a8aae1fca78f",
+          "owner": "f5c2c80b-16a4-43e5-89c5-79aa6bf521ba",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 1,
+          "playerLevel": 1
+        },
+        "materials": {},
+        "xp": 13,
+        "gold": 14
+      },
+      "checksum": "c8aeb04243c2e1d3cd94f3d5da72e7a0b19c02f2c165d80c001b62e2f024f60e"
+    },
+    {
+      "owner": "f5c2c80b-16a4-43e5-89c5-79aa6bf521ba",
+      "tx": "7e1aab5a-aae5-3952-bed4-0a46d7af3e9a",
+      "payload": {
+        "kill": {
+          "encounter": "ab2a220d-494a-34a9-9b46-604a7a3b3ebb",
+          "owner": "f5c2c80b-16a4-43e5-89c5-79aa6bf521ba",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 1,
+          "playerLevel": 1
+        },
+        "materials": {
+          "mat_floor_01": 1
+        },
+        "xp": 9,
+        "gold": 11
+      },
+      "checksum": "93e1c8ce1c1c2ea9a5d1bd8b08b187fbb2a3e223bc5d0373440a35211e417194"
+    },
+    {
+      "owner": "bcbf6282-ed94-44e0-9dfa-f8a7cfabf1de",
+      "tx": "a766ba80-3296-3183-b21b-d14613992c3d",
+      "payload": {
+        "source": "7e1aab5a-aae5-3952-bed4-0a46d7af3e9a",
+        "kill": {
+          "encounter": "ab2a220d-494a-34a9-9b46-604a7a3b3ebb",
+          "owner": "f5c2c80b-16a4-43e5-89c5-79aa6bf521ba",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 1,
+          "playerLevel": 1
+        },
+        "recipient": {
+          "id": "bcbf6282-ed94-44e0-9dfa-f8a7cfabf1de",
+          "generation": 1,
+          "level": 1
+        },
+        "xp": 8
+      },
+      "checksum": "c34a324930489985b0cd625285fed2c683fc9db00521fa50eee21c9fb953f2c8"
+    }
+  ],
+  "first_snapshot": true,
+  "runs": [
+    [
+      "\u001b[31;1m[14:02:30 ERROR]: Failed to request yggdrasil public key",
+      "[14:02:43 INFO]: [ParticipationProbe] participation-size=3 encounter=ab2a220d-494a-34a9-9b46-604a7a3b3ebb tx=7e1aab5a-aae5-3952-bed4-0a46d7af3e9a granted=true",
+      "[14:02:43 INFO]: [ParticipationProbe] participation-size=2 encounter=f1f4cf0a-244b-3e56-ad2d-a8aae1fca78f tx=26d63745-60fb-34f6-aaec-e261351757fb granted=true",
+      "[14:02:43 INFO]: [ParticipationProbe] participation-verified warm=false encounters=2 owners=5",
+      "[14:02:43 INFO]: [ParticipationProbe] participation-finished"
+    ],
+    [
+      "\u001b[31;1m[14:02:54 ERROR]: Failed to request yggdrasil public key",
+      "[14:03:07 INFO]: [ParticipationProbe] participation-size=3 encounter=ab2a220d-494a-34a9-9b46-604a7a3b3ebb tx=7e1aab5a-aae5-3952-bed4-0a46d7af3e9a granted=false",
+      "[14:03:07 INFO]: [ParticipationProbe] participation-size=2 encounter=f1f4cf0a-244b-3e56-ad2d-a8aae1fca78f tx=26d63745-60fb-34f6-aaec-e261351757fb granted=false",
+      "[14:03:07 INFO]: [ParticipationProbe] participation-verified warm=true encounters=2 owners=5",
+      "[14:03:07 INFO]: [ParticipationProbe] participation-finished"
+    ]
+  ],
+  "hashes": {
+    "review/m4/probe/ShareFixture.java": "fe74920c4eea54fdb451516d9c52b763df47db514fb741b9d5c06ea4ece02f45",
+    ".runtime_sandbox/m4_active_share/target/AshenRPG.jar": "92f3baf3668f3af433f4e4718ec9ac84928f1cbd9e76ca97c9b6bd07b7345fcc",
+    ".runtime_sandbox/m4_active_share/play/server/plugins/AshenRPG/ashen_realms.db": "3f8b66e999f8efaadcaef1ef0b88e77b2cd18183743ea03c63eef613bb95971b",
+    ".runtime_sandbox/m4_active_share/gate-input/fixture.db": "9653f2d1ade2654172967e2396ef3e665e5206f59e94b12b67b0f40e68f22d8a",
+    ".runtime_sandbox/m4_active_share/focused.log": "dd39bc4ec318073051bc56756df1b8be3da1dded0b72115f98c55115e80686b2",
+    ".runtime_sandbox/m4_active_share/regression.log": "116bc9063cb9087978c78d021a14b6a91ab5cc88833cb8097b1fd697a0fa1985",
+    ".runtime_sandbox/m4_active_share/play/paper.log": "83ab9b5231333f16e7d6355b231e4dba154a80e3a80487b273cffb6f8307b367",
+    ".runtime_sandbox/m4_active_share/play/restart.log": "5970e12887e96f2cc506c009a2034bb60c01779f6f10b118eb0a6e8ace444975",
+    ".runtime_sandbox/m4_active_share/play/server/plugins/ParticipationProbe.jar": "2f4f0185b6073beec3df8d0c23973175cb3a35a2f86457b2768c609bcb555c42",
+    ".runtime_sandbox/m4_active_share/play/server/plugins/AshenRPG/config.yml": "1a34602cac1a85def7305271e067b4e54233f48c35dd363d2e2e1bb8856a6660",
+    "review/m4/probe/ParticipationProbe.java": "308392b5cbcad7833bf832ccf55ceb518ffdb1c307911632f4ae3fbda6fc80ff",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_active_share/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_active_share/play/after-first.db": "3f8b66e999f8efaadcaef1ef0b88e77b2cd18183743ea03c63eef613bb95971b"
+  }
+}

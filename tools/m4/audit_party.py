@@ -1,0 +1,56 @@
+"""Read-only verification of the two stopped party admission sessions."""
+from pathlib import Path
+import hashlib, re, sqlite3, json
+from contextlib import closing
+from xml.etree import ElementTree as ET
+
+if not __debug__:raise RuntimeError("assertions required")
+base=Path(".runtime_sandbox/m4_party")
+play=base/"play"
+server=play/"server"
+seed=base.parent/"m4_heritage/gate-input/fixture.db"
+db=server/"plugins/AshenRPG/ashen_realms.db"
+jar=base/"target/AshenRPG.jar"
+assert jar.read_bytes()==(server/"plugins/AshenRPG.jar").read_bytes()
+inputs=[p for p in Path("src").rglob("*") if p.is_file()]+[Path("pom.xml")]
+assert all(p.read_bytes()==(base/p).read_bytes() for p in inputs)
+def snapshot(p):
+    assert not list(p.parent.glob(p.name+"-*"))
+    with closing(sqlite3.connect(p.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)) as c:
+        assert c.execute("pragma integrity_check").fetchone()==("ok",)
+        return {k:sorted(c.execute('select * from "' + k.replace('"','""') + '"'),key=repr)
+                for k, in c.execute("select name from sqlite_master where type='table'")}
+before=snapshot(seed)
+assert snapshot(db)==before
+logs=[base/"focused.log",base/"regression.log"]
+for p,n in zip(logs,[649,1741]):
+    text=p.read_text(errors="replace")
+    assert "BUILD SUCCESS" in text and f"Tests run: {n}, Failures: 0, Errors: 0, Skipped: 0" in text
+xml=list((base/"target/surefire-reports").glob("TEST-*.xml"))
+suites=[ET.parse(p).getroot() for p in xml]
+assert sum(len(s.findall("testcase")) for s in suites)==1741
+assert not any(s.findall(".//"+t) for s in suites for t in ("failure","error","skipped"))
+runs=[]
+scales={1:(1,1),2:(1.65,1.15),3:(2.3,1.3),4:(2.95,1.45),5:(3.6,1.6)}
+samples=[]
+for mode,name in [("false","paper.log"),("true","restart.log")]:
+    p=play/name
+    logs.append(p)
+    text=p.read_text(encoding="utf8")
+    assert "All dimensions are saved" in text and "party-failed" not in text
+    assert text.count("party-verified warm="+mode+" cases=35")==1
+    rows=re.findall(r"party-floor=(\d+) size=(\d+) hp=(\d+) hpScale=([.\d]+) damageScale=([.\d]+) adds=(\w+) aoe=(\w+)",text)
+    assert len(rows)==35 and len({(f,n) for f,n,*_ in rows})==35
+    data={(int(f),int(n)):int(hp) for f,n,hp,*_ in rows}
+    for f,n,hp,health,dmg,adds,aoe in rows:
+        assert 1<=int(f)<=7 and (float(health),float(dmg))==scales[int(n)]
+        assert adds==aoe==str(int(n)>=3).lower()
+        assert int(hp)>0 and int(hp)==int(data[int(f),1]*float(health)+.5)
+    samples.append(data)
+    runs.append([s for s in text.splitlines() if "party-verified" in s or "ERROR]:" in s or "Missing data pack" in s])
+assert samples[0]==samples[1]
+files=[jar,db,seed,*logs,server/"plugins/PartyProbe.jar",server/"plugins/AshenRPG/config.yml",
+       Path("review/m4/probe/PartyProbe.java"),Path("review/m4/probe/BossHealthProbe.java"),server/"paper-1.21.4.jar"]
+print(json.dumps(dict(scope="Paper roster and Guardian key checks, synthetic seats. No client, queue events or combat.",inputs=len(inputs),
+    focused=649,regression=1741,suites=len(suites),tables_preserved=len(before),scale=scales,hp={i:[samples[0][i,n] for n in scales] for i in range(1,8)},runs=runs,
+    hashes={str(p.as_posix()):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}),indent=2))

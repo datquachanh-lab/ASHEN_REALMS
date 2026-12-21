@@ -28,7 +28,7 @@ public final class CombatDamageListener implements Listener {
             public SessionKey bondRecipient(SessionKey key) { return combat.extensions().bond(key); }
             public DamageInput.Element fireElement(SessionKey key) { return combat.extensions().fireElement(key); }
             public DamageInput.Armor armor(SessionKey key) {
-                return new DamageInput.Armor(combat.stat(key.uuid(), StatType.DEF), combat.stat(key.uuid(), StatType.RES), 0, 0);
+                return new DamageInput.Armor(combat.incomingDefense(key.uuid()), combat.stat(key.uuid(), StatType.RES), 0, 0);
             }
             public void lethal(SessionKey key, boolean exempt) { combat.death.lethal(key, exempt); }
         });
@@ -107,7 +107,7 @@ public final class CombatDamageListener implements Listener {
         Player player = from instanceof Player p ? p : null;
         boolean direct = cause == CombatHits.Cause.DIRECT || cause == CombatHits.Cause.PROJECTILE;
         double base = Math.max(0, e.getDamage());
-        int level = 1;
+        int level = direct && player == null && combat.skills != null ? combat.skills.mobAttackLevel(from) : 1;
         double poise = direct ? base : 0;
         double scale = 0;
         double multiplier = 1;

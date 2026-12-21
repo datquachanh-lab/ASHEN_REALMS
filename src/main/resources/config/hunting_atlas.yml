@@ -1,0 +1,886 @@
+# Generated from 8e9c072 by tools/m4/hunting_atlas.py
+world_01:
+  center:
+  - 95
+  - 66
+  - 175
+  reset: 125
+  arena:
+  - 480
+  - 74
+  - 480
+  radius: 45
+  levels:
+  - 1
+  - 8
+  rings:
+  - - 140
+    - 500
+  - - 140
+    - 540
+  - - 520
+    - 860
+  bounds:
+  - x:
+    - -240
+    - 40
+    z:
+    - -180
+    - 60
+  - x:
+    - -260
+    - 60
+    z:
+    - 60
+    - 260
+  east:
+  - valthera_ash_boar
+  - valthera_ash_cultist
+  - valthera_ashen_wolf
+  - valthera_fallen_militia
+  - valthera_hollow_archer
+  - valthera_moss_crawler
+  west:
+  - valthera_pebble_golem
+  - valthera_rotting_hound
+  - valthera_rusted_rat
+  - valthera_scavenger_crow
+  - valthera_starving_brigand
+  - valthera_timber_bear
+  elite:
+  - valthera_briar_stalker
+  - valthera_hollow_sharpshooter
+  - valthera_mercenary_halberdier
+  - valthera_moss_sentinel
+  - valthera_oathbreaker_knight
+  - valthera_runic_warden_corrupt
+  lairs:
+    valthera_armored_warbear:
+    - -280
+    - 72
+    - -320
+    valthera_crimson_executioner:
+    - 340
+    - 72
+    - -280
+    valthera_gilded_warhound:
+    - -340
+    - 70
+    - 260
+    valthera_wardstone_colossus:
+    - 260
+    - 72
+    - 320
+  guardian: valthera_fallen_guardian
+  zones:
+  - name: Rừng thông
+    normal:
+    - valthera_ash_boar
+    - valthera_ashen_wolf
+    - valthera_hollow_archer
+    - valthera_moss_crawler
+    elite: valthera_briar_stalker
+    elite_pct: 2
+  - name: Phế tích vịnh
+    normal:
+    - valthera_ash_cultist
+    - valthera_fallen_militia
+    - valthera_hollow_archer
+    - valthera_moss_crawler
+    elite: valthera_hollow_sharpshooter
+    elite_pct: 3
+  - name: Mộ cổ
+    normal:
+    - valthera_pebble_golem
+    - valthera_rotting_hound
+    - valthera_rusted_rat
+    - valthera_scavenger_crow
+    elite: valthera_moss_sentinel
+    elite_pct: 4
+  - name: Bến cảng
+    normal:
+    - valthera_rusted_rat
+    - valthera_scavenger_crow
+    - valthera_starving_brigand
+    - valthera_timber_bear
+    elite: valthera_oathbreaker_knight
+    elite_pct: 4
+  - name: Rừng tuyết
+    normal:
+    - valthera_ash_boar
+    - valthera_ash_cultist
+    - valthera_pebble_golem
+    - valthera_rotting_hound
+    elite: valthera_mercenary_halberdier
+    elite_pct: 5
+  - name: Đèo cổ ngữ
+    normal:
+    - valthera_ashen_wolf
+    - valthera_fallen_militia
+    - valthera_starving_brigand
+    - valthera_timber_bear
+    elite: valthera_runic_warden_corrupt
+    elite_pct: 6
+  territories:
+    valthera_armored_warbear:
+      shape: lane
+      radius: 60
+    valthera_crimson_executioner:
+      shape: hook
+      radius: 48
+    valthera_gilded_warhound:
+      shape: lane
+      radius: 60
+    valthera_wardstone_colossus:
+      shape: ring
+      radius: 52
+world_02:
+  center:
+  - 0
+  - 70
+  - 0
+  reset: 125
+  arena:
+  - 0
+  - 72
+  - 850
+  radius: 48
+  levels:
+  - 9
+  - 16
+  rings:
+  - - 140
+    - 500
+  - - 140
+    - 540
+  - - 520
+    - 860
+  bounds:
+  - {}
+  - {}
+  east:
+  - sylvaris_amber_beetle
+  - sylvaris_bloom_weaver
+  - sylvaris_blossom_mantis
+  - sylvaris_canopy_owl
+  - sylvaris_grove_moth
+  - sylvaris_lantern_wisp
+  west:
+  - sylvaris_moss_tortoise
+  - sylvaris_silk_weaver
+  - sylvaris_snaptrap_flora
+  - sylvaris_spore_crawler
+  - sylvaris_vine_serpent
+  - sylvaris_wild_stag
+  elite:
+  - sylvaris_antler_alpha
+  - sylvaris_canopy_wyvern
+  - sylvaris_elder_treant
+  - sylvaris_grove_sentinel
+  - sylvaris_mycelium_brute
+  - sylvaris_spirit_fox
+  lairs:
+    sylvaris_ancient_shellback:
+    - -420
+    - 70
+    - -620
+    sylvaris_archdruid_queen:
+    - 380
+    - 70
+    - -650
+    sylvaris_heartwood_hydra:
+    - -640
+    - 70
+    - 120
+    sylvaris_verdant_stag_lord:
+    - 640
+    - 70
+    - 140
+  guardian: sylvaris_ancient_forest_warden
+  zones:
+  - name: Trảng đom đóm
+    normal:
+    - sylvaris_amber_beetle
+    - sylvaris_blossom_mantis
+    - sylvaris_grove_moth
+    - sylvaris_lantern_wisp
+    elite: sylvaris_antler_alpha
+    elite_pct: 2
+  - name: Tán hoa
+    normal:
+    - sylvaris_bloom_weaver
+    - sylvaris_canopy_owl
+    - sylvaris_grove_moth
+    - sylvaris_lantern_wisp
+    elite: sylvaris_canopy_wyvern
+    elite_pct: 3
+  - name: Đầm bào tử
+    normal:
+    - sylvaris_moss_tortoise
+    - sylvaris_silk_weaver
+    - sylvaris_snaptrap_flora
+    - sylvaris_spore_crawler
+    elite: sylvaris_grove_sentinel
+    elite_pct: 4
+  - name: Lạch rễ
+    normal:
+    - sylvaris_snaptrap_flora
+    - sylvaris_spore_crawler
+    - sylvaris_vine_serpent
+    - sylvaris_wild_stag
+    elite: sylvaris_mycelium_brute
+    elite_pct: 4
+  - name: Rừng thiêng
+    normal:
+    - sylvaris_amber_beetle
+    - sylvaris_bloom_weaver
+    - sylvaris_moss_tortoise
+    - sylvaris_silk_weaver
+    elite: sylvaris_elder_treant
+    elite_pct: 5
+  - name: Hốc cây mục
+    normal:
+    - sylvaris_blossom_mantis
+    - sylvaris_canopy_owl
+    - sylvaris_vine_serpent
+    - sylvaris_wild_stag
+    elite: sylvaris_spirit_fox
+    elite_pct: 6
+  territories:
+    sylvaris_ancient_shellback:
+      shape: lane
+      radius: 60
+    sylvaris_archdruid_queen:
+      shape: sky
+      radius: 62
+    sylvaris_heartwood_hydra:
+      shape: ring
+      radius: 52
+    sylvaris_verdant_stag_lord:
+      shape: lane
+      radius: 60
+world_03:
+  center:
+  - 0
+  - 62
+  - 0
+  reset: 125
+  arena:
+  - 0
+  - 62
+  - 860
+  radius: 52
+  levels:
+  - 17
+  - 23
+  rings:
+  - - 140
+    - 500
+  - - 140
+    - 540
+  - - 520
+    - 860
+  bounds:
+  - {}
+  - {}
+  east:
+  - khazdrumm_basalt_crab
+  - khazdrumm_clockwork_scarab
+  - khazdrumm_crystal_bat
+  - khazdrumm_ember_salamander
+  - khazdrumm_forge_imp
+  - khazdrumm_magma_worm
+  west:
+  - khazdrumm_pickaxe_revenant
+  - khazdrumm_rune_sentry
+  - khazdrumm_runic_wisp
+  - khazdrumm_slag_slime
+  - khazdrumm_steam_hound
+  - khazdrumm_tunnel_mole
+  elite:
+  - khazdrumm_clockwork_valkyrie
+  - khazdrumm_crystal_drake
+  - khazdrumm_magma_elemental
+  - khazdrumm_obsidian_gargoyle
+  - khazdrumm_runesmith_guard
+  - khazdrumm_steam_juggernaut
+  lairs:
+    khazdrumm_clockwork_sovereign:
+    - -420
+    - 62
+    - -620
+    khazdrumm_crystal_wyrm:
+    - 380
+    - 62
+    - -650
+    khazdrumm_forge_scorpion:
+    - -640
+    - 62
+    - 120
+    khazdrumm_furnace_behemoth:
+    - 640
+    - 62
+    - 140
+  guardian: khazdrumm_iron_colossus
+  zones:
+  - name: Mỏ nhiệt
+    normal:
+    - khazdrumm_basalt_crab
+    - khazdrumm_crystal_bat
+    - khazdrumm_forge_imp
+    - khazdrumm_magma_worm
+    elite: khazdrumm_clockwork_valkyrie
+    elite_pct: 2
+  - name: Hang pha lê
+    normal:
+    - khazdrumm_clockwork_scarab
+    - khazdrumm_ember_salamander
+    - khazdrumm_forge_imp
+    - khazdrumm_magma_worm
+    elite: khazdrumm_crystal_drake
+    elite_pct: 3
+  - name: Xưởng bánh răng
+    normal:
+    - khazdrumm_pickaxe_revenant
+    - khazdrumm_rune_sentry
+    - khazdrumm_runic_wisp
+    - khazdrumm_slag_slime
+    elite: khazdrumm_obsidian_gargoyle
+    elite_pct: 4
+  - name: Kênh xỉ
+    normal:
+    - khazdrumm_runic_wisp
+    - khazdrumm_slag_slime
+    - khazdrumm_steam_hound
+    - khazdrumm_tunnel_mole
+    elite: khazdrumm_runesmith_guard
+    elite_pct: 4
+  - name: Hầm cổ ngữ
+    normal:
+    - khazdrumm_basalt_crab
+    - khazdrumm_clockwork_scarab
+    - khazdrumm_pickaxe_revenant
+    - khazdrumm_rune_sentry
+    elite: khazdrumm_magma_elemental
+    elite_pct: 5
+  - name: Thành máy
+    normal:
+    - khazdrumm_crystal_bat
+    - khazdrumm_ember_salamander
+    - khazdrumm_steam_hound
+    - khazdrumm_tunnel_mole
+    elite: khazdrumm_steam_juggernaut
+    elite_pct: 6
+  territories:
+    khazdrumm_clockwork_sovereign:
+      shape: hook
+      radius: 48
+    khazdrumm_crystal_wyrm:
+      shape: ring
+      radius: 52
+    khazdrumm_forge_scorpion:
+      shape: ring
+      radius: 52
+    khazdrumm_furnace_behemoth:
+      shape: lane
+      radius: 60
+world_04:
+  center:
+  - 0
+  - 66
+  - 0
+  reset: 125
+  arena:
+  - 0
+  - 66
+  - 860
+  radius: 55
+  levels:
+  - 24
+  - 30
+  rings:
+  - - 140
+    - 500
+  - - 140
+    - 540
+  - - 520
+    - 860
+  bounds:
+  - {}
+  - {}
+  east:
+  - drakgor_bone_vulture
+  - drakgor_desert_raptor
+  - drakgor_dune_hyena
+  - drakgor_dune_mantis
+  - drakgor_dune_scarab
+  - drakgor_fossil_centipede
+  west:
+  - drakgor_horned_lizard
+  - drakgor_razor_boar
+  - drakgor_sand_cobra
+  - drakgor_totem_wisp
+  - drakgor_tribal_shaman
+  - drakgor_tribal_spearman
+  elite:
+  - drakgor_mammoth_brute
+  - drakgor_sand_basilisk
+  - drakgor_sand_golem
+  - drakgor_sand_rhino
+  - drakgor_sun_chieftain
+  - drakgor_tribal_berserker
+  lairs:
+    drakgor_bone_leviathan:
+    - -420
+    - 66
+    - -620
+    drakgor_dread_scorpion:
+    - 380
+    - 66
+    - -650
+    drakgor_sabretooth_alpha:
+    - -640
+    - 66
+    - 120
+    drakgor_warlord_chieftain:
+    - 640
+    - 66
+    - 140
+  guardian: drakgor_primal_behemoth
+  zones:
+  - name: Cồn bọ cạp
+    normal:
+    - drakgor_bone_vulture
+    - drakgor_dune_hyena
+    - drakgor_dune_scarab
+    - drakgor_fossil_centipede
+    elite: drakgor_mammoth_brute
+    elite_pct: 2
+  - name: Đồi hóa thạch
+    normal:
+    - drakgor_desert_raptor
+    - drakgor_dune_mantis
+    - drakgor_dune_scarab
+    - drakgor_fossil_centipede
+    elite: drakgor_sand_basilisk
+    elite_pct: 3
+  - name: Khe xương
+    normal:
+    - drakgor_horned_lizard
+    - drakgor_razor_boar
+    - drakgor_sand_cobra
+    - drakgor_totem_wisp
+    elite: drakgor_sand_rhino
+    elite_pct: 4
+  - name: Trại săn
+    normal:
+    - drakgor_sand_cobra
+    - drakgor_totem_wisp
+    - drakgor_tribal_shaman
+    - drakgor_tribal_spearman
+    elite: drakgor_sun_chieftain
+    elite_pct: 4
+  - name: Đất tế
+    normal:
+    - drakgor_bone_vulture
+    - drakgor_desert_raptor
+    - drakgor_horned_lizard
+    - drakgor_razor_boar
+    elite: drakgor_sand_golem
+    elite_pct: 5
+  - name: Vách máu
+    normal:
+    - drakgor_dune_hyena
+    - drakgor_dune_mantis
+    - drakgor_tribal_shaman
+    - drakgor_tribal_spearman
+    elite: drakgor_tribal_berserker
+    elite_pct: 6
+  territories:
+    drakgor_bone_leviathan:
+      shape: ring
+      radius: 52
+    drakgor_dread_scorpion:
+      shape: lane
+      radius: 60
+    drakgor_sabretooth_alpha:
+      shape: pounce
+      radius: 56
+    drakgor_warlord_chieftain:
+      shape: hook
+      radius: 48
+world_05:
+  center:
+  - 0
+  - 70
+  - 0
+  reset: 125
+  arena:
+  - 0
+  - 70
+  - 860
+  radius: 55
+  levels:
+  - 31
+  - 37
+  rings:
+  - - 140
+    - 500
+  - - 140
+    - 540
+  - - 520
+    - 860
+  bounds:
+  - {}
+  - {}
+  east:
+  - noctharis_bell_acolyte
+  - noctharis_chime_chandelier
+  - noctharis_coffin_mimic
+  - noctharis_crawling_hand
+  - noctharis_crypt_ghoul
+  - noctharis_gargoyle_imp
+  west:
+  - noctharis_grave_bell_crawler
+  - noctharis_grimoire_mimic
+  - noctharis_hourglass_phantom
+  - noctharis_lantern_wraith
+  - noctharis_soul_leech
+  - noctharis_weeping_banshee
+  elite:
+  - noctharis_blood_mirror
+  - noctharis_crypt_vampire
+  - noctharis_hearse_wraith
+  - noctharis_iron_executioner
+  - noctharis_iron_maiden
+  - noctharis_pendulum_wraith
+  lairs:
+    noctharis_belfry_leviathan:
+    - -420
+    - 70
+    - -620
+    noctharis_cathedral_reaper:
+    - 380
+    - 70
+    - -650
+    noctharis_dullahan_rider:
+    - -640
+    - 70
+    - 120
+    noctharis_iron_ophanim:
+    - 640
+    - 70
+    - 140
+  guardian: noctharis_veiled_prophet
+  zones:
+  - name: Nghĩa địa chuông
+    normal:
+    - noctharis_bell_acolyte
+    - noctharis_coffin_mimic
+    - noctharis_crypt_ghoul
+    - noctharis_gargoyle_imp
+    elite: noctharis_blood_mirror
+    elite_pct: 2
+  - name: Mộ thất
+    normal:
+    - noctharis_chime_chandelier
+    - noctharis_crawling_hand
+    - noctharis_crypt_ghoul
+    - noctharis_gargoyle_imp
+    elite: noctharis_crypt_vampire
+    elite_pct: 3
+  - name: Phố sương
+    normal:
+    - noctharis_grave_bell_crawler
+    - noctharis_grimoire_mimic
+    - noctharis_hourglass_phantom
+    - noctharis_lantern_wraith
+    elite: noctharis_iron_executioner
+    elite_pct: 4
+  - name: Hẻm linh hồn
+    normal:
+    - noctharis_hourglass_phantom
+    - noctharis_lantern_wraith
+    - noctharis_soul_leech
+    - noctharis_weeping_banshee
+    elite: noctharis_iron_maiden
+    elite_pct: 4
+  - name: Giáo đường
+    normal:
+    - noctharis_bell_acolyte
+    - noctharis_chime_chandelier
+    - noctharis_grave_bell_crawler
+    - noctharis_grimoire_mimic
+    elite: noctharis_hearse_wraith
+    elite_pct: 5
+  - name: Tháp tử thần
+    normal:
+    - noctharis_coffin_mimic
+    - noctharis_crawling_hand
+    - noctharis_soul_leech
+    - noctharis_weeping_banshee
+    elite: noctharis_pendulum_wraith
+    elite_pct: 6
+  territories:
+    noctharis_belfry_leviathan:
+      shape: ring
+      radius: 52
+    noctharis_cathedral_reaper:
+      shape: hook
+      radius: 48
+    noctharis_dullahan_rider:
+      shape: lane
+      radius: 60
+    noctharis_iron_ophanim:
+      shape: orbit
+      radius: 54
+world_06:
+  center:
+  - 0
+  - 80
+  - 0
+  reset: 125
+  arena:
+  - 0
+  - 82
+  - 880
+  radius: 65
+  levels:
+  - 38
+  - 45
+  rings:
+  - - 140
+    - 500
+  - - 140
+    - 540
+  - - 520
+    - 860
+  bounds:
+  - {}
+  - {}
+  east:
+  - draconis_ash_cobra
+  - draconis_basalt_tortoise
+  - draconis_cinder_imp
+  - draconis_crystal_crab
+  - draconis_ember_drakeling
+  - draconis_flame_jelly
+  west:
+  - draconis_frost_basilisk
+  - draconis_obsidian_salamander
+  - draconis_prism_moth
+  - draconis_rune_obelisk
+  - draconis_scale_sentinel
+  - draconis_volt_wyrmling
+  elite:
+  - draconis_elemental_archon
+  - draconis_frost_drake
+  - draconis_magma_behemoth
+  - draconis_obsidian_warden
+  - draconis_storm_serpent
+  - draconis_volcanic_wyvern
+  lairs:
+    draconis_glacius_leviathan:
+    - -420
+    - 80
+    - -620
+    draconis_ignis_hydra:
+    - 380
+    - 80
+    - -650
+    draconis_obsidian_juggernaut:
+    - -640
+    - 80
+    - 120
+    draconis_tempest_sovereign:
+    - 640
+    - 80
+    - 140
+  guardian: draconis_crimson_dragon_lord
+  zones:
+  - name: Sườn dung nham
+    normal:
+    - draconis_ash_cobra
+    - draconis_cinder_imp
+    - draconis_ember_drakeling
+    - draconis_flame_jelly
+    elite: draconis_elemental_archon
+    elite_pct: 2
+  - name: Hồ tro
+    normal:
+    - draconis_basalt_tortoise
+    - draconis_crystal_crab
+    - draconis_ember_drakeling
+    - draconis_flame_jelly
+    elite: draconis_frost_drake
+    elite_pct: 3
+  - name: Vách băng
+    normal:
+    - draconis_frost_basilisk
+    - draconis_obsidian_salamander
+    - draconis_prism_moth
+    - draconis_rune_obelisk
+    elite: draconis_obsidian_warden
+    elite_pct: 4
+  - name: Trụ sét
+    normal:
+    - draconis_prism_moth
+    - draconis_rune_obelisk
+    - draconis_scale_sentinel
+    - draconis_volt_wyrmling
+    elite: draconis_storm_serpent
+    elite_pct: 4
+  - name: Thung lũng lửa
+    normal:
+    - draconis_ash_cobra
+    - draconis_basalt_tortoise
+    - draconis_frost_basilisk
+    - draconis_obsidian_salamander
+    elite: draconis_magma_behemoth
+    elite_pct: 5
+  - name: Đỉnh bão
+    normal:
+    - draconis_cinder_imp
+    - draconis_crystal_crab
+    - draconis_scale_sentinel
+    - draconis_volt_wyrmling
+    elite: draconis_volcanic_wyvern
+    elite_pct: 6
+  territories:
+    draconis_glacius_leviathan:
+      shape: sky
+      radius: 62
+    draconis_ignis_hydra:
+      shape: lane
+      radius: 60
+    draconis_obsidian_juggernaut:
+      shape: lane
+      radius: 60
+    draconis_tempest_sovereign:
+      shape: lane
+      radius: 60
+world_07:
+  center:
+  - 0
+  - 108
+  - 0
+  reset: 125
+  arena:
+  - 0
+  - 110
+  - 900
+  radius: 75
+  levels:
+  - 46
+  - 50
+  rings:
+  - - 140
+    - 500
+  - - 140
+    - 540
+  - - 520
+    - 860
+  bounds:
+  - {}
+  - {}
+  east:
+  - aetherion_astral_stag
+  - aetherion_astrolabe_wisp
+  - aetherion_celestial_owl
+  - aetherion_eclipse_ophanim
+  - aetherion_fallen_acolyte
+  - aetherion_ivory_sentinel
+  west:
+  - aetherion_lunar_moth
+  - aetherion_marble_lion
+  - aetherion_nebula_manta
+  - aetherion_prism_harp
+  - aetherion_solar_phoenix
+  - aetherion_starlight_cherub
+  elite:
+  - aetherion_astral_pegasus
+  - aetherion_fallen_seraph
+  - aetherion_radiant_paladin
+  - aetherion_star_leviathan
+  - aetherion_valkyrie_justicar
+  - aetherion_zodiac_arbiter
+  lairs:
+    aetherion_astral_sphinx:
+    - -420
+    - 108
+    - -620
+    aetherion_cosmic_orrery:
+    - 380
+    - 108
+    - -650
+    aetherion_fallen_archangel:
+    - -640
+    - 108
+    - 120
+    aetherion_solaris_phoenix:
+    - 640
+    - 108
+    - 140
+  guardian: aetherion_celestial_sentinel
+  zones:
+  - name: Đảo sao
+    normal:
+    - aetherion_astral_stag
+    - aetherion_celestial_owl
+    - aetherion_fallen_acolyte
+    - aetherion_ivory_sentinel
+    elite: aetherion_astral_pegasus
+    elite_pct: 2
+  - name: Vườn thiên giới
+    normal:
+    - aetherion_astrolabe_wisp
+    - aetherion_eclipse_ophanim
+    - aetherion_fallen_acolyte
+    - aetherion_ivory_sentinel
+    elite: aetherion_fallen_seraph
+    elite_pct: 3
+  - name: Đài quan sát
+    normal:
+    - aetherion_lunar_moth
+    - aetherion_marble_lion
+    - aetherion_nebula_manta
+    - aetherion_prism_harp
+    elite: aetherion_star_leviathan
+    elite_pct: 4
+  - name: Thềm trăng
+    normal:
+    - aetherion_nebula_manta
+    - aetherion_prism_harp
+    - aetherion_solar_phoenix
+    - aetherion_starlight_cherub
+    elite: aetherion_valkyrie_justicar
+    elite_pct: 4
+  - name: Vành hoàng đạo
+    normal:
+    - aetherion_astral_stag
+    - aetherion_astrolabe_wisp
+    - aetherion_lunar_moth
+    - aetherion_marble_lion
+    elite: aetherion_radiant_paladin
+    elite_pct: 5
+  - name: Cổng nhật thực
+    normal:
+    - aetherion_celestial_owl
+    - aetherion_eclipse_ophanim
+    - aetherion_solar_phoenix
+    - aetherion_starlight_cherub
+    elite: aetherion_zodiac_arbiter
+    elite_pct: 6
+  territories:
+    aetherion_astral_sphinx:
+      shape: pounce
+      radius: 56
+    aetherion_cosmic_orrery:
+      shape: ring
+      radius: 52
+    aetherion_fallen_archangel:
+      shape: hook
+      radius: 48
+    aetherion_solaris_phoenix:
+      shape: sky
+      radius: 62

@@ -1,0 +1,525 @@
+{
+  "scope": "Core and SQLite. Simulated custody, removal and delivery, no PDC or client.",
+  "roles": {
+    "VANGUARD": {
+      "cost": 650,
+      "accessories": {
+        "RING": {
+          "instance": "07802194-aa18-3659-8033-7db9d1507aa0",
+          "tx": "56e75cb4-cf29-400d-845d-d2acc21ca20d",
+          "tier": 2,
+          "revision": 1
+        },
+        "AMULET": {
+          "instance": "b7610e65-f64d-3bc2-a55f-7dcadf990fbe",
+          "tx": "caf2689d-b48e-4083-8115-210d6b9b1026",
+          "tier": 2,
+          "revision": 1
+        }
+      },
+      "stats": {
+        "base": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 16.5,
+          "VIT": 23.25
+        },
+        "ring": {
+          "AGI": 10.5,
+          "CRIT": 2.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 19.5,
+          "VIT": 23.25
+        },
+        "set": {
+          "AGI": 10.5,
+          "CRIT": 7.5,
+          "DEF": 51.75,
+          "RES": 10.0,
+          "STR": 19.5,
+          "VIT": 35.25,
+          "WIS": 3.0
+        },
+        "remove": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 10.0,
+          "STR": 16.5,
+          "VIT": 23.25,
+          "WIS": 3.0
+        },
+        "returned": {
+          "AGI": 10.5,
+          "CRIT": 7.5,
+          "DEF": 51.75,
+          "RES": 10.0,
+          "STR": 19.5,
+          "VIT": 35.25,
+          "WIS": 3.0
+        },
+        "pending": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 16.5,
+          "VIT": 23.25
+        },
+        "pre2": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 16.5,
+          "VIT": 23.25
+        },
+        "half2": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 10.6,
+          "STR": 16.5,
+          "VIT": 23.25,
+          "WIS": 3.4499999999999997
+        },
+        "full2": {
+          "AGI": 10.5,
+          "CRIT": 7.875,
+          "DEF": 51.75,
+          "RES": 10.6,
+          "STR": 19.95,
+          "VIT": 35.25,
+          "WIS": 3.4499999999999997
+        },
+        "pre3": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 16.5,
+          "VIT": 23.25
+        },
+        "half3": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 10.6,
+          "STR": 16.5,
+          "VIT": 23.25,
+          "WIS": 3.4499999999999997
+        },
+        "full3": {
+          "AGI": 10.5,
+          "CRIT": 7.875,
+          "DEF": 51.75,
+          "RES": 10.6,
+          "STR": 19.95,
+          "VIT": 35.25,
+          "WIS": 3.4499999999999997
+        }
+      }
+    },
+    "ARCANIST": {
+      "cost": 650,
+      "accessories": {
+        "RING": {
+          "instance": "76518eb7-bf4e-3468-b48d-43222af5c32b",
+          "tx": "754d5cf1-5fa3-492d-a2f0-0729612153f1",
+          "tier": 2,
+          "revision": 1
+        },
+        "AMULET": {
+          "instance": "2ac605b0-d89a-3551-8ac3-d95852db2d17",
+          "tx": "0323c156-cb56-43f9-a354-38e183e64834",
+          "tier": 2,
+          "revision": 1
+        }
+      },
+      "stats": {
+        "base": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 5.25
+        },
+        "ring": {
+          "AGI": 10.5,
+          "CRIT": 2.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 6.0,
+          "STR": 9.0,
+          "VIT": 18.0,
+          "WIS": 5.25
+        },
+        "set": {
+          "AGI": 10.5,
+          "CRIT": 7.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 10.0,
+          "STR": 9.0,
+          "VIT": 30.0,
+          "WIS": 8.25
+        },
+        "remove": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 10.0,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 8.25
+        },
+        "returned": {
+          "AGI": 10.5,
+          "CRIT": 7.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 10.0,
+          "STR": 9.0,
+          "VIT": 30.0,
+          "WIS": 8.25
+        },
+        "pending": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 5.25
+        },
+        "pre2": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 5.25
+        },
+        "half2": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 10.6,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 8.7
+        },
+        "full2": {
+          "AGI": 10.5,
+          "CRIT": 7.875,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 10.6,
+          "STR": 9.45,
+          "VIT": 30.0,
+          "WIS": 8.7
+        },
+        "pre3": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 5.25
+        },
+        "half3": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 10.6,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 8.7
+        },
+        "full3": {
+          "AGI": 10.5,
+          "CRIT": 7.875,
+          "DEF": 51.75,
+          "INT": 12.25,
+          "RES": 10.6,
+          "STR": 9.45,
+          "VIT": 30.0,
+          "WIS": 8.7
+        }
+      }
+    },
+    "RANGER": {
+      "cost": 650,
+      "accessories": {
+        "RING": {
+          "instance": "5cdca0ec-2e1d-3426-9e17-1d94e6bdcca7",
+          "tx": "7dcfa7e9-443f-4301-8a75-47c8a33a4b68",
+          "tier": 2,
+          "revision": 1
+        },
+        "AMULET": {
+          "instance": "866d07c7-6a7f-3345-95e6-2b396d709f68",
+          "tx": "02c711c8-6ac0-4e24-a4b0-e2cdecd24d81",
+          "tier": 1,
+          "revision": 1
+        }
+      },
+      "stats": {
+        "base": {
+          "AGI": 10.5,
+          "CRIT": 5.25,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 18.0
+        },
+        "ring": {
+          "AGI": 10.5,
+          "CRIT": 7.75,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 6.0,
+          "STR": 9.0,
+          "VIT": 18.0
+        },
+        "set": {
+          "AGI": 10.5,
+          "CRIT": 12.75,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 10.0,
+          "STR": 9.0,
+          "VIT": 30.0,
+          "WIS": 3.0
+        },
+        "remove": {
+          "AGI": 10.5,
+          "CRIT": 5.25,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 10.0,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 3.0
+        },
+        "returned": {
+          "AGI": 10.5,
+          "CRIT": 12.75,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 10.0,
+          "STR": 9.0,
+          "VIT": 30.0,
+          "WIS": 3.0
+        },
+        "pending": {
+          "AGI": 10.5,
+          "CRIT": 5.25,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 18.0
+        },
+        "pre2": {
+          "AGI": 10.5,
+          "CRIT": 5.25,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 18.0
+        },
+        "half2": {
+          "AGI": 10.5,
+          "CRIT": 5.25,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 10.0,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 3.0
+        },
+        "full2": {
+          "AGI": 10.5,
+          "CRIT": 13.125,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 10.0,
+          "STR": 9.45,
+          "VIT": 30.0,
+          "WIS": 3.0
+        },
+        "pre3": {
+          "AGI": 10.5,
+          "CRIT": 5.25,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 18.0
+        },
+        "half3": {
+          "AGI": 10.5,
+          "CRIT": 5.25,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 10.0,
+          "STR": 6.0,
+          "VIT": 18.0,
+          "WIS": 3.0
+        },
+        "full3": {
+          "AGI": 10.5,
+          "CRIT": 13.125,
+          "DEF": 51.75,
+          "DEX": 10.5,
+          "RES": 10.0,
+          "STR": 9.45,
+          "VIT": 30.0,
+          "WIS": 3.0
+        }
+      }
+    },
+    "WARDEN": {
+      "cost": 650,
+      "accessories": {
+        "RING": {
+          "instance": "fc6280e6-8f1f-35a1-8662-32d0fb54fc05",
+          "tx": "d5988037-e901-4861-82f6-37cb480c7006",
+          "tier": 2,
+          "revision": 1
+        },
+        "AMULET": {
+          "instance": "ec2c1e2e-885e-3110-a4ef-6d1d9610a010",
+          "tx": "316e7a9e-be81-4d9c-a8a7-a5a45f127e67",
+          "tier": 2,
+          "revision": 1
+        }
+      },
+      "stats": {
+        "base": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 25.0,
+          "WIS": 8.75
+        },
+        "ring": {
+          "AGI": 10.5,
+          "CRIT": 2.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 9.0,
+          "VIT": 25.0,
+          "WIS": 8.75
+        },
+        "set": {
+          "AGI": 10.5,
+          "CRIT": 7.5,
+          "DEF": 51.75,
+          "RES": 10.0,
+          "STR": 9.0,
+          "VIT": 37.0,
+          "WIS": 11.75
+        },
+        "remove": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 10.0,
+          "STR": 6.0,
+          "VIT": 25.0,
+          "WIS": 11.75
+        },
+        "returned": {
+          "AGI": 10.5,
+          "CRIT": 7.5,
+          "DEF": 51.75,
+          "RES": 10.0,
+          "STR": 9.0,
+          "VIT": 37.0,
+          "WIS": 11.75
+        },
+        "pending": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 25.0,
+          "WIS": 8.75
+        },
+        "pre2": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 25.0,
+          "WIS": 8.75
+        },
+        "half2": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 10.6,
+          "STR": 6.0,
+          "VIT": 25.0,
+          "WIS": 12.2
+        },
+        "full2": {
+          "AGI": 10.5,
+          "CRIT": 7.875,
+          "DEF": 51.75,
+          "RES": 10.6,
+          "STR": 9.45,
+          "VIT": 37.0,
+          "WIS": 12.2
+        },
+        "pre3": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 6.0,
+          "STR": 6.0,
+          "VIT": 25.0,
+          "WIS": 8.75
+        },
+        "half3": {
+          "AGI": 10.5,
+          "DEF": 51.75,
+          "RES": 10.6,
+          "STR": 6.0,
+          "VIT": 25.0,
+          "WIS": 12.2
+        },
+        "full3": {
+          "AGI": 10.5,
+          "CRIT": 7.875,
+          "DEF": 51.75,
+          "RES": 10.6,
+          "STR": 9.45,
+          "VIT": 37.0,
+          "WIS": 12.2
+        }
+      }
+    }
+  },
+  "hashes": {
+    "review/m4/classkit-sqlite.json": "96c8f8c4e3bc9c064dd188853e45481deeccd27bba5c06f6064c8596aff87a84",
+    ".runtime_sandbox/m4_guardlevel/target/AshenRPG.jar": "f81ef7d15143b57d24f4e23c42ac336196e744b34bf740dd50c38d667b4a88d4",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/SentinelKit.java": "9ad73a25cd3bc38b63d7427aaddcc7bf91be66954131da9d1179512405b1e468",
+    "tools/m4/sentinel_kit.py": "38890b528d03398bd3b1b76f08c8074a038b9111c59ce80a5a99f685c3f7758b",
+    "tools/m4/audit_sentinel_kit.py": "2583865edce77b1afa9bb797575b852a9450f5fe384411e27b34c8cf0056e4e9",
+    ".runtime_sandbox/m4_guardlevel/classkit-a2/VANGUARD/floor-4.db": "214c8eb6f710a0115855de723ecccf91b53caa3f8e1ff064e3c8c21b6519c961",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/VANGUARD/fixture.db": "3afa6a69a9136b572c63fac967b6e1de80746da3745584170e11b829ceb40237",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/VANGUARD/sentinel.log": "4e3053baf5e85cfa3372d6228483510b59d3c90d08b940ac6ceb65a13f0f269c",
+    ".runtime_sandbox/m4_guardlevel/classkit-a2/ARCANIST/floor-4.db": "b9b898833d0be2aa41ab4eb8dfe36aec5614b39dc23cf7426a757a8be2c58809",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/ARCANIST/fixture.db": "4bb2fe6e2155fd09b1b36a3ba1c20f60e399a721efe0205289bc7161cab22d0c",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/ARCANIST/sentinel.log": "7c8e3ea10f75d10e4cc47450b3394fe7959baad6353d63326cfb98b0056da293",
+    ".runtime_sandbox/m4_guardlevel/classkit-a2/RANGER/floor-4.db": "ff37d1cc983adffe32cbc821a60b4c1e7055217af9e007345a3e8e42bd35972d",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/RANGER/fixture.db": "aaf2b3b5186c8fde158524e47c699ed84d42b7737e563da2759f70687204737f",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/RANGER/sentinel.log": "f65a5a859dfa379c3e0bf976a2e968e6c4a889fd485b500b0154c193170f340d",
+    ".runtime_sandbox/m4_guardlevel/classkit-a2/WARDEN/floor-4.db": "5ab77baad7668ba7189230aa7c4881fb55e29c7199b7e2a08044a2446a0ec1f9",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/WARDEN/fixture.db": "c904ff4ca8489d5e01dfdf848f28944a45408b0f3e6b17c90da5047ad0d5ad08",
+    ".runtime_sandbox/m4_guardlevel/sentinel-a1/WARDEN/sentinel.log": "1e7f06080efa227c6f4b4431e05146502226d78f94bbc64ef12c6db780712040"
+  }
+}

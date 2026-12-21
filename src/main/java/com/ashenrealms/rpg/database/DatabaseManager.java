@@ -24,6 +24,7 @@ import java.util.Objects;
 import java.util.Properties;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -130,6 +131,23 @@ public final class DatabaseManager {
     /** Admission only. Queued work and persisted snapshots must retain this original token. */
     public long generation(UUID id) { return generations.getOrDefault(id, 0L); }
 
+    /** Original party at kill time. Never resolve generations from current UUIDs for queued work. */
+    public <T> CompletableFuture<T> forHunt(Map<UUID,Long> captured, SqlFunction<Connection,T> work) {
+        return forOwners(captured,work);
+    }
+    public <T> CompletableFuture<T> forOwners(Map<UUID,Long> captured, SqlFunction<Connection,T> work) {
+        var owners=Map.copyOf(captured);
+        if(!identities || owners.size()<2 || owners.size()>5)
+            return CompletableFuture.failedFuture(new IllegalArgumentException("Invalid hunting group"));
+        return supplyAsync(c->{
+            try(var scope=GenerationFence.batch(c,owners)){
+                for(var entry:owners.entrySet())
+                    if(GenerationFence.state(c,entry.getKey())!=entry.getValue())
+                        throw new SQLException("Stale hunting group");
+                return work.apply(c);
+            }
+        });
+    }
     public <T> CompletableFuture<T> forCharacter(UUID id, SqlFunction<Connection,T> work) {
         return forGeneration(id, generation(id), work);
     }

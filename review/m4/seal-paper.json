@@ -1,0 +1,50 @@
+{
+  "scope": "Paper services only. Synthetic profiles. Explicit cold refresh and automatic warm verification. No player input.",
+  "inputs": 571,
+  "focused": 441,
+  "regression": 1724,
+  "prior_receipts": 2296,
+  "added": 2,
+  "votes": [
+    {
+      "cycle": {
+        "id": "sandbox-council",
+        "quorum": 2
+      },
+      "owner": "bcfca660-23be-4c9a-bf35-22d00af0f774",
+      "generation": 1,
+      "position": 1,
+      "choice": "ETERNAL_SEAL"
+    },
+    {
+      "cycle": {
+        "id": "sandbox-council",
+        "quorum": 2
+      },
+      "owner": "995cda5b-526b-4d98-a486-d43edf17d000",
+      "generation": 1,
+      "position": 2,
+      "choice": "ETERNAL_SEAL"
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[15:16:59 ERROR]: Failed to request yggdrasil public key",
+    "[15:17:06 INFO]: [SealProbe] seal-verified warm=false base=140.0 effective=147.0 surge=false",
+    "[15:17:06 INFO]: [SealProbe] seal-finished",
+    "\u001b[31;1m[15:17:14 ERROR]: Failed to request yggdrasil public key",
+    "[15:17:22 INFO]: [SealProbe] seal-verified warm=true base=140.0 effective=147.0 surge=false",
+    "[15:17:22 INFO]: [SealProbe] seal-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_seal/play/server/plugins/AshenRPG/ashen_realms.db": "5d48cc94c07c0a30934bc8f3bdebfb3ea7806e55805bed8f3ac8ad50dfd007c4",
+    ".runtime_sandbox/m4_seal/target/AshenRPG.jar": "48b8420373d6d9f0f6bad5f5b68ef57bf3114091e89a7aa9947695e02050277a",
+    ".runtime_sandbox/m4_seal/play/paper.log": "2597bb302e60504c5b32111f92bb8a54c42e127c47bf60a0fc19884ce2d13f02",
+    ".runtime_sandbox/m4_seal/play/restart.log": "4b6e3d5891ec7f74383170590c2381bcdbee2c51f217b8f42ecf61470abc95d3",
+    ".runtime_sandbox/m4_seal/play/server/plugins/AshenRPG/config.yml": "83f4d01d7272be883712dc47f1637c6b1b56b80746d2da3a19253c1e613dde93",
+    ".runtime_sandbox/m4_seal/play/server/plugins/SealProbe.jar": "fe303ff1d047edd98d2172d2a56af723c4759b4d34a9cc8097985d48eec529a1",
+    "review/m4/probe/SealProbe.java": "6f8a6fcb2be1ec2062ef35bdf8c8d5abeef40de34de6a4884552721d5ed435a9",
+    ".runtime_sandbox/m4_seal/focused.log": "d576f0de3126f45645409a2ea92571a5e31587711d9a5554bd5ce59f5ce7a4a4",
+    ".runtime_sandbox/m4_seal/regression.log": "41791ec732f290039862ae10375cc333500872b6b8bf86e0d22e711e32648c09"
+  }
+}

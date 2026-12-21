@@ -1,0 +1,64 @@
+{
+  "scope": "Paper quest journal, two synthetic owners. No physical clicks or traversal.",
+  "inputs": 576,
+  "focused": 637,
+  "regression": 1736,
+  "suites": 212,
+  "tables_checked": 16,
+  "receipts": [
+    {
+      "owner": "33bb7f41-33e8-4235-9f12-5473a09f0891",
+      "tx": "b1dd91fe-225e-3e77-94fd-0442c67594d9",
+      "payload": {
+        "quest": "q_world_01_05",
+        "gold": 750,
+        "stones": {},
+        "proofs": [
+          "solar_heart",
+          "floor_01_seal"
+        ]
+      },
+      "checksum": "01bea098724925bebd4db42ffc721a8582e267f65b744b6a2a6af3e54d4bc86f"
+    },
+    {
+      "owner": "e735d992-bffa-4527-b493-2c7b994ae701",
+      "tx": "7c38ac05-6033-3b17-97c9-77e4279ed18e",
+      "payload": {
+        "quest": "q_world_01_01",
+        "gold": 150,
+        "stones": {},
+        "proofs": []
+      },
+      "checksum": "9e14798fb7fa37312169199e69127564ade75c5040aba1d9cda9081097155d40"
+    }
+  ],
+  "first_snapshot": true,
+  "runs": [
+    [
+      "\u001b[31;1m[15:51:59 ERROR]: Failed to request yggdrasil public key",
+      "[15:52:08 INFO]: [PathProbe] path-verified warm=false owner=33bb7f41-33e8-4235-9f12-5473a09f0891 generation=1 wrong=4 claimed=true second=e735d992-bffa-4527-b493-2c7b994ae701 wallet=7/4,1/2 hint=\u0110\u00e3 h\u1ea1 Guardian. Nh\u1eadn \u1ea5n t\u1ea1i Vance (95, 66, 220).",
+      "[15:52:08 INFO]: [PathProbe] path-finished"
+    ],
+    [
+      "\u001b[31;1m[15:52:37 ERROR]: Failed to request yggdrasil public key",
+      "[15:52:46 INFO]: [PathProbe] path-verified warm=true owner=33bb7f41-33e8-4235-9f12-5473a09f0891 generation=1 wrong=5 claimed=false second=e735d992-bffa-4527-b493-2c7b994ae701 wallet=7/4,1/2 hint=\u0110\u00e3 m\u1edf kh\u00f3a t\u1ea7ng 2 \u00b7 Sylvaris. B\u1ea1n v\u1eabn \u1edf Valthera.",
+      "[15:52:46 INFO]: [PathProbe] path-finished"
+    ]
+  ],
+  "hashes": {
+    "review/m4/probe/PathFixture.java": "1bb2d69a4b0268331a7c7e7b6911857a45fb5a0a0e90b9daf5e02b7cd0e4801a",
+    ".runtime_sandbox/m4_quest_path/target/AshenRPG.jar": "5542e9cf03ca08c54f8ac7b0807283ccb757e65e16f9d86bf636a539c4b8c7fd",
+    ".runtime_sandbox/m4_quest_path/play/server/plugins/AshenRPG/ashen_realms.db": "3cb43e31ba1e86d8c91221b9bf3bd3db8a07dd17c870abf4476c3798899371fa",
+    ".runtime_sandbox/m4_quest_path/gate-input/fixture.db": "f422b5a9936139b12f7e87a04cae0f329632513bd7b590650bb1e72212969ae8",
+    ".runtime_sandbox/m4_quest_path/focused.log": "657a5965a143848243c7e14b00e5e584a1748b9f09fbab1bb5380ea3a21835d0",
+    ".runtime_sandbox/m4_quest_path/regression.log": "c9d44c82356fc57229f23f0518386b1b6f9e226d9da0b04e378c2fdb845bd3b8",
+    ".runtime_sandbox/m4_quest_path/play/paper.log": "5e09c82596890e7f93a901a1390d75d764be357bd428d482bffcde3d0bdede9d",
+    ".runtime_sandbox/m4_quest_path/play/restart.log": "26c0798f06f001144921716222a8a147c588fa490396e987de3164cdcacb53d3",
+    ".runtime_sandbox/m4_quest_path/play/server/plugins/PathProbe.jar": "be3e0047a6c4eb4d53a5134fb5cf8a67297c27a415adefe0807899092baaa4c8",
+    ".runtime_sandbox/m4_quest_path/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/PathProbe.java": "f560eb7159b2b64ad9fa14d2e64b3ff0508f6fe01d3a220fb15c4ee08801d3c9",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_quest_path/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_quest_path/play/after-first.db": "3cb43e31ba1e86d8c91221b9bf3bd3db8a07dd17c870abf4476c3798899371fa"
+  }
+}

@@ -1,0 +1,91 @@
+# world_02 from 8e9c072 m4_quests_progression.yml and m4_npcs_cities.yml
+progression:
+  floor: 2
+  unlock_next_world: world_03
+  unlock_required_level: 16
+  unlock_required_seal: floor_02_seal
+  unlock_required_relic: verdant_seed
+  main_quests:
+  - id: q_world_02_01
+    step: 1
+    title: Whispers of the Great Tree
+    giver_npc: npc_world_02_quest
+    type: TALK_AND_PREPARE
+    reward_gold: 300
+  - id: q_world_02_02
+    step: 2
+    title: Blight in the Mist
+    giver_npc: npc_world_02_quest
+    type: SLAY_AND_GATHER
+    target_mobs:
+    - sylvaris_amber_beetle
+    - sylvaris_bloom_weaver
+    - sylvaris_blossom_mantis
+    - sylvaris_canopy_owl
+    slay_count: 10
+    gather_materials:
+      mat_floor_03: 4
+      mat_floor_04: 2
+    reward_gold: 600
+    reward_stones:
+      stone_t2: 2
+  - id: q_world_02_03
+    step: 3
+    title: Runic Resonance
+    giver_npc: npc_world_02_blacksmith
+    type: BLACKSMITH_MILESTONE
+    target_tier: T3
+    reward_gold: 600
+    reward_stones:
+      stone_t2: 2
+  - id: q_world_02_04
+    step: 4
+    title: Hunt of the Ancient Canopy
+    giver_npc: npc_world_02_gatekeeper
+    type: ELITE_AND_MINIBOSS_HUNT
+    target_elites:
+    - sylvaris_antler_alpha
+    - sylvaris_canopy_wyvern
+    - sylvaris_elder_treant
+    elite_count: 3
+    target_mini_bosses:
+    - sylvaris_ancient_shellback
+    - sylvaris_archdruid_queen
+    - sylvaris_heartwood_hydra
+    - sylvaris_verdant_stag_lord
+    mini_boss_count: 1
+    reward_gold: 900
+    reward_item: challenge_key_world_02
+  - id: q_world_02_05
+    step: 5
+    title: Heart of the Forest Warden
+    giver_npc: npc_world_02_gatekeeper
+    type: WORLD_GUARDIAN_BOSS
+    requires_item: challenge_key_world_02
+    target_boss: sylvaris_ancient_forest_warden
+    reward_gold: 1500
+    reward_floor_seal: floor_02_seal
+    reward_divine_relic: verdant_seed
+npcs:
+- id: npc_world_02_blacksmith
+  name: Sylvan Forger Theren
+  role: BLACKSMITH
+  command: /ashen blacksmith
+  pos:
+  - 32
+  - 70
+  - -18
+- id: npc_world_02_quest
+  name: Elder Lyra
+  role: MAIN_QUEST_GIVER
+  pos:
+  - -32
+  - 70
+  - -18
+- id: npc_world_02_gatekeeper
+  name: Grove Keeper Faelar
+  role: BOSS_GATEKEEPER
+  pos:
+  - 0
+  - 70
+  - 92

@@ -101,7 +101,7 @@ public final class CastArbiter implements AutoCloseable {
         return Optional.of(token);
     }
     private boolean eligible(Life life, SkillDefinition skill) {
-        if (!cooldowns.available(life.id(),skill)) return false;
+        if (!cooldowns.available(life.id(),skill) || executor.effects().encounterCastLocked(life)) return false;
         boolean blink = skill.behavior() == SkillBehaviorId.SHADOW_STEP;
         OptionalLong dodge = world.lastSuccessfulDodge(life);
         if (dodge.isPresent() && new CombatClock.Deadline(dodge.getAsLong(),nanos(blink ? .8 : .4))

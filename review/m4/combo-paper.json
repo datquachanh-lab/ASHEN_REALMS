@@ -1,0 +1,369 @@
+{
+  "scope": "Replay of measured schedule on tracker, no connected player.",
+  "focused": 473,
+  "regression": 1800,
+  "suites": 228,
+  "tables": {
+    "name": 5,
+    "type": 4
+  },
+  "changed": [
+    "khazdrumm_magma_elemental/attack",
+    "khazdrumm_slag_slime/attack",
+    "khazdrumm_steam_juggernaut/attack",
+    "sylvaris_elder_treant/attack",
+    "sylvaris_mycelium_brute/attack",
+    "sylvaris_snaptrap_flora/attack",
+    "valthera_ashen_wolf/skill_1",
+    "valthera_briar_stalker/skill_1",
+    "valthera_crimson_executioner/guillotine_verdict",
+    "valthera_fallen_guardian/p2_radiant_pillars",
+    "valthera_gilded_warhound/gilded_jaw_rend",
+    "valthera_moss_sentinel/attack",
+    "valthera_pebble_golem/attack",
+    "valthera_pebble_golem/skill_1",
+    "valthera_rotting_hound/skill_1",
+    "valthera_rusted_rat/skill_1",
+    "valthera_wardstone_colossus/cathedral_bell_quake",
+    "valthera_wardstone_colossus/furnace_brazier_crash",
+    "valthera_wardstone_colossus/obelisk_ruin_sweep"
+  ],
+  "samples": 3977,
+  "runs": [
+    {
+      "log": "paper.log",
+      "states": {
+        "valthera_ashen_wolf/skill_1": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_briar_stalker/skill_1": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_crimson_executioner/guillotine_verdict": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "valthera_fallen_guardian/p2_radiant_pillars": {
+          "0": "-",
+          "4": "-",
+          "29": "-",
+          "33": "-"
+        },
+        "valthera_gilded_warhound/gilded_jaw_rend": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_mercenary_halberdier/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_moss_sentinel/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_moss_sentinel/skill_1": {
+          "0": "-",
+          "4": "-",
+          "30": "-",
+          "34": "-"
+        },
+        "valthera_moss_sentinel/skill_2": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "valthera_pebble_golem/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_pebble_golem/skill_1": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "valthera_rotting_hound/skill_1": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_rusted_rat/skill_1": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_starving_brigand/skill_1": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "valthera_wardstone_colossus/cathedral_bell_quake": {
+          "0": "-",
+          "4": "-",
+          "30": "-",
+          "34": "-"
+        },
+        "valthera_wardstone_colossus/furnace_brazier_crash": {
+          "0": "-",
+          "4": "-",
+          "35": "-",
+          "39": "-"
+        },
+        "valthera_wardstone_colossus/obelisk_ruin_sweep": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "sylvaris_elder_treant/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "sylvaris_grove_sentinel/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "sylvaris_mycelium_brute/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "sylvaris_snaptrap_flora/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "khazdrumm_magma_elemental/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "khazdrumm_runesmith_guard/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "khazdrumm_slag_slime/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "khazdrumm_steam_juggernaut/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        }
+      },
+      "errors": [
+        "\u001b[31;1m[15:44:14 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "states": {
+        "valthera_ashen_wolf/skill_1": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_briar_stalker/skill_1": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_crimson_executioner/guillotine_verdict": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "valthera_fallen_guardian/p2_radiant_pillars": {
+          "0": "-",
+          "4": "-",
+          "29": "-",
+          "33": "-"
+        },
+        "valthera_gilded_warhound/gilded_jaw_rend": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_mercenary_halberdier/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_moss_sentinel/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_moss_sentinel/skill_1": {
+          "0": "-",
+          "4": "-",
+          "30": "-",
+          "34": "-"
+        },
+        "valthera_moss_sentinel/skill_2": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "valthera_pebble_golem/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_pebble_golem/skill_1": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "valthera_rotting_hound/skill_1": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_rusted_rat/skill_1": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "valthera_starving_brigand/skill_1": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "valthera_wardstone_colossus/cathedral_bell_quake": {
+          "0": "-",
+          "4": "-",
+          "30": "-",
+          "34": "-"
+        },
+        "valthera_wardstone_colossus/furnace_brazier_crash": {
+          "0": "-",
+          "4": "-",
+          "35": "-",
+          "39": "-"
+        },
+        "valthera_wardstone_colossus/obelisk_ruin_sweep": {
+          "0": "-",
+          "4": "-",
+          "25": "-",
+          "29": "-"
+        },
+        "sylvaris_elder_treant/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "sylvaris_grove_sentinel/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "sylvaris_mycelium_brute/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "sylvaris_snaptrap_flora/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "khazdrumm_magma_elemental/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "khazdrumm_runesmith_guard/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "khazdrumm_slag_slime/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        },
+        "khazdrumm_steam_juggernaut/attack": {
+          "0": "-",
+          "4": "-",
+          "20": "-",
+          "24": "-"
+        }
+      },
+      "errors": [
+        "\u001b[31;1m[15:44:34 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_combo/target/AshenRPG.jar": "f9081b2fbc9d20190ed1c0cb6f7dbd1f654d2d81c144994b6b56146487966961",
+    ".runtime_sandbox/m4_combo/focused.log": "69f4bca4827f516122595044c431c60d60fa63291e27722fd9408e4d808b361e",
+    ".runtime_sandbox/m4_combo/regression.log": "d7883c192777073f53ba1ed4eab0f046296dbca6e96b473760c7b74cbaed1b8f",
+    "review/m4/probe/ComboProbe.java": "f4ea3c44192dceae7f5fb2b3af39b809cad178ad3a98750d7e27fa6cad499cca",
+    ".runtime_sandbox/m4_combo/play/server/plugins/ComboProbe.jar": "6cda89428c0beb23957ab4c168709467c9517f5bc7a0f2a4e8e049ee1cc0a713",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_combo/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_combo/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_combo/play/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    "tools/m4/combo_windows.json": "658e1590e12a1eb79e3c743397a5e5f6f3d1f3a62fe0eedaf020328ccf881119",
+    "tools/m4/ComboClock.java": "d68f375a71d29cf1e3884bd71da7c27aadfed10c0a9ec1572c9c8886658dda63",
+    ".runtime_sandbox/m4_combo/play/server/pairs.txt": "b5afa5b7ce89215e9fa1da8e3496436ee31a91c725226a0776ab423024cb87bc",
+    ".runtime_sandbox/m4_combo/play/paper.log": "4148dbba4275f90fd27a6368ba45f9ad615083573f4887c00680f227b5d7f011",
+    ".runtime_sandbox/m4_combo/play/restart.log": "20d91aaad24042d77972d99d4a294968b0556895abe61adb925948b472f42ea5"
+  }
+}

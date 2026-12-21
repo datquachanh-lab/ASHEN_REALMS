@@ -74,6 +74,8 @@ public final class CharacterRepository {
             WHERE uuid = ?
             """;
 
+    // V4 social membership is authoritative in SQLite, independent of unload and recovery snapshots.
+    private static final String UPDATE_V4 = UPDATE_PLAYER.replace("guild_id = ?, ", "");
     /** A read-only first-floor check. Reject malformed or ambiguous legacy progress. */
     public boolean hasValtheraAccess(Connection connection, UUID id) throws SQLException {
         try (PreparedStatement q = connection.prepareStatement(
@@ -304,9 +306,9 @@ public final class CharacterRepository {
             for (var row:chunk)
                 if (owners.put(row.getUuid(),row.generation())!=null) throw new SQLException("Duplicate batch identity");
             try (var scope=GenerationFence.batch(connection,owners);
-                 PreparedStatement stmt = connection.prepareStatement(UPDATE_PLAYER)) {
+                 PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection)?UPDATE_V4:UPDATE_PLAYER)) {
                 for (CharacterData row : chunk) {
-                    bindUpdateParameters(stmt, row, nowMillis);
+                    bindUpdateParameters(stmt, row, nowMillis,GenerationFence.enabled(connection));
                     stmt.addBatch();
                 }
                 int[] counts = stmt.executeBatch();
@@ -388,8 +390,8 @@ public final class CharacterRepository {
             long updatedAtMillis
     ) throws SQLException {
         try (var scope=GenerationFence.bind(connection,data.getUuid(),data.generation());
-             PreparedStatement stmt = connection.prepareStatement(UPDATE_PLAYER)) {
-            bindUpdateParameters(stmt, data, updatedAtMillis);
+             PreparedStatement stmt = connection.prepareStatement(GenerationFence.enabled(connection)?UPDATE_V4:UPDATE_PLAYER)) {
+            bindUpdateParameters(stmt, data, updatedAtMillis,GenerationFence.enabled(connection));
             return stmt.executeUpdate() == 1;
         }
     }
@@ -397,7 +399,7 @@ public final class CharacterRepository {
     private static void bindUpdateParameters(
             PreparedStatement stmt,
             CharacterData data,
-            long updatedAtMillis
+            long updatedAtMillis, boolean fenced
     ) throws SQLException {
         stmt.setString(1, data.getUsername());
         setNullableString(stmt, 2, data.getRace() != null ? data.getRace().getId() : null);
@@ -406,10 +408,11 @@ public final class CharacterRepository {
         stmt.setLong(5, data.getXp());
         stmt.setInt(6, data.getCurrentFloor());
         stmt.setLong(7, data.getGold());
-        setNullableString(stmt, 8, data.getGuildId());
-        stmt.setInt(9, data.isTutorialCompleted() ? 1 : 0);
-        stmt.setLong(10, updatedAtMillis);
-        stmt.setString(11, data.getUuid().toString());
+        int index=8;
+        if(!fenced)setNullableString(stmt,index++,data.getGuildId());
+        stmt.setInt(index++, data.isTutorialCompleted() ? 1 : 0);
+        stmt.setLong(index++, updatedAtMillis);
+        stmt.setString(index, data.getUuid().toString());
     }
 
     public boolean updateUsername(Connection connection, UUID uuid, String username) throws SQLException {

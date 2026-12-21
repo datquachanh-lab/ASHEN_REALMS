@@ -1,0 +1,81 @@
+{
+  "scope": "offline persisted slots, no physical player",
+  "checks": 56,
+  "notices": [
+    {
+      "profile": "costs-VANGUARD",
+      "floor": 4,
+      "held": 2,
+      "need": 5,
+      "lines": "§6Đá T4 §f· Ví 2/5 §7· Thử nâng T4 → T5 một lần cho mỗi món (1). | §eThiếu 3 đá T4. §b/ashen hunt → Tìm đá | §7Khi vượt cấp quái, tỉ lệ rơi giảm."
+    },
+    {
+      "profile": "costs-VANGUARD",
+      "floor": 5,
+      "held": 3,
+      "need": 12,
+      "lines": "§6Đá T5 §f· Ví 3/12 §7· Thử nâng T5 → T6 một lần cho mỗi món (2). | §7Trong đó 1 món cần nâng các bậc trước. | §eThiếu 9 đá T5. §b/ashen hunt → Tìm đá | §7Khi vượt cấp quái, tỉ lệ rơi giảm."
+    },
+    {
+      "profile": "costs-VANGUARD",
+      "floor": 6,
+      "held": 146,
+      "need": 16,
+      "lines": "§6Đá T6 §f· Ví 146/16 §7· Thử nâng T6 → T7 một lần cho mỗi món (2). | §7Trong đó 2 món cần nâng các bậc trước. | §aĐủ đá cho lượt thử này. §7Giữ lại 16 viên trước khi ghép."
+    },
+    {
+      "profile": "costs-ARCANIST",
+      "floor": 6,
+      "held": 1,
+      "need": 8,
+      "lines": "§6Đá T6 §f· Ví 1/8 §7· Thử nâng T6 → T7 một lần cho mỗi món (1). | §eThiếu 7 đá T6. §b/ashen hunt → Tìm đá | §7Aetherion cũng có đá T6."
+    },
+    {
+      "profile": "costs-RANGER",
+      "floor": 5,
+      "held": 0,
+      "need": 12,
+      "lines": "§6Đá T5 §f· Ví 0/12 §7· Thử nâng T5 → T6 một lần cho mỗi món (2). | §eThiếu 12 đá T5. §b/ashen hunt → Tìm đá | §7Khi vượt cấp quái, tỉ lệ rơi giảm."
+    },
+    {
+      "profile": "costs-RANGER",
+      "floor": 6,
+      "held": 12,
+      "need": 16,
+      "lines": "§6Đá T6 §f· Ví 12/16 §7· Thử nâng T6 → T7 một lần cho mỗi món (2). | §7Trong đó 2 món cần nâng các bậc trước. | §eThiếu 4 đá T6. §b/ashen hunt → Tìm đá | §7Aetherion cũng có đá T6."
+    },
+    {
+      "profile": "costs-WARDEN",
+      "floor": 5,
+      "held": 2,
+      "need": 12,
+      "lines": "§6Đá T5 §f· Ví 2/12 §7· Thử nâng T5 → T6 một lần cho mỗi món (2). | §eThiếu 10 đá T5. §b/ashen hunt → Tìm đá | §7Khi vượt cấp quái, tỉ lệ rơi giảm."
+    },
+    {
+      "profile": "costs-WARDEN",
+      "floor": 6,
+      "held": 20,
+      "need": 16,
+      "lines": "§6Đá T6 §f· Ví 20/16 §7· Thử nâng T6 → T7 một lần cho mỗi món (2). | §7Trong đó 2 món cần nâng các bậc trước. | §aĐủ đá cho lượt thử này. §7Giữ lại 16 viên trước khi ghép."
+    }
+  ],
+  "silent": 48,
+  "sources": {
+    ".runtime_sandbox/m4_townwalk09/costs-02/VANGUARD/batch/fixture.db": "79a20a7f92ffc158918d11acf0e4f0a7cae27814b1df0dd9b7d84327ddf40520",
+    ".runtime_sandbox/m4_townwalk09/costs-02/ARCANIST/batch/fixture.db": "e645acb8af92d725987c3e0af567752695dfe86f48141453b69a767458a0a8e8",
+    ".runtime_sandbox/m4_townwalk09/costs-02/RANGER/batch/fixture.db": "242c9ee79a70df2e0999b905bc6251db18022717b7f0290b7dc84001c471c6cb",
+    ".runtime_sandbox/m4_townwalk09/costs-02/WARDEN/batch/fixture.db": "e39c992d5076dbd95c321a2f8e2aea1ac67fb518bbef6e4357a09f57bb7c3566",
+    ".runtime_sandbox/m4_townwalk09/finish-02/VANGUARD/fixture.db": "64ddf7fa46bd3aadd29f6c9157017ee1f42de0960727c6daa2e346f248a3732b",
+    ".runtime_sandbox/m4_townwalk09/finish-02/ARCANIST/fixture.db": "8277ccb2ba775968f49294c5bab8a29b310b83260d0edc20d95ebcf3be6313f2",
+    ".runtime_sandbox/m4_townwalk09/finish-02/RANGER/fixture.db": "a420c9ddf4d583ee783f314fbdca4b9809239a5c944cdd5a86d335ccd2d973eb",
+    ".runtime_sandbox/m4_townwalk09/finish-02/WARDEN/fixture.db": "5b166dd3a757d1979fef75cedc70cee872e924728039006f3591fa9139bce52e"
+  },
+  "hashes": {
+    "review/m4/probe/ArsenalCosts.java": "dcb8ccdb22d94b62b80c58628e18f4677e1336306a76b710bbc838a3a15c6c3f",
+    "review/m4/probe/ClimbFixture.java": "cb140255facfbbc983402f3014787a3bc2942797baf4e2419ae3e45eae5d976e",
+    "review/m4/probe/ArsenalJourney.java": "e064b99132d07143f5f6cad823e2a8181858a7b7c66206a5a678f2fa4e3547c7",
+    "review/m4/probe/DepartureJourney.java": "579f594b9125c1d4c03ff975c80615ee22fffeff342c4aeb45cb27c0e595076c",
+    ".runtime_sandbox/m4_townwalk11/target/AshenRPG.jar": "f42f3fb01d5bb96b680f29d0b9f87218c0f1fdaa9b17ba1b8186e5feb3de2a07",
+    ".runtime_sandbox/m4_townwalk11/departure-02/notices.log": "406c569db9f8a9c8c7ccddac0de256c96f4e45d7e697b1a8bd2dde3d41f0d321"
+  }
+}

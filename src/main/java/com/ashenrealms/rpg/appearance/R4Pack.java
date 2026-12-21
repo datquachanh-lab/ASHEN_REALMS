@@ -17,19 +17,55 @@ final class R4Pack implements AutoCloseable {
     private final HttpServer server;
     private volatile Revision current;
 
-    R4Pack(int port) throws IOException {
+    private final String regaliaUrl;
+    String regaliaUrl() { return regaliaUrl; }
+
+    R4Pack(int port) throws IOException { this(port,null); }
+
+    static byte[] badge(byte[] base, String race, String role) throws IOException {
+        var skin=javax.imageio.ImageIO.read(new ByteArrayInputStream(base));
+        try (var in=R4Pack.class.getResourceAsStream("/r4_badges/"+race+"_"+role+".png")) {
+            if (in==null || skin==null || skin.getWidth()!=512 || skin.getHeight()!=512)
+                throw new IOException("Invalid skin or badge");
+            var patch=javax.imageio.ImageIO.read(in);
+            if (patch==null || patch.getWidth()!=64 || patch.getHeight()!=40) throw new IOException("Invalid badge");
+            // Jacket front UV. Do not change the face, hair, cape or arm layout.
+            var paint=skin.createGraphics();
+            try { paint.drawImage(patch,160,292,null); } finally { paint.dispose(); }
+        }
+        var out=new ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(skin,"png",out);
+        return out.toByteArray();
+    }
+
+    R4Pack(int port,byte[] regalia) throws IOException {
         for (Race race : Race.values()) {
             for (var gender : R4Roster.Gender.values()) {
                 for (boolean slim : new boolean[]{false, true}) {
                     String key = new R4Roster.Look(race, gender).asset(slim);
                     try (var in = R4Pack.class.getResourceAsStream(key)) {
                         if (in == null) throw new FileNotFoundException(key);
-                        assets.put(key, in.readAllBytes());
+                        byte[] original=in.readAllBytes();
+                        assets.put(key,original);
+                        for (var role:com.ashenrealms.rpg.classes.PlayerClass.values())
+                            assets.put(key+"#"+role.getId(),badge(original,race.getId(),role.getId()));
                     }
                 }
             }
         }
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 8);
+        regaliaUrl=regalia==null?null:"http://127.0.0.1:"+server.getAddress().getPort()+"/regalia.zip";
+        if (regalia!=null) server.createContext("/regalia.zip",request -> {
+            try(request) {
+                if (!"GET".equals(request.getRequestMethod()) || !"/regalia.zip".equals(request.getRequestURI().getRawPath())) {
+                    request.sendResponseHeaders(404,-1);
+                    return;
+                }
+                request.getResponseHeaders().set("Content-Type","application/zip");
+                request.sendResponseHeaders(200,regalia.length);
+                request.getResponseBody().write(regalia);
+            }
+        });
         server.createContext("/", request -> {
             try (request) {
                 Revision r = current;
@@ -67,7 +103,7 @@ final class R4Pack implements AutoCloseable {
                     """.getBytes(StandardCharsets.UTF_8));
             for (var entry : roster.slots().entrySet()) {
                 int slot = entry.getKey();
-                put(zip, R4Roster.path(slot), assets.get(entry.getValue().asset(R4Roster.slim(slot))));
+                put(zip, R4Roster.path(slot), assets.get(entry.getValue().key(R4Roster.slim(slot))));
             }
         }
         byte[] data = buffer.toByteArray();

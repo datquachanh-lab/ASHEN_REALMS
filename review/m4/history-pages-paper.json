@@ -1,0 +1,51 @@
+{
+  "scope": "Paper 1.21.4 services and Adventure JSON, synthetic sessions. No player command dispatch or client.",
+  "checks": [
+    [
+      "TRADE",
+      "12",
+      "3",
+      "4"
+    ],
+    [
+      "AUCTION",
+      "6",
+      "2",
+      "2"
+    ],
+    [
+      "VAULT",
+      "6",
+      "2",
+      "2"
+    ]
+  ],
+  "columns": [
+    "channel",
+    "entries",
+    "pages",
+    "buttons"
+  ],
+  "actions": {
+    "DIRECT_TRADE_V1": 24,
+    "AH_OPEN_V1": 6,
+    "AH_CANCEL_V1": 6,
+    "GUILD_RESERVE_V1": 6
+  },
+  "balances": {
+    "receipts": 42,
+    "openLots": 0,
+    "walletKeys": 8
+  },
+  "files": {
+    ".runtime_sandbox/m4_trade/gate-input/fixture.db": "afee6479fa2bc70c7d783864a3de402806159134a9b9a17a3faa76fd300f7157",
+    ".runtime_sandbox/m4_trade/gate-input/owners.txt": "6008100bddbc586e5c81e88932862b28d0c0f261d7a52166fa60de7b707e14bc",
+    ".runtime_sandbox/m4_townwalk40/summit-history01/ran-AshenRPG/ashen_realms.db": "39f2002f8b67995fc3bb0d8fd73d621650179b649b8d3cdd1aa852ba23894b94",
+    ".runtime_sandbox/m4_townwalk40/summit-history01/fit.log": "d1fb30e494380876382d15f125ed40bae1a2ae6d18aabc65c28f6f65a34d5a07",
+    ".runtime_sandbox/m4_townwalk40/summit-history01/ReceiptPageProbe.java": "2e8a956e63595ffae3e18e96bed96d5bbf6b0a3121c947059514474113b083da",
+    ".runtime_sandbox/m4_townwalk40/summit-history01/ran.jar": "652b0fe3984d53cef79f3f7248e21daafe9baaa37750ff7d1d7c3792018321b5",
+    ".runtime_sandbox/m4_townwalk40/summit-history01/ran-AshenRPG.jar": "bf991db06389bb62285ea8eb07b865821ca3075b40d37ea78a6b7b529700aea0",
+    "tools/m4/economy_reconcile.py": "dfe7136910680b313e96430b18a711b4c815c930e0190a434227a30b37403d2f",
+    "tools/m4/audit_history_pages.py": "a91e8116ecd50a01068b7d38e007ca4c284849b7cce3c4c79bc8a37bf073daa9"
+  }
+}

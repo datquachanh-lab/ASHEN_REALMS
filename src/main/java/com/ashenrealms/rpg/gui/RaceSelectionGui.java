@@ -68,7 +68,7 @@ public final class RaceSelectionGui {
             ItemStack icon = ItemBuilder.of(race.getIconMaterial())
                     .name(Component.text(race.getDisplayName(), NamedTextColor.AQUA, TextDecoration.BOLD))
                     .lore(List.of(
-                            Component.text("Quê hương: Tầng " + race.getHomeFloor() + " - " + race.getHomeRegion(), NamedTextColor.GRAY),
+                            Component.text("Quê hương: " + race.homelandLabel(), NamedTextColor.GRAY),
                             Component.empty(),
                             Component.text("Nội tại:", NamedTextColor.GOLD),
                             Component.text("  " + race.getPassiveDescription(), NamedTextColor.WHITE),

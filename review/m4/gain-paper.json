@@ -1,0 +1,451 @@
+{
+  "stats": {
+    "tests": 1619,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 508,
+  "xml": 184,
+  "tests": [
+    "admissionDoesNotSurviveChangedSessionOrWrongEncounter",
+    "fiveKeysIndividualReceiptsAbsentMemberAndScaling",
+    "walletOverflowRollsBackGoldAndQuest",
+    "duplicateTalkAndGeneration",
+    "chainThroughRealUpgradeAndKeyRestart",
+    "admissionRefusesMissingProofWrongWorldDuplicateOrOutside",
+    "noRetroactiveOrDuplicateKills",
+    "cappedAndOverlevelled",
+    "emptyRollCannotReroll",
+    "legacyReceiptNeverBackfills",
+    "overflowRollsBackLedgerAndWallet",
+    "duplicateBeforeAndAfterRestart",
+    "progressionInOneReceiptAndCache",
+    "isolatedRecipientsAndConflicts"
+  ],
+  "source_manifest": "70c7fe17ec2313deac81823a961189b80b6ad82d76636f4b594dca902ec81cfc",
+  "jar": "cb32bf4a571c66911fe3e884c51db86c101a70fa6f00895f3dffdd934ea9ffbb",
+  "play": [
+    "\u001b[31;1m[22:09:05 ERROR]: Failed to request yggdrasil public key",
+    "[22:09:07 INFO]: [GainProbe] Loading server plugin GainProbe v1",
+    "[22:09:12 INFO]: [GainProbe] Enabling GainProbe v1",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_ash_boar afdb98aa-fbf6-4293-9567-f7db10a0a746 Result[receipt=ff039b83-d687-3324-81fd-27db86090754, creditedNow=true, materials={mat_floor_02=1, mat_floor_01=2}, xp=28, gold=14]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_ash_cultist 219400d0-0d64-4ae4-b103-205aec600fb0 Result[receipt=bf6f45f3-39be-3065-a8fc-ff6422d35581, creditedNow=true, materials={stone_t1=1, mat_floor_01=2}, xp=28, gold=17]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_ashen_wolf f4b88bae-dd73-45d6-a133-6eec7da094c5 Result[receipt=a99453a9-4536-3087-9321-637a4636d7f6, creditedNow=true, materials={mat_floor_01=1}, xp=28, gold=12]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_fallen_militia daeae278-4f28-4c94-8f3f-d4a81d1077ac Result[receipt=3846f1d1-4028-37db-9ca9-d139000471e2, creditedNow=true, materials={mat_floor_01=2}, xp=28, gold=13]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_hollow_archer ddc28029-00f9-4ce3-87fa-bbc288c44564 Result[receipt=036d0719-f0e2-3bcd-b571-4f3918864eaa, creditedNow=true, materials={}, xp=28, gold=12]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_moss_crawler 37c513db-0818-4de2-a2b3-f7fb7f3c4078 Result[receipt=028c08f7-ea78-3aae-8383-1680f55689cb, creditedNow=true, materials={}, xp=28, gold=17]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_pebble_golem 0e9a54bd-0bc2-463c-8185-e3656e2c9049 Result[receipt=d4a30b0f-d574-3184-a818-e16cddbee6f4, creditedNow=true, materials={mat_floor_01=1}, xp=28, gold=15]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_rotting_hound 481ef8ba-b7e4-47e3-a602-d0b9b13c6712 Result[receipt=7025aa2d-ea11-3ef3-92d4-65bd00189bbc, creditedNow=true, materials={mat_floor_01=2}, xp=28, gold=11]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_rusted_rat fd97532a-4a4a-43e0-90ef-8ab64905aba1 Result[receipt=e6432470-3a1b-3a79-a47a-2586a6d10324, creditedNow=true, materials={}, xp=28, gold=11]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_scavenger_crow a2a0c71b-9a95-4f02-b1ca-f40368034b29 Result[receipt=bbc14d59-e1e4-30a8-a70d-0fa71474ccc7, creditedNow=true, materials={mat_floor_01=1}, xp=28, gold=15]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_starving_brigand c2e4089d-d2a6-4a3d-93cd-b28b8e5277f0 Result[receipt=aeb3621f-374a-368b-b91e-2905e0708525, creditedNow=true, materials={}, xp=28, gold=11]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_timber_bear 285172bb-88d4-4fae-8972-80a40f2d93fe Result[receipt=5f3c9bb4-1007-31b9-87c8-9617b54dd616, creditedNow=true, materials={}, xp=28, gold=11]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_briar_stalker 86a2b287-8102-4a8f-ac94-024e7385a388 Result[receipt=b412a646-e697-31f0-9e01-359f6d476060, creditedNow=true, materials={mat_floor_01=3}, xp=88, gold=41]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_hollow_sharpshooter 57a11ed0-a69c-4bbe-8948-f941dd0c0dce Result[receipt=7c2ae682-08ff-3b47-9969-d48a71c0bb87, creditedNow=true, materials={stone_t1=2, mat_floor_01=4}, xp=88, gold=40]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_mercenary_halberdier e730ada6-8c7e-4f72-8d54-e78bf7b51a57 Result[receipt=0b05bd69-788a-31c1-bd67-614cefd02da0, creditedNow=true, materials={stone_t1=1, mat_floor_01=3}, xp=88, gold=42]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_moss_sentinel d4781b0a-71e1-480a-a373-1e6751c336be Result[receipt=20f3799f-4028-38f7-8a16-8d2b5c293c86, creditedNow=true, materials={mat_floor_02=3, mat_floor_01=3}, xp=88, gold=41]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_oathbreaker_knight 9f7125bc-9b15-40f3-8a02-f75beb09f780 Result[receipt=828c50f8-6251-3fc5-9128-4da212b559eb, creditedNow=true, materials={mat_floor_01=3, stone_t1=2, mat_floor_02=3}, xp=88, gold=46]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_runic_warden_corrupt 96bb5972-1317-4f24-9a3e-f06a15b0711d Result[receipt=dc63830e-d85e-30d1-b041-8829ef7c085c, creditedNow=true, materials={mat_floor_02=3, mat_floor_01=3}, xp=88, gold=42]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_armored_warbear 768da7d8-660d-4273-a8fd-32271a22d695 Result[receipt=27a80392-8138-3d60-a0e1-ffbce1b5dcc4, creditedNow=true, materials={mat_floor_01=12, stone_t1=4, mat_floor_02=6}, xp=385, gold=171]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_crimson_executioner 4a92e513-dd3b-4370-8c70-2ff128a9820e Result[receipt=f5baafbc-d680-3978-811e-db68347ba0dd, creditedNow=true, materials={mat_floor_01=11, stone_t1=3, mat_floor_02=8}, xp=385, gold=194]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_gilded_warhound 27c7bf3d-ec8b-49c2-a5b9-334c30d019d7 Result[receipt=a27686ff-f8c4-33c4-b044-6b88e34c5774, creditedNow=true, materials={mat_floor_01=14, stone_t1=4, mat_floor_02=7}, xp=385, gold=140]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_wardstone_colossus 6ba03492-d5b2-46ba-a96b-1e38c376db71 Result[receipt=e23d7714-75fd-39ac-a939-011e5936a706, creditedNow=true, materials={mat_floor_01=11, stone_t1=4, mat_floor_02=7}, xp=385, gold=138]",
+    "[22:09:16 INFO]: [GainProbe] gain-row valthera_fallen_guardian 18c97dc4-5a66-43fc-9947-1654d39473c2 Result[receipt=f14cc409-0f69-3b8f-806a-1ae8d0e077df, creditedNow=true, materials={mat_floor_01=24, stone_t1=12, mat_floor_02=13}, xp=1513, gold=681]",
+    "[22:09:16 INFO]: [GainProbe] gain-verified=23",
+    "[22:09:16 INFO]: [GainProbe] gain-finished",
+    "[22:09:16 INFO]: [GainProbe] Disabling GainProbe v1",
+    "[22:09:18 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "rewards": {
+    "valthera_ash_boar": {
+      "tx": "ff039b83-d687-3324-81fd-27db86090754",
+      "kill": {
+        "encounter": "edb23668-a773-4de0-8bc6-b533590f5a32",
+        "owner": "afdb98aa-fbf6-4293-9567-f7db10a0a746",
+        "generation": 1,
+        "mob": "valthera_ash_boar",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_02": 1,
+        "mat_floor_01": 2
+      },
+      "xp": 28,
+      "gold": 14
+    },
+    "valthera_ash_cultist": {
+      "tx": "bf6f45f3-39be-3065-a8fc-ff6422d35581",
+      "kill": {
+        "encounter": "2f361f87-8f34-4d49-a36d-771d5b7b61a8",
+        "owner": "219400d0-0d64-4ae4-b103-205aec600fb0",
+        "generation": 1,
+        "mob": "valthera_ash_cultist",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "stone_t1": 1,
+        "mat_floor_01": 2
+      },
+      "xp": 28,
+      "gold": 17
+    },
+    "valthera_ashen_wolf": {
+      "tx": "a99453a9-4536-3087-9321-637a4636d7f6",
+      "kill": {
+        "encounter": "7802b7a5-1567-4e3c-a0e5-248dadc0367e",
+        "owner": "f4b88bae-dd73-45d6-a133-6eec7da094c5",
+        "generation": 1,
+        "mob": "valthera_ashen_wolf",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 1
+      },
+      "xp": 28,
+      "gold": 12
+    },
+    "valthera_fallen_militia": {
+      "tx": "3846f1d1-4028-37db-9ca9-d139000471e2",
+      "kill": {
+        "encounter": "53255c28-b8e7-4145-a556-6c46bb6da924",
+        "owner": "daeae278-4f28-4c94-8f3f-d4a81d1077ac",
+        "generation": 1,
+        "mob": "valthera_fallen_militia",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 2
+      },
+      "xp": 28,
+      "gold": 13
+    },
+    "valthera_hollow_archer": {
+      "tx": "036d0719-f0e2-3bcd-b571-4f3918864eaa",
+      "kill": {
+        "encounter": "c087e4b9-db2e-4d2c-bf9c-9aba3da2b727",
+        "owner": "ddc28029-00f9-4ce3-87fa-bbc288c44564",
+        "generation": 1,
+        "mob": "valthera_hollow_archer",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {},
+      "xp": 28,
+      "gold": 12
+    },
+    "valthera_moss_crawler": {
+      "tx": "028c08f7-ea78-3aae-8383-1680f55689cb",
+      "kill": {
+        "encounter": "8d5b8968-29cc-4755-b15b-9ccb098f126a",
+        "owner": "37c513db-0818-4de2-a2b3-f7fb7f3c4078",
+        "generation": 1,
+        "mob": "valthera_moss_crawler",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {},
+      "xp": 28,
+      "gold": 17
+    },
+    "valthera_pebble_golem": {
+      "tx": "d4a30b0f-d574-3184-a818-e16cddbee6f4",
+      "kill": {
+        "encounter": "7520653f-252f-4c47-b24c-59be0759c3a0",
+        "owner": "0e9a54bd-0bc2-463c-8185-e3656e2c9049",
+        "generation": 1,
+        "mob": "valthera_pebble_golem",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 1
+      },
+      "xp": 28,
+      "gold": 15
+    },
+    "valthera_rotting_hound": {
+      "tx": "7025aa2d-ea11-3ef3-92d4-65bd00189bbc",
+      "kill": {
+        "encounter": "89ed94fd-187c-44f6-baf4-393b1cf36c5b",
+        "owner": "481ef8ba-b7e4-47e3-a602-d0b9b13c6712",
+        "generation": 1,
+        "mob": "valthera_rotting_hound",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 2
+      },
+      "xp": 28,
+      "gold": 11
+    },
+    "valthera_rusted_rat": {
+      "tx": "e6432470-3a1b-3a79-a47a-2586a6d10324",
+      "kill": {
+        "encounter": "191392e1-1f90-4231-ba03-0b30f5bdc7a2",
+        "owner": "fd97532a-4a4a-43e0-90ef-8ab64905aba1",
+        "generation": 1,
+        "mob": "valthera_rusted_rat",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {},
+      "xp": 28,
+      "gold": 11
+    },
+    "valthera_scavenger_crow": {
+      "tx": "bbc14d59-e1e4-30a8-a70d-0fa71474ccc7",
+      "kill": {
+        "encounter": "64b42c39-92bc-4cc2-bacd-fd73ce2c79cb",
+        "owner": "a2a0c71b-9a95-4f02-b1ca-f40368034b29",
+        "generation": 1,
+        "mob": "valthera_scavenger_crow",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 1
+      },
+      "xp": 28,
+      "gold": 15
+    },
+    "valthera_starving_brigand": {
+      "tx": "aeb3621f-374a-368b-b91e-2905e0708525",
+      "kill": {
+        "encounter": "1cce1bc5-b6e8-437c-8db5-664c735220d7",
+        "owner": "c2e4089d-d2a6-4a3d-93cd-b28b8e5277f0",
+        "generation": 1,
+        "mob": "valthera_starving_brigand",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {},
+      "xp": 28,
+      "gold": 11
+    },
+    "valthera_timber_bear": {
+      "tx": "5f3c9bb4-1007-31b9-87c8-9617b54dd616",
+      "kill": {
+        "encounter": "dae7096e-eafc-4617-8a0e-d961bf864d3e",
+        "owner": "285172bb-88d4-4fae-8972-80a40f2d93fe",
+        "generation": 1,
+        "mob": "valthera_timber_bear",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {},
+      "xp": 28,
+      "gold": 11
+    },
+    "valthera_briar_stalker": {
+      "tx": "b412a646-e697-31f0-9e01-359f6d476060",
+      "kill": {
+        "encounter": "f5b3756e-cec2-43a7-8718-6b6ef13aa21e",
+        "owner": "86a2b287-8102-4a8f-ac94-024e7385a388",
+        "generation": 1,
+        "mob": "valthera_briar_stalker",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 3
+      },
+      "xp": 88,
+      "gold": 41
+    },
+    "valthera_hollow_sharpshooter": {
+      "tx": "7c2ae682-08ff-3b47-9969-d48a71c0bb87",
+      "kill": {
+        "encounter": "11d3e3a4-6824-43e7-b64c-20482114c960",
+        "owner": "57a11ed0-a69c-4bbe-8948-f941dd0c0dce",
+        "generation": 1,
+        "mob": "valthera_hollow_sharpshooter",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "stone_t1": 2,
+        "mat_floor_01": 4
+      },
+      "xp": 88,
+      "gold": 40
+    },
+    "valthera_mercenary_halberdier": {
+      "tx": "0b05bd69-788a-31c1-bd67-614cefd02da0",
+      "kill": {
+        "encounter": "b4c37062-1680-4d55-9b06-5b2fd86ed8e1",
+        "owner": "e730ada6-8c7e-4f72-8d54-e78bf7b51a57",
+        "generation": 1,
+        "mob": "valthera_mercenary_halberdier",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "stone_t1": 1,
+        "mat_floor_01": 3
+      },
+      "xp": 88,
+      "gold": 42
+    },
+    "valthera_moss_sentinel": {
+      "tx": "20f3799f-4028-38f7-8a16-8d2b5c293c86",
+      "kill": {
+        "encounter": "bfa6032a-dcab-4d77-821c-b585896ff1ee",
+        "owner": "d4781b0a-71e1-480a-a373-1e6751c336be",
+        "generation": 1,
+        "mob": "valthera_moss_sentinel",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_02": 3,
+        "mat_floor_01": 3
+      },
+      "xp": 88,
+      "gold": 41
+    },
+    "valthera_oathbreaker_knight": {
+      "tx": "828c50f8-6251-3fc5-9128-4da212b559eb",
+      "kill": {
+        "encounter": "0d6aa910-339f-46c8-8eb5-b2317f1c0064",
+        "owner": "9f7125bc-9b15-40f3-8a02-f75beb09f780",
+        "generation": 1,
+        "mob": "valthera_oathbreaker_knight",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 3,
+        "stone_t1": 2,
+        "mat_floor_02": 3
+      },
+      "xp": 88,
+      "gold": 46
+    },
+    "valthera_runic_warden_corrupt": {
+      "tx": "dc63830e-d85e-30d1-b041-8829ef7c085c",
+      "kill": {
+        "encounter": "dfe00e41-4a61-4d99-8ecd-97810fe1d1e3",
+        "owner": "96bb5972-1317-4f24-9a3e-f06a15b0711d",
+        "generation": 1,
+        "mob": "valthera_runic_warden_corrupt",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_02": 3,
+        "mat_floor_01": 3
+      },
+      "xp": 88,
+      "gold": 42
+    },
+    "valthera_armored_warbear": {
+      "tx": "27a80392-8138-3d60-a0e1-ffbce1b5dcc4",
+      "kill": {
+        "encounter": "2d6953fe-01ae-48d8-92f3-1b9e6a334ef6",
+        "owner": "768da7d8-660d-4273-a8fd-32271a22d695",
+        "generation": 1,
+        "mob": "valthera_armored_warbear",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 12,
+        "stone_t1": 4,
+        "mat_floor_02": 6
+      },
+      "xp": 385,
+      "gold": 171
+    },
+    "valthera_crimson_executioner": {
+      "tx": "f5baafbc-d680-3978-811e-db68347ba0dd",
+      "kill": {
+        "encounter": "80529f8e-6a26-4c7e-a193-f4afa8d0bb4c",
+        "owner": "4a92e513-dd3b-4370-8c70-2ff128a9820e",
+        "generation": 1,
+        "mob": "valthera_crimson_executioner",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 11,
+        "stone_t1": 3,
+        "mat_floor_02": 8
+      },
+      "xp": 385,
+      "gold": 194
+    },
+    "valthera_gilded_warhound": {
+      "tx": "a27686ff-f8c4-33c4-b044-6b88e34c5774",
+      "kill": {
+        "encounter": "63a6d4a3-71d2-4385-9f17-7e27c9acb3c1",
+        "owner": "27c7bf3d-ec8b-49c2-a5b9-334c30d019d7",
+        "generation": 1,
+        "mob": "valthera_gilded_warhound",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 14,
+        "stone_t1": 4,
+        "mat_floor_02": 7
+      },
+      "xp": 385,
+      "gold": 140
+    },
+    "valthera_wardstone_colossus": {
+      "tx": "e23d7714-75fd-39ac-a939-011e5936a706",
+      "kill": {
+        "encounter": "f97bc844-a9fd-458e-94f3-fd22fe45b259",
+        "owner": "6ba03492-d5b2-46ba-a96b-1e38c376db71",
+        "generation": 1,
+        "mob": "valthera_wardstone_colossus",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 11,
+        "stone_t1": 4,
+        "mat_floor_02": 7
+      },
+      "xp": 385,
+      "gold": 138
+    },
+    "valthera_fallen_guardian": {
+      "tx": "f14cc409-0f69-3b8f-806a-1ae8d0e077df",
+      "kill": {
+        "encounter": "257ac472-3bf1-4734-83b7-193f591f0b60",
+        "owner": "18c97dc4-5a66-43fc-9947-1654d39473c2",
+        "generation": 1,
+        "mob": "valthera_fallen_guardian",
+        "level": 8,
+        "playerLevel": 1
+      },
+      "materials": {
+        "mat_floor_01": 24,
+        "stone_t1": 12,
+        "mat_floor_02": 13
+      },
+      "xp": 1513,
+      "gold": 681
+    }
+  },
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_gain\\focused.log": "4ff8927acfcde9d30f0dcd0c03dc58b68f97d4501b654933593487c3522c3df9",
+    ".runtime_sandbox\\m4_valthera_gain\\regression.log": "276dfb46850bb20e051c63e899bcbb1d1843fa55ae2a84e605be867d7fb40e84",
+    "review\\m4\\probe\\GainProbe.java": "44c6b5c9d6a52a79cddaa502b339a7bc94448eba3596cf16cba8f32de7de516c",
+    ".runtime_sandbox\\m4_valthera_gain\\play\\paper.log": "e1c4c425d8f1b3c348d157ecdb5df3bea3bb323f5cac1728c139ea1eaabbc442",
+    ".runtime_sandbox\\m4_valthera_gain\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_gain\\play\\server\\plugins\\AshenRPG.jar": "cb32bf4a571c66911fe3e884c51db86c101a70fa6f00895f3dffdd934ea9ffbb",
+    ".runtime_sandbox\\m4_valthera_gain\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_gain\\play\\server\\plugins\\GainProbe.jar": "4078ad8615406c1e320b3ff4741d0f64614ca4772097520f0165c85fdcfe4e1e",
+    ".runtime_sandbox\\m4_valthera_gain\\play\\server\\plugins\\ValtheraVisuals.jar": "a9c95e2bfd9c681832a517f76d7dc7d15b0d0e8dc20bff00c570737f0384a7a4",
+    ".runtime_sandbox\\m4_valthera_gain\\play\\server\\plugins\\AshenRPG\\ashen_realms.db": "422b397d038edd814ca80eb28c0109a1bc03eacf5d320ebca462c233774806d4",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c"
+  }
+}

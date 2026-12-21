@@ -1,0 +1,156 @@
+{
+  "scope": "Loopback HTTP bytes on Paper. Synthetic player status and quit events. No login, visual or client verification.",
+  "sha1": {
+    "plugins/AshenRPG/AshenRoyalRegalia.zip": "dc6fc85ebf606c2efa07945d8b8584fbca1fa252",
+    "plugins/BetterModel/build.zip": "f6051cf41d1f01c8f055444913352e9a67c2bcac"
+  },
+  "active_assets": {
+    "regalia": 6311,
+    "tower": 6845
+  },
+  "collisions": [],
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "checks": 82,
+      "events": [
+        [
+          "regalia",
+          "DECLINED"
+        ],
+        [
+          "regalia",
+          "FAILED_DOWNLOAD"
+        ],
+        [
+          "regalia",
+          "INVALID_URL"
+        ],
+        [
+          "regalia",
+          "FAILED_RELOAD"
+        ],
+        [
+          "regalia",
+          "DISCARDED"
+        ],
+        [
+          "tower",
+          "DECLINED"
+        ],
+        [
+          "tower",
+          "FAILED_DOWNLOAD"
+        ],
+        [
+          "tower",
+          "INVALID_URL"
+        ],
+        [
+          "tower",
+          "FAILED_RELOAD"
+        ],
+        [
+          "tower",
+          "DISCARDED"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[04:47:34 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "checks": 82,
+      "events": [
+        [
+          "regalia",
+          "DECLINED"
+        ],
+        [
+          "regalia",
+          "FAILED_DOWNLOAD"
+        ],
+        [
+          "regalia",
+          "INVALID_URL"
+        ],
+        [
+          "regalia",
+          "FAILED_RELOAD"
+        ],
+        [
+          "regalia",
+          "DISCARDED"
+        ],
+        [
+          "tower",
+          "DECLINED"
+        ],
+        [
+          "tower",
+          "FAILED_DOWNLOAD"
+        ],
+        [
+          "tower",
+          "INVALID_URL"
+        ],
+        [
+          "tower",
+          "FAILED_RELOAD"
+        ],
+        [
+          "tower",
+          "DISCARDED"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[04:48:05 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_forgewallet/target/AshenRPG.jar": "d99afb12229528ab65fbf464221ed08f0783f2f69763ac1e0b0219f8def81002",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_forgewallet/packstack/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_forgewallet/focused.log": "6847e4be6e5a5004431304913e14ad5c548a3080c174b86d03372a65628803b6",
+    ".runtime_sandbox/m4_forgewallet/regression.log": "f65b851222a54f99fa4a6543a44b189603c873360e99b22928613d8970b80dcd",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/plugins/PackstackProbe.jar": "0ebccffc11487a31d4361c6bf4991a3e2ce03cc6c506f124df69345b13be0df3",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/PackstackProbe.java": "313da72e5b5d7550ad21fe9b9ef6528d1111047c65b1a78f09ce38eda879ef09",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_packstack.py": "758850743aad0d99027fd6b9fb30fe0dd74e6fa8c1a9419dbd32cb2de995ee65",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "598f5e6b55f9158c74639f726971dfe95d97e38314c5beec14ecfe0961ac858a",
+    "tools/m4/visuals/ValtheraVisuals.java": "9e0a65e251b3f4d316d11d38f10cf404e0e9c07bae229cd8252fb2aa4a87c861",
+    "tools/m4/visuals/build.py": "0635a27bdd14da6056296941c61f2047948dfa7ed9bc8274830a4c11fd5c130e",
+    "tools/m4/visuals/plugin.yml": "9193e0b3e8f300c93da1bf2adcb7a8d16d249edd2bda5c41d19d4f6754a30bab",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/plugins/ValtheraVisuals.jar": "228b7a417a3919dc06631538a4c0153a2e2762d2a73328735988bcad04252fcf",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/plugins/BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    "tools/m4/visuals/TowerPack.java": "a112cde5de4ef1bc931d7a3c6313bed4a067c8c8ae8675de1889e5db27d2745c",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/plugins/BetterModel/build.zip": "80e3f8b337088b83ce2f917fc9f5a026016a616394a73bda321df5f3465640de",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/plugins/AshenRPG/AshenRoyalRegalia.zip": "9bf1f28849485195ee3825d5d695aa92d8bdf8f8aeda2a100f85f93acfc58c10",
+    ".runtime_sandbox/m4_forgewallet/packstack/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_forgewallet/packstack/paper.log": "36db990b80b48cd8ef0ec5b11c5e822b0efe75b2c1d1d55276c803eb69ca4970",
+    ".runtime_sandbox/m4_forgewallet/packstack/restart.log": "6b7fb09a7d4a44c29f1bbea383d798ef4678026247e97d7183a7ed2f0cc628d8"
+  }
+}

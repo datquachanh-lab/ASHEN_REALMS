@@ -1,0 +1,175 @@
+{
+  "scope": "Paper real mob deaths via setHealth, actual death windows and concurrent settlement requests with synthetic sources and rosters. No real party, admission, combat or client input.",
+  "inputs": 632,
+  "focused": 311,
+  "regression": 1826,
+  "suites": 242,
+  "tables_checked": 16,
+  "receipts": [
+    {
+      "owner": "2cdcbe75-0196-4ead-85f0-c476bb106d1a",
+      "tx": "27bfbd42-1ab5-39d1-bb60-a6abc22194ea",
+      "payload": {
+        "kill": {
+          "encounter": "77822683-7c30-4d1a-99d1-a42e28851d5d",
+          "owner": "2cdcbe75-0196-4ead-85f0-c476bb106d1a",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 1,
+          "playerLevel": 1
+        },
+        "materials": {},
+        "xp": 9,
+        "gold": 13
+      },
+      "checksum": "023050bf10190b4128b61be8ff7f817494071d15db50eb186ef70df071e47d03"
+    },
+    {
+      "owner": "aff2958c-a4d5-4f8b-9498-a33ce5ef26d6",
+      "tx": "341cba38-7546-3e8d-a79d-7cad98f765b8",
+      "payload": {
+        "source": "aad34403-b9c7-3f97-a229-79657d5b64f4",
+        "kill": {
+          "encounter": "fe1cf682-302e-4009-b584-668b378c728c",
+          "owner": "43a52031-c050-4458-bc8b-ee1ae559e691",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 3,
+          "playerLevel": 1
+        },
+        "recipient": {
+          "id": "aff2958c-a4d5-4f8b-9498-a33ce5ef26d6",
+          "generation": 1,
+          "level": 1
+        },
+        "xp": 8
+      },
+      "checksum": "4e92a799836b52b9da0b2de7e6e55809c11196f94d4b52f24f8b82617a3a3d4f"
+    },
+    {
+      "owner": "43a52031-c050-4458-bc8b-ee1ae559e691",
+      "tx": "aad34403-b9c7-3f97-a229-79657d5b64f4",
+      "payload": {
+        "kill": {
+          "encounter": "fe1cf682-302e-4009-b584-668b378c728c",
+          "owner": "43a52031-c050-4458-bc8b-ee1ae559e691",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 3,
+          "playerLevel": 1
+        },
+        "materials": {
+          "mat_floor_01": 1
+        },
+        "xp": 9,
+        "gold": 15
+      },
+      "checksum": "815184883c298201a545ed793a57d7e5d45e962dcf2a452a6b8631c010737f3c"
+    },
+    {
+      "owner": "aff2958c-a4d5-4f8b-9498-a33ce5ef26d6",
+      "tx": "ac6b06c8-f5dc-3207-84a5-de75a29c2731",
+      "payload": {
+        "source": "27bfbd42-1ab5-39d1-bb60-a6abc22194ea",
+        "kill": {
+          "encounter": "77822683-7c30-4d1a-99d1-a42e28851d5d",
+          "owner": "2cdcbe75-0196-4ead-85f0-c476bb106d1a",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 1,
+          "playerLevel": 1
+        },
+        "recipient": {
+          "id": "aff2958c-a4d5-4f8b-9498-a33ce5ef26d6",
+          "generation": 1,
+          "level": 1
+        },
+        "xp": 8
+      },
+      "checksum": "d8e8cd22d465d21ec3782184000ebec829b14bc18df886d76642060e4943766f"
+    },
+    {
+      "owner": "f17f7370-0b3c-4607-b03d-002d4ab5326e",
+      "tx": "cdec23fe-750b-3d50-a022-13ff359811c1",
+      "payload": {
+        "source": "aad34403-b9c7-3f97-a229-79657d5b64f4",
+        "kill": {
+          "encounter": "fe1cf682-302e-4009-b584-668b378c728c",
+          "owner": "43a52031-c050-4458-bc8b-ee1ae559e691",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 3,
+          "playerLevel": 1
+        },
+        "recipient": {
+          "id": "f17f7370-0b3c-4607-b03d-002d4ab5326e",
+          "generation": 1,
+          "level": 1
+        },
+        "xp": 8
+      },
+      "checksum": "5083687fca05733f3e309b9afd1bab8d798d6071dacaaba5d682523938a7418a"
+    },
+    {
+      "owner": "f17f7370-0b3c-4607-b03d-002d4ab5326e",
+      "tx": "dba8b39d-4648-3958-abf8-8fe598acdd4f",
+      "payload": {
+        "source": "27bfbd42-1ab5-39d1-bb60-a6abc22194ea",
+        "kill": {
+          "encounter": "77822683-7c30-4d1a-99d1-a42e28851d5d",
+          "owner": "2cdcbe75-0196-4ead-85f0-c476bb106d1a",
+          "generation": 1,
+          "mob": "valthera_ashen_wolf",
+          "level": 1,
+          "playerLevel": 1
+        },
+        "recipient": {
+          "id": "f17f7370-0b3c-4607-b03d-002d4ab5326e",
+          "generation": 1,
+          "level": 1
+        },
+        "xp": 8
+      },
+      "checksum": "5a7aeef27f51b35275e25abd798bece72b0ad7ed9e41d4882eb80c13684e3cde"
+    }
+  ],
+  "first_snapshot": true,
+  "runs": [
+    [
+      "\u001b[31;1m[23:03:21 ERROR]: Failed to request yggdrasil public key",
+      "[23:03:32 INFO]: [ContestProbe] contest-death fe1cf682-302e-4009-b584-668b378c728c 59 0 0",
+      "[23:03:32 INFO]: [ContestProbe] contest-death 77822683-7c30-4d1a-99d1-a42e28851d5d 59 0 0",
+      "[23:03:32 INFO]: [ContestProbe] contest-result fe1cf682-302e-4009-b584-668b378c728c aad34403-b9c7-3f97-a229-79657d5b64f4 false true",
+      "[23:03:32 INFO]: [ContestProbe] contest-result 77822683-7c30-4d1a-99d1-a42e28851d5d 27bfbd42-1ab5-39d1-bb60-a6abc22194ea false true",
+      "[23:03:32 INFO]: [ContestProbe] contest-verified warm=false",
+      "[23:03:32 INFO]: [ContestProbe] contest-finished"
+    ],
+    [
+      "\u001b[31;1m[23:03:42 ERROR]: Failed to request yggdrasil public key",
+      "[23:03:54 INFO]: [ContestProbe] contest-result fe1cf682-302e-4009-b584-668b378c728c aad34403-b9c7-3f97-a229-79657d5b64f4 false false",
+      "[23:03:54 INFO]: [ContestProbe] contest-result 77822683-7c30-4d1a-99d1-a42e28851d5d 27bfbd42-1ab5-39d1-bb60-a6abc22194ea false false",
+      "[23:03:54 INFO]: [ContestProbe] contest-verified warm=true",
+      "[23:03:54 INFO]: [ContestProbe] contest-finished"
+    ]
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_party_ground/contest/server/contest-events.txt": "a71e1c02e1cde24843e33d8287e1c4463b4de26d4820b580e455349ca5727cfb",
+    "tools/m4/audit_contest.py": "9352f374c941f0eff7075d3d79232a1ff6e3304e84ab7fbb0f2eb079ef0151f4",
+    "tools/m4/run_surge.py": "bbabd175d6a9c132cbf613c53fb47a5f328223c336da5fdc5f768c1fb94275dc",
+    ".runtime_sandbox/m4_party_ground/contest/server/owners.txt": "a4c2c37aed73af663c3f26a2b0ae872df96f58334bb444c8b8ee91776f7d00b6",
+    "review/m4/probe/ShareFixture.java": "fe74920c4eea54fdb451516d9c52b763df47db514fb741b9d5c06ea4ece02f45",
+    ".runtime_sandbox/m4_party_ground/target/AshenRPG.jar": "8e9a5c6d603ec2548880097d08ebaf184d1f1a0e90689e04606da356f8b1ddb5",
+    ".runtime_sandbox/m4_party_ground/contest/server/plugins/AshenRPG/ashen_realms.db": "b1ed5245966c6d50c224ed562ca0e1d0447c0d0b03f10b967f0fdb9f0f47ab0f",
+    ".runtime_sandbox/m4_hunt_share/gate-input/fixture.db": "0a39a0ba22583f4de1f7f9fa956dedaa0f445be88c3d4eb497bb1399d0d5e312",
+    ".runtime_sandbox/m4_party_ground/focused.log": "7adcd7849f47ae403f4902628354abac715a0e133596d71f98ad3bbce30792f0",
+    ".runtime_sandbox/m4_party_ground/regression.log": "81a5d2a80b7b257d4d1fd735148ff5528856149d11f664206f3d8be809ef2c77",
+    ".runtime_sandbox/m4_party_ground/contest/paper.log": "c996601d4dfbfab23c9e2c72d99448ddaed2b20e9b021a9b72eebffd57d81eb3",
+    ".runtime_sandbox/m4_party_ground/contest/restart.log": "6dd27e400daf621d0b9cf6ffac6244187eecbe138e06f23240fa2a99a575f9b4",
+    ".runtime_sandbox/m4_party_ground/contest/server/plugins/ContestProbe.jar": "219e5e8e38098973b540c86d270fed8ba47f7c44fbe830e493c2d11eb2e210eb",
+    ".runtime_sandbox/m4_party_ground/contest/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/ContestProbe.java": "7f20bb8fdd6acc8a0aa056500140b2ae99e1d6f3ff3a982680f8e01f52b4b125",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_party_ground/contest/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox/m4_party_ground/contest/after-first.db": "b1ed5245966c6d50c224ed562ca0e1d0447c0d0b03f10b967f0fdb9f0f47ab0f"
+  }
+}

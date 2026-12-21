@@ -55,15 +55,25 @@ final class PlayerJournal {
     }
 
     static void profile(Player player, CharacterData d, CharacterStats stats, ResourceSnapshot pool,
-                        Optional<EquipmentLabel> weapon) {
-        Component title = RoyalUi.ready(player) ? RoyalUi.profile(d,stats,pool,RoyalUi.compact(player)) : null;
-        Inventory inv = page(AshenGuiHolder.GuiType.PROFILE, "Hồ sơ nhân vật", RoyalUi.profileTitle(title, RoyalUi.panel(player)));
-        if (title != null) { player.openInventory(inv); return; }
+                        com.ashenrealms.rpg.world.TowerPortal.Place place, Optional<EquipmentLabel> weapon, List<String> set) {
+        Component title = RoyalUi.ready(player) ? RoyalUi.profile(d,stats,pool,RoyalUi.compact(player),place) : null;
+        Inventory inv = profilePage(d,stats,pool,place,weapon,RoyalUi.profileTitle(title,RoyalUi.panel(player)));
+        if (title == null && !set.isEmpty()) card(inv, 48, CHAINMAIL_CHESTPLATE, "Bộ trang bị", set.toArray(String[]::new));
+        player.openInventory(inv);
+        if (title != null && !set.isEmpty())
+            player.sendMessage(Component.text("Nhấn vào chân dung để xem hiệu ứng bộ trang bị.", GOLD));
+    }
+
+    static Inventory profilePage(CharacterData d, CharacterStats stats, ResourceSnapshot pool,
+                                 com.ashenrealms.rpg.world.TowerPortal.Place place, Optional<EquipmentLabel> weapon, Component title) {
+        Inventory inv = page(AshenGuiHolder.GuiType.PROFILE, "Hồ sơ nhân vật",title);
+        if (title != null) return inv;
         card(inv, 10, PLAYER_HEAD, d.getUsername(), d.hasRace() ? d.getRace().getDisplayName() : "Chưa chọn tộc",
                 d.gender() == null ? "Chưa chọn giới tính" : d.gender().label);
         card(inv, 12, BOOK, d.hasPlayerClass() ? d.getPlayerClass().getDisplayName() : "Chưa chọn lớp",
                 "Cấp " + d.getLevel(), d.getXp() + " XP");
-        card(inv, 14, LADDER, "Tầng " + d.getCurrentFloor(), "Tiến trình tháp");
+        card(inv, 14, LADDER, place==null?"Tầng đã lưu · "+d.getCurrentFloor():place.label(),
+                place==null?"Chưa xác định vị trí trong tháp":"Vị trí hiện tại");
         card(inv, 16, GOLD_NUGGET, d.getGold() + " vàng", "/ashen blacksmith");
         for (int i = 19; i <= 25; i++)
             card(inv, i, i == 22 ? WRITABLE_BOOK : BLUE_STAINED_GLASS_PANE,
@@ -84,7 +94,7 @@ final class PlayerJournal {
         stats(inv, 42, SHIELD, "Phòng thủ & chí mạng", stats, StatType.WIS, StatType.DEF, StatType.CRIT, StatType.RES);
         weapon.ifPresent(label -> inv.setItem(40, profileWeaponIcon(label)));
         card(inv, 49, CLOCK, "Ảnh chụp chỉ số", "Mở lại để cập nhật", "/ashen profile gui");
-        player.openInventory(inv);
+        return inv;
     }
 
     static org.bukkit.inventory.ItemStack profileWeaponIcon(EquipmentLabel label) {

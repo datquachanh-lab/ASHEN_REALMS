@@ -24,6 +24,7 @@ final class RecoveryPulses {
         final CharacterResources entry;
         final PassiveRecovery clock;
         ResourceSnapshot previous;
+        boolean previousSeal;
         final EnumSet<Event> events = EnumSet.noneOf(Event.class);
         Window(Admission owner, CharacterResources entry, long now, PassiveRecovery.Delays delays) {
             this.owner = owner;
@@ -80,6 +81,10 @@ final class RecoveryPulses {
 
     void pulse(Life life, long generation, long now, boolean staggered, boolean tagged,
                BooleanSupplier admitted, Predicate<ResourceType> reserved) {
+        pulse(life,generation,now,staggered,tagged,admitted,reserved,false);
+    }
+    void pulse(Life life, long generation, long now, boolean staggered, boolean tagged,
+               BooleanSupplier admitted, Predicate<ResourceType> reserved,boolean seal) {
         var entry = resources.recoveryPools(life.id(), generation, life.session().sessionEpoch()).orElse(null);
         if (generation <= 0 || entry == null || !admitted.getAsBoolean()
                 || resources.isCustodyPending(life.id())) {
@@ -100,6 +105,8 @@ final class RecoveryPulses {
         }
         var snapshot = entry.snapshot();
         var previous = w.previous;
+        boolean fullInterval=seal && w.previousSeal;
+        w.previousSeal=seal;
         w.previous = snapshot;
         var gains = w.clock.settle(w.owner, now, snapshot, staggered, w.events);
         // A loss observed since the previous pulse must not benefit from time before it.
@@ -122,6 +129,8 @@ final class RecoveryPulses {
                 case STA -> stamina;
             }) continue;
             if (windows.get(life) != w || !admitted.getAsBoolean()) return;
+            if(fullInterval && type==ResourceType.HP)
+                gain=Math.min(snapshot.getMax(type)-snapshot.getCurrent(type),gain*1.10);
             if (!resources.restorePassive(entry, generation, snapshot, type, gain)) return;
         }
     }

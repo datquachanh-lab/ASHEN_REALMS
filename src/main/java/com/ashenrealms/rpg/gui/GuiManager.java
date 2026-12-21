@@ -64,8 +64,30 @@ public final class GuiManager {
             player.sendMessage("Chỉ số chưa sẵn sàng.");
             return;
         }
-        PlayerJournal.profile(player, data, stats, pool, plugin.getWeapons() == null
-                ? java.util.Optional.empty() : plugin.getWeapons().profileWeapon(player, data));
+        var world=player.getWorld();
+        var place=com.ashenrealms.rpg.world.TowerPortal.place(world==null?null:world.getName());
+        PlayerJournal.profile(player, data, stats, pool, place, plugin.getWeapons() == null
+                ? java.util.Optional.empty() : plugin.getWeapons().profileWeapon(player, data),
+                plugin.getWeapons() == null ? java.util.List.of() : plugin.getWeapons().profileSet(player, data));
+    }
+
+    public void pointProfile(Player player, AshenGuiHolder holder, int slot) {
+        if (!holder.styled() || !ProfileSet.portrait(slot) || plugin.getWeapons() == null) return;
+        var id = player.getUniqueId();
+        long epoch = characterManager.sessions().currentEpoch(id);
+        long generation = characterManager.generation(id);
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline() || !characterManager.sessions().isCurrent(id,epoch)
+                    || characterManager.generation(id) != generation
+                    || player.getOpenInventory().getTopInventory().getHolder(false) != holder
+                    || !player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)) return;
+            characterManager.getCached(id).ifPresent(data -> {
+                var set = plugin.getWeapons().profileSet(player, data);
+                if (set.isEmpty()) return;
+                player.closeInventory();
+                set.forEach(line -> player.sendMessage(MessageUtils.info(line)));
+            });
+        });
     }
 
     private final AshenRPG plugin;
@@ -122,6 +144,31 @@ public final class GuiManager {
 
     private record Choice(AshenGuiHolder holder, IdentitySnapshot token) {}
     private final Map<UUID,Choice> choices = new ConcurrentHashMap<>();
+
+    public void pointHunt(Player p,AshenGuiHolder holder,int slot){
+        var guide=holder.hunt();
+        if(guide==null || !guide.pointsTo(slot))return;
+        plugin.getServer().getScheduler().runTask(plugin,()->{
+            if(!p.isOnline() || p.getOpenInventory().getTopInventory().getHolder(false)!=holder)return;
+            p.closeInventory();
+            if(plugin.getCombat()!=null)plugin.getCombat().hunt(p,guide,slot);
+        });
+    }
+
+    public void pointTower(Player player,AshenGuiHolder holder,int slot){
+        var choice=TowerDirectory.select(holder,slot);
+        if(choice==null)return;
+        plugin.getServer().getScheduler().runTask(plugin,()->{
+            if(!player.isOnline() || player.getOpenInventory().getTopInventory().getHolder(false)!=holder)return;
+            if(choice.warning()!=null){
+                player.closeInventory();
+                player.sendMessage("§e"+choice.warning());
+                return;
+            }
+            player.closeInventory();
+            if(plugin.getCombat()!=null)plugin.getCombat().pointTower(player,choice.target());
+        });
+    }
 
     public void openGenderSelection(Player player) {
         if (!player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_RACE)) return;
@@ -247,7 +294,7 @@ public final class GuiManager {
                     plugin.getIdentity().loaded(player);
                     player.sendMessage(MessageUtils.success(
                             "Bạn đã chọn Chủng tộc " + chosenRace.getDisplayName()
-                                    + " (Tầng " + chosenRace.getHomeFloor() + " - " + chosenRace.getHomeRegion() + ")."));
+                                    + " (" + chosenRace.homelandLabel() + ")."));
                     player.sendMessage(MessageUtils.info(
                             "Gõ /ashen profile để xem nhân vật, hoặc /ashen class sau khi hoàn thành hướng dẫn Tầng 1."));
                 } else {
@@ -317,6 +364,14 @@ public final class GuiManager {
                     player.sendMessage(MessageUtils.success(
                             "Bạn đã gia nhập Class " + chosenClass.getDisplayName()
                                     + " (" + chosenClass.getArchetype() + ")."));
+                    if (plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled()
+                            && player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)) {
+                        String world=player.getWorld().getName();
+                        if (com.ashenrealms.rpg.world.TowerPortal.HUB.equals(world))
+                            player.sendMessage(MessageUtils.info("Gõ /ashen tower để tìm cổng Valthera, sau đó /ashen quest để nhận nhiệm vụ."));
+                        else if (com.ashenrealms.rpg.world.TowerPortal.FLOORS.contains(world))
+                            player.sendMessage(MessageUtils.info("Ra khỏi giao tranh rồi gõ /ashen quest để tìm người giao nhiệm vụ."));
+                    }
                     if (player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH) && plugin.getBlacksmithGui() != null)
                         player.sendMessage(MessageUtils.info("Vũ khí Tầng 1 và nguyên liệu còn thiếu: /ashen blacksmith cost"));
                     player.sendMessage(MessageUtils.info("Gõ /ashen profile để kiểm tra thông tin nhân vật."));

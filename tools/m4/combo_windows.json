@@ -1,0 +1,327 @@
+{
+  "valthera_ashen_wolf/skill_1": {
+    "clipTicks": 21.6,
+    "baseTicks": 19,
+    "observed": {
+      "delay": 20,
+      "tick": 0,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 6
+    },
+    "overlap": 1.6
+  },
+  "valthera_briar_stalker/skill_1": {
+    "clipTicks": 21.6,
+    "baseTicks": 20,
+    "observed": {
+      "delay": 20,
+      "tick": 0,
+      "next": "skill_2",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 7
+    },
+    "overlap": 1.6
+  },
+  "valthera_crimson_executioner/guillotine_verdict": {
+    "clipTicks": 27.2,
+    "baseTicks": 23,
+    "observed": {
+      "delay": 25,
+      "tick": 0,
+      "next": "crimson_tempest",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 10
+    },
+    "overlap": 2.2
+  },
+  "valthera_fallen_guardian/p2_radiant_pillars": {
+    "clipTicks": 32.8,
+    "baseTicks": 29,
+    "observed": {
+      "delay": 29,
+      "tick": 74,
+      "next": "p1_solaris_combo",
+      "distance": 1.0,
+      "fraction": 0.5,
+      "lastStrike": 10
+    },
+    "overlap": 3.8
+  },
+  "valthera_gilded_warhound/gilded_jaw_rend": {
+    "clipTicks": 21.2,
+    "baseTicks": 20,
+    "observed": {
+      "delay": 20,
+      "tick": 0,
+      "next": "tail_halberd_drift",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 6
+    },
+    "overlap": 1.2
+  },
+  "valthera_mercenary_halberdier/attack": {
+    "clipTicks": 19.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 55,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 0
+  },
+  "valthera_moss_sentinel/attack": {
+    "clipTicks": 23.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 55,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 3.6
+  },
+  "valthera_moss_sentinel/skill_1": {
+    "clipTicks": 29.0,
+    "baseTicks": 28,
+    "observed": {
+      "delay": 30,
+      "tick": 0,
+      "next": "skill_2",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 11
+    },
+    "overlap": 0
+  },
+  "valthera_moss_sentinel/skill_2": {
+    "clipTicks": 24.8,
+    "baseTicks": 24,
+    "observed": {
+      "delay": 25,
+      "tick": 30,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 9
+    },
+    "overlap": 0
+  },
+  "valthera_pebble_golem/attack": {
+    "clipTicks": 23.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 25,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 3.6
+  },
+  "valthera_pebble_golem/skill_1": {
+    "clipTicks": 29.0,
+    "baseTicks": 25,
+    "observed": {
+      "delay": 25,
+      "tick": 0,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 10
+    },
+    "overlap": 4.0
+  },
+  "valthera_rotting_hound/skill_1": {
+    "clipTicks": 21.6,
+    "baseTicks": 18,
+    "observed": {
+      "delay": 20,
+      "tick": 0,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 6
+    },
+    "overlap": 1.6
+  },
+  "valthera_rusted_rat/skill_1": {
+    "clipTicks": 21.6,
+    "baseTicks": 16,
+    "observed": {
+      "delay": 20,
+      "tick": 0,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 1.6
+  },
+  "valthera_starving_brigand/skill_1": {
+    "clipTicks": 23.0,
+    "baseTicks": 21,
+    "observed": {
+      "delay": 25,
+      "tick": 0,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 8
+    },
+    "overlap": 0
+  },
+  "valthera_wardstone_colossus/cathedral_bell_quake": {
+    "clipTicks": 31.6,
+    "baseTicks": 29,
+    "observed": {
+      "delay": 30,
+      "tick": 25,
+      "next": "furnace_brazier_crash",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 15
+    },
+    "overlap": 1.6
+  },
+  "valthera_wardstone_colossus/furnace_brazier_crash": {
+    "clipTicks": 38.0,
+    "baseTicks": 31,
+    "observed": {
+      "delay": 35,
+      "tick": 55,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 12
+    },
+    "overlap": 3.0
+  },
+  "valthera_wardstone_colossus/obelisk_ruin_sweep": {
+    "clipTicks": 26.0,
+    "baseTicks": 24,
+    "observed": {
+      "delay": 25,
+      "tick": 0,
+      "next": "cathedral_bell_quake",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 10
+    },
+    "overlap": 1.0
+  },
+  "sylvaris_elder_treant/attack": {
+    "clipTicks": 23.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 70,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 3.6
+  },
+  "sylvaris_grove_sentinel/attack": {
+    "clipTicks": 19.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 70,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 0
+  },
+  "sylvaris_mycelium_brute/attack": {
+    "clipTicks": 23.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 70,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 3.6
+  },
+  "sylvaris_snaptrap_flora/attack": {
+    "clipTicks": 23.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 30,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 3.6
+  },
+  "khazdrumm_magma_elemental/attack": {
+    "clipTicks": 23.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 30,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 3.6
+  },
+  "khazdrumm_runesmith_guard/attack": {
+    "clipTicks": 19.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 30,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 0
+  },
+  "khazdrumm_slag_slime/attack": {
+    "clipTicks": 23.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 30,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 3.6
+  },
+  "khazdrumm_steam_juggernaut/attack": {
+    "clipTicks": 23.6,
+    "baseTicks": 17,
+    "observed": {
+      "delay": 20,
+      "tick": 30,
+      "next": "attack",
+      "distance": 1.0,
+      "fraction": 1.0,
+      "lastStrike": 5
+    },
+    "overlap": 3.6
+  }
+}

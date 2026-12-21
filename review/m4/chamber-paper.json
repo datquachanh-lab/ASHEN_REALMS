@@ -1,0 +1,212 @@
+{
+  "scope": "Paper physical host spawn and synthetic service settlements. No combat or client.",
+  "inputs": 574,
+  "focused": 633,
+  "regression": 1732,
+  "prior_receipts": 2296,
+  "added": 72,
+  "awards": [
+    {
+      "stage": 1,
+      "boss": "valthera_fallen_guardian",
+      "encounter": "51e53318-b404-4a23-a0a0-8e8e2ddf811a",
+      "world": "e0b67eb8-fc3c-4aa7-94eb-e26a8e3cd880",
+      "site": {
+        "world": "floor_01_valthera",
+        "guardian": "valthera_fallen_guardian",
+        "marker": [
+          480,
+          73,
+          472
+        ],
+        "spawn": [
+          474,
+          74,
+          479
+        ],
+        "diameter": 5,
+        "height": 6,
+        "issues": [],
+        "status": "OK"
+      },
+      "hp": 23940
+    },
+    {
+      "stage": 2,
+      "boss": "sylvaris_ancient_forest_warden",
+      "encounter": "50cc53d2-7969-41cf-98cb-ffd5d8108e99",
+      "world": "ab9d9485-6c92-4770-83c0-3608ee2f2453",
+      "site": {
+        "world": "floor_02_sylvaris",
+        "guardian": "sylvaris_ancient_forest_warden",
+        "marker": [
+          0,
+          71,
+          842
+        ],
+        "spawn": [
+          0,
+          72,
+          850
+        ],
+        "diameter": 9,
+        "height": 9,
+        "issues": [],
+        "status": "OK"
+      },
+      "hp": 37791
+    },
+    {
+      "stage": 3,
+      "boss": "khazdrumm_iron_colossus",
+      "encounter": "8f78aac1-255b-4814-9984-053f60b7e64f",
+      "world": "396f6e3a-b1fc-48f0-8da9-e0f01a5b1913",
+      "site": {
+        "world": "floor_03_khaz_drumm",
+        "guardian": "khazdrumm_iron_colossus",
+        "marker": [
+          0,
+          61,
+          852
+        ],
+        "spawn": [
+          0,
+          62,
+          860
+        ],
+        "diameter": 9,
+        "height": 11,
+        "issues": [],
+        "status": "OK"
+      },
+      "hp": 59679
+    },
+    {
+      "stage": 4,
+      "boss": "drakgor_primal_behemoth",
+      "encounter": "862f47a7-cbd1-426c-884e-daf98bf78e21",
+      "world": "3a94ce3f-9f04-43ae-ab78-5bfe0dad6615",
+      "site": {
+        "world": "floor_04_drakgor",
+        "guardian": "drakgor_primal_behemoth",
+        "marker": [
+          0,
+          65,
+          842
+        ],
+        "spawn": [
+          0,
+          66,
+          860
+        ],
+        "diameter": 23,
+        "height": 11,
+        "issues": [],
+        "status": "OK"
+      },
+      "hp": 94392
+    },
+    {
+      "stage": 5,
+      "boss": "noctharis_veiled_prophet",
+      "encounter": "eeef3407-01af-4328-b3f3-355a07fe25c1",
+      "world": "a61b21fa-4f61-4d8e-9cdb-fa9b25e1eb57",
+      "site": {
+        "world": "floor_05_noctharis",
+        "guardian": "noctharis_veiled_prophet",
+        "marker": [
+          0,
+          69,
+          846
+        ],
+        "spawn": [
+          0,
+          70,
+          860
+        ],
+        "diameter": 15,
+        "height": 13,
+        "issues": [],
+        "status": "OK"
+      },
+      "hp": 149112
+    },
+    {
+      "stage": 6,
+      "boss": "draconis_crimson_dragon_lord",
+      "encounter": "3ad1f314-f2d0-4717-acdf-01d6ab4888c9",
+      "world": "a0cef6b1-aadf-447c-9a40-0202d87e4b73",
+      "site": {
+        "world": "floor_06_draconis",
+        "guardian": "draconis_crimson_dragon_lord",
+        "marker": [
+          0,
+          81,
+          846
+        ],
+        "spawn": [
+          0,
+          82,
+          880
+        ],
+        "diameter": 55,
+        "height": 20,
+        "issues": [],
+        "status": "OK"
+      },
+      "hp": 235809
+    },
+    {
+      "stage": 7,
+      "boss": "aetherion_celestial_sentinel",
+      "encounter": "54184ec9-83fa-4d79-a510-fc9ce78b22dd",
+      "world": "15305b62-6cb8-4499-a14e-2828989f8592",
+      "site": {
+        "world": "floor_07_aetherion",
+        "guardian": "aetherion_celestial_sentinel",
+        "marker": [
+          0,
+          109,
+          865
+        ],
+        "spawn": [
+          0,
+          110,
+          900
+        ],
+        "diameter": 57,
+        "height": 26,
+        "issues": [],
+        "status": "OK"
+      },
+      "hp": 372438
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[15:35:48 ERROR]: Failed to request yggdrasil public key",
+    "[15:35:56 INFO]: [ChamberProbe] chamber-site=1 world=e0b67eb8-fc3c-4aa7-94eb-e26a8e3cd880 mob=valthera_fallen_guardian encounter=51e53318-b404-4a23-a0a0-8e8e2ddf811a hp=23940 radius=2 height=6 block=480,73,472 spawn=474,74,479",
+    "[15:35:56 INFO]: [ChamberProbe] chamber-site=2 world=ab9d9485-6c92-4770-83c0-3608ee2f2453 mob=sylvaris_ancient_forest_warden encounter=50cc53d2-7969-41cf-98cb-ffd5d8108e99 hp=37791 radius=4 height=9 block=0,71,842 spawn=0,72,850",
+    "[15:35:57 INFO]: [ChamberProbe] chamber-site=3 world=396f6e3a-b1fc-48f0-8da9-e0f01a5b1913 mob=khazdrumm_iron_colossus encounter=8f78aac1-255b-4814-9984-053f60b7e64f hp=59679 radius=4 height=11 block=0,61,852 spawn=0,62,860",
+    "[15:35:57 INFO]: [ChamberProbe] chamber-site=4 world=3a94ce3f-9f04-43ae-ab78-5bfe0dad6615 mob=drakgor_primal_behemoth encounter=862f47a7-cbd1-426c-884e-daf98bf78e21 hp=94392 radius=11 height=11 block=0,65,842 spawn=0,66,860",
+    "[15:35:57 INFO]: [ChamberProbe] chamber-site=5 world=a61b21fa-4f61-4d8e-9cdb-fa9b25e1eb57 mob=noctharis_veiled_prophet encounter=eeef3407-01af-4328-b3f3-355a07fe25c1 hp=149112 radius=7 height=13 block=0,69,846 spawn=0,70,860",
+    "[15:35:57 INFO]: [ChamberProbe] chamber-site=6 world=a0cef6b1-aadf-447c-9a40-0202d87e4b73 mob=draconis_crimson_dragon_lord encounter=3ad1f314-f2d0-4717-acdf-01d6ab4888c9 hp=235809 radius=27 height=20 block=0,81,846 spawn=0,82,880",
+    "[15:35:58 INFO]: [ChamberProbe] chamber-site=7 world=15305b62-6cb8-4499-a14e-2828989f8592 mob=aetherion_celestial_sentinel encounter=54184ec9-83fa-4d79-a510-fc9ce78b22dd hp=372438 radius=28 height=26 block=0,109,865 spawn=0,110,900",
+    "[15:35:58 INFO]: [ChamberProbe] chamber-verified warm=false participants=5 stages=7",
+    "[15:35:58 INFO]: [ChamberProbe] chamber-finished",
+    "\u001b[31;1m[15:36:05 ERROR]: Failed to request yggdrasil public key",
+    "[15:36:13 INFO]: [ChamberProbe] chamber-verified warm=true participants=5 stages=7",
+    "[15:36:13 INFO]: [ChamberProbe] chamber-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_endless/chamber3/server/plugins/AshenRPG/ashen_realms.db": "662615924a5150febe4452b93ce5e9b01a27316fb6954cd9ff71ab15f464e069",
+    ".runtime_sandbox/m4_endless/target/AshenRPG.jar": "ff77c6f4803b2592de7200c260330f2d70e8fa5bd2e90681425c3767cb68fb97",
+    ".runtime_sandbox/m4_endless/chamber3/paper.log": "ea2a133667032e1c18c2d3bc34750c6e33fb9052e977f18f2cec4e59efdd0a6c",
+    ".runtime_sandbox/m4_endless/chamber3/restart.log": "b7736a1b94ffe24d5acf9cfddc5aa3510e9761f458a0fea3bc25b4dd29d20ee8",
+    ".runtime_sandbox/m4_endless/chamber3/server/plugins/AshenRPG/config.yml": "5f38b6e6a07e6c4633d983d6651d6c88509cc3c6d30fb519b87d26639dcb73cf",
+    ".runtime_sandbox/m4_endless/chamber3/server/plugins/ChamberProbe.jar": "055758b5125ad08896bfa55932b8837d747c406afa09a2eef6ccd08bf151fd6a",
+    "review/m4/probe/ChamberProbe.java": "84b5e8ed82caf7e9fd2433f53c7a916c6fbd3ce49123676c882ac6d197a13bbd",
+    ".runtime_sandbox/m4_endless/focused.log": "790223010f5508ff676db54f6381506da68513754e1e8039c3e570071236d353",
+    ".runtime_sandbox/m4_endless/regression.log": "eacb0f60b7d859fff746ef53ec54f68dd09dc60fa543c132ec3d2297890c3152"
+  }
+}

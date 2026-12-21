@@ -1,0 +1,106 @@
+"""Independently replay balances in ledger insertion order, snapshot by snapshot."""
+import json,hashlib,sqlite3,sys,re,yaml,math
+from collections import Counter
+from pathlib import Path
+from contextlib import closing
+if not __debug__:raise RuntimeError('assertions required')
+assert len(sys.argv)==2 and sys.argv[1].isalnum()
+base=Path('.runtime_sandbox/m4_forgeproof')
+out=base/('climb-'+sys.argv[1])
+cfg=base/'src/main/resources/config'
+files=[base/'target/AshenRPG.jar',cfg/'recipes.yml',cfg/'enhancement.yml',out/'climb.log',out/'ClimbFixture.java',Path('tools/m4/climb.py'),Path(__file__).relative_to(Path.cwd())]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(files[0])=='067c1ae4b924e8f20adf77c7ca40a8f56077275e28a740db2eebcb575c6061f8'
+assert sha(out/'ClimbFixture.java')==sha(Path('review/m4/probe/ClimbFixture.java'))
+recipe=next(r for r in yaml.safe_load(files[1].read_bytes())['recipes'] if r['template-id']=='wpn_vanguard_greatsword')
+rules={r['from']:r for r in yaml.safe_load(files[2].read_bytes())['tier-upgrades']}
+log=files[3].read_text(encoding='utf8',errors='replace')
+[(owner,sword)]=re.findall(r'climb-complete ([a-f0-9-]+) ([a-f0-9-]+)',log)
+summary=[list(map(int,s.split())) for s in re.findall('climb-floor ([0-9 ]+)',log)]
+steps=[list(map(int,s.split())) for s in re.findall('climb-step ([0-9 ]+)',log)]
+assert len(steps)==35 and len(summary)==7
+progress=[]
+history=[]
+for f in range(1,8):
+    path=out/'run'/f'floor-{f}.db'
+    assert not list(path.parent.glob(path.name+'-*'))
+    files.append(path)
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro&immutable=1',uri=True)) as c:
+        assert c.execute('pragma integrity_check').fetchone()==('ok',)
+        assert c.execute('select count(*) from schema_migrations').fetchone()==(4,)
+        assert c.execute('select * from character_generations').fetchall()==[(owner,1)]
+        assert all(r[0]==owner and r[1]==1 and r[3]==0 for r in c.execute('select * from pity_state'))
+        c.row_factory=sqlite3.Row
+        [player]=c.execute('select * from players')
+        [item]=c.execute('select * from item_instances')
+        [travel]=c.execute('select * from player_floors')
+        for r in c.execute('select * from material_balances'):
+            assert (r['owner_uuid'],r['owner_generation_id'])==(owner,1)
+        wallet=Counter(dict(c.execute('select material_id,quantity from material_balances')))
+        rows=[dict(r) for r in c.execute('select * from item_tx_ledger order by rowid')]
+    assert history==rows[:len(history)]
+    history=rows
+    assert player['uuid']==travel['uuid']==item['owner_uuid']==owner and item['owner_generation_id']==1
+    assert item['instance_id']==sword and item['template_id']==recipe['template-id']
+    assert item['durability']==item['max_durability']==140
+    assert json.loads(travel['unlocked_floors'])==list(range(1,min(f+1,7)+1))
+    assert json.loads(travel['obtained_seals'])==[f'floor_{k:02}_seal' for k in range(1,f+1)]
+    earned=spent=tier=revision=pity=xp=0
+    level=1
+    bag=Counter()
+    kills={}
+    quests=[]
+    tx=set()
+    for row in rows:
+        assert row['owner_uuid']==owner and row['owner_generation_id']==1 and row['state']=='DELIVERED' and row['delivery_attempt'] is None
+        assert row['tx_id'] not in tx
+        tx.add(row['tx_id'])
+        assert hashlib.sha256(row['payload_json'].encode()).hexdigest()==row['payload_hash']
+        p=json.loads(row['payload_json'])
+        key=row['request_key']
+        if row['action']=='VALTHERA_MATERIALS_V1':
+            k=p['kill']
+            assert k['encounter'] not in kills and k['owner']==owner and k['generation']==1 and k['playerLevel']==level
+            assert key=='VALTHERA_MATERIALS_V1/'+k['encounter']+'/'+owner+'/1'
+            kills[k['encounter']]=k
+            earned+=p['gold']; bag.update(p['materials']); xp+=p['xp']
+            while level<50 and xp>=(cost:=math.floor(100*level**1.65+.5)):
+                xp-=cost;level+=1
+            if level==50:assert xp==0
+        elif row['action']=='VALTHERA_QUEST_V1':
+            if 'quest' in p:
+                n,s=divmod(len(quests),5);n+=1;s+=1
+                assert p['quest']==f'q_world_{n:02}_{s:02}'
+                if s==3:assert tier>=min(n+1,7)
+                earned+=p['gold'];bag.update(p['stones'])
+                assert steps[len(quests)]==[n,s,len(kills)-sum(r[1] for r in summary[:n-1]),level,earned-spent]
+                quests.append(p['quest'])
+            else:
+                k=p.get('kill',p)
+                assert kills[k['encounter']]==k
+        elif row['action']=='CRAFT_T1':
+            assert not tier and p['instanceId']==sword and p['recipeId']==key==recipe['id'] and p['tier']=='T1'
+            spent+=recipe['gold-cost'];tier=1
+            for m in ('material-a','material-b'):bag[recipe[m]['id']]-=recipe[m]['amount']
+        else:
+            assert row['action']=='TIER_UPGRADE' and p['instanceId']==sword and key==sword+'/'+str(revision)
+            assert p['tierBefore']=='T'+str(tier)
+            r=rules[p['tierBefore']]
+            spent+=r['gold-cost'];bag['stone_'+r['stone-tier'].lower()]-=r['stone-cost']
+            assert p['pityTriggered']==(pity>=r['pity-threshold']) and (not p['pityTriggered'] or p['succeeded'])
+            pity=0 if p['succeeded'] else pity+1
+            tier+=int(p['succeeded']);revision+=1
+            assert p['revision']==revision and p['pityCount']==pity and p['tierAfter']=='T'+str(tier)
+        assert earned>=spent and all(v>=0 for v in bag.values())
+    assert len(quests)==5*f and len(kills)==sum(r[1] for r in summary[:f])
+    assert wallet==bag and player['gold']==earned-spent
+    assert (player['level'],player['xp'])==(level,xp)
+    assert tier==item['tier']==min(f+1,7) and revision==item['revision']
+    attempts=revision-(progress[-1]['revision'] if progress else 0)
+    assert summary[f-1]==[f,summary[f-1][1],level,earned-spent,attempts,revision]
+    progress.append(dict(floor=f,encounters=summary[f-1][1],level=level,xp=xp,earnedTotal=earned,spentTotal=spent,
+        balance=earned-spent,wallet=wallet,attempts=attempts,tier=tier,revision=revision,steps=steps[(f-1)*5:f*5]))
+assert level==50 and len(quests)==35 and tier==7
+print(json.dumps(dict(scope='One offline synthetic Human Vanguard. Class and tutorial preselected. Simulated kills and inventory acknowledgement. No live player.',
+    owner=owner,generation=1,instance=sword,kills=len(kills),quests=len(quests),transactions=len(rows),upgradeMisses=revision-6,
+    floors=progress,hashes={str(p.as_posix()):sha(p) for p in files}),indent=2))

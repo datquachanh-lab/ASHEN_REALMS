@@ -1,0 +1,762 @@
+{
+  "scope": "Paper real game time, temporary flat pads, synthetic viewers, explicit spawnLairs and retire, no kills or clients",
+  "columns": [
+    "elapsedGameTicks",
+    "ticksBeforeAttempt",
+    "newHostUUID"
+  ],
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "sites": {
+        "valthera_armored_warbear": {
+          "start": 718,
+          "remaining": 0,
+          "uuid": "1d85e9c2-169a-43db-b85d-afe29c4956dd",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "66991b10-2246-4173-96b7-cc6929abaacd"
+            ]
+          ]
+        },
+        "valthera_crimson_executioner": {
+          "start": 721,
+          "remaining": 0,
+          "uuid": "ea303eb8-27ee-419f-9d40-ce2ad5dba2d3",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "c256dc76-9ad2-45a3-9162-7b2a71b8e84e"
+            ]
+          ]
+        },
+        "valthera_gilded_warhound": {
+          "start": 724,
+          "remaining": 0,
+          "uuid": "dbc4a504-fb14-499f-b9b6-bd8ce6f56489",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "61c37996-738f-4d7e-9380-3edd4119439b"
+            ]
+          ]
+        },
+        "valthera_wardstone_colossus": {
+          "start": 727,
+          "remaining": 0,
+          "uuid": "0bbef530-c806-48fa-91d3-ea56aff7f77f",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "114eee5f-e8d0-4ef5-b5cf-476dc0bd0061"
+            ]
+          ]
+        },
+        "sylvaris_ancient_shellback": {
+          "start": 419,
+          "remaining": 0,
+          "uuid": "dd0370d0-9c80-44f4-90b3-77b9aacd745b",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "8fa23cda-b86d-482e-b8af-d0b82cfe69f2"
+            ]
+          ]
+        },
+        "sylvaris_archdruid_queen": {
+          "start": 422,
+          "remaining": 0,
+          "uuid": "8574eb59-2737-4bd6-85af-05f60e65c58e",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "dcc669f0-67ed-4634-88eb-4484d3b32381"
+            ]
+          ]
+        },
+        "sylvaris_heartwood_hydra": {
+          "start": 425,
+          "remaining": 0,
+          "uuid": "db73be82-0dce-46b3-98d6-cc4563a29107",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "0721be1d-be9c-4e8f-a065-04ffd7b744fd"
+            ]
+          ]
+        },
+        "sylvaris_verdant_stag_lord": {
+          "start": 428,
+          "remaining": 0,
+          "uuid": "b0ac7003-caf8-497d-a27d-bcc68b31a72a",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "ad2df1f7-651e-4dcd-9f73-2b33daa0a9a7"
+            ]
+          ]
+        },
+        "khazdrumm_clockwork_sovereign": {
+          "start": 431,
+          "remaining": 0,
+          "uuid": "648b44c2-d273-4422-b5c0-27fa093ba25d",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "01ad9af7-e934-429f-bdcd-f1cb147a59a6"
+            ]
+          ]
+        },
+        "khazdrumm_crystal_wyrm": {
+          "start": 434,
+          "remaining": 0,
+          "uuid": "a1cf364c-efb3-4ba4-8b64-9e72c387de31",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "f6145796-f1c9-4ce5-903d-25037e581728"
+            ]
+          ]
+        },
+        "khazdrumm_forge_scorpion": {
+          "start": 437,
+          "remaining": 0,
+          "uuid": "49e1f8f5-7193-418a-9b51-5b39aadf1210",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "69eb9e8e-6a16-47e1-b90e-240839b42b27"
+            ]
+          ]
+        },
+        "khazdrumm_furnace_behemoth": {
+          "start": 440,
+          "remaining": 0,
+          "uuid": "a8b6975c-b6d0-4caa-8306-64384802be57",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "8be82456-38ee-4099-81f6-c304f5c44e09"
+            ]
+          ]
+        },
+        "drakgor_bone_leviathan": {
+          "start": 443,
+          "remaining": 0,
+          "uuid": "5fc5704a-ec47-4baf-b215-e617014ee457",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "48c320b5-7baf-415f-8547-1d25bc77d7df"
+            ]
+          ]
+        },
+        "drakgor_dread_scorpion": {
+          "start": 446,
+          "remaining": 0,
+          "uuid": "6dbc3575-03f3-4e15-9850-7f96909f6050",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "63e71f55-eef1-490b-a32d-05f34c3d005c"
+            ]
+          ]
+        },
+        "drakgor_sabretooth_alpha": {
+          "start": 449,
+          "remaining": 0,
+          "uuid": "163e6b4d-4541-480f-a38b-a80eaeadf91f",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "64b5315f-5cd1-449f-9d13-1f0dcdc7522b"
+            ]
+          ]
+        },
+        "drakgor_warlord_chieftain": {
+          "start": 452,
+          "remaining": 0,
+          "uuid": "070cb7aa-cc16-4b9d-bc5f-1d762131630a",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "698188cf-60cf-4db0-b1d0-82b18580b220"
+            ]
+          ]
+        },
+        "noctharis_belfry_leviathan": {
+          "start": 455,
+          "remaining": 0,
+          "uuid": "4f6c1b88-ee9a-4308-bf90-cf4f652426e6",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "34e828a8-d9b8-4e42-b8b9-d09b9bfe96c4"
+            ]
+          ]
+        },
+        "noctharis_cathedral_reaper": {
+          "start": 458,
+          "remaining": 0,
+          "uuid": "20db969a-4a37-469a-a986-5e422200e870",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "45bbac5f-da13-40bc-ab55-c7d6498d7d7c"
+            ]
+          ]
+        },
+        "noctharis_dullahan_rider": {
+          "start": 461,
+          "remaining": 0,
+          "uuid": "9139f8d1-94c3-4abe-aa78-84e8c4f76e7f",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "a0f74a24-1710-4bd6-bcc2-ab286ec78acc"
+            ]
+          ]
+        },
+        "noctharis_iron_ophanim": {
+          "start": 464,
+          "remaining": 0,
+          "uuid": "030401c3-4039-4999-a129-cc6962ebbe1d",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "bbaa35bf-8ffd-43cd-a56b-3e69c7c51007"
+            ]
+          ]
+        },
+        "draconis_glacius_leviathan": {
+          "start": 467,
+          "remaining": 0,
+          "uuid": "846da74d-522d-4df8-8ec0-e19bba74a659",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "8ff5f036-8f2b-4761-ba45-4a4ad9d4abd6"
+            ]
+          ]
+        },
+        "draconis_ignis_hydra": {
+          "start": 470,
+          "remaining": 0,
+          "uuid": "b546f4ad-2337-47a5-a708-250852165ad3",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "777942f9-7ceb-434b-8045-bb94f08b0cf8"
+            ]
+          ]
+        },
+        "draconis_obsidian_juggernaut": {
+          "start": 473,
+          "remaining": 0,
+          "uuid": "2c12581d-8c8c-412f-9882-4bb1cd942cda",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "a7fbc0a2-e293-4312-816f-4380d9369aa5"
+            ]
+          ]
+        },
+        "draconis_tempest_sovereign": {
+          "start": 476,
+          "remaining": 0,
+          "uuid": "9494241d-1af5-4e91-adf1-5d6a354af24b",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "b9ee1cd0-a207-449b-a4d1-4c3dd70b7e5a"
+            ]
+          ]
+        },
+        "aetherion_astral_sphinx": {
+          "start": 479,
+          "remaining": 0,
+          "uuid": "d0bcd832-90a4-4fa7-9fec-a34dcb47d5db",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "4713eea7-bb8d-40b0-b5eb-266ed58782b8"
+            ]
+          ]
+        },
+        "aetherion_cosmic_orrery": {
+          "start": 482,
+          "remaining": 0,
+          "uuid": "1331b825-8333-40d4-b7a3-0840a841f0dd",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "56ab2a7f-94d1-4a5b-a24a-9c50d934e1aa"
+            ]
+          ]
+        },
+        "aetherion_fallen_archangel": {
+          "start": 485,
+          "remaining": 0,
+          "uuid": "bd4b870d-7279-4ee6-92bf-763d0ddf1f75",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "e458a8e4-b204-4213-a190-bf503ff4dc2a"
+            ]
+          ]
+        },
+        "aetherion_solaris_phoenix": {
+          "start": 488,
+          "remaining": 0,
+          "uuid": "ee0c489d-f9c2-4357-96f5-38282afac381",
+          "samples": [
+            [
+              11999,
+              1,
+              "null"
+            ],
+            [
+              12000,
+              0,
+              "null"
+            ],
+            [
+              12001,
+              0,
+              "133878b8-b131-4928-93ce-64ec6457b8c5"
+            ]
+          ]
+        }
+      },
+      "errors": [
+        "\u001b[31;1m[22:21:29 ERROR]: Failed to request yggdrasil public key",
+        "\u001b[31;1m[22:26:29 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "sites": {
+        "valthera_armored_warbear": {
+          "start": 12867,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "valthera_crimson_executioner": {
+          "start": 12870,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "valthera_gilded_warhound": {
+          "start": 12873,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "valthera_wardstone_colossus": {
+          "start": 12876,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "sylvaris_ancient_shellback": {
+          "start": 12568,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "sylvaris_archdruid_queen": {
+          "start": 12571,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "sylvaris_heartwood_hydra": {
+          "start": 12574,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "sylvaris_verdant_stag_lord": {
+          "start": 12577,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "khazdrumm_clockwork_sovereign": {
+          "start": 12580,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "khazdrumm_crystal_wyrm": {
+          "start": 12583,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "khazdrumm_forge_scorpion": {
+          "start": 12586,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "khazdrumm_furnace_behemoth": {
+          "start": 12589,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "drakgor_bone_leviathan": {
+          "start": 12592,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "drakgor_dread_scorpion": {
+          "start": 12595,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "drakgor_sabretooth_alpha": {
+          "start": 12598,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "drakgor_warlord_chieftain": {
+          "start": 12601,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "noctharis_belfry_leviathan": {
+          "start": 12604,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "noctharis_cathedral_reaper": {
+          "start": 12607,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "noctharis_dullahan_rider": {
+          "start": 12610,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "noctharis_iron_ophanim": {
+          "start": 12613,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "draconis_glacius_leviathan": {
+          "start": 12616,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "draconis_ignis_hydra": {
+          "start": 12619,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "draconis_obsidian_juggernaut": {
+          "start": 12622,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "draconis_tempest_sovereign": {
+          "start": 12625,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "aetherion_astral_sphinx": {
+          "start": 12628,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "aetherion_cosmic_orrery": {
+          "start": 12631,
+          "remaining": 11852,
+          "uuid": null
+        },
+        "aetherion_fallen_archangel": {
+          "start": 12634,
+          "remaining": 11851,
+          "uuid": null
+        },
+        "aetherion_solaris_phoenix": {
+          "start": 12637,
+          "remaining": 11852,
+          "uuid": null
+        }
+      },
+      "errors": [
+        "\u001b[31;1m[22:31:57 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_arena_final/target/AshenRPG.jar": "db511885412068ad843de8f863256da4f4fefad8d0c2e16f5127802b2d5e09fd",
+    ".runtime_sandbox/m4_arena_final/focused.log": "3e26160daef741ef98a46b4c8f650202bcf677fcb9c88b359dd75acdaec860f6",
+    ".runtime_sandbox/m4_arena_final/regression.log": "6e8968ac687e5d8899380c2aa55fef4a35f6ab51b01d1661ef93a12b4b57f714",
+    "review/m4/probe/ExpiryProbe.java": "d2b6e2cd47c0fb0794415632c3604d2d5df2c1a83df217d3d74a5dc7d42cd974",
+    ".runtime_sandbox/m4_arena_final/expiry/server/plugins/ExpiryProbe.jar": "509430e5ce11eb2222ff39b4eb4bd2c113b33527351cca2bbcd7a7f45620ce24",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_arena_final/expiry/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_arena_final/expiry/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_arena_final/expiry/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "c5e8421900b72a2b56cb0b2fdb08afc83c1753bf50c83ad879c198d71f77c0d1",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryQuestTest.java": "c26e73ab9e3b11ee65eaa0712efd742d23f7efd644362db4a8c4782a55eb7c52",
+    "src/main/resources/config/terrain_v4.json": "ee06a54b6a5c3a385288c8710961a55e63f46509f57bf93cdbad6dcc748f86a3",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "2702b8309da6aedf6deae5a68d0a13b1e128983c4a72f77bb6d0b7dbfdc24ed5",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "6480c81ff4f29bd536ba9229a9eb60ad234c548ff829da9e5baae22efb18c6c4",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraLairs.java": "c136d27564753dcc19b02750047a2711d9b67bd3f7ba057a5b14ac3ee0d4b97d",
+    "src/main/resources/config/farm_roads_v4.json": "8d074be151ce1afda0fa4dc98e84b332d964370b62b594ab2be324e0b1e9c7fb",
+    "review/m4/arena-roads.json": "b2ec47511e8cad301a429b4afd93875e05b9ef2496447e51b140f88f848b66f8",
+    "src/main/java/com/ashenrealms/rpg/gui/FarmRoad.java": "f96605be35accd4c4340fc421b3906c9e59227706c44db51af43f03302284dc2",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryArenaTrailTest.java": "6e7f61ac202a2cd408c0a66a391238e752dd262649ead0edd61df5cc08a21129",
+    "src/main/resources/config/arena_roads_v4.json": "9808912aa739c3b6b0d9dc4b0735e426775b88ca626074f2ba5fd51855d5d793",
+    ".runtime_sandbox/m4_arena_final/package.log": "98f5bf671ab7984380f66418f326fe40a4a6543653a029ef12f530d6e2c7b007",
+    ".runtime_sandbox/m4_arena_final/expiry/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "tools/m4/run_surge.py": "f89f65e54bcc9ecc0ee5c50bfd370f72650c18ac9c5d62f6008c8ea154127c0b",
+    "src/main/java/com/ashenrealms/rpg/gui/GuardianRoad.java": "cf201d79badabfc14825df4ae1fec91cf95965a70c9eabeecda0f395465da974",
+    ".runtime_sandbox/m4_arena_final/expiry/paper.log": "46e52aa559687213e8af8723d2e10851f5ab93a3fb266a051efa83be266ecafc",
+    ".runtime_sandbox/m4_arena_final/expiry/restart.log": "f1b94927704b1df3bf7fef4129c5076986880ff4d5e749c0d74d0e5307a60c9e"
+  }
+}

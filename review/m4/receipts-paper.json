@@ -1,0 +1,60 @@
+{
+  "scope": "Paper V4 pre-existing synthetic receipts, journal.inspect and questLines, zero logins",
+  "focused": 483,
+  "regression": 1810,
+  "suites": 234,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": ".runtime_sandbox/m4_receipts/receipts/paper.log",
+      "matched": 49,
+      "errors": [
+        "\u001b[31;1m[20:27:09 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": ".runtime_sandbox/m4_receipts/receipts/restart.log",
+      "matched": 49,
+      "errors": [
+        "\u001b[31;1m[20:27:27 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_receipts/target/AshenRPG.jar": "62ef0bbe9b643dd812894ae9b25416026eece787330bbadac839fbdc8005d5b5",
+    ".runtime_sandbox/m4_receipts/focused.log": "3f6aa6febac1b6a0439b4c3de43aa818328a7890d86c2cbb583c180801ceff71",
+    ".runtime_sandbox/m4_receipts/regression.log": "5c55b374b171b6021ceae07bd461c238c1a2c52e51ce865356cc83983350043c",
+    "review/m4/probe/ReceiptsProbe.java": "7e660ab737cf4b7bbc93ab3fffe0f559d423f76f396d440e1ec07771f4626a88",
+    ".runtime_sandbox/m4_receipts/receipts/server/plugins/ReceiptsProbe.jar": "55b83258c247285561f3b6246898e1d30026c7200340e7bac49851ad44400050",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_receipts/receipts/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_receipts/receipts/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_receipts/receipts/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    ".runtime_sandbox/m4_receipts/receipts/paper.log": "a26e768ec7e97a1955160cd76109a953a4a3554bf937809550bec63b6dd178ef",
+    ".runtime_sandbox/m4_receipts/receipts/restart.log": "f928f67bf78e08c8c34c6b54bcecc71c48c8ed5907d1eed6a07c8f209fa298e0",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraJournal.java": "734356ad9eb538122713764d3793dc548520305298c1d94320e92548f3d32a1c",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraLoot.java": "c49a5e7c0d51f5eb823bd03b8fe84f34d24aaa5c9eae7f7baa016246bfa242a5",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "2d01bbd21ecae46ab870773b82dbcb191865e976bfa92556282febd15e9b3dab",
+    "src/main/java/com/ashenrealms/rpg/listeners/ValtheraGivers.java": "f7f640af0e06d1314701a1384a981906c65e9c3c18f6767468f279eb7cb5fcf7"
+  }
+}

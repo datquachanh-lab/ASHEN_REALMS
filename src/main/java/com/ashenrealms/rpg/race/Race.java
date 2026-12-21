@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * The 7 playable races of Elarion, strictly matching MASTER_BLUEPRINT.md (Phần II.6 & Phần I.5).
+ * Stable race IDs and selection order. Home floors follow the M4 Heritage routes.
  */
 public enum Race {
 
@@ -15,7 +15,6 @@ public enum Race {
             "human",
             "Human",
             1,
-            "Valthera",
             "+3% chỉ số phụ",
             "Human Resolve",
             "Tăng 8% DMG trong 5 giây",
@@ -25,7 +24,6 @@ public enum Race {
             "high_elf",
             "High Elf",
             2,
-            "Sylvaris",
             "+5% Max MP, -2% Max HP",
             "Elven Focus",
             "Giảm 15% hồi chiêu kỹ năng kế tiếp",
@@ -35,7 +33,6 @@ public enum Race {
             "dwarf",
             "Dwarf",
             3,
-            "Khaz Drumm",
             "+5% DEF, giảm nhẹ tốc chạy",
             "Mountain Stance",
             "Giảm 20% sát thương nhận vào trong 4 giây",
@@ -44,8 +41,7 @@ public enum Race {
     DRAKARI(
             "drakari",
             "Drakari",
-            4,
-            "Drak'Thar",
+            6,
             "+4% DMG Lửa, -3% Kháng băng",
             "Dragon Roar",
             "Gây sát thương diện rộng và làm chậm",
@@ -54,8 +50,7 @@ public enum Race {
     BEASTFOLK(
             "beastfolk",
             "Beastfolk",
-            5,
-            "Fenrir",
+            4,
             "+4% Tốc chạy, -2% DEF",
             "Predator Instinct",
             "Tăng 12% CRIT trong 6 giây",
@@ -64,8 +59,7 @@ public enum Race {
     UMBRAKIN(
             "umbrakin",
             "Umbrakin",
-            6,
-            "Noctharis",
+            5,
             "+4% Né tránh, -3% Hồi máu nhận vào",
             "Veil of Shadow",
             "Tàng hình trong thời gian ngắn",
@@ -75,7 +69,6 @@ public enum Race {
             "seraphim",
             "Seraphim",
             7,
-            "Aurelion",
             "+4% Kháng phép, -3% CRIT DMG",
             "Celestial Blessing",
             "Tạo khiên cho nhóm",
@@ -85,7 +78,6 @@ public enum Race {
     private final String id;
     private final String displayName;
     private final int homeFloor;
-    private final String homeRegion;
     private final String passiveDescription;
     private final String skillName;
     private final String skillDescription;
@@ -95,7 +87,6 @@ public enum Race {
             String id,
             String displayName,
             int homeFloor,
-            String homeRegion,
             String passiveDescription,
             String skillName,
             String skillDescription,
@@ -104,7 +95,6 @@ public enum Race {
         this.id = id;
         this.displayName = displayName;
         this.homeFloor = homeFloor;
-        this.homeRegion = homeRegion;
         this.passiveDescription = passiveDescription;
         this.skillName = skillName;
         this.skillDescription = skillDescription;
@@ -123,8 +113,12 @@ public enum Race {
         return homeFloor;
     }
 
+    public String homelandLabel() {
+        return "Tầng " + homeFloor + " · " + getHomeRegion();
+    }
+
     public String getHomeRegion() {
-        return homeRegion;
+        return com.ashenrealms.rpg.world.TowerPortal.floorName(homeFloor);
     }
 
     public String getPassiveDescription() {

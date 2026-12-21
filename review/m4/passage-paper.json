@@ -1,0 +1,856 @@
+{
+  "scope": "Paper journal and guide methods, synthetic coordinates, no client command or teleport",
+  "columns": [
+    "index",
+    "floor",
+    "receipt",
+    "home",
+    "onward",
+    "hints"
+  ],
+  "focused": 321,
+  "regression": 1836,
+  "suites": 244,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "0",
+          "1",
+          "b71c399c-8a7f-3931-af30-efe1046f2c00",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "1",
+          "2",
+          "52ef02da-2d56-303d-8c84-523de447ed30",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "2",
+          "3",
+          "4cf14640-badc-3b4a-801f-55dd13211e5a",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "3",
+          "4",
+          "d741a7b2-cd27-39a2-8f14-79879fae89b0",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "4",
+          "5",
+          "fef1f0f8-e724-36c3-98de-4146e405b2d3",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "5",
+          "6",
+          "2d4355f3-04d7-3fb2-9afc-c20077aa5d73",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "6",
+          "7",
+          "36004d33-f02e-33c1-ac7b-0c384bada749",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "7",
+          "1",
+          "d769ff89-207a-3104-b732-64452aef4c37",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "8",
+          "2",
+          "9394a201-35b9-333b-a6dc-c21ce434e87e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "9",
+          "3",
+          "e6a28288-dbba-3134-a7fe-de84f4b418ba",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "10",
+          "4",
+          "c30b99ee-5b9f-316f-8b3b-60865e76d3fe",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "11",
+          "5",
+          "19f99a5f-aa74-3380-a16c-ec02413ba3f7",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "12",
+          "6",
+          "ed425bd0-b2d9-3f6a-b38c-4958ded5d266",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "13",
+          "7",
+          "422c6f4d-ab8c-3304-ac83-21adc7f95bad",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "14",
+          "1",
+          "59201f3d-8128-3c6c-8e4a-7231c1450ec2",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "15",
+          "2",
+          "a9ce849e-621f-38bc-830e-03d42a39d2a9",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "16",
+          "3",
+          "af0a29a0-5dc3-359d-822a-f9d9b77640a0",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "17",
+          "4",
+          "94142c7e-a691-33a2-9138-cc10ee99c9f0",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "18",
+          "5",
+          "60eddbda-5e87-3748-85ee-417773aefe16",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "19",
+          "6",
+          "358ea1dd-f6c1-3cee-b2f2-65aab72dc4ce",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "20",
+          "7",
+          "1d701100-861e-3520-8867-a4309691b6f7",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "21",
+          "1",
+          "1689c173-f14a-3164-af69-334616598c0e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "22",
+          "2",
+          "2adc4e34-e31a-3fa6-8ca9-33727c116084",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "23",
+          "3",
+          "dca79420-5f40-329a-ab4c-262c76cc571c",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "24",
+          "4",
+          "301ef74c-9113-3e22-bcf6-db45d5f1f1c6",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "25",
+          "5",
+          "074e3fd5-67b7-3dbc-a572-9c83d8fcf0f6",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "26",
+          "6",
+          "8b0cfff0-dfa5-37a7-a95f-28fd80b400d4",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "27",
+          "7",
+          "ca69eab0-e75f-340c-9bfb-ba958887e183",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "28",
+          "1",
+          "6f7944c5-689c-3fbd-afdf-b2a864e8b1b8",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "29",
+          "2",
+          "da25c209-ad25-34ab-973b-9293fb0835af",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "30",
+          "3",
+          "c47438ec-2443-3f5a-ba42-3a805d9f0b18",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "31",
+          "4",
+          "24ef1c53-31f5-3bc4-ae26-5c9116df3611",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "32",
+          "5",
+          "e3b33eff-e1de-3637-9429-c73e7709b887",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "33",
+          "6",
+          "a4ce0abb-938a-30bd-970c-7701d8fb8b9e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "34",
+          "7",
+          "8a8ca078-15a4-3ad2-8637-7bba95a89f7e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "35",
+          "1",
+          "fb638f19-0f8b-3e4f-8529-33c008b1aaa7",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "36",
+          "2",
+          "cda37647-25c7-3fc7-8880-6e77b9006843",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "37",
+          "3",
+          "f1cb729a-4c84-3418-be9b-39947285cd7b",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "38",
+          "4",
+          "c09041bd-52c5-3619-a9af-0d162f72d4ae",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "39",
+          "5",
+          "6cbb7c60-9265-3e60-b34d-b27c2cf0e3f5",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "40",
+          "6",
+          "9c7386f5-31ee-3508-a76d-6c00490ca118",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "41",
+          "7",
+          "28913224-dedc-3154-863b-65cb6bf1468a",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "42",
+          "1",
+          "a96d59f1-8a61-344f-a0cd-2080bbbe3e06",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "43",
+          "2",
+          "cf6de259-3268-387d-b142-90cb0cdf7f5a",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "44",
+          "3",
+          "69d82f80-6bb6-3e54-8bee-576dc23a1eb2",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "45",
+          "4",
+          "896e5d95-8661-3603-a7f6-c9399375d46d",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "46",
+          "5",
+          "302ea253-0069-3d8d-bcbb-ef38c2116f4e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "47",
+          "6",
+          "65a92b08-7d49-3fe9-8b50-8f191ee7d756",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "48",
+          "7",
+          "a00c1788-d90b-3bde-9870-f765a214c815",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[23:25:25 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "0",
+          "1",
+          "b71c399c-8a7f-3931-af30-efe1046f2c00",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "1",
+          "2",
+          "52ef02da-2d56-303d-8c84-523de447ed30",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "2",
+          "3",
+          "4cf14640-badc-3b4a-801f-55dd13211e5a",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "3",
+          "4",
+          "d741a7b2-cd27-39a2-8f14-79879fae89b0",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "4",
+          "5",
+          "fef1f0f8-e724-36c3-98de-4146e405b2d3",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "5",
+          "6",
+          "2d4355f3-04d7-3fb2-9afc-c20077aa5d73",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "6",
+          "7",
+          "36004d33-f02e-33c1-ac7b-0c384bada749",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "7",
+          "1",
+          "d769ff89-207a-3104-b732-64452aef4c37",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "8",
+          "2",
+          "9394a201-35b9-333b-a6dc-c21ce434e87e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "9",
+          "3",
+          "e6a28288-dbba-3134-a7fe-de84f4b418ba",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "10",
+          "4",
+          "c30b99ee-5b9f-316f-8b3b-60865e76d3fe",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "11",
+          "5",
+          "19f99a5f-aa74-3380-a16c-ec02413ba3f7",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "12",
+          "6",
+          "ed425bd0-b2d9-3f6a-b38c-4958ded5d266",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "13",
+          "7",
+          "422c6f4d-ab8c-3304-ac83-21adc7f95bad",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "14",
+          "1",
+          "59201f3d-8128-3c6c-8e4a-7231c1450ec2",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "15",
+          "2",
+          "a9ce849e-621f-38bc-830e-03d42a39d2a9",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "16",
+          "3",
+          "af0a29a0-5dc3-359d-822a-f9d9b77640a0",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "17",
+          "4",
+          "94142c7e-a691-33a2-9138-cc10ee99c9f0",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "18",
+          "5",
+          "60eddbda-5e87-3748-85ee-417773aefe16",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "19",
+          "6",
+          "358ea1dd-f6c1-3cee-b2f2-65aab72dc4ce",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "20",
+          "7",
+          "1d701100-861e-3520-8867-a4309691b6f7",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "21",
+          "1",
+          "1689c173-f14a-3164-af69-334616598c0e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "22",
+          "2",
+          "2adc4e34-e31a-3fa6-8ca9-33727c116084",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "23",
+          "3",
+          "dca79420-5f40-329a-ab4c-262c76cc571c",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "24",
+          "4",
+          "301ef74c-9113-3e22-bcf6-db45d5f1f1c6",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "25",
+          "5",
+          "074e3fd5-67b7-3dbc-a572-9c83d8fcf0f6",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "26",
+          "6",
+          "8b0cfff0-dfa5-37a7-a95f-28fd80b400d4",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "27",
+          "7",
+          "ca69eab0-e75f-340c-9bfb-ba958887e183",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "28",
+          "1",
+          "6f7944c5-689c-3fbd-afdf-b2a864e8b1b8",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "29",
+          "2",
+          "da25c209-ad25-34ab-973b-9293fb0835af",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "30",
+          "3",
+          "c47438ec-2443-3f5a-ba42-3a805d9f0b18",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "31",
+          "4",
+          "24ef1c53-31f5-3bc4-ae26-5c9116df3611",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "32",
+          "5",
+          "e3b33eff-e1de-3637-9429-c73e7709b887",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "33",
+          "6",
+          "a4ce0abb-938a-30bd-970c-7701d8fb8b9e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "34",
+          "7",
+          "8a8ca078-15a4-3ad2-8637-7bba95a89f7e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "35",
+          "1",
+          "fb638f19-0f8b-3e4f-8529-33c008b1aaa7",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "36",
+          "2",
+          "cda37647-25c7-3fc7-8880-6e77b9006843",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "37",
+          "3",
+          "f1cb729a-4c84-3418-be9b-39947285cd7b",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "38",
+          "4",
+          "c09041bd-52c5-3619-a9af-0d162f72d4ae",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "39",
+          "5",
+          "6cbb7c60-9265-3e60-b34d-b27c2cf0e3f5",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "40",
+          "6",
+          "9c7386f5-31ee-3508-a76d-6c00490ca118",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "41",
+          "7",
+          "28913224-dedc-3154-863b-65cb6bf1468a",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ],
+        [
+          "42",
+          "1",
+          "a96d59f1-8a61-344f-a0cd-2080bbbe3e06",
+          "true",
+          "true",
+          "[§bVề Nexus · X 95  Z 212 · Đông Nam ~233 khối · Y 66, §6Tại Nexus · Cổng tới tầng 2 · X -24 Y 100 Z 50]"
+        ],
+        [
+          "43",
+          "2",
+          "cf6de259-3268-387d-b142-90cb0cdf7f5a",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 3 · X -12 Y 100 Z 50]"
+        ],
+        [
+          "44",
+          "3",
+          "69d82f80-6bb6-3e54-8bee-576dc23a1eb2",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 62, §6Tại Nexus · Cổng tới tầng 4 · X 0 Y 100 Z 50]"
+        ],
+        [
+          "45",
+          "4",
+          "896e5d95-8661-3603-a7f6-c9399375d46d",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 66, §6Tại Nexus · Cổng tới tầng 5 · X 12 Y 100 Z 50]"
+        ],
+        [
+          "46",
+          "5",
+          "302ea253-0069-3d8d-bcbb-ef38c2116f4e",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 70, §6Tại Nexus · Cổng tới tầng 6 · X 24 Y 100 Z 50]"
+        ],
+        [
+          "47",
+          "6",
+          "65a92b08-7d49-3fe9-8b50-8f191ee7d756",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 80, §6Tại Nexus · Cổng tới tầng 7 · X 36 Y 100 Z 50]"
+        ],
+        [
+          "48",
+          "7",
+          "a00c1788-d90b-3bde-9870-f765a214c815",
+          "true",
+          "true",
+          "[§bVề Nexus · X 0  Z 84 · Nam ~85 khối · Y 108, §6Tại Nexus · Cổng tới Eternal Nexus · X 0 Y 100 Z -50]"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[23:25:51 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_passage/target/AshenRPG.jar": "fda605130009af14bb5445800e87b15fbaa7a2f8f32218da49aca2d79d92bc25",
+    ".runtime_sandbox/m4_passage/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_passage/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_passage/focused.log": "a03d1e3210abb4fcea6aac3704e60c4eb6adb94d99e8c1e54c30df83179ad6ad",
+    ".runtime_sandbox/m4_passage/regression.log": "665ece731601441d35bd4d5b6473e99376f156d4b53fce655d929d3b9bbfa7d7",
+    ".runtime_sandbox/m4_passage/play/server/plugins/PassageProbe.jar": "595832d49d1689ac899f937ca8958ef280ad45e2053e900e189a39353c3b1764",
+    ".runtime_sandbox/m4_passage/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/PassageProbe.java": "55195d60e45b194f003639e6182767f876a5a4555c3047b112053e9ba2bf600b",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    ".runtime_sandbox/m4_passage/play/server/paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    "tools/m4/audit_passage.py": "6d04277d7313a37817b290305aedb34d00a113c4a3cafb5fc129e43038c93517",
+    "tools/m4/run_surge.py": "4bc431b4211c17a1dd8646482010ff3c67f342c55e199ea6db955116794f7162",
+    "src/main/java/com/ashenrealms/rpg/listeners/ValtheraGivers.java": "86f0f8261bc3c7d7db844733f67560b502ae6b85bb1e61e889bc5f8aeab3715b",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "14a57814fc4140423d96ea5ca8a38377e97e7d034c0c235c062d9308400894f5",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "0b34d40cb3164a258a54a5156b3bd474a34c1d28220bbbc152ce8b0bed5f7a92",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "8fea51ea35825afea72e4a33594edc73d58bdbe5a22769c1ce5e0ce5874329bd",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryPassageTest.java": "9f432a636106cf0e9caff86633db9047b5c0d0a0b1ef47c7382049774c7979e2",
+    ".runtime_sandbox/m4_passage/play/paper.log": "0041779a8159a542d3d43eda749ab9b0fbfca7a3140d97c9f578c43c7f202b8f",
+    ".runtime_sandbox/m4_passage/play/restart.log": "1d8933067c1ac73723536b5e53e258d7f93e024bf12c42952248cb4e49fca5a0"
+  }
+}

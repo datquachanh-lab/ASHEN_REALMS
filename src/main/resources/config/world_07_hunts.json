@@ -1,0 +1,202 @@
+{
+  "progression": {
+    "floor": 7,
+    "unlock_next_world": "eternal_nexus_finale",
+    "unlock_required_level": 50,
+    "unlock_required_seal": "floor_07_seal",
+    "unlock_required_relic": "celestial_sigil",
+    "main_quests": [
+      {
+        "id": "q_world_07_01",
+        "step": 1,
+        "title": "Threshold of the Astral",
+        "giver_npc": "npc_world_07_quest",
+        "type": "TALK_AND_PREPARE",
+        "reward_gold": 1050
+      },
+      {
+        "id": "q_world_07_02",
+        "step": 2,
+        "title": "Fractured Radiance",
+        "giver_npc": "npc_world_07_quest",
+        "type": "SLAY_AND_GATHER",
+        "target_mobs": [
+          "aetherion_astral_stag",
+          "aetherion_astrolabe_wisp",
+          "aetherion_celestial_owl",
+          "aetherion_eclipse_ophanim"
+        ],
+        "slay_count": 20,
+        "gather_materials": {
+          "mat_floor_13": 4,
+          "mat_floor_14": 2
+        },
+        "reward_gold": 2100,
+        "reward_stones": {
+          "stone_t6": 2
+        }
+      },
+      {
+        "id": "q_world_07_03",
+        "step": 3,
+        "title": "Ascension to Tier 7",
+        "giver_npc": "npc_world_07_blacksmith",
+        "type": "BLACKSMITH_MILESTONE",
+        "target_tier": "T7",
+        "reward_gold": 2100,
+        "reward_stones": {
+          "stone_t6": 2
+        }
+      },
+      {
+        "id": "q_world_07_04",
+        "step": 4,
+        "title": "Court of the Zodiac",
+        "giver_npc": "npc_world_07_gatekeeper",
+        "type": "ELITE_AND_MINIBOSS_HUNT",
+        "target_elites": [
+          "aetherion_astral_pegasus",
+          "aetherion_fallen_seraph",
+          "aetherion_radiant_paladin"
+        ],
+        "elite_count": 5,
+        "target_mini_bosses": [
+          "aetherion_astral_sphinx",
+          "aetherion_cosmic_orrery",
+          "aetherion_fallen_archangel",
+          "aetherion_solaris_phoenix"
+        ],
+        "mini_boss_count": 2,
+        "reward_gold": 3150,
+        "reward_item": "challenge_key_world_07"
+      },
+      {
+        "id": "q_world_07_05",
+        "step": 5,
+        "title": "Aetherion, the First Awakening",
+        "giver_npc": "npc_world_07_gatekeeper",
+        "type": "WORLD_GUARDIAN_BOSS",
+        "requires_item": "challenge_key_world_07",
+        "target_boss": "aetherion_celestial_sentinel",
+        "reward_gold": 5250,
+        "reward_floor_seal": "floor_07_seal",
+        "reward_divine_relic": "celestial_sigil"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "npc_world_07_blacksmith",
+      "name": "Astral Artificer Aurel",
+      "role": "BLACKSMITH",
+      "command": "/ashen blacksmith",
+      "pos": [
+        32,
+        108,
+        -18
+      ]
+    },
+    {
+      "id": "npc_world_07_quest",
+      "name": "Herald Solis",
+      "role": "MAIN_QUEST_GIVER",
+      "pos": [
+        -32,
+        108,
+        -18
+      ]
+    },
+    {
+      "id": "npc_world_07_gatekeeper",
+      "name": "Archon of the Spire",
+      "role": "BOSS_GATEKEEPER",
+      "pos": [
+        0,
+        108,
+        92
+      ]
+    }
+  ],
+  "drops": {
+    "NORMAL": [
+      {
+        "item": "mat_floor_13",
+        "chance": 40.0,
+        "low": 1,
+        "high": 2
+      },
+      {
+        "item": "mat_floor_14",
+        "chance": 15.0,
+        "low": 1,
+        "high": 1
+      },
+      {
+        "item": "stone_t6",
+        "chance": 5.0,
+        "low": 1,
+        "high": 1
+      }
+    ],
+    "ELITE": [
+      {
+        "item": "mat_floor_13",
+        "chance": 80.0,
+        "low": 3,
+        "high": 5
+      },
+      {
+        "item": "mat_floor_14",
+        "chance": 50.0,
+        "low": 1,
+        "high": 3
+      },
+      {
+        "item": "stone_t6",
+        "chance": 25.0,
+        "low": 1,
+        "high": 2
+      }
+    ],
+    "MINI_BOSS": [
+      {
+        "item": "mat_floor_13",
+        "chance": 100.0,
+        "low": 10,
+        "high": 15
+      },
+      {
+        "item": "mat_floor_14",
+        "chance": 100.0,
+        "low": 5,
+        "high": 8
+      },
+      {
+        "item": "stone_t6",
+        "chance": 100.0,
+        "low": 3,
+        "high": 5
+      }
+    ],
+    "WORLD_GUARDIAN": [
+      {
+        "item": "mat_floor_13",
+        "chance": 100.0,
+        "low": 20,
+        "high": 30
+      },
+      {
+        "item": "mat_floor_14",
+        "chance": 100.0,
+        "low": 10,
+        "high": 15
+      },
+      {
+        "item": "stone_t6",
+        "chance": 100.0,
+        "low": 8,
+        "high": 12
+      }
+    ]
+  }
+}

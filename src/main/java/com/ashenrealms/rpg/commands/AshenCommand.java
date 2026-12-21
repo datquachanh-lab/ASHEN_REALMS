@@ -152,6 +152,61 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 }
                 yield true;
             }
+            case "guild" -> {
+                if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE) || plugin==null
+                        || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
+                    sender.sendMessage(MessageUtils.warn("Chưa mở bang hội Thất Giới."));
+                else plugin.getCombat().guild(p,args);
+                yield true;
+            }
+            case "party" -> {
+                if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE) || plugin==null
+                        || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
+                    sender.sendMessage(MessageUtils.warn("Chưa mở tổ đội Thất Giới."));
+                else plugin.getCombat().party(p,args);
+                yield true;
+            }
+            case "quest" -> {
+                if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                        || plugin==null || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
+                    sender.sendMessage(MessageUtils.warn("Chưa mở sổ nhiệm vụ."));
+                else if(args.length==1)plugin.getCombat().quest(p);
+                else if(args.length==2 && args[1].equalsIgnoreCase("guide"))plugin.getCombat().questGuide(p);
+                else if(args[1].equalsIgnoreCase("rewards") && (args.length==2 || args.length==3 && args[2].matches("[1-7]")))
+                    plugin.getCombat().questRewards(p,args.length==2?0:Integer.parseInt(args[2]));
+                else if(args[1].equalsIgnoreCase("boss") && args.length==2)plugin.getCombat().guardianReceipts(p,null);
+                else if(args[1].equalsIgnoreCase("boss") && args.length==3
+                        && args[2].matches("(?i)[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"))
+                    plugin.getCombat().guardianReceipts(p,UUID.fromString(args[2]));
+                else sender.sendMessage(MessageUtils.warn("Dùng /ashen quest, /ashen quest guide, /ashen quest rewards [1-7] hoặc /ashen quest boss [mã trận]."));
+                yield true;
+            }
+            case "hunt" -> {
+                if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                        || plugin==null || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
+                    sender.sendMessage(MessageUtils.warn("Chưa mở bảng bãi săn."));
+                else if(args.length==1)plugin.getCombat().hunt(p,null,-1);
+                else if(args.length==2 && args[1].equalsIgnoreCase("join"))plugin.getCombat().joinGuardian(p);
+                else if(args.length==2 && args[1].equalsIgnoreCase("endless"))plugin.getCombat().guideEndless(p);
+                else if(args.length==2 && args[1].toLowerCase(Locale.ROOT).matches("mat_floor_(0[1-9]|1[0-4])|stone_t[1-6]"))
+                    plugin.getCombat().huntMaterial(p,args[1].toLowerCase(Locale.ROOT));
+                else sender.sendMessage(MessageUtils.warn("/ashen hunt [mã nguyên liệu hoặc đá T1–T6] · endless để tìm ô Vô Tận · join để đăng ký tại sân."));
+                yield true;
+            }
+            case "tower" -> {
+                if(args.length!=1 || !(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                        || plugin==null || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
+                    sender.sendMessage(MessageUtils.warn("Chưa mở bảng Cổng Tháp Thất Giới."));
+                else plugin.getCombat().towerDirectory(p);
+                yield true;
+            }
+            case "dawnwatch" -> {
+                if (args.length != 1 || !(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                        || plugin == null || plugin.getCombat() == null || !plugin.getCombat().dawnwatchEnabled()) {
+                    sender.sendMessage(MessageUtils.warn("Không thể dùng cổng Dawnwatch."));
+                } else plugin.getCombat().enterDawnwatch(p);
+                yield true;
+            }
             case "valthera" -> {
                 if (args.length != 1 || !(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
                         || plugin == null || plugin.getCombat() == null || !plugin.getCombat().trainingGateEnabled()) {
@@ -237,9 +292,12 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         }
         if (plugin != null && plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
         sendFormattedProfile(player, data);
-        if (plugin != null && plugin.getWeapons() != null)
+        if (plugin != null && plugin.getWeapons() != null) {
             plugin.getWeapons().profileWeapon(player,data)
                     .map(com.ashenrealms.rpg.gui.WeaponTooltip::profileLine).ifPresent(player::sendMessage);
+            var set = plugin.getWeapons().profileSet(player, data);
+            if (!set.isEmpty()) player.sendMessage(com.ashenrealms.rpg.gui.ProfileSet.summary(set));
+        }
         showTrainingHint(player);
         player.sendMessage(MessageUtils.info("Giới tính: " +
                 (data.gender()==null ? "Chưa chọn" : data.gender().label) + " • /ashen gender"));
@@ -604,6 +662,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                     if (pendingResets.get(senderId)!=request) return;
                     if (error!=null || review==null || review.generation()!=life || review.blocked()) {
                         pendingResets.remove(senderId,request);
+                        if(review!=null && review.guildMember()){
+                            sender.sendMessage(MessageUtils.warn("Chặn reset. Nhân vật cần rời bang hội trước."));
+                            return;
+                        }
                         sender.sendMessage(MessageUtils.warn("Chặn reset. Cần nhân vật offline, không còn đồ RPG hoặc giao dịch chưa đối soát."
                                 +(review==null?"":" Số món "+review.instances()+", giao dịch "+review.unresolved()+".")));
                         return;
@@ -674,6 +736,8 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             if (plugin != null && plugin.getCombat() != null && plugin.getCombat().trainingGateEnabled()
                     && sender.hasPermission(PERM_PROFILE)) options.add("valthera");
             if (sender.hasPermission(PERM_PROFILE)) options.add("skills");
+            if (plugin != null && plugin.getCombat() != null && plugin.getCombat().dawnwatchEnabled()
+                    && sender.hasPermission(PERM_PROFILE)) options.addAll(List.of("dawnwatch","tower","hunt","quest","party","guild"));
             if (sender.hasPermission(PERM_RACE)) options.add("gender");
             if (sender.hasPermission(PERM_ADMIN)) {
                 options.add("admin");
@@ -681,6 +745,12 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             return filterPrefix(options, args[0]);
         }
 
+        if(args.length==2 && args[0].equalsIgnoreCase("guild") && sender.hasPermission(PERM_PROFILE)
+                && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
+            return filterPrefix(List.of("create","invite","accept","decline","leave","list","chat","vault","kick"),args[1]);
+        if(args.length==2 && args[0].equalsIgnoreCase("party") && sender.hasPermission(PERM_PROFILE)
+                && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
+            return filterPrefix(List.of("create","invite","accept","decline","leave","list","chat","rally","ready","endless"),args[1]);
         if (args.length >= 2 && args[0].equalsIgnoreCase("blacksmith")
                 && sender instanceof Player && sender.hasPermission(PERM_BLACKSMITH)) {
             if (args.length == 2) return filterPrefix(List.of("cost"), args[1]);
@@ -689,6 +759,24 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 return filterPrefix(smith.templateIds(), args[2]);
         }
 
+        if(args.length==2 && args[0].equalsIgnoreCase("hunt") && sender.hasPermission(PERM_PROFILE)
+                && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
+            {
+                var names=new java.util.ArrayList<>(List.of("join","endless"));
+                var items=plugin.getItemRegistry();
+                if(items!=null)items.getMaterials().keySet().stream()
+                        .filter(id->id.matches("mat_floor_(0[1-9]|1[0-4])")).sorted().forEach(names::add);
+                if(items!=null)items.getStonesByTier().values().stream().map(s->s.id())
+                        .filter(id->com.ashenrealms.rpg.gui.ForgeSources.huntStone(items,id).isPresent())
+                        .sorted().forEach(names::add);
+                return filterPrefix(names,args[1]);
+            }
+        if(args.length==2 && args[0].equalsIgnoreCase("quest") && sender.hasPermission(PERM_PROFILE)
+                && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
+            return filterPrefix(List.of("boss","guide","rewards"),args[1]);
+        if(args.length==3 && args[0].equalsIgnoreCase("quest") && args[1].equalsIgnoreCase("rewards")
+                && sender.hasPermission(PERM_PROFILE) && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
+            return filterPrefix(List.of("1","2","3","4","5","6","7"),args[2]);
         if (args.length == 2 && args[0].equalsIgnoreCase("profile") && sender.hasPermission(PERM_PROFILE))
             return filterPrefix(List.of("gui"), args[1]);
         if (args.length == 2 && args[0].equalsIgnoreCase("equip") && sender.hasPermission(PERM_PROFILE))
@@ -797,16 +885,18 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     }
 
     private void sendFormattedProfile(CommandSender recipient, CharacterData data) {
+        var world=recipient instanceof Player p && data.getUuid().equals(p.getUniqueId())?p.getWorld():null;
+        var place=com.ashenrealms.rpg.world.TowerPortal.place(world==null?null:world.getName());
         if (statManager != null) {
             CharacterStats stats = statManager.getOrCalculate(data);
             ResourceSnapshot resources = resourceManager != null
                     ? resourceManager.getSnapshot(data.getUuid()).orElse(null)
                     : null;
-            MessageUtils.buildProfileComponents(data, stats, resources).forEach(recipient::sendMessage);
+            MessageUtils.buildProfileComponents(data, stats, resources,place).forEach(recipient::sendMessage);
             return;
         }
         BasicStats basic = characterManager.computeBasicStats(data);
-        MessageUtils.buildProfileComponents(data, basic).forEach(recipient::sendMessage);
+        MessageUtils.basicProfileAt(data,basic,place).forEach(recipient::sendMessage);
     }
 
     private void syncStatsIfLoaded(UUID uuid) {
@@ -829,6 +919,8 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
 
     private void sendUsage(CommandSender sender) {
         sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile [gui]|skills|race|class|blacksmith|equip|unequip weapon"
+                + (plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled()
+                    && sender.hasPermission(PERM_PROFILE) ? "|tower|hunt|quest|party|guild" : "")
                 + (sender.hasPermission(PERM_RACE) ? "|gender" : "")
                 + (sender.hasPermission(PERM_ADMIN) ? "|admin" : "") + ">"));
     }

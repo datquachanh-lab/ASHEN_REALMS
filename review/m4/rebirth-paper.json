@@ -1,0 +1,61 @@
+{
+  "scope": "Paper V4 synthetic missing profile, registered listener async load and Nexus resolver, zero logins or actual respawn events",
+  "delta": "unchanged",
+  "focused": 500,
+  "regression": 1817,
+  "suites": 236,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": ".runtime_sandbox/m4_rebirth/play/paper.log",
+      "landingChecks": 18,
+      "errors": [
+        "\u001b[31;1m[20:44:56 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": ".runtime_sandbox/m4_rebirth/play/restart.log",
+      "landingChecks": 18,
+      "errors": [
+        "\u001b[31;1m[20:45:12 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_rebirth/target/AshenRPG.jar": "f07eb5a29c3d4a01a6ebc678a9e380d7eef251f49b6eb444dc89d6431ac23368",
+    ".runtime_sandbox/m4_rebirth/focused.log": "8f4991fa5495a3adb716f4af03f58be2c775f401db70e15caf0fdf042fd786c7",
+    ".runtime_sandbox/m4_rebirth/regression.log": "575ec4c007f9012b8985a4ad98d737261b0fd64b9ed0ebbb635be791061c8eb6",
+    "review/m4/probe/RebirthProbe.java": "3fdacfa90bbc55e7f796b2739cc303e85b601c48c552ae63f462eb538d314d58",
+    ".runtime_sandbox/m4_rebirth/play/server/plugins/RebirthProbe.jar": "4ff0df8b2b996dd69ab4378c5c3c8284faa55c710cc20c960f3531240c886f93",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_rebirth/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_rebirth/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    "src/main/resources/config/mob_models.sha256": "638084b76ff82ec102c441f846c305bf580ef6554b63249f1102bbdfc37e62fb",
+    ".runtime_sandbox/m4_rebirth/play/server/motion.txt": "6b6074318bcd4ba29bd72a117dc5ca946756e7d94a59a8c4c0235e9ac8766cb3",
+    "tools/m4/motion_assets.py": "52c5739be189ca69f13c2aefff79bdcf2b6700c7e747d3eb1f7c0006ecf1754a",
+    "tools/m4/model_ownership.py": "7859ccae52f1e15ecc9edb0a5877c038fd06b062226cb26555cfc89db3cfea49",
+    ".runtime_sandbox/m4_rebirth/play/paper.log": "0d8b56f0cbb03aaef4a015a612f6d65e7fdbe1ccb3b4fcd9f4c0644027aa32d0",
+    ".runtime_sandbox/m4_rebirth/play/restart.log": "a73b10fa1608ec656e64c0a66d676c68bf850359230631f8cd493682982378cf",
+    "src/main/java/com/ashenrealms/rpg/world/TowerPortal.java": "580820ad45f2f974c4888ae3fdea69578d5399ac3ee13317261bcc68e40ed47f",
+    "src/main/java/com/ashenrealms/rpg/listeners/PlayerConnectionListener.java": "086ab94008f990e940eb5a1d5bef61b288e5129cbe65877c934838634053935a",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperCombat.java": "da6e6848f5e9e458905e1ce220b01a4f82fa3f2683578d68fb4e9f66cc655b9b",
+    "src/main/java/com/ashenrealms/rpg/listeners/TowerResetRespawn.java": "c77c968a4bd59ccb99f6c119b0d98cf31d47165176212fdfe97695dde2633a6b"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "scope": "Paper Guardian services, five synthetic characters. Simulated losses and support. No live damage events or clients.",
+  "hp": 297950,
+  "threshold": 2980,
+  "inputs": 604,
+  "suites": 225,
+  "tables": 16,
+  "focused": 458,
+  "regression": 1788,
+  "models": 161,
+  "rejected": 181286,
+  "prior_receipts": 2296,
+  "added": 3,
+  "results": [
+    {
+      "id": "bcfca660-23be-4c9a-bf35-22d00af0f774",
+      "role": "killer",
+      "encounter": "4324b7d1-9095-3214-b901-6e5691b04def",
+      "gold": 5460,
+      "materials": {
+        "mat_floor_14": 13,
+        "mat_floor_13": 23,
+        "stone_t6": 12
+      }
+    },
+    {
+      "id": "995cda5b-526b-4d98-a486-d43edf17d000",
+      "role": "damage",
+      "encounter": "4324b7d1-9095-3214-b901-6e5691b04def",
+      "gold": 4413,
+      "materials": {
+        "mat_floor_14": 11,
+        "mat_floor_13": 20,
+        "stone_t6": 12
+      }
+    },
+    {
+      "id": "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+      "role": "support",
+      "encounter": "4324b7d1-9095-3214-b901-6e5691b04def",
+      "gold": 4460,
+      "materials": {
+        "mat_floor_14": 10,
+        "mat_floor_13": 20,
+        "stone_t6": 11
+      }
+    }
+  ],
+  "lines": [
+    "\u001b[31;1m[14:09:16 ERROR]: Failed to request yggdrasil public key",
+    "[14:09:29 INFO]: [MinimumProbe] minimum-models=161 denied=181286",
+    "[14:09:29 INFO]: [MinimumProbe] minimum-health=297950 threshold=2980 warm=false",
+    "[14:09:29 INFO]: [MinimumProbe] minimum-award=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e encounter=4324b7d1-9095-3214-b901-6e5691b04def receipt=68171e8d-6e14-3b83-bf2b-33167ba10e4e",
+    "[14:09:29 INFO]: [MinimumProbe] minimum-award=bcfca660-23be-4c9a-bf35-22d00af0f774 encounter=4324b7d1-9095-3214-b901-6e5691b04def receipt=acc5fa5d-3370-3f5e-bbee-29d9b3fde841",
+    "[14:09:29 INFO]: [MinimumProbe] minimum-award=995cda5b-526b-4d98-a486-d43edf17d000 encounter=4324b7d1-9095-3214-b901-6e5691b04def receipt=d7c080dc-8589-35f9-8947-c512db3a7821",
+    "[14:09:29 INFO]: [MinimumProbe] minimum-verified",
+    "[14:09:29 INFO]: [MinimumProbe] minimum-finished",
+    "\u001b[31;1m[14:09:41 ERROR]: Failed to request yggdrasil public key",
+    "[14:09:52 INFO]: [MinimumProbe] minimum-models=161 denied=181286",
+    "[14:09:52 INFO]: [MinimumProbe] minimum-health=297950 threshold=2980 warm=true",
+    "[14:09:53 INFO]: [MinimumProbe] minimum-award=b237f4e6-adaf-41d3-b746-5d12d5d2ca0e encounter=4324b7d1-9095-3214-b901-6e5691b04def receipt=68171e8d-6e14-3b83-bf2b-33167ba10e4e",
+    "[14:09:53 INFO]: [MinimumProbe] minimum-award=995cda5b-526b-4d98-a486-d43edf17d000 encounter=4324b7d1-9095-3214-b901-6e5691b04def receipt=d7c080dc-8589-35f9-8947-c512db3a7821",
+    "[14:09:53 INFO]: [MinimumProbe] minimum-award=bcfca660-23be-4c9a-bf35-22d00af0f774 encounter=4324b7d1-9095-3214-b901-6e5691b04def receipt=acc5fa5d-3370-3f5e-bbee-29d9b3fde841",
+    "[14:09:53 INFO]: [MinimumProbe] minimum-verified",
+    "[14:09:53 INFO]: [MinimumProbe] minimum-finished"
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_guard_min/play/server/plugins/AshenRPG/ashen_realms.db": "bdb0e35b312fd86432c227918e06162f75b2a578b8c8650348a062f220547abe",
+    ".runtime_sandbox/m4_guard_min/target/AshenRPG.jar": "c966548c27b38500566cb97aea7945a5bfb4582c737d80f1f5946bca47fef37f",
+    ".runtime_sandbox/m4_guard_min/play/after-first.db": "bdb0e35b312fd86432c227918e06162f75b2a578b8c8650348a062f220547abe",
+    ".runtime_sandbox/m4_guard_min/play/restart.log": "1522d8cc1b55b3dcc5c1fabf067292ecb338c3e38ad63896876a6e78062857f7",
+    ".runtime_sandbox/m4_guard_min/play/paper.log": "8f8ddeb9e3e924d55f1e955d4f20847db9db976dc63cafd09239e146a8eaa6f4",
+    ".runtime_sandbox/m4_guard_min/play/server/plugins/AshenRPG/config.yml": "bda0ba9f21b1392ae3f5d5c69b982e94ace629f7dafcb523b57f984645b1f750",
+    ".runtime_sandbox/m4_guard_min/play/server/plugins/MinimumProbe.jar": "f6559cc5dd1a59ab29e2280d1e7f77382a864795dbea61773b7d56b39b434176",
+    "review/m4/probe/MinimumProbe.java": "8fd0c20acb80032a7a948f623df0a5c204949ea67664afc45eaade6290ceed31",
+    ".runtime_sandbox/m4_guard_min/focused.log": "c7abf8898cbc802e8b963308069773237f31ed22a4a9414eef3cd9d3782338c6",
+    ".runtime_sandbox/m4_guard_min/regression.log": "a33f22cee09cc921f884054a82da58e783c8d18e15cdaf82cdb105b56a27cdbd",
+    "src/main/resources/config/mob_models.sha256": "ec13611d808c219e2ea4f26aa3fff3a57a1a4360658e4afdd511121da90730a3"
+  }
+}

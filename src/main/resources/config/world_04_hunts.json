@@ -1,0 +1,202 @@
+{
+  "progression": {
+    "floor": 4,
+    "unlock_next_world": "world_05",
+    "unlock_required_level": 30,
+    "unlock_required_seal": "floor_04_seal",
+    "unlock_required_relic": "ember_core",
+    "main_quests": [
+      {
+        "id": "q_world_04_01",
+        "step": 1,
+        "title": "Oath of the Red Wastes",
+        "giver_npc": "npc_world_04_quest",
+        "type": "TALK_AND_PREPARE",
+        "reward_gold": 600
+      },
+      {
+        "id": "q_world_04_02",
+        "step": 2,
+        "title": "Sandstorm & Fossil",
+        "giver_npc": "npc_world_04_quest",
+        "type": "SLAY_AND_GATHER",
+        "target_mobs": [
+          "drakgor_bone_vulture",
+          "drakgor_desert_raptor",
+          "drakgor_dune_hyena",
+          "drakgor_dune_mantis"
+        ],
+        "slay_count": 14,
+        "gather_materials": {
+          "mat_floor_07": 4,
+          "mat_floor_08": 2
+        },
+        "reward_gold": 1200,
+        "reward_stones": {
+          "stone_t4": 2
+        }
+      },
+      {
+        "id": "q_world_04_03",
+        "step": 3,
+        "title": "Sentinel of the Dunes",
+        "giver_npc": "npc_world_04_blacksmith",
+        "type": "BLACKSMITH_MILESTONE",
+        "target_tier": "T5",
+        "reward_gold": 1200,
+        "reward_stones": {
+          "stone_t4": 2
+        }
+      },
+      {
+        "id": "q_world_04_04",
+        "step": 4,
+        "title": "Warlord's Challenge",
+        "giver_npc": "npc_world_04_gatekeeper",
+        "type": "ELITE_AND_MINIBOSS_HUNT",
+        "target_elites": [
+          "drakgor_mammoth_brute",
+          "drakgor_sand_basilisk",
+          "drakgor_sand_golem"
+        ],
+        "elite_count": 4,
+        "target_mini_bosses": [
+          "drakgor_bone_leviathan",
+          "drakgor_dread_scorpion",
+          "drakgor_sabretooth_alpha",
+          "drakgor_warlord_chieftain"
+        ],
+        "mini_boss_count": 1,
+        "reward_gold": 1800,
+        "reward_item": "challenge_key_world_04"
+      },
+      {
+        "id": "q_world_04_05",
+        "step": 5,
+        "title": "Wrath of the Primal Behemoth",
+        "giver_npc": "npc_world_04_gatekeeper",
+        "type": "WORLD_GUARDIAN_BOSS",
+        "requires_item": "challenge_key_world_04",
+        "target_boss": "drakgor_primal_behemoth",
+        "reward_gold": 3000,
+        "reward_floor_seal": "floor_04_seal",
+        "reward_divine_relic": "ember_core"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "npc_world_04_blacksmith",
+      "name": "Bonecrafter Zul",
+      "role": "BLACKSMITH",
+      "command": "/ashen blacksmith",
+      "pos": [
+        32,
+        66,
+        -18
+      ]
+    },
+    {
+      "id": "npc_world_04_quest",
+      "name": "Chieftain Krag",
+      "role": "MAIN_QUEST_GIVER",
+      "pos": [
+        -32,
+        66,
+        -18
+      ]
+    },
+    {
+      "id": "npc_world_04_gatekeeper",
+      "name": "Bloodhorn Sentinel",
+      "role": "BOSS_GATEKEEPER",
+      "pos": [
+        0,
+        66,
+        92
+      ]
+    }
+  ],
+  "drops": {
+    "NORMAL": [
+      {
+        "item": "mat_floor_07",
+        "chance": 40.0,
+        "low": 1,
+        "high": 2
+      },
+      {
+        "item": "mat_floor_08",
+        "chance": 15.0,
+        "low": 1,
+        "high": 1
+      },
+      {
+        "item": "stone_t4",
+        "chance": 5.0,
+        "low": 1,
+        "high": 1
+      }
+    ],
+    "ELITE": [
+      {
+        "item": "mat_floor_07",
+        "chance": 80.0,
+        "low": 3,
+        "high": 5
+      },
+      {
+        "item": "mat_floor_08",
+        "chance": 50.0,
+        "low": 1,
+        "high": 3
+      },
+      {
+        "item": "stone_t4",
+        "chance": 25.0,
+        "low": 1,
+        "high": 2
+      }
+    ],
+    "MINI_BOSS": [
+      {
+        "item": "mat_floor_07",
+        "chance": 100.0,
+        "low": 10,
+        "high": 15
+      },
+      {
+        "item": "mat_floor_08",
+        "chance": 100.0,
+        "low": 5,
+        "high": 8
+      },
+      {
+        "item": "stone_t4",
+        "chance": 100.0,
+        "low": 3,
+        "high": 5
+      }
+    ],
+    "WORLD_GUARDIAN": [
+      {
+        "item": "mat_floor_07",
+        "chance": 100.0,
+        "low": 20,
+        "high": 30
+      },
+      {
+        "item": "mat_floor_08",
+        "chance": 100.0,
+        "low": 10,
+        "high": 15
+      },
+      {
+        "item": "stone_t4",
+        "chance": 100.0,
+        "low": 8,
+        "high": 12
+      }
+    ]
+  }
+}

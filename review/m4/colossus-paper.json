@@ -1,0 +1,58 @@
+{
+  "stats": {
+    "tests": 1588,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inputs": 494,
+  "xml": 180,
+  "tests": [
+    "coreRequiresFrontHeightAndPrecision",
+    "exactly120DisruptsAndConvertedControlCounts",
+    "waveBoundary",
+    "burnStopsOutsideEncounter",
+    "openCoreRequiresDirectContactAndEndsOnTick44",
+    "shieldExpiresWithoutRefresh",
+    "burnEightPulsesThenStops",
+    "shieldAbsorptionSpillAndExpiry",
+    "meleeFlowsThroughBridge"
+  ],
+  "source_manifest": "eba88a9564356282c9f2cd4c44dfc7f706c557a2a7d155494319a0d4296bc701",
+  "jar": "4299bdc0d14d5a0f37dfd7980383efcd1749dd8a727b8364c8bb78b02fd7b6ef",
+  "play": [
+    "\u001b[31;1m[21:17:25 ERROR]: Failed to request yggdrasil public key",
+    "[21:17:27 INFO]: [ColossusProbe] Loading server plugin ColossusProbe v1",
+    "[21:17:32 INFO]: [ColossusProbe] Enabling ColossusProbe v1",
+    "[21:17:36 INFO]: [ColossusProbe] colossus-bell lane=0 tick=19 shield=232.79999999999998 poise=140.01",
+    "[21:17:36 INFO]: [ColossusProbe] colossus-bell lane=1 tick=19 shield=0.0 poise=140.0",
+    "[21:17:36 INFO]: [ColossusProbe] colossus-bell lane=2 tick=19 shield=0.0 poise=140.0",
+    "[21:17:36 INFO]: [ColossusProbe] colossus-bell lane=0 tick=20 shield=147.79999999999998 poise=140.01",
+    "[21:17:36 INFO]: [ColossusProbe] colossus-bell lane=1 tick=20 shield=0.0 poise=140.0",
+    "[21:17:36 INFO]: [ColossusProbe] colossus-bell lane=2 tick=20 shield=0.0 poise=140.0",
+    "[21:17:38 INFO]: [ColossusProbe] colossus-core tick=55 front=true rear=false loss=175.0 poise=20.0",
+    "[21:17:38 INFO]: [ColossusProbe] colossus-core tick=56 front=true rear=false loss=85.0 poise=10.0",
+    "[21:17:46 INFO]: [ColossusProbe] colossus-bell lane=0 tick=218 shield=147.79999999999998 poise=140.01",
+    "[21:17:46 INFO]: [ColossusProbe] colossus-bell lane=1 tick=218 shield=0.0 poise=140.0",
+    "[21:17:46 INFO]: [ColossusProbe] colossus-bell lane=2 tick=218 shield=0.0 poise=140.0",
+    "[21:17:46 INFO]: [ColossusProbe] colossus-bell lane=0 tick=219 shield=0.0 poise=140.01",
+    "[21:17:46 INFO]: [ColossusProbe] colossus-bell lane=1 tick=219 shield=0.0 poise=140.0",
+    "[21:17:46 INFO]: [ColossusProbe] colossus-bell lane=2 tick=219 shield=0.0 poise=140.0",
+    "[21:17:46 INFO]: [ColossusProbe] colossus-verified=876",
+    "[21:17:46 INFO]: [ColossusProbe] colossus-finished",
+    "[21:17:47 INFO]: [ColossusProbe] Disabling ColossusProbe v1",
+    "[21:17:48 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ],
+  "hashes": {
+    ".runtime_sandbox\\m4_valthera_colossus2\\focused.log": "5cdeaaddfc8080bf11458d535cd8902f6e17499efbe7a639688403c706cc7e7d",
+    ".runtime_sandbox\\m4_valthera_colossus2\\regression.log": "93d6d816b5c8bc17237a214091cd6c83bd8d287d788b84806cbd76606a24ff41",
+    "review\\m4\\probe\\ColossusProbe.java": "3453e9b65dced8b1f969d9b3a601b66c115ee1160665f92979d04ca3654194de",
+    ".runtime_sandbox\\m4_valthera_colossus2\\play\\paper.log": "4ae26ba6f5fd5dd847902f8af7ccde7e44c9a4e426e5ef0c05fda27165bcc27d",
+    ".runtime_sandbox\\m4_valthera_colossus2\\play\\server\\paper-1.21.4.jar": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+    ".runtime_sandbox\\m4_valthera_colossus2\\play\\server\\plugins\\AshenRPG.jar": "4299bdc0d14d5a0f37dfd7980383efcd1749dd8a727b8364c8bb78b02fd7b6ef",
+    ".runtime_sandbox\\m4_valthera_colossus2\\play\\server\\plugins\\BetterModel-2.2.0-paper.jar": "625b96e1e710c530656eba4973070b4433b349f4636c1fe92f4249d238ff83af",
+    ".runtime_sandbox\\m4_valthera_colossus2\\play\\server\\plugins\\ColossusProbe.jar": "378235c17443823c2873a6ed23a7899b9ed75f48fcc781b8205d6f1128e59133",
+    ".runtime_sandbox\\m4_valthera_colossus2\\play\\server\\plugins\\ValtheraVisuals.jar": "1dc7aeb0b95d06f720b432c9519d75696a7c1c6fcb9b980abd20f8268da430de",
+    "review\\m4\\probe\\BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c"
+  }
+}

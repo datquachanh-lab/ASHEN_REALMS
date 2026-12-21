@@ -1,0 +1,173 @@
+{
+  "scope": "Paper Dawnwatch refresh with synthetic viewers. Actual villagers and read-only wallet calls for fixture owners. No client, trades, clicks or guild operations.",
+  "walletColumns": [
+    "owner",
+    "gold",
+    "iron",
+    "moss",
+    "stones"
+  ],
+  "wallets": [
+    [
+      "bcfca660-23be-4c9a-bf35-22d00af0f774",
+      "77949",
+      "102",
+      "47",
+      "34"
+    ],
+    [
+      "995cda5b-526b-4d98-a486-d43edf17d000",
+      "76520",
+      "78",
+      "49",
+      "33"
+    ],
+    [
+      "b237f4e6-adaf-41d3-b746-5d12d5d2ca0e",
+      "76437",
+      "90",
+      "45",
+      "33"
+    ],
+    [
+      "bee3c2bb-abf5-45dc-885a-42dd2b916702",
+      "77867",
+      "97",
+      "46",
+      "33"
+    ],
+    [
+      "1715d752-8aa8-40ce-9ea8-4043f753928a",
+      "76799",
+      "101",
+      "42",
+      "34"
+    ],
+    [
+      "caaa7e1a-ce34-4500-b4b4-68e509290fa5",
+      "76562",
+      "93",
+      "48",
+      "35"
+    ],
+    [
+      "886d3858-bf91-407c-81c5-8d5efc5be7a7",
+      "75483",
+      "96",
+      "42",
+      "37"
+    ]
+  ],
+  "columns": [
+    "world",
+    "npc",
+    "feet"
+  ],
+  "focused": 220,
+  "regression": 1863,
+  "suites": 250,
+  "tables": {
+    "schema_migrations": 4,
+    "players": 14,
+    "player_floors": 14,
+    "item_instances": 7,
+    "auction_listings": 0,
+    "character_resources": 0,
+    "player_equipment": 0,
+    "item_tx_ledger": 2296,
+    "legacy_material_balances": 0,
+    "legacy_pity_state": 0,
+    "legacy_durability_death_ledger": 0,
+    "character_generations": 14,
+    "material_balances": 140,
+    "pity_state": 42,
+    "durability_death_ledger": 0,
+    "reset_holds": 0
+  },
+  "runs": [
+    {
+      "log": "paper.log",
+      "rows": [
+        [
+          "floor_01_valthera",
+          "npc_world_01_blacksmith",
+          "114,66,171"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_quest",
+          "78,66,172"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_merchant",
+          "110,66,195"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_vault",
+          "80,66,195"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_gatekeeper",
+          "95,66,220"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[03:06:18 ERROR]: Failed to request yggdrasil public key"
+      ]
+    },
+    {
+      "log": "restart.log",
+      "rows": [
+        [
+          "floor_01_valthera",
+          "npc_world_01_blacksmith",
+          "114,66,171"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_quest",
+          "78,66,172"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_merchant",
+          "110,66,195"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_vault",
+          "80,66,195"
+        ],
+        [
+          "floor_01_valthera",
+          "npc_world_01_gatekeeper",
+          "95,66,220"
+        ]
+      ],
+      "errors": [
+        "\u001b[31;1m[03:06:34 ERROR]: Failed to request yggdrasil public key"
+      ]
+    }
+  ],
+  "hashes": {
+    ".runtime_sandbox/m4_dawnservice/target/AshenRPG.jar": "11ef93af29ec435f9f2ead15b8689e60f80048144321f13813eb49024049142c",
+    ".runtime_sandbox/m4_dawnservice/play/server/plugins/AshenRPG/ashen_realms.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_heritage/gate-input/fixture.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_dawnservice/play/after-first.db": "5567953ba899ee1acfe681fc9472d85c932081b376fd22d9261b8abe816bab2f",
+    ".runtime_sandbox/m4_dawnservice/focused.log": "51f50c7493c6b3d207b579866588bb3472fc60fd06a0f66713f1d51aec5e9f3c",
+    ".runtime_sandbox/m4_dawnservice/regression.log": "5ea78dfc191c4e007685c301d34f98d575e2c123a8e52af7f4a5d8835d03f5f9",
+    ".runtime_sandbox/m4_dawnservice/play/server/plugins/DawnserviceProbe.jar": "ccab54a9ac5a917835a3a7ecc094028f700aa3c301bea3ed4cbc9c71ff937d03",
+    ".runtime_sandbox/m4_dawnservice/play/server/plugins/AshenRPG/config.yml": "5e27cbbf9a5c6edb11c8464df6b14a0e125a3c2f4b38ff2977ab733a0cfaa3a6",
+    "review/m4/probe/DawnserviceProbe.java": "0e2f556402291fd37bc01dac0006278e286cdf189104db422bc30494e51472c4",
+    "review/m4/probe/BossHealthProbe.java": "db44bd4ee973186dcc0089c981ea7fd804bba461dcf779bb2e25b9c58f52250c",
+    "tools/m4/audit_dawnservice.py": "fa081aba8179b31c562eaf594ad00a575c8e31eb71b33eb4d7e0f964de6fadcb",
+    ".runtime_sandbox/m4_dawnservice/play/server/owners.txt": "37a017e199bca244c4c2a898a521860be46df05e396fff9d87f14c7038f4e901",
+    "tools/m4/run_surge.py": "c6011368ef518663c81b66672ceac06d2f012f854771a977a3bc554d96e7a8cc",
+    "review/m4/grade-book.json": "cbbb16ace26c73662e6d422bd3f6633e16435975560fdfd44e7c65aff9548219",
+    ".runtime_sandbox/m4_dawnservice/play/paper.log": "186c0042fb849872164e700d11fcbcbe6d3804dc446f7c09d9157238a6e5c72a",
+    ".runtime_sandbox/m4_dawnservice/play/restart.log": "aef5846712c8c7f90e553f89e1c4e07fb28eea0d27c290235596bee7756c55a4"
+  }
+}

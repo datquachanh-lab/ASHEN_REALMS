@@ -1,0 +1,47 @@
+{
+  "scope": "Paper sandbox, synthetic sessions, two submitted buy futures, no client packet or simultaneous lock proof",
+  "jar": "015e5c342acf2c106a23728584c3b6276cb30c8e6f26437a8fc2e07d9cf10f10",
+  "probe": "a443a12fe783646f13299d48a502d0f31856f80f444a0fbfa4323b2c038332fb",
+  "fixture": "4470e6fe38227116fbbffae1b89fe302948a8466b2562306769d59a7554ea338",
+  "lotIds": [
+    "074a2a21-37fb-4759-9599-02a2678cace1",
+    "1edad5be-da52-4417-b9aa-5dae89671b55",
+    "8fd54fbb-2195-4c98-8c11-cda728bc77ea",
+    "68420e83-cc93-4009-bef8-236c801d0b4f",
+    "5fc727e3-bac1-41d9-a821-fec401a96ee6",
+    "640ef4c5-9f70-413b-acfe-37ffdaf9c28a",
+    "19707032-40ca-4c78-8651-1f7e9db0fd6a"
+  ],
+  "runs": [
+    {
+      "label": "fresh",
+      "db": "0c12acf3fa461aa3ee3eb7b6c2d849cf76402dc9a978f2e356dbd317cfc2c200",
+      "log": "748a6402420b724b585d85bcb0a1bd9fa1eb476b301e841909fe44c8d7e705b7",
+      "winner": "e1c40b89-0325-44b8-987d-3d40ca55a21b",
+      "actions": {
+        "AH_OPEN_V1": 7,
+        "AH_SELL_V1": 1,
+        "AH_BUY_V1": 1
+      },
+      "receipts": 9,
+      "openLots": 6,
+      "walletKeys": 7
+    },
+    {
+      "label": "warm",
+      "db": "a2d9620f9d165c134e30fec839138f90fcde2d4358f6feeb4b52ab08d33c9b1e",
+      "log": "658a50be82d2704628be0bc626f09eeee52fc3338af4022e34865a5c2f5ef7f9",
+      "winner": "e1c40b89-0325-44b8-987d-3d40ca55a21b",
+      "actions": {
+        "AH_OPEN_V1": 7,
+        "AH_SELL_V1": 1,
+        "AH_BUY_V1": 1,
+        "AH_CANCEL_V1": 6
+      },
+      "receipts": 15,
+      "openLots": 0,
+      "walletKeys": 7
+    }
+  ],
+  "priorDbRestored": "96c82d629eac5d52eedd98ae319a36c48e7fa4b5f8da68a4f34783fdd79419a6"
+}
