@@ -1,5 +1,13 @@
 # Hội đồng Elarion · Bản thử tại Nexus
 
+## Townwalk83 · Đọc trước khi chọn
+
+Tại Eternal Nexus, gõ `/ashen quest` để so sánh bốn bục. Chọn tay trống và nhấp phải bục để xem lời thề cùng tác dụng nếu thắng. Chỉ xác nhận bằng Shift và nhấp phải lần nữa trong 10 giây nếu muốn dùng phiếu duy nhất của tài khoản trong mùa. Bục có hiệu ứng tắt vẫn cho phép chọn kết truyện.
+
+Sau khi chốt, lệnh và bục cùng hiển thị trạng thái do `CouncilSeason` xác minh. Khi chưa xác minh được, kết truyện vẫn hiện nhưng chưa có thông báo áp dụng hay danh hiệu. Danh hiệu Thần Quyền chỉ hiện nếu phiếu của đời nhân vật đang xem khớp kết cục. Với Tự Do Phàm Trần, đọc bục thắng để xem chặng cá nhân.
+
+[Kiểm tra offline](council-guide83.json) dùng bốn lượt bầu với dữ liệu thử SQLite, mỗi lượt chỉ bật một hiệu ứng. Có kiểm thời điểm sau khi ghi phiếu trước khi nạp kết quả và trường hợp tài khoản đã bỏ phiếu ở đời trước. Chưa kiểm giao diện trong Minecraft.
+
 ## Từ ấn thứ bảy tới kết cục IV · QA64 offline
 
 ### QA71 · Ghi thưởng Guardian cả nhóm

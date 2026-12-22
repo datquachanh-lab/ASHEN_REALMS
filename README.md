@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk82 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk83 · Đang phát triển M6 · RELEASE HOLD**
+
+[Hội đồng Elarion](review/m4/COUNCIL.md) · Xem trước tác dụng của từng kết cục bằng `/ashen quest` hoặc nhấp phải tại bục. Sau bỏ phiếu, chỉ báo hiệu ứng đang áp dụng khi đã xác minh. [2.074/2.074 ca offline](review/m4/council-guide83.json). Gói thử Summit82 vẫn dùng Core 82.
 
 [Summit82](review/m5/SUMMIT82.md) · Một gói QA cho chín thế giới, Core 82, ngoại hình và bốn kết cục. Paper đã kiểm 17 bục và khôi phục từng kết cục sau restart trên bốn bản sao với hồ sơ tổng hợp. Chưa kiểm gameplay bằng client.
 

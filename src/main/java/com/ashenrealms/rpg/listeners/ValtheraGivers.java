@@ -92,7 +92,7 @@ final class ValtheraGivers implements Listener, AutoCloseable {
     java.util.concurrent.CompletableFuture<List<String>> councilGuide(UUID id,long gen){
         if(cycle==null)return java.util.concurrent.CompletableFuture.completedFuture(
                 List.of("§eHội đồng chưa mở. Gõ /ashen tower để về Nexus."));
-        return journal.councilGuide(id,gen,route,cycle).thenApply(result->CouncilGuide.lines(cycle,result));
+        return journal.councilGuide(id,gen,route,cycle).thenApply(result->CouncilGuide.lines(cycle,result,season));
     }
     @EventHandler(priority=EventPriority.NORMAL,ignoreCancelled=true)
     public void tribute(PlayerInteractEvent event){
@@ -255,13 +255,7 @@ final class ValtheraGivers implements Listener, AutoCloseable {
                                 });
                             });
                         }
-                        if(season!=null && season.active(EternalCouncil.Ending.DIVINE_ASCENSION)){
-                            p.sendMessage("§eThần Quyền · +5 điểm phần trăm vào hệ số sát thương nguyên tố của kỹ năng.");
-                            season.title(result).ifPresent(t->p.sendMessage("§6Danh hiệu mùa · §d"+t));
-                        }
-                        if(surge!=null && surge.active())p.sendMessage("§eTro Tàn · Quái thường và tinh anh có thêm cơ hội rơi đá của tầng.");
-                        if(season!=null && season.active(EternalCouncil.Ending.ETERNAL_SEAL))
-                            p.sendMessage("§ePhong Ấn · +5% DEF khi nhận đòn, +10% lượng HP hồi thụ động ngoài giao tranh.");
+                        CouncilGuide.outcome(result,season).forEach(p::sendMessage);
                         if(result.recorded())Bukkit.broadcast(Component.text("Eternal Nexus · "+result.winner().title,NamedTextColor.GOLD));
                         return;
                     }
@@ -270,6 +264,7 @@ final class ValtheraGivers implements Listener, AutoCloseable {
                 }
                 offers.put(id,new Offer(altar,gen,visit,Bukkit.getCurrentTick()));
                 p.sendMessage("§6"+altar.title()+" §f· "+(altar.faction()!=null?"Ủng hộ "+altar.faction().aligned.title:altar.choice().story));
+                if(altar.choice()!=null)p.sendMessage(CouncilGuide.preview(altar.choice(),season));
                 p.sendMessage("§eGiữ Shift và nhấp phải lại trong 10 giây để chốt. "+
                         (altar.faction()!=null?"Một phe mỗi đời nhân vật.":"Một phiếu mỗi tài khoản trong mùa."));
             });
