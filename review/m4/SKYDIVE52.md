@@ -10,9 +10,15 @@ Ngày 22/12/2026, Paper 1.21.4 localhost, SQLite V4. Cả hai vào Nexus ở (0.
 
 Kiểm tra lại bản lưu đã đóng bằng `python -B tools/m4/check_social52.py --after-sha256 f80c3a6d98e8522287b8e5d9dd97cefa9edd11dec5b1074b03b8efed14b7bcfd`.
 
+## Đối soát sau restart 52R
+
+Ngày 22/12/2026, cùng JAR 52. Paper sẵn sàng 18:25:24, dừng sạch 18:55:05, mã 0. Không có lượt vào game. DB sau dừng trùng từng byte với bản 52 sau giao dịch, không còn WAL/SHM. Kiểm tra SQLite chỉ đọc đạt, cả hai hồ sơ giữ nguyên đời nhân vật, thành viên Dawnwatch, A có 120 vàng và 9 đá T3, B có 30 vàng và 1 đá. Vẫn đủ 5 biên nhận, không còn lô mở. Ba kiểm thử trình đối soát trong bộ nhớ đạt.
+
+Đối chiếu lại bằng `python -B tools/m4/check_social52.py --after-sha256 f80c3a6d98e8522287b8e5d9dd97cefa9edd11dec5b1074b03b8efed14b7bcfd --restart-sha256 f80c3a6d98e8522287b8e5d9dd97cefa9edd11dec5b1074b03b8efed14b7bcfd` trên máy có hai bản lưu đã đóng.
+
 ## Các ca còn chờ
 
-- **52R · Chưa chạy.** Dùng bản sao sau khi 52 dừng, cùng JAR 52. Hai người chỉ đọc `/ah wallet`, `/ashen guild list` và `/trade history 5621cadd-95df-4821-ad41-d6063785f906`. Kiểm số dư, bang và lịch sử nêu trên sau restart, không lặp giao dịch.
+- **52R · Client NOT_RUN.** Nếu mở phiên mới, dùng bản sao sau giao dịch 52 và cùng JAR 52. Hai người chỉ đọc `/ah wallet`, `/ashen guild list` và `/trade history 5621cadd-95df-4821-ad41-d6063785f906`. Không lặp giao dịch và không dùng bản 57 cho ca này.
 - **53 · Chưa chạy client.** Dùng bản sao trước khi phục hồi từ mái của Townwalk46 và JAR 53. A vào trước, đứng yên. B vào sau. Chụp F3 hai phía. Hai nhân vật phải ở quảng trường trên nền an toàn, không che mặt nhau. Không dùng bản sau giao dịch để thử spawn vì cả hai đã có vị trí lưu hợp lệ.
 - **51 · Đã đóng.** S05–06 giữ PARTIAL, biến thể tuyết NOT_RUN. Không yêu cầu thử lại chỉ dẫn.
 

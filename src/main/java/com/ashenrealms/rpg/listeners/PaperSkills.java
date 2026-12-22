@@ -71,7 +71,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private BukkitTask timer;
     private boolean open;
     private PaperSkills(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
-        cues=new CastCue(combat.plugin);
+        cues=new CastCue(combat.plugin,this);
         enemyCues=new EnemyCues(combat.plugin);
         this.combat=combat;this.catalog=catalog;this.stats=stats;this.classes=classes;layout=new SkillHotbar(catalog);
         party=new PaperParty(combat,this);
@@ -234,6 +234,15 @@ public final class PaperSkills implements Listener,AutoCloseable {
     }
     GuardianArena guardianParty(Life life){
         return valthera==null || life==null?null:valthera.party(life);
+    }
+    List<Life> trailViewers(Life caster) {
+        var fight=guardianParty(caster);
+        return fight==null?party.fieldAllies(caster)
+                :fight.present().stream().map(m->m.life()).filter(l->!l.id().equals(caster.id())).toList();
+    }
+    UUID trailLink(Life caster,Life viewer) {
+        if(!isAdmitted(caster) || !isAdmitted(viewer) || !resourcesReady(caster) || !resourcesReady(viewer))return null;
+        return scene.encounter(caster,viewer.id());
     }
     boolean endlessActive(){
         var season=valthera==null?null:valthera.season();

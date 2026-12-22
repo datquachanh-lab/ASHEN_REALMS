@@ -6,10 +6,14 @@ import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import static com.ashenrealms.rpg.skills.SkillPorts.*;
 
-/** Caster-only telegraphs and confirmed contact glints. No independent scheduler. */
+/** Shared cast silhouettes with private dust and confirmed contact glints. */
 final class CastCue {
     private final SpellDisplays displays;
-    CastCue(org.bukkit.plugin.Plugin plugin) { displays=new SpellDisplays(plugin); }
+    private final PaperSkills skills;
+    CastCue(org.bukkit.plugin.Plugin plugin,PaperSkills skills) {
+        displays=new SpellDisplays(plugin);
+        this.skills=skills;
+    }
     private static boolean warned;
     record Point(double side, double up, double forward) {}
 
@@ -85,7 +89,7 @@ final class CastCue {
             active.put(p.getUniqueId(),pulse);
             displays.end(p.getUniqueId());
             draw(p,pulse,0);
-            try { displays.begin(p,at,id,pulse.yaw); }
+            try { displays.begin(p,at,id,pulse.yaw,skills); }
             catch(RuntimeException e) { displays.end(p.getUniqueId()); warn(e); }
         } catch (RuntimeException e) { warn(e); }
     }
@@ -99,6 +103,7 @@ final class CastCue {
             try {
                 Player p=online.apply(pulse.life);
                 if (p==null) { displays.end(key); return true; }
+                displays.restrict(p,skills);
                 if (age%2==0) draw(p,pulse,age);
                 else displays.advance(key,pulse.id,pulse.yaw,age,pulse.length);
             } catch (RuntimeException e) { displays.end(key); warn(e); return age>=pulse.length; }

@@ -11,10 +11,11 @@ import org.joml.Vector3f;
 
 import java.util.*;
 
-/** Only the caster sees the local telegraph. Uses the skill clock, no separate tasks. */
+/** Shared segments, visible only to the caster and eligible allies. */
 final class SpellDisplays {
     static final int LIMIT=144;
     private final Plugin plugin;
+    private final SpellAudience audience=new SpellAudience();
     private final Map<UUID,List<BlockDisplay>> active=new HashMap<>();
     private int count;
 
@@ -45,13 +46,42 @@ final class SpellDisplays {
         };
     }
 
-    void begin(Player p,Location origin,String id,double yaw) {
+    void begin(Player p,Location origin,String id,double yaw,PaperSkills skills) {
         UUID key=p.getUniqueId();
         var frame=SpellFrame.of(id,0);
         if(frame.isEmpty() || count+frame.size()>LIMIT) return;
         var parts=new ArrayList<BlockDisplay>();
         active.put(key,parts);
         spawn(parts,origin,frame,yaw,List.of(p));
+        var caster=skills.admittedLife(p);
+        if(caster==null)return;
+        for(var viewer:skills.trailViewers(caster)) {
+            Player to=org.bukkit.Bukkit.getPlayer(viewer.id());
+            if(to==null || p.getWorld()!=to.getWorld() || !viewer.equals(skills.admittedLife(to)))continue;
+            var ticket=new SpellAudience.Ticket(caster,viewer,skills.trailLink(caster,viewer));
+            if(audience.add(ticket,p.getLocation().distanceSquared(to.getLocation()),eligible(p,to)))
+                for(var d:parts)to.showEntity(plugin,d);
+        }
+    }
+
+    private static boolean eligible(Player from,Player to) {
+        return to!=null && to!=from && from.getWorld()==to.getWorld()
+                && !from.isInvisible() && !to.isInvisible()
+                && from.getLocation().distanceSquared(to.getLocation())<=SpellAudience.RADIUS*SpellAudience.RADIUS
+                && from.getTrackedBy().contains(to) && from.canSee(to) && to.canSee(from)
+                && to.hasLineOfSight(from);
+    }
+
+    void restrict(Player p,PaperSkills skills) {
+        UUID key=p.getUniqueId();
+        audience.prune(key,ticket->{
+            var to=org.bukkit.Bukkit.getPlayer(ticket.viewer().id());
+            return to!=null && p.getWorld()==to.getWorld() && ticket.valid(skills.admittedLife(p),skills.admittedLife(to),
+                    skills.trailLink(ticket.caster(),ticket.viewer()),p.getLocation().distanceSquared(to.getLocation()),eligible(p,to));
+        },ticket->{
+            var to=org.bukkit.Bukkit.getPlayer(ticket.viewer().id());
+            if(to!=null && to.isOnline())for(var part:active.get(key))to.hideEntity(plugin,part);
+        });
     }
 
     void spawn(List<BlockDisplay> parts,Location origin,List<SpellFrame.Stroke> frame,double yaw,List<Player> viewers) {
@@ -95,6 +125,7 @@ final class SpellDisplays {
     }
 
     void end(UUID key) {
+        audience.end(key);
         var parts=active.remove(key);
         if(parts==null) return;
         discard(parts);
@@ -106,5 +137,5 @@ final class SpellDisplays {
         parts.forEach(BlockDisplay::remove);
     }
 
-    void clear() { for(var key:List.copyOf(active.keySet())) end(key); }
+    void clear() { audience.clear(); for(var key:List.copyOf(active.keySet())) end(key); }
 }

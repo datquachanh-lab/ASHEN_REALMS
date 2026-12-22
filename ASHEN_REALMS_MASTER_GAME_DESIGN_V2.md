@@ -3,6 +3,8 @@
 
 **16/12/2026 · Minecraft Java 1.21.4 · Paper 232 · Java 21 · SQLite V4 · RELEASE HOLD**
 
+> **Cập nhật 22/12/2026.** [Tiến độ hiện hành](PROJECT_REVIEW.md). Đã kiểm trên hai client mẫu [tổ đội, bang, trao đổi](review/m4/SKYDIVE52.md) và trên một hồ sơ [cổng Nexus đến Dawnwatch](review/m4/QA12_SKYDIVE.md). [Townwalk57](review/m4/SKYDIVE57.md) bổ sung hiển thị kỹ năng cho đồng đội. Hình khối đã có phép đo trên Paper ở bản trước. Chưa nghiệm thu client của 57, hành trình đủ bảy tầng và tải nhiều người.
+
 > **Cập nhật phát triển 20/12/2026.** Các nhãn kế hoạch và “Chờ mở M4” phía dưới ghi mốc 16/12. Đạt đã mở M4 cho Paper sandbox. Xem [bản đồ bảy thế giới](review/m4/MAP_HANDOFF.md), [quái từng tầng](review/m4/HUNTING_ATLAS.md), [điều kiện Guardian](review/m4/GUARDIAN_CONTRIBUTION.md), [Nexus](review/m4/NEXUS.md) và [Hội đồng](review/m4/COUNCIL.md). Các chức năng [đội](review/m4/PARTY.md), [bang](review/m4/GUILD.md), [trao đổi](review/m4/TRADE.md), [đấu giá](review/m4/AUCTION.md) và [danh vọng](review/m4/REPUTATION.md) có bằng chứng thử riêng. Chưa nghiệm thu toàn bộ M4–M6, tích hợp plugin ngoài, cân bằng trên client hay tải 100 người. Mỗi phép đo chỉ áp dụng cho bản ghi trong hồ sơ tương ứng.
 
 **Lời hứa với người chơi.** Từ Nexus, người chơi xây dựng một nhân vật bằng lựa chọn tộc, lớp chiến đấu và trang bị. Mỗi tầng của tháp đặt ra một thử thách mới. Các Thánh Tích thu được trên đường đi dẫn đến quyết định chung về số phận Elarion.

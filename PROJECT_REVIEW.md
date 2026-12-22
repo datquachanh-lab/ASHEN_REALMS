@@ -1,5 +1,11 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+[52R · SQLite sau restart](review/m4/SKYDIVE52.md) đã đối chiếu sau khi tắt Paper sạch. Hồ sơ, bang, số dư và 5 biên nhận giữ nguyên. Không có lượt đăng nhập nên kết quả sau restart ở client vẫn NOT_RUN.
+
+**Townwalk57 · [Góc nhìn đồng đội và tuyến thử hai client](review/m4/SKYDIVE57.md)**. Từ bản này, đồng đội đủ điều kiện ở bãi săn hoặc cùng trận Guardian có thể thấy dải 3D khi ở trong 16 khối và có tầm nhìn. Giới hạn hai hiệu ứng đồng đội mỗi người. Giữ hạt xác nhận đòn trúng riêng cho người đánh. Chưa xác minh trên client hoặc đánh giá tải.
+
+Đạt 47/47 tập trung, 2.028/2.028 hồi quy, không lỗi hay bỏ qua. Đối chiếu 710 tệp đầu vào sau chuẩn hóa xuống dòng. JAR SHA-256 `f909d86542db5ef167446337a925c6eb64df3667eb6b5a0cebdddf3aaf6a0bd1`. Đã chuẩn bị bản sao riêng của Townwalk46 để đo điểm đáp hai người và hiệu ứng cùng phiên. Bằng chứng đo hình khối 55–56 không thay thế kiểm thử góc nhìn 57.
+
 **Townwalk56 · [Xem chuyển động](review/m4/spells56.html) · [Ảnh từng nhịp](review/m4/frames56.png) · [Đối chiếu Paper](review/m4/displays56.json)**. Tham khảo [PixelFX](https://github.com/patch-gg/pixelfx/blob/main/skills/pixelfx/SKILL.md) để điều tiết tốc độ vệt chém, nhấn lõi sáng, tách tia lửa và thu nhỏ đuôi hiệu ứng. Viết bằng Java, không cần thêm mod. Không đổi nhịp sát thương hay vùng trúng đòn.
 
 8/8 kiểm thử tập trung, 2.024/2.024 hồi quy. JAR SHA-256 `dd59cc57af7747aab63a949ad65400d735aadc768058b52f4d99c73385d97fb4`. Hai lượt Paper 55 và 56 đã chạy riêng với công cụ đo, không đăng nhập. Trên 56 đo 32 chuỗi, 381 BlockDisplay, 2.012 phép đối chiếu biến đổi, không vượt sai số 0,005 và không còn UUID hiệu ứng trong world sau thu dọn. Chưa kiểm góc nhìn thực tế, độ mượt hoặc đánh theo đội. Chuyển [V01–V04](review/m4/SKYDIVE55.md) sang JAR 56 khi có phiên Skydive.
