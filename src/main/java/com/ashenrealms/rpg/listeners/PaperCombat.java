@@ -204,6 +204,9 @@ public final class PaperCombat implements AutoCloseable {
     public void questRewards(Player player,int floor){
         if(dawnwatchEnabled())skills.questRewards(player,floor);
     }
+    public void huntHistory(Player player){
+        if(dawnwatchEnabled())skills.huntHistory(player);
+    }
     public void guardianReceipts(Player player,java.util.UUID encounter){
         if(dawnwatchEnabled())skills.guardianReceipts(player,encounter);
     }

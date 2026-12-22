@@ -80,6 +80,29 @@ public final class ValtheraLoot {
     }
 
     public record GuardianReceipt(int floor,UUID encounter,Result reward){}
+    public record HuntEntry(UUID encounter,String mob,int level,boolean shared,long xp,long gold,
+                            Map<String,Integer> materials) {
+        public HuntEntry { materials=Map.copyOf(materials); }
+    }
+
+    /** Only the caller's last five confirmed rewards in one bounded ledger window. */
+    public CompletableFuture<List<HuntEntry>> huntHistory(UUID owner,long generation) {
+        if(generation<=0)return CompletableFuture.failedFuture(new IllegalArgumentException("Missing generation"));
+        return db.forGeneration(owner,generation,c->ledger.<HuntEntry>personalPage(c,owner,null,
+                Set.of(ACTION,HuntShare.ACTION),row->{
+                    if(HuntShare.ACTION.equals(row.action()))
+                        return Optional.of(HuntShare.readShare(c,row,owner,generation));
+                    if(!row.intact() || row.generation()!=generation || !owner.equals(row.ownerUuid()))
+                        throw new SQLException("Unverified personal loot");
+                    var payload=JSON.fromJson(row.payloadJson(),Payload.class);
+                    if(payload==null || payload.kill==null || !owner.equals(payload.kill.owner)
+                            || generation!=payload.kill.generation || !row.txId().equals(payload.kill.transaction()))
+                        throw new SQLException("Wrong personal hunt");
+                    var kill=payload.kill;
+                    var proof=readReceipt(c,kill);
+                    return Optional.of(new HuntEntry(kill.encounter,kill.mob,kill.level,false,proof.xp,proof.gold,proof.materials));
+                }).entries());
+    }
     /** Read committed personal loot only. No settlement, progression or delivery on this path. */
     public CompletableFuture<List<GuardianReceipt>> guardianReceipts(UUID owner,long generation,UUID encounter){
         if(generation<=0)return CompletableFuture.failedFuture(new IllegalArgumentException("Missing generation"));

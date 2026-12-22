@@ -31,6 +31,41 @@ class ValtheraHuntShareTest {
     Member peer(int i){return new Member(ids.get(i),1,1);}
     ValtheraLoot.Kill wolf(){return new ValtheraLoot.Kill(UUID.randomUUID(),ids.getFirst(),1,"valthera_ashen_wolf",1,1);}
     long xp(int i){var id=ids.get(i);return f.db.forGeneration(id,1,c->f.players.findByUuid(c,id).orElseThrow().getXp()).join();}
+    @Test void readOnlyHistorySeparatesOwnerDropsFromSharedXpAfterRestart()throws Exception{
+        var kill=wolf();
+        var ack=service.settleHunt(kill,null,List.of(peer(1))).join();
+        var owner=service.huntHistory(ids.get(0),1).join();
+        var mate=service.huntHistory(ids.get(1),1).join();
+        assertEquals(List.of(new ValtheraLoot.HuntEntry(kill.encounter(),kill.mob(),1,false,13,ack.gold(),ack.materials())),owner);
+        assertEquals(List.of(new ValtheraLoot.HuntEntry(kill.encounter(),kill.mob(),1,true,12,0,Map.of())),mate);
+        assertTrue(service.huntHistory(ids.get(2),1).join().isEmpty());
+        assertThrows(CompletionException.class,()->service.huntHistory(ids.get(1),2).join());
+        f.restart();
+        var again=new ValtheraLoot(f.db,rules,f.manager);
+        assertEquals(owner,again.huntHistory(ids.get(0),1).join());
+        assertEquals(mate,again.huntHistory(ids.get(1),1).join());
+        assertEquals(13,xp(0));assertEquals(12,xp(1));
+        assertEquals(2,f.scalar("select count(*) from item_tx_ledger"));
+    }
+    @Test void historyRejectsDamagedSourceEvenIfShareStillIntact() {
+        service.settleHunt(wolf(),null,List.of(peer(1))).join();
+        f.db.forGeneration(ids.getFirst(),1,c->{
+            try(var st=c.createStatement()){
+                return st.executeUpdate("UPDATE item_tx_ledger SET payload_hash='invalid' WHERE action='VALTHERA_MATERIALS_V1'");
+            }
+        }).join();
+        for(int i:List.of(0,1))assertThrows(CompletionException.class,()->service.huntHistory(ids.get(i),1).join());
+    }
+    @Test void historyIsBoundedAndNewestFirst(){
+        var recent=new ArrayList<UUID>();
+        for(int i=0;i<6;i++){
+            var kill=wolf();
+            service.settleHunt(kill,null,List.of(peer(1))).join();
+            recent.addFirst(kill.encounter());
+        }
+        for(int i:List.of(0,1))assertEquals(recent.subList(0,5),service.huntHistory(ids.get(i),1).join()
+                .stream().map(ValtheraLoot.HuntEntry::encounter).toList());
+    }
     @Test void orphanGuardianNeverBecomesSoloOrSharedHunt() throws Exception {
         var owner=ids.getFirst();
         var before=f.db.forGeneration(owner,1,c->f.players.findByUuid(c,owner).orElseThrow()).join();

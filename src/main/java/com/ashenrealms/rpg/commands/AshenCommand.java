@@ -187,11 +187,12 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                         || plugin==null || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
                     sender.sendMessage(MessageUtils.warn("Chưa mở bảng bãi săn."));
                 else if(args.length==1)plugin.getCombat().hunt(p,null,-1);
+                else if(args.length==2 && args[1].equalsIgnoreCase("history"))plugin.getCombat().huntHistory(p);
                 else if(args.length==2 && args[1].equalsIgnoreCase("join"))plugin.getCombat().joinGuardian(p);
                 else if(args.length==2 && args[1].equalsIgnoreCase("endless"))plugin.getCombat().guideEndless(p);
                 else if(args.length==2 && args[1].toLowerCase(Locale.ROOT).matches("mat_floor_(0[1-9]|1[0-4])|stone_t[1-6]"))
                     plugin.getCombat().huntMaterial(p,args[1].toLowerCase(Locale.ROOT));
-                else sender.sendMessage(MessageUtils.warn("/ashen hunt [mã nguyên liệu hoặc đá T1–T6] · endless để tìm ô Vô Tận · join để đăng ký tại sân."));
+                else sender.sendMessage(MessageUtils.warn("/ashen hunt [mã nguyên liệu hoặc đá T1–T6] · history xem thưởng · endless tìm ô Vô Tận · join đăng ký tại sân."));
                 yield true;
             }
             case "tower" -> {
@@ -780,7 +781,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         if(args.length==2 && args[0].equalsIgnoreCase("hunt") && sender.hasPermission(PERM_PROFILE)
                 && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
             {
-                var names=new java.util.ArrayList<>(List.of("join","endless"));
+                var names=new java.util.ArrayList<>(List.of("join","endless","history"));
                 var items=plugin.getItemRegistry();
                 if(items!=null)items.getMaterials().keySet().stream()
                         .filter(id->id.matches("mat_floor_(0[1-9]|1[0-4])")).sorted().forEach(names::add);

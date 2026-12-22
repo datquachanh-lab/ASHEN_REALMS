@@ -742,6 +742,12 @@ public final class PaperSkills implements Listener,AutoCloseable {
         }));
     }
     void questRewards(Player p,int floor){
+        rewardSummary(p,floor,false);
+    }
+    void huntHistory(Player p){
+        rewardSummary(p,0,true);
+    }
+    private void rewardSummary(Player p,int floor,boolean hunt){
         var life=admittedLife(p);
         var row=combat.data(p);
         var world=p.getWorld();
@@ -755,7 +761,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
             p.sendMessage("Vui lòng chờ hai giây trước khi tra lại.");return;
         }
         directoryRequests.put(life,now);
-        valthera.rewards(life.id(),gen,floor).whenComplete((lines,error)->sessions.post(combat.mailbox,life,()->{
+        var request=hunt?valthera.huntHistory(life.id(),gen):valthera.rewards(life.id(),gen,floor);
+        request.whenComplete((lines,error)->sessions.post(combat.mailbox,life,()->{
             if(!Objects.equals(directoryRequests.get(life),now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
                     || !combat.dawnwatchEnabled() || p.getWorld()!=world || !travelReady(p,life,world.getName())
                     || !CharacterManager.dawnwatchEligible(combat.data(p),gen))return;

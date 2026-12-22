@@ -12,7 +12,7 @@ import java.util.*;
 /** Owner and nearby admitted companions share one kill budget. No secondary Kill or item grants. */
 public final class HuntShare {
     private HuntShare(){}
-    private static final String ACTION="PARTY_HUNT_XP_V1";
+    static final String ACTION="PARTY_HUNT_XP_V1";
     private static final Gson JSON=new Gson();
     public record Member(UUID id,long generation,int level){
         public Member {
@@ -21,6 +21,24 @@ public final class HuntShare {
         }
     }
     private record Receipt(UUID source,ValtheraLoot.Kill kill,Member recipient,long xp){}
+    static ValtheraLoot.HuntEntry readShare(Connection c,ItemTransactionLedger.TxRecord row,UUID owner,long generation)
+            throws SQLException {
+        if(!owner.equals(row.ownerUuid()) || row.generation()!=generation || !ACTION.equals(row.action())
+                || row.state()!=ItemTransactionLedger.TxState.DELIVERED || !row.intact() || row.attempt()!=null)
+            throw new SQLException("Invalid party XP receipt");
+        Receipt receipt=JSON.fromJson(row.payloadJson(),Receipt.class);
+        if(receipt==null || receipt.kill==null || receipt.recipient==null
+                || !owner.equals(receipt.recipient.id) || generation!=receipt.recipient.generation
+                || owner.equals(receipt.kill.owner()) || receipt.xp<0 || !receipt.kill.transaction().equals(receipt.source))
+            throw new SQLException("Unverified party XP recipient");
+        String key=ACTION+"/"+receipt.kill.encounter()+"/"+owner+"/"+generation;
+        if(!key.equals(row.requestKey()) || !UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8)).equals(row.txId()))
+            throw new SQLException("Wrong party XP transaction");
+        // Verify the original kill without exposing the finisher's identity, gold or drops.
+        ValtheraLoot.readReceipt(c,receipt.kill);
+        return new ValtheraLoot.HuntEntry(receipt.kill.encounter(),receipt.kill.mob(),receipt.kill.level(),
+                true,receipt.xp,0,Map.of());
+    }
     interface Passage {boolean admitted(UUID owner,long generation)throws SQLException;}
     /** Same world is checked by the caller. A V4 road is never a party hunting ground. */
     public static boolean withinGround(HuntingAtlas.Floor floor,Valthera.Point member,Valthera.Point kill,
