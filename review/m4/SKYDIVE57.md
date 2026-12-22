@@ -11,6 +11,22 @@ Ngày 22/12/2026, bản 57 dùng JAR `f909d86542db5ef167446337a925c6eb64df3667eb
 
 Ảnh A có trước khi B vào. Không dùng hai ảnh này để xác nhận góc nhìn đồng thời ở cả hai phía, hành trình cổng hoặc hiệu ứng kỹ năng.
 
+## Phiên hai client ngày 22/12/2026 · PARTIAL
+
+Các mốc giờ Việt Nam dưới đây thuộc bản 57. Hai client đánh vào không khí. Lệnh trong log chứng minh thời điểm gửi yêu cầu. Phản hồi 2/5 và hiệu ứng động dựa trên quan sát trực tiếp của Skydive.
+
+| Hạng mục | Kết quả và giới hạn |
+|---|---|
+| Điểm đáp | PASS trong mẫu A vào trước, B vào sau theo tọa độ Paper ở trên. |
+| Valthera | F2 lúc 19:05:37, 19:05:40 và 19:06:19 cho thấy khu thử ở `minecraft:floor_01_valthera`. Ảnh cuối có Scale04A và thanh xanh ghi Scale04A 100%. |
+| Tổ đội | A tạo đội 19:05:50, mời B 19:05:52, B nhận 19:05:55, xem đội 19:05:57, rời 19:06:43, được mời lại 19:06:59 và nhận 19:07:01. Skydive thấy 2/5. |
+| Đòn thường gần | B thấy vệt cam ở khoảng 5,3–5,7 khối khi cùng đội và thấy lại khi trở về gần. Chờ đối chiếu hướng và thời điểm hai góc. |
+| Trước đội, ngoài tầm, sau rời đội | PARTIAL. B không thấy vệt trong các khung quan sát. Hai vị trí X/Z (46,130 / 54,232) và (60,700 / 64,700) cách nhau khoảng 17,94 khối nếu A đứng yên. Hai ảnh cách nhau 39 giây, không xác nhận cự ly lúc đánh. Vệt chỉ kéo dài 4 tick. Chưa kết luận bộ lọc hoạt động đúng hay sai. |
+| Trọng kích | Sau khi vào lại đội, A dùng ô 3 bằng chuột phải. Skydive thấy hiệu ứng ở cả hai góc, A hiện `CAST heavy_strike 0.5s` và STA 94. Chưa xác minh riêng tia trúng đích hoặc chi phí từ một số dư. |
+| Kết thúc | Paper ghi A rời lúc 19:07:17, B lúc 19:07:20. |
+
+**NOT_RUN** cho sát thương thật, tia xác nhận khi trúng, Guardian, class khác và giới hạn hai đòn đồng thời. Không có giao dịch theo báo cáo. Chưa đối chiếu video. Chỉ dùng đoạn game đã cắt, giữ trọn nhịp trước, trong và sau mỗi đòn ở hai góc.
+
 ## Kịch bản Skydive
 
 Mục tiêu là xác minh hai góc nhìn trong cùng một trận. Chỉ chạy khi được báo đúng sandbox 57 sẵn sàng. Không dùng phiên 52R để đánh quái. Không cần mở thêm client ngoài hai nhân vật thử A và B.
