@@ -1,10 +1,12 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**Townwalk60 · Giới hạn vệt chém theo người xem**. Đếm theo người xem thay cho duyệt mọi vệt khi thêm người nhận. Giữ giới hạn hai đòn đồng đội. Kiểm chuỗi thay đổi cự ly và đội, lỗi khi ẩn hiệu ứng, 12.000 thao tác đối chiếu với cách duyệt độc lập. Đạt 152/152 tập trung, 2.039/2.039 hồi quy, 0 bỏ qua. Khớp 714 tệp đầu vào sau chuẩn hóa xuống dòng. JAR SHA-256 `fe41e7143d3dd72491f77bbfe3bf215e96e74f882900da6c587e3301dcccb22c`. Chưa chạy Paper hoặc client bản này.
+
 **Townwalk59 · Nhật ký săn cá nhân**. `/ashen hunt history` hiển thị tối đa 5 kết quả trong 64 biên nhận gần nhất. Người kết liễu xem XP, vàng và vật liệu của mình. Đồng đội xem XP được chia sau khi đối chiếu biên nhận gốc. Lệnh chỉ đọc, không phát lại thưởng. ValtheraHuntShareTest và HuntHistoryTest kiểm tra cả trường hợp biên nhận không hợp lệ và giới hạn thông tin. Đạt 149/149 tập trung, 2.036/2.036 hồi quy, 0 bỏ qua. Đối chiếu 714 tệp đầu vào sau chuẩn hóa xuống dòng. JAR SHA-256 `bed009f1423246bfc3ed358e9c28c0b760e96c6518d4750d358be8c072443902`. Chưa kiểm Paper hoặc client, chưa cài lên sandbox 57.
 
 **Townwalk58 · [Tùy chọn hiệu ứng theo người xem](review/m4/EFFECTS58.md)**. `/ashen effects full|solo|light` chọn lớp trang trí từ đòn tiếp theo trong phiên, giữ cảnh báo quái và tín hiệu trúng đích. Đạt 58/58 tập trung, 2.031/2.031 hồi quy, 0 bỏ qua. Đã đối chiếu 712 tệp đầu vào sau chuẩn hóa xuống dòng. JAR SHA-256 `c29a96ae60baf8e739984db390520d6865c0e4b56aa6e5663d2b590bec8ac698`. Bản phát triển riêng, chưa kiểm Paper hay client.
 
-**Townwalk57 · [Điểm đáp và hiệu ứng tổ đội](review/m4/SKYDIVE57.md)**. Hai hồ sơ đáp tại quảng trường cách nhau 2 khối theo Paper. Skydive thấy vệt cam khi đứng gần đồng đội và Trọng kích ở hai góc. Hiệu ứng tổ đội PARTIAL, chờ clip game cho các ca trước khi lập đội, ngoài 16 khối và sau rời đội. Chưa kiểm trúng đích thực tế.
+**Townwalk57 · [Điểm đáp và hiệu ứng tổ đội](review/m4/SKYDIVE57.md)**. Hai hồ sơ đáp tại quảng trường cách nhau 2 khối theo Paper. Đã đối chiếu bốn đoạn game hai góc. PASS trong mẫu cho lọc vệt trước đội, trong đội gần và xa, sau rời đội và Trọng kích gần. Chưa kiểm trúng đích thực tế, giới hạn đồng thời hoặc Guardian.
 
 [52R · SQLite sau restart](review/m4/SKYDIVE52.md) đã đối chiếu sau khi tắt Paper sạch. Hồ sơ, bang, số dư và 5 biên nhận giữ nguyên. Không có lượt đăng nhập nên kết quả sau restart ở client vẫn NOT_RUN.
 

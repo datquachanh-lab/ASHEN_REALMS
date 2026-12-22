@@ -11,7 +11,24 @@ Ngày 22/12/2026, bản 57 dùng JAR `f909d86542db5ef167446337a925c6eb64df3667eb
 
 Ảnh A có trước khi B vào. Không dùng hai ảnh này để xác nhận góc nhìn đồng thời ở cả hai phía, hành trình cổng hoặc hiệu ứng kỹ năng.
 
-## Phiên hai client ngày 22/12/2026 · PARTIAL
+## Phiên bổ sung 19:13–19:15 ngày 22/12/2026 · PASS trong mẫu hai client
+
+Đã kiểm đúng JAR 57 nêu trên. Bốn đoạn game OBS 1280×720, khoảng 30 fps, góc A bên trái và B bên phải. Giải mã tuần tự 962 khung, dò màu trên vùng quan sát, kiểm trực quan chuỗi khung quanh đòn ở cả hai góc. Đếm từ 0 trong từng đoạn. Tiêu chí là dải chém riêng của A. Chuyển động tay, hạt và màu nền không đủ để tính là dải chém.
+
+| Đoạn QA57 | Khung đối chiếu | Kết quả quan sát |
+|---|---|---|
+| baseline_party_setup · 398 | A có vệt 121–124 và 175. B được kiểm quanh hai đòn, gồm 117–131 và 169–184. | PASS trước đội. B thấy tay A vung, không thấy dải. |
+| party_near_heavy · 333 | 45–49, 91–95. Trọng kích 112–123. | PASS trong đội ở gần. Dải ngang vàng cam hiện trên B. Cung cam Trọng kích hiện trên cả hai, A hiện ô 3 và CAST heavy_strike 0.5s ở khung 115. Không tính đòn đã bắt đầu khi clip mở. |
+| party_far · 160 | A có vệt 63–66 và 109–112. Kiểm cả hai nhịp vung phía B tại 56–75 và 103–122. | PASS theo mẫu xa. B thấy vung tay, không thấy dải. |
+| after_leave · 71 | A có vệt 23–24. B thấy vung tay trong đoạn 16–33, không thấy dải. | PASS một đòn sau rời đội. Loại đòn khung 70 vì clip kết thúc. |
+
+Paper ghi A/B vào Valthera lúc 19:13:37/40, cách nhau khoảng 5,65 khối. A tạo đội 19:14:16, mời 19:14:17, B nhận 19:14:20, xem danh sách 19:14:23, rời 19:15:12. A/B thoát 19:15:22/24. Cự ly xa khoảng 17,94 khối theo tọa độ Skydive, không có phép đo khoảng cách từng tick. Không ghép thời gian clip cắt thành đồng hồ server liên tục.
+
+Đối chiếu bản 57: `PaperSkills.trailViewers` và `PartyManager.supportLink` kiểm đội ngoài Guardian. `SpellDisplays.eligible` và `SpellAudience.Ticket.valid` yêu cầu tầm nhìn, liên kết, phiên hợp lệ và khoảng cách 3D ≤16 khối. `CastCue.tick` gọi `restrict` trong thời gian vệt tồn tại. Kết quả phù hợp với bộ lọc. Không suy ra vệt phải hiện đủ số khung tương ứng với 4 hoặc 10 tick.
+
+**Chưa chứng minh bằng clip** đòn mới sau khi từ xa quay lại gần mà vẫn cùng đội, ngưỡng chính xác 16 khối và việc rút quyền giữa một đòn. **NOT_RUN** cho tia trúng đích, sát thương, phần thưởng, giới hạn hai đòn đồng thời, Guardian và class khác. Không dùng kết quả này nghiệm thu bản 58–60. Không đưa video lên kho mã.
+
+## Phiên đầu ngày 22/12/2026 · PARTIAL tại thời điểm kiểm
 
 Các mốc giờ Việt Nam dưới đây thuộc bản 57. Hai client đánh vào không khí. Lệnh trong log chứng minh thời điểm gửi yêu cầu. Phản hồi 2/5 và hiệu ứng động dựa trên quan sát trực tiếp của Skydive.
 

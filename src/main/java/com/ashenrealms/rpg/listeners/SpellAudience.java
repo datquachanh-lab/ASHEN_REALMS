@@ -17,30 +17,40 @@ final class SpellAudience {
         }
     }
 
-    private final Map<UUID,Set<Ticket>> byCaster=new HashMap<>();
+    private final Map<UUID,Map<UUID,Ticket>> byCaster=new HashMap<>();
+    private final Map<UUID,Integer> showing=new HashMap<>();
 
     boolean add(Ticket ticket,double distanceSquared,boolean visible) {
         if(!ticket.valid(ticket.caster,ticket.viewer,ticket.encounter,distanceSquared,visible))return false;
-        int showing=0;
-        for(var group:byCaster.values())for(var other:group) {
-            if(!other.viewer.id().equals(ticket.viewer.id()))continue;
-            if(other.caster.id().equals(ticket.caster.id()) || ++showing>=MAX_OTHER_CASTS)return false;
-        }
-        return byCaster.computeIfAbsent(ticket.caster.id(),id->new HashSet<>()).add(ticket);
+        UUID viewer=ticket.viewer.id();
+        int count=showing.getOrDefault(viewer,0);
+        if(count>=MAX_OTHER_CASTS)return false;
+        var group=byCaster.computeIfAbsent(ticket.caster.id(),id->new HashMap<>());
+        if(group.putIfAbsent(viewer,ticket)!=null)return false;
+        showing.put(viewer,count+1);
+        return true;
+    }
+
+    private void release(UUID viewer) {
+        showing.compute(viewer,(id,count)->count==1?null:count-1);
     }
 
     void prune(UUID caster,java.util.function.Predicate<Ticket> keep,java.util.function.Consumer<Ticket> revoke) {
         var group=byCaster.get(caster);
         if(group==null)return;
-        for(var it=group.iterator();it.hasNext();) {
+        for(var it=group.values().iterator();it.hasNext();) {
             var ticket=it.next();
             if(keep.test(ticket))continue;
             it.remove();
+            release(ticket.viewer.id());
             revoke.accept(ticket);
         }
         if(group.isEmpty())byCaster.remove(caster);
     }
 
-    void end(UUID caster) { byCaster.remove(caster); }
-    void clear() { byCaster.clear(); }
+    void end(UUID caster) {
+        var group=byCaster.remove(caster);
+        if(group!=null)group.keySet().forEach(this::release);
+    }
+    void clear() { byCaster.clear(); showing.clear(); }
 }
