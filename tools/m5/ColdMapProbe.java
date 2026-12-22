@@ -38,8 +38,20 @@ public final class ColdMapProbe extends JavaPlugin {
                         w=Bukkit.createWorld(new WorldCreator(name).type(WorldType.FLAT).generatorSettings(layers).generateStructures(false));
                     }
                     require(w!=null && w.getName().equals(name) && seen.add(w.getUID()),"identity "+name);
-                    require(w.loadChunk(x>>4,z>>4,false) && w.getBlockAt(x,y-1,z).getType()==Material.GOLD_BLOCK
-                            && w.getBlockAt(x,y,z).isEmpty() && w.getBlockAt(x,y+1,z).isEmpty(),"spawn "+name);
+                    boolean hub=name.equals("world_nexus");
+                    require(w.loadChunk(x>>4,z>>4,false),"spawn chunk "+name);
+                    if(hub){
+                        require(x==0 && y==100 && z==12,"Nexus plaza coordinates");
+                        require(w.getBlockAt(x,y-1,z).getType()==Material.STONE_BRICKS,"Nexus plaza floor");
+                        var feet=w.getBlockAt(x,y,z);
+                        require(feet.isEmpty() || (feet.getBlockData() instanceof org.bukkit.block.data.type.Snow snow
+                                && snow.getLayers()==1),"Nexus plaza feet");
+                        for(int h=y+1;h<w.getMaxHeight();h++)
+                            require(w.getBlockAt(x,h,z).isEmpty(),"Nexus spawn obstructed at Y="+h);
+                    }else{
+                        require(w.getBlockAt(x,y-1,z).getType()==Material.GOLD_BLOCK
+                                && w.getBlockAt(x,y,z).isEmpty() && w.getBlockAt(x,y+1,z).isEmpty(),"spawn "+name);
+                    }
                     if(first){
                         w.setDifficulty(Difficulty.NORMAL);
                         require(w.setGameRule(GameRule.DO_MOB_SPAWNING,false),"spawn ownership "+name);

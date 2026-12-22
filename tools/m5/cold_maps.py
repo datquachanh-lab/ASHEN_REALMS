@@ -8,13 +8,14 @@ from portal_check import sites,audit,Nbt
 from map_pins import inspect
 from quest_edition import ROOT,read,inspect as roads
 from nexus_paper import paths
+from nexus_spawn import PLAZA,check_fresh_nexus
 pf.dst=dst=pf.sandbox/'m4_cold10'
 server=dst/'server'
 template=pf.src/'server'
 release=ROOT/'nexus04'
 archive=release/'Ashen-9-worlds-Regions.zip'
 manifest=read(release/'manifest.json')
-spawns={w:(0,100,12) if w==HUB else xyz for w,k,xyz,r in sites(7,True,(95,66,175)) if not r}
+spawns={w:PLAZA if w==HUB else xyz for w,k,xyz,r in sites(7,True,(95,66,175)) if not r}
 assert __debug__ and len(spawns)==9 and pf.sha(archive)==manifest['sha256']=='74f08091191f0e225c9bde226aef158527ce23520f8c072af13db075c9074c41'
 
 def prepare():
@@ -39,6 +40,7 @@ def prepare():
             z.extract(k,server)
             assert pf.sha(server/k)==manifest['files'][k]
     assert not any(next(server.rglob(k),None) for k in ('uid.dat','level.dat','*.db','playerdata'))
+    check_fresh_nexus(server/HUB)
     with (server/'cold.tsv').open('x') as f:
         for w,xyz in spawns.items():print(w,*xyz,sep='\t',file=f)
 

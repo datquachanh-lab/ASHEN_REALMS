@@ -10,6 +10,12 @@ Paper 1.21.4 build 232 chọn mặt trên của đồng hồ ở Y=140 dù đi�
 
 JAR thử có SHA-256 `3655f1265d5951acf19a6055e7cc458bf94333f5c1a5a305646065cb661d4d0a`. Đã đối chiếu 696 tệp trong src với bản đóng gói, 5 XML kiểm thử tập trung (24 ca), 284 XML hồi quy (2.000 ca), 0 lỗi và 0 bỏ qua. Dữ liệu đầu vào lấy từ bản sao sau khi Paper dừng sạch. Hai hồ sơ đều lưu ở Y=141. Trạng thái khởi động Paper chỉ xác nhận nạp plugin và bản đồ.
 
+## Kiểm tra trước khi tạo bản đồ mới
+
+Chạy `python -B tools/m5/test_nexus_spawn.py -v` tại thư mục dự án. Hai bài kiểm tra đã đạt. Trên ZIP chín thế giới, cột cũ bị chắn ở (0, 140, 0), cột mới có gạch đá ở Y=99 và không khí từ Y=100 đến Y=319. Kiểm tra cũng từ chối nền bị thiếu và vật cản ở độ cao 100, 101, 140 hoặc 319. SHA-256 của ZIP vẫn là `74f08091191f0e225c9bde226aef158527ce23520f8c072af13db075c9074c41`.
+
+ColdMapProbe đã biên dịch với kiểm tra riêng cho Nexus. Khi mở thế giới đã lưu, điểm đứng có thể có một lớp tuyết. Các cổng phụ vẫn kiểm nền vàng và khoảng trống hai khối để giữ trần mỏ Khazrund. Chưa chạy lại quy trình tạo mới cả chín thế giới trên Paper.
+
 ## Kiểm lại bằng Skydive
 
 Chỉ dùng client thử 1.21.4 từ cache và bản sao Paper localhost. Không dùng lệnh quản trị, không nhảy từ mái, không thay đổi kho đồ. Giữ ảnh F2 kèm tọa độ F3 và giờ cho từng mốc.
