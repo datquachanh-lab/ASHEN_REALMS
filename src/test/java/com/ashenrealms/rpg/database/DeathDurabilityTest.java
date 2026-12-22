@@ -101,6 +101,82 @@ class DeathDurabilityTest {
         return Arrays.stream(EquipmentSlot.values()).filter(EquipmentSlot::isArmor).map(this::issueArmor).toList();
     }
 
+    private Snapshot dropped(int dur,int rev) {
+        return new Snapshot(owner,1,11,UUID.randomUUID(),world,"FALL",false,false,
+                State.EFFECTIVE,held(rev),dur);
+    }
+
+    private ItemInstance savedWeapon() {
+        return f.db.forGeneration(owner,1,c->f.items.findById(c,id).orElseThrow()).join();
+    }
+
+    private boolean allowsOff(ItemInstance saved) {
+        return f.db.forGeneration(owner,1,c->deaths.allowsUnarmedJoin(c,owner,1,saved)).join();
+    }
+
+    @Test void lostAfterDropMayJoinOffAndRecoverOnlyOnRealPickup() throws Exception {
+        issue(140,0);
+        var before=savedWeapon();
+        var receipt=deaths.submit(dropped(140,0)).join();
+        f.restart();
+        bind();
+        var after=savedWeapon();
+        assertFalse(allowsOff(before));
+        assertTrue(allowsOff(after));
+        assertTrue(allowsOff(after));
+        assertEquals(after,savedWeapon());
+        assertEquals(130,after.durability().current());
+        assertEquals(1,after.revision());
+        assertEquals(id,f.db.forGeneration(owner,1,c->store.saved(c,owner)).join());
+        var pickup=plan(new WeaponCustody(owner,1,25,9,id,TEMPLATE,0));
+        assertEquals(receipt.snapshot().token(),pickup.claim());
+        assertTrue(pickup.advance());
+        assertFalse(plan(pickup.after()).advance());
+        assertEquals(3,f.scalar("SELECT count(*) FROM item_tx_ledger"));
+    }
+
+    @Test void offReceiptCannotGrantStatsBeforePickupReconciliation() {
+        issue(140,0);
+        deaths.submit(dropped(140,0)).join();
+        var item=savedWeapon();
+        gear.syncUpdatedItemInLoadout(owner,item);
+        assertTrue(allowsOff(item));
+        assertGate(0,10);
+        proof=held(0);
+        assertGate(0,10);
+        var edge=plan(proof);
+        var confirmed=f.db.forGeneration(owner,1,c->deaths.recheck(c,edge.after(),edge)).join();
+        proof=confirmed.after();
+        assertGate(6,18);
+        assertFalse(plan(proof).advance());
+        assertGate(6,18);
+    }
+
+    @Test void absenceWithoutDropDoesNotProveOff() {
+        issue(140,0);
+        assertFalse(allowsOff(savedWeapon()));
+        deaths.submit(damage(140,0)).join();
+        assertFalse(allowsOff(savedWeapon()));
+    }
+
+    @Test void laterKeepInventorySupersedesEarlierDrop() {
+        issue(140,0);
+        deaths.submit(dropped(140,0)).join();
+        assertTrue(allowsOff(savedWeapon()));
+        deaths.submit(damage(130,1)).join();
+        assertFalse(allowsOff(savedWeapon()));
+    }
+
+    @Test void missingSavedSlotOrDifferentLifeCannotUseReceipt() {
+        issue(140,0);
+        deaths.submit(dropped(140,0)).join();
+        var item=savedWeapon();
+        assertFalse(allowsOff(new ItemInstance(id,owner,TEMPLATE,item.rarity(),item.tier(),
+                item.durability(),item.revision(),0,item.sockets(),2)));
+        assertTrue(f.db.forGeneration(owner,1,c->slots.unequip(c,owner,EquipmentSlot.WEAPON)).join());
+        assertFalse(allowsOff(item));
+    }
+
     @Test void deadJoinRechecksReceiptAcrossRestartAndNewSession() throws Exception {
         issue(140,0);
         var snapshot = damage(140,0);

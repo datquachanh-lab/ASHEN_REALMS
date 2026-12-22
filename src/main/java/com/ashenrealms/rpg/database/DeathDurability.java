@@ -151,6 +151,7 @@ public final class DeathDurability {
     public record Proof(UUID tx, String action, String requestKey, String hash) {}
     private static final class History {
         UUID claim;
+        boolean droppedWeapon;
         List<Proof> proof;
         final Map<Integer,ArmorLink> armorLinks = new HashMap<>();
         final Map<Integer,ItemInstance> originals = new HashMap<>();
@@ -606,14 +607,14 @@ public final class DeathDurability {
     }
 
     /** Read both sides of every scoped link. A counter or an unpaired child never proves a transition. */
-    private UUID provenance(Connection c, WeaponCustody live, ItemInstance item, History history) throws SQLException {
+    private UUID provenance(Connection c, ItemInstance item, History history) throws SQLException {
         Set<UUID> rows = new HashSet<>();
         try (var q = c.prepareStatement("""
                 SELECT tx_id FROM item_tx_ledger
                 WHERE owner_uuid=? AND owner_generation_id=? AND (action=? OR instr(request_key,?)=1)
                 """)) {
-            q.setString(1, live.owner().toString());
-            q.setLong(2, live.life());
+            q.setString(1, item.ownerUuid().toString());
+            q.setLong(2, item.generation());
             q.setString(3, ACTION);
             q.setString(4, PREFIX);
             try (var r = q.executeQuery()) {
@@ -633,7 +634,7 @@ public final class DeathDurability {
             check(ids.add(b.summary.deathId), "Duplicate death ID");
             if (s.upgrade != null && b.summary.upgradeHash == null)
                 history.unbound.add(s.upgrade.change.tx());
-            if (b.summary.upgradeHash != null && live.id().equals(s.upgrade.original.instanceId())) {
+            if (b.summary.upgradeHash != null && item.instanceId().equals(s.upgrade.original.instanceId())) {
                 int next = Math.incrementExact(s.upgrade.original.revision());
                 check(next <= item.revision() && revisions.add(next), "Conflicting interrupted upgrade");
                 history.originals.put(next,s.upgrade.original);
@@ -645,20 +646,22 @@ public final class DeathDurability {
             }
             for (var link : b.summary.children)
                 check(rows.contains(link.tx) && children.add(link.tx), "Missing or shared detail");
-            Detail edge = b.detail!=null && live.id().equals(b.detail.instanceId) ? b.detail :
-                    b.armor.stream().filter(a -> live.id().equals(a.instanceId)).findFirst().orElse(null);
+            Detail edge = b.detail!=null && item.instanceId().equals(b.detail.instanceId) ? b.detail :
+                    b.armor.stream().filter(a -> item.instanceId().equals(a.instanceId)).findFirst().orElse(null);
             if (edge==null) continue;
-            check(live.template().equals(edge.template) && edge.revision <= item.revision()
+            check(item.templateId().equals(edge.template) && edge.revision <= item.revision()
                     && weapons.registry().requireTemplate(edge.template).slot().name().equals(edge.slot),
                     "Receipt contradicts instance");
             if (!"DAMAGED".equals(edge.result)) continue;
             check(revisions.add(edge.revision), "Competing transitions");
             history.damage.put(edge.revision,edge);
             var link=b.summary.armorLink;
-            if (link!=null && live.id().equals(link.change.before().id()))
+            if (link!=null && item.instanceId().equals(link.change.before().id()))
                 history.armorLinks.put(edge.revision,link);
             if (edge.revision == item.revision()) {
                 check(item.durability().current() == edge.durability, "Incorrect post-death durability");
+                history.droppedWeapon = !s.keepInventory && edge==b.detail && s.weapon!=null
+                        && s.state==State.EFFECTIVE && "WEAPON".equals(edge.slot);
                 match = s.token;
             }
         }
@@ -887,10 +890,26 @@ public final class DeathDurability {
     }
 
     private History verifiedHistory(Connection c, WeaponCustody live, ItemInstance item) throws SQLException {
-        scope(c,live.owner(),live.life());
+        check(live.owner().equals(item.ownerUuid()) && live.life()==item.generation()
+                && live.id().equals(item.instanceId()) && live.template().equals(item.templateId()),
+                "Incorrect history subject");
+        return verifiedHistory(c,item);
+    }
+
+    /** Proof for OFF admission only. A death receipt never proves present custody or authorizes delivery. */
+    public boolean allowsUnarmedJoin(Connection c,UUID owner,long life,ItemInstance saved) throws SQLException {
+        scope(c,owner,life);
+        if (!saved.isOwnedBy(owner) || saved.generation()!=life
+                || !saved.instanceId().equals(weapons.saved(c,owner))
+                || !saved.equals(items.findById(c,saved.instanceId()).orElse(null))) return false;
+        return verifiedHistory(c,saved).droppedWeapon;
+    }
+
+    private History verifiedHistory(Connection c, ItemInstance item) throws SQLException {
+        scope(c,item.ownerUuid(),item.generation());
         try {
             var history = new History();
-            history.claim = provenance(c,live,item,history);
+            history.claim = provenance(c,item,history);
             history.proof = chain(c,item,history);
             return history;
         } catch (RuntimeException invalid) {

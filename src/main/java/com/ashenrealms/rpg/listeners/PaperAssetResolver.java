@@ -188,6 +188,12 @@ public final class PaperAssetResolver {
                 && Integer.valueOf(0).equals(tags.get(REVISION, PersistentDataType.INTEGER));
     }
 
+    static boolean absentFromView(Player p,UUID id) {
+        if (id==null || outsidePlayerInventory(p,id)) return false;
+        for (var stack:p.getInventory().getContents()) if (isId(stack,id)) return false;
+        return true;
+    }
+
     static int locate(Player p, UUID id) {
         if (id == null) return -1;
         if (isId(p.getInventory().getItem(0), id)) return 0;

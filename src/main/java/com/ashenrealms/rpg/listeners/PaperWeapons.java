@@ -178,6 +178,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
             throw new IllegalStateException("Không còn giữ đúng trang bị.");
         equipment.equip(row, EquipmentSlot.WEAPON, item);
         active.put(row.getUuid(), proof);
+        unarmed.remove(row.getUuid());
         recalc(p, row, proof.epoch(), reason);
         refreshLabel(p,proof,item);
     }
@@ -715,6 +716,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         if (epoch(id) == session) {
             writing.remove(id);
             armorSlots.remove(id);
+            unarmed.remove(id);
             checking.remove(id);
             held.remove(id);
         }
@@ -1014,6 +1016,9 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
 
     // Main thread only. Keep the original admission, including its original deadline.
     private final Map<UUID,Join> waiting = new HashMap<>();
+    // This exception only permits remaining OFF while the exact saved instance is absent.
+    record Dropped(long session,ItemInstance item) {}
+    private final Map<UUID,Dropped> unarmed=new HashMap<>();
 
     private void afterPickup(Player p) {
         UUID id=p.getUniqueId();
@@ -1049,6 +1054,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                            Runnable admit, Runnable deny) {
         if (!valid.getAsBoolean()) return;
         active.remove(token.owner());
+        unarmed.remove(token.owner());
         Join join=new Join(token,valid,admit,deny);
         waiting.put(token.owner(),join);
         requestCheck(token.owner(),token.generation(),token.session(),join);
@@ -1080,8 +1086,19 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         if (active.containsKey(id)) return;
         var saved = equipment.getLoadout(id).weapon().orElse(null);
         if (saved == null) {
-            if (join!=null) verifyArmorOnly(p,id,life,session,join);
+            if (join!=null) verifyUnarmed(p,id,life,session,join,null);
             return;
+        }
+        if (join!=null || new Dropped(session,saved).equals(unarmed.get(id))) {
+            try {
+                if (PaperAssetResolver.absentFromView(p,saved.instanceId())) {
+                    if (join!=null) verifyUnarmed(p,id,life,session,join,saved);
+                    return;
+                }
+            } catch (RuntimeException invalid) {
+                held.add(id);
+                return;
+            }
         }
         UUID ticket = UUID.randomUUID();
         checking.put(id,ticket);
@@ -1097,26 +1114,51 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         }
     }
 
-    // Armor-only sessions have no weapon callback. Read persisted resources first, then
-    // verify current physical armor immediately before publishing the final stat snapshot.
-    private void verifyArmorOnly(Player p,UUID id,long life,long session,Join join) {
+    // A missing stack alone never proves an OFF transition. Keep the original join deadline.
+    private void verifyUnarmed(Player p,UUID id,long life,long session,Join join,ItemInstance missing) {
         var ticket=UUID.randomUUID();
         checking.put(id,ticket);
         var resources=core.getResourceManager();
-        core.getDatabaseManager().forGeneration(id,life,c -> resources.readCustody(c,join.token()))
+        core.getDatabaseManager().forGeneration(id,life,c -> {
+            if (missing!=null && !deathStore.allowsUnarmedJoin(c,id,life,missing)) return null;
+            return resources.readCustody(c,join.token());
+        })
                 .whenComplete((raw,error)->onMain(()->{
             if (checking.get(id)!=ticket || waiting.get(id)!=join || session!=epoch(id)
                     || core.getCharacterManager().generation(id)!=life) return;
+            boolean resume=false;
             try {
                 if (error!=null || !join.valid().getAsBoolean() || pending.containsKey(id)
-                        || writing.containsKey(id) || uncertain.contains(id) || !reconcileArmor(p,life,session,true))
+                        || writing.containsKey(id) || uncertain.contains(id) || active.containsKey(id)
+                        || Bukkit.getPlayer(id)!=p || p.isDead() || core.getDatabaseManager().requiresReconciliation())
                     throw new IllegalStateException("Unverified armor admission",error);
+                if (missing!=null && !PaperAssetResolver.absentFromView(p,missing.instanceId())) {
+                    checking.remove(id,ticket);
+                    resume=true;
+                    requestCheck(id,life,session,join);
+                    return;
+                }
+                if (missing!=null && raw==null) {
+                    resume=true; // No qualifying receipt. Wait for a real pickup or the original timeout.
+                    return;
+                }
+                if (!reconcileArmor(p,life,session,true)) throw new IllegalStateException("Unverified armor");
                 var data=current(p,life,session);
                 var loadout=equipment.getLoadout(id);
-                if (loadout.weapon().isPresent()) throw new IllegalStateException("Weapon changed");
-                var stats=equipment.previewWithLoadout(data,loadout,core.getStatManager());
+                if (!Objects.equals(missing,loadout.weapon().orElse(null)) || (missing!=null
+                        && !PaperAssetResolver.absentFromView(p,missing.instanceId())))
+                    throw new IllegalStateException("Weapon changed");
+                var stats=equipment.previewWithLoadout(data,missing==null ? loadout :
+                        loadout.withUnequipped(EquipmentSlot.WEAPON),core.getStatManager());
                 if (!join.valid().getAsBoolean() || !resources.completeCustody(raw,session,stats))
                     throw new IllegalStateException("Retired armor admission");
+                if (missing!=null) {
+                    unarmed.put(id,new Dropped(session,missing));
+                    // previewWithLoadout only computed resource limits. Publish the session snapshot
+                    // through the live weapon gate (still OFF) before completeAliveJoin.
+                    recalc(p,data,session,"unarmed after death drop");
+                    p.sendMessage("§eVũ khí không có trong túi sau khi tử trận. Bạn đang vào tay không. Nhặt lại đúng món để đối soát.");
+                }
                 held.remove(id);
                 refreshOnJoin(p,life,session);
                 join.admit().run();
@@ -1125,7 +1167,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
                 if (waiting.get(id)==join) join.deny().run();
             } finally {
                 checking.remove(id,ticket);
-                waiting.remove(id,join);
+                if (!resume) waiting.remove(id,join);
             }
         }));
     }

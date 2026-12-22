@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk83 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk84 · Đang phát triển M6 · RELEASE HOLD**
+
+[Client QA83 · Antigravity](review/m4/QA83_CLIENT_PROGRESS.md) · Đã kiểm hai người cùng săn, tổ đội, kho bang, trao đổi và chợ trong phạm vi báo cáo. [Core 84](review/m4/QA84_RECOVERY.md) xử lý đăng nhập tay không sau khi rơi kiếm có biên nhận và giảm phát lại gói skin. [2.082/2.082 ca offline](review/m4/recovery84.json). Chưa kiểm bản sửa bằng client.
 
 [Hội đồng Elarion](review/m4/COUNCIL.md) · Xem trước tác dụng của từng kết cục bằng `/ashen quest` hoặc nhấp phải tại bục. Sau bỏ phiếu, chỉ báo hiệu ứng đang áp dụng khi đã xác minh. [2.074/2.074 ca offline](review/m4/council-guide83.json). Gói thử Summit82 vẫn dùng Core 82.
 

@@ -156,7 +156,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
             scheduled = false;
             R4Roster roster = R4Roster.resolve(online);
-            if (!published.equals(roster.slots())) {
+            if (!roster.canReuse(published,online.keySet())) {
                 try {
                     active = pack.publish(roster);
                     published = roster.slots();

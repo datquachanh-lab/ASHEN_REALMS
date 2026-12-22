@@ -62,6 +62,17 @@ public record R4Roster(Map<Integer, Look> slots, Set<Integer> conflicts) {
         conflicts = Set.copyOf(conflicts);
     }
 
+    /** Keep the existing ZIP only when every occupied slot, including unresolved slots,
+     * already renders correctly. Empty slots are discarded on the next real publication. */
+    boolean canReuse(Map<Integer,Look> published,Set<UUID> online) {
+        if (online.isEmpty()) return published.isEmpty();
+        for (UUID player:online) {
+            int index=slot(player);
+            if (!Objects.equals(slots.get(index),published.get(index))) return false;
+        }
+        return true;
+    }
+
     /** Include unselected and still-loading players. A shared slot must never use last-writer wins. */
     public static R4Roster resolve(Map<UUID, Optional<Look>> online) {
         Map<Integer, Optional<Look>> seen = new HashMap<>();
