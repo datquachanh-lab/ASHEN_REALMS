@@ -1,4 +1,4 @@
-"""Reconcile sealed Townwalk46 snapshots and optionally the closed QA12 copy."""
+"""Reconcile the sealed Townwalk46 sale through successive closed QA12 copies."""
 from pathlib import Path
 import argparse
 import json
@@ -18,11 +18,23 @@ def verify_restart(seed, final, restarted):
     return result
 
 
-def check(restart_hash=None):
+def closed_copy(run, original_hash, final_hash):
+    require(len(final_hash) == 64 and all(c in '0123456789abcdef' for c in final_hash),
+            'expected lowercase SHA-256')
+    launch = (run / 'launch.log').read_text(encoding='utf8').splitlines()
+    require(launch and launch[-1] == '0' and launch[0] == 'ashen_realms.db ' + original_hash,
+            'missing copy provenance or clean exit')
+    require('All I/O tasks to complete' in (run / 'paper.log').read_text(encoding='utf8'),
+            'missing shutdown')
+    return snapshot(run / 'server/plugins/AshenRPG/ashen_realms.db', final_hash)
+
+
+def check(restart_hash=None, townwalk51_hash=None):
+    require(townwalk51_hash is None or restart_hash is not None, 'missing Townwalk47c')
     seed = snapshot(ROOT / 'fresh/fixture.db',
                     '94c9ef492510dcd09377299f2bb2357737bea862f0b74a08a71f8f36de538bc1')
-    final = snapshot(ROOT / 'server/plugins/AshenRPG/ashen_realms.db',
-                     '0b3f7d0ae0b84a5410357eadf6144d03cf7a84f053c5b5ce45aafd4981ea4223')
+    sale_hash = '0b3f7d0ae0b84a5410357eadf6144d03cf7a84f053c5b5ce45aafd4981ea4223'
+    final = snapshot(ROOT / 'server/plugins/AshenRPG/ashen_realms.db', sale_hash)
     result = audit(seed, final, expected_players=2)
     actors = {r['username']: r['uuid'] for r in seed['players']}
     require(set(actors) == {'Scale04A', 'Scale04B'}, 'pair')
@@ -45,20 +57,18 @@ def check(restart_hash=None):
         if message == 'Scale04A left the game': events.append('quit')
         if message.startswith('Scale04B issued server command: /ah confirm '): events.append('confirm')
     require(events == ['join','quit','confirm','join','quit'], 'seller availability')
-    if restart_hash:
-        run = ROOT.parent / 'm4_townwalk47c'
-        launch = (run / 'launch.log').read_text(encoding='utf8').splitlines()
-        require(launch and launch[-1] == '0' and launch[0] ==
-                'ashen_realms.db 0b3f7d0ae0b84a5410357eadf6144d03cf7a84f053c5b5ce45aafd4981ea4223',
-                'missing copy provenance or clean exit')
-        require('All I/O tasks to complete' in (run / 'paper.log').read_text(encoding='utf8'),
-                'missing shutdown')
-        restarted = snapshot(run / 'server/plugins/AshenRPG/ashen_realms.db', restart_hash)
+    if restart_hash is not None:
+        restarted = closed_copy(ROOT.parent / 'm4_townwalk47c', sale_hash, restart_hash)
         result['afterRestart'] = verify_restart(seed, final, restarted)
+        if townwalk51_hash is not None:
+            last = closed_copy(ROOT.parent / 'm4_townwalk51', restart_hash, townwalk51_hash)
+            result['afterTownwalk51'] = verify_restart(seed, restarted, last)
     return dict(result, lot=LOT, sellerOfflineAtConfirmation=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--qa12-sha256', help='Expected SHA-256 of the closed Townwalk47c DB')
-    print(json.dumps(check(parser.parse_args().qa12_sha256), indent=2))
+    parser.add_argument('--townwalk51-sha256', help='Also verify the next closed copy against Townwalk47c')
+    args = parser.parse_args()
+    print(json.dumps(check(args.qa12_sha256, args.townwalk51_sha256), indent=2))

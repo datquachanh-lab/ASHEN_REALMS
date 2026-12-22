@@ -141,7 +141,7 @@ final class PaperParty {
                 other.sendMessage("§6✦ Tổ đội §f· "+player.getName()+" · "+step.label()+" · /ashen party list");
         });
     }
-    private static final String HELP="§e/ashen party create | invite <tên> | accept <tên> | decline <tên> | leave | list | chat <tin> | rally | ready | endless";
+    private static final String HELP="§e/ashen party create | invite <tên> | accept <tên> | decline <tên> | rejoin | leave | list | chat <tin> | rally | ready | endless";
     void command(Player p,String[] args){
         var actor=seat(p);
         if(actor==null){p.sendMessage("§eChọn lớp và đợi nhân vật sẵn sàng.");return;}
@@ -155,6 +155,10 @@ final class PaperParty {
         if(action.equals("endless") && args.length==2){announceStage(p,actor,group);return;}
         if(action.equals("list") && args.length<=2){
             if(group==null){
+                if(manager.returnTarget(actor,Bukkit.getCurrentTick())!=null){
+                    p.sendMessage("§eBạn vừa ngắt kết nối. §fGõ /ashen party rejoin để trở lại đội cũ.");
+                    return;
+                }
                 p.sendMessage("§eBạn chưa có tổ đội. §fGõ /ashen party create để lập đội hoặc /ashen party accept <tên> để nhận lời mời.");
                 return;
             }
@@ -189,7 +193,24 @@ final class PaperParty {
             p.sendMessage("§eĐợi trận Guardian kết thúc để đổi đội.");return;
         }
         Result result;
-        if(args.length==2 && action.equals("create")){
+        if(args.length==2 && action.equals("rejoin")){
+            int tick=Bukkit.getCurrentTick();
+            var previous=manager.returnTarget(actor,tick);
+            if(previous==null){
+                p.sendMessage("§eKhông còn lượt trở lại đội. Hãy xin lời mời mới.");return;
+            }
+            for(var member:previous.members()){
+                var other=resolve(member);
+                if(!visible(p,other) || skills.guardianParty(skills.admittedLife(other))!=null){
+                    p.sendMessage("§eĐội cũ chưa sẵn sàng.");return;
+                }
+            }
+            if(manager.rejoin(actor,previous,tick)){
+                p.sendMessage("§aĐã trở lại tổ đội.");
+                broadcast(p,manager.roster(actor),p.getName()+" đã trở lại đội.");
+            }else p.sendMessage("§eĐội đã thay đổi. Hãy xin lời mời mới.");
+            return;
+        }else if(args.length==2 && action.equals("create")){
             result=manager.create(actor);
             if(result==Result.OK)p.sendMessage("§aĐã lập đội riêng. Dùng /ashen party invite <tên> hoặc đăng ký một mình.");
         }else if(args.length==2 && action.equals("leave")){
@@ -303,7 +324,7 @@ final class PaperParty {
     void quit(SessionKey key){
         readiness.quit(key);
         messages.quit(key);
-        manager.quit(key);
+        manager.disconnect(key,Bukkit.getCurrentTick());
         bars.entrySet().removeIf(e->{if(!e.getKey().session().equals(key))return false;e.getValue().removeAll();return true;});
     }
     void close(){bars.values().forEach(BossBar::removeAll);bars.clear();manager.clear();messages.clear();readiness.clear();}

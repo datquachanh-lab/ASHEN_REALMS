@@ -2,6 +2,8 @@
 
 ## Lô Skydive khi người bán ngoại tuyến
 
+Townwalk51 dừng sạch lúc 18:13:19. Đã chạy lại lệnh Townwalk47c bên dưới với tham số bổ sung `--townwalk51-sha256 429d93720aa119df71cc7becffbfc0e9a21ecd682f6d7a3827e23295d2c26b29`. Chuỗi bản sao 46 → 47c → 51 khớp số dư, đời nhân vật, ba biên nhận và không còn lô mở.
+
 **Đối chiếu sau QA12 đạt trong mẫu này.** Paper Townwalk47c khởi động từ bản sao dữ liệu đã chốt của Townwalk46, dừng sạch lúc 17:41:42 ngày 22/12/2026, mã thoát 0. Không còn WAL hay SHM. Kiểm tra toàn vẹn SQLite đạt. Cả ba biên nhận giữ nguyên toàn bộ trường. Không còn lô mở. Đời nhân vật và số dư giữ nguyên sau lần mua, A có 150 vàng và 8 đá T3, B có 0 vàng và 2 đá T3. Đây là đối chiếu dữ liệu lưu, chưa kiểm tra giao diện chợ sau restart. Năm phép thay đổi trên bản sao trong RAM về vàng, tên, đời, số lượng và nội dung biên nhận đều bị phát hiện.
 
 Lệnh kiểm tra lại trên máy QA có các bản lưu gốc là `python -B tools/m4/check_skydive_sale.py --qa12-sha256 06a8cef21747599d0838f883b3f2a531052f9e75e293929f2fdf5b8f2a7cdf2a`.

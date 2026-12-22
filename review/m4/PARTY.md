@@ -1,5 +1,11 @@
 # Tổ đội săn quái và Guardian
 
+## Trở lại đội sau khi mất kết nối
+
+Townwalk52 bổ sung `/ashen party rejoin`. Sau khi đăng nhập lại, dùng `/ashen party list` để xem gợi ý. Người chơi có 2.400 tick từ lúc ngắt kết nối (khoảng hai phút ở 20 TPS). Chỉ nhân vật cùng đời trong phiên kế tiếp đủ điều kiện. Không tự vào đội hay giữ chỗ. Nếu thành viên thay đổi, đã chủ động rời đội, hết hạn hoặc máy chủ khởi động lại thì cần lời mời mới. Đội trưởng cũ trở lại với tư cách thành viên. Không khôi phục báo sẵn sàng, quyền vào trận hoặc hiệu ứng từ phiên trước.
+
+**Skydive · Kiểm trên bản 52 khi có sandbox.** A và B lập đội 2/5 tại Nexus. B ngắt rồi vào lại, dùng `/ashen party list` và `/ashen party rejoin`. Chụp danh sách hai bên và HUD, kiểm A vẫn là trưởng nhóm. B nhập lại lệnh một lần, đội phải còn 2/5. Sau `/ashen party leave`, B thử lại và phải bị từ chối. Không giao dịch hay vào sân Guardian.
+
 ## Nhận diện đồng đội trên thanh HP
 
 Townwalk50 tính chiều dài nhãn sau khi lọc người chơi cùng thế giới, có thể nhìn thấy và có dữ liệu HP hợp lệ. Với một đồng đội, thanh hiện đủ tối đa 16 ký tự. Với hai, ba hoặc bốn đồng đội, mỗi tên có lần lượt 13, 9 hoặc 6 ký tự. Tên dài giữ lại hai ký tự cuối. Nếu các nhãn vẫn giống nhau, hậu tố số phân biệt vị trí trong danh sách đang hiện. Số này có thể đổi khi đồng đội rời vùng hiển thị. Dùng `/ashen party list` để xem tên đầy đủ.

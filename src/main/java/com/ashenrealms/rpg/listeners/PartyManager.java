@@ -25,9 +25,18 @@ final class PartyManager {
     }
     private final Map<UUID,Roster> groups=new HashMap<>();
     private final Map<UUID,Invite> offers=new HashMap<>();
+    static final int RETURN_TICKS=2400;
+    private record Return(Seat previous,Roster remaining,int tick,Seat admitted) {}
+    private final Map<UUID,Return> returns=new HashMap<>();
     private long serial;
     Collection<Roster> teams(){return new HashSet<>(groups.values());}
     void admit(Seat s){
+        returns.computeIfPresent(s.id(),(id,r)->{
+            if(r.admitted!=null)return r.admitted.equals(s)?r:null;
+            if(s.generation()!=r.previous.generation()
+                    || s.session().sessionEpoch()<=r.previous.session().sessionEpoch())return null;
+            return new Return(r.previous,r.remaining,r.tick,s);
+        });
         var old=groups.get(s.id());
         if(old!=null)old.members.stream().filter(m->m.id().equals(s.id()) && !m.equals(s)).findFirst().ifPresent(this::leave);
         var invite=offers.get(s.id());
@@ -48,7 +57,10 @@ final class PartyManager {
     }
     private void publish(List<Seat> members){
         var r=new Roster(++serial,members);
-        for(var seat:members)groups.put(seat.id(),r);
+        for(var seat:members){
+            returns.remove(seat.id());
+            groups.put(seat.id(),r);
+        }
     }
     Result create(Seat s){
         if(groups.containsKey(s.id()))return Result.BUSY;
@@ -58,6 +70,8 @@ final class PartyManager {
     }
     void prune(int now){
         offers.values().removeIf(i->Integer.compareUnsigned(now-i.tick,TTL)>=0);
+        returns.values().removeIf(r->Integer.compareUnsigned(now-r.tick,RETURN_TICKS)>=0
+                || roster(r.remaining.leader())!=r.remaining);
     }
     Result invite(Seat s,Seat target,int now){
         prune(now);
@@ -102,7 +116,33 @@ final class PartyManager {
         if(group!=null)group.members.stream().filter(s->session.equals(s.session)).findFirst().ifPresent(this::leave);
         offers.values().removeIf(i->i.target.session.equals(session) || i.leader.session.equals(session));
     }
-    void clear(){groups.clear();offers.clear();}
+    void disconnect(SessionKey session,int now){
+        var prior=groups.get(session.uuid());
+        var ticket=returns.get(session.uuid());
+        if(ticket!=null && ticket.admitted!=null && ticket.admitted.session().equals(session))
+            returns.remove(session.uuid());
+        quit(session);
+        if(prior==null || prior.members.size()<2)return;
+        for(var old:prior.members)if(old.session().equals(session)){
+            var next=prior.leader().equals(old)?prior.members.get(1):prior.leader();
+            var remaining=roster(next);
+            if(remaining!=null)returns.put(old.id(),new Return(old,remaining,now,null));
+        }
+    }
+    Roster returnTarget(Seat s,int now){
+        prune(now);
+        var r=returns.get(s.id());
+        return r!=null && s.equals(r.admitted) && !groups.containsKey(s.id())?r.remaining:null;
+    }
+    boolean rejoin(Seat s,Roster expected,int now){
+        if(expected==null || returnTarget(s,now)!=expected || expected.members.size()>=LIMIT)return false;
+        var members=new ArrayList<>(expected.members);
+        members.add(s);
+        offers.remove(s.id());
+        publish(members);
+        return true;
+    }
+    void clear(){groups.clear();offers.clear();returns.clear();}
     boolean compatible(Roster reserved,Seat s){
         return reserved==null?!groups.containsKey(s.id()):reserved==roster(s);
     }
