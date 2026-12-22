@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[QA61R · Kiểm lại đội săn](review/m4/SKYDIVE61.md)**. Đã tắt sạch sau khi Skydive dừng trước giao chiến do không điều khiển được hướng nhìn. Hai hồ sơ đầy HP. Trong 16 bảng chỉ đổi thời điểm cập nhật hồ sơ. Kết liễu và chia thưởng NOT_RUN. Đã kiểm vị trí cho phương án dùng bàn phím, chưa chạy lại.
+
 **Townwalk61 · [Kết quả hai client](review/m4/SKYDIVE61.md) · PARTIAL.** Đã kiểm vệt gần → xa → gần ở ngoài thành và thông báo đội săn. A/B còn sống khi tắt sạch, B còn 32,44 HP. Không có biên nhận mới hoặc thay đổi XP, vàng, vật liệu. Chưa kiểm chia thưởng sau kết liễu. Dùng bản sao đầy HP của 57 cho lượt sau.
 
 **Townwalk61 · [Kiểm tra đội săn](review/m4/SKYDIVE61.md)**. `/ashen hunt party` cho biết bãi hiện tại, chế độ đóng góp và điều kiện sơ bộ của đồng đội nhìn thấy nhau nếu hạ quái tại vị trí người gọi. Chỉ đọc, giữ nguyên cơ chế phát thưởng. 155/155 tập trung, 2.042/2.042 hồi quy, 0 bỏ qua. Đối chiếu 716 tệp sau chuẩn hóa xuống dòng. JAR SHA-256 `6b52799186f000c3163d47707fd927d75a78b89d2c02f78338642140462598da`. Trước phiên, SQLite và hai playerdata khớp bản 57 đã tắt sạch.

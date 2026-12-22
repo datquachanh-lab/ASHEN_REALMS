@@ -1,5 +1,19 @@
 # Townwalk61 · Hai Vanguard ở Rừng thông
 
+## QA61R · 22/12/2026 · PARTIAL
+
+Bản sao mới từ 57, cùng JAR 61. Paper ghi A vào 21:29:57, B vào 21:30:00, A tạo đội và mời lúc 21:30:11/13, B gửi chấp nhận lúc 21:30:16. Hai HUD sau đó có tên đồng đội và 100%. B gọi hunt party lúc 21:30:04, :18 và :55. Thông báo ngoài bãi và một lần vung vào không khí theo Skydive. Log ghi lệnh, không ghi nguyên văn phản hồi. Chưa xác định nguyên nhân điều khiển chuột.
+
+- F2 21:31:42 của B khớp playerdata (37,706 / 66 / 24,008), hướng 126,75° / −3,60°. F2 21:31:47 của A có dòng B đã rời. A lưu tại (46,130 / 66 / 54,232), hướng 90° / 0°. Góc đầu và cuối của từng nhân vật khớp nhau. Ảnh không chứng minh góc nhìn giữ nguyên ở mọi tick.
+- B rời 21:31:44, A rời 21:31:48. Stop 21:32:24, lưu đủ world và hoàn tất I/O 21:32:25, mã 0. SQLite integrity_check đạt, không còn WAL/SHM. SHA-256 sau tắt `a0510362c4ce51858f8b7ef7e1c84796a8ab5b45eb21061ae8bdb98ecb26b1d3`. Đối chiếu 16 bảng với 57 chỉ khác hai thời điểm players.updated_at. Hash DB nguồn 57 và 61 vẫn khớp các mốc bên dưới.
+- A/B còn sống, mỗi người có 345,95 HP Core, Health Vanilla 20, DeathTime 0. Cùng cấp 1, XP 0. A giữ 150 vàng và 8 stone_t3, B giữ 0 vàng và 2 stone_t3. Ba biên nhận cũ giữ nguyên, không có Kill hay Reconcile kill mới. **NOT_RUN** cho kết liễu, chia XP, vàng, vật liệu và lịch sử sau trận. Không cấp bù.
+
+### Lượt đề xuất dùng hướng nhìn cố định
+
+Dùng một bản sao đầy HP, ưu tiên hai người điều khiển. Kiểm tra F3 của A vẫn hướng Tây (yaw 90°, pitch 0°). Đường đi bộ từ hai vị trí lưu của 57 qua X/Z (46,36), (37,21) đến A (20,66,−26) và B (40,66,−26) có trên bản lưu 61R. Đoạn X=15–41 tại Z=−26 có nền và hai khối trống. Atlas V4 xác nhận hai vị trí và điểm mục tiêu ví dụ (18,5 / 66 / −25,5) cùng bãi. Các điểm chỉ dùng căn hướng, không đảm bảo quái sẽ xuất hiện.
+
+Chỉ thử nếu có quái thường đứng riêng về phía X giảm, B an toàn và cả hai cùng bãi. A dùng A/D chỉnh Z, W/S chỉnh X. Ô 1 có tầm 3,2 khối, nửa góc 35° theo skills.yml và PaperSkillScene.contains. Dùng nút đánh sẵn có hoặc gán tạm Attack/Destroy vào một phím trống trong game rồi trả lại. Không cần xoay camera khi quái đã ở trước mặt. B giữ 20–24 khối tới mục tiêu và tự theo dõi nguy hiểm. Không quan sát được cả hai hoặc bị áp sát từ phía sau thì dừng. Nếu không thể bố trí, để người thật điều khiển A, Skydive phụ trách B. Không ép spawn hay đánh bù.
+
 **Đã dừng sạch · PARTIAL · 22/12/2026, giờ Việt Nam.** JAR `6b52799186f000c3163d47707fd927d75a78b89d2c02f78338642140462598da`. Paper ghi A/B vào lúc 19:37:37/42, lập đội 19:37:57, nhận mời 19:38:03, xem danh sách 19:38:05. Skydive xác nhận 2/5. B thoát 19:46:01, A thoát 19:46:02. Đóng bằng stop, lưu đủ world, hoàn tất I/O 19:47:20, mã 0. Không còn WAL/SHM. Lỗi lấy khóa công khai Yggdrasil ở localhost ngoại tuyến, không kiểm xác thực online.
 
 ## Kết quả và phạm vi
