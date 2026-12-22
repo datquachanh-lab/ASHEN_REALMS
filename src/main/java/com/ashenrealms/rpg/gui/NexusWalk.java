@@ -96,10 +96,25 @@ public final class NexusWalk {
         }
         return null;
     }
+    // The final two blocks are deliberately excluded from the path grid.
+    // A ten-tick sample can skip the approach square entirely.
+    static String threshold(Route route,int bx,int by,int bz){
+        var a=route.origin;
+        int dx=bx-a.x(),dz=bz-a.z();
+        if(by!=a.y() || Math.abs(dx)>2 || Math.abs(dz)>2)return null;
+        if(a.inside(a.world(),bx,by,bz))return "";
+        if(Math.abs(dx)==2)return "Đi về giữa cổng tại X "+a.x()+".";
+        return "Bước về phía "+(dz<0?"Nam":"Bắc")+" qua cổng để kiểm tra điều kiện.";
+    }
     public boolean advance(Player p,int tick){
         var origin=route.origin;
         if(!origin.world().equals(p.getWorld().getName()))return false;
         var at=p.getLocation();
+        String hint=threshold(route,at.getBlockX(),at.getBlockY(),at.getBlockZ());
+        if(hint!=null){
+            if(!hint.isEmpty())p.sendMessage("§6"+name+" · "+hint);
+            return false;
+        }
         int here=key(at.getBlockX(),at.getBlockZ());
         int to=next(route,at.getBlockX(),at.getBlockZ());
         if(to<0 || Math.abs(at.getY()-origin.y())>1){

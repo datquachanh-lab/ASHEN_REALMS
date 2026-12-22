@@ -4,6 +4,27 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.ashenrealms.rpg.gui.NexusWalk.*;
 import static com.ashenrealms.rpg.gui.TowerDirectory.Gate;
 class NexusWalkTest {
+    @Test void missedLastSampleDoesNotSendPlayersBackToPlaza(){
+        for(var g:Gate.values()){
+            var a=g.route.origin;
+            int direction=Integer.signum(a.z());
+            int front=a.z()-2*direction;
+            assertNull(threshold(g.route,a.x(),a.y(),front-direction));
+            assertEquals(-1,next(g,a.x(),front));
+            for(int dx=-1;dx<=1;dx++){
+                assertTrue(threshold(g.route,a.x()+dx,a.y(),front).contains(direction>0?"Nam":"Bắc"));
+                assertEquals("",threshold(g.route,a.x()+dx,a.y(),front+direction));
+            }
+            assertNull(threshold(g.route,a.x(),a.y()+1,front));
+            assertNull(threshold(g.route,a.x()+3,a.y(),front));
+            assertTrue(threshold(g.route,a.x()+2,a.y(),front).contains("X "+a.x()));
+        }
+    }
+    @Test void finaleExitAlsoStopsAtTheThreshold(){
+        var route=com.ashenrealms.rpg.world.TowerPortal.Route.ETERNAL_HOME;
+        assertTrue(threshold(route,0,100,22).contains("Nam"));
+        assertEquals("",threshold(route,0,100,23));
+    }
     @Test void dawnwatchStallLeavesRoomForBothShoulders(){
         var route=com.ashenrealms.rpg.world.TowerPortal.Route.DAWNWATCH;
         int here=key(-36,27), to=next(route,-36,27);

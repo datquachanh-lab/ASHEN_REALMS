@@ -26,6 +26,13 @@ Skydive xác nhận trên client 1.21.4 rằng A thấy quảng trường, thôn
 
 Đối chiếu độc lập lúc 17:19:19, playerdata ghi minecraft:floor_01_valthera tại (95.5, 66, 175.5), UUID thế giới khớp uid.dat của Valthera. Paper ghi lần vào lại lúc 17:19:21 đúng thế giới và tọa độ trên. Chưa kiểm B hay nhân vật hoàn toàn mới trong lượt này.
 
+Đã xem trực tiếp sáu F2 trên máy thử. Ảnh 17.16.33 xác nhận tọa độ quảng trường, 17.16.39 có hướng dẫn khi chưa lập đội, 17.16.47 có thông báo đủ quyền và ánh sáng. Ảnh 17.18.36 cho thấy tuyến trước quầy. Hai ảnh dưới đây đều hiển thị F3 tại minecraft:floor_01_valthera (95.500, 66.000, 175.500). Ảnh thứ hai còn có thông báo vào lại. Không dùng hai ảnh này để kết luận về chiều về hoặc restart Paper.
+
+| Ảnh gốc ngày 22/12/2026 | Mốc | SHA-256 |
+|---|---|---|
+| 2026-12-22_17.19.13.png | Ngay sau chuyển cổng | `333E2875BD3A309168D150C143224B8E591AFAAE50E604AE1F01E1EA7CEEBFAB` |
+| 2026-12-22_17.19.24.png | Sau đăng nhập lại | `43E6A85FF96717B234A3F96742BBAD049F2D4C3CEDA7258C4B412E1C05B30956` |
+
 ### Vướng cạnh quầy · cần kiểm thêm
 
 Trên bản lưu Townwalk46, ván gỗ tại (-37, 100, 28) kết thúc ở X=-36. Hàng bí ngô bắt đầu từ Z=29. Với chiều rộng người chơi mặc định 0,6, tại X=-35,820 mép trái bằng -36,120 và khi Z=27,700 mép trước chạm Z=28. Đi thẳng theo +Z sẽ vướng 0,12 khối theo chiều ngang. Dịch nhẹ về +X tới -35,5 trước Z=27,7 rồi đi về Nam sẽ chừa 0,2 khối.
@@ -51,14 +58,30 @@ Bản lưu Townwalk46 có đúng một lớp tuyết trên bệ vàng tại (0, 
 
 Kiểm tra tĩnh trên bản lưu đã dừng bằng `python -B tools/m4/portal_check.py <server> --floors 7 --finale --weathered` đạt 25/25 vị trí. Bỏ cờ để giữ kiểm tra nghiêm ngặt cho map mới. Sáu ca kiểm tra bệ cổng, năm ca đường đi và hai ca spawn đều đạt. Java đạt 24/24 tập trung và 2.002/2.002 hồi quy. Chưa kiểm chiều về bằng client với Townwalk48. Khi có bản thử mới, từ Dawnwatch đi qua cổng (95, 66, 212) và đối chiếu UUID của Nexus, vị trí (0.5, 100, 44.5) cùng lớp tuyết còn nguyên.
 
-## Lượt tiếp theo trên bản có cả sửa chiều về và HUD
+## Townwalk51 · Chỉ dẫn sát cổng
 
-Chỉ thực hiện khi được báo sandbox mới đã sẵn sàng. Giữ nguyên nhân vật A ở Dawnwatch và B ở bản lưu mái đồng hồ, dùng hai client thử từ cache.
+Ảnh 17.19.13 còn dòng “Trở lại quảng trường để bật đường sáng”. Không biết tick phát dòng này. PaperSkills lấy mẫu mỗi 10 tick. Nếu bước từ Z=46 sang Z=48 mà không lấy mẫu tại Z=47, NexusWalk.next trả -1 vì lưới đường đi loại hai ô cuối. Tại X=-36, Y=100, Z=48, bản sửa hướng về Nam. Từ Z=49 trong vùng chuyển tầng thì dừng chỉ dẫn im lặng. Ở mép ngoài cách tâm hai ô theo X thì nhắc về giữa cổng. Không thay đổi quyền mở cổng, đích đến hay chuyển động.
 
-1. A mở F3, kiểm tra vị trí (95.5, 66, 175.5) tại Valthera. Gõ `/ashen tower` một lần. Đi thẳng hướng Nam, giữ X gần 95,5 và Y=66. Tâm cổng ở Z=212, cách điểm xuất phát 37 khối. Tuyến tĩnh trong bản lưu cũ không có bậc. Nếu thấy thông báo từ chối, chụp F2 và dừng.
-2. Kiểm tra A về đúng world_nexus gần (0.5, 100, 44.5). Chụp vị trí và nền bệ. Không phá tuyết. Nếu tuyết đã tan, chỉ ghi nhận chiều về bình thường.
-3. B đăng nhập, kiểm tra ra quảng trường ở (0.5, 100, 12.5). Hai người dùng `/ashen party list`. Nếu chưa có đội, A dùng `/ashen party create`, `/ashen party invite Scale04B` và B dùng `/ashen party accept Scale04A`. Kiểm tra A thấy Scale04B và B thấy Scale04A trên thanh HP.
-4. B mở hướng dẫn Valthera rồi thử đi qua đoạn quầy đã ghi ở trên. Nếu B chuyển tầng, kiểm tra thanh HP của A không tiếp tục hiển thị B ở khác thế giới. Ghi riêng từng quan sát. Không mua bán hoặc đổi vật phẩm.
+Kiểm lại bằng client khi B tới quầy và qua cổng. Chụp F2 trước và sau khi bước qua. Không coi dòng chat cũ còn lưu là thông báo vừa phát. Chưa xác nhận đường đi từng tick trong lượt của A.
+
+Townwalk51 đạt 17/17 kiểm thử tập trung và 2.009/2.009 hồi quy, không bỏ qua ca nào. Đối chiếu 699 đầu vào gồm src và pom.xml. Trên bản lưu đã đóng Townwalk46, kiểm tra ba ô ngang và bốn ô dọc từ điểm kết thúc đường sáng đến tâm từng cổng ở Nexus và cửa về từ Eternal Nexus. Cả 108 cột có nền đặc tại Y=99, không khí hoặc tuyết một lớp tại Y=100 và không khí tại Y=101. Kết quả hình học không chứng minh quyền qua cổng hay hiển thị trong game.
+
+## Skydive · Lượt kiểm Townwalk51
+
+**Trạng thái ban đầu của cả tám ca là NOT_RUN.** Chỉ dùng Paper sandbox Townwalk51 tại `127.0.0.1:25755`, client 1.21.4 từ cache. Cùng địa chỉ từng phục vụ bản 47. Đối chiếu bản đang chạy với SHA-256 trong PROJECT_REVIEW trước khi quy kết quả cho bản 51. Nếu server chưa chạy hoặc khác bản, ghi BLOCKED. Không tự khởi động lại. Không đổi đồ, giao dịch, phá khối, dùng lệnh quản trị hay nhảy từ mái.
+
+| Ca | Thao tác của Skydive | Bằng chứng để chấm PASS |
+|---|---|---|
+| S01 | Scale04A vào trước, mở F3, chụp F2 trước khi đi. | Vẫn ở floor_01_valthera (95.5, 66, 175.5) sau lần khởi động Paper mới. |
+| S02 | A đi về Nam theo +Z, giữ X gần 95,5. Chụp tại Z≈209 rồi bước vào cổng (95,66,212). | Về Nexus gần (0.5,100,44.5), đứng an toàn. Chụp F3 và bệ. Nếu không chứng minh có tuyết, ghi riêng biến thể tuyết NOT_RUN. |
+| S03 | Scale04B đăng nhập, chụp F3 trước khi đi. | B từ bản lưu mái Y=141 xuất hiện ở quảng trường (0.5,100,12.5). Nếu còn trên mái, dừng B. |
+| S04 | Khi cùng Nexus, cả hai gõ `/ashen party list`. Nếu đều chưa có đội, A gõ `/ashen party create`, `/ashen party invite Scale04B`, B gõ `/ashen party accept Scale04A`. | Danh sách hai phía 2/5, A trưởng nhóm. Sau hai giây, ảnh HUD A đọc đủ Scale04B và ảnh HUD B đọc đủ Scale04A kèm % HP. Nếu đã có đội đúng thì bỏ qua bước tạo. |
+| S05 | B mở `/ashen tower`, chọn Valthera, đến (-36,100,18). Đi về Nam tại X≈-35,82. Dừng trước Z=27,7, chụp điểm sáng, theo hướng ngang về X≈-35,50 rồi đi tiếp. | Ánh sáng hướng về giữa làn, người chơi đi qua Z=30 không cần nhảy. Nếu tự lách mà không thấy chỉ dẫn, chỉ xác nhận đi được. |
+| S06 | B chụp F3 tại Z≈46, đi qua cổng (-36,100,50), chụp F3 ngay khi tới. So sánh chat trước và sau. | Tới Dawnwatch (95.5,66,175.5). Ghi riêng nếu có dòng mới yêu cầu về quảng trường. Nếu chưa thấy mốc Z=48 thì chưa chứng minh nhánh bỏ qua ô cuối. |
+| S07 | A đứng yên ở Nexus. Sau khi B qua cổng, đợi hai giây rồi chụp cả hai HUD và xem lại danh sách đội. | Không còn thanh HP đồng đội khác thế giới. Hai người vẫn cùng tổ đội. |
+| S08 | B ngắt kết nối bình thường rồi đăng nhập lại một lần. Chụp F3. | Đúng Valthera tại vị trí đã thoát, không bị kéo về Nexus. Không suy ra tổ đội vẫn tồn tại từ riêng ảnh F3. |
+
+Mỗi ca trả một dòng `mã | người chơi | giờ | world và XYZ | quan sát thực tế | tên ảnh F2 | ngoại lệ`. Nếu cổng từ chối, giữ nguyên thông báo và dừng các bước phụ thuộc. Kết thúc bằng Disconnect bình thường. Codex đối chiếu log, ảnh và bản lưu. Thiếu bằng chứng từng phần ghi PARTIAL, trái kỳ vọng khi đủ điều kiện ghi FAIL, thiếu điều kiện ghi BLOCKED, chưa chạy ghi NOT_RUN.
 
 ## Quy trình gốc QA12
 
