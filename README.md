@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk42 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk43 · Đang phát triển M6 · RELEASE HOLD**
+
+[Trao đổi trực tiếp](review/m4/TRADE.md) · Đề nghị chưa đủ xác nhận được hủy khi một bên đổi thế giới, chết hoặc thoát. Đạt 69/69 ca tập trung và 1.987/1.987 ca hồi quy. Đã kiểm số dư và biên nhận trên Paper với phiên mô phỏng.
 
 [Tiến độ toàn dự án](PROJECT_REVIEW.md) · [Quái và bãi săn M4](review/m4/README.md) · [Bản đồ chín thế giới M5](review/m5/summit05/README.md) · [Tổ đội M6](review/m4/PARTY.md)
 

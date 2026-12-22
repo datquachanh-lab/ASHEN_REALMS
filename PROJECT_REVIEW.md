@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+Townwalk43 · [Hủy phiếu trao đổi khi đổi thế giới, chết hoặc thoát](review/m4/TRADE.md#khi-một-bên-đổi-thế-giới-chết-hoặc-rời-phiên). 69/69 tập trung, 1.987/1.987 hồi quy. Paper với phiên mô phỏng từ chối ba phiếu cũ, thực hiện một giao dịch và ghi hai biên nhận. Chưa kiểm bằng client thật.
+
 Townwalk42 · [Bảy tình huống trả kết quả báo chặng](review/m5/summit05/party-late.json) qua hàng đợi Paper. Phiên và đội mô phỏng. Năm tình huống mất hiệu lực không lưu báo chặng, kết quả đưa vào hai lần chỉ được nhận một lần. Chưa kiểm tin nhắn trên client.
 
 Townwalk42 · [So chặng Vô Tận trong tổ đội](review/m4/PARTY.md#so-chặng-vô-tận-trước-khi-qua-cổng). Lệnh `/ashen party endless` và `/ashen party list`. Đạt 325/325 tập trung, 1.982/1.982 hồi quy. [Paper](review/m5/summit05/party-stage.json) xác nhận 11 cặp cùng chặng và 10 cặp lệch vòng trên cùng tầng, 16 bảng SQLite giữ nguyên. Chưa thử lệnh bằng người chơi thật.

@@ -424,6 +424,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         bridge.advance();scene.prune();int tick=Bukkit.getCurrentTick();
         cues.tick(tick,this::online);
         party.tick(tick);
+        if(tick%20==0)trade.expire(tick);
         directory.tick(tick);
         if (recovery != null && tick % 20 == 0) recovery.prune(combat.life.clock.monotonicNanos());
         earlyBasic.clear();
@@ -1453,7 +1454,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     void quit(SessionKey key) {
         party.quit(key);
         guild.quit(key);
-        trade.quit(key);
+        trade.retire(key);
         auction.quit(key);
         Life l = sessions.current.get(key.uuid());
         if (l == null || !l.session().equals(key)) return;
@@ -1462,6 +1463,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     }
     private void retire(Life l) { retire(l,false); }
     private void retire(Life l,boolean worldChange) {
+        release(()->trade.retire(l.session()));
         release(()->directory.retire(l));
         if (worldChange && recovery != null) recovery.suspend(l, combat.life.clock.monotonicNanos());
         if(combat.hud!=null) combat.hud.onLifeRetired(l);

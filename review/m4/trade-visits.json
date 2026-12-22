@@ -1,0 +1,36 @@
+{
+  "focused": {
+    "tests": 69,
+    "xml": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "9a542fa8bf13dab0e9f518cfd872d4dcfea30a70a561b7e60deddf1cf145a8b5"
+  },
+  "regression": {
+    "tests": 1987,
+    "xml": 282,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "3bd0ea6bd84131e73dd6458233e4ccebcdb46cfdf4954f787d05a5593354c02a"
+  },
+  "scope": "Real Paper expiry and SQLite settlement. Simulated sessions, retire calls and confirmations. No clients or actual death/world events.",
+  "expiryObservedAtTickDelta": 625,
+  "denied": 3,
+  "applied": 1,
+  "tx": "1ce26c7f-e70d-4925-8319-1d641ac19220",
+  "receipts": 2,
+  "sellerGoldDelta": 30,
+  "sellerStoneT3Delta": -1,
+  "files": {
+    ".runtime_sandbox/m4_trade/gate-input/fixture.db": "afee6479fa2bc70c7d783864a3de402806159134a9b9a17a3faa76fd300f7157",
+    ".runtime_sandbox/m4_trade/gate-input/owners.txt": "6008100bddbc586e5c81e88932862b28d0c0f261d7a52166fa60de7b707e14bc",
+    ".runtime_sandbox/m4_townwalk43/summit-tradevisit01/ran-AshenRPG/ashen_realms.db": "710186bb8d40d0671913e91f86f8635bf5cafdc2578b0a88640a37ef347073fa",
+    ".runtime_sandbox/m4_townwalk43/target/AshenRPG.jar": "090ab64f645c8f894fa6865ba80c94f69b23bccd438f20284ba6a182d21f4472",
+    "tools/m5/TradeVisitProbe.java": "97dc0388a79f6cce029aa6ae9bdf5366284d5838a3632933539bc08153b6526f",
+    ".runtime_sandbox/m4_townwalk43/summit-tradevisit01/fit.log": "dec7701310ab4241cc49772ed1ce9bdcca44c6d409011cd25a1019cfd0d40031",
+    ".runtime_sandbox/m4_townwalk43/summit-tradevisit01/ran.jar": "7f885fb17e7f1854b9220a11e2194eb861662c3edf41a80bad33ec0eab5525be",
+    "tools/m5/summit_hunt.py": "b6080f4a98cd7cb1ea54ce0d9d5a2574a0e1560ddd1fb0ed20eeb41bd7c1b583"
+  }
+}

@@ -13,7 +13,7 @@ import org.bukkit.entity.Player;
 
 final class PaperTrade {
     private static final String HELP="§6/trade <tên> <mã đưa> <số> <mã nhận> <số>\n§fVí dụ /trade An stone_t3 2 gold 150 · /trade cancel\n§7/trade history [mã đề nghị]";
-    private final Map<Member,Agreement> offers=new HashMap<>();
+    private final TradePreviews offers=new TradePreviews();
     private final Set<Member> pending=new HashSet<>();
     private final Set<Member> reading=new HashSet<>();
     private final PaperCombat combat;
@@ -28,22 +28,24 @@ final class PaperTrade {
         return a!=null&&b!=null&&a!=b&&a.getWorld()==b.getWorld()&&a.canSee(b)&&b.canSee(a)
                 &&a.getLocation().distanceSquared(b.getLocation())<=64;
     }
-    private void remove(Agreement agreement){
-        offers.remove(agreement.offer().left(),agreement);
-        offers.remove(agreement.offer().right(),agreement);
-    }
     private void notify(Member m,String message){
         var p=Bukkit.getPlayer(m.id());
         if(m.equals(skills.guild.member(p)))p.sendMessage(message);
     }
     private void cancel(Agreement agreement){
-        agreement.cancel();
-        remove(agreement);
-        notify(agreement.offer().left(),"§eĐề nghị giao dịch đã đóng.");
-        notify(agreement.offer().right(),"§eĐề nghị giao dịch đã đóng.");
+        if(offers.cancel(agreement))closed(agreement,"Đề nghị giao dịch đã đóng.");
     }
-    void quit(SessionKey key){
-        for(var m:List.copyOf(offers.keySet()))if(m.session().equals(key))cancel(offers.get(m));
+    private void closed(Agreement a,String reason){
+        String msg="§e"+reason+" · "+a.offer().id();
+        notify(a.offer().left(),msg);
+        notify(a.offer().right(),msg);
+    }
+    void retire(SessionKey key){
+        var a=offers.retire(key);
+        if(a!=null)closed(a,"Đã hủy đề nghị do một bên đổi thế giới, chết hoặc rời phiên.");
+    }
+    void expire(int tick){
+        for(var a:offers.expire(tick))closed(a,"Đề nghị đã hết hạn.");
     }
     private void preview(Player p,Player peer,Leg give,Leg receive,UUID id){
         p.sendMessage("§7Mã đề nghị · "+id);
@@ -83,21 +85,21 @@ final class PaperTrade {
             history(p,viewer,args);return;
         }
         int now=Bukkit.getCurrentTick();
-        for(var expired:new HashSet<>(offers.values()))if(!expired.offer().live(now))cancel(expired);
+        expire(now);
         var m=seat(p);
         if(m==null||pending.contains(m)){p.sendMessage("§eĐợi nhân vật sẵn sàng.");return;}
         var agreement=offers.get(m);
         if(args.length==5){
             Player other=Bukkit.getPlayerExact(args[0]);
             Member target=seat(other);
-            if(target==null||!near(p,other)||agreement!=null||offers.containsKey(target)||pending.contains(target)){
+            if(target==null||!near(p,other)||agreement!=null||offers.get(target)!=null||pending.contains(target)){
                 p.sendMessage("§eCần hai người sẵn sàng trong bán kính 8 khối và chưa có giao dịch.");return;
             }
             try{
                 var offer=new Offer(UUID.randomUUID(),m,target,new Leg(args[1],Integer.parseInt(args[2])),
                         new Leg(args[3],Integer.parseInt(args[4])),now);
                 agreement=new Agreement(offer);
-                offers.put(m,agreement);offers.put(target,agreement);
+                offers.add(agreement);
                 preview(p,other,offer.give(),offer.receive(),offer.id());
                 preview(other,p,offer.receive(),offer.give(),offer.id());
             }catch(IllegalArgumentException bad){p.sendMessage(HELP);}
@@ -112,7 +114,7 @@ final class PaperTrade {
         var b=Bukkit.getPlayer(o.right().id());
         if(!near(a,b)||!o.left().equals(seat(a))||!o.right().equals(seat(b))){cancel(agreement);return;}
         if(!agreement.confirm(m,o.id(),now)){p.sendMessage("§eChờ người còn lại xác nhận.");return;}
-        remove(agreement);
+        if(!offers.detach(agreement))return;
         pending.add(o.left());pending.add(o.right());
         var service=new TradeManager(combat.plugin.getDatabaseManager(),combat.plugin.getCharacterManager());
         service.settle(agreement,now).whenComplete((result,error)->{

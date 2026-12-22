@@ -1,5 +1,13 @@
 # Trao đổi trực tiếp
 
+## Khi một bên đổi thế giới, chết hoặc rời phiên
+
+Townwalk43 hủy đề nghị còn chờ ngay khi Core kết thúc lượt hiện diện của một bên. Kể cả khi quay lại cùng địa điểm, hai người phải tạo và xác nhận đề nghị mới. Khi đã đủ hai xác nhận và chuyển sang xử lý, đóng phiên không hủy giao dịch. Nếu chưa thấy kết quả, hãy dùng `/trade history <mã đề nghị>` trước khi giao dịch tiếp.
+
+Trước đây, một xác nhận có thể còn hiệu lực khi cả hai quay lại gần nhau trong cùng phiên sau khi đổi thế giới. [TradePreviews](../../src/main/java/com/ashenrealms/rpg/listeners/TradePreviews.java) tách đề nghị đang mở khỏi giao dịch đã gửi. [PaperSkills](../../src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java) thu hồi lúc kết thúc lượt hiện diện. Hết 600 tick thì nút xác nhận mất hiệu lực. Máy chủ dọn phiếu mỗi 20 tick và khi xử lý lệnh, nên thông báo có thể đến muộn hơn hạn một chút.
+
+[Kết quả](trade-visits.json) · 69/69 tập trung và 1.987/1.987 hồi quy, không bỏ qua ca nào. [Phép thử Paper](../../tools/m5/TradeVisitProbe.java) thu hồi đề nghị từ từng phía và quan sát phiếu thứ ba đã tự đóng khi kiểm ở tick 625. Cả ba bị từ chối. Phiếu thứ tư đã tách khỏi danh sách chờ, vẫn xử lý khi gọi thu hồi. [Đối soát](../../tools/m5/audit_trade_visits.py) xác nhận một đá T3 đổi 30 vàng, hai biên nhận cùng mã, không có giao dịch thừa. Phiên, thao tác xác nhận và lời gọi thu hồi được mô phỏng. Chưa kiểm sự kiện chết, đổi thế giới hoặc tin nhắn trên client. Sandbox không lấy được khóa Yggdrasil.
+
 ## Xem giao dịch cũ hơn
 
 Trong bản phát triển, gõ `/trade history` rồi nhấn **Xem giao dịch cũ hơn**. Nút có thể xuất hiện cả khi trang hiện tại trống vì phần thưởng đi săn cũng tạo biên nhận. Mỗi lần đọc tối đa 64 dòng tiêu đề và một dòng để kiểm tra còn dữ liệu. Nếu đủ năm kết quả trước khi hết trang, lần tiếp theo bắt đầu ngay sau biên nhận thứ năm được hiển thị.
