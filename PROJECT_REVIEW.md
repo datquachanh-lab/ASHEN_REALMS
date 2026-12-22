@@ -1,6 +1,6 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
-Townwalk51 · [QA12 và chỉ dẫn sát cổng](review/m4/QA12_SKYDIVE.md). Hai ảnh F3 cùng log Paper xác nhận A ở Dawnwatch ngay sau chuyển và khi đăng nhập lại trên bản 47. Bản 51 giữ các sửa đổi 48–50 và xử lý trường hợp bỏ qua ô sáng cuối. Đạt 17/17 tập trung, 2.009/2.009 hồi quy. Chưa kiểm bản 51 trên client. JAR thử SHA-256 `d18943356473233eb74b3d976d1fc9e9997aa04b4fe9ac7272910b1f48a51016`.
+Townwalk51 · [QA12 và chỉ dẫn sát cổng](review/m4/QA12_SKYDIVE.md). Hai ảnh F3 cùng log Paper xác nhận A ở Dawnwatch ngay sau chuyển và khi đăng nhập lại trên bản 47. Bản 51 giữ các sửa đổi 48–50 và xử lý trường hợp bỏ qua ô sáng cuối. Đạt 17/17 tập trung, 2.009/2.009 hồi quy. [Client Townwalk51](review/m4/QA12_SKYDIVE.md#kết-quả-townwalk51) đạt S01–04 và S07–08 trong phạm vi đã đo. S05–06 PARTIAL, biến thể tuyết NOT_RUN. B rời đội khi ngắt phiên, vị trí vẫn giữ nguyên. JAR thử SHA-256 `d18943356473233eb74b3d976d1fc9e9997aa04b4fe9ac7272910b1f48a51016`.
 
 Townwalk50 · [Phân biệt đồng đội trên thanh HP](review/m4/PARTY.md#nhận-diện-đồng-đội-trên-thanh-hp). Đạt 28/28 tập trung và 2.007/2.007 hồi quy. [Kịch bản thử gộp](review/m4/QA12_SKYDIVE.md) chưa chạy trên client. SHA-256 của bản thử gồm sửa chiều về, hướng dẫn tránh quầy và nhãn HP là `26e8e36b4efdf7f81277c866fe9e488415c28a743596d65320876310f0f6d928`.
 

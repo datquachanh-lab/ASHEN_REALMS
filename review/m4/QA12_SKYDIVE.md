@@ -66,9 +66,28 @@ Kiểm lại bằng client khi B tới quầy và qua cổng. Chụp F2 trước
 
 Townwalk51 đạt 17/17 kiểm thử tập trung và 2.009/2.009 hồi quy, không bỏ qua ca nào. Đối chiếu 699 đầu vào gồm src và pom.xml. Trên bản lưu đã đóng Townwalk46, kiểm tra ba ô ngang và bốn ô dọc từ điểm kết thúc đường sáng đến tâm từng cổng ở Nexus và cửa về từ Eternal Nexus. Cả 108 cột có nền đặc tại Y=99, không khí hoặc tuyết một lớp tại Y=100 và không khí tại Y=101. Kết quả hình học không chứng minh quyền qua cổng hay hiển thị trong game.
 
+## Kết quả Townwalk51
+
+Ngày 22/12/2026, giờ Việt Nam. **6 PASS, 2 PARTIAL** trong phạm vi tám ca. Đã xem 15 ảnh gốc, đối chiếu log Paper đến khi A rời máy chủ lúc 18:00:54 và đọc playerdata sau khi hai người thoát. [Bảng SHA-256](qa12-townwalk51.json) chỉ chứa dấu kiểm và tọa độ. Log được băm từ byte đầu đến hết dòng A rời, gồm ký tự xuống dòng. Tệp gốc giữ tại máy thử. Bản sao dùng đúng JAR Townwalk51. Hai hồ sơ và SQLite nguồn Townwalk47c vẫn khớp mã băm lúc sao chép.
+
+| Ca | Kết quả | Đối chiếu |
+|---|---|---|
+| S01 | PASS | A vào lúc 17:43:56. F3 17:43:58 khớp bản lưu cuối ở Valthera (96.409,66,175.553). |
+| S02 | PASS chiều về | 17:44:47 tại (95.042,66,208.957), hướng Nam. 17:44:59 tại (0.500,100,44.539), khớp UID Nexus trong bản lưu A. Có tuyết lúc tiền kiểm, ảnh không xác định lớp tuyết dưới chân đúng tick đến. Biến thể tuyết và biome NOT_RUN. |
+| S03 | PASS | B lưu Y=141, vào Nexus lúc 17:45:06 tại (0.5,100,12.5). F3 17:45:16 khớp. |
+| S04 | PASS | B chưa có đội lúc 17:45:21. Log tạo, mời và nhận lúc 17:45:25–30. F2 17:45:36/40/43 cho thấy đội 2/5, A có sao, B thấy Scale04A 100%, A thấy Scale04B 100%. |
+| S05 | PARTIAL | 17:58:41 B còn tại X=-21.298, Z=18.105, trước lệnh tower 17:58:42. Không có ảnh tại X≈-35.82, Z≈27.7, điểm sáng ngang hay sau quầy. Chưa phân biệt tự lách với đi theo hướng dẫn. |
+| S06 | PARTIAL | B đã tới Valthera (95.500,66,175.648) lúc 18:00:03. Chat còn dòng “Bước về phía Nam qua cổng để kiểm tra điều kiện”. Thiếu mốc Z≈46 và Z=48. Không xác định nhánh nào phát dòng này hoặc có thông báo khác trước đó. |
+| S07 | PASS | A ở Nexus lúc 18:00:09, B ở Valthera lúc 18:00:13. Cả hai ảnh đều còn đội 2/5, ghi khác thế giới, không hiện thanh HP đồng đội. |
+| S08 | PASS vị trí | B rời 18:00:15, vào 18:00:17. Log, F3 18:00:19, bản lưu .dat_old và .dat khớp UID Valthera và (95.5,66,175.64803178045847). B rời lần cuối 18:00:30. |
+
+**Tổ đội sau reconnect.** Lệnh list 18:00:21 và F2 18:00:22 xác nhận B chưa có đội. B vẫn đời 1, phiên đổi từ 2 sang 3. Trong bản 51, PaperSkills.quit gọi PaperParty.quit và PartyManager.quit tìm đúng phiên rồi gọi leave. Việc B không còn trong đội phù hợp với mã hiện hành. Chưa đo danh sách phía A sau khi B thoát. Không suy ra nhóm đã giải tán, cũng không chấm tính năng giữ đội qua reconnect.
+
+**Kiểm bù** chỉ cần S05–S06 trên bản sao bắt đầu ở Nexus. Ghi hình liên tục kèm F3 từ trước Z=27 đến sau Z=30, rồi từ Z=46 tới sau chuyển. Nếu cần phân biệt hai nhánh phát cùng câu, phải có bằng chứng tick lấy mẫu. Không dùng ảnh sau chuyển để suy ra tick.
+
 ## Skydive · Lượt kiểm Townwalk51
 
-**Trạng thái ban đầu của cả tám ca là NOT_RUN.** Chỉ dùng Paper sandbox Townwalk51 tại `127.0.0.1:25755`, client 1.21.4 từ cache. Cùng địa chỉ từng phục vụ bản 47. Đối chiếu bản đang chạy với SHA-256 trong PROJECT_REVIEW trước khi quy kết quả cho bản 51. Nếu server chưa chạy hoặc khác bản, ghi BLOCKED. Không tự khởi động lại. Không đổi đồ, giao dịch, phá khối, dùng lệnh quản trị hay nhảy từ mái.
+Kịch bản gốc dưới đây dùng Paper sandbox Townwalk51 tại `127.0.0.1:25755`, client 1.21.4 từ cache. Cùng địa chỉ từng phục vụ bản 47. Đối chiếu bản đang chạy với SHA-256 trong PROJECT_REVIEW trước khi quy kết quả cho bản 51. Nếu server chưa chạy hoặc khác bản, ghi BLOCKED. Không tự khởi động lại. Không đổi đồ, giao dịch, phá khối, dùng lệnh quản trị hay nhảy từ mái.
 
 | Ca | Thao tác của Skydive | Bằng chứng để chấm PASS |
 |---|---|---|
