@@ -12,8 +12,8 @@
 
 | Vai trò | Tên nhân vật | UUID offline | Chủng tộc / Giới tính / Lớp | Cấp / XP / Vàng / Tầng | Trạng thái Fixture Guardian T1 |
 |---|---|---|---|---|---|
-| **Client A** | `Scale04B` | `6d9ecccf-2bb2-3bd6-b969-c24f858bee5c` | Human / Male / Vanguard | Lv 1 · 12 XP · 0 vàng · Tầng 1 | **Đã cấp 4 biên nhận `VALTHERA_QUEST_V1` (step 1–4)** → `hasKey=true` · OP `level: 2` tạm (để TP) |
-| **Client B** | `QAClient83B` | `db01c688-2ea3-309c-9822-43e295982a8b` | Human / Male / Arcanist | Lv 1 · 13 XP · 12 vàng · `stone_t1 x1` · Tầng 1 | **Đã cấp 4 biên nhận `VALTHERA_QUEST_V1` (step 1–4)** → `hasKey=true` · OP `level: 2` tạm (để TP) |
+| **Client A** | `Scale04B` | `6d9ecccf-2bb2-3bd6-b969-c24f858bee5c` | Human / Male / Vanguard | Lv 1 · 12 XP · 650 vàng · `stone_t3 x8` · Tầng 1 | Fixture Guardian T1 (step 1–4) + fixture kinh tế (`+10 stone_t3, +500 vàng`) · OP `level: 2` tạm |
+| **Client B** | `QAClient83B` | `db01c688-2ea3-309c-9822-43e295982a8b` | Human / Male / Arcanist | Lv 1 · 13 XP · 362 vàng · `stone_t3 x12`, `stone_t1 x1` · Tầng 1 | Fixture Guardian T1 (step 1–4) + fixture kinh tế (`+10 stone_t3, +500 vàng`) · OP `level: 2` tạm |
 
 > [!WARNING]
 > **Lưu ý về fixture:** Cả 8 biên nhận (`VALTHERA_QUEST_V1` step 1–4 cho A và B, gồm `proofs: ["challenge_key_world_01"]` ở step 4) được cấp trực tiếp qua `ValtheraLoot.atomic` + `ItemTransactionLedger` của Core 83 trong bản sao cô lập `.runtime_sandbox\c83` **theo yêu cầu của người dùng** để bỏ qua cày nhiệm vụ và kiểm thử tiếp sân Guardian.
@@ -33,7 +33,9 @@
 | **GUI & Blacksmith** | `/ashen profile gui` và `/ashen skills` mở; Blacksmith từ chối rèn `Greatsword T1` khi thiếu vàng/nguyên liệu. | Log `01:58:01` `REJECTED_INSUFFICIENT_RESOURCES msg=Insufficient material A: mat_floor_01`. | **PASS** (chỉ ca từ chối thiếu tài nguyên) |
 | **Chợ trống (`/ah`)** | `/ah`, `/ah find`, bộ lọc `stone_t3`, `/ah wallet`, `/ashen hunt wallet` hiển thị trống. | Log `02:05:02–12`; DB `auction_listings=0`, `material_balances=0`. | **PASS** (chỉ trạng thái trống) |
 | **Bang hội (`TestGuild`)** | Tạo bang (`1/30`), kho trống, đóng góp `stone_t3` khi ví rỗng bị từ chối; giải tán bang rỗng thành công, tạo lại rồi xác nhận phiếu cũ (`11eac8c6-…`) bị từ chối, bang mới còn `1/30`; mời B (`2/30`), chặn A rời khi còn thành viên, B rời còn `1/30`. | Log `02:06:42–07:03`, `02:20:00–10`; DB A giữ `TestGuild`, B `guild_id=None`; F2 `02:06–07`, `02:20:01–12`. | **PASS** (chưa kiểm kho có tài sản) |
-| **Trade (chặn khoảng cách)** | B `/trade` tới A khi cách > 5 khối bị từ chối đúng điều kiện khoảng cách. | Log `02:19:38`; F2 `02:19:43`. | **PASS** (chỉ ca chặn khoảng cách; chưa có giao dịch) |
+| **Trade (chặn khoảng cách)** | B `/trade` tới A khi cách > 5 khối bị từ chối đúng điều kiện khoảng cách. | Log `02:19:38`; F2 `02:19:43`. | **PASS** (riêng ca chặn khoảng cách) |
+| **Trade hợp lệ (5.1)** | Sau fixture kinh tế (`+10 stone_t3, +500 vàng`/người, **không** tính là tiến trình tự nhiên) và TP hỗ trợ đưa gần ở `floor_01_valthera`: `Scale04B` gửi `QAClient83B` **`2 stone_t3` đổi `150 gold`**, cả hai xác nhận cùng mã **`c6c70637-aa8e-4806-adb9-e9a8d946f6dc`**. Ví Scale `500/10` → `650/8`; B `512/10/1` → `362/12/1`. `/trade history` hai bên khớp chiều chuyển. | Log `02:58:31–42`; SQLite `DIRECT_TRADE_V1` (`DELIVERED` cả 2 bên), `integrity=ok`; F2 `02.57.47`, `02.58.26`, `02.58.37–42`. | **PASS** (phạm vi 1 giao dịch) |
+| **Trade nhánh Hủy (5.2)** | Đề nghị mới (`31ea5c9c-…`) bị Scale bấm Hủy trước xác nhận; hai bên báo đề nghị đã đóng. Ví B giữ `362/12/1`, Scale giữ `650/8`. Khi B gửi `/trade confirm 31ea5c9c-…` lúc `02:58:57` hiện hướng dẫn cú pháp `/trade` (vị trí bấm chưa chắc nên **không** kết luận nút cũ). | Log `02:58:45–02:59:03`; F2 `02.59.00`, `02.59.02`, `02.59.04`. | **PASS** (riêng nhánh hủy; **chưa** test đổi thế giới) |
 | **Party cơ bản (Hub)** | Trước khi B chọn lớp: A mời B bị từ chối, B tạo party bị yêu cầu chọn lớp. Sau khi B sẵn sàng: `invite`/`accept` (`2/5`), `party chat`, `rally`, `ready` tại Hub (nhắc kiểm tra tại tầng Guardian). | Log `02:12:28–34`, `02:19:02–17`; F2 `02:19:03–16`. | **PASS** (phạm vi cơ bản tại Hub) |
 | **Party `promote` / `kick` (6.2)** | `promote` B → list hiện `★B` và `A`; A `kick` B bị chặn; B `kick` A thành công; A `rejoin` bị từ chối; B mời lại & A `accept` thành công. | Log `02:20:18–30`; F2 `02:20:18–26`, `02:20:30`. | **PASS** (ngoài giao tranh & ngoài Guardian) |
 | **Party `rejoin` (6.3)** | A disconnect ngoài giao tranh (`02:20:31`), reconnect (`02:20:38`), `rejoin` trong hạn 2 phút thành công: `QAClient83B` vẫn trưởng, `2/5`; lặp `rejoin` không nhân đôi. | Log `02:21:15–17`, `02:24:00–02`; F2 `02.21.15`, `02.21.16`, `02.21.19`, `02.24.01`, `02.24.37`. | **PASS** |
@@ -52,8 +54,8 @@
 | **Mục 6.5 — Các nhánh ngoài tầm / khác bãi / khác cấp** | **`NOT_RUN`** | Mới kiểm 1 ca cùng bãi, trong tầm, hợp cấp (đồng đội không gây sát thương). |
 | **Thắng trận Fallen Guardian & nhận thưởng** | **`NOT_RUN`** | Cả hai chết khi đứng thử lệnh lúc `02:45:29` và `02:45:38` (đã respawn). |
 | **`/ah` giao dịch, phân trang có dữ liệu, hủy phiếu khi rời Nexus** | **`NOT_RUN`** | Chưa có dữ liệu giao dịch. |
-| **`/trade` giao dịch thành công & hủy/đổi world** | **`NOT_RUN`** | Ví hai bên đang rỗng. |
-| **Kho bang có tài sản (`deposit`, `give`, `history`, chặn giải tán khi còn đồ)** | **`NOT_RUN`** | Ví hai bên đang rỗng. |
+| **`/trade` nhánh đổi thế giới** | **`NOT_RUN`** | Đã PASS 1 giao dịch (5.1) và nhánh Hủy (5.2). |
+| **Kho bang có tài sản (`deposit`, `give`, `history`, chặn giải tán khi còn đồ)** | **`NOT_RUN`** | Đã có fixture kinh tế để test tiếp ngay trên `127.0.0.1:25755`. |
 | **`ready` / `endless` tại tầng Guardian** | **`NOT_RUN`** | Mới test nhắc kiểm tra `ready` tại Hub. |
 | **Đường quest tự nhiên Tầng 1 (`q_world_01_01..04`)** | **`NOT_RUN`** | Không được tính là PASS từ fixture key. |
 | **Ngoại hình đầy đủ trên các tầng cao, kiểm thử tải, `online-mode`** | **`NOT_RUN`** | Giữ **`RELEASE HOLD`**. |
