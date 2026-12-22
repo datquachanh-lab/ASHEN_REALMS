@@ -240,6 +240,30 @@ final class PaperParty {
         if(!Double.isFinite(hp)||!Double.isFinite(max)||max<=0||hp<0)return -1;
         return hp==0?0:Math.clamp((int)Math.round(hp/max*100),1,100);
     }
+    record Vital(String name,int hp){}
+
+    static String healthTitle(List<Vital> shown){
+        int limit=switch(shown.size()){case 1->16;case 2->13;case 3->9;default->6;};
+        String[] labels=new String[shown.size()];
+        for(int i=0;i<labels.length;i++){
+            String name=shown.get(i).name();
+            labels[i]=name.length()<=limit?name:name.substring(0,limit-3)+"…"+name.substring(name.length()-2);
+        }
+        var line=new StringJoiner("  ","§6✦ ","");
+        for(int i=0;i<labels.length;i++){
+            String label=labels[i];
+            for(int j=0;j<labels.length;j++){
+                if(i!=j && label.equalsIgnoreCase(labels[j])){
+                    label=label.substring(0,Math.min(limit-2,label.length()))+"#"+(i+1);
+                    break;
+                }
+            }
+            int hp=shown.get(i).hp();
+            line.add((hp<30?"§c":hp<60?"§e":"§a")+label+" "+hp+"%");
+        }
+        return line.toString();
+    }
+
     void tick(int tick){
         if(tick%10!=0)return;
         manager.prune(tick);
@@ -251,7 +275,7 @@ final class PaperParty {
             for(var s:roster.members()){
                 Player viewer=resolve(s);
                 if(viewer==null)continue;
-                var line=new StringJoiner("  ");
+                var shown=new ArrayList<Vital>(4);
                 int lowest=100;
                 for(var mate:roster.members()){
                     if(mate.equals(s))continue;
@@ -260,12 +284,11 @@ final class PaperParty {
                     int hp=percent(resources.getCurrent(mate.id(),ResourceType.HP),resources.getMax(mate.id(),ResourceType.HP));
                     if(hp<0)continue;
                     lowest=Math.min(lowest,hp);
-                    String name=p.getName();
-                    line.add((hp<30?"§c":hp<60?"§e":"§a")+name.substring(0,Math.min(6,name.length()))+" "+hp+"%");
+                    shown.add(new Vital(p.getName(),hp));
                 }
-                if(line.length()==0)continue;
+                if(shown.isEmpty())continue;
                 visible.add(s);
-                String title="§6✦ "+line;
+                String title=healthTitle(shown);
                 BossBar bar=bars.computeIfAbsent(s,k->Bukkit.createBossBar(title,BarColor.GREEN,BarStyle.SOLID));
                 if(!title.equals(bar.getTitle()))bar.setTitle(title);
                 var color=lowest<30?BarColor.RED:lowest<60?BarColor.YELLOW:BarColor.GREEN;

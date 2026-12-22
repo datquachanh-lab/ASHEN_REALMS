@@ -1,5 +1,11 @@
 # Tổ đội săn quái và Guardian
 
+## Nhận diện đồng đội trên thanh HP
+
+Townwalk50 tính chiều dài nhãn sau khi lọc người chơi cùng thế giới, có thể nhìn thấy và có dữ liệu HP hợp lệ. Với một đồng đội, thanh hiện đủ tối đa 16 ký tự. Với hai, ba hoặc bốn đồng đội, mỗi tên có lần lượt 13, 9 hoặc 6 ký tự. Tên dài giữ lại hai ký tự cuối. Nếu các nhãn vẫn giống nhau, hậu tố số phân biệt vị trí trong danh sách đang hiện. Số này có thể đổi khi đồng đội rời vùng hiển thị. Dùng `/ashen party list` để xem tên đầy đủ.
+
+Ví dụ, hai tên Scale04A và Scale04B trước đây cùng bị rút thành Scale0. Giờ người xem thấy trọn tên khi chỉ có một hoặc hai đồng đội. Màu và phần trăm HP giữ nguyên. Kiểm thử ngoại tuyến ở [PartyVitalsTest](../../src/test/java/com/ashenrealms/rpg/listeners/PartyVitalsTest.java). Chưa kiểm độ rộng nhãn trên client ở các mức GUI Scale.
+
 ## So chặng Vô Tận trước khi qua cổng
 
 **Kết quả trả về muộn** · [Bảy ca trên Paper](../m5/summit05/party-late.json) dùng truy vấn mùa và hàng đợi CombatMailbox thực tế. [Công cụ thử](../../tools/m5/PartyLateProbe.java) tạo phiên và đội tách riêng. Các thay đổi diễn ra trước lượt xử lý kết quả trên luồng chính. Thứ tự giữa thay đổi đó và lúc SQLite đọc xong không được kiểm soát.

@@ -51,7 +51,16 @@ Bản lưu Townwalk46 có đúng một lớp tuyết trên bệ vàng tại (0, 
 
 Kiểm tra tĩnh trên bản lưu đã dừng bằng `python -B tools/m4/portal_check.py <server> --floors 7 --finale --weathered` đạt 25/25 vị trí. Bỏ cờ để giữ kiểm tra nghiêm ngặt cho map mới. Sáu ca kiểm tra bệ cổng, năm ca đường đi và hai ca spawn đều đạt. Java đạt 24/24 tập trung và 2.002/2.002 hồi quy. Chưa kiểm chiều về bằng client với Townwalk48. Khi có bản thử mới, từ Dawnwatch đi qua cổng (95, 66, 212) và đối chiếu UUID của Nexus, vị trí (0.5, 100, 44.5) cùng lớp tuyết còn nguyên.
 
-## Kiểm lại bằng Skydive
+## Lượt tiếp theo trên bản có cả sửa chiều về và HUD
+
+Chỉ thực hiện khi được báo sandbox mới đã sẵn sàng. Giữ nguyên nhân vật A ở Dawnwatch và B ở bản lưu mái đồng hồ, dùng hai client thử từ cache.
+
+1. A mở F3, kiểm tra vị trí (95.5, 66, 175.5) tại Valthera. Gõ `/ashen tower` một lần. Đi thẳng hướng Nam, giữ X gần 95,5 và Y=66. Tâm cổng ở Z=212, cách điểm xuất phát 37 khối. Tuyến tĩnh trong bản lưu cũ không có bậc. Nếu thấy thông báo từ chối, chụp F2 và dừng.
+2. Kiểm tra A về đúng world_nexus gần (0.5, 100, 44.5). Chụp vị trí và nền bệ. Không phá tuyết. Nếu tuyết đã tan, chỉ ghi nhận chiều về bình thường.
+3. B đăng nhập, kiểm tra ra quảng trường ở (0.5, 100, 12.5). Hai người dùng `/ashen party list`. Nếu chưa có đội, A dùng `/ashen party create`, `/ashen party invite Scale04B` và B dùng `/ashen party accept Scale04A`. Kiểm tra A thấy Scale04B và B thấy Scale04A trên thanh HP.
+4. B mở hướng dẫn Valthera rồi thử đi qua đoạn quầy đã ghi ở trên. Nếu B chuyển tầng, kiểm tra thanh HP của A không tiếp tục hiển thị B ở khác thế giới. Ghi riêng từng quan sát. Không mua bán hoặc đổi vật phẩm.
+
+## Quy trình gốc QA12
 
 Chỉ dùng client thử 1.21.4 từ cache và bản sao Paper localhost. Không dùng lệnh quản trị, không nhảy từ mái, không thay đổi kho đồ. Giữ ảnh F2 kèm tọa độ F3 và giờ cho từng mốc.
 
