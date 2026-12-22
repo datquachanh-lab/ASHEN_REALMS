@@ -1,5 +1,27 @@
 # M4 · Từ Valthera đến Aetherion với một thanh kiếm
 
+## JAR 64 · Hai nhân vật chung đội, hai tiến trình riêng
+
+[Hành trình](probe/DuoClimb.java) · [Đối soát độc lập](../../tools/m4/audit_duo_climb.py) · [Số liệu và SHA-256](duo-journey64.json)
+
+Hai Vanguard mới cùng dùng một SQLite V4 tạm. Cả hai bắt đầu cấp 1, đã xong hướng dẫn, không có vàng, đá hoặc vũ khí. Khi cả hai cùng cần săn, lượt kết liễu luân phiên. Mỗi người tự trả chi phí rèn và nâng tier. Sau mỗi Guardian, cả hai phải có biên nhận cá nhân cùng mã trận. Khi A nhận ấn trước, B vẫn bị khóa mục tiếp theo. Chỉ sau khi B tự nhận ấn, cả hai mới được đi tiếp. Mở lại DB sau từng tầng và so ví, kiếm và quyền đi tiếp của cả hai.
+
+| Tầng | Trận săn có chia XP | HP Guardian hai người | Cấp A/B | Vàng A/B | Revision kiếm A/B |
+|---|---:|---:|---:|---:|---:|
+| 1 | 615 | 8778 | 8/8 | 5979/5785 | 1/2 |
+| 2 | 2463 | 13857 | 16/16 | 30909/32321 | 2/3 |
+| 3 | 3341 | 21882 | 23/23 | 79522/75572 | 6/4 |
+| 4 | 3879 | 34610 | 30/30 | 158162/144044 | 9/5 |
+| 5 | 3956 | 54674 | 37/37 | 263248/241637 | 14/6 |
+| 6 | 4495 | 86463 | 45/45 | 410074/358208 | 23/10 |
+| 7 | 2378 | 136561 | 50/50 | 547152/495013 | 23/10 |
+
+Tổng 42.651 biên nhận. Mỗi khoản XP đồng đội được ghép với phần thưởng của đúng người kết liễu theo mã trận, giao dịch nguồn, UUID và đời nhân vật. A nhận 9.616 khoản chia, tổng 513.809 XP. B nhận 11.511 khoản chia, tổng 624.199 XP. Đây chỉ là phần XP được chia. Đối soát tính lại cả XP cá nhân, giới hạn cấp, vàng, nguyên liệu, pity, tier và revision từ sổ giao dịch. Cả hai giữ kiếm ban đầu ở T7, độ bền 140/140.
+
+**Giới hạn.** Mô phỏng danh sách đội, vị trí cùng điểm trong bãi, sát thương và phản hồi giao vật phẩm. Mỗi nhân vật gây khoảng nửa HP Guardian. Không kiểm đường truyền Paper, điều khiển client, đồng đội ở xa, sát thương nhận, chết hoặc chi phí sửa đồ. Hai nhân vật thử này độc lập với Scale04A/B. Không thay đổi QA61K.
+
+Chạy từ worktree có bản dựng 64 và cache Java 21 bằng `python -X utf8 -B tools/m4/seal_journey.py <mã_mới> --duo64`. Sau khi đóng DB, dùng `python -X utf8 -B tools/m4/audit_duo_climb.py <mã_mới>`. Mẫu đã lưu là `pair1`. RNG tự nhiên có thể cho kết quả khác.
+
 ## JAR 64 · Đối chiếu ví cá nhân và Ấn Tầng
 
 [Kết quả và SHA-256](wallet-journey64.json) · [Chạy hành trình](../../tools/m4/seal_journey.py) · [Kiểm tra độc lập](../../tools/m4/audit_seal_journey.py)

@@ -2,7 +2,8 @@
 import hashlib,subprocess,sys,zipfile
 from pathlib import Path
 if not __debug__: raise RuntimeError('assertions required')
-current=sys.argv[2:]==['--qa64']
+duo=sys.argv[2:]==['--duo64']
+current=duo or sys.argv[2:]==['--qa64']
 base=Path('.runtime_sandbox')/('m4_townwalk64' if current else 'm4_sealroute')
 assert (current or len(sys.argv)==2) and sys.argv[1].isalnum()
 out=base/('seals-'+sys.argv[1])
@@ -26,6 +27,15 @@ else:
     assert args.count(base.name)==2 and args.startswith('-cp\n".;')
     args=args.replace('".;','"'+out.resolve().as_posix()+';')
 (out/'fixture.args').write_text(args)
+if duo:
+    sources=['review/m4/probe/'+name+'.java' for name in ('ClimbFixture','DuoClimb')]
+    subprocess.run(['javac','-proc:none','-encoding','UTF-8','@'+str(out/'fixture.args'),'-d',str(out),*sources],check=True)
+    with (out/'duo.log').open('xb') as log:
+        run=subprocess.run(['java','-Dfile.encoding=UTF-8','-Dstdout.encoding=UTF-8','-Dstderr.encoding=UTF-8',
+            '-XX:ActiveProcessorCount=2','-Xmx384m','@'+str(out/'fixture.args'),
+            'com.ashenrealms.rpg.database.DuoClimb',str(out)],stdout=log,stderr=subprocess.STDOUT)
+    print('\n'.join((out/'duo.log').read_text(encoding='utf8').splitlines()[-12:]))
+    sys.exit(run.returncode)
 
 # Reuse the unchanged climb; only add observations, a close/reopen and repeated NPC reads.
 source=Path('review/m4/probe/ClimbFixture.java').read_text(encoding='utf8')

@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[JAR 64 · Hai nhân vật qua bảy tầng](review/m4/TOWER_JOURNEY.md)**. Đối soát 42.651 biên nhận, gồm 21.127 khoản XP đồng đội và 14 phần thưởng Guardian. Cả hai nhân vật đạt cấp 50, mỗi người 7 ấn và một kiếm T7. Kiểm tra quyền đi tiếp riêng sau từng lần nhận ấn. Mô phỏng đội, vị trí, giao chiến và xác nhận nhận kiếm. Chưa nghiệm thu trận săn hai client.
+
 **[JAR 64 · Hành trình bảy tầng trên SQLite V4](review/m4/TOWER_JOURNEY.md)**. Một Vanguard thử hoàn thành 35 bước, nhận 7 ấn, đạt cấp 50. Đã kiểm 14 bản lưu và 10.677 biên nhận. Sau mỗi lần mở lại DB, ví và kiếm khớp dữ liệu trước khi đóng. Mô phỏng giao chiến và xác nhận nhận kiếm. Chưa kiểm đủ bảy cổng trên client hay chia thưởng hai người.
 
 **[Townwalk64 · Bảo toàn số dư khi ghi bị từ chối](review/m4/TRADE.md)**. 5 ca mới thất bại trên bản 63, đạt trên bản 64. 432/432 tập trung, 2.053/2.053 hồi quy, không bỏ qua. 717 đầu vào khớp sau chuẩn hóa xuống dòng. So với JAR 63, chỉ hai lớp repository có nội dung thay đổi. SHA-256 JAR `c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8`. Đối soát săn 9/9 nhóm ngoại tuyến. Chưa chạy Paper hay client 64.
