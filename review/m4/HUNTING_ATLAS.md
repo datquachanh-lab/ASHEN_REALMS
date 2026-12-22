@@ -1,5 +1,22 @@
 # Tập tính và khu phân bố · Bảy tầng
 
+## Kiếm lại hai đá T1 ở Valthera
+
+Sau khi nâng hụt, kiểm tra `/ashen hunt wallet`. Nếu thiếu đá, mở bảng săn và chọn **Tìm đá nâng cấp T1** (mảnh thạch anh tím). Ưu tiên bãi vừa cấp, đánh quái thường trên đường và thêm tinh anh nếu đủ sức. Mở lại bảng khi lên cấp. Đừng chờ riêng tinh anh tại điểm sinh. Chúng chỉ chiếm 2–6% lượt chọn loài ở sáu bãi.
+
+| Cấp đầu | Bãi gợi ý từ Dawnwatch | Ở Rừng thông | Theo gợi ý, đánh cả hai loại | Theo gợi ý, chỉ đánh thường | Chỉ tinh anh, số hạ / số gặp |
+|---|---|---:|---:|---:|---:|
+| 2 | Phế tích vịnh | 40 | 31 | 39 | 4 / 128 |
+| 4 | Bến cảng | 49 | 26 | 32 | 5 / 115 |
+| 6 | Bến cảng | 49 | 33 | 40 | 6 / 144 |
+| 8 | Đèo cổ ngữ | 79 | 28 | 40 | 5 / 72 |
+
+Số trong bảng là trung vị để có hai đá từ số dư 0. Số gặp gồm cả loài bỏ qua. Với cách đánh hỗn hợp theo gợi ý, phân vị 90 ở bốn cấp lần lượt là 69, 65, 78 và 67 lượt hạ. Vẫn có 2,04–3,61% mẫu cần hơn 100 lượt. Chưa đủ cơ sở đổi tỷ lệ rơi.
+
+[Kết quả đủ sáu bãi](stone-routes71.json) · [Mô phỏng](../../tools/m4/StoneRoutes.java) · [Chạy lại](../../tools/m4/check_stone_routes.py) bằng `python -B tools/m4/check_stone_routes.py` với cache QA71. Mỗi cấp đầu thử sáu bãi cố định và ba chiến thuật theo gợi ý, mỗi tổ hợp 10.000 lần. Dùng layout V4, bắt đầu từ 0 XP trong cấp, cập nhật cấp theo XP solo và tính lại gợi ý từ Dawnwatch khi lên cấp. Dùng bộ chọn loài, cấp quái, giảm thưởng và rơi đồ của JAR QA71. Không tính sự kiện, tổ đội, di chuyển, khả năng thắng, giới hạn quái sống hoặc thời gian chờ sinh. Đây là mô phỏng số lượt sau khi có quái, không phải tốc độ kiếm đá thực tế.
+
+## Bản đồ phân bố
+
 Dữ liệu từ bản khóa 8e9c072. Kết quả trên Paper cô lập và giới hạn từng phép đo nằm trong [Valthera](VALTHERA.md), [Sylvaris](SYLVARIS.md), [Khazrund](KHAZRUND.md), [Drak’Gor](DRAKGOR.md) và [ba tầng cuối](SUMMIT.md). Xem [bản đồ xây dựng](MAP_BUILDER.html) để tra tọa độ và kích thước sàn.
 
 ★ là loài thuộc mục tiêu nhiệm vụ chính. Thuộc tính trong ngoặc lấy từ hồ sơ gốc. Bảng đầu ghi nguồn loài theo hồ sơ gốc. Khi xây map dùng bảng khu săn và bãi riêng phía dưới mỗi tầng. Mỗi tầng có sáu bãi săn hỗn hợp. Bốn lãnh địa mini boss dành riêng theo bộ chiêu. Guardian xuất hiện qua thử thách riêng.
