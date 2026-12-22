@@ -12,8 +12,8 @@
 
 | Vai trò | Tên nhân vật | UUID offline | Chủng tộc / Giới tính / Lớp | Cấp / XP / Vàng / Tầng | Trạng thái Fixture Guardian T1 |
 |---|---|---|---|---|---|
-| **Client A** | `Scale04B` | `6d9ecccf-2bb2-3bd6-b969-c24f858bee5c` | Human / Male / Vanguard | Lv 1 · 0 XP · 0 vàng · Tầng 1 | **Đã cấp 4 biên nhận `VALTHERA_QUEST_V1` (step 1–4)** → `hasKey=true` |
-| **Client B** | `QAClient83B` | `db01c688-2ea3-309c-9822-43e295982a8b` | Human / Male / Arcanist | Lv 1 · 0 XP · 0 vàng · Tầng 1 | **Đã cấp 4 biên nhận `VALTHERA_QUEST_V1` (step 1–4)** → `hasKey=true` |
+| **Client A** | `Scale04B` | `6d9ecccf-2bb2-3bd6-b969-c24f858bee5c` | Human / Male / Vanguard | Lv 1 · 12 XP · 0 vàng · Tầng 1 | **Đã cấp 4 biên nhận `VALTHERA_QUEST_V1` (step 1–4)** → `hasKey=true` · OP `level: 2` tạm (để TP) |
+| **Client B** | `QAClient83B` | `db01c688-2ea3-309c-9822-43e295982a8b` | Human / Male / Arcanist | Lv 1 · 13 XP · 12 vàng · `stone_t1 x1` · Tầng 1 | **Đã cấp 4 biên nhận `VALTHERA_QUEST_V1` (step 1–4)** → `hasKey=true` · OP `level: 2` tạm (để TP) |
 
 > [!WARNING]
 > **Lưu ý về fixture:** Cả 8 biên nhận (`VALTHERA_QUEST_V1` step 1–4 cho A và B, gồm `proofs: ["challenge_key_world_01"]` ở step 4) được cấp trực tiếp qua `ValtheraLoot.atomic` + `ItemTransactionLedger` của Core 83 trong bản sao cô lập `.runtime_sandbox\c83` **theo yêu cầu của người dùng** để bỏ qua cày nhiệm vụ và kiểm thử tiếp sân Guardian.
@@ -40,6 +40,7 @@
 | **Guardian countdown (6.4)** | Khi `Scale04B` đang đăng ký Guardian `1/2` (trước trận): `QAClient83B` thử `promote` và `kick` `Scale04B` đều bị chặn, list vẫn `2/5`, `QAClient83B` trưởng. | Log `02:33:13–18`; F2 `02.33.15`, `02.33.17`, `02.33.19`. | **PASS** (nhánh countdown) |
 | **Guardian `BUSY` trong trận (6.4)** | Sau restart, lập lại đội (`2/5`, `QAClient83B` trưởng, F2 `02.45.10`), `/ashen hunt join` đạt `2/2` (F2 `02.45.15`), trận **Fallen Guardian** bắt đầu (`8778 HP`, 2 người). Với **fixture key**, `QAClient83B` thử `promote` và `kick` `Scale04B` trong trận đều trả **`“Đợi trận Guardian kết thúc để đổi đội”`**, list giữ `2/5` (`QAClient83B` trưởng). Cả hai chết khi đứng thử lệnh (`02:45:29`, `02:45:38`, `state=NO_WEAPON`) rồi respawn; **không** khẳng định thắng Guardian hay nhận thưởng. | Log `02:45:04–38`; F2 `2026-12-23_02.45.10.png`, `02.45.15`, `02.45.25`, `02.45.26`, `02.45.28`, `02.45.32`, `02.45.39`. | **PASS** (riêng nhánh `BUSY` trong trận; **không** tính fixture là PASS quest/chìa tự nhiên) |
 | **Guardian key check (không key)** | Trước khi cấp fixture: hai người `join` đạt `2/2` tại `X480 Y74 Z473`, nhưng bị từ chối đúng thiết kế do chưa có chìa khóa (`Warden Captain Vance`). | Log `02:32:25–41`; F2 `02.32.28`, `02.32.36`, `02.32.38`. | **PASS** (riêng ca chặn thiếu chìa khóa) |
+| **Săn 2 client & chia XP đội (6.5)** | Sau **TP hỗ trợ** (không tính PASS đường đi tự nhiên), hai client cùng Phế tích Vĩnh, `/ashen hunt party` báo trong tầm & hợp cấp; ví trước đều Lv 1, 0 XP, 0 vàng, không vật liệu/đá. `QAClient83B` hạ **Ash Cultist Lv 1** (`#8b0efd37`), `Scale04B` đứng gần không gây sát thương. B nhận `+13 XP, +12 vàng, stone_t1 x1` (`VALTHERA_MATERIALS_V1`, receipt `6a2b7bc9-…`); Scale nhận `+12 XP, 0 vàng, 0 vật liệu/đá` (`PARTY_HUNT_XP_V1` cùng `#8b0efd37`). `/ashen quest guide` hai bên hiện `4/5, cấp 1/8` (sau fixture Guardian; không chứng minh quest tự nhiên). | Log `02:50:47–02:52:30`; DB `integrity=ok`, khớp XP/vàng/`stone_t1`; F2 `02.50.51–56`, `02.52.04–16`, `02.52.26`, `02.52.31`. | **PASS** (chỉ 1 ca chia XP đội cho thành viên không gây sát thương; **không** suy rộng ngoài tầm/khác bãi/khác cấp) |
 
 ---
 
@@ -48,7 +49,7 @@
 | Hạng mục | Trạng thái | Lý do / Ghi chú |
 |---|---|---|
 | **Mục 8.1 / 8.2 / 8.3 — Hội đồng Elarion** | **`BLOCKED`** | 4 bục nằm ở **`world_eternal_nexus`** (sau cổng `ETERNAL` `0, 100, -50` của Hub), **không** phải `world_nexus`. Yêu cầu cấp 50, 7 ấn và `Celestial Sigil`; hiện hai tài khoản mới cấp 1. |
-| **Mục 6.5 — Trận săn 2 client & chia thưởng kết liễu** | **`NOT_RUN`** | Wallet hai client trước đánh đều cấp 1, 0 XP, 0 vàng, không vật liệu/đá. |
+| **Mục 6.5 — Các nhánh ngoài tầm / khác bãi / khác cấp** | **`NOT_RUN`** | Mới kiểm 1 ca cùng bãi, trong tầm, hợp cấp (đồng đội không gây sát thương). |
 | **Thắng trận Fallen Guardian & nhận thưởng** | **`NOT_RUN`** | Cả hai chết khi đứng thử lệnh lúc `02:45:29` và `02:45:38` (đã respawn). |
 | **`/ah` giao dịch, phân trang có dữ liệu, hủy phiếu khi rời Nexus** | **`NOT_RUN`** | Chưa có dữ liệu giao dịch. |
 | **`/trade` giao dịch thành công & hủy/đổi world** | **`NOT_RUN`** | Ví hai bên đang rỗng. |
@@ -63,8 +64,9 @@
 
 ## 4. Trạng thái sandbox để tiếp tục sau
 
-- **Địa chỉ:** `127.0.0.1:25755` (`MOTD: Ashen QA Client83 (Summit82+Core83)`) · Paper PID **`20580`** · hết hạn tự dừng `2026-12-23T04:42:25+07:00`
+- **Địa chỉ:** `127.0.0.1:25755` (`MOTD: Ashen QA Client83 (Summit82+Core83)`) · Paper PID **`24076`** · hết hạn tự dừng `2026-12-23T04:48:30+07:00`
 - **Thư mục cô lập:** `.runtime_sandbox\c83` (gitignored)
 - **Tắt an toàn:** tạo `stop.signal` trong `.runtime_sandbox\c83` (hoặc chạy `STOP_QA_CLIENT83.ps1` với `-ExecutionPolicy Bypass`).
-- **Tổ đội hiện tại:** `2/5` (`QAClient83B` trưởng, `Scale04B`) — đã lập lại sau restart. Cả hai đã chết & respawn sau phép thử `BUSY` trong trận Guardian.
+- **Quyền tạm đang bật:** `ops.json` cấp OP **`level: 2`** (`bypassesPlayerLimit: false`) cho `Scale04B` & `QAClient83B` chỉ để TP hỗ trợ test (kèm `ashenrpg.admin` theo `default: op`). Cần thu hồi về `[]` sau khi xong QA.
+- **Tổ đội hiện tại:** `2/5` (`QAClient83B` trưởng, `Scale04B`).
 - **Lưu ý nếu restart tiếp:** trạng thái tổ đội chỉ nằm trong bộ nhớ nên cần lập lại đội (`invite`/`accept`).
