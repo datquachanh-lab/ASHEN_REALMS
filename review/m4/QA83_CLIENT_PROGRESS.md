@@ -1,0 +1,68 @@
+# BÁO CÁO TIẾN ĐỘ KIỂM THỬ CLIENT QA83 — ASHEN REALMS
+
+> [!IMPORTANT]
+> **Trạng thái phát hành:** **`RELEASE HOLD`** · **Không phải bản release**
+> **Sandbox QA:** `Summit82 + Core 83` · **`127.0.0.1:25755`** · MOTD: `Ashen QA Client83 (Summit82+Core83)`
+> **Core JAR:** `AshenRPG.jar` (`SHA-256: c50d30e498a9a9fa2fec24d3d7e646043064d56f1420a107927edfae653a93fa`)
+> **Base:** `origin/main` commit [`708ae97`](https://github.com/datquachanh-lab/ASHEN_REALMS/commit/708ae97) (`2026-12-23 01:07 +07:00`)
+
+---
+
+## 1. Tài khoản QA & nhân vật trong sandbox
+
+| Vai trò | Tên nhân vật | UUID offline | Chủng tộc / Giới tính / Lớp | Cấp / XP / Vàng / Tầng | Trạng thái Fixture Guardian T1 |
+|---|---|---|---|---|---|
+| **Client A** | `Scale04B` | `6d9ecccf-2bb2-3bd6-b969-c24f858bee5c` | Human / Male / Vanguard | Lv 1 · 0 XP · 0 vàng · Tầng 1 | **Đã cấp 4 biên nhận `VALTHERA_QUEST_V1` (step 1–4)** → `hasKey=true` |
+| **Client B** | `QAClient83B` | `db01c688-2ea3-309c-9822-43e295982a8b` | Human / Male / Arcanist | Lv 1 · 0 XP · 0 vàng · Tầng 1 | **Đã cấp 4 biên nhận `VALTHERA_QUEST_V1` (step 1–4)** → `hasKey=true` |
+
+> [!WARNING]
+> **Lưu ý về fixture:** Cả 8 biên nhận (`VALTHERA_QUEST_V1` step 1–4 cho A và B, gồm `proofs: ["challenge_key_world_01"]` ở step 4) được cấp trực tiếp qua `ValtheraLoot.atomic` + `ItemTransactionLedger` của Core 83 trong bản sao cô lập `.runtime_sandbox\c83` **theo yêu cầu của người dùng** để bỏ qua cày nhiệm vụ và kiểm thử tiếp sân Guardian.
+> - **KHÔNG** cộng vàng/đá vào ví (`gold=0`, `material_balances=0`).
+> - **KHÔNG** tính đây là `PASS` cho đường quest tự nhiên.
+> - Bản sao DB trước khi cấp fixture: `.runtime_sandbox\c83\backups\ashen_realms.db.pre_key_fixture` (`SHA-256: db96d162f6e59370e5f673e1e1875c1a3142c3f78b565cb2f3e173084f222c63`).
+> - Dữ liệu gốc (`Summit82-private.zip`, `m4_townwalk83`, `m4_summit82`, `m4_forgewallet`) hoàn toàn nguyên vẹn.
+
+---
+
+## 2. Kết quả kiểm thử đã ghi nhận (`PASS` chỉ trong phạm vi đã quan sát)
+
+| Nhóm | Nội dung đã kiểm thử & quan sát | Bằng chứng (F2 / log / DB) | Trạng thái |
+|---|---|---|---|
+| **Kết nối & R4 HD** | Cả A và B vào đúng MOTD, chọn Human/Nam, nhận thông báo nạp R4 HD (`SUCCESSFULLY_LOADED`). | Log `01:56:20`, `02:12:03`; F2 `01:56–02:17`. *(Ghi nhận bất thường: B timeout 35s lần đầu lúc `02:08:45` khi chưa tải xong pack, kết nối lại OK; mỗi lần người chơi vào/ra, R4 phát lại pack ~74,9 MB khiến cả 2 client hiện màn Mojang ~19s.)* | **PASS** (phạm vi kết nối & nạp slot) |
+| **Tutorial & Lớp** | Cả 2 qua cổng Tầng 1, né `F` & đánh trúng quái thường hoàn thành tutorial; A chọn `Vanguard`, B chọn `Arcanist`; A reconnect vẫn giữ đúng profile và chọn lớp lần 2 bị chặn; A qua cổng về Hub. | Log `02:01:34–02:02:09`, `02:15:39–56`; DB `tutorial_completed=1`, `unlocked_floors=[1]`. | **PASS** |
+| **GUI & Blacksmith** | `/ashen profile gui` và `/ashen skills` mở; Blacksmith từ chối rèn `Greatsword T1` khi thiếu vàng/nguyên liệu. | Log `01:58:01` `REJECTED_INSUFFICIENT_RESOURCES msg=Insufficient material A: mat_floor_01`. | **PASS** (chỉ ca từ chối thiếu tài nguyên) |
+| **Chợ trống (`/ah`)** | `/ah`, `/ah find`, bộ lọc `stone_t3`, `/ah wallet`, `/ashen hunt wallet` hiển thị trống. | Log `02:05:02–12`; DB `auction_listings=0`, `material_balances=0`. | **PASS** (chỉ trạng thái trống) |
+| **Bang hội (`TestGuild`)** | Tạo bang (`1/30`), kho trống, đóng góp `stone_t3` khi ví rỗng bị từ chối; giải tán bang rỗng thành công, tạo lại rồi xác nhận phiếu cũ (`11eac8c6-…`) bị từ chối, bang mới còn `1/30`; mời B (`2/30`), chặn A rời khi còn thành viên, B rời còn `1/30`. | Log `02:06:42–07:03`, `02:20:00–10`; DB A giữ `TestGuild`, B `guild_id=None`; F2 `02:06–07`, `02:20:01–12`. | **PASS** (chưa kiểm kho có tài sản) |
+| **Trade (chặn khoảng cách)** | B `/trade` tới A khi cách > 5 khối bị từ chối đúng điều kiện khoảng cách. | Log `02:19:38`; F2 `02:19:43`. | **PASS** (chỉ ca chặn khoảng cách; chưa có giao dịch) |
+| **Party cơ bản (Hub)** | Trước khi B chọn lớp: A mời B bị từ chối, B tạo party bị yêu cầu chọn lớp. Sau khi B sẵn sàng: `invite`/`accept` (`2/5`), `party chat`, `rally`, `ready` tại Hub (nhắc kiểm tra tại tầng Guardian). | Log `02:12:28–34`, `02:19:02–17`; F2 `02:19:03–16`. | **PASS** (phạm vi cơ bản tại Hub) |
+| **Party `promote` / `kick` (6.2)** | `promote` B → list hiện `★B` và `A`; A `kick` B bị chặn; B `kick` A thành công; A `rejoin` bị từ chối; B mời lại & A `accept` thành công. | Log `02:20:18–30`; F2 `02:20:18–26`, `02:20:30`. | **PASS** (ngoài giao tranh & ngoài Guardian) |
+| **Party `rejoin` (6.3)** | A disconnect ngoài giao tranh (`02:20:31`), reconnect (`02:20:38`), `rejoin` trong hạn 2 phút thành công: `QAClient83B` vẫn trưởng, `2/5`; lặp `rejoin` không nhân đôi. | Log `02:21:15–17`, `02:24:00–02`; F2 `02.21.15`, `02.21.16`, `02.21.19`, `02.24.01`, `02.24.37`. | **PASS** |
+| **Guardian countdown (6.4)** | Khi `Scale04B` đang đăng ký Guardian `1/2` (trước trận): `QAClient83B` thử `promote` và `kick` `Scale04B` đều bị chặn, list vẫn `2/5`, `QAClient83B` trưởng. | Log `02:33:13–18`; F2 `02.33.15`, `02.33.17`, `02.33.19`. | **PASS** (riêng nhánh countdown; **chưa** kiểm `BUSY` trong trận) |
+| **Guardian key check (không key)** | Trước khi cấp fixture: hai người `join` đạt `2/2` tại `X480 Y74 Z473`, nhưng bị từ chối đúng thiết kế do chưa có chìa khóa (`Warden Captain Vance`). | Log `02:32:25–41`; F2 `02.32.28`, `02.32.36`, `02.32.38`. | **PASS** (riêng ca chặn thiếu chìa khóa) |
+
+---
+
+## 3. Hạng mục còn `BLOCKED` / `NOT_RUN` (KHÔNG tính `PASS`)
+
+| Hạng mục | Trạng thái | Lý do / Ghi chú |
+|---|---|---|
+| **Mục 8.1 / 8.2 / 8.3 — Hội đồng Elarion** | **`BLOCKED`** | 4 bục nằm ở **`world_eternal_nexus`** (sau cổng `ETERNAL` `0, 100, -50` của Hub), **không** phải `world_nexus`. Yêu cầu cấp 50, 7 ấn và `Celestial Sigil`; hiện hai tài khoản mới cấp 1. |
+| **Mục 6.4 — `BUSY` trong trận Guardian** | **`NOT_RUN`** | Đã sẵn sàng fixture key để chạy tiếp ngay trên `127.0.0.1:25755`. |
+| **Mục 6.5 — Trận săn 2 client & chia thưởng kết liễu** | **`NOT_RUN`** | Wallet hai client trước đánh đều cấp 1, 0 XP, 0 vàng, không vật liệu/đá. |
+| **`/ah` giao dịch, phân trang có dữ liệu, hủy phiếu khi rời Nexus** | **`NOT_RUN`** | Chưa có dữ liệu giao dịch. |
+| **`/trade` giao dịch thành công & hủy/đổi world** | **`NOT_RUN`** | Ví hai bên đang rỗng. |
+| **Kho bang có tài sản (`deposit`, `give`, `history`, chặn giải tán khi còn đồ)** | **`NOT_RUN`** | Ví hai bên đang rỗng. |
+| **`ready` / `endless` tại tầng Guardian** | **`NOT_RUN`** | Mới test nhắc kiểm tra `ready` tại Hub. |
+| **Đường quest tự nhiên Tầng 1 (`q_world_01_01..04`)** | **`NOT_RUN`** | Không được tính là PASS từ fixture key. |
+| **Ngoại hình đầy đủ trên các tầng cao, kiểm thử tải, `online-mode`** | **`NOT_RUN`** | Giữ **`RELEASE HOLD`**. |
+
+*(Không tính lỗi đối với `/dawnwatch` sai cú pháp hay `/ashen quest` ở `world_nexus`.)*
+
+---
+
+## 4. Trạng thái sandbox để tiếp tục sau
+
+- **Địa chỉ:** `127.0.0.1:25755` (`MOTD: Ashen QA Client83 (Summit82+Core83)`)
+- **Thư mục cô lập:** `.runtime_sandbox\c83` (gitignored)
+- **Tắt an toàn:** tạo `stop.signal` trong `.runtime_sandbox\c83` (hoặc chạy `STOP_QA_CLIENT83.ps1` với `-ExecutionPolicy Bypass`).
+- **Lưu ý khi vào lại:** Sau khi restart sandbox, hai tài khoản cần **kết nối lại và lập lại tổ đội** (`invite`/`accept`) vì trạng thái party chỉ nằm trong bộ nhớ.
