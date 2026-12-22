@@ -16,6 +16,28 @@ Chạy `python -B tools/m5/test_nexus_spawn.py -v` tại thư mục dự án. Ha
 
 ColdMapProbe đã biên dịch với kiểm tra riêng cho Nexus. Khi mở thế giới đã lưu, điểm đứng có thể có một lớp tuyết. Các cổng phụ vẫn kiểm nền vàng và khoảng trống hai khối để giữ trần mỏ Khazrund. Chưa chạy lại quy trình tạo mới cả chín thế giới trên Paper.
 
+## Đăng nhập lại trên Paper
+
+Ngày 22/12 lúc 17:16:24, log của sandbox Townwalk47c ghi nhận A vào world_nexus tại (0.5, 100, 12.5) từ vị trí lưu (-7.26, 141, 1.85). Đây là bằng chứng phục hồi một người chơi cũ. Log nhận lệnh tổ đội lúc 17:16:38 và bảng cổng lúc 17:16:41. Hai dòng lệnh không chứng minh nội dung hiển thị hoặc chuyển thế giới.
+
+## QA12 chiều đi và đăng nhập lại · PASS trong mẫu A
+
+Skydive xác nhận trên client 1.21.4 rằng A thấy quảng trường, thông báo chưa có tổ đội, điều kiện Valthera và hướng dẫn ánh sáng. Người dùng hỗ trợ đi bộ, không dùng dịch chuyển quản trị. Ảnh do Skydive báo cáo ngày 22/12 gồm tuyến lúc 17.18.36, ngay sau chuyển lúc 17.19.13 và sau đăng nhập lại lúc 17.19.24. Không có ảnh ngay trước cổng. Vị trí cuối quan sát trước chuyển gần (-35.067, 100, 46.101).
+
+Đối chiếu độc lập lúc 17:19:19, playerdata ghi minecraft:floor_01_valthera tại (95.5, 66, 175.5), UUID thế giới khớp uid.dat của Valthera. Paper ghi lần vào lại lúc 17:19:21 đúng thế giới và tọa độ trên. Chưa kiểm B hay nhân vật hoàn toàn mới trong lượt này.
+
+### Vướng cạnh quầy · cần kiểm thêm
+
+Trên bản lưu Townwalk46, ván gỗ tại (-37, 100, 28) kết thúc ở X=-36. Hàng bí ngô bắt đầu từ Z=29. Với chiều rộng người chơi mặc định 0,6, tại X=-35,820 mép trái bằng -36,120 và khi Z=27,700 mép trước chạm Z=28. Đi thẳng theo +Z sẽ vướng 0,12 khối theo chiều ngang. Dịch nhẹ về +X tới -35,5 trước Z=27,7 rồi đi về Nam sẽ chừa 0,2 khối.
+
+Đối chiếu NexusWalk.next của bản 47 ở ô (-36,27) cho điểm hướng tới (-35.5,33.5). Tâm làn trống nhưng đoạn nối từ người chơi đứng lệch ngay sát quầy có thể cắt góc. Không có bản ghi từng tick để kết luận người chơi đi đúng theo hạt sáng hay thuật toán dẫn đường sai. Không di dời quầy trong lượt kiểm tra này.
+
+## Chiều về Nexus
+
+Bản lưu Townwalk46 có đúng một lớp tuyết trên bệ vàng tại (0, 100, 44). TrainingGate trước đây yêu cầu không khí ở chân nên có thể từ chối chiều về. Townwalk48 cho phép một lớp tuyết duy nhất ở tọa độ này, vẫn kiểm thế giới, khối vàng dưới chân, không khí trên đầu, biên giới và chunk đã nạp. Không sửa thế giới hay nới điều kiện ở bãi tập.
+
+Kiểm tra tĩnh trên bản lưu đã dừng bằng `python -B tools/m4/portal_check.py <server> --floors 7 --finale --weathered` đạt 25/25 vị trí. Bỏ cờ để giữ kiểm tra nghiêm ngặt cho map mới. Sáu ca kiểm tra bệ cổng, năm ca đường đi và hai ca spawn đều đạt. Java đạt 24/24 tập trung và 2.002/2.002 hồi quy. Chưa kiểm chiều về bằng client với Townwalk48. Khi có bản thử mới, từ Dawnwatch đi qua cổng (95, 66, 212) và đối chiếu UUID của Nexus, vị trí (0.5, 100, 44.5) cùng lớp tuyết còn nguyên.
+
 ## Kiểm lại bằng Skydive
 
 Chỉ dùng client thử 1.21.4 từ cache và bản sao Paper localhost. Không dùng lệnh quản trị, không nhảy từ mái, không thay đổi kho đồ. Giữ ảnh F2 kèm tọa độ F3 và giờ cho từng mốc.

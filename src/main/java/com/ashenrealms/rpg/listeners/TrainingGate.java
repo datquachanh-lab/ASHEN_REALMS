@@ -88,10 +88,21 @@ final class TrainingGate {
         if(!validPosition(target,expected))return false;
         var world=target.getWorld();
         int x=target.getBlockX(),y=target.getBlockY(),z=target.getBlockZ();
-        return world.isChunkLoaded(x >> 4, z >> 4)
-                && world.getBlockAt(x, y - 1, z).getType() == marker
-                && world.getBlockAt(x, y, z).getType() == Material.AIR
-                && world.getBlockAt(x, y + 1, z).getType() == Material.AIR;
+        if(!world.isChunkLoaded(x >> 4, z >> 4)
+                || world.getBlockAt(x, y - 1, z).getType()!=marker
+                || world.getBlockAt(x, y + 1, z).getType()!=Material.AIR)return false;
+        var feet=world.getBlockAt(x,y,z);
+        if(feet.getType()==Material.AIR)return true;
+        return feet.getType()==Material.SNOW
+                && feet.getBlockData() instanceof org.bukkit.block.data.type.Snow snow
+                && clearHomeSnow(expected,x,y,z,marker,snow.getLayers());
+    }
+
+    // Only Nexus HOME has a verified snow-covered return pad. Keep other markers strict.
+    static boolean clearHomeSnow(String world,int x,int y,int z,Material marker,int layers){
+        var home=TowerPortal.HOME;
+        return marker==Material.GOLD_BLOCK && home.world().equals(world)
+                && x==home.x() && y==home.y() && z==home.z() && layers==1;
     }
 
     static boolean validPosition(Location target,String expected){

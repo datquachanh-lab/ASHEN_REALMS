@@ -1,6 +1,8 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
-Townwalk47 · [Sửa điểm đến dưới đồng hồ Nexus và hướng dẫn kiểm QA12](review/m4/QA12_SKYDIVE.md). Đạt 24/24 tập trung và 2.000/2.000 hồi quy. Paper đã nạp bản sửa trên bản sao có hai người chơi lưu trên mái. Chờ Skydive xác nhận vị trí sau đăng nhập, thông báo chưa có đội và lượt qua cổng thật.
+Townwalk48 · [Chiều về Nexus khi có tuyết](review/m4/QA12_SKYDIVE.md#chiều-về-nexus). Đạt 24/24 tập trung, 2.002/2.002 hồi quy. Chưa đưa bản sửa chiều về vào phiên thử Townwalk47.
+
+Townwalk47 · [QA12 chiều đi và đăng nhập lại](review/m4/QA12_SKYDIVE.md) đạt với A trên Paper. A từ mái xuống quảng trường, thấy thông báo chưa có đội, vào Valthera qua cổng rồi đăng nhập lại đúng Dawnwatch. Còn vướng mép quầy khi đi lệch tâm. Đạt 24/24 tập trung và 2.000/2.000 hồi quy.
 
 Townwalk46 · Skydive đã kiểm QA01–11 trên hai client, gồm người bán ngoại tuyến nhận vàng, người mua nhận đá, lập đội và mở bảng cổng. QA12 bị chặn ở mái đồng hồ trước khi sửa.
 

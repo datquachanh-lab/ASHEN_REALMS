@@ -100,7 +100,7 @@ def read_chunk(folder, cx, cz):
     return sections
 
 
-def block(sections, x, y, z):
+def block_state(sections, x, y, z):
     states = sections.get(y // 16)
     require(isinstance(states, dict), "section not available")
     palette = states["palette"]
@@ -115,7 +115,11 @@ def block(sections, x, y, z):
         index = (struct.unpack_from(">Q", raw, word*8)[0] >> (pos*bits)) & ((1 << bits)-1)
     else:
         require("data" not in states, "ambiguous single palette")
-    return palette[index]["Name"]
+    return palette[index]
+
+
+def block(sections, x, y, z):
+    return block_state(sections, x, y, z)["Name"]
 
 
 def layout(root):
@@ -159,7 +163,7 @@ def sites(count, finale, arrival):
         yield END, HUB, (0, 100, 24), 1
 
 
-def audit(root, count, finale):
+def audit(root, count, finale, *, weathered=False):
     inspect(root, count, finale)
     cache, results = {}, []
     for world, destination, (x, y, z), radius in sites(count, finale, waystone(root)):
@@ -173,7 +177,12 @@ def audit(root, count, finale):
                     try:
                         if key not in cache:
                             cache[key] = read_chunk(folder, *key[1:])
-                        actual = block(cache[key], bx, by, bz)
+                        state = block_state(cache[key], bx, by, bz)
+                        actual = state["Name"]
+                        if (weathered and world == HUB and destination == "landing"
+                                and (bx, by, bz) == (0, 100, 44) and actual == "minecraft:snow"
+                                and state.get("Properties", {}).get("layers") == "1"):
+                            continue
                     except (ValueError, OSError, struct.error, zlib.error, KeyError, TypeError, AttributeError, IndexError) as exc:
                         unknown = True
                         issues.append(dict(xyz=[bx, by, bz], error=str(exc)))
@@ -191,10 +200,12 @@ if __name__ == "__main__":
     parser.add_argument("server", type=Path)
     parser.add_argument("--floors", type=int, choices=range(1, 8), required=True)
     parser.add_argument("--finale", action="store_true")
+    parser.add_argument("--weathered", action="store_true",
+                        help="Townwalk48+ saved worlds only. Allow one snow layer on the Nexus return pad.")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
-        report = audit(args.server.resolve(strict=True), args.floors, args.finale)
+        report = audit(args.server.resolve(strict=True), args.floors, args.finale, weathered=args.weathered)
     except Exception as exc:
         parser.error(str(exc))
     if args.json:

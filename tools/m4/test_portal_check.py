@@ -29,8 +29,12 @@ def chunk(cx, cz, sections):
         words = [0]*342
         for i, val in indices.items():
             words[i//12] |= val << (5*(i % 12))
-        palette = [pc.AIR, pc.GOLD] + ["minecraft:stone"]*14 + ["minecraft:cave_air"]
+        palette = [pc.AIR, pc.GOLD] + ["minecraft:stone"]*12
         entries = b"".join(tag(8, "Name", string(name))+b"\0" for name in palette)
+        for layers in ("1", "2"):
+            entries += tag(8, "Name", string("minecraft:snow"))
+            entries += tag(10, "Properties", tag(8, "layers", string(layers))+b"\0")+b"\0"
+        entries += tag(8, "Name", string("minecraft:cave_air"))+b"\0"
         states = tag(9, "palette", struct.pack(">Bi", 10, 17)+entries)
         states += tag(12, "data", struct.pack(">i342Q", 342, *words))
         items.append(tag(1, "Y", struct.pack(">b", y))+tag(10, "block_states", states+b"\0")+b"\0")
@@ -74,6 +78,14 @@ class Terrain(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
+
+    def test_weathered_nexus_return_only(self):
+        for y, index, status in [(100, 14, "OK"), (101, 14, "FIX"), (100, 15, "FIX"), (99, 14, "FIX")]:
+            sample(self.root, [(pc.HUB, 0, y, 44, index), (pc.HUB, -36, 100, 50, 14)])
+            self.assertEqual("FIX", pc.audit(self.root, 1, False)[0]["status"])
+            rows = pc.audit(self.root, 1, False, weathered=True)
+            self.assertEqual(status, rows[0]["status"])
+            self.assertEqual("FIX", rows[1]["status"])
 
     def test_complete(self):
         sample(self.root)
