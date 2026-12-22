@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk64 · Bảo toàn số dư khi ghi bị từ chối](review/m4/TRADE.md)**. 5 ca mới thất bại trên bản 63, đạt trên bản 64. 432/432 tập trung, 2.053/2.053 hồi quy, không bỏ qua. 717 đầu vào khớp sau chuẩn hóa xuống dòng. So với JAR 63, chỉ hai lớp repository có nội dung thay đổi. SHA-256 JAR `c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8`. Đối soát săn 9/9 nhóm ngoại tuyến. Chưa chạy Paper hay client 64.
+
 **[Townwalk63 · Ví cá nhân](review/m4/SKYDIVE61.md)**. `/ashen hunt wallet` đọc cấp, XP, vàng và số dư nguyên liệu, đá của đời nhân vật hiện tại. Kho bang và hàng ký gửi không cộng vào số dư khả dụng. 211/211 tập trung, 2.048/2.048 hồi quy, 0 bỏ qua, 716 tệp đầu vào khớp sau chuẩn hóa xuống dòng. SHA-256 JAR `180018f968601399803b7e5094e37afe1bb1ff137807365fdc3c171b889db0e5`. 8/8 nhóm kiểm công cụ đối soát. Chưa khởi động Paper 63 hoặc chạy client.
 
 **[Townwalk62 · Đối soát XP tổ đội và tiến độ nhiệm vụ](review/m4/SKYDIVE61.md)**. SQLite tạm xác minh xử lý lại cùng trận sau khi mở lại DB và hoàn nguyên khi ghi nhiệm vụ thất bại. 196/196 tập trung, 2.044/2.044 hồi quy, không bỏ qua. Đối chiếu 716 tệp đầu vào sau chuẩn hóa xuống dòng. Chỉ bổ sung kiểm thử và tài liệu. Chưa chạy trận săn hai client. Đã chỉnh điểm hẹn trên tuyến QA61K để A và B cách nhau 5 khối.

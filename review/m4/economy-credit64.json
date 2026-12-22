@@ -1,0 +1,38 @@
+{
+  "scope": "Temporary SQLite fixtures only. No live player data, Paper or client.",
+  "baseline": "4d5faf3d768ae2d451abdcd89a69c6e735eef80c",
+  "test_sha256": "ca53ca3d197f329f25a05bad47257b6b6c5b8b554cff54cc57c1a484e9ecbdd5",
+  "jar_sha256": "c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8",
+  "suites": {
+    "before": {
+      "xml_sha256": "8a35dd4f16839227a95b8c63a4080396175e13dcb37a4068c02890e189089186",
+      "checks": {
+        "quantityCannotBePromotedToReal": "Expected java.util.concurrent.CompletionException to be thrown, but nothing was thrown.",
+        "ignoredTradeCreditCannotConsumeTheSellersStones": "Expected java.util.concurrent.CompletionException to be thrown, but nothing was thrown.",
+        "ignoredGuildDepositDoesNotConsumePersonalFunds": "Expected java.util.concurrent.CompletionException to be thrown, but nothing was thrown.",
+        "ignoredPurchaseCreditPreservesListingAndBothGoldBalances": "Expected java.util.concurrent.CompletionException to be thrown, but nothing was thrown.",
+        "goldCannotBePromotedToReal": "expected: <DATABASE_ERROR> but was: <SUCCESS>"
+      }
+    },
+    "focused": {
+      "xml_sha256": "67b9da89c2ac8fcee615071d969c1a781e9e4a523585f267ecf3d01a23aa0927",
+      "checks": {
+        "quantityCannotBePromotedToReal": "PASS",
+        "ignoredTradeCreditCannotConsumeTheSellersStones": "PASS",
+        "ignoredGuildDepositDoesNotConsumePersonalFunds": "PASS",
+        "ignoredPurchaseCreditPreservesListingAndBothGoldBalances": "PASS",
+        "goldCannotBePromotedToReal": "PASS"
+      }
+    },
+    "regression": {
+      "xml_sha256": "fae3bba208e714943ce30a2fc5865705d6bf705762095374d419df8d1fc7cfa6",
+      "checks": {
+        "quantityCannotBePromotedToReal": "PASS",
+        "ignoredTradeCreditCannotConsumeTheSellersStones": "PASS",
+        "ignoredGuildDepositDoesNotConsumePersonalFunds": "PASS",
+        "ignoredPurchaseCreditPreservesListingAndBothGoldBalances": "PASS",
+        "goldCannotBePromotedToReal": "PASS"
+      }
+    }
+  }
+}

@@ -58,6 +58,18 @@ class Audit(TestCase):
                 closed_session("QA63",["ashen_realms.db "+d,"QA63 "+j,"0"],log)
         closed_session("QA63",["ashen_realms.db "+K_SEED,"QA63 "+WALLET_BUILD,"0"],log)
 
+    def test_credit_guard_jar_cannot_be_swapped_with_wallet_build(self):
+        from audit_qa61_hunt import baseline
+        db,seed,build=baseline("QA64")
+        wallet_db,wallet_seed,wallet_build=baseline("QA63")
+        self.assertEqual((db,seed),(wallet_db,wallet_seed))
+        self.assertNotEqual(build,wallet_build)
+        log="Stopping server\nAll dimensions are saved\nAll I/O tasks to complete"
+        for session,wrong in [("QA63",build),("QA64",wallet_build),("QA64",BUILD)]:
+            with self.assertRaises(ValueError):
+                closed_session(session,["ashen_realms.db "+seed,session+" "+wrong,"0"],log)
+        closed_session("QA64",["ashen_realms.db "+seed,"QA64 "+build,"0"],log)
+
     def test_session_gate(self):
         log="Stopping server\nAll dimensions are saved\nAll I/O tasks to complete"
         lines=["ashen_realms.db "+SEED,"QA61K "+BUILD,"0"]

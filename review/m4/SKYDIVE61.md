@@ -1,5 +1,7 @@
 # Townwalk61 · Hai Vanguard ở Rừng thông
 
+**Lượt kế tiếp dùng QA64.** Giữ kịch bản 63 dưới đây với bản sao riêng từ QA61K, thay JAR và MOTD bằng QA64, dùng `--session QA64` cho công cụ đối soát. Hai phiên có khóa SHA-256 riêng. Chưa mở sandbox.
+
 ## Townwalk63 · Kịch bản tiếp theo · Chưa chạy
 
 Dùng JAR 63 và bản sao riêng từ QA61K đã tắt sạch. Không kết nối khi chưa xác nhận đúng MOTD và thời hạn. Giữ nguyên các bản cũ.

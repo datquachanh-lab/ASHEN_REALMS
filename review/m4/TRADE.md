@@ -1,5 +1,18 @@
 # Trao đổi trực tiếp
 
+## Townwalk64 · Khi SQLite bỏ qua bước cộng số dư
+
+Trong SQLite thử nghiệm, một trigger tạm dùng `RAISE(IGNORE)` để bỏ qua bước cộng nguyên liệu. Bản 63 không kiểm số dòng đã ghi. Bản 64 yêu cầu đúng một dòng, nếu không sẽ báo lỗi để giao dịch hoàn nguyên. Phép cộng dồn vàng và nguyên liệu cũng kiểm giới hạn số nguyên 64 bit trước khi ghi. Không thay đổi schema hay dữ liệu cũ.
+
+| Phép thử độc lập | Kết quả trên bản 64 |
+|---|---|
+| Trao đổi 2 đá T3 lấy 150 vàng, bỏ qua bước cộng đá | Hai người giữ 10 và 0 đá, 0 và 150 vàng. Không tạo biên nhận. |
+| Mua lô 3 đá giá 120 vàng, bỏ qua bước cộng đá | Lô vẫn còn, người bán còn 7 đá khả dụng, người mua còn 150 vàng. Chỉ còn biên nhận đăng bán. |
+| Gửi 2 đá vào kho bang, bỏ qua bước cộng kho | Cá nhân vẫn có 10 đá, kho không tăng và không tạo phiếu. |
+| Cộng 1 đá hoặc 1 vàng khi đã đạt giới hạn | Từ chối ghi, số dư vẫn là số nguyên tối đa. |
+
+[Kiểm thử](../../src/test/java/com/ashenrealms/rpg/database/EconomyCreditTest.java) · [Đối chiếu Surefire](economy-credit64.json). Lần biên dịch đầu của bài thử dùng sai kiểu callback JUnit. Sau khi sửa callback, cùng bộ kiểm thử thất bại 5/5 trên mã cũ và đạt 5/5 trên mã mới. Chỉ dùng SQLite tạm. Chưa có bằng chứng người chơi từng gặp điều kiện này trên máy chủ.
+
 ## Khi một bên đổi thế giới, chết hoặc rời phiên
 
 Townwalk43 hủy đề nghị còn chờ ngay khi Core kết thúc lượt hiện diện của một bên. Kể cả khi quay lại cùng địa điểm, hai người phải tạo và xác nhận đề nghị mới. Khi đã đủ hai xác nhận và chuyển sang xử lý, đóng phiên không hủy giao dịch. Nếu chưa thấy kết quả, hãy dùng `/trade history <mã đề nghị>` trước khi giao dịch tiếp.

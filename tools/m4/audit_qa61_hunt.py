@@ -18,15 +18,17 @@ WIN, SHARE = "VALTHERA_MATERIALS_V1", "PARTY_HUNT_XP_V1"
 MOBS = {"valthera_"+m for m in ("ash_boar","ashen_wolf","hollow_archer","moss_crawler")}
 
 
-SESSIONS={"QA61":"m4_townwalk61","QA61R":"m4_townwalk61r","QA61K":"m4_townwalk61k","QA63":"m4_townwalk63"}
+SESSIONS={"QA61":"m4_townwalk61","QA61R":"m4_townwalk61r","QA61K":"m4_townwalk61k",
+          "QA63":"m4_townwalk63","QA64":"m4_townwalk64"}
 K_SEED="2284833e01409126fe8ced3341a7b89f7c283025589b45ed37fb6fa4b729825f"
 WALLET_BUILD="180018f968601399803b7e5094e37afe1bb1ff137807365fdc3c171b889db0e5"
+CREDIT_BUILD="c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8"
 
 
 def baseline(session):
     require(session in SESSIONS,"unknown session")
-    if session=="QA63":
-        return ROOT/SESSIONS["QA61K"]/DB,K_SEED,WALLET_BUILD
+    if session in ("QA63","QA64"):
+        return ROOT/SESSIONS["QA61K"]/DB,K_SEED,WALLET_BUILD if session=="QA63" else CREDIT_BUILD
     return ROOT/"m4_townwalk57"/DB,SEED,BUILD
 
 

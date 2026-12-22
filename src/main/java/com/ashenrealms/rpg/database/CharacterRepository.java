@@ -693,12 +693,16 @@ public final class CharacterRepository {
             return findGold(connection, uuid);
         }
         try (PreparedStatement stmt = connection.prepareStatement(
-                "UPDATE players SET gold = gold + ?, updated_at = ? WHERE uuid = ?")) {
+                "UPDATE players SET gold = gold + ?, updated_at = ? WHERE uuid = ? "
+                        + "AND typeof(gold) = 'integer' AND gold BETWEEN 0 AND ?")) {
             stmt.setLong(1, amount);
             stmt.setLong(2, updatedAt);
             stmt.setString(3, uuid.toString());
-            if (stmt.executeUpdate() != 1) {
-                return Optional.empty();
+            stmt.setLong(4, Long.MAX_VALUE - amount);
+            int changed = stmt.executeUpdate();
+            if (changed != 1) {
+                if (changed == 0 && findGold(connection, uuid).isEmpty()) return Optional.empty();
+                throw new SQLException("Gold credit rejected or out of range");
             }
         }
         return findGold(connection, uuid);

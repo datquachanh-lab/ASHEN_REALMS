@@ -30,6 +30,7 @@ public final class MaterialWalletRepository {
             ON CONFLICT(owner_uuid, material_id) DO UPDATE SET
                 quantity = quantity + excluded.quantity,
                 updated_at = excluded.updated_at
+            WHERE typeof(quantity) = 'integer' AND quantity BETWEEN 0 AND 9223372036854775807 - excluded.quantity
             """;
     private static final String V4_CREDIT_SQL = """
             INSERT INTO material_balances (owner_generation_id, owner_uuid, material_id, quantity, updated_at)
@@ -37,6 +38,7 @@ public final class MaterialWalletRepository {
             ON CONFLICT(owner_uuid, owner_generation_id, material_id) DO UPDATE SET
                 quantity = quantity + excluded.quantity,
                 updated_at = excluded.updated_at
+            WHERE typeof(quantity) = 'integer' AND quantity BETWEEN 0 AND 9223372036854775807 - excluded.quantity
             """;
 
     private static final String DEBIT_SQL = """
@@ -105,7 +107,10 @@ public final class MaterialWalletRepository {
             stmt.setString(2, materialId);
             stmt.setLong(3, amount);
             stmt.setLong(4, clock.millis());
-            stmt.executeUpdate();
+            // A skipped credit must abort the enclosing exchange, including the payer's debit.
+            if (stmt.executeUpdate() != 1) {
+                throw new SQLException("Material credit rejected or out of range");
+            }
         }
     }
 
