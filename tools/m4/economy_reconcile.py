@@ -27,9 +27,9 @@ def snapshot(p,h):
     require(digest(p)==h,'input changed')
     return s
 
-def identities(s):
+def identities(s, expected_players=5):
     generations={p['uuid']:p['generation_id'] for p in s['character_generations']}
-    require(len(generations)==len(s['character_generations'])==len(s['players'])==5,'roster')
+    require(len(generations)==len(s['character_generations'])==len(s['players'])==expected_players,'roster')
     require(set(generations)=={p['uuid'] for p in s['players']},'character mismatch')
     return generations
 
@@ -44,11 +44,11 @@ def money(s,generations):
     require(all(type(q)==int and q>=0 for q in bag.values()),'negative balance')
     return bag
 
-def audit(before,after,previous=None):
+def audit(before,after,previous=None,*,expected_players=5):
     if previous is not None:
         require(all(r in after['item_tx_ledger'] for r in previous['item_tx_ledger']),'prior receipt changed')
-    gen=identities(before)
-    require(gen==identities(after),'changed generation')
+    gen=identities(before,expected_players)
+    require(gen==identities(after,expected_players),'changed generation')
     expected,actual=money(before,gen),money(after,gen)
     require(not before['item_tx_ledger'] and not before['auction_listings'],'nonempty seed')
     def shift(owner,life,asset,n):

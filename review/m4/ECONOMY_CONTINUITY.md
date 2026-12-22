@@ -1,5 +1,18 @@
 # M6 · Đối chiếu tài sản sau khởi động lại
 
+## Lô Skydive khi người bán ngoại tuyến
+
+Chạy `python -B tools/m4/check_skydive_sale.py` tại thư mục dự án có đủ hai bản lưu Townwalk46 và log Paper. Công cụ mở SQLite chỉ đọc, kiểm SHA-256 trước và sau, từ chối bản còn WAL hoặc SHM. Các tệp gốc ở máy thử. Bản sao trên GitHub không chứa hồ sơ người chơi.
+
+Lô `84535081-3c14-4c5c-8a04-bfa93505cd86` có ba biên nhận khớp cùng mã lô gồm đăng bán, bán và mua. Không còn lô mở. Hai nhân vật đều thuộc đời 1. Log Paper ghi A rời lúc 07:42:44, B xác nhận lúc 07:45:41 và A trở lại lúc 07:45:59.
+
+| Nhân vật | Vàng trước → sau | Đá T3 trước → sau |
+|---|---:|---:|
+| A | 0 → 150 | 10 → 8 |
+| B | 150 → 0 | 0 → 2 |
+
+Tổng 150 vàng và 10 đá được bảo toàn. Kiểm tra lại bộ năm nhân vật cho kết quả trùng báo cáo lịch sử và phát hiện đủ 27 sai lệch trong bộ nhớ. Phạm vi kết luận là số dư ví và biên nhận của lượt này. Chưa chứng minh hành vi khi sập máy chủ hoặc nhiều người tranh mua trên client.
+
 ## Nút lịch sử qua hai lượt Paper
 
 Townwalk40 dùng chung [ReceiptLinks](../../src/main/java/com/ashenrealms/rpg/listeners/ReceiptLinks.java) cho `/trade history`, `/ah history` và `/ashen guild vault history`. Chọn **Mới nhất** để quay lại đầu danh sách sau khi đã lật trang. Lệnh tra theo mã vẫn dùng riêng. [Ngoại tuyến](receipt-links-offline.json) đạt 319/319 tập trung và 1.976/1.976 hồi quy.
