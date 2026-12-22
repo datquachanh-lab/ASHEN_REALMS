@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Bảy tầng và Eternal Nexus · Đối chiếu quyền và địa hình](review/m4/PORTAL_HANDOFF.md)**. Trên bản sao của 21 DB thử, 224 quyết định của dịch vụ khớp tiến độ từng nhân vật. Trên bản lưu QA61K đã đóng, tìm thấy 24 tuyến phẳng qua 9 world. Chưa kiểm di chuyển qua đủ 16 chiều trên client.
+
 **[JAR 64 · Hai nhân vật qua bảy tầng](review/m4/TOWER_JOURNEY.md)**. Đối soát 42.651 biên nhận, gồm 21.127 khoản XP đồng đội và 14 phần thưởng Guardian. Cả hai nhân vật đạt cấp 50, mỗi người 7 ấn và một kiếm T7. Kiểm tra quyền đi tiếp riêng sau từng lần nhận ấn. Mô phỏng đội, vị trí, giao chiến và xác nhận nhận kiếm. Chưa nghiệm thu trận săn hai client.
 
 **[JAR 64 · Hành trình bảy tầng trên SQLite V4](review/m4/TOWER_JOURNEY.md)**. Một Vanguard thử hoàn thành 35 bước, nhận 7 ấn, đạt cấp 50. Đã kiểm 14 bản lưu và 10.677 biên nhận. Sau mỗi lần mở lại DB, ví và kiếm khớp dữ liệu trước khi đóng. Mô phỏng giao chiến và xác nhận nhận kiếm. Chưa kiểm đủ bảy cổng trên client hay chia thưởng hai người.

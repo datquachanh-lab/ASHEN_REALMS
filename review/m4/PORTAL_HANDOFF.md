@@ -1,5 +1,28 @@
 # Cổng Thất Giới · Bảng mốc dành cho người xây map
 
+## Quyền vào cổng JAR 64 và địa hình QA61K
+
+[Dữ liệu](gate-ledger64.json) · [Kiểm tra dịch vụ](../../tools/m5/GateLedgerProbe.java) · [Đối chiếu bản lưu](../../tools/m5/gate_ledger.py)
+
+Trên bản sao tạm của 21 DB hành trình solo và đôi, kiểm 28 trạng thái nhân vật × 8 điểm đến. 133 trường hợp cho phép và 91 trường hợp từ chối khớp số ấn, kể cả khi đã hạ Guardian nhưng chưa nhận ấn. Cả 28 phiên sau khi kết thúc đều không còn quyền dùng phiên cũ vào Dawnwatch. Các số này đo quyết định của dịch vụ, chưa xác minh thao tác chuyển world của Paper.
+
+Đọc bản lưu đã đóng của QA61K. Kiểm tra 16 cổng, 9 điểm đáp, 9 mã world riêng và 75 tọa độ quanh mỗi tâm cổng trong Core. Đường đi xuất phát ở quảng trường (0, 100, 12) hoặc điểm về Nexus (0, 100, 44). Bảng dưới dùng tọa độ khối, dừng tại ô đầu tiên của vùng kích hoạt 3 × 3.
+
+| Điểm đến | Tâm cổng Nexus X/Z | Từ quảng trường | Từ điểm về | Điểm đáp X/Y/Z | Tâm cổng về X/Y/Z | Bước về |
+|---|---|---:|---:|---|---|---:|
+| Valthera | -36/50 | 72 | 40 | 95/66/175 | 95/66/212 | 36 |
+| Sylvaris | -24/50 | 60 | 28 | 0/70/0 | 0/70/84 | 83 |
+| Khazrund | -12/50 | 48 | 16 | 0/62/0 | 0/62/84 | 83 |
+| Drak’Gor | 0/50 | 37 | 5 | 0/66/0 | 0/66/84 | 83 |
+| Noctharis | 12/50 | 48 | 16 | 0/70/0 | 0/70/84 | 83 |
+| Draconis | 24/50 | 60 | 28 | 0/80/0 | 0/80/84 | 83 |
+| Aetherion | 36/50 | 72 | 40 | 0/108/0 | 0/108/84 | 83 |
+| Eternal Nexus | 0/-50 | 64 | 96 | 0/100/0 | 0/100/24 | 23 |
+
+24 tuyến, tổng 1.287 bước lưới, không đi qua cổng khác trước đích. Mỗi đoạn chỉ thay đổi X hoặc Z, giữ Y, kiểm nền và khoảng trống ở chân và đầu. Cho phép một lớp tuyết trên đường đi. Điểm đáp giữ quy tắc chặt hơn của Core. Mảng `turns` trong dữ liệu liệt kê các điểm rẽ X/Z. Chuỗi `destinations` đi từ tầng 1 đến tầng 7 rồi Eternal Nexus, số 1 nghĩa là được phép.
+
+Chạy `python -X utf8 -B tools/m5/gate_ledger.py` ở worktree có các bản lưu đã khóa. Công cụ chỉ đọc địa hình, không sửa chỉ dẫn, không nạp Paper. Giới hạn còn lại gồm va chạm khi lệch tâm khối, thực thể, thay đổi thời tiết, khóa giao tranh và xử lý sự kiện khi bước vào cổng.
+
 [Sơ đồ 16 chiều giữa chín thế giới](../m5/summit05/circuit.html) · [Phạm vi thử trên Summit V5](../m5/summit05/README.md#qua-chín-thế-giới).
 
 ## Kiểm tra 126 tuyến về

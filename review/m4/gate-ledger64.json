@@ -1,0 +1,521 @@
+{
+  "scope": "QA64 offline service and QA61K saved blocks only. No live movement or teleport.",
+  "hashes": {
+    "review/m4/probe/ClimbFixture.java": "cb140255facfbbc983402f3014787a3bc2942797baf4e2419ae3e45eae5d976e",
+    "tools/m5/GateLedgerProbe.java": "89040c942d69ef360fb0e243bf107782827db46ea170096d20d592b9501bc7ef",
+    "tools/m5/gate_ledger.py": "110598a1826e3b8dc8576d8ed9097746fe1bb34925e49eaf4df545f3d896b226",
+    "review/m4/wallet-journey64.json": "d2e4dbb7326d54a2d569225fd1c38c1bee8855b71ace4e5b475a0739f2566123",
+    "review/m4/duo-journey64.json": "2402e291d3560bfe5b2c813974e7381ed4f93c03c4608a9751e882d35f795a5a"
+  },
+  "worldCount": 9,
+  "landingPads": 9,
+  "gatePads": 16,
+  "jar": "c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8",
+  "samples": 21,
+  "allowed": 133,
+  "denied": 91,
+  "checks": [
+    {
+      "sample": "pair1-floor-1",
+      "exits": 1,
+      "destinations": "11000000"
+    },
+    {
+      "sample": "pair1-floor-1",
+      "exits": 1,
+      "destinations": "11000000"
+    },
+    {
+      "sample": "pair1-floor-2",
+      "exits": 2,
+      "destinations": "11100000"
+    },
+    {
+      "sample": "pair1-floor-2",
+      "exits": 2,
+      "destinations": "11100000"
+    },
+    {
+      "sample": "pair1-floor-3",
+      "exits": 3,
+      "destinations": "11110000"
+    },
+    {
+      "sample": "pair1-floor-3",
+      "exits": 3,
+      "destinations": "11110000"
+    },
+    {
+      "sample": "pair1-floor-4",
+      "exits": 4,
+      "destinations": "11111000"
+    },
+    {
+      "sample": "pair1-floor-4",
+      "exits": 4,
+      "destinations": "11111000"
+    },
+    {
+      "sample": "pair1-floor-5",
+      "exits": 5,
+      "destinations": "11111100"
+    },
+    {
+      "sample": "pair1-floor-5",
+      "exits": 5,
+      "destinations": "11111100"
+    },
+    {
+      "sample": "pair1-floor-6",
+      "exits": 6,
+      "destinations": "11111110"
+    },
+    {
+      "sample": "pair1-floor-6",
+      "exits": 6,
+      "destinations": "11111110"
+    },
+    {
+      "sample": "pair1-floor-7",
+      "exits": 7,
+      "destinations": "11111111"
+    },
+    {
+      "sample": "pair1-floor-7",
+      "exits": 7,
+      "destinations": "11111111"
+    },
+    {
+      "sample": "wallet-floor-1",
+      "exits": 1,
+      "destinations": "11000000"
+    },
+    {
+      "sample": "wallet-floor-2",
+      "exits": 2,
+      "destinations": "11100000"
+    },
+    {
+      "sample": "wallet-floor-3",
+      "exits": 3,
+      "destinations": "11110000"
+    },
+    {
+      "sample": "wallet-floor-4",
+      "exits": 4,
+      "destinations": "11111000"
+    },
+    {
+      "sample": "wallet-floor-5",
+      "exits": 5,
+      "destinations": "11111100"
+    },
+    {
+      "sample": "wallet-floor-6",
+      "exits": 6,
+      "destinations": "11111110"
+    },
+    {
+      "sample": "wallet-floor-7",
+      "exits": 7,
+      "destinations": "11111111"
+    },
+    {
+      "sample": "wallet-won-1",
+      "exits": 0,
+      "destinations": "10000000"
+    },
+    {
+      "sample": "wallet-won-2",
+      "exits": 1,
+      "destinations": "11000000"
+    },
+    {
+      "sample": "wallet-won-3",
+      "exits": 2,
+      "destinations": "11100000"
+    },
+    {
+      "sample": "wallet-won-4",
+      "exits": 3,
+      "destinations": "11110000"
+    },
+    {
+      "sample": "wallet-won-5",
+      "exits": 4,
+      "destinations": "11111000"
+    },
+    {
+      "sample": "wallet-won-6",
+      "exits": 5,
+      "destinations": "11111100"
+    },
+    {
+      "sample": "wallet-won-7",
+      "exits": 6,
+      "destinations": "11111110"
+    }
+  ],
+  "checksPerArch": 75,
+  "steps": 1287,
+  "legs": [
+    {
+      "route": "DAWNWATCH",
+      "world": "world_nexus",
+      "start": [0,100,12],
+      "gate": [-36,100,50],
+      "arrival": [95,66,175],
+      "destination": "floor_01_valthera",
+      "steps": 72,
+      "turns": [
+        [0,12],
+        [0,47],
+        [-34,47],
+        [-34,49],
+        [-35,49]
+      ]
+    },
+    {
+      "route": "DAWNWATCH",
+      "world": "world_nexus",
+      "start": [0,100,44],
+      "gate": [-36,100,50],
+      "arrival": [95,66,175],
+      "destination": "floor_01_valthera",
+      "steps": 40,
+      "turns": [
+        [0,44],
+        [0,47],
+        [-34,47],
+        [-34,49],
+        [-35,49]
+      ]
+    },
+    {
+      "route": "DAWNWATCH_HOME",
+      "world": "floor_01_valthera",
+      "start": [95,66,175],
+      "gate": [95,66,212],
+      "arrival": [0,100,44],
+      "destination": "world_nexus",
+      "steps": 36,
+      "turns": [
+        [95,175],
+        [95,211]
+      ]
+    },
+    {
+      "route": "SYLVARIS",
+      "world": "world_nexus",
+      "start": [0,100,12],
+      "gate": [-24,100,50],
+      "arrival": [0,70,0],
+      "destination": "floor_02_sylvaris",
+      "steps": 60,
+      "turns": [
+        [0,12],
+        [0,47],
+        [-22,47],
+        [-22,49],
+        [-23,49]
+      ]
+    },
+    {
+      "route": "SYLVARIS",
+      "world": "world_nexus",
+      "start": [0,100,44],
+      "gate": [-24,100,50],
+      "arrival": [0,70,0],
+      "destination": "floor_02_sylvaris",
+      "steps": 28,
+      "turns": [
+        [0,44],
+        [0,47],
+        [-22,47],
+        [-22,49],
+        [-23,49]
+      ]
+    },
+    {
+      "route": "SYLVARIS_HOME",
+      "world": "floor_02_sylvaris",
+      "start": [0,70,0],
+      "gate": [0,70,84],
+      "arrival": [0,100,44],
+      "destination": "world_nexus",
+      "steps": 83,
+      "turns": [
+        [0,0],
+        [0,83]
+      ]
+    },
+    {
+      "route": "KHAZRUND",
+      "world": "world_nexus",
+      "start": [0,100,12],
+      "gate": [-12,100,50],
+      "arrival": [0,62,0],
+      "destination": "floor_03_khaz_drumm",
+      "steps": 48,
+      "turns": [
+        [0,12],
+        [0,47],
+        [-10,47],
+        [-10,49],
+        [-11,49]
+      ]
+    },
+    {
+      "route": "KHAZRUND",
+      "world": "world_nexus",
+      "start": [0,100,44],
+      "gate": [-12,100,50],
+      "arrival": [0,62,0],
+      "destination": "floor_03_khaz_drumm",
+      "steps": 16,
+      "turns": [
+        [0,44],
+        [0,47],
+        [-10,47],
+        [-10,49],
+        [-11,49]
+      ]
+    },
+    {
+      "route": "KHAZRUND_HOME",
+      "world": "floor_03_khaz_drumm",
+      "start": [0,62,0],
+      "gate": [0,62,84],
+      "arrival": [0,100,44],
+      "destination": "world_nexus",
+      "steps": 83,
+      "turns": [
+        [0,0],
+        [0,83]
+      ]
+    },
+    {
+      "route": "DRAKGOR",
+      "world": "world_nexus",
+      "start": [0,100,12],
+      "gate": [0,100,50],
+      "arrival": [0,66,0],
+      "destination": "floor_04_drakgor",
+      "steps": 37,
+      "turns": [
+        [0,12],
+        [0,49]
+      ]
+    },
+    {
+      "route": "DRAKGOR",
+      "world": "world_nexus",
+      "start": [0,100,44],
+      "gate": [0,100,50],
+      "arrival": [0,66,0],
+      "destination": "floor_04_drakgor",
+      "steps": 5,
+      "turns": [
+        [0,44],
+        [0,49]
+      ]
+    },
+    {
+      "route": "DRAKGOR_HOME",
+      "world": "floor_04_drakgor",
+      "start": [0,66,0],
+      "gate": [0,66,84],
+      "arrival": [0,100,44],
+      "destination": "world_nexus",
+      "steps": 83,
+      "turns": [
+        [0,0],
+        [0,83]
+      ]
+    },
+    {
+      "route": "NOCTHARIS",
+      "world": "world_nexus",
+      "start": [0,100,12],
+      "gate": [12,100,50],
+      "arrival": [0,70,0],
+      "destination": "floor_05_noctharis",
+      "steps": 48,
+      "turns": [
+        [0,12],
+        [0,47],
+        [10,47],
+        [10,49],
+        [11,49]
+      ]
+    },
+    {
+      "route": "NOCTHARIS",
+      "world": "world_nexus",
+      "start": [0,100,44],
+      "gate": [12,100,50],
+      "arrival": [0,70,0],
+      "destination": "floor_05_noctharis",
+      "steps": 16,
+      "turns": [
+        [0,44],
+        [0,47],
+        [10,47],
+        [10,49],
+        [11,49]
+      ]
+    },
+    {
+      "route": "NOCTHARIS_HOME",
+      "world": "floor_05_noctharis",
+      "start": [0,70,0],
+      "gate": [0,70,84],
+      "arrival": [0,100,44],
+      "destination": "world_nexus",
+      "steps": 83,
+      "turns": [
+        [0,0],
+        [0,83]
+      ]
+    },
+    {
+      "route": "DRACONIS",
+      "world": "world_nexus",
+      "start": [0,100,12],
+      "gate": [24,100,50],
+      "arrival": [0,80,0],
+      "destination": "floor_06_draconis",
+      "steps": 60,
+      "turns": [
+        [0,12],
+        [0,47],
+        [22,47],
+        [22,49],
+        [23,49]
+      ]
+    },
+    {
+      "route": "DRACONIS",
+      "world": "world_nexus",
+      "start": [0,100,44],
+      "gate": [24,100,50],
+      "arrival": [0,80,0],
+      "destination": "floor_06_draconis",
+      "steps": 28,
+      "turns": [
+        [0,44],
+        [0,47],
+        [22,47],
+        [22,49],
+        [23,49]
+      ]
+    },
+    {
+      "route": "DRACONIS_HOME",
+      "world": "floor_06_draconis",
+      "start": [0,80,0],
+      "gate": [0,80,84],
+      "arrival": [0,100,44],
+      "destination": "world_nexus",
+      "steps": 83,
+      "turns": [
+        [0,0],
+        [0,83]
+      ]
+    },
+    {
+      "route": "AETHERION",
+      "world": "world_nexus",
+      "start": [0,100,12],
+      "gate": [36,100,50],
+      "arrival": [0,108,0],
+      "destination": "floor_07_aetherion",
+      "steps": 72,
+      "turns": [
+        [0,12],
+        [0,47],
+        [34,47],
+        [34,49],
+        [35,49]
+      ]
+    },
+    {
+      "route": "AETHERION",
+      "world": "world_nexus",
+      "start": [0,100,44],
+      "gate": [36,100,50],
+      "arrival": [0,108,0],
+      "destination": "floor_07_aetherion",
+      "steps": 40,
+      "turns": [
+        [0,44],
+        [0,47],
+        [34,47],
+        [34,49],
+        [35,49]
+      ]
+    },
+    {
+      "route": "AETHERION_HOME",
+      "world": "floor_07_aetherion",
+      "start": [0,108,0],
+      "gate": [0,108,84],
+      "arrival": [0,100,44],
+      "destination": "world_nexus",
+      "steps": 83,
+      "turns": [
+        [0,0],
+        [0,83]
+      ]
+    },
+    {
+      "route": "ETERNAL",
+      "world": "world_nexus",
+      "start": [0,100,12],
+      "gate": [0,100,-50],
+      "arrival": [0,100,0],
+      "destination": "world_eternal_nexus",
+      "steps": 64,
+      "turns": [
+        [0,12],
+        [-1,12],
+        [-1,-26],
+        [-2,-26],
+        [-2,-34],
+        [-1,-34],
+        [-1,-49]
+      ]
+    },
+    {
+      "route": "ETERNAL",
+      "world": "world_nexus",
+      "start": [0,100,44],
+      "gate": [0,100,-50],
+      "arrival": [0,100,0],
+      "destination": "world_eternal_nexus",
+      "steps": 96,
+      "turns": [
+        [0,44],
+        [-1,44],
+        [-1,-26],
+        [-2,-26],
+        [-2,-34],
+        [-1,-34],
+        [-1,-49]
+      ]
+    },
+    {
+      "route": "ETERNAL_HOME",
+      "world": "world_eternal_nexus",
+      "start": [0,100,0],
+      "gate": [0,100,24],
+      "arrival": [0,100,44],
+      "destination": "world_nexus",
+      "steps": 23,
+      "turns": [
+        [0,0],
+        [0,23]
+      ]
+    }
+  ]
+}
