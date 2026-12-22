@@ -1,6 +1,8 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
-**Townwalk61 · [Kiểm tra đội săn](review/m4/SKYDIVE61.md)**. `/ashen hunt party` cho biết bãi hiện tại, chế độ đóng góp và điều kiện sơ bộ của đồng đội nhìn thấy nhau nếu hạ quái tại vị trí người gọi. Chỉ đọc, giữ nguyên cơ chế phát thưởng. 155/155 tập trung, 2.042/2.042 hồi quy, 0 bỏ qua. Đối chiếu 716 tệp sau chuẩn hóa xuống dòng. JAR SHA-256 `6b52799186f000c3163d47707fd927d75a78b89d2c02f78338642140462598da`. Đã chuẩn bị bản sao riêng, SQLite và hai playerdata khớp bản 57 sau tắt sạch. Chưa mở Paper hoặc client 61.
+**Townwalk61 · [Kết quả hai client](review/m4/SKYDIVE61.md) · PARTIAL.** Đã kiểm vệt gần → xa → gần ở ngoài thành và thông báo đội săn. A/B còn sống khi tắt sạch, B còn 32,44 HP. Không có biên nhận mới hoặc thay đổi XP, vàng, vật liệu. Chưa kiểm chia thưởng sau kết liễu. Dùng bản sao đầy HP của 57 cho lượt sau.
+
+**Townwalk61 · [Kiểm tra đội săn](review/m4/SKYDIVE61.md)**. `/ashen hunt party` cho biết bãi hiện tại, chế độ đóng góp và điều kiện sơ bộ của đồng đội nhìn thấy nhau nếu hạ quái tại vị trí người gọi. Chỉ đọc, giữ nguyên cơ chế phát thưởng. 155/155 tập trung, 2.042/2.042 hồi quy, 0 bỏ qua. Đối chiếu 716 tệp sau chuẩn hóa xuống dòng. JAR SHA-256 `6b52799186f000c3163d47707fd927d75a78b89d2c02f78338642140462598da`. Trước phiên, SQLite và hai playerdata khớp bản 57 đã tắt sạch.
 
 **Townwalk60 · Giới hạn vệt chém theo người xem**. Đếm theo người xem thay cho duyệt mọi vệt khi thêm người nhận. Giữ giới hạn hai đòn đồng đội. Kiểm chuỗi thay đổi cự ly và đội, lỗi khi ẩn hiệu ứng, 12.000 thao tác đối chiếu với cách duyệt độc lập. Đạt 152/152 tập trung, 2.039/2.039 hồi quy, 0 bỏ qua. Khớp 714 tệp đầu vào sau chuẩn hóa xuống dòng. JAR SHA-256 `fe41e7143d3dd72491f77bbfe3bf215e96e74f882900da6c587e3301dcccb22c`. Chưa chạy Paper hoặc client bản này.
 
