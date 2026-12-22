@@ -2,6 +2,24 @@
 
 ## Từ ấn thứ bảy tới kết cục IV · QA64 offline
 
+### Tổ đội qua hai vòng
+
+[Phép thử hai nhân vật](../../tools/m5/EndlessPairProbe.java) chạy sau bước kiểm hai phiếu bên dưới, trên cùng bản sao tạm. Công cụ mô phỏng phiên, vị trí, đóng góp sát thương và đòn kết liễu. JAR QA64 thực hiện xét quyền, tạo thử thách, tính thưởng và lưu tiến độ.
+
+- Qua bảy Guardian bản địa, sau đó hạ Guardian Valthera lần nữa. HP của Guardian này tăng từ 10.973 lên 12.728. Hai hồ sơ mở được chặng 9 tại Sylvaris, chưa đánh chặng 9.
+- Sau khi ghi người thứ nhất ở mỗi trận, chỉ người đó tiến chặng. Cả 8 lần đăng ký khi hai người lệch chặng đều bị từ chối với `Mixed stages`. Sau khi ghi người còn lại, cả hai cùng vào được chặng kế.
+- Mỗi trận chỉ trả danh sách thắng một lần. Gửi lại từng kết quả ngay sau ghi và sau đóng/mở SQLite đều trả đúng mã cũ, tổng cộng 32 lượt gửi lại. Còn đúng 16 dòng tiến độ và 16 dòng thưởng mới ngoài 2 phiếu. Không thay đổi instance, trang bị hoặc ấn.
+- Python đối chiếu người nhận, đời 1, mã trận và nội dung Kill giữa hai loại biên nhận, cộng thưởng vào từng số dư ban đầu rồi so với SQLite. Kết quả một lượt có RNG như sau.
+
+| UUID thử viết tắt | Vàng tăng | Nguyên liệu tăng |
+|---|---:|---|
+| 6d53ff84 | 6.194 | mat_floor_12 ×15, mat_floor_13 ×23, mat_floor_14 ×12, stone_t6 ×8 |
+| 8c4c2d89 | 7.620 | mat_floor_06 ×11, mat_floor_12 ×14, mat_floor_13 ×24, mat_floor_14 ×13, stone_t6 ×17 |
+
+SHA-256 log cục bộ `DFED763F526C59F05EA83A5E565E136797D7E6BFCE97A2115AD943255D97C1A2`. Công cụ giữ đối tượng chiến thắng trong JVM khi mở lại DB. Chưa chứng minh phục hồi khi JVM dừng giữa hai người nhận, giao dịch nguyên tử cho cả đội hay chia thưởng quái thường trên client.
+
+### Điều kiện mở Tháp và đối chiếu trước giao chiến
+
 [Chạy đối chiếu](../../tools/m5/check_finale.py) bằng `python -B tools/m5/check_finale.py` tại gốc dự án có cache QA64. [Phép thử Java](../../tools/m5/FinaleProbe.java) gọi dịch vụ trong JAR `c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8`. Chỉ dùng bản sao tạm của hai hành trình tổng hợp.
 
 | Mốc | Kết quả quan sát |

@@ -1,6 +1,6 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
-**[Hội đồng và Tháp Vô Tận](review/m4/COUNCIL.md)**. Đã kiểm offline từ hồ sơ hành trình thật của bộ thử QA64. Hai phiếu hợp lệ mở chặng đầu trong mùa thử. Mở lại SQLite vẫn đúng hai phiếu và không phát thêm thưởng. Chưa xác minh bằng người chơi trên Paper.
+**[Hội đồng và Tháp Vô Tận](review/m4/COUNCIL.md)**. Hai hồ sơ tổng hợp QA64 mở Tháp bằng hai phiếu và vượt 8 chặng offline. Gửi lại 16 kết quả sau khi mở lại SQLite đều trả đúng biên nhận cũ. Vàng và nguyên liệu khớp từng chủ sở hữu. Chưa xác minh bằng người chơi trên Paper.
 
 **[Bảy tầng và Eternal Nexus · Đối chiếu quyền và địa hình](review/m4/PORTAL_HANDOFF.md)**. Trên bản sao của 21 DB thử, 224 quyết định của dịch vụ khớp tiến độ từng nhân vật. Trên bản lưu QA61K đã đóng, tìm thấy 24 tuyến phẳng qua 9 world. Chưa kiểm di chuyển qua đủ 16 chiều trên client.
 

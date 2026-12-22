@@ -12,7 +12,7 @@ def digest(path):
 jar=root/'target/AshenRPG.jar'
 assert digest(jar)=='c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8'
 
-sources=['review/m4/probe/ClimbFixture.java','tools/m5/FinaleProbe.java']
+sources=['review/m4/probe/ClimbFixture.java','tools/m5/FinaleProbe.java','tools/m5/EndlessPairProbe.java']
 originals={}
 with tempfile.TemporaryDirectory() as folder:
     work=Path(folder)
@@ -38,7 +38,8 @@ with tempfile.TemporaryDirectory() as folder:
     subprocess.run(['javac','-proc:none','-encoding','UTF-8','@'+str(cp),'-d',work,*sources],check=True)
     subprocess.run(['java','-Xmx320m','-XX:ActiveProcessorCount=2','@'+str(cp),
         'com.ashenrealms.rpg.database.FinaleProbe',work],check=True)
-    for label,path in zip(('before','after'),originals,strict=True):
+    snapshots=dict(zip(('before','after'),originals,strict=True))
+    for label,path in snapshots.items():
         target=work/label/'fixture.db'
         with closing(sqlite3.connect(target.resolve().as_uri()+'?mode=ro',uri=True)) as db:
             db.execute('ATTACH DATABASE ? AS baseline',(path.resolve().as_uri()+'?mode=ro&immutable=1',))
@@ -57,5 +58,53 @@ with tempfile.TemporaryDirectory() as folder:
                 else:
                     assert not extra,table
             print(label,'16 tables reconciled')
+    subprocess.run(['java','-Xmx320m','-XX:ActiveProcessorCount=2','@'+str(cp),
+        'com.ashenrealms.rpg.database.EndlessPairProbe',work],check=True)
+    with closing(sqlite3.connect((work/'after/fixture.db').resolve().as_uri()+'?mode=ro',uri=True)) as db:
+        assert db.execute('PRAGMA integrity_check').fetchall()==[('ok',)]
+        db.execute('ATTACH DATABASE ? AS baseline',(snapshots['after'].resolve().as_uri()+'?mode=ro&immutable=1',))
+        for table in ['item_instances','player_equipment','player_floors','item_tx_ledger']:
+            assert db.execute(f'SELECT * FROM baseline.{table} EXCEPT SELECT * FROM main.{table}').fetchone() is None
+            if table!='item_tx_ledger':
+                assert db.execute(f'SELECT * FROM main.{table} EXCEPT SELECT * FROM baseline.{table}').fetchone() is None
+        rows=db.execute('SELECT * FROM main.item_tx_ledger EXCEPT SELECT * FROM baseline.item_tx_ledger').fetchall()
+        assert len(rows)==34,len(rows)
+        clears,rewards={},{}
+        gold=dict(db.execute('SELECT uuid,gold FROM baseline.players'))
+        def balances(schema):
+            return {(u,g,m):q for u,g,m,q in db.execute(
+                f'SELECT owner_uuid,owner_generation_id,material_id,quantity FROM {schema}.material_balances')}
+        bag=balances('baseline')
+        initial_gold=gold.copy()
+        initial_bag=bag.copy()
+        for row in rows:
+            owner,action,payload=row[1],row[2],json.loads(row[3])
+            if action=='ETERNAL_VOTE_V1/qa64_finale':continue
+            kill=payload['kill']
+            assert kill['owner']==owner and kill['generation']==row[8]==1
+            if action=='ENDLESS_V1/qa64_finale':
+                clears[owner,payload['number']]=kill
+            else:
+                assert action=='VALTHERA_MATERIALS_V1'
+                rewards[owner,kill['encounter']]=kill
+                gold[owner]+=payload['gold']
+                for material,count in payload['materials'].items():
+                    key=owner,1,material
+                    bag[key]=bag.get(key,0)+count
+        assert gold==dict(db.execute('SELECT uuid,gold FROM main.players'))
+        assert bag==balances('main')
+        assert len(clears)==len(rewards)==16
+        owners=[r[0] for r in db.execute('SELECT uuid FROM players')]
+        for n in range(1,9):
+            pair=[clears[owner,n] for owner in owners]
+            assert len({(k['encounter'],k['mob']) for k in pair})==1
+            for k in pair:
+                assert rewards.pop((k['owner'],k['encounter']))==k
+        assert not rewards
+        for owner in owners:
+            gained={m:q-initial_bag.get((u,g,m),0) for (u,g,m),q in bag.items()
+                    if u==owner and q!=initial_bag.get((u,g,m),0)}
+            print(owner,'gold delta',gold[owner]-initial_gold[owner],'materials delta',gained)
+        print('16 clears paired with 16 distinct rewards, gold and materials reconciled, items and seals unchanged')
 assert all(digest(p)==h for p,h in originals.items())
 print("preserved",digest(jar),*originals.values())
