@@ -31,6 +31,59 @@ class ValtheraHuntShareTest {
     Member peer(int i){return new Member(ids.get(i),1,1);}
     ValtheraLoot.Kill wolf(){return new ValtheraLoot.Kill(UUID.randomUUID(),ids.getFirst(),1,"valthera_ashen_wolf",1,1);}
     long xp(int i){var id=ids.get(i);return f.db.forGeneration(id,1,c->f.players.findByUuid(c,id).orElseThrow().getXp()).join();}
+    private int meadow(ValtheraJournal journal,int index){
+        return journal.visit(ids.get(index),1,"npc_world_01_quest").join().counts().get("meadow");
+    }
+    private void startMeadow(ValtheraJournal journal){
+        for(int i=0;i<2;i++)
+            assertEquals(1,journal.visit(ids.get(i),1,"npc_world_01_quest").join().completed());
+    }
+    @Test void oneKillPaysTwoPlayersButOnlyAdvancesTheKillersJournalEvenAfterReplay()throws Exception{
+        var journal=new ValtheraJournal(f.db,rules,f.manager::syncCachedGold);
+        startMeadow(journal);
+        int initial=f.scalar("select count(*) from item_tx_ledger");
+        long ownerXp=xp(0),mateXp=xp(1);
+        var kill=wolf();
+        var result=service.settleHunt(kill,null,List.of(peer(1))).join();
+        assertTrue(result.creditedNow());
+        f.restart();
+        var restored=new ValtheraLoot(f.db,rules,f.manager);
+        assertFalse(restored.settleHunt(kill,null,List.of(peer(1))).join().creditedNow());
+        var reopened=new ValtheraJournal(f.db,rules,f.manager::syncCachedGold);
+        assertEquals(1,meadow(reopened,0));
+        assertEquals(0,meadow(reopened,1));
+        assertEquals(initial+3,f.scalar("select count(*) from item_tx_ledger"));
+        assertEquals(ownerXp+13,xp(0));
+        assertEquals(mateXp+12,xp(1));
+        for(int i=0;i<2;i++){
+            var entries=restored.huntHistory(ids.get(i),1).join();
+            assertEquals(1,entries.size());
+            assertEquals(kill.encounter(),entries.getFirst().encounter());
+        }
+    }
+    @Test void journalWriteFailureRollsBackBothSharesAndOwnerWallet()throws Exception{
+        var journal=new ValtheraJournal(f.db,rules,f.manager::syncCachedGold);
+        startMeadow(journal);
+        int initial=f.scalar("select count(*) from item_tx_ledger");
+        var id=ids.getFirst();
+        long ownerXp=xp(0),mateXp=xp(1);
+        var gold=f.db.forGeneration(id,1,c->f.players.findGold(c,id).orElseThrow()).join();
+        var wallet=f.db.forGeneration(id,1,c->f.wallet.getAllBalances(c,id)).join();
+        f.db.executeSync(c->{try(var s=c.createStatement()){
+            s.execute("CREATE TEMP TRIGGER reject_page BEFORE INSERT ON item_tx_ledger WHEN NEW.action='VALTHERA_QUEST_V1' BEGIN SELECT RAISE(ABORT,'reject hunt page'); END");
+        }return null;});
+        var failure=assertThrows(CompletionException.class,()->service.settleHunt(wolf(),null,List.of(peer(1))).join());
+        assertTrue(failure.getCause().toString().contains("reject hunt page"),failure.toString());
+        assertEquals(initial,f.scalar("select count(*) from item_tx_ledger"));
+        assertEquals(ownerXp,xp(0));
+        assertEquals(mateXp,xp(1));
+        assertEquals(gold,f.db.forGeneration(id,1,c->f.players.findGold(c,id).orElseThrow()).join());
+        assertEquals(wallet,f.db.forGeneration(id,1,c->f.wallet.getAllBalances(c,id)).join());
+        for(int i=0;i<2;i++){
+            assertEquals(0,meadow(journal,i));
+            assertTrue(service.huntHistory(ids.get(i),1).join().isEmpty());
+        }
+    }
     @Test void readOnlyHistorySeparatesOwnerDropsFromSharedXpAfterRestart()throws Exception{
         var kill=wolf();
         var ack=service.settleHunt(kill,null,List.of(peer(1))).join();

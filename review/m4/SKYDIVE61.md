@@ -13,9 +13,13 @@ Hai vị trí khớp ảnh. B còn ngoài bãi. SQLite SHA-256 `2284833e01409126
 
 ### Phương án không dùng D
 
-Chỉ dùng trên bản sao mới từ K và khi người thật xoay được hướng nhìn. Hai người nên kiểm soát riêng hai nhân vật. Lập đội trước khi vào bãi. A đi W hướng Tây đến X≈35,5, xoay Bắc đi W đến Z≈−25,5, xoay Tây đi W đến X≈20,5. B xoay Tây Bắc (yaw khoảng −142°) đi W ngắn đến X≈40,5 Z≈−25,5. Tất cả ở Y=66. Đã kiểm tra nền và khoảng trống trên bản lưu, chưa chạy tuyến trên client. Dừng nếu mất quyền điều khiển, không quan sát được cả hai hoặc không có mục tiêu an toàn. Không ép spawn. Chỉ tính chia thưởng sau khi đối chiếu giao dịch thực.
+Chỉ dùng trên bản sao mới từ K và khi người thật xoay được hướng nhìn. Hai người nên kiểm soát riêng hai nhân vật. Lập đội trước khi vào bãi. A đi W hướng Tây đến X≈35,5, xoay Bắc đi W đến Z≈−25,5 rồi dừng tại X≈35,5. B xoay Đông Bắc (yaw khoảng −142°) đi W ngắn đến X≈40,5 Z≈−25,5. Hai điểm cách nhau 5 khối ở Y=66. Kiểm lại /ashen hunt party trên cả hai trước khi đánh. Đã kiểm tra nền và khoảng trống trên bản lưu, chưa chạy tuyến trên client. Dừng nếu mất quyền điều khiển, không quan sát được cả hai hoặc không có mục tiêu an toàn. Không ép spawn. Chỉ tính chia thưởng sau khi đối chiếu giao dịch thực.
 
 ### Đối soát ngoại tuyến
+
+**Phân biệt thưởng và nhiệm vụ.** Bản nguồn QA57 chỉ có ba biên nhận chợ. Chưa có bước 1 của nhiệm vụ Valthera. Trong lượt kiểm soát này, không nhận hoặc trả nhiệm vụ. Khi cả hai đủ điều kiện nhận XP và hạ đúng một mục tiêu, dự kiến thêm hai biên nhận gồm thưởng người kết liễu và phần XP đồng đội.
+
+Nếu cả hai đã nhận nhiệm vụ và đang đếm sói, [kiểm thử SQLite](../../src/test/java/com/ashenrealms/rpg/database/ValtheraHuntShareTest.java) cho thấy có thêm một biên nhận tiến độ riêng của người kết liễu. Sau khi mở lại DB và xử lý lại cùng mã trận, hai bên vẫn chỉ có một dòng lịch sử săn mỗi người, tăng lần lượt 13 và 12 XP trong mẫu sói cấp 1. Khi chặn ghi trang nhiệm vụ trên DB tạm, cả hai phần XP, vàng, ví nguyên liệu và lịch sử đều giữ nguyên. Đây là kết quả ngoại tuyến. Nếu phiên client lệch kịch bản gốc, đối chiếu từng biên nhận trước khi kết luận.
 
 Sau khi đã dừng sạch mới chạy `python -B tools/m4/audit_qa61_hunt.py --session QA61K` trên máy lưu sandbox. Chọn đúng QA61, QA61R hoặc QA61K. Cả ba phiên hiện trả NOT_RUN. Công cụ đối chiếu đúng phạm vi một lần hạ quái thường cấp 1–3 tại bãi 1, hai hồ sơ ban đầu cấp 1, không có giao dịch khác. Sai lệch cần kiểm thủ công. Bảy nhóm kiểm tra bằng dữ liệu trong bộ nhớ không thay thế kết quả client.
 

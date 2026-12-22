@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk62 · Đối soát XP tổ đội và tiến độ nhiệm vụ](review/m4/SKYDIVE61.md)**. SQLite tạm xác minh xử lý lại cùng trận sau khi mở lại DB và hoàn nguyên khi ghi nhiệm vụ thất bại. 196/196 tập trung, 2.044/2.044 hồi quy, không bỏ qua. Đối chiếu 716 tệp đầu vào sau chuẩn hóa xuống dòng. Chỉ bổ sung kiểm thử và tài liệu. Chưa chạy trận săn hai client. Đã chỉnh điểm hẹn trên tuyến QA61K để A và B cách nhau 5 khối.
+
 **[QA61K · Dừng trước giao chiến](review/m4/SKYDIVE61.md)**. Hai ảnh F2 khớp vị trí lưu, cả hai đầy HP. Đã tắt sạch, số dư và ba biên nhận giữ nguyên. Lập đội và chia thưởng NOT_RUN. Có phương án di chuyển bằng W khi người thật xoay hướng.
 
 **[QA61R · Kiểm lại đội săn](review/m4/SKYDIVE61.md)**. Đã tắt sạch sau khi Skydive dừng trước giao chiến do không điều khiển được hướng nhìn. Hai hồ sơ đầy HP. Trong 16 bảng chỉ đổi thời điểm cập nhật hồ sơ. Kết liễu và chia thưởng NOT_RUN. Đã kiểm vị trí cho phương án dùng bàn phím, chưa chạy lại.
