@@ -1,5 +1,9 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**Townwalk56 · [Xem chuyển động](review/m4/spells56.html) · [Ảnh từng nhịp](review/m4/frames56.png) · [Đối chiếu Paper](review/m4/displays56.json)**. Tham khảo [PixelFX](https://github.com/patch-gg/pixelfx/blob/main/skills/pixelfx/SKILL.md) để điều tiết tốc độ vệt chém, nhấn lõi sáng, tách tia lửa và thu nhỏ đuôi hiệu ứng. Viết bằng Java, không cần thêm mod. Không đổi nhịp sát thương hay vùng trúng đòn.
+
+8/8 kiểm thử tập trung, 2.024/2.024 hồi quy. JAR SHA-256 `dd59cc57af7747aab63a949ad65400d735aadc768058b52f4d99c73385d97fb4`. Hai lượt Paper 55 và 56 đã chạy riêng với công cụ đo, không đăng nhập. Trên 56 đo 32 chuỗi, 381 BlockDisplay, 2.012 phép đối chiếu biến đổi, không vượt sai số 0,005 và không còn UUID hiệu ứng trong world sau thu dọn. Chưa kiểm góc nhìn thực tế, độ mượt hoặc đánh theo đội. Chuyển [V01–V04](review/m4/SKYDIVE55.md) sang JAR 56 khi có phiên Skydive.
+
 **Townwalk55 · [Hiệu ứng chiến đấu và hướng dẫn Skydive](review/m4/SKYDIVE55.md)** · [Xem trước ngoại tuyến](review/m4/spells55.html). Đã tích hợp 24 hiệu ứng cho 4 class, hiệu ứng ra đòn cho quái thường, tinh anh, mini boss và Guardian với màu theo 7 tầng. Giữ nguyên công thức sát thương và thời điểm ra đòn. Gợi ý Tab cho `/trade` và `/ah` không điền số lượng hay xác nhận.
 
 Kiểm thử offline đạt **7/7** tập trung và **2.023/2.023** hồi quy, 290 XML hồi quy, không bỏ qua. Đối chiếu 708 tệp đầu vào với bản đóng gói sau chuẩn hóa xuống dòng. JAR SHA-256 `cc8a310da81a36e6ec5a240a653a8308dda7b9dbdb0362fa07dfbb919b1db6e6`. Townwalk54 là bước trung gian. Đã sửa vị trí viền Tường thép ở khung đầu sau khi kiểm thử phát hiện viền chạm đất. Chưa kiểm bản 55 trên Paper hoặc client. Chưa nghiệm thu độ mượt, tầm nhìn khi giao tranh đông người hoặc tải thực tế.

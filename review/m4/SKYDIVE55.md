@@ -1,5 +1,9 @@
 # Townwalk55 · Hiệu ứng chiến đấu
 
+**Cập nhật Townwalk56.** Giữ hồ sơ 55 bên dưới. Lần kiểm client kế tiếp dùng SHA-256 bản 56 trong [PROJECT_REVIEW](../../PROJECT_REVIEW.md) và các bước V01–V04 bên dưới. [Ảnh khung hình](frames56.png) và [bản xem chậm](spells56.html) được dựng từ tọa độ Java. Tải HTML về mở cục bộ để đổi góc nhìn.
+
+[Đo Paper độc lập](displays56.json) bằng DisplayProbe55 trên hai bản sao, mỗi bản dừng sạch với mã 0. Công cụ gọi trực tiếp khâu dựng, cập nhật và gỡ khối với danh sách người xem trống. Đo 24 chuỗi class và 8 mẫu hình học đối thủ. Kiểm tra cờ tạm thời, độ sáng, ẩn mặc định, trọng lực, ma trận đọc lại từ Paper và UUID sau khi gỡ. Bản 55 có 363 khối, bản 56 có 381 khối cộng dồn. Không dùng các số này để suy ra tải đồng thời. Chưa chạy chuỗi phím → giao tranh → hình ảnh trên client. Sandbox đo đã đóng, không dùng để đăng nhập.
+
 [Xem chuyển động ngoại tuyến](spells55.html) bằng cách lưu tệp HTML rồi mở trong trình duyệt. Chọn class hoặc Quái và boss, xoay góc nhìn, kéo thanh thời điểm. Trang dùng tọa độ khung hình từ Java, mô phỏng màu và nội suy chậm. Sáu mẫu đối thủ minh họa hình khối, không đại diện cho toàn bộ bộ chiêu của từng tầng.
 
 ## Thay đổi

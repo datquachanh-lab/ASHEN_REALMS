@@ -11,11 +11,19 @@ final class SpellFrame {
     record P(double x, double y, double z) {}
     record Stroke(P a, P b, double width, Hue hue) {}
     private final List<Stroke> lines = new ArrayList<>();
-    private final double t, fade;
+    private final double t, fade, flash;
 
     private SpellFrame(double progress) {
         t = progress;
-        fade = 1 - .94 * pow(t, 4);
+        fade = envelope(t);
+        flash = .26 + .74 * exp(-42 * pow(t-.37,2));
+    }
+
+    // A short ignition, then dissipate before the server removes the display.
+    static double envelope(double t) {
+        double ignition=1-pow(1-min(1,t/.32),3);
+        double decay=max(0,(t-.38)/.62);
+        return (.39+.61*ignition)*(1-.94*decay*decay);
     }
 
     static List<Stroke> of(String id, double progress) {
@@ -25,7 +33,7 @@ final class SpellFrame {
     }
 
     private void line(P a, P b, double width, Hue hue) {
-        lines.add(new Stroke(a,b,width*fade,hue));
+        lines.add(new Stroke(a,b,width*fade*(hue==LIGHT?flash:1),hue));
     }
 
     private void paint(String id) {
@@ -127,7 +135,7 @@ final class SpellFrame {
     }
 
     private void bolt(double angle,Hue hue) {
-        double z=1.36+2.24*t;
+        double z=1.36+2.24*(1-pow(1-t,1.6));
         P tip = new P(angle*z,1.24,z);
         line(new P(angle*(z-1),1.15,z-1),tip,.055,hue);
         line(new P(angle*(z-.35),1.21,z-.35),tip,.081,LIGHT);
@@ -161,16 +169,22 @@ final class SpellFrame {
     private void pillars(double z,double r,Hue hue) {
         for(int i=0;i<5;i++) {
             double a=i*2*PI/5+.23, x=r*cos(a), f=z+r*sin(a);
-            double h=(.26+.74*sin(PI*.85*t))*(2.36+.55*cos(3*a));
+            double phase=max(0,t-.047*(i*3%5));
+            double h=(.26+.74*(1-pow(1-min(1,phase*1.9),3)))*(2.36+.55*cos(3*a));
             P base=new P(x,.12,f);
             line(base,new P(x+.19*cos(a),h,f+.19*sin(a)),.154,hue);
             line(new P(x-.085,.14,f-.085),new P(x-.085,h*.78,f-.085),.084,hue==GOLD?LIGHT:GOLD);
             line(new P(x+.12,.18,f),new P(x+.24,h*.53,f),.058,LIGHT);
+            double tip=h+.17+phase*(.38+.14*(i%3));
+            line(new P(x+.21*cos(a),tip,f+.21*sin(a)),
+                 new P(x+.25*cos(a),tip+.09+.16*phase,f+.25*sin(a)),.068,hue==GOLD?LIGHT:GOLD);
         }
     }
 
     private P edge(double u,boolean heavy,double offset) {
-        double a=(u-.5)*2.56+(t-.5)*.64, r=(heavy?1.69:1.46)+offset;
+        double head=.13+.87*(1-pow(1-min(1,t/.68),3));
+        double tail=.86*pow(max(0,(t-.3)/.7),1.6);
+        double a=(tail+(head-tail)*u-.5)*2.66, r=(heavy?1.69:1.46)+offset;
         if(heavy) return new P(.52*sin(a),1.41-1.29*sin(a),.67+r*cos(a));
         return new P(r*sin(a),.92+.44*sin(a),.45+r*cos(a));
     }
@@ -178,8 +192,13 @@ final class SpellFrame {
     private void slash(boolean heavy) {
         for(int i=0;i<9;i++) {
             double u=i/9., v=(i+1)/9., w=sin(PI*(u+v)/2);
-            line(edge(u,heavy,0),edge(v,heavy,0),.026+.12*w,heavy?FIRE:GOLD);
-            line(edge(u,heavy,.095*w),edge(v,heavy,.095*w),.014+.055*w,LIGHT);
+            double weight=w*(.55+.8*v);
+            line(edge(u,heavy,0),edge(v,heavy,0),.024+.14*weight,heavy?FIRE:GOLD);
+            line(edge(u,heavy,.08*sin(PI*u)),edge(v,heavy,.08*sin(PI*v)),.014+.074*weight,LIGHT);
+        }
+        for(int j=0;j<4;j++) {
+            double u=.3+.17*j, offset=.18+t*(.2+.1*j);
+            line(edge(u,heavy,offset),edge(u+.064+.045*(j%2),heavy,offset+.045),.033,heavy?GOLD:FIRE);
         }
     }
 }

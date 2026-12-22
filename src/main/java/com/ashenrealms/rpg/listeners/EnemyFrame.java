@@ -52,7 +52,7 @@ record EnemyFrame(Shape shape,double reach,double width,Tier rank,int floor,bool
     List<Stroke> at(double t) {
         var out=new ArrayList<Stroke>();
         int n=switch(rank){case NORMAL->5;case ELITE->7;case MINI_BOSS->10;case WORLD_GUARDIAN->12;};
-        double w=(.045+n*.009)*(1-.9*t*t*t), r=min(reach,12), lift=sin(t*PI);
+        double w=(.045+n*.009)*SpellFrame.envelope(t), r=min(reach,12), lift=sin(t*PI);
         Hue hue=tint();
         if(pillar || shape==Shape.CIRCLE || shape==Shape.AURA) {
             double radius=r*(.37+.63*t);
@@ -72,7 +72,7 @@ record EnemyFrame(Shape shape,double reach,double width,Tier rank,int floor,bool
         } else if(shape==Shape.ARC) {
             for(int i=0;i<n;i++) {
                 double a=toRadians(width)*(i/(double)n-.5),b=a+toRadians(width)/n;
-                double radius=r*(.44+.48*t), y=.65+.3*lift;
+                double radius=r*(.44+.48*(1-pow(1-t,3))), y=.65+.3*lift;
                 double weight=sin(PI*(i+.5)/n);
                 out.add(new Stroke(polar(a,y+.34*sin(a),radius),polar(b,y+.34*sin(b),radius),w*(.36+weight),hue));
                 if(n>=7) out.add(new Stroke(polar(a,y+.34*sin(a),radius*.91),polar(b,y+.34*sin(b),radius*.91),w*.42,LIGHT));

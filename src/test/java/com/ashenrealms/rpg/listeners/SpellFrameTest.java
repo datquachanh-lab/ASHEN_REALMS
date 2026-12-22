@@ -6,6 +6,20 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SpellFrameTest {
+    @Test void arcExpandsThenBreaksUpAndFlameTipsRise() {
+        for (String id:List.of("basic_vanguard","heavy_strike")) {
+            var early=SpellFrame.of(id,0);
+            var middle=SpellFrame.of(id,.4);
+            var late=SpellFrame.of(id,.8);
+            assertTrue(middle.get(9).width()>early.get(9).width()*3);
+            assertTrue(middle.get(9).width()>late.get(9).width()*3);
+            assertTrue(middle.get(8).width()>late.get(8).width());
+            assertTrue(middle.get(8).width()>middle.get(0).width());
+        }
+        for(int i=3;i<20;i+=4)
+            assertTrue(SpellFrame.of("flame_burst",.8).get(i).b().y()>SpellFrame.of("flame_burst",.4).get(i).b().y());
+        assertTrue(SpellFrame.envelope(1)<.07);
+    }
     static final String[] IDS=("basic_vanguard shield_bash heavy_strike iron_wall counter_stance unbreakable "
         +"basic_arcanist arcane_bolt flame_burst frost_nova arcane_shield meteor_fall "
         +"basic_ranger precise_shot rapid_volley hunter_trap shadow_step rain_of_arrows "

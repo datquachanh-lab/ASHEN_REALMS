@@ -7,7 +7,7 @@ nav,footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0}
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}article{background:radial-gradient(ellipse at 50% 72%,#24324a,#101621);border:1px solid #303b50;border-radius:8px;overflow:hidden}
 canvas{display:block;width:100%}b{display:block;padding:14px 16px;font-weight:500}input{accent-color:#e8bf7a;width:150px}label{padding:6px}
 </style>
-<small>ASHEN REALMS &nbsp; / &nbsp; TOWNWALK 55</small><h1>Chuyển động kỹ năng</h1>
+<small>ASHEN REALMS &nbsp; / &nbsp; TOWNWALK 56</small><h1>Chuyển động kỹ năng</h1>
 <p>Xem chậm hình khối 3D từ dữ liệu kỹ năng. Màu và ánh sáng minh họa. Sáu mẫu quái và boss thu nhỏ để xem hình dạng. Chưa bao gồm hạt, tín hiệu trúng đích hoặc kết quả trên Minecraft.</p>
 <nav></nav><main></main><footer><button id="play">Tạm dừng</button><label>Góc nhìn <input id="angle" type="range" min="-180" max="180" value="38"></label><label>Thời điểm <input id="time" type="range" min="0" max="100" value="40"></label></footer>
 <script>
@@ -25,12 +25,13 @@ nav.firstChild.click();
 function paint(canvas,frames){
  let c=canvas.getContext('2d'),a=Number(angle.value)*Math.PI/180,s=Math.sin(a),k=Math.cos(a);
  c.clearRect(0,0,640,460);
- function project(x,y,z){if(group===4){x*=.55;y*=.55;z*=.55}z-=1050;return [320+.077*(x*k+z*s),348-.073*y+.026*(x*s-z*k)]}
+ const zoom=group===4?.55:Math.min(1,285/Math.max(1,...frames.flat().map(v=>Math.max(v[1],v[4])*.073)));
+ function project(x,y,z){x*=zoom;y*=zoom;z*=zoom;z-=1050;return [320+.077*(x*k+z*s),348-.073*y+.026*(x*s-z*k)]}
  function stroke(p,q,w,color,blur=0){c.beginPath();c.moveTo(...p);c.lineTo(...q);c.lineWidth=w;c.strokeStyle=color;c.shadowColor=color;c.shadowBlur=blur;c.stroke()}
  for(let i=-4;i<=4;i++){stroke(project(i*1000,0,-3000),project(i*1000,0,5000),1,'#344258');stroke(project(-4000,0,i*1000),project(4000,0,i*1000),1,'#344258')}
- let [x,y]=project(0,0,0);c.fillStyle='#8491a844';if(group!==4){c.fillRect(x-18,y-136,36,36);c.fillRect(x-24,y-98,48,50);c.fillRect(x-17,y-46,14,46);c.fillRect(x+3,y-46,14,46);}
+ let [x,y]=project(0,0,0);c.fillStyle='#8491a844';if(group!==4){c.save();c.translate(x,y);c.scale(zoom,zoom);c.fillRect(-18,-136,36,36);c.fillRect(-24,-98,48,50);c.fillRect(-17,-46,14,46);c.fillRect(3,-46,14,46);c.restore()}
  let f=Math.min(.99999,phase)*(frames.length-1),i=Math.floor(f);
- frames[i].forEach((row,j)=>{let r=row.map((v,n)=>v+(frames[i+1][j][n]-v)*(f-i)),p=project(...r),q=project(...r.slice(3));stroke(p,q,Math.max(1,r[6]*.077),colors[row[7]],9)});
+ frames[i].forEach((row,j)=>{let r=row.map((v,n)=>v+(frames[i+1][j][n]-v)*(f-i)),p=project(...r),q=project(...r.slice(3));stroke(p,q,Math.max(1,r[6]*.077*zoom),colors[row[7]],9)});
 }
 let last=0;
 function loop(now){if(now-last>32){if(running){phase=(phase+Math.min(55,now-last)/1900)%1;slider.value=phase*100}last=now;main.querySelectorAll('canvas').forEach((el,i)=>paint(el,data[group*6+i][1]))}requestAnimationFrame(loop)}
