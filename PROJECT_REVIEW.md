@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+[Townwalk52 · Kết quả và ca còn chờ](review/m4/SKYDIVE52.md) đạt cả ba ca trên hai client. Townwalk53 ưu tiên ô trống đã kiểm tra cạnh điểm xuất hiện Nexus cho người chơi mới hoặc bị kẹt trên mái. Giữ nguyên vị trí đăng xuất hợp lệ. Đạt 47/47 tập trung và 2.018/2.018 hồi quy, chưa kiểm client. JAR SHA-256 `cfefe41d78a948060bef89ad0d5b3ea5961ed612fb750bd1a66994dc6ad3b4dc`.
+
 Townwalk52 · [Trở lại đội sau mất kết nối](review/m4/PARTY.md) bằng `/ashen party rejoin`. Đạt 42/42 tập trung và 2.016/2.016 hồi quy, chưa thử client. JAR SHA-256 `b9b3ff793b3c77e12dfa63cce224ec22c0b92a6207654df22285decb7e50dff8`. [Đối soát chợ](review/m4/ECONOMY_CONTINUITY.md) sau khi bản 51 dừng sạch đã đạt.
 
 Townwalk51 · [QA12 và chỉ dẫn sát cổng](review/m4/QA12_SKYDIVE.md). Hai ảnh F3 cùng log Paper xác nhận A ở Dawnwatch ngay sau chuyển và khi đăng nhập lại trên bản 47. Bản 51 giữ các sửa đổi 48–50 và xử lý trường hợp bỏ qua ô sáng cuối. Đạt 17/17 tập trung, 2.009/2.009 hồi quy. [Client Townwalk51](review/m4/QA12_SKYDIVE.md#kết-quả-townwalk51) đạt S01–04 và S07–08 trong phạm vi đã đo. S05–06 PARTIAL, biến thể tuyết NOT_RUN. B rời đội khi ngắt phiên, vị trí vẫn giữ nguyên. JAR thử SHA-256 `d18943356473233eb74b3d976d1fc9e9997aa04b4fe9ac7272910b1f48a51016`.

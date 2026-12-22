@@ -1,4 +1,22 @@
-# Skydive · Townwalk52 · NOT_RUN
+# Skydive · Townwalk52 · 3/3 PASS trong mẫu hai client
+
+Ngày 22/12/2026, Paper 1.21.4 localhost, SQLite V4. Cả hai vào Nexus ở (0.5, 100, 12.5). B thoát lúc 18:20:09, A lúc 18:20:11. Paper dừng sạch 18:20:47, mã 0. [Mã băm JAR, DB, log và 22 ảnh F2](townwalk52.json). Không kiểm xác thực công khai.
+
+| Ca | Kết quả đối chiếu |
+|---|---|
+| Tổ đội | B ngắt 18:18:57, vào lại 18:19:06 và rejoin 18:19:11. Ảnh 18:19:13/17 trên B hiện Scale04A 100%, 18:19:20 trên A hiện Scale04B 100%. Cả hai thấy 2/5, A có sao. Lặp lệnh bị từ chối nhưng đội vẫn 2/5. 18:19:25 xác nhận chủ động rời thì không trở lại được. |
+| Bang | 18:19:33–37 thấy lời nhắn của B trên A và danh sách Dawnwatch 2/30, A có sao. SQLite xác nhận hai hồ sơ cùng mã bang và A là người lập. |
+| Trao đổi | Mã `5621cadd-95df-4821-ad41-d6063785f906`. B xác nhận 18:19:56, A 18:19:58, mỗi bên một lần. F2 lịch sử 18:20:02/06 đúng hai chiều. Vàng A 150 → 120, B 0 → 30 khớp hồ sơ. Đá T3 A 8 → 9, B 2 → 1 xác nhận bằng SQLite, chưa chụp ví. Hai biên nhận DELIVERED cùng mã, ba biên nhận chợ cũ không đổi. |
+
+Kiểm tra lại bản lưu đã đóng bằng `python -B tools/m4/check_social52.py --after-sha256 f80c3a6d98e8522287b8e5d9dd97cefa9edd11dec5b1074b03b8efed14b7bcfd`.
+
+## Các ca còn chờ
+
+- **52R · Chưa chạy.** Dùng bản sao sau khi 52 dừng, cùng JAR 52. Hai người chỉ đọc `/ah wallet`, `/ashen guild list` và `/trade history 5621cadd-95df-4821-ad41-d6063785f906`. Kiểm số dư, bang và lịch sử nêu trên sau restart, không lặp giao dịch.
+- **53 · Chưa chạy client.** Dùng bản sao trước khi phục hồi từ mái của Townwalk46 và JAR 53. A vào trước, đứng yên. B vào sau. Chụp F3 hai phía. Hai nhân vật phải ở quảng trường trên nền an toàn, không che mặt nhau. Không dùng bản sau giao dịch để thử spawn vì cả hai đã có vị trí lưu hợp lệ.
+- **51 · Đã đóng.** S05–06 giữ PARTIAL, biến thể tuyết NOT_RUN. Không yêu cầu thử lại chỉ dẫn.
+
+## Kịch bản đã chạy trên 52
 
 Chỉ vào khi Paper 52 đã sẵn sàng tại `127.0.0.1:25755`. Hai client thử 1.21.4 dùng cache. Bản sao Townwalk46 sau giao dịch chợ đưa A và B về quảng trường Nexus. Nếu sai nhân vật, vị trí hoặc ví, dừng. Không dùng lệnh quản trị.
 

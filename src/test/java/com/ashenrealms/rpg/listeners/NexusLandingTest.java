@@ -4,6 +4,26 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class NexusLandingTest {
+    @Test void plazaSpreadsArrivalsWithoutMovingSavedLogouts(){
+        assertTrue(NexusLanding.matches("world_nexus",0,100,12,true));
+        assertFalse(NexusLanding.matches("world_nexus",0,100,12,false));
+        var players=new java.util.ArrayList<org.bukkit.Location>();
+        for(int x:new int[]{0,2,-2,4,-4}){
+            assertEquals(x,NexusLanding.chooseColumn(players,c->true));
+            players.add(new org.bukkit.Location(null,x+.5,100,12.5));
+        }
+        assertEquals(0,NexusLanding.chooseColumn(players,c->true));
+        players.add(players.getFirst());
+        assertEquals(2,NexusLanding.chooseColumn(players,c->true));
+    }
+    @Test void unsafeColumnsAreSkippedAndRoofDoesNotOccupyPlaza(){
+        var at=new org.bukkit.Location(null,.5,141,12.5);
+        var players=java.util.List.of(at);
+        assertEquals(0,NexusLanding.chooseColumn(players,c->true));
+        at.setY(100);
+        assertEquals(-2,NexusLanding.chooseColumn(players,c->c<=0));
+        assertEquals(0,NexusLanding.chooseColumn(players,c->c==0));
+    }
     @Test void singleSnowLayerOnTheSavedPlazaHasNoCollision(){
         assertTrue(NexusLanding.clear(1,true));
         assertTrue(NexusLanding.clear(0,true));

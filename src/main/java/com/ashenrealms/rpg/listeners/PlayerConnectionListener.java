@@ -42,7 +42,7 @@ public final class PlayerConnectionListener implements Listener {
     @EventHandler(priority=EventPriority.HIGH)
     public void nexusLogin(PlayerSpawnLocationEvent event){
         if(event.getPlayer().isDead())return;
-        var target=NexusLanding.resolve(event.getSpawnLocation(),!event.getPlayer().hasPlayedBefore());
+        var target=NexusLanding.resolve(event.getSpawnLocation(),!event.getPlayer().hasPlayedBefore(),event.getPlayer());
         if(target!=null)event.setSpawnLocation(target);
     }
 
@@ -50,7 +50,7 @@ public final class PlayerConnectionListener implements Listener {
     public void nexusRespawn(PlayerRespawnEvent event){
         if(event.getRespawnReason()!=PlayerRespawnEvent.RespawnReason.DEATH
                 || event.isBedSpawn() || event.isAnchorSpawn())return;
-        var target=NexusLanding.resolve(event.getRespawnLocation(),false);
+        var target=NexusLanding.resolve(event.getRespawnLocation(),false,event.getPlayer());
         if(target!=null)event.setRespawnLocation(target);
     }
 
