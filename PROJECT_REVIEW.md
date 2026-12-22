@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[M6 · Bảng người chơi QA71](review/m4/DISPLAY.md)**. 945/945 tổ hợp khớp chữ giữa Core và mẫu TAB trong kiểm tra offline. Thu hồi phiên cũ không xóa phiên mới. PlaceholderAPI và TAB thật chưa chạy vì thiếu JAR trong cache.
+
 **[Skydive QA71 · Rừng thông](review/m4/SKYDIVE61.md)**. Đã kiểm bản nguồn và tuyến đi ngang theo yaw lưu của cả hai nhân vật. 11/11 kiểm tra công cụ đạt. Chưa khởi động sandbox, chưa kiểm trận săn trên hai client.
 
 **[QA71 · Hành trình hai người qua bảy tầng](review/m4/TOWER_JOURNEY.md)**. Sau sửa giao dịch Guardian, cả hai hồ sơ thử lên cấp 50, đủ bảy ấn và giữ đúng hai kiếm ban đầu ở T7. Đối chiếu 42.442 biên nhận với bảy bản lưu SQLite. Trận săn trên hai client thật vẫn chưa chạy.

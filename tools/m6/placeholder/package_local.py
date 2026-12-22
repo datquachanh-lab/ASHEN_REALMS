@@ -11,7 +11,11 @@ src=Path(__file__).resolve().parent
 args=argparse.ArgumentParser()
 args.add_argument("--papi",type=Path)
 args.add_argument("--base",default="m4_display2")
+args.add_argument("--qa71",action="store_true",help="Check the pinned QA71 Core and use its cached Maven dependencies")
 opt=args.parse_args()
+if opt.qa71:
+    if opt.base!="m4_display2":raise SystemExit("Use --qa71 without --base")
+    opt.base="m4_townwalk71"
 if not re.fullmatch("m4_[a-z0-9_]+",opt.base):raise SystemExit("Invalid sandbox")
 base=root/".runtime_sandbox"/opt.base
 if base.resolve().parent!=(root/".runtime_sandbox").resolve():raise SystemExit("Invalid sandbox base")
@@ -25,9 +29,42 @@ code=(root/"src/main/java/com/ashenrealms/rpg/listeners/TowerDisplay.java").read
 valid=set(re.findall('"([a-z_]+)"',code.split("FIELDS=Set.of(",1)[1].split(");",1)[0]))
 if fields!=valid-{"floor"}:raise SystemExit("Mismatched placeholder set")
 print("Configuration only:",sorted(fields))
-if opt.papi is None:
+if not opt.qa71 and opt.papi is None:
     print("NOT_RUN: no local PlaceholderAPI jar requested")
     raise SystemExit(0)
+libs=sorted((base/"play/server/libraries").rglob("*.jar"))
+if opt.qa71:
+    from xml.etree import ElementTree as ET
+    if sha256(core.read_bytes()).hexdigest()!="74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136":
+        raise SystemExit("Unexpected Core")
+    report,=(base/"target/surefire-reports").glob("TEST-*.ValtheraDisplayTest.xml")
+    cp=ET.parse(report).find(".//property[@name='java.class.path']").get("value")
+    paths=[Path(p).resolve(strict=True) for p in cp.split(os.pathsep) if p]
+    if paths[:2]!=[(base/"target"/name).resolve() for name in ("test-classes","classes")]:
+        raise SystemExit("Unexpected report origin")
+    libs=paths[2:]
+    if not all(p.suffix==".jar" and p.is_relative_to((Path.home()/".m2/repository").resolve()) for p in libs):
+        raise SystemExit("Unexpected dependency path")
+    paper,=[p for p in libs if p.name.startswith("paper-api-1.21.4-")]
+    if sha256(paper.read_bytes()).hexdigest()!="3feb8489c6a603f5b7bb9f623cf67dae42b893827f8b5fedb2c2b69648c168a0":
+        raise SystemExit("Paper API cache changed")
+    api=subprocess.check_output(["javap","-classpath",str(core),"-public","com.ashenrealms.rpg.AshenRPG"],text=True)
+    if "public java.lang.String displayPlaceholder(org.bukkit.OfflinePlayer, java.lang.String);" not in api:
+        raise SystemExit("Core signature mismatch")
+    with TemporaryDirectory(dir=base) as temp:
+        params=Path(temp)/"probe.args"
+        cp=os.pathsep.join(p.as_posix() for p in [Path(temp),core,*libs])
+        params.write_text('-cp\n"'+cp+'"\n',encoding="utf8")
+        subprocess.run(["javac","-proc:none","--release","21","-encoding","UTF-8","@"+str(params),"-d",temp,str(src/"DirectoryProbe.java")],check=True)
+        design=tab["header-footer"]["designs"]["ashen"]
+        def plain(lines):return re.sub(r"&[0-9a-f]","","\n".join(lines))
+        templates=[Path(temp)/name for name in ("header","footer")]
+        for path in templates:path.write_bytes(plain(design[path.name]).encode("utf8"))
+        subprocess.run(["java","@"+str(params),"com.ashenrealms.rpg.listeners.DirectoryProbe",*templates],check=True)
+    print("Paper API",sha256(paper.read_bytes()).hexdigest())
+    if opt.papi is None:
+        print("NOT_RUN: external PlaceholderAPI and TAB")
+        raise SystemExit(0)
 papi=opt.papi.resolve(strict=True)
 with ZipFile(papi) as z:
     if "me/clip/placeholderapi/expansion/PlaceholderExpansion.class" not in z.namelist():
@@ -36,7 +73,6 @@ with ZipFile(papi) as z:
 with ZipFile(core) as z:
     if b"displayPlaceholder" not in z.read("com/ashenrealms/rpg/AshenRPG.class"):
         raise SystemExit("Core API missing")
-libs=sorted((base/"play/server/libraries").rglob("*.jar"))
 if not any("paper-api-" in p.name for p in libs):raise SystemExit("Missing sandbox Paper API")
 output=base/"AshenPlaceholders.jar"
 with TemporaryDirectory(dir=base) as work:

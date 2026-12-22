@@ -21,6 +21,19 @@ Không đưa vàng, UUID, dữ liệu giao dịch hay đời nhân vật vào pl
 
 ## Kết nối tùy chọn
 
+### QA71 · Đối chiếu nội dung Core với mẫu TAB
+
+Chạy `python -B tools/m6/placeholder/package_local.py --qa71` trong worktree có cache QA71. [Công cụ](../../tools/m6/placeholder/package_local.py) kiểm chữ ký công khai của `displayPlaceholder` và dùng thư viện đã lưu từ Surefire. [Phép thử](../../tools/m6/placeholder/DirectoryProbe.java) gọi trực tiếp TowerDisplay trong JAR, chỉ đưa thư mục tạm, JAR Core và thư viện vào classpath. Không nạp lớp thử thay Core.
+
+- Core SHA-256 `74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136`.
+- Paper API SHA-256 `3feb8489c6a603f5b7bb9f623cf67dae42b893827f8b5fedb2c2b69648c168a0`.
+- 945/945 tổ hợp khớp phần chữ tiêu đề và chân bảng sau khi bỏ mã màu và tự thay trường trong mẫu YAML. Gồm 7 tộc × 4 lớp cùng trạng thái chưa chọn × 9 world × 3 cỡ đội (0, 2, 5). Cỡ 0 dùng cấp 1 chưa có bang. Hai cỡ kia dùng cấp 50 và bang BìnhMinh.
+- Kiểm các trường tại thời điểm 1 ns trước hạn và đúng hạn 2 giây. Hai đối tượng bằng nhau nhưng khác tham chiếu không nhận nhầm dữ liệu. Thu hồi phiên cũ giữ đúng địa điểm Nexus và cỡ đội 0 của phiên mới. Không trả UUID hoặc vàng qua cache.
+
+Hai lần đầu phép so sánh tiêu đề thất bại trên Windows. Công cụ hiện truyền mẫu dạng byte UTF-8 giữ nguyên LF. Không sửa giao diện. Không có JAR PlaceholderAPI và TAB trong cache đã kiểm. **NOT_RUN** cho đăng ký expansion, thay biến bằng plugin, màu, hiển thị client và tải. Không tạo JAR cầu nối trong lượt này.
+
+### Khi đã có plugin trong cache
+
 [Mã kết nối](../../tools/m6/placeholder/AshenPlaceholders.java) dùng expansion nội bộ theo [hướng dẫn PlaceholderAPI](https://wiki.placeholderapi.com/developers/creating-a-placeholderexpansion/). [Mẫu cấu hình](../../tools/m6/placeholder/tab-section.yml) dành cho [header/footer TAB](https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Header-&-Footer) trên backend có [hỗ trợ PlaceholderAPI](https://github.com/NEZNAMY/TAB/wiki/Placeholders).
 
 Từ gốc worktree, `python -B tools/m6/placeholder/package_local.py` chỉ kiểm YAML và tập trường. Khi có JAR PlaceholderAPI đã xác minh trong cache, tùy chọn `--papi <đường-dẫn>` biên dịch bộ kết nối riêng bằng JDK 21 cùng Core và Paper của sandbox. Không dùng stub để chứng nhận tương thích. Đầu ra chỉ nằm ở thư mục sandbox và không ghi đè gói cũ.
