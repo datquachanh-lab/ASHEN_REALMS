@@ -1,0 +1,61 @@
+"""Run only on temporary copies of the pinned synthetic solo and duo climbs."""
+import hashlib,json,shutil,subprocess,tempfile
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+if not __debug__:raise RuntimeError("assertions required")
+root=Path('.runtime_sandbox/m4_townwalk64')
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+jar=root/'target/AshenRPG.jar'
+assert digest(jar)=='c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8'
+
+sources=['review/m4/probe/ClimbFixture.java','tools/m5/FinaleProbe.java']
+originals={}
+with tempfile.TemporaryDirectory() as folder:
+    work=Path(folder)
+    for label,series,name,snapshot in [('before','wallet','wallet','won'),('after','pair1','duo','floor')]:
+        hashes=json.loads(Path('review/m4',name+'-journey64.json').read_bytes())['hashes']
+        assert digest(jar)==hashes[jar.as_posix()]
+        for file in Path('review/m4/terrain-v4').glob('*.yml'):
+            assert digest(file)==hashes[file.as_posix()]
+        path=root/('seals-'+series)/'run'/f'{snapshot}-7.db'
+        assert not list(path.parent.glob(path.name+'-*'))
+        originals[path]=hashes[path.as_posix()]
+        assert digest(path)==originals[path]
+        (work/label).mkdir()
+        copy=work/label/'fixture.db'
+        shutil.copyfile(path,copy)
+        assert digest(copy)==originals[path]
+    xml,=(root/'target/surefire-reports').glob('TEST-*.EconomyCreditTest.xml')
+    paths=[Path(p).resolve(strict=True) for p in ET.parse(xml).find(".//property[@name='java.class.path']").get('value').split(';') if p]
+    assert paths[0]==(root/'target/test-classes').resolve()
+    assert all(p.suffix=='.jar' and p.is_relative_to((Path.home()/'.m2/repository').resolve()) for p in paths[2:])
+    cp=work/'classpath.args'
+    cp.write_text('-cp\n"'+';'.join(p.as_posix() for p in [work.resolve(),jar.resolve(),paths[0],*paths[2:]])+'"\n')
+    subprocess.run(['javac','-proc:none','-encoding','UTF-8','@'+str(cp),'-d',work,*sources],check=True)
+    subprocess.run(['java','-Xmx320m','-XX:ActiveProcessorCount=2','@'+str(cp),
+        'com.ashenrealms.rpg.database.FinaleProbe',work],check=True)
+    for label,path in zip(('before','after'),originals,strict=True):
+        target=work/label/'fixture.db'
+        with closing(sqlite3.connect(target.resolve().as_uri()+'?mode=ro',uri=True)) as db:
+            db.execute('ATTACH DATABASE ? AS baseline',(path.resolve().as_uri()+'?mode=ro&immutable=1',))
+            assert db.execute('PRAGMA integrity_check').fetchall()==[('ok',)]
+            tables=[r[0] for r in db.execute("SELECT name FROM baseline.sqlite_master WHERE type='table'")]
+            assert len(tables)==16
+            for table in tables:
+                assert table.isidentifier()
+                old=f'SELECT * FROM baseline.{table}'
+                new=f'SELECT * FROM main.{table}'
+                assert db.execute(old+' EXCEPT '+new).fetchone() is None,table
+                extra=db.execute(new+' EXCEPT '+old).fetchall()
+                if label=='after' and table=='item_tx_ledger':
+                    assert len(extra)==2 and {r[1] for r in extra}=={r[0] for r in db.execute('SELECT uuid FROM players')}
+                    assert all(r[2]=='ETERNAL_VOTE_V1/qa64_finale' and r[8]==1 for r in extra)
+                else:
+                    assert not extra,table
+            print(label,'16 tables reconciled')
+assert all(digest(p)==h for p,h in originals.items())
+print("preserved",digest(jar),*originals.values())

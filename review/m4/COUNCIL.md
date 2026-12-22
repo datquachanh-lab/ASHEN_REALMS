@@ -1,5 +1,22 @@
 # Hội đồng Elarion · Bản thử tại Nexus
 
+## Từ ấn thứ bảy tới kết cục IV · QA64 offline
+
+[Chạy đối chiếu](../../tools/m5/check_finale.py) bằng `python -B tools/m5/check_finale.py` tại gốc dự án có cache QA64. [Phép thử Java](../../tools/m5/FinaleProbe.java) gọi dịch vụ trong JAR `c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8`. Chỉ dùng bản sao tạm của hai hành trình tổng hợp.
+
+| Mốc | Kết quả quan sát |
+|---|---|
+| [Solo](wallet-journey64.json), đã thắng Guardian 7 nhưng chưa nhận ấn | Dịch vụ từ chối cả bỏ phiếu lẫn vào Tháp. SQLite không đổi dữ liệu. |
+| [Đôi](duo-journey64.json), đã nhận đủ ấn | Xem trước không ghi phiếu. Một phiếu chưa đủ mở Tháp. Hai người cùng chọn IV đạt ngưỡng 2 của mùa thử `qa64_finale`. Mỗi lần gửi lại lựa chọn khác đều bị từ chối ghi. |
+| Trước và sau đóng, mở lại DB | Cả hai hồ sơ giữ phiếu IV. Khi bật IV, chặng 1 trả về `valthera_fallen_guardian`. Khi tắt, cả hai bị từ chối. |
+
+Đối chiếu hai chiều trên 16 bảng mỗi bản sao, kiểm tra toàn vẹn SQLite đạt. Chỉ thêm hai dòng `ETERNAL_VOTE_V1/qa64_finale` cho hai UUID khác nhau, đời 1. SHA-256 của hai DB nguồn không đổi.
+
+- Solo `won-7.db` — `eb7377c81a14583b6b725c22b34bd9276cb658adc2bc4d44367f7da805e3b216`
+- Đôi `floor-7.db` — `14bcd67831a04e75df0e8a2fe4e2c0a4ef58a2e7b91a9d91eca48f52a19d79c4`
+
+Ngưỡng hai phiếu chỉ dùng để thử. Chưa kiểm người chơi tương tác với bàn thờ, xếp hàng, giao chiến hoặc khởi động lại Paper trong kịch bản này.
+
 ## Tìm ô Tháp Vô Tận
 
 Khi kết cục IV đang có hiệu lực và máy chủ đã mở Tháp Vô Tận, xem chặng tại bục Eternal Nexus. Đến đúng tầng, ra khỏi giao tranh rồi gõ `/ashen hunt endless`. Ánh sao dẫn người đầu tiên tới ô giữa bằng hắc diện thạch khóc, kể cả khi chưa có ai đăng ký. Gõ lại để tắt. Lệnh chỉ dẫn đường trên tầng hiện tại. Mỗi người vẫn cần tự đăng ký bằng `/ashen hunt join` trên ô giữa hoặc nhấp mặt trên theo hướng dẫn. Core kiểm điều kiện tham gia sau khi chốt đội.

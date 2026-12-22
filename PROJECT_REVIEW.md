@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Hội đồng và Tháp Vô Tận](review/m4/COUNCIL.md)**. Đã kiểm offline từ hồ sơ hành trình thật của bộ thử QA64. Hai phiếu hợp lệ mở chặng đầu trong mùa thử. Mở lại SQLite vẫn đúng hai phiếu và không phát thêm thưởng. Chưa xác minh bằng người chơi trên Paper.
+
 **[Bảy tầng và Eternal Nexus · Đối chiếu quyền và địa hình](review/m4/PORTAL_HANDOFF.md)**. Trên bản sao của 21 DB thử, 224 quyết định của dịch vụ khớp tiến độ từng nhân vật. Trên bản lưu QA61K đã đóng, tìm thấy 24 tuyến phẳng qua 9 world. Chưa kiểm di chuyển qua đủ 16 chiều trên client.
 
 **[JAR 64 · Hai nhân vật qua bảy tầng](review/m4/TOWER_JOURNEY.md)**. Đối soát 42.651 biên nhận, gồm 21.127 khoản XP đồng đội và 14 phần thưởng Guardian. Cả hai nhân vật đạt cấp 50, mỗi người 7 ấn và một kiếm T7. Kiểm tra quyền đi tiếp riêng sau từng lần nhận ấn. Mô phỏng đội, vị trí, giao chiến và xác nhận nhận kiếm. Chưa nghiệm thu trận săn hai client.
