@@ -10,6 +10,16 @@ Sau thay đổi, mời lại những người chưa nhận lời và báo sẵn 
 
 [Các ca kiểm tra quyền và phiên](../../src/test/java/com/ashenrealms/rpg/listeners/PartyLeadershipTest.java) · [Kết quả offline](party-leadership81.json). Các ca này kiểm logic quản lý đội, chưa đo trạng thái chiến đấu và lệnh bằng người chơi trên Paper.
 
+### Kiểm trên Paper 1.21.4 build 232
+
+[Kết quả](party-leadership81-paper.json) · [Phép thử](../../tools/m6/PartyLeadershipProbe.java) · [Công cụ](../../tools/m6/check_leadership81.py)
+
+Máy chủ riêng nạp JAR 81 thay Core 80 trên bản sao mới của Summit80. Phép thử tạo một PartyManager riêng với năm phiên tổng hợp. Lần lượt đặt một thành viên vào hàng chờ của từng sân trong cùng tick, gọi `manage` với điều kiện `!signedForGuardian` của PaperValthera, rồi dọn bản ghi trong finally. Cả 7 × 5 × 2 thao tác trả BUSY và giữ nguyên danh sách. Khi không còn ai đăng ký, chuyển trưởng và mời trưởng cũ ra đều thành công. Không có đăng ký qua đệm sân, tiêu hao chìa khóa hoặc trận đánh.
+
+Hai lệnh có gợi ý từ console. Hai lời gọi trực tiếp tới bộ xử lý lệnh bằng Player mô phỏng chưa online đều bị chặn. Chưa kiểm trọn `partyChangeReady`, điều kiện nhìn thấy nhau, phiên thật hoặc trạng thái combat. Hai gói HTTP đúng hash. Paper thoát mã 0, SQLite toàn vẹn, bảng players trống. Lỗi lấy khóa Yggdrasil ghi riêng do môi trường offline.
+
+Trên máy QA dùng `python -B tools/m6/check_leadership81.py --report-only` để đọc lại. Chế độ `--run` cần thư mục m4_party81 chưa tồn tại và cache M4. Sau phiên thử, công cụ đã thay điều kiện dừng theo tên probe bằng kiểm lỗi chung khi chờ dấu kết thúc. Phần thay đổi này mới kiểm lại bằng log.
+
 ## Trở lại đội sau khi mất kết nối
 
 Townwalk52 bổ sung `/ashen party rejoin`. Sau khi đăng nhập lại, dùng `/ashen party list` để xem gợi ý. Người chơi có 2.400 tick từ lúc ngắt kết nối (khoảng hai phút ở 20 TPS). Chỉ nhân vật cùng đời trong phiên kế tiếp đủ điều kiện. Không tự vào đội hay giữ chỗ. Nếu thành viên thay đổi, đã chủ động rời đội, hết hạn hoặc máy chủ khởi động lại thì cần lời mời mới. Đội trưởng cũ trở lại với tư cách thành viên. Không khôi phục báo sẵn sàng, quyền vào trận hoặc hiệu ứng từ phiên trước.

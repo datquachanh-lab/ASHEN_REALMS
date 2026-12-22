@@ -83,9 +83,9 @@ def delivered(pid):
     return result
 
 
-def run(server, phase):
+def run(server, phase, *, core_hash=CORE, wait_for=''):
     local(server)
-    check(digest((server / 'plugins/AshenRPG.jar').read_bytes()) == CORE, 'Core')
+    check(digest((server / 'plugins/AshenRPG.jar').read_bytes()) == core_hash, 'Core')
     for name, pin in PROOF['pins'].items():
         check(digest((server / 'plugins' / name).read_bytes()) == pin, name)
     log = server.parent / (phase + '.log')
@@ -103,7 +103,9 @@ def run(server, phase):
                 time.sleep(1)
                 text = log.read_text(errors='replace')
                 check('joined the game' not in text and 'Failed to start' not in text, 'abort')
-                if 'Local tower pack verified' in text and 'Done (' in text:
+                if wait_for:
+                    check_log_errors(text)
+                if 'Local tower pack verified' in text and 'Done (' in text and wait_for in text:
                     break
             else:
                 raise RuntimeError('Paper or pack not ready')
@@ -138,10 +140,14 @@ def run(server, phase):
     return result
 
 
-def check_log(text):
+def check_log_errors(text):
     errors = [x for x in text.splitlines() if re.search(r'[ /](ERROR|FATAL)\]', x)
               and not x.endswith(']: Failed to request yggdrasil public key')]
     check(not errors, errors)
+
+
+def check_log(text):
+    check_log_errors(text)
     check('(schema v4)' in text and 'joined the game' not in text, 'schema or login')
 
 

@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk81 · Paper với đội mô phỏng](review/m4/party-leadership81-paper.json)**. Sau kiểm offline, đã nạp JAR 81 trong bản sao Summit80. Kiểm tra từng hàng chờ Guardian qua dịch vụ trên máy chủ. Cả 70 tổ hợp bị chặn và hai thao tác được phép sau khi dọn hàng chờ. Đã kiểm gợi ý lệnh và từ chối phiên chưa đủ điều kiện. Lệnh của người chơi đã vào game và kiểm tra khi giao chiến còn NOT_RUN.
+
 **[Townwalk81 · Quản lý tổ đội](review/m4/PARTY.md)**. Đội trưởng có thể trao quyền mà vẫn ở trong đội. Thành viên bị đưa ra cần lời mời mới. Cả hai thao tác kiểm phiên của toàn đội, chặn khi giao tranh hoặc đăng ký Guardian và hủy lời mời cũ. [Bằng chứng offline](review/m4/party-leadership81.json) gồm 92/92 ca tập trung và 2.063/2.063 hồi quy. Chưa kiểm lệnh trên Paper hoặc client với JAR 81.
 
 **[Summit80 · Paper localhost](review/m5/SUMMIT80.md#paper-localhost)**. Khởi động mới và khởi động lại sạch với Core 80, BetterModel 2.2.0 và ValtheraVisuals 0.3. Chín UUID thế giới khớp, hai gói HTTP đúng SHA-256 trong cả hai phiên. SQLite V4 toàn vẹn, không có nhân vật. Chưa kiểm client, gameplay hoặc xác thực trực tuyến. Các ghi chú chưa chạy Paper dưới đây phản ánh thời điểm đóng gói trước phép thử này.
