@@ -1,5 +1,11 @@
 # Draconis và Aetherion · Đường lên đỉnh V5
 
+## Dẫn đường tới cổng từ Nexus
+
+Gõ `/ashen tower 1` đến `/ashen tower 7` để tìm cổng tầng cụ thể, `/ashen tower eternal` để đến cổng Hội đồng hoặc `/ashen tower next` để theo la bàn chính tuyến. Không thêm tham số thì lệnh vẫn mở bảng tại Nexus và chỉ đường về khi ở một tầng. Sau khi đủ bảy ấn, `next` hướng đến Eternal Nexus. Nếu Tháp Vô Tận yêu cầu chơi lại một tầng, hãy chọn số tầng đó hoặc nhấn nút dẫn đường trong tin báo chặng. Tự bước qua cổng để kiểm tra quyền vào tầng.
+
+[Townwalk45](direct-tower.json) · 99/99 ca tập trung, 1.996/1.996 hồi quy. [Phép đo Paper](../../../tools/m5/DirectTowerProbe.java) đọc bảy hồ sơ đủ ấn, kiểm 63 lựa chọn và đường từ tâm Nexus tới tám cổng. Các tuyến dừng cách tâm cổng ba khối. [Đối soát](../../../tools/m5/audit_direct_tower.py) xác nhận 16 bảng giữ nguyên dữ liệu. Chưa đo thao tác nhấn nút, hiển thị hạt sáng hay đi qua cổng trên client thật. Sandbox không lấy được khóa Yggdrasil.
+
 ## Tra đường từ thành
 
 [Mở bản đồ hành trình](journey.html) · [Tuyến thực đo](hunt-trails.json) · [Chọn đích](../../../tools/m5/HuntTrailProbe.java) · [Kiểm tra địa hình](../../../tools/m5/audit_hunt_trails.py)

@@ -47,17 +47,34 @@ public final class TowerDirectory {
         for(var g:Gate.values())if(g.number()==d.exits()+1)return g;
         return null;
     }
-    record Selection(Gate target,String warning){}
+    public record Selection(Gate target,String warning){}
+    public static final List<String> DESTINATIONS=List.of("1","2","3","4","5","6","7","eternal","next");
+    public static Component floorLink(int floor){
+        if(floor<1 || floor>7)throw new IllegalArgumentException("Not a Tower floor");
+        return Component.text("[Dẫn tới cổng tầng "+floor+"]",AQUA)
+                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen tower "+floor));
+    }
+    public static Selection direct(Directory d,String destination,Predicate<Route> available){
+        if(destination==null || !DESTINATIONS.contains(destination))return null;
+        Gate chosen=switch(destination){
+            case "next" -> next(d);
+            case "eternal" -> Gate.ETERNAL;
+            default -> gate(9+Integer.parseInt(destination));
+        };
+        return select(d,chosen,g->available.test(g.route));
+    }
     static Selection select(AshenGuiHolder holder,int slot){
         var d=holder.tower();
+        return select(d,slot==COMPASS?next(d):gate(slot),holder::offers);
+    }
+    private static Selection select(Directory d,Gate selected,Predicate<Gate> available){
         var current=next(d);
         if(current==null)return null;
-        var selected=slot==COMPASS?current:gate(slot);
         if(selected==null)return null;
-        if(!holder.offers(selected))return new Selection(null,selected.name+" · Cổng chưa hoạt động.");
+        if(!available.test(selected))return new Selection(null,selected.name+" · Cổng chưa hoạt động.");
         if(!d.proved(selected.number()))
             return new Selection(null,selected.name+" chưa mở · "+reason(selected,d)
-                    +". "+(holder.offers(current)?"Chọn la bàn trong /ashen tower để tìm cổng "+current.name+".":"Cổng "+current.name+" chưa hoạt động."));
+                    +". "+(available.test(current)?"Chọn la bàn trong /ashen tower để tìm cổng "+current.name+".":"Cổng "+current.name+" chưa hoạt động."));
         return new Selection(selected,null);
     }
     static String reason(Gate g,Directory d){

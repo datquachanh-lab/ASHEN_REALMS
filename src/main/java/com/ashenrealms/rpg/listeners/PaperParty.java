@@ -5,6 +5,7 @@ import com.ashenrealms.rpg.skills.SkillPorts.Life;
 import com.ashenrealms.rpg.listeners.PartyManager.*;
 import com.ashenrealms.rpg.resources.ResourceType;
 import com.ashenrealms.rpg.commands.AshenCommand;
+import com.ashenrealms.rpg.gui.TowerDirectory;
 import com.ashenrealms.rpg.world.TowerPortal;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -129,8 +130,12 @@ final class PaperParty {
             }
             String world=TowerPortal.FLOORS.get(step.floor()-1);
             player.sendMessage("§d"+step.label()+" · "+TowerPortal.place(world).label());
-            player.sendMessage(world.equals(player.getWorld().getName())?"§b/ashen hunt endless để tìm ô giữa.":
-                    "§bDùng /ashen tower để tìm cổng tại Nexus. Tới đúng tầng rồi gõ /ashen hunt endless.");
+            if(world.equals(player.getWorld().getName()))player.sendMessage("§b/ashen hunt endless để tìm ô giữa.");
+            else{
+                if(!TowerPortal.HUB.equals(player.getWorld().getName()))player.sendMessage("§bGõ /ashen tower để về Nexus trước.");
+                player.sendMessage(TowerDirectory.floorLink(step.floor())
+                        .append(Component.text(" · Qua cổng rồi gõ /ashen hunt endless.",NamedTextColor.GRAY)));
+            }
             for(var other:PartyMessages.audience(manager,actor,group,this::resolve,
                     p->p.getWorld()==player.getWorld() && visible(player,p)))
                 other.sendMessage("§6✦ Tổ đội §f· "+player.getName()+" · "+step.label()+" · /ashen party list");

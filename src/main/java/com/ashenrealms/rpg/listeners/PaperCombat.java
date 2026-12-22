@@ -210,7 +210,10 @@ public final class PaperCombat implements AutoCloseable {
         if(dawnwatchEnabled())skills.pointTower(player,gate);
     }
     public void towerDirectory(Player player){
-        if(dawnwatchEnabled())skills.towerDirectory(player);
+        towerDirectory(player,null);
+    }
+    public void towerDirectory(Player player,String destination){
+        if(dawnwatchEnabled())skills.towerDirectory(player,destination);
     }
     public void enterDawnwatch(Player player) {
         if (dawnwatchEnabled()) skills.enterDawnwatch(player);

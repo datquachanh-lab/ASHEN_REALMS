@@ -21,6 +21,7 @@ with zipfile.ZipFile(layout) as z:
 assert len(sys.argv) in (2,3)
 mode=sys.argv[2] if len(sys.argv)==3 else 'hunt'
 profiles={
+    'direct':(45,'DirectTowerProbe','63 directions','19f7e868f1e410e77e4a1f3444b641e53ce961a21fb0e78e24f56c9dbf667cd3'),
     'economyvisit':(44,'EconomyVisitProbe','12 economy visits','02565b9c80174708e689fed70ab1e3683ae78e88266962b4d0c1a0c15799e968'),
     'tradevisit':(43,'TradeVisitProbe','4 trade visits','090ab64f645c8f894fa6865ba80c94f69b23bccd438f20284ba6a182d21f4472'),
     'partyStage':(42,'PartyStageProbe','21 stage pairs','538be694713eea4fe745284e3c97af478d520a5c2934ae40d41ce475afb7d511'),
@@ -48,7 +49,7 @@ version,name,expected,jar_hash=profiles[mode]
 work=c.pf.sandbox/f'm4_townwalk{version}'/('summit-'+sys.argv[1])
 candidate=work.parent/'target/AshenRPG.jar'
 assert sha(candidate)==jar_hash
-council=mode in ('council','rewards','padclosed','padopen','partyStage','partyLate')
+council=mode in ('council','rewards','padclosed','padopen','partyStage','partyLate','direct')
 with zipfile.ZipFile(candidate) as z:
     classes=work.parent/'target/classes'
     files=list((classes/'com/ashenrealms/rpg').rglob('*.class'))
@@ -140,12 +141,12 @@ subprocess.run(['jar','cf',str(work/probe_jar),'-C',str(out),'.'],check=True)
 cfg=plugins/'AshenRPG'
 staged=work/'new-data'
 shutil.copytree(cfg,staged,ignore=shutil.ignore_patterns('*.db','character_recovery*'))
-if mode in ('padclosed','padopen','partyStage','partyLate'):
+if mode in ('padclosed','padopen','partyStage','partyLate','direct'):
     config=staged/'config.yml'
     assert config.stat().st_nlink==1 and not config.samefile(cfg/'config.yml')
     raw=config.read_bytes()
     assert raw.count(b'eternal-council:')==1 and b'endless-tower:' not in raw
-    if mode in ('padopen','partyStage','partyLate'):
+    if mode in ('padopen','partyStage','partyLate','direct'):
         config.write_bytes(raw.replace(b'eternal-council:',b'eternal-council:\n  endless-tower: true'))
     assert (cfg/'config.yml').read_bytes()==raw
 source=fixture if council or mode in ('progress','keys','keycheck','history','historyread','tradevisit','economyvisit') else seed

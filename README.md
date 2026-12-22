@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk44 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk45 · Đang phát triển M6 · RELEASE HOLD**
+
+[Dẫn đường tại Nexus](review/m5/summit05/README.md#dẫn-đường-tới-cổng-từ-nexus) · Dùng `/ashen tower 1` đến `/ashen tower 7` để tìm cổng tầng cụ thể. Đạt 99/99 ca tập trung và 1.996/1.996 ca hồi quy. Paper kiểm 63 lựa chọn và tám đường đến cổng, chưa kiểm client thật.
 
 [Chợ Nexus](review/m4/AUCTION.md) và [kho bang](review/m4/GUILD.md) đóng các phiếu chưa xác nhận khi người chơi đổi thế giới, chết hoặc thoát. Đạt 75/75 ca tập trung và 1.993/1.993 ca hồi quy. Đã kiểm 12 tổ hợp trên Paper với phiên mô phỏng.
 

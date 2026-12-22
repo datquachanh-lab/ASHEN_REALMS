@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+Townwalk45 · [Dẫn đường tới cổng từ Nexus](review/m5/summit05/README.md#dẫn-đường-tới-cổng-từ-nexus). 99/99 tập trung, 1.996/1.996 hồi quy. Paper kiểm 63 lựa chọn trên bảy hồ sơ đủ ấn và tám đường đến cổng. Chưa kiểm thao tác bằng client.
+
 Townwalk44 · [Chợ](review/m4/AUCTION.md) và [kho bang](review/m4/GUILD.md) thu hồi phiếu chưa xác nhận khi kết thúc lượt hiện diện. Đạt 75/75 tập trung, 1.993/1.993 hồi quy. [12 tổ hợp trên Paper](review/m4/economy-visits.json) dùng phiên mô phỏng, dữ liệu 16 bảng không đổi. Chưa kiểm sự kiện và nút trên client thật.
 
 Townwalk43 · [Hủy phiếu trao đổi khi đổi thế giới, chết hoặc thoát](review/m4/TRADE.md#khi-một-bên-đổi-thế-giới-chết-hoặc-rời-phiên). 69/69 tập trung, 1.987/1.987 hồi quy. Paper với phiên mô phỏng từ chối ba phiếu cũ, thực hiện một giao dịch và ghi hai biên nhận. Chưa kiểm bằng client thật.

@@ -982,10 +982,13 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 || !CharacterManager.dawnwatchEligible(combat.data(p),walk.generation)
                 || !routeAvailable(walk.route) || !walk.advance(p,tick))nexusWalks.remove(life,walk);
     }
-    void towerDirectory(Player p){
+    void towerDirectory(Player p,String destination){
         Life life=admittedLife(p);
         var row=combat.data(p);
         if(newcomer(p,life,row))return;
+        if(destination!=null && !TowerPortal.HUB.equals(p.getWorld().getName())){
+            p.sendMessage("§eChọn cổng tại Nexus. Gõ /ashen tower để tìm đường trở về.");return;
+        }
         var back=TowerPortal.returnFor(p.getWorld().getName());
         if(back!=null){
             if(life==null || row==null || valthera==null || !CharacterManager.dawnwatchEligible(row,row.generation())){
@@ -1044,11 +1047,19 @@ public final class PaperSkills implements Listener,AutoCloseable {
         long gen=row.generation();
         valthera.directory(life.id(),gen).whenComplete((directory,error)->sessions.post(combat.mailbox,life,()->{
             if(!Objects.equals(directoryRequests.get(life),now) || combat.life.clock.monotonicNanos()-now>10_000_000_000L
+                    || !p.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)
                     || !combat.dawnwatchEnabled() || !travelReady(p,life,TowerPortal.HUB)
                     || !CharacterManager.dawnwatchEligible(combat.data(p),gen)
                     || p.getOpenInventory().getType()!=org.bukkit.event.inventory.InventoryType.CRAFTING)return;
             if(error!=null || directory==null){
                 p.sendMessage("Chưa xác minh được nhật ký Tháp. Hãy thử lại sau.");
+                return;
+            }
+            if(destination!=null){
+                var choice=TowerDirectory.direct(directory,destination,this::routeAvailable);
+                if(choice==null)p.sendMessage("§eChưa xác minh được cổng. Hãy mở /ashen tower.");
+                else if(choice.target()==null)p.sendMessage("§e"+choice.warning());
+                else pointTower(p,choice.target());
                 return;
             }
             p.openInventory(com.ashenrealms.rpg.gui.TowerDirectory.create(directory,this::routeAvailable,combat.plugin.getItemRegistry()));

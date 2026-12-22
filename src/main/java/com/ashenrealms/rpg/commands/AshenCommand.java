@@ -8,6 +8,7 @@ import com.ashenrealms.rpg.character.SelectionResult;
 import com.ashenrealms.rpg.classes.PlayerClass;
 import com.ashenrealms.rpg.gui.BlacksmithGui;
 import com.ashenrealms.rpg.gui.GuiManager;
+import com.ashenrealms.rpg.gui.TowerDirectory;
 import com.ashenrealms.rpg.race.Race;
 import com.ashenrealms.rpg.resources.ResourceManager;
 import com.ashenrealms.rpg.resources.ResourceOperationResult;
@@ -194,10 +195,13 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 yield true;
             }
             case "tower" -> {
-                if(args.length!=1 || !(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
                         || plugin==null || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
                     sender.sendMessage(MessageUtils.warn("Chưa mở bảng Cổng Tháp Thất Giới."));
-                else plugin.getCombat().towerDirectory(p);
+                else if(args.length==1)plugin.getCombat().towerDirectory(p);
+                else if(args.length==2 && TowerDirectory.DESTINATIONS.contains(args[1].toLowerCase(Locale.ROOT)))
+                    plugin.getCombat().towerDirectory(p,args[1].toLowerCase(Locale.ROOT));
+                else sender.sendMessage(MessageUtils.warn("/ashen tower [1–7 | eternal | next]"));
                 yield true;
             }
             case "dawnwatch" -> {
@@ -759,6 +763,9 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 return filterPrefix(smith.templateIds(), args[2]);
         }
 
+        if(args.length==2 && args[0].equalsIgnoreCase("tower") && sender instanceof Player
+                && sender.hasPermission(PERM_PROFILE) && plugin!=null && plugin.getCombat()!=null
+                && plugin.getCombat().dawnwatchEnabled())return filterPrefix(TowerDirectory.DESTINATIONS,args[1]);
         if(args.length==2 && args[0].equalsIgnoreCase("hunt") && sender.hasPermission(PERM_PROFILE)
                 && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
             {

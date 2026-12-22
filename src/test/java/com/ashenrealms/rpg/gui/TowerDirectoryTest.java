@@ -5,6 +5,45 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 class TowerDirectoryTest {
+    @Test void commandAndMenuAgreeAcrossAllUnlocksAndOutages(){
+        for(int exits=0;exits<=7;exits++)for(int mask=0;mask<256;mask++){
+            int flags=mask;
+            var data=new Directory(50,exits,4,false,50);
+            var menu=new AshenGuiHolder(AshenGuiHolder.GuiType.TOWER);
+            menu.tower(data);
+            var online=EnumSet.noneOf(TowerPortal.Route.class);
+            for(var g:TowerDirectory.Gate.values())if((flags & (1<<g.ordinal()))!=0){
+                menu.available(g);online.add(g.route);
+            }
+            for(var g:TowerDirectory.Gate.values()){
+                String token=g.number()==8?"eternal":String.valueOf(g.number());
+                var route=TowerDirectory.direct(data,token,online::contains);
+                assertEquals(TowerDirectory.select(menu,g.slot),route);
+                assertEquals(g.number()<=exits+1 && online.contains(g.route)?g:null,route.target());
+            }
+            assertEquals(TowerDirectory.select(menu,22),TowerDirectory.direct(data,"next",online::contains));
+        }
+    }
+    @Test void endlessLinksExplicitlyReturnToFloorEvenAfterSeventhSeal(){
+        var completed=new Directory(50,7,5,true,50);
+        assertSame(TowerDirectory.Gate.ETERNAL,TowerDirectory.direct(completed,"next",r->true).target());
+        for(int floor=1;floor<=7;floor++){
+            var click=TowerDirectory.floorLink(floor).clickEvent();
+            assertEquals(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen tower "+floor),click);
+            var selected=TowerDirectory.direct(completed,click.value().split(" ")[2],r->true).target();
+            assertSame(TowerPortal.entryFor(TowerPortal.FLOORS.get(floor-1)),selected.route);
+        }
+    }
+    @Test void malformedLinksAndInvalidJournalsDoNotPoint(){
+        var data=new Directory(50,7,5,true,50);
+        for(var token:List.of("","0","8","01","-1","1 2","1\n","1;op","next ","NEXT","eternal/"))
+            assertNull(TowerDirectory.direct(data,token,r->true));
+        assertNull(TowerDirectory.direct(null,"1",r->true));
+        assertNull(TowerDirectory.direct(data,null,r->true));
+        assertNull(TowerDirectory.direct(new Directory(50,8,5,true,50),"1",r->true));
+        assertThrows(IllegalArgumentException.class,()->TowerDirectory.floorLink(8));
+        assertThrows(IllegalArgumentException.class,()->TowerDirectory.floorLink(0));
+    }
     @Test void compassAndLockedClicksFollowOnlyConsecutiveSeals(){
         for(int exits=0;exits<=7;exits++){
             var menu=new AshenGuiHolder(AshenGuiHolder.GuiType.TOWER);
