@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk85 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk88 · Đang phát triển M6 · RELEASE HOLD**
+
+[Thông báo chat và danh vọng bang](review/m4/CHAT87.md) · [Mẫu chat ngoại tuyến](review/m4/chat87.html) · [AuthMe và bản đồ tròn](review/m4/COMPASS88.md). Đã chạy thử plugin trên localhost không người chơi. Chưa xác minh đăng nhập hay hiển thị qua Minecraft.
 
 [Gói thử Summit85](review/m5/SUMMIT85.md) · Dùng lại chín thế giới Summit82. Bản cập nhật riêng chỉ chứa Core 85 và thông tin đối chiếu. [Kết quả Paper không có người chơi](review/m5/summit85-paper.json).
 

@@ -1386,10 +1386,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
                             readingTraining(life);
                             if (ok != null && ok.completed() && latest.isTutorialCompleted()) {
                                 if (ok.awarded()) {
-                                    current.sendMessage("Thưởng tập luyện • 150 vàng, 4 Ashen Iron Shard, 2 Mossy Stone Core.");
+                                    current.sendMessage(ChatNotice.REWARD.line("Tập luyện §e+150 vàng §f· 4 Ashen Iron Shard · 2 Mossy Stone Core"));
                                     current.sendMessage("Gõ /ashen blacksmith để rèn hoặc /ashen blacksmith cost rồi nhấn Tab.");
                                 }
-                                current.sendMessage("Đã hoàn thành hướng dẫn Valthera. Gõ /ashen class để xem các lớp nhân vật.");
+                                current.sendMessage(ChatNotice.QUEST.line("Hoàn thành hướng dẫn Valthera. Xem các lớp bằng §b/ashen class"));
                             } else {
                                 current.sendMessage("Chưa xác nhận được hướng dẫn. Kiểm tra /ashen profile trước khi thử lại ở phiên sau.");
                             }

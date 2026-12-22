@@ -54,6 +54,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
     static String approvedRegaliaHash(byte[] data) throws IOException, java.security.NoSuchAlgorithmException {
         String hash = HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(data));
         if (!com.ashenrealms.rpg.gui.RoyalUi.REGALIA_SHA1.equals(hash)
+                && !"ea5afb2274fa8098632a7dd942c723b10ba6ddb8".equals(hash)
                 && !"1cf05c6a6451608ff6654910b1de2f90148323a5".equals(hash)
                 && !"3f6a95b25d8127be8eccb8ad5b9c763a52e0e71c".equals(hash)
                 && !"8fa17ed8439cf0670fd81ca0e9395d96d4f95b62".equals(hash)
@@ -74,6 +75,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
 
     // Size is a pre-allocation guard. Only an exact digest match admits a large archive.
     private static final java.util.Map<Long,String> LARGE_REGALIA = java.util.Map.of(
+            74_892_938L, "f92a975c717d9a71cdcc3d20426ddf1aa5044e89b54efc8b30d812685b9555ed", // Grip09 + Compass88
             74_844_835L, "598b2e50abaa7476aa8091b59c2ec575a25f590f15af1cfd69d73f9294bf8bdf", // Slate
             74_853_264L, "c98a337853c6562fc835e523fc98496f32d1a27492af944df8bcf66e8cc103fa", // Grip06
             74_865_783L, "eb305504a5d7abb46db28f24b3e0b12266b2fee7474236e69553b2962e02e1c7", // Grip07

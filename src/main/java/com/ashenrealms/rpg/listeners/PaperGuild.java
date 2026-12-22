@@ -67,7 +67,7 @@ final class PaperGuild {
     }
     private final Confirmations confirmations=new Confirmations();
     private GuildManager guilds;
-    private static final String HELP="§6/ashen guild §fcreate <tên> | invite <người> | accept | decline | list | chat <tin> | vault | kick <tên offline> | leave";
+    private static final String HELP="§6/ashen guild §fcreate <tên> | invite <người> | accept | decline | list | reputation | chat <tin> | vault | kick <tên offline> | leave";
     PaperGuild(PaperCombat combat,PaperSkills skills){this.combat=combat;this.skills=skills;}
     Member member(Player p){
         if(p==null||!p.isOnline()||p.isDead()||!p.hasPermission(AshenCommand.PERM_PROFILE))return null;
@@ -107,6 +107,24 @@ final class PaperGuild {
             }
             return;
         }
+        if(action.equals("reputation")&&args.length==2){
+            if(guild==null){p.sendMessage("§eBạn chưa có bang.");return;}
+            var cfg=combat.plugin.getConfig();
+            if(!cfg.getBoolean("eternal-council.enabled",false)||!cfg.getBoolean("eternal-council.reputation",false)){
+                p.sendMessage("§eSổ danh vọng chưa mở.");return;
+            }
+            respond(p,m,guilds.reputation(m,guild).exceptionally(error->null),summary->{
+                if(!guild.key().equals(combat.data(p).getGuildId()))return;
+                if(summary==null){p.sendMessage("§eChưa xác minh được danh vọng của bang.");return;}
+                p.sendMessage("§6"+guild.name()+" · Danh vọng của "+summary.members()+" thành viên hiện tại");
+                for(var faction:com.ashenrealms.rpg.world.valthera.EternalCouncil.Faction.values()){
+                    var row=summary.factions().get(faction);
+                    if(row!=null)p.sendMessage("§b"+faction.title+" §7· "+row.members()+" người §f· "+row.points()+" điểm");
+                }
+                p.sendMessage("§7Chưa chọn phe · "+summary.unpledged()+" người. Điểm cá nhân gồm cả trước khi vào bang.");
+            });
+            return;
+        }
         if(action.equals("list")&&args.length<=2&&guild!=null){
             reply(p,m,guilds.list(m).thenApply(names->names.isEmpty()?"§eChưa xác minh bang.":
                     "§6"+guild.name()+" · "+names.size()+"/30 §f"+String.join(", ",names)));return;
@@ -140,8 +158,7 @@ final class PaperGuild {
                             p.sendMessage("§ePhiếu đã hết hạn. Hãy kiểm tra lại thành viên.");return;
                         }
                         p.sendMessage("§6"+guild.name()+" · Loại "+review.name()+" · "+review.target()+" · Kho bang giữ nguyên.");
-                        p.sendMessage(Component.text("[Xác nhận trong 20 giây]").color(net.kyori.adventure.text.format.NamedTextColor.GOLD)
-                                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen guild kick confirm "+review.token())));
+                        p.sendMessage(ChatNotice.confirm("Loại thành viên","/ashen guild kick confirm "+review.token(),true));
                     });
                 });
             }else p.sendMessage(HELP);
@@ -205,10 +222,8 @@ final class PaperGuild {
             var ticket=new Dissolve(UUID.randomUUID(),guild,now);
             if(!guild.key().equals(combat.data(p).getGuildId()) || skills.guardianParty(current)!=null
                     || !confirmations.publish(actor,visit,current,ticket,now))return;
-            p.sendMessage("§cGiải tán bang "+guild.name()+"? §fChỉ còn bạn và kho trống. Thao tác này không thể hoàn tác.");
-            p.sendMessage(Component.text("[Xác nhận giải tán trong 20 giây]")
-                    .color(net.kyori.adventure.text.format.NamedTextColor.RED)
-                    .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen guild leave confirm "+ticket.id())));
+            p.sendMessage(ChatNotice.WARNING.line("Giải tán bang "+guild.name()+"? Chỉ còn bạn và kho trống. §cKhông thể hoàn tác."));
+            p.sendMessage(ChatNotice.confirm("Xác nhận giải tán","/ashen guild leave confirm "+ticket.id(),true));
         });
     }
     private static final String STORAGE="§6/ashen guild vault §fdeposit <mã> <số> | give <người> <mã> <số> | history [mã phiếu]";
@@ -272,8 +287,7 @@ final class PaperGuild {
         confirmations.put(actor,preview);
         p.sendMessage("§7Mã phiếu "+preview.id);
         p.sendMessage("§6"+guild.name()+" · "+(deposit?"Đóng góp vào kho":"Phân phát cho "+player.getName())+" · "+id+" × "+qty);
-        p.sendMessage(Component.text("[Xác nhận trong 20 giây]").color(net.kyori.adventure.text.format.NamedTextColor.GOLD)
-                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen guild vault confirm "+preview.id)));
+        p.sendMessage(ChatNotice.confirm(deposit?"Gửi vào kho":"Phân phát","/ashen guild vault confirm "+preview.id,false));
     }
     private void reply(Player p,Member m,CompletableFuture<String> op){
         respond(p,m,op,p::sendMessage);
@@ -285,7 +299,7 @@ final class PaperGuild {
                 pending.remove(m);
                 if(!m.equals(member(p)))return;
                 if(error==null)display.accept(msg);
-                else p.sendMessage("§cChưa xác minh kết quả. Dừng giao dịch và đối soát trước khi thử lại.");
+                else p.sendMessage(ChatNotice.WARNING.line("Chưa xác minh kết quả. Dừng giao dịch và đối soát trước khi thử lại."));
             });
         });
     }

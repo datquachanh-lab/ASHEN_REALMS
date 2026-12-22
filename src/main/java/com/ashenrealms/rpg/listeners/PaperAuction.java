@@ -118,8 +118,8 @@ final class PaperAuction {
     private void ask(Player p,Ticket ticket){
         var lot=ticket.lot();
         String verb=switch(ticket.intent){case POST->"Đăng bán";case RETURN->"Rút về ví";case BUY->"Mua";};
-        p.sendMessage("§e"+verb+" · "+description(lot)+"\n§7Mã lô · "+lot.id());
-        p.sendMessage(link("[Xác nhận trong 20 giây]","confirm "+ticket.key));
+        p.sendMessage(ChatNotice.MARKET.line(verb+" §e· "+description(lot)+"\n§7Mã lô · "+lot.id()));
+        p.sendMessage(ChatNotice.confirm("Xác nhận "+verb.toLowerCase(java.util.Locale.ROOT),"/ah confirm "+ticket.key,false));
     }
     void command(Player p,String[] args){
         var m=ready(p);
@@ -178,7 +178,11 @@ final class PaperAuction {
                     case RETURN -> market.cancel(m,ticket.lot);
                     case BUY -> market.buy(m,ticket.lot);
                 };
-                respond(m,p,op,result->p.sendMessage("§6"+switch(result){
+                respond(m,p,op,result->p.sendMessage((switch(result){
+                    case LISTED,RETURNED,BOUGHT->ChatNotice.DONE;
+                    case REPLAY->ChatNotice.MARKET;
+                    default->ChatNotice.WARNING;
+                }).line(switch(result){
                     case LISTED->"Đã đăng bán. Xem /ah mine.";
                     case RETURNED->"Đã trả nguyên liệu vào ví.";
                     case BOUGHT->"Đã nhận hàng vào ví.";
@@ -186,7 +190,7 @@ final class PaperAuction {
                     case INSUFFICIENT->"Không đủ số dư.";
                     case REPLAY->"Mã giao dịch đã được xử lý.";
                     default->"Không thể giao dịch lô này.";
-                }+" §7· "+ticket.lot.id()));
+                }+" §7· "+ticket.lot.id())));
                 return;
             }
             if(cmd.equals("sell")&&args.length==4){
@@ -233,7 +237,7 @@ final class PaperAuction {
             if(combat.plugin.isEnabled())Bukkit.getScheduler().runTask(combat.plugin,()->{
                 pending.remove(m);
                 if(!m.equals(ready(p)))return;
-                if(error!=null)p.sendMessage("§cCần đối soát giao dịch. Không gửi lại.");
+                if(error!=null)p.sendMessage(ChatNotice.WARNING.line("Cần đối soát giao dịch. §cKhông gửi lại."));
                 else callback.accept(result);
             });
         });

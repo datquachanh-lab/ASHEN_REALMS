@@ -452,11 +452,11 @@ final class ValtheraGivers implements Listener, AutoCloseable {
                 }
                 int floor=frontier!=null?frontier.floor():mine?3:syl?2:1;
                 if(result.award()!=null){
-                    p.sendMessage("§6"+TowerPortal.floorName(floor)+" §f· Hoàn thành "+result.completed()+"/5  "
-                            +QuestRewards.describe(floor,result.award()));
+                    p.sendMessage(ChatNotice.REWARD.line(TowerPortal.floorName(floor)+" §f· Hoàn thành "+result.completed()+"/5\n"
+                            +QuestRewards.describe(floor,result.award())));
                     p.sendMessage("§7Xem lại · /ashen quest rewards "+floor);
                 }
-                p.sendMessage("§e"+(frontier!=null?frontier.guide(result):mine?mineGuide(result):syl?forestGuide(result):guide(rules,result)));
+                p.sendMessage(ChatNotice.QUEST.line(frontier!=null?frontier.guide(result):mine?mineGuide(result):syl?forestGuide(result):guide(rules,result)));
                 if(floor!=1)return;
                 if(result.floorTwoOpen() && combat.dawnwatchEnabled()
                         && combat.plugin.getConfig().getBoolean("progression.nexus-sylvaris-gate",false))

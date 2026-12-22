@@ -72,20 +72,17 @@ public final class FactionReputation {
             if(entry.kill.encounter().equals(kill.encounter()))return;
         }
     }
-    public CompletableFuture<Standing> view(UUID id,long gen,int floor,Quote confirmation){
-        String item=material(floor);
-        return ValtheraLoot.atomic(db,id,gen,c->{
-            var player=new CharacterRepository().findByUuid(c,id).orElseThrow();
-            if(player.generation()!=gen||!player.hasRace()||!player.hasPlayerClass()||!player.isTutorialCompleted()
-                    ||player.getLevel()<20)throw new SQLException("Reputation not admitted");
+    /** Read verified receipts only. No material quote or wallet access. */
+    public Standing standing(Connection c,UUID id,long gen,long day)throws SQLException{
+            if(gen<=0||GenerationFence.expected(id)!=gen||GenerationFence.state(c,id)!=gen)
+                throw new SQLException("Stale reputation owner");
             var faction=EternalCouncil.pledged(c,id,gen);
-            if(faction==null)return new Standing(null,0,0,0,false,false,null);
-            long day=today();
             Set<UUID> kills=new HashSet<>();
             Map<Long,BitSet> daily=new HashMap<>();
             int points=0,bosses=0;
             boolean donated=false;
             for(var row:ledger.reputationHistory(c,id)){
+                if(faction==null)throw new SQLException("Missing pledge for reputation");
                 var e=JSON.fromJson(row.payloadJson(),Entry.class);
                 EternalCouncil.require(row,ACTION,key(id,gen,e.kind,e.day,e.floor,e.slot));
                 if(!id.equals(row.ownerUuid())||gen!=row.generation()||e.faction!=faction||e.floor<1||e.floor>7
@@ -113,6 +110,21 @@ public final class FactionReputation {
                 if(bits.length()!=bits.cardinality())throw new SQLException("Missing daily proof");
                 if(bits.cardinality()==HUNTS)points=Math.addExact(points,DAILY_POINTS);
             }
+            return new Standing(faction,points,daily.getOrDefault(day,new BitSet()).cardinality(),bosses,donated,false,null);
+    }
+    public long snapshotDay(){return today();}
+    public CompletableFuture<Standing> view(UUID id,long gen,int floor,Quote confirmation){
+        String item=material(floor);
+        return ValtheraLoot.atomic(db,id,gen,c->{
+            var player=new CharacterRepository().findByUuid(c,id).orElseThrow();
+            if(player.generation()!=gen||!player.hasRace()||!player.hasPlayerClass()||!player.isTutorialCompleted()
+                    ||player.getLevel()<20)throw new SQLException("Reputation not admitted");
+            long day=today();
+            var current=standing(c,id,gen,day);
+            if(current.faction()==null)return current;
+            var faction=current.faction();
+            int points=current.points();
+            boolean donated=current.donated();
             long balance=wallet.getBalance(c,id,item);
             var quote=new Quote(id,gen,faction,day,floor,balance);
             boolean paid=!donated && balance>=COST && quote.equals(confirmation);
@@ -124,7 +136,7 @@ public final class FactionReputation {
                 points=Math.addExact(points,GIFT_POINTS);
                 donated=true;
             }
-            return new Standing(faction,points,daily.getOrDefault(day,new BitSet()).cardinality(),bosses,donated,paid,
+            return new Standing(faction,points,current.hunts(),current.guardians(),donated,paid,
                     donated?null:quote);
         },v->{});
     }

@@ -24,6 +24,26 @@ class ValtheraGuildTest {
     }
     @AfterEach void close(){fixture.close();}
     CharacterData row(Member m){return f.manager.getCached(m.id()).orElseThrow();}
+    @Test void reputationRequiresCurrentMembershipAndGeneration(){
+        assertTrue(service.create(a,"ThấtGiới").join());
+        var guild=GuildManager.parse(row(a).getGuildId());
+        assertTrue(service.accept(b,service.invite(a,b,1),2).join());
+        var sheet=service.reputation(b,guild).join();
+        assertEquals(2,sheet.members());
+        assertEquals(2,sheet.unpledged());
+        assertTrue(sheet.factions().isEmpty());
+        f.manager.unloadPlayer(b.id(),b.session().sessionEpoch()).join();
+        assertEquals(sheet,service.reputation(a,guild).join());
+        assertThrows(java.util.concurrent.CompletionException.class,()->service.reputation(b,guild).join());
+        b=load(1);
+        assertThrows(java.util.concurrent.CompletionException.class,()->service.reputation(c,guild).join());
+        assertThrows(java.util.concurrent.CompletionException.class,()->service.reputation(new Member(b.session(),2),guild).join());
+        assertTrue(service.leave(b).join());
+        assertThrows(java.util.concurrent.CompletionException.class,()->service.reputation(b,guild).join());
+        assertEquals(1,service.reputation(a,guild).join().members());
+        f.manager.sessions().beginSession(a.id());
+        assertThrows(java.util.concurrent.CompletionException.class,()->service.reputation(a,guild).join());
+    }
     @Test void membershipSurvivesStaleSnapshotsAndBlocksReset()throws Exception{
         var old=row(b);
         assertTrue(service.create(a,"BìnhMinh").join());

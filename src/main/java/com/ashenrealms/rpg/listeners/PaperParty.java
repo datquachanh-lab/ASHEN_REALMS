@@ -65,7 +65,7 @@ final class PaperParty {
         if(group==null)return;
         for(var s:group.members()){
             var p=resolve(s);
-            if(p!=sender && visible(sender,p))p.sendMessage("§6✦ Tổ đội §f· "+msg);
+            if(p!=sender && visible(sender,p))p.sendMessage(ChatNotice.PARTY.line(msg));
         }
     }
     private void share(Player p,Seat actor,Roster group,String text){
@@ -106,7 +106,7 @@ final class PaperParty {
             player.sendMessage("§aCó chìa khóa Guardian thường · Đã báo sẵn sàng trong 60 giây. Vẫn cần tự đăng ký tại sân.");
             for(var other:PartyMessages.audience(manager,actor,group,this::resolve,
                     p->p.getWorld()==player.getWorld() && visible(player,p)))
-                other.sendMessage("§6✦ Tổ đội §f· "+player.getName()+" sẵn sàng đánh Guardian thường. Kiểm tra bằng /ashen party list.");
+                other.sendMessage(ChatNotice.PARTY.line(player.getName()+" sẵn sàng đánh Guardian thường. Kiểm tra bằng §b/ashen party list"));
         });
     }
     private void announceStage(Player player,Seat actor,Roster group){
@@ -232,7 +232,7 @@ final class PaperParty {
                 }
             }
             if(manager.rejoin(actor,previous,tick)){
-                p.sendMessage("§aĐã trở lại tổ đội.");
+                p.sendMessage(ChatNotice.PARTY.line("Đã trở lại tổ đội."));
                 broadcast(p,manager.roster(actor),p.getName()+" đã trở lại đội.");
             }else p.sendMessage("§eĐội đã thay đổi. Hãy xin lời mời mới.");
             return;
@@ -268,7 +268,7 @@ final class PaperParty {
                 result=manager.answer(actor,target,now,accept,args.length==4?args[3]:null);
                 if(result==Result.OK){
                     if(accept){
-                        p.sendMessage("§aĐã vào đội. Dùng /ashen party chat <tin> hoặc /ashen party rally.");
+                        p.sendMessage(ChatNotice.PARTY.line("Đã vào đội. Dùng §b/ashen party chat <tin> §fhoặc §b/ashen party rally"));
                         broadcast(p,manager.roster(actor),p.getName()+" đã vào đội.");
                     }
                     else p.sendMessage("§eĐã từ chối lời mời.");

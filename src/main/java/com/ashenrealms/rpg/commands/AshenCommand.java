@@ -771,7 +771,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             return filterPrefix(List.of("full","solo","light"),args[1]);
         if(args.length==2 && args[0].equalsIgnoreCase("guild") && sender.hasPermission(PERM_PROFILE)
                 && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
-            return filterPrefix(List.of("create","invite","accept","decline","leave","list","chat","vault","kick"),args[1]);
+            return filterPrefix(List.of("create","invite","accept","decline","leave","list","reputation","chat","vault","kick"),args[1]);
         if(args.length==2 && args[0].equalsIgnoreCase("party") && sender.hasPermission(PERM_PROFILE)
                 && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
             return filterPrefix(List.of("create","invite","accept","decline","rejoin","leave","promote","kick","list","chat","rally","ready","endless"),args[1]);

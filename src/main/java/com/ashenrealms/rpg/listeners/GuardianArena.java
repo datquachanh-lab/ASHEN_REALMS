@@ -485,7 +485,7 @@ final class GuardianArena implements Listener,AutoCloseable {
                     if(p==null || !m.life().equals(skills.admittedLife(p)) || combat.data(p)==null
                             || combat.data(p).generation()!=m.characterGeneration())return;
                     if(error!=null || result==null){
-                        p.sendMessage("§cChưa xác minh được thưởng Guardian. Báo quản trị viên mã trận "+id+".");
+                        p.sendMessage(ChatNotice.WARNING.line("Chưa xác minh được thưởng Guardian. Báo quản trị viên mã trận "+id+"."));
                         p.sendMessage("§7Tra biên nhận bằng /ashen quest boss "+id);
                         return;
                     }
@@ -493,7 +493,9 @@ final class GuardianArena implements Listener,AutoCloseable {
                         p.sendMessage("§eTrận Guardian này đã được ghi nhận trước đó.");
                         return;
                     }
-                    receiptLines(result,combat.plugin.getItemRegistry()).forEach(p::sendMessage);
+                    var rewards=receiptLines(result,combat.plugin.getItemRegistry());
+                    p.sendMessage(ChatNotice.REWARD.line(rewards.getFirst()));
+                    rewards.stream().skip(1).forEach(p::sendMessage);
                     p.sendMessage("§7Xem lại bằng /ashen quest boss "+id);
                     if(stage!=null)p.sendMessage("§d"+stage.label()+" · Đã ghi nhận! Tiếp theo · Vòng "+(stage.number()/7+1)
                             +" · Tầng "+(stage.number()%7+1));

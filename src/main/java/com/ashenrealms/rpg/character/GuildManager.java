@@ -3,6 +3,8 @@ package com.ashenrealms.rpg.character;
 import com.ashenrealms.rpg.combat.SessionKey;
 import com.ashenrealms.rpg.database.*;
 import com.ashenrealms.rpg.world.valthera.ValtheraLoot;
+import com.ashenrealms.rpg.world.valthera.FactionReputation;
+import com.ashenrealms.rpg.world.valthera.EternalCouncil.Faction;
 import java.sql.*;
 import java.text.Normalizer;
 import java.util.*;
@@ -181,6 +183,52 @@ public final class GuildManager {
     boolean authorizes(Connection c,Member m,Guild guild)throws SQLException{
         var row=repo.findByUuid(c,m.id()).orElse(null);
         return live(m) && CharacterManager.dawnwatchEligible(row,m.generation()) && guild.key().equals(row.getGuildId());
+    }
+    public record Contribution(int members,long points){}
+    public record Reputation(int members,int unpledged,Map<Faction,Contribution> factions){}
+
+    /** The open roster cursor keeps all member reads on one SQLite snapshot. */
+    public CompletableFuture<Reputation> reputation(Member viewer,Guild guild){
+        return db.supplyAsync(c->{
+            if(!live(viewer)||guild==null||db.requiresReconciliation()||!GenerationFence.enabled(c))
+                throw new SQLException("Guild unavailable");
+            var rep=new FactionReputation(db);
+            long day=rep.snapshotDay();
+            var totals=new EnumMap<Faction,Contribution>(Faction.class);
+            int members=0,unpledged=0;
+            boolean founder=false,authorized=false;
+            try(var s=c.prepareStatement("""
+                SELECT p.uuid,g.generation_id FROM players p LEFT JOIN character_generations g
+                ON g.uuid=p.uuid WHERE p.guild_id=? LIMIT 31
+                """)){
+                s.setString(1,guild.key());
+                try(var rows=s.executeQuery()){
+                    while(rows.next()){
+                        UUID id=UUID.fromString(rows.getString(1));
+                        if(members==0){
+                            try(var scope=GenerationFence.bind(c,viewer.id(),viewer.generation())){
+                                if(!authorizes(c,viewer,guild))throw new SQLException("Not a current guild member");
+                            }
+                        }
+                        long gen=rows.getLong(2);
+                        if(++members>30||gen<=0)throw new SQLException("Invalid guild roster");
+                        founder|=id.equals(guild.founder())&&gen==guild.generation();
+                        if(id.equals(viewer.id())){
+                            if(gen!=viewer.generation())throw new SQLException("Stale viewer");
+                            authorized=true;
+                        }
+                        try(var scope=GenerationFence.bind(c,id,gen)){
+                            var standing=rep.standing(c,id,gen,day);
+                            if(standing.faction()==null){unpledged++;continue;}
+                            totals.merge(standing.faction(),new Contribution(1,standing.points()),
+                                (a,b)->new Contribution(a.members()+1,Math.addExact(a.points(),b.points())));
+                        }
+                    }
+                }
+            }
+            if(!founder||!authorized||!live(viewer))throw new SQLException("Membership changed");
+            return new Reputation(members,unpledged,Map.copyOf(totals));
+        });
     }
     public GuildVault vault(){return new GuildVault(db,this);}
     private List<String> roster(Connection c,Guild guild)throws SQLException{

@@ -96,6 +96,25 @@ class ValtheraReputationTest {
         assertFalse(rep.view(id,1,7,fresh).join().paid());
         assertEquals(initial-4,balance());
     }
+    @Test void verifiedDonationAppearsInGuildWithoutSecondDebit()throws Exception{
+        join();add(4);
+        assertTrue(rep.view(id,1,7,view().quote()).join().paid());
+        long after=balance();
+        x.f.restart();x.bind();bind();
+        var session=x.f.manager.sessions().beginSession(id);
+        x.f.manager.loadPlayer(id,"QA",session.sessionEpoch()).join().orElseThrow();
+        var manager=new com.ashenrealms.rpg.character.GuildManager(x.f.db,x.f.manager);
+        var leader=new com.ashenrealms.rpg.character.GuildManager.Member(session,1);
+        assertTrue(manager.create(leader,"Dragon").join());
+        var guild=com.ashenrealms.rpg.character.GuildManager.parse(x.f.manager.getCached(id).orElseThrow().getGuildId());
+        var report=manager.reputation(leader,guild).join();
+        assertEquals(0,report.unpledged());
+        assertEquals(1,report.factions().size());
+        assertEquals(5,report.factions().get(Faction.DRAGON_THRONE).points());
+        assertEquals(report,manager.reputation(leader,guild).join());
+        assertEquals(after,balance());
+        assertEquals(5,view().points());
+    }
     @Test void failedReceiptRollsBackWallet(){
         join();add(5);
         var q=view().quote();

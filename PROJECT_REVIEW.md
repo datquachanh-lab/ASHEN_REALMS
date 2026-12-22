@@ -1,5 +1,9 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Compass88](review/m4/COMPASS88.md)** · [34/34 tập trung, 2.092/2.092 hồi quy](review/m4/compass88.json). Paper 1.21.4 bật AuthMe Legacy và NMinimap với AnvilORM, PacketEvents. Hai lượt cuối dùng cache RAM, phát đúng gói đã ghép qua localhost, dừng sạch. Shader GLSL 150 đã vẽ mặt nạ tròn mẫu. Phiên bản ngoài phạm vi hỗ trợ chính thức, chưa kiểm xác thực, gameplay hoặc client.
+
+**[Townwalk86–87](review/m4/CHAT87.md)** · Thêm tổng danh vọng theo phe của thành viên hiện tại qua `/ashen guild reputation`. Nhãn chat mới phân biệt lời mời, trao đổi, chợ, phần thưởng, nhiệm vụ và cảnh báo. [Bằng chứng offline](review/m4/chat87.json).
+
 **[Summit85 · Gói thử tích hợp](review/m5/SUMMIT85.md)**. Bản sao mới ghép Core 85 với dữ liệu Summit82. [Bằng chứng Paper](review/m5/summit85-paper.json) tách riêng khỏi kiểm thử giao diện. Đã đối chiếu ngoại tuyến 945 tổ hợp nội dung danh sách người chơi. Chưa chạy PlaceholderAPI, TAB hay client trên bản này.
 
 **[Townwalk85 · Bảng bảy vị trí](review/m4/DISPLAY.md)**. Thêm `/ashen profile gear` và lối mở trực tiếp từ hồ sơ. [166/166 tập trung, 2.086/2.086 hồi quy](review/m4/gear85.json), 724 đầu vào khớp. [Paper](review/m4/gear85-paper.json) kiểm 98 thẻ cho Human Vanguard ở T1–T7 trên bản sao Summit80 với Core 85. Trang bị, người xem và trạng thái pack tổng hợp. Chưa kiểm thao tác người chơi, hiển thị client hay sự kiện nhặt đồ. Các gói Summit trước không tự thay JAR.

@@ -74,6 +74,18 @@ class RegaliaArchiveTest {
         }
     }
 
+    @Test void compassRequiresBothSizeAndContent() throws Exception {
+        Path zip = root.resolve("AshenRoyalRegalia.zip");
+        for (long length : new long[]{74_892_937,74_892_938,74_892_939}) {
+            try (var file = new RandomAccessFile(zip.toFile(),"rw")) {
+                file.setLength(length);
+                file.writeInt(0x504b0304);
+            }
+            assertEquals(length == 74_892_938 ? "Unexpected Regalia SHA-256" : "Large Regalia archive",
+                    assertThrows(IOException.class, () -> R4Appearance.loadRegalia(zip)).getMessage());
+        }
+    }
+
     @Test void smallFilesStillRequireApprovedContent() throws Exception {
         Path zip = Files.write(root.resolve("AshenRoyalRegalia.zip"),new byte[]{1,2,3});
         assertEquals("Unexpected Regalia SHA-1",

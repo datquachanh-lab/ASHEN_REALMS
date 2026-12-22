@@ -6,7 +6,6 @@ import com.ashenrealms.rpg.character.TradeManager.*;
 import com.ashenrealms.rpg.combat.SessionKey;
 import java.util.*;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -36,7 +35,7 @@ final class PaperTrade {
         if(offers.cancel(agreement))closed(agreement,"Đề nghị giao dịch đã đóng.");
     }
     private void closed(Agreement a,String reason){
-        String msg="§e"+reason+" · "+a.offer().id();
+        String msg=ChatNotice.TRADE.line(reason+" §7· "+a.offer().id());
         notify(a.offer().left(),msg);
         notify(a.offer().right(),msg);
     }
@@ -49,10 +48,13 @@ final class PaperTrade {
     }
     private void preview(Player p,Player peer,Leg give,Leg receive,UUID id){
         p.sendMessage("§7Mã đề nghị · "+id);
-        p.sendMessage("§6Giao dịch với "+peer.getName()+" · 30 giây\n§cBạn đưa "+give+"\n§aBạn nhận "+receive);
-        p.sendMessage(Component.text("[Xác nhận]",NamedTextColor.GOLD)
-                .clickEvent(ClickEvent.runCommand("/trade confirm "+id))
-                .append(Component.text("   [Hủy]",NamedTextColor.RED).clickEvent(ClickEvent.runCommand("/trade cancel "+id))));
+        p.sendMessage(ChatNotice.TRADE.timed(peer.getName(),30)
+                .append(Component.text("\n  − Bạn đưa  "+give,NamedTextColor.RED))
+                .append(Component.text("\n  + Bạn nhận  "+receive,NamedTextColor.GREEN))
+                .append(Component.newline())
+                .append(ChatNotice.action("Xác nhận","/trade confirm "+id,false))
+                .append(Component.text("   "))
+                .append(ChatNotice.action("Hủy","/trade cancel "+id,true)));
     }
     private void history(Player p,Member m,String[] args){
         ReceiptLinks.Query query;
@@ -140,7 +142,8 @@ final class PaperTrade {
                     case LIMIT -> "§eVượt giới hạn ví.";
                     case DENIED -> "§ePhiên giao dịch không còn hợp lệ.";
                 };
-                for(var owner:List.of(o.left(),o.right()))notify(owner,msg+" · "+o.id());
+                var tag=error!=null?ChatNotice.WARNING:result==Result.APPLIED?ChatNotice.DONE:ChatNotice.TRADE;
+                for(var owner:List.of(o.left(),o.right()))notify(owner,tag.line(msg+" §7· "+o.id()));
             });
         });
     }

@@ -2,8 +2,6 @@ package com.ashenrealms.rpg.listeners;
 
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
-import static net.kyori.adventure.text.format.NamedTextColor.*;
 
 final class InviteMessage {
     private InviteMessage(){}
@@ -15,10 +13,10 @@ final class InviteMessage {
     }
     private static Component prompt(String title,String group,String suffix){
         String prefix="/ashen "+group+" ";
-        return Component.text(title,GOLD)
-                .append(Component.text(" · 30 giây\n",GRAY))
-                .append(Component.text("[Tham gia]",GREEN).clickEvent(ClickEvent.runCommand(prefix+"accept"+suffix)))
+        return (group.equals("party")?ChatNotice.PARTY:ChatNotice.GUILD).timed(title,30)
+                .append(Component.newline())
+                .append(ChatNotice.action("Tham gia",prefix+"accept"+suffix,false))
                 .append(Component.text("   "))
-                .append(Component.text("[Từ chối]",RED).clickEvent(ClickEvent.runCommand(prefix+"decline"+suffix)));
+                .append(ChatNotice.action("Từ chối",prefix+"decline"+suffix,true));
     }
 }
