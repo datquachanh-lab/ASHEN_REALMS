@@ -85,6 +85,28 @@ public final class ValtheraLoot {
         public HuntEntry { materials=Map.copyOf(materials); }
     }
 
+    /** Personal, persisted balances. The founder's guild reserves share the table but never the view. */
+    public record HuntWallet(int level,long xp,long gold,Map<String,Long> items) {
+        public HuntWallet {
+            if(level<1 || xp<0 || gold<0)throw new IllegalArgumentException("Invalid profile totals");
+            var stock=new TreeMap<String,Long>();
+            items.forEach((id,n)->{
+                if(!id.matches("mat_floor_(0[1-9]|1[0-4])|stone_t[1-7]"))return;
+                if(n<0)throw new IllegalArgumentException("Invalid personal balance");
+                if(n>0)stock.put(id,n);
+            });
+            items=Collections.unmodifiableMap(stock);
+        }
+    }
+    public CompletableFuture<HuntWallet> huntWallet(UUID owner,long generation) {
+        if(generation<=0)return CompletableFuture.failedFuture(new IllegalArgumentException("Missing generation"));
+        return db.forGeneration(owner,generation,c->{
+            var row=new CharacterRepository().findByUuid(c,owner).orElseThrow();
+            if(row.generation()!=generation)throw new SQLException("Wrong wallet generation");
+            return new HuntWallet(row.getLevel(),row.getXp(),row.getGold(),wallet.getAllBalances(c,owner));
+        });
+    }
+
     /** Only the caller's last five confirmed rewards in one bounded ledger window. */
     public CompletableFuture<List<HuntEntry>> huntHistory(UUID owner,long generation) {
         if(generation<=0)return CompletableFuture.failedFuture(new IllegalArgumentException("Missing generation"));

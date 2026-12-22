@@ -84,6 +84,40 @@ class ValtheraHuntShareTest {
             assertTrue(service.huntHistory(ids.get(i),1).join().isEmpty());
         }
     }
+    @Test void walletSeparatesFoundersStockAndRejectsStaleGeneration() throws Exception {
+        var owner=ids.getFirst();
+        f.db.forGeneration(owner,1,c->{
+            f.wallet.credit(c,owner,"guild/"+UUID.randomUUID()+"/stone_t3",72);
+            f.wallet.credit(c,owner,"stone_t3",8);
+            f.wallet.credit(c,owner,"mat_floor_14",3);
+            return null;
+        }).join();
+        var view=service.huntWallet(owner,1).join();
+        assertEquals(Map.of("stone_t3",8L,"mat_floor_14",3L),view.items());
+        assertThrows(UnsupportedOperationException.class,()->view.items().clear());
+        assertTrue(service.huntWallet(ids.get(1),1).join().items().isEmpty());
+        assertThrows(CompletionException.class,()->service.huntWallet(owner,2).join());
+        assertThrows(CompletionException.class,()->service.huntWallet(owner,0).join());
+        assertEquals(0,f.scalar("select count(*) from item_tx_ledger"));
+        assertEquals(83,f.scalar("select sum(quantity) from material_balances"));
+    }
+    @Test void persistedWalletMatchesPersonalHistoryAfterPartyHuntAndRestart() throws Exception {
+        var kill=wolf();
+        var reward=service.settleHunt(kill,null,List.of(peer(1))).join();
+        f.restart();
+        var restored=new ValtheraLoot(f.db,rules,f.manager);
+        var killer=restored.huntWallet(ids.getFirst(),1).join();
+        var mate=restored.huntWallet(ids.get(1),1).join();
+        assertEquals(13,killer.xp());
+        assertEquals(12,mate.xp());
+        assertEquals(reward.gold(),killer.gold());
+        assertEquals(0,mate.gold());
+        assertTrue(mate.items().isEmpty());
+        var expected=new TreeMap<String,Long>();
+        reward.materials().forEach((k,v)->expected.put(k,v.longValue()));
+        assertEquals(expected,killer.items());
+        assertEquals(2,f.scalar("select count(*) from item_tx_ledger"));
+    }
     @Test void readOnlyHistorySeparatesOwnerDropsFromSharedXpAfterRestart()throws Exception{
         var kill=wolf();
         var ack=service.settleHunt(kill,null,List.of(peer(1))).join();

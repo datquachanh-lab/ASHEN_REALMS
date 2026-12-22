@@ -18,13 +18,23 @@ WIN, SHARE = "VALTHERA_MATERIALS_V1", "PARTY_HUNT_XP_V1"
 MOBS = {"valthera_"+m for m in ("ash_boar","ashen_wolf","hollow_archer","moss_crawler")}
 
 
-SESSIONS={"QA61":"m4_townwalk61","QA61R":"m4_townwalk61r","QA61K":"m4_townwalk61k"}
+SESSIONS={"QA61":"m4_townwalk61","QA61R":"m4_townwalk61r","QA61K":"m4_townwalk61k","QA63":"m4_townwalk63"}
+K_SEED="2284833e01409126fe8ced3341a7b89f7c283025589b45ed37fb6fa4b729825f"
+WALLET_BUILD="180018f968601399803b7e5094e37afe1bb1ff137807365fdc3c171b889db0e5"
+
+
+def baseline(session):
+    require(session in SESSIONS,"unknown session")
+    if session=="QA63":
+        return ROOT/SESSIONS["QA61K"]/DB,K_SEED,WALLET_BUILD
+    return ROOT/"m4_townwalk57"/DB,SEED,BUILD
 
 
 def inputs(session="QA61"):
     folder=ROOT/SESSIONS[session]
     jar=folder/"server/plugins/AshenRPG.jar"
-    require(digest(jar)==BUILD==digest(folder/"target/AshenRPG.jar"),"wrong QA61 build")
+    db,seed,build=baseline(session)
+    require(digest(jar)==build==digest(folder/"target/AshenRPG.jar"),"wrong hunt build")
     with ZipFile(jar) as z:
         cfg=yaml.safe_load(z.read("config/valthera.yml"))
         terrain=json.loads(z.read("config/terrain_v4.json"))
@@ -36,7 +46,7 @@ def inputs(session="QA61"):
         stats=mob["stats"]
         require((stats["xp_reward"],stats["gold_min"],stats["gold_max"])==(25,10,15),"reward table")
     limits={r["item"]:(r["min_qty"],r["max_qty"]) for r in cfg["loot"]["world_01_normal"]["rolls"]}
-    before=snapshot(ROOT/"m4_townwalk57"/DB,SEED)
+    before=snapshot(db,seed)
     require(all(r["level"]==1 and r["xp"]==0 and r["player_class"]=="vanguard"
                 and r["tutorial_completed"]==1 for r in before["players"]),"initial party")
     return folder,before,limits
@@ -103,7 +113,8 @@ def verify(before,after,limits):
 
 def closed_session(session,lines,log):
     require(lines and lines[-1]=="0","not stopped cleanly")
-    require(lines[0]=="ashen_realms.db "+SEED and lines[-2]==session+" "+BUILD,"session or seed mismatch")
+    _,seed,build=baseline(session)
+    require(lines[0]=="ashen_realms.db "+seed and lines[-2]==session+" "+build,"session or seed mismatch")
     save=log.rfind("All dimensions are saved")
     require(0<=log.rfind("Stopping server")<save<log.rfind("All I/O tasks to complete")
             and "Reconcile kill" not in log,"unresolved save or kill")
@@ -142,7 +153,9 @@ def main():
     args=parser.parse_args()
     folder,before,limits=inputs(args.session)
     if args.preflight:
-        require(not (folder/"paper.log").exists() and digest(folder/DB)==SEED,"not a fresh copy")
+        _,seed,_=baseline(args.session)
+        require(not (folder/"paper.log").exists() and not (folder/"launch.log").exists(),"session already used")
+        require(snapshot(folder/DB,seed)==before,"not a fresh copy")
         print("PREPARED only. No runtime result.",limits)
         return
     lines=(folder/"launch.log").read_text().splitlines()

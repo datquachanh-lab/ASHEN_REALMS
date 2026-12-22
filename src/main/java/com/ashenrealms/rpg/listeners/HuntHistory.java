@@ -6,6 +6,17 @@ import java.util.*;
 final class HuntHistory {
     private HuntHistory() {}
 
+    static List<String> wallet(com.ashenrealms.rpg.world.valthera.ValtheraLoot.HuntWallet view) {
+        var lines=new ArrayList<String>();
+        lines.add("§6Ví cá nhân đã lưu · §fCấp "+view.level()+" §a"+view.xp()+" XP §e"+view.gold()+" vàng");
+        if(view.items().isEmpty())lines.add("§7Chưa có nguyên liệu hoặc đá nâng cấp.");
+        var items=view.items().entrySet().stream().map(e->"§b"+e.getKey()+" §f×"+e.getValue()).toList();
+        for(int i=0;i<items.size();i+=3)
+            lines.add(String.join(" §8· ",items.subList(i,Math.min(i+3,items.size()))));
+        lines.add("§7Chỉ hiện số dư dương · /ashen hunt history xem thưởng");
+        return List.copyOf(lines);
+    }
+
     static List<String> lines(List<HuntEntry> entries) {
         if(entries.isEmpty())return List.of("§7Không có thưởng săn trong 64 biên nhận gần nhất của nhân vật.");
         var lines=new ArrayList<String>();

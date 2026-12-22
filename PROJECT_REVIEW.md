@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk63 · Ví cá nhân](review/m4/SKYDIVE61.md)**. `/ashen hunt wallet` đọc cấp, XP, vàng và số dư nguyên liệu, đá của đời nhân vật hiện tại. Kho bang và hàng ký gửi không cộng vào số dư khả dụng. 211/211 tập trung, 2.048/2.048 hồi quy, 0 bỏ qua, 716 tệp đầu vào khớp sau chuẩn hóa xuống dòng. SHA-256 JAR `180018f968601399803b7e5094e37afe1bb1ff137807365fdc3c171b889db0e5`. 8/8 nhóm kiểm công cụ đối soát. Chưa khởi động Paper 63 hoặc chạy client.
+
 **[Townwalk62 · Đối soát XP tổ đội và tiến độ nhiệm vụ](review/m4/SKYDIVE61.md)**. SQLite tạm xác minh xử lý lại cùng trận sau khi mở lại DB và hoàn nguyên khi ghi nhiệm vụ thất bại. 196/196 tập trung, 2.044/2.044 hồi quy, không bỏ qua. Đối chiếu 716 tệp đầu vào sau chuẩn hóa xuống dòng. Chỉ bổ sung kiểm thử và tài liệu. Chưa chạy trận săn hai client. Đã chỉnh điểm hẹn trên tuyến QA61K để A và B cách nhau 5 khối.
 
 **[QA61K · Dừng trước giao chiến](review/m4/SKYDIVE61.md)**. Hai ảnh F2 khớp vị trí lưu, cả hai đầy HP. Đã tắt sạch, số dư và ba biên nhận giữ nguyên. Lập đội và chia thưởng NOT_RUN. Có phương án di chuyển bằng W khi người thật xoay hướng.

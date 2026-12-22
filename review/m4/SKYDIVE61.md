@@ -1,5 +1,14 @@
 # Townwalk61 · Hai Vanguard ở Rừng thông
 
+## Townwalk63 · Kịch bản tiếp theo · Chưa chạy
+
+Dùng JAR 63 và bản sao riêng từ QA61K đã tắt sạch. Không kết nối khi chưa xác nhận đúng MOTD và thời hạn. Giữ nguyên các bản cũ.
+
+1. Ngoài giao tranh, mỗi người gõ `/ashen hunt wallet`, chụp F2 rồi chờ ít nhất hai giây trước khi tra `/ashen hunt history`. A dự kiến có 150 vàng và 8 stone_t3, B có 0 vàng và 2 stone_t3. Cả hai cấp 1, XP 0. Ví chỉ liệt kê mã nguyên liệu và đá có số dư dương.
+2. Lập đội và dùng tuyến W của QA61K bên dưới. Kiểm tra `/ashen hunt party`. Dừng nếu không điều khiển được hoặc không có quái thường an toàn. Chưa giao chiến thì ghi NOT_RUN.
+3. Sau một lần kết liễu, rời giao tranh an toàn. Chụp lại hai lệnh ở bước 1 với cùng khoảng chờ. So mức tăng của ví từng người với phần thưởng cá nhân cùng mã trận. Không coi toàn bộ số dư là phần thưởng mới.
+4. Khi cả hai đã thoát và máy chủ đã lưu sạch, đối chiếu bằng `python -B tools/m4/audit_qa61_hunt.py --session QA63`. Công cụ khóa SHA-256 theo JAR 63 và DB nguồn QA61K. Kết quả đối soát không chứng minh người chơi đã nhìn thấy thông báo.
+
 ## QA61K · 22/12/2026 · Dừng trước giao chiến
 
 Đã xác minh MOTD QA61K và 0/2 trước khi gửi stop. Paper ghi A/B đăng nhập lúc 21:35:58 và 21:36:07, thoát 21:37:25 và 21:37:28. Dừng 21:37:57, lưu đủ world và hoàn tất I/O 21:37:58, mã 0. Attack/Destroy trong options.txt trở về key.mouse.left. Skydive báo thao tác D bị gián đoạn. Không có bằng chứng kết luận lỗi địa hình hay lỗi gameplay.

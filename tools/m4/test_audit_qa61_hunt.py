@@ -46,6 +46,18 @@ class Audit(TestCase):
     def setUpClass(cls):
         _,cls.before,cls.limits=inputs()
 
+    def test_wallet_session_requires_the_k_snapshot_and_its_own_jar(self):
+        from audit_qa61_hunt import baseline, K_SEED, WALLET_BUILD
+        db,seed,build=baseline("QA63")
+        self.assertIn("m4_townwalk61k",db.parts)
+        self.assertNotEqual(SEED,seed)
+        self.assertNotEqual(BUILD,build)
+        log="Stopping server\nAll dimensions are saved\nAll I/O tasks to complete"
+        for d,j in [(SEED,BUILD),(SEED,WALLET_BUILD),(K_SEED,BUILD)]:
+            with self.assertRaises(ValueError):
+                closed_session("QA63",["ashen_realms.db "+d,"QA63 "+j,"0"],log)
+        closed_session("QA63",["ashen_realms.db "+K_SEED,"QA63 "+WALLET_BUILD,"0"],log)
+
     def test_session_gate(self):
         log="Stopping server\nAll dimensions are saved\nAll I/O tasks to complete"
         lines=["ashen_realms.db "+SEED,"QA61K "+BUILD,"0"]

@@ -69,6 +69,9 @@ final class PaperValthera implements Listener, AutoCloseable {
         return givers.inspect(id,gen,floor);
     }
     List<String> questLines(int floor,ValtheraJournal.Visit visit){return givers.questLines(floor,visit);}
+    java.util.concurrent.CompletableFuture<List<String>> huntWallet(UUID owner,long gen) {
+        return loot.huntWallet(owner,gen).thenApply(HuntHistory::wallet);
+    }
     java.util.concurrent.CompletableFuture<List<String>> huntHistory(UUID owner,long gen) {
         return loot.huntHistory(owner,gen).thenApply(HuntHistory::lines);
     }
