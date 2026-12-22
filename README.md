@@ -1,6 +1,12 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk45 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk80 · Đang phát triển M6 · RELEASE HOLD**
+
+[Tổng quan mới nhất](PROJECT_REVIEW.md) · [Gói dữ liệu chín thế giới cho sandbox](review/m5/SUMMIT80.md) · [Lò Rèn sau nâng hụt](review/m4/NEXUS.md) · [Hướng dẫn kiếm đá T1](review/m4/HUNTING_ATLAS.md)
+
+Core Townwalk80 đạt 2.057/2.057 kiểm thử hồi quy offline. Gói dữ liệu đã được kiểm tra tĩnh. Chưa chạy Paper hoặc client trên gói này. GitHub lưu mã, địa hình và tài liệu. JAR đã nghiệm thu cùng metadata Paper của chín thế giới cần lấy từ bộ nhớ cục bộ.
+
+### Mốc lịch sử Townwalk45
 
 [Dẫn đường tại Nexus](review/m5/summit05/README.md#dẫn-đường-tới-cổng-từ-nexus) · Dùng `/ashen tower 1` đến `/ashen tower 7` để tìm cổng tầng cụ thể. Đạt 99/99 ca tập trung và 1.996/1.996 ca hồi quy. Paper kiểm 63 lựa chọn và tám đường đến cổng, chưa kiểm client thật.
 

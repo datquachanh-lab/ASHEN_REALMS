@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit80 · Dữ liệu sandbox mới](review/m5/SUMMIT80.md)**. Gói thử cục bộ gồm Core 80, cấu hình và 9 thế giới. Hai lần đóng gói cho cùng SHA-256. Kiểm tĩnh 260 region, 25 điểm cổng và điểm đáp, 5 vị trí ở quảng trường. Chưa thử khởi động. Không chứa hồ sơ A/B.
+
 **[Townwalk80 · Lò Rèn sau khi nâng hụt](review/m4/NEXUS.md)**. Thêm chi phí và nút tra nguồn đá, xem giá tại Nexus. 150/150 tập trung, 2.057/2.057 hồi quy offline. Chưa chạy Paper hoặc client với JAR này. Sandbox QA71 giữ nguyên.
 
 **[M4 · Kiếm lại hai đá T1](review/m4/HUNTING_ATLAS.md)**. Trong 360.000 lượt mô phỏng solo, gợi ý bãi theo cấp giảm trung vị số lượt hạ so với ở lại Rừng thông ở cả bốn cấp đã thử. Chưa đo thời gian chơi. Giữ nguyên cân bằng.
