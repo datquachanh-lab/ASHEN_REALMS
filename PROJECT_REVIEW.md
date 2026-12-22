@@ -1,5 +1,9 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**Townwalk58 · [Tùy chọn hiệu ứng theo người xem](review/m4/EFFECTS58.md)**. `/ashen effects full|solo|light` chọn lớp trang trí từ đòn tiếp theo trong phiên, giữ cảnh báo quái và tín hiệu trúng đích. Đạt 58/58 tập trung, 2.031/2.031 hồi quy, 0 bỏ qua. Đã đối chiếu 712 tệp đầu vào sau chuẩn hóa xuống dòng. JAR SHA-256 `c29a96ae60baf8e739984db390520d6865c0e4b56aa6e5663d2b590bec8ac698`. Bản phát triển riêng, chưa kiểm Paper hay client.
+
+**Townwalk57 · [Kết quả điểm đáp](review/m4/SKYDIVE57.md)**. Bản sao hai hồ sơ trên mái đã đáp tại quảng trường, hai điểm cách nhau 2 khối theo Paper. F2 B có F3 khớp tọa độ, F2 A chỉ xác nhận khung cảnh. Chưa kết luận hiệu ứng tổ đội từ hai ảnh này.
+
 [52R · SQLite sau restart](review/m4/SKYDIVE52.md) đã đối chiếu sau khi tắt Paper sạch. Hồ sơ, bang, số dư và 5 biên nhận giữ nguyên. Không có lượt đăng nhập nên kết quả sau restart ở client vẫn NOT_RUN.
 
 **Townwalk57 · [Góc nhìn đồng đội và tuyến thử hai client](review/m4/SKYDIVE57.md)**. Từ bản này, đồng đội đủ điều kiện ở bãi săn hoặc cùng trận Guardian có thể thấy dải 3D khi ở trong 16 khối và có tầm nhìn. Giới hạn hai hiệu ứng đồng đội mỗi người. Giữ hạt xác nhận đòn trúng riêng cho người đánh. Chưa xác minh trên client hoặc đánh giá tải.

@@ -50,18 +50,22 @@ final class SpellDisplays {
         UUID key=p.getUniqueId();
         var frame=SpellFrame.of(id,0);
         if(frame.isEmpty() || count+frame.size()>LIMIT) return;
-        var parts=new ArrayList<BlockDisplay>();
-        active.put(key,parts);
-        spawn(parts,origin,frame,yaw,List.of(p));
         var caster=skills.admittedLife(p);
         if(caster==null)return;
+        var viewers=new ArrayList<Player>();
+        if(skills.effects.mode(caster.session()).own())viewers.add(p);
         for(var viewer:skills.trailViewers(caster)) {
+            if(!skills.effects.mode(viewer.session()).allies())continue;
             Player to=org.bukkit.Bukkit.getPlayer(viewer.id());
             if(to==null || p.getWorld()!=to.getWorld() || !viewer.equals(skills.admittedLife(to)))continue;
             var ticket=new SpellAudience.Ticket(caster,viewer,skills.trailLink(caster,viewer));
             if(audience.add(ticket,p.getLocation().distanceSquared(to.getLocation()),eligible(p,to)))
-                for(var d:parts)to.showEntity(plugin,d);
+                viewers.add(to);
         }
+        if(viewers.isEmpty())return;
+        var parts=new ArrayList<BlockDisplay>();
+        active.put(key,parts);
+        spawn(parts,origin,frame,yaw,viewers);
     }
 
     private static boolean eligible(Player from,Player to) {

@@ -1,5 +1,18 @@
 # Townwalk57 · Kỹ năng khi đi đội
 
+## Điểm đáp Nexus đã đối chiếu
+
+Ngày 22/12/2026, bản 57 dùng JAR `f909d86542db5ef167446337a925c6eb64df3667eb6b5a0cebdddf3aaf6a0bd1`. Bản sao Townwalk46 có hai hồ sơ ở Y=141 trước khi vào. Hai bản ghi `logged in with entity` của Paper xác nhận hai điểm đáp khác nhau trong `world_nexus`.
+
+| Nhân vật | Giờ và tọa độ từ Paper | Đối chiếu ảnh F2 lưu cục bộ |
+|---|---|---|
+| Scale04A | 18:58:24 · (0.5, 100, 12.5) | `2026-12-22_18.58.26.png` · quảng trường có tuyết, không bật F3. |
+| Scale04B | 18:58:30 · (2.5, 100, 12.5) | `2026-12-22_18.58.31.png` · F3 khớp ba tọa độ, biome taiga. |
+
+Ảnh A có trước khi B vào. Không dùng hai ảnh này để xác nhận góc nhìn đồng thời ở cả hai phía, hành trình cổng hoặc hiệu ứng kỹ năng.
+
+## Kịch bản Skydive
+
 Mục tiêu là xác minh hai góc nhìn trong cùng một trận. Chỉ chạy khi được báo đúng sandbox 57 sẵn sàng. Không dùng phiên 52R để đánh quái. Không cần mở thêm client ngoài hai nhân vật thử A và B.
 
 ## Một tuyến thử

@@ -181,6 +181,14 @@ public final class PaperCombat implements AutoCloseable {
         if(dawnwatchEnabled())skills.trade.command(player,args);
         else player.sendMessage("§eGiao dịch chưa mở.");
     }
+    public void effects(Player player,String[] args){
+        var current=skills;
+        if(current==null || !current.ready(player)) {
+            player.sendMessage("§eChờ nhân vật vào game.");
+            return;
+        }
+        player.sendMessage(current.effects.command(key(player),args));
+    }
     public void guild(Player player,String[] args){
         if(dawnwatchEnabled())skills.guild.command(player,args);
     }

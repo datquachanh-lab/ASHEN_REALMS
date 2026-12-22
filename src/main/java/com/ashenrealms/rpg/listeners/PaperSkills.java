@@ -63,6 +63,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final Map<UUID,List<HitReport.ImpactId>> earlyBasic=new HashMap<>();
     private final CastCue cues;
     final EnemyCues enemyCues;
+    final EffectPreferences effects=new EffectPreferences();
     private final Map<UUID,Cast> recent=new HashMap<>();
     private final Map<UUID,CombatClock.Deadline> tutorialCd=new HashMap<>();
     private final StatChangeListener observer;
@@ -72,7 +73,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private boolean open;
     private PaperSkills(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
         cues=new CastCue(combat.plugin,this);
-        enemyCues=new EnemyCues(combat.plugin);
+        enemyCues=new EnemyCues(combat.plugin,p->effects.mode(combat.key(p)).enemies());
         this.combat=combat;this.catalog=catalog;this.stats=stats;this.classes=classes;layout=new SkillHotbar(catalog);
         party=new PaperParty(combat,this);
         guild=new PaperGuild(combat,this);
@@ -1476,6 +1477,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         retire(l);
     }
     void quit(SessionKey key) {
+        effects.quit(key);
         party.quit(key);
         guild.quit(key);
         trade.retire(key);
@@ -1513,7 +1515,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         trails.clear();
         nexusWalks.clear();
         if(valthera!=null) release(valthera);
-        enemyCues.clear();cues.clear();open=false;combat.skills=null;scene.summons.clear();
+        effects.clear();enemyCues.clear();cues.clear();open=false;combat.skills=null;scene.summons.clear();
         release(bridge::close);
         if(timer!=null)release(timer::cancel);
         if(extension!=null)release(extension);

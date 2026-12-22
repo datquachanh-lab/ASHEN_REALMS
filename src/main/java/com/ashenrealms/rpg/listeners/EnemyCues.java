@@ -19,7 +19,10 @@ final class EnemyCues {
     private final Plugin plugin;
     private boolean warned;
 
-    EnemyCues(Plugin plugin) {
+    private final java.util.function.Predicate<org.bukkit.entity.Player> decorations;
+
+    EnemyCues(Plugin plugin,java.util.function.Predicate<org.bukkit.entity.Player> decorations) {
+        this.decorations=decorations;
         this.plugin=plugin;
         renderer=new SpellDisplays(plugin);
     }
@@ -50,7 +53,7 @@ final class EnemyCues {
         var frame=shape.at(0);
         if(renderer.count()+frame.size()>cap)return;
         var viewers=host.getTrackedBy().stream().filter(p->p.canSee(host) && p.getWorld()==at.getWorld()
-                && p.getLocation().distanceSquared(at)<32*32).toList();
+                && p.getLocation().distanceSquared(at)<32*32).filter(decorations).toList();
         if(viewers.isEmpty())return;
         var parts=new ArrayList<BlockDisplay>();
         try {

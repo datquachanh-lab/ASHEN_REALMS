@@ -219,6 +219,13 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 yield true;
             }
             case "profile" -> handleProfile(sender, args.length == 2 && args[1].equalsIgnoreCase("gui") ? "profile" : "");
+            case "effects" -> {
+                if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                        || plugin==null || plugin.getCombat()==null)
+                    sender.sendMessage(MessageUtils.warn("Chưa thể tùy chỉnh hiệu ứng."));
+                else plugin.getCombat().effects(p,args);
+                yield true;
+            }
             case "skills" -> handleProfile(sender, "skills");
             case "race" -> handleRace(sender);
             case "gender" -> {
@@ -740,6 +747,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             if (plugin != null && plugin.getCombat() != null && plugin.getCombat().trainingGateEnabled()
                     && sender.hasPermission(PERM_PROFILE)) options.add("valthera");
             if (sender.hasPermission(PERM_PROFILE)) options.add("skills");
+            if (sender.hasPermission(PERM_PROFILE) && plugin!=null && plugin.getCombat()!=null) options.add("effects");
             if (plugin != null && plugin.getCombat() != null && plugin.getCombat().dawnwatchEnabled()
                     && sender.hasPermission(PERM_PROFILE)) options.addAll(List.of("dawnwatch","tower","hunt","quest","party","guild"));
             if (sender.hasPermission(PERM_RACE)) options.add("gender");
@@ -749,6 +757,9 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             return filterPrefix(options, args[0]);
         }
 
+        if(args.length==2 && args[0].equalsIgnoreCase("effects") && sender.hasPermission(PERM_PROFILE)
+                && plugin!=null && plugin.getCombat()!=null)
+            return filterPrefix(List.of("full","solo","light"),args[1]);
         if(args.length==2 && args[0].equalsIgnoreCase("guild") && sender.hasPermission(PERM_PROFILE)
                 && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
             return filterPrefix(List.of("create","invite","accept","decline","leave","list","chat","vault","kick"),args[1]);
@@ -925,7 +936,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     }
 
     private void sendUsage(CommandSender sender) {
-        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile [gui]|skills|race|class|blacksmith|equip|unequip weapon"
+        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile [gui]|skills|effects|race|class|blacksmith|equip|unequip weapon"
                 + (plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled()
                     && sender.hasPermission(PERM_PROFILE) ? "|tower|hunt|quest|party|guild" : "")
                 + (sender.hasPermission(PERM_RACE) ? "|gender" : "")
