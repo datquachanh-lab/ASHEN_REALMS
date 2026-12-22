@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[QA61K · Dừng trước giao chiến](review/m4/SKYDIVE61.md)**. Hai ảnh F2 khớp vị trí lưu, cả hai đầy HP. Đã tắt sạch, số dư và ba biên nhận giữ nguyên. Lập đội và chia thưởng NOT_RUN. Có phương án di chuyển bằng W khi người thật xoay hướng.
+
 **[QA61R · Kiểm lại đội săn](review/m4/SKYDIVE61.md)**. Đã tắt sạch sau khi Skydive dừng trước giao chiến do không điều khiển được hướng nhìn. Hai hồ sơ đầy HP. Trong 16 bảng chỉ đổi thời điểm cập nhật hồ sơ. Kết liễu và chia thưởng NOT_RUN. Đã kiểm vị trí cho phương án dùng bàn phím, chưa chạy lại.
 
 **Townwalk61 · [Kết quả hai client](review/m4/SKYDIVE61.md) · PARTIAL.** Đã kiểm vệt gần → xa → gần ở ngoài thành và thông báo đội săn. A/B còn sống khi tắt sạch, B còn 32,44 HP. Không có biên nhận mới hoặc thay đổi XP, vàng, vật liệu. Chưa kiểm chia thưởng sau kết liễu. Dùng bản sao đầy HP của 57 cho lượt sau.

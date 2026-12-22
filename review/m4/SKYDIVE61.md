@@ -1,5 +1,24 @@
 # Townwalk61 · Hai Vanguard ở Rừng thông
 
+## QA61K · 22/12/2026 · Dừng trước giao chiến
+
+Đã xác minh MOTD QA61K và 0/2 trước khi gửi stop. Paper ghi A/B đăng nhập lúc 21:35:58 và 21:36:07, thoát 21:37:25 và 21:37:28. Dừng 21:37:57, lưu đủ world và hoàn tất I/O 21:37:58, mã 0. Attack/Destroy trong options.txt trở về key.mouse.left. Skydive báo thao tác D bị gián đoạn. Không có bằng chứng kết luận lỗi địa hình hay lỗi gameplay.
+
+| F2 và playerdata | X / Y / Z tại Valthera | Yaw | HP HUD / Core |
+|---|---|---:|---|
+| A 21:37:18 | 46,130 / 66 / 34,161 | 90° | 346 / 345,95 |
+| B 21:37:27 | 31,183 / 66 / −13,715 | 126,75° | 346 / 345,95 |
+
+Hai vị trí khớp ảnh. B còn ngoài bãi. SQLite SHA-256 `2284833e01409126fe8ced3341a7b89f7c283025589b45ed37fb6fa4b729825f`, kiểm toàn vẹn đạt. So 16 bảng với 57 chỉ đổi players.updated_at. Hai Vanguard đời 1, cấp 1, XP 0. A giữ 150 vàng, 8 stone_t3. B giữ 0 vàng, 2 stone_t3. Ba biên nhận cũ không đổi. Không có lệnh tổ đội, bản ghi Kill hay Reconcile kill. **NOT_RUN** cho lập đội, giao chiến, kết liễu, chia XP, vàng, nguyên liệu và xem lịch sử trong game. DB nguồn 57 và 61 giữ đúng hash đã ghi.
+
+### Phương án không dùng D
+
+Chỉ dùng trên bản sao mới từ K và khi người thật xoay được hướng nhìn. Hai người nên kiểm soát riêng hai nhân vật. Lập đội trước khi vào bãi. A đi W hướng Tây đến X≈35,5, xoay Bắc đi W đến Z≈−25,5, xoay Tây đi W đến X≈20,5. B xoay Tây Bắc (yaw khoảng −142°) đi W ngắn đến X≈40,5 Z≈−25,5. Tất cả ở Y=66. Đã kiểm tra nền và khoảng trống trên bản lưu, chưa chạy tuyến trên client. Dừng nếu mất quyền điều khiển, không quan sát được cả hai hoặc không có mục tiêu an toàn. Không ép spawn. Chỉ tính chia thưởng sau khi đối chiếu giao dịch thực.
+
+### Đối soát ngoại tuyến
+
+Sau khi đã dừng sạch mới chạy `python -B tools/m4/audit_qa61_hunt.py --session QA61K` trên máy lưu sandbox. Chọn đúng QA61, QA61R hoặc QA61K. Cả ba phiên hiện trả NOT_RUN. Công cụ đối chiếu đúng phạm vi một lần hạ quái thường cấp 1–3 tại bãi 1, hai hồ sơ ban đầu cấp 1, không có giao dịch khác. Sai lệch cần kiểm thủ công. Bảy nhóm kiểm tra bằng dữ liệu trong bộ nhớ không thay thế kết quả client.
+
 ## QA61R · 22/12/2026 · PARTIAL
 
 Bản sao mới từ 57, cùng JAR 61. Paper ghi A vào 21:29:57, B vào 21:30:00, A tạo đội và mời lúc 21:30:11/13, B gửi chấp nhận lúc 21:30:16. Hai HUD sau đó có tên đồng đội và 100%. B gọi hunt party lúc 21:30:04, :18 và :55. Thông báo ngoài bãi và một lần vung vào không khí theo Skydive. Log ghi lệnh, không ghi nguyên văn phản hồi. Chưa xác định nguyên nhân điều khiển chuột.
