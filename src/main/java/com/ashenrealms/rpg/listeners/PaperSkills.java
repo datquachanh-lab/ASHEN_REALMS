@@ -744,6 +744,19 @@ public final class PaperSkills implements Listener,AutoCloseable {
     void questRewards(Player p,int floor){
         rewardSummary(p,floor,false);
     }
+    void huntParty(Player p){
+        var actor=party.seat(p);
+        if(actor==null || valthera==null || valthera.huntGuide(p)==null){
+            p.sendMessage("§eCần chọn lớp và vào tầng đã mở để kiểm tra đội săn.");
+            return;
+        }
+        var roster=party.manager.roster(actor);
+        if(roster==null || roster.members().size()<2){
+            p.sendMessage("§eCần ít nhất hai người trong đội. Dùng /ashen party list.");
+            return;
+        }
+        valthera.describeHuntParty(p,actor,roster);
+    }
     void huntHistory(Player p){
         rewardSummary(p,0,true);
     }

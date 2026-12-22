@@ -492,6 +492,40 @@ final class PaperValthera implements Listener, AutoCloseable {
         if(life!=null && skills.party.supportLink(life,ally)!=null)
             contribution(host,life,combat.data(player).generation(),split.appliedHp());
     }
+    void describeHuntParty(Player p,PartyManager.Seat actor,PartyManager.Roster team){
+        var pos=p.getLocation();
+        var roster=upper(pos.getWorld());
+        var atlas=roster==null?rules.atlas():roster.atlas();
+        var here=point(pos);
+        var label=HuntReadiness.location(atlas,here,activeShare);
+        if(label==null){
+            p.sendMessage("§eBạn đang ngoài bãi chia XP. Dùng /ashen hunt để đi tiếp đến tâm bãi.");
+            return;
+        }
+        if(!eligible(p) || inTrial(p) || combat.safe(p)){
+            p.sendMessage("§eChưa thể kiểm tra đội tại đây. Cần ở chế độ Sinh tồn ngoài khu an toàn và sân thử.");
+            return;
+        }
+        int level=combat.data(p).getLevel();
+        p.sendMessage("§6Đội săn · "+label+" §7· Nếu bạn kết liễu tại đây");
+        for(var seat:team.members()){
+            if(actor.equals(seat))continue;
+            Player ally=skills.party.resolve(seat);
+            if(ally==null || !p.canSee(ally) || !ally.canSee(p))continue;
+            String status;
+            if(ally.getWorld()!=pos.getWorld())status="§eKhác thế giới";
+            else if(!eligible(ally) || inTrial(ally) || combat.safe(ally) || !combat.data(ally).isTutorialCompleted())
+                status="§eChưa sẵn sàng săn";
+            else {
+                var at=ally.getLocation();
+                status=HuntReadiness.status(atlas,point(at),here,at.distanceSquared(pos),level,
+                        combat.data(ally).getLevel(),activeShare);
+            }
+            p.sendMessage("§f"+ally.getName()+" · "+status);
+        }
+        HuntReadiness.notes(activeShare).forEach(p::sendMessage);
+    }
+
     private List<HuntShare.Member> companions(Cast cast,Location point,Host host){
         if(cast==null || cast.actor().characterGeneration()<=0 || !skills.isAdmitted(cast.life()))return List.of();
         var owner=new PartyManager.Seat(cast.life().session(),cast.actor().characterGeneration());
