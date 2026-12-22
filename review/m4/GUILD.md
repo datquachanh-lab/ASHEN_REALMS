@@ -1,5 +1,11 @@
 # Bang hội Thất Giới · bản phát triển
 
+## Phiếu kho và quản lý thành viên
+
+Townwalk44 · Đổi thế giới, chết hoặc thoát sẽ đóng phiếu chưa xác nhận của người thao tác. Nếu người nhận rời lượt hiện diện, phiếu phân phát cho họ cũng đóng. Khi trở lại, tạo phiếu mới. Việc đóng phiếu không hủy giao dịch đã gửi. Nếu chưa rõ kết quả, dùng `/ashen guild vault history` để tra cứu.
+
+[Kiểm thử ngoại tuyến](../../src/test/java/com/ashenrealms/rpg/listeners/GuildConfirmationTest.java) kiểm tra phiếu loại thành viên trả về muộn không thay phiếu kho mới. [Phép đo trên Paper](AUCTION.md#đổi-thế-giới-hoặc-hồi-sinh) dùng phiên mô phỏng và phiếu phân phát. Chưa thử thao tác loại thành viên trên client.
+
 ## Tra cứu kho qua nhiều trang
 
 Dùng `/ashen guild vault history` rồi nhấn **Xem phiếu cũ hơn**. Thao tác mở trang từ biên nhận ngay sau mốc đã đọc theo thứ tự mới đến cũ. Mỗi trang xét tối đa 64 biên nhận đã giao trong đời nhân vật đang chơi và hiển thị tối đa năm phiếu của bang hiện tại. Giao dịch phát sinh trong lúc đọc sẽ xuất hiện khi quay về trang đầu.

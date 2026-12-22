@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk43 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk44 · Đang phát triển M6 · RELEASE HOLD**
+
+[Chợ Nexus](review/m4/AUCTION.md) và [kho bang](review/m4/GUILD.md) đóng các phiếu chưa xác nhận khi người chơi đổi thế giới, chết hoặc thoát. Đạt 75/75 ca tập trung và 1.993/1.993 ca hồi quy. Đã kiểm 12 tổ hợp trên Paper với phiên mô phỏng.
 
 [Trao đổi trực tiếp](review/m4/TRADE.md) · Đề nghị chưa đủ xác nhận được hủy khi một bên đổi thế giới, chết hoặc thoát. Đạt 69/69 ca tập trung và 1.987/1.987 ca hồi quy. Đã kiểm số dư và biên nhận trên Paper với phiên mô phỏng.
 

@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+Townwalk44 · [Chợ](review/m4/AUCTION.md) và [kho bang](review/m4/GUILD.md) thu hồi phiếu chưa xác nhận khi kết thúc lượt hiện diện. Đạt 75/75 tập trung, 1.993/1.993 hồi quy. [12 tổ hợp trên Paper](review/m4/economy-visits.json) dùng phiên mô phỏng, dữ liệu 16 bảng không đổi. Chưa kiểm sự kiện và nút trên client thật.
+
 Townwalk43 · [Hủy phiếu trao đổi khi đổi thế giới, chết hoặc thoát](review/m4/TRADE.md#khi-một-bên-đổi-thế-giới-chết-hoặc-rời-phiên). 69/69 tập trung, 1.987/1.987 hồi quy. Paper với phiên mô phỏng từ chối ba phiếu cũ, thực hiện một giao dịch và ghi hai biên nhận. Chưa kiểm bằng client thật.
 
 Townwalk42 · [Bảy tình huống trả kết quả báo chặng](review/m5/summit05/party-late.json) qua hàng đợi Paper. Phiên và đội mô phỏng. Năm tình huống mất hiệu lực không lưu báo chặng, kết quả đưa vào hai lần chỉ được nhận một lần. Chưa kiểm tin nhắn trên client.

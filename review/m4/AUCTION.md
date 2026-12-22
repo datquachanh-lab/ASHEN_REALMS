@@ -1,5 +1,11 @@
 # Chợ Nexus · Valen
 
+## Đổi thế giới hoặc hồi sinh
+
+Townwalk44 · Khi kết thúc lượt hiện diện, chợ thu hồi trang lô và phiếu chưa xác nhận. Quay lại Nexus, gõ `/ah` để xem danh sách mới. Một trang trả về muộn không thể thay danh sách mới. Khi tạo phiếu đăng bán, danh sách mua cũ đóng lại. Chọn mã lô không còn trên trang hiện hành không xóa phiếu vừa tạo. Nếu đã xác nhận mà chưa biết kết quả, hãy tra `/ah history` trước khi thao tác lại.
+
+[Đối chiếu](economy-visits.json) · [Công cụ Paper](../../tools/m5/EconomyVisitProbe.java) · [Kiểm tra dữ liệu](../../tools/m5/audit_economy_visits.py). Đạt 75/75 tập trung, 1.993/1.993 hồi quy. Trên Paper, gọi trực tiếp PaperSkills.retire cho 12 tổ hợp gồm hai kiểu kết thúc lượt, ba loại phiếu chợ và hai phía của giao dịch kho bang. Thu hồi cả phiếu trao đổi trực tiếp và phiếu kho. Trang mới vẫn chọn được lô. Tất cả 16 bảng giữ nguyên dữ liệu. Phiên mô phỏng, chưa phát sự kiện qua cổng hoặc chết thật, chưa thử nút trên client và không gửi giao dịch vào SQLite trong phép đo này. Sandbox không lấy được khóa Yggdrasil.
+
 ## Tra lô cũ sau khi đi săn
 
 Trong bản phát triển, dùng `/ah history` rồi nhấn **Xem giao dịch cũ hơn** để tra trang trước, kể cả khi 64 biên nhận mới nhất không có lô hàng. Nút dùng `/ah history before <mã biên nhận>`. Máy chủ kiểm tra chủ, đời nhân vật và trạng thái đã giao của biên nhận làm mốc. Mỗi trang hiện tối đa năm lô khác nhau. Lô đã bán hoặc đã rút chỉ hiện theo phiếu kết thúc. Phiếu mở lô cũ không làm lặp doanh thu ở trang tiếp theo. Nếu trạng thái thay đổi trong lúc lật trang, hãy mở lại trang đầu hoặc tra mã lô để xem kết quả mới nhất.

@@ -21,6 +21,7 @@ with zipfile.ZipFile(layout) as z:
 assert len(sys.argv) in (2,3)
 mode=sys.argv[2] if len(sys.argv)==3 else 'hunt'
 profiles={
+    'economyvisit':(44,'EconomyVisitProbe','12 economy visits','02565b9c80174708e689fed70ab1e3683ae78e88266962b4d0c1a0c15799e968'),
     'tradevisit':(43,'TradeVisitProbe','4 trade visits','090ab64f645c8f894fa6865ba80c94f69b23bccd438f20284ba6a182d21f4472'),
     'partyStage':(42,'PartyStageProbe','21 stage pairs','538be694713eea4fe745284e3c97af478d520a5c2934ae40d41ce475afb7d511'),
     'partyLate':(42,'PartyLateProbe','7 mailbox cases','538be694713eea4fe745284e3c97af478d520a5c2934ae40d41ce475afb7d511'),
@@ -79,7 +80,7 @@ subprocess.run(['javac','-encoding','UTF-8','@'+str(work/'probe.args')],check=Tr
 if mode=='ranges':(out/'range-control.txt').write_text('sandbox-only')
 if mode=='turns':(out/'turns.txt').write_text('sandbox-only')
 if mode=='padopen':(out/'expect-open').write_text('sandbox-only')
-if mode in ('history','historyread','tradevisit'):
+if mode in ('history','historyread','tradevisit','economyvisit'):
     fixture=Path('.runtime_sandbox/m4_trade/gate-input/fixture.db')
     assert not list(fixture.parent.glob('*.db-*'))
     assert sha(fixture)==read(Path('review/m4/trade-paper.json'))['hashes'][fixture.as_posix()]
@@ -147,7 +148,7 @@ if mode in ('padclosed','padopen','partyStage','partyLate'):
     if mode in ('padopen','partyStage','partyLate'):
         config.write_bytes(raw.replace(b'eternal-council:',b'eternal-council:\n  endless-tower: true'))
     assert (cfg/'config.yml').read_bytes()==raw
-source=fixture if council or mode in ('progress','keys','keycheck','history','historyread','tradevisit') else seed
+source=fixture if council or mode in ('progress','keys','keycheck','history','historyread','tradevisit','economyvisit') else seed
 source_hash=sha(source)
 shutil.copyfile(source,staged/'ashen_realms.db')
 assert sha(source)==sha(staged/'ashen_realms.db')

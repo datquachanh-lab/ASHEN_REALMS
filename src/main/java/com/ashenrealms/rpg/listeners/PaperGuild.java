@@ -4,6 +4,7 @@ import com.ashenrealms.rpg.character.GuildManager;
 import com.ashenrealms.rpg.character.GuildVault;
 import com.ashenrealms.rpg.character.GuildManager.*;
 import com.ashenrealms.rpg.combat.SessionKey;
+import com.ashenrealms.rpg.skills.SkillPorts.Life;
 import com.ashenrealms.rpg.commands.AshenCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -36,6 +37,12 @@ final class PaperGuild {
     static final class Confirmations {
         private final Map<Member,Preview> previews=new HashMap<>();
         void put(Member actor,Preview preview){previews.put(actor,preview);}
+        boolean publishKick(Member actor,Life requested,Life current,Kick kick,int tick){
+            if(requested==null || requested!=current || !actor.session().equals(current.session())
+                    || Integer.compareUnsigned(tick-kick.tick(),400)>=0)return false;
+            put(actor,kick);
+            return true;
+        }
         void clear(Member actor){previews.remove(actor);}
         void quit(SessionKey key){
             previews.entrySet().removeIf(e->e.getKey().session().equals(key)
@@ -65,11 +72,14 @@ final class PaperGuild {
                 ||combat.plugin.getResourceManager().isCustodyPending(p.getUniqueId()))return null;
         return new Member(life.session(),row.generation());
     }
+    void retireVisit(SessionKey key){
+        confirmations.quit(key);
+    }
     void quit(SessionKey key){
         offers.entrySet().removeIf(e->e.getKey().session().equals(key)||e.getValue().leader().session().equals(key));
         sent.keySet().removeIf(m->m.session().equals(key));
         pending.removeIf(m->m.session().equals(key));
-        confirmations.quit(key);
+        retireVisit(key);
     }
     void command(Player p,String[] args){
         Member m=member(p);
@@ -107,12 +117,15 @@ final class PaperGuild {
             }else if(args.length==3){
                 confirmations.clear(m);
                 pending.add(m);
+                var visit=skills.admittedLife(p);
                 guilds.previewRemoval(m,args[2],tick).whenComplete((review,error)->{
                     if(combat.plugin.isEnabled())Bukkit.getScheduler().runTask(combat.plugin,()->{
                         pending.remove(m);
-                        if(!m.equals(member(p)))return;
+                        if(!m.equals(member(p)) || visit!=skills.admittedLife(p))return;
                         if(error!=null||review==null){p.sendMessage("§eCần đúng một thành viên khác đang offline trong bang.");return;}
-                        confirmations.put(m,new Kick(review,guild,tick));
+                        if(!confirmations.publishKick(m,visit,skills.admittedLife(p),new Kick(review,guild,tick),Bukkit.getCurrentTick())){
+                            p.sendMessage("§ePhiếu đã hết hạn. Hãy kiểm tra lại thành viên.");return;
+                        }
                         p.sendMessage("§6"+guild.name()+" · Loại "+review.name()+" · "+review.target()+" · Kho bang giữ nguyên.");
                         p.sendMessage(Component.text("[Xác nhận trong 20 giây]").color(net.kyori.adventure.text.format.NamedTextColor.GOLD)
                                 .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen guild kick confirm "+review.token())));

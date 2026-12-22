@@ -4,6 +4,7 @@ import com.ashenrealms.rpg.character.AuctionManager;
 import com.ashenrealms.rpg.character.AuctionManager.*;
 import com.ashenrealms.rpg.character.GuildManager.Member;
 import com.ashenrealms.rpg.combat.SessionKey;
+import com.ashenrealms.rpg.skills.SkillPorts.Life;
 import com.ashenrealms.rpg.world.TowerPortal;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -22,6 +23,30 @@ final class PaperAuction {
     private final Map<Member,Ticket> tickets=new HashMap<>();
     enum Intent{POST,BUY,RETURN}
     record Ticket(UUID key,Lot lot,Intent intent,int tick){}
+    boolean publishPage(Member m,Life requested,Life current,List<Lot> lots){
+        if(requested==null || requested!=current || !m.session().equals(current.session()))return false;
+        visible.put(m,List.copyOf(lots));
+        return true;
+    }
+    Ticket select(Member m,String id,int tick){
+        for(var lot:visible.getOrDefault(m,List.of())){
+            if(lot.id().toString().equals(id))return issue(m,lot,lot.mine(m)?Intent.RETURN:Intent.BUY,tick);
+        }
+        return null;
+    }
+    Ticket posting(Member m,Lot lot,int tick){
+        if(!lot.mine(m))throw new IllegalArgumentException("Wrong seller");
+        visible.remove(m);
+        return issue(m,lot,Intent.POST,tick);
+    }
+    private Ticket issue(Member m,Lot lot,Intent intent,int tick){
+        var ticket=new Ticket(UUID.randomUUID(),lot,intent,tick);
+        tickets.put(m,ticket);
+        return ticket;
+    }
+    Ticket confirm(Member member,String key,int now){
+        return takeConfirmation(tickets,member,key,now);
+    }
     // Main thread. An old chat button must never consume a newer offer.
     static Ticket takeConfirmation(Map<Member,Ticket> tickets,Member member,String key,int now){
         var current=tickets.get(member);
@@ -90,10 +115,9 @@ final class PaperAuction {
         p.sendMessage(nav);
         p.sendMessage("§7Bán · Điền số lượng rồi tổng vàng cả lô. Hàng ký gửi và kho bang tính riêng.");
     }
-    private void ask(Player p,Member m,Lot lot,Intent intent){
-        var ticket=new Ticket(UUID.randomUUID(),lot,intent,Bukkit.getCurrentTick());
-        tickets.put(m,ticket);
-        String verb=switch(intent){case POST->"Đăng bán";case RETURN->"Rút về ví";case BUY->"Mua";};
+    private void ask(Player p,Ticket ticket){
+        var lot=ticket.lot();
+        String verb=switch(ticket.intent){case POST->"Đăng bán";case RETURN->"Rút về ví";case BUY->"Mua";};
         p.sendMessage("§e"+verb+" · "+description(lot)+"\n§7Mã lô · "+lot.id());
         p.sendMessage(link("[Xác nhận trong 20 giây]","confirm "+ticket.key));
     }
@@ -142,7 +166,7 @@ final class PaperAuction {
         }
         try{
             if(cmd.equals("confirm")){
-                var ticket=takeConfirmation(tickets,m,args.length==2?args[1]:null,Bukkit.getCurrentTick());
+                var ticket=confirm(m,args.length==2?args[1]:null,Bukkit.getCurrentTick());
                 if(ticket==null){
                     p.sendMessage(tickets.containsKey(m)?"§eMã không khớp. Kiểm tra lô trên phiếu mới nhất."
                             :"§ePhiếu không còn hiệu lực. Xem /ah history trước khi thử lại.");
@@ -165,17 +189,17 @@ final class PaperAuction {
                 }+" §7· "+ticket.lot.id()));
                 return;
             }
-            tickets.remove(m);
             if(cmd.equals("sell")&&args.length==4){
                 var lot=new Lot(UUID.randomUUID(),m.id(),m.generation(),args[1],Integer.parseInt(args[2]),
                         Long.parseLong(args[3]),System.currentTimeMillis());
-                ask(p,m,lot,Intent.POST);return;
+                ask(p,posting(m,lot,Bukkit.getCurrentTick()));return;
             }
             if(cmd.equals("select")&&args.length==2){
-                var lot=visible.getOrDefault(m,List.of()).stream().filter(l->l.id().toString().equals(args[1])).findFirst();
-                if(lot.isEmpty()){p.sendMessage("§eLàm mới danh sách bằng /ah.");return;}
-                ask(p,m,lot.get(),lot.get().mine(m)?Intent.RETURN:Intent.BUY);return;
+                var selection=select(m,args[1],Bukkit.getCurrentTick());
+                if(selection==null){p.sendMessage("§eLàm mới danh sách bằng /ah.");return;}
+                ask(p,selection);return;
             }
+            tickets.remove(m);
             boolean find=cmd.equals("find");
             if(find&&args.length==1){filters(p);return;}
             if((find||cmd.equals("page")||cmd.equals("mine"))&&args.length<=(find?3:2)){
@@ -186,9 +210,10 @@ final class PaperAuction {
                 int page=Integer.parseInt(index);
                 String route=find?"find "+asset:cmd;
                 visible.remove(m);
+                var visit=skills.admittedLife(p);
                 respond(m,p,market.catalogue(m,page,cmd.equals("mine"),asset),result->{
                     var lots=result.lots();
-                    visible.put(m,lots);
+                    if(!publishPage(m,visit,skills.admittedLife(p),lots))return;
                     p.sendMessage("§6✦ Chợ Nexus · "+(find?asset+" · Đơn giá tăng dần":cmd.equals("mine")?"Lô của bạn":"Tất cả")+" · "+page);
                     if(lots.isEmpty())p.sendMessage("§7Trang trống.");
                     for(var lot:lots)p.sendMessage(link((lot.mine(m)?"[Rút] ":"[Mua] ")+description(lot),"select "+lot.id()));

@@ -2,6 +2,7 @@ package com.ashenrealms.rpg.listeners;
 
 import com.ashenrealms.rpg.character.GuildManager.*;
 import com.ashenrealms.rpg.combat.SessionKey;
+import com.ashenrealms.rpg.skills.SkillPorts.Life;
 import com.ashenrealms.rpg.database.GuildPreviewFixture;
 import com.ashenrealms.rpg.listeners.PaperGuild.*;
 import java.nio.file.Path;
@@ -53,6 +54,25 @@ class GuildConfirmationTest {
         assertNull(book.take(leader,guild,Transfer.class,t.id().toString(),8));
     }
 
+    @Test void lateRemovalCannotReplaceVaultPreviewOnReturn(@TempDir Path dir)throws Exception{
+        try(var fixture=new GuildPreviewFixture()){
+            fixture.open(dir);
+            var boss=fixture.leader();
+            var g=fixture.guild();
+            var visit=new Life(boss.session(),1,UUID.randomUUID());
+            var back=new Life(boss.session(),3,visit.world());
+            var review=fixture.service().previewRemoval(boss,"QA1",10).join();
+            var kick=new Kick(review,g,10);
+            var give=new Transfer(UUID.randomUUID(),g,fixture.recipient(),false,"stone_t3",3,12);
+            book.put(boss,give);
+            assertFalse(book.publishKick(boss,visit,back,kick,13));
+            assertSame(give,book.take(boss,g,Transfer.class,give.id().toString(),14));
+            assertTrue(book.publishKick(boss,visit,visit,kick,15));
+            book.quit(boss.session());
+            assertNull(book.take(boss,g,Kick.class,review.token().toString(),16));
+            assertFalse(book.publishKick(boss,visit,visit,kick,410));
+        }
+    }
     @Test void kickAndVaultCannotConsumeEachOther(@TempDir Path dir)throws Exception{
         try(var fixture=new GuildPreviewFixture()){
             fixture.open(dir);

@@ -1,0 +1,91 @@
+{
+  "focused": {
+    "tests": 75,
+    "xml": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "8e6939acc905d2fb835ee7916a582986165170179296c9d2de70bd8964b53ae4"
+  },
+  "regression": {
+    "tests": 1993,
+    "xml": 283,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "844febea42514340f6c9048d75870935faec9a691ee889773a9764a1184920e2"
+  },
+  "scope": "Actual PaperSkills retirement with synthetic visits. No client, event dispatch, chat or settlement.",
+  "cases": [
+    {
+      "worldChange": false,
+      "intent": "BUY",
+      "recipient": false
+    },
+    {
+      "worldChange": false,
+      "intent": "BUY",
+      "recipient": true
+    },
+    {
+      "worldChange": false,
+      "intent": "RETURN",
+      "recipient": false
+    },
+    {
+      "worldChange": false,
+      "intent": "RETURN",
+      "recipient": true
+    },
+    {
+      "worldChange": false,
+      "intent": "POST",
+      "recipient": false
+    },
+    {
+      "worldChange": false,
+      "intent": "POST",
+      "recipient": true
+    },
+    {
+      "worldChange": true,
+      "intent": "BUY",
+      "recipient": false
+    },
+    {
+      "worldChange": true,
+      "intent": "BUY",
+      "recipient": true
+    },
+    {
+      "worldChange": true,
+      "intent": "RETURN",
+      "recipient": false
+    },
+    {
+      "worldChange": true,
+      "intent": "RETURN",
+      "recipient": true
+    },
+    {
+      "worldChange": true,
+      "intent": "POST",
+      "recipient": false
+    },
+    {
+      "worldChange": true,
+      "intent": "POST",
+      "recipient": true
+    }
+  ],
+  "unchangedTables": 16,
+  "files": {
+    ".runtime_sandbox/m4_trade/gate-input/fixture.db": "afee6479fa2bc70c7d783864a3de402806159134a9b9a17a3faa76fd300f7157",
+    ".runtime_sandbox/m4_townwalk44/summit-economyvisit01/ran-AshenRPG/ashen_realms.db": "afee6479fa2bc70c7d783864a3de402806159134a9b9a17a3faa76fd300f7157",
+    ".runtime_sandbox/m4_townwalk44/target/AshenRPG.jar": "02565b9c80174708e689fed70ab1e3683ae78e88266962b4d0c1a0c15799e968",
+    "tools/m5/EconomyVisitProbe.java": "8e45bc9cb1af54ca7ec676d2df9d0340962785bcb6e009a1ee5c1149986970de",
+    ".runtime_sandbox/m4_townwalk44/summit-economyvisit01/fit.log": "03d669b22fd2af1f69284694e2f245eb7d11121c27a4fe45817b67560854c634",
+    ".runtime_sandbox/m4_townwalk44/summit-economyvisit01/ran.jar": "3ddbc9d966ee9e980fd2af05fe03609b74c39e01d510ac9f402913bd578a237c",
+    "tools/m5/summit_hunt.py": "9f9914b1b341eb5596dd9cd1abd51b725c4e07f2d5c4dd1093885db35790fc0a"
+  }
+}

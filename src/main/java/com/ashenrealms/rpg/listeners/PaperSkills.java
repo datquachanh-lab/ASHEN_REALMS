@@ -1464,6 +1464,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private void retire(Life l) { retire(l,false); }
     private void retire(Life l,boolean worldChange) {
         release(()->trade.retire(l.session()));
+        release(()->auction.quit(l.session()));
+        release(()->guild.retireVisit(l.session()));
         release(()->directory.retire(l));
         if (worldChange && recovery != null) recovery.suspend(l, combat.life.clock.monotonicNanos());
         if(combat.hud!=null) combat.hud.onLifeRetired(l);
