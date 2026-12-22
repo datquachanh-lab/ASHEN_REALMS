@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk80 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk81 · Đang phát triển M6 · RELEASE HOLD**
+
+[Tổ đội](review/m4/PARTY.md) · Chuyển đội trưởng bằng `/ashen party promote <tên>`, mời thành viên ra bằng `/ashen party kick <tên>`. Core 81 đạt 2.063/2.063 ca offline. Chưa chạy Paper trên bản này. Gói Summit80 vẫn dùng Core 80.
 
 [Ngoại hình Summit80](review/m5/SUMMIT80.md#ngoại-hình-tùy-chọn) · Đã đối chiếu 161 model quái với Core, 23 mẫu riêng cho mỗi tầng. Hai gói tài nguyên không trùng đường dẫn khi kiểm tra offline.
 

@@ -141,7 +141,26 @@ final class PaperParty {
                 other.sendMessage("§6✦ Tổ đội §f· "+player.getName()+" · "+step.label()+" · /ashen party list");
         });
     }
-    private static final String HELP="§e/ashen party create | invite <tên> | accept <tên> | decline <tên> | rejoin | leave | list | chat <tin> | rally | ready | endless";
+    private static final String HELP="§e/ashen party create | invite <tên> | accept <tên> | decline <tên> | rejoin | leave | promote <tên> | kick <tên> | list | chat <tin> | rally | ready | endless";
+    private void manage(Player p,Seat actor,Roster group,String name,Leadership action){
+        if(group==null || !group.leader().equals(actor)){
+            p.sendMessage("§eChỉ đội trưởng được quản lý thành viên.");return;
+        }
+        Player other=Bukkit.getPlayerExact(name);
+        var target=visible(p,other) && other!=p?seat(other):null;
+        var result=manager.manage(group,actor,target,action,member->{
+            var viewer=resolve(member);
+            return visible(p,viewer) && visible(other,viewer) && skills.partyChangeReady(viewer);
+        });
+        if(result!=Result.OK){
+            p.sendMessage(result==Result.BUSY
+                    ?"§eChờ cả đội sẵn sàng, ngoài giao tranh và không đăng ký Guardian."
+                    :"§eHãy chọn đồng đội khác trong /ashen party list.");return;
+        }
+        String message=other.getName()+(action==Leadership.PROMOTE?" là đội trưởng mới.":" đã được đưa ra khỏi đội.");
+        p.sendMessage("§a"+message+" §7Lời mời đang chờ đã hủy.");
+        broadcast(p,group,message+" Cần báo sẵn sàng lại.");
+    }
     void command(Player p,String[] args){
         var actor=seat(p);
         if(actor==null){p.sendMessage("§eChọn lớp và đợi nhân vật sẵn sàng.");return;}
@@ -163,6 +182,8 @@ final class PaperParty {
                 return;
             }
             p.sendMessage("§6Tổ đội "+group.members().size()+"/5 · Mỗi người phải tự đăng ký tại sân Guardian.");
+            if(actor.equals(group.leader()) && group.members().size()>1)
+                p.sendMessage("§7/ashen party promote <tên> · Chuyển đội trưởng · /ashen party kick <tên> · Mời ra khỏi đội");
             p.sendMessage("§7/ashen party chat <tin> · /ashen party rally để báo điểm tập hợp");
             p.sendMessage("§7/ashen party ready · Kiểm chìa khóa và báo sẵn sàng cùng tầng trong 60 giây.");
             boolean seasonal=skills.endlessActive();
@@ -193,7 +214,12 @@ final class PaperParty {
             p.sendMessage("§eĐợi trận Guardian kết thúc để đổi đội.");return;
         }
         Result result;
+        if(args.length==3 && (action.equals("promote") || action.equals("kick"))){
+            manage(p,actor,group,args[2],action.equals("promote")?Leadership.PROMOTE:Leadership.KICK);
+            return;
+        }
         if(args.length==2 && action.equals("rejoin")){
+            if(group!=null){p.sendMessage("§eBạn đã ở trong đội. Dùng /ashen party list để xem thành viên.");return;}
             int tick=Bukkit.getCurrentTick();
             var previous=manager.returnTarget(actor,tick);
             if(previous==null){

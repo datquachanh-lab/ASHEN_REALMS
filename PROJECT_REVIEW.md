@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk81 · Quản lý tổ đội](review/m4/PARTY.md)**. Đội trưởng có thể trao quyền mà vẫn ở trong đội. Thành viên bị đưa ra cần lời mời mới. Cả hai thao tác kiểm phiên của toàn đội, chặn khi giao tranh hoặc đăng ký Guardian và hủy lời mời cũ. [Bằng chứng offline](review/m4/party-leadership81.json) gồm 92/92 ca tập trung và 2.063/2.063 hồi quy. Chưa kiểm lệnh trên Paper hoặc client với JAR 81.
+
 **[Summit80 · Paper localhost](review/m5/SUMMIT80.md#paper-localhost)**. Khởi động mới và khởi động lại sạch với Core 80, BetterModel 2.2.0 và ValtheraVisuals 0.3. Chín UUID thế giới khớp, hai gói HTTP đúng SHA-256 trong cả hai phiên. SQLite V4 toàn vẹn, không có nhân vật. Chưa kiểm client, gameplay hoặc xác thực trực tuyến. Các ghi chú chưa chạy Paper dưới đây phản ánh thời điểm đóng gói trước phép thử này.
 
 **[Summit80 · Ngoại hình tùy chọn](review/m5/SUMMIT80.md#ngoại-hình-tùy-chọn)**. Đã tách riêng bộ BetterModel 2.2.0 và ValtheraVisuals 0.3 có TowerPack. Kiểm tĩnh 161 mẫu theo tầng, 1.275 mục chọn model và 6.683 tệp thành phần. Hai lần đóng gói cho cùng [SHA-256](review/m5/summit80-visuals.json). Chưa kiểm nạp đồng thời trên Paper hoặc hiển thị trong game với Core 80.

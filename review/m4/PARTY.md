@@ -1,5 +1,15 @@
 # Tổ đội săn quái và Guardian
 
+## Townwalk81 · Quản lý thành viên
+
+Đội trưởng dùng `/ashen party promote <tên>` để trao quyền trong đội hiện tại. Người được chọn lên đầu danh sách, những người còn lại giữ thứ tự tương đối. Đội trưởng cũ vẫn là thành viên. Dùng `/ashen party kick <tên>` để đưa một thành viên khác ra khỏi đội. Người bị đưa ra cần lời mời mới, không có vé trở lại. Để tự rời đội, dùng `/ashen party leave`.
+
+Hai lệnh yêu cầu toàn đội sẵn sàng theo điều kiện di chuyển của Core. Không được đổi khi có người đang giao tranh, đang xác minh trang bị, đã đăng ký Guardian hoặc đang đánh Guardian. Thành viên cần hiện diện và nhìn thấy cả đội trưởng lẫn người được chọn. Nếu không đủ điều kiện, danh sách và lời mời không đổi.
+
+Sau thay đổi, mời lại những người chưa nhận lời và báo sẵn sàng lại. Các quyền hỗ trợ, vé trở lại và kết quả báo sẵn sàng của danh sách cũ không còn dùng được. Lệnh `rejoin` khi đã trong đội chỉ nhắc xem danh sách.
+
+[Các ca kiểm tra quyền và phiên](../../src/test/java/com/ashenrealms/rpg/listeners/PartyLeadershipTest.java) · [Kết quả offline](party-leadership81.json). Các ca này kiểm logic quản lý đội, chưa đo trạng thái chiến đấu và lệnh bằng người chơi trên Paper.
+
 ## Trở lại đội sau khi mất kết nối
 
 Townwalk52 bổ sung `/ashen party rejoin`. Sau khi đăng nhập lại, dùng `/ashen party list` để xem gợi ý. Người chơi có 2.400 tick từ lúc ngắt kết nối (khoảng hai phút ở 20 TPS). Chỉ nhân vật cùng đời trong phiên kế tiếp đủ điều kiện. Không tự vào đội hay giữ chỗ. Nếu thành viên thay đổi, đã chủ động rời đội, hết hạn hoặc máy chủ khởi động lại thì cần lời mời mới. Đội trưởng cũ trở lại với tư cách thành viên. Không khôi phục báo sẵn sàng, quyền vào trận hoặc hiệu ứng từ phiên trước.

@@ -101,6 +101,24 @@ final class PartyManager {
         publish(members);
         return Result.OK;
     }
+    enum Leadership { PROMOTE, KICK }
+    Result manage(Roster expected,Seat actor,Seat target,Leadership action,
+                  java.util.function.Predicate<Seat> available){
+        if(expected==null || roster(actor)!=expected || !actor.equals(expected.leader()))
+            return Result.NOT_LEADER;
+        if(action==null || target==null || target.equals(actor) || roster(target)!=expected)
+            return Result.INVALID;
+        for(var member:expected.members())if(!available.test(member))return Result.BUSY;
+        // Revalidate after consulting session and combat state, before any mutation.
+        if(roster(actor)!=expected || roster(target)!=expected)return Result.EXPIRED;
+        var next=new ArrayList<>(expected.members());
+        next.remove(target);
+        if(action==Leadership.PROMOTE)next.addFirst(target);
+        else groups.remove(target.id());
+        offers.values().removeIf(i->i.leader.equals(actor));
+        publish(next);
+        return Result.OK;
+    }
     Result leave(Seat s){
         var group=roster(s);
         if(group==null)return Result.INVALID;

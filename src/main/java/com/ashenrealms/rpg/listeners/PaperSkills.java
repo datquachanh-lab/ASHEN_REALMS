@@ -665,6 +665,11 @@ public final class PaperSkills implements Listener,AutoCloseable {
         return PassageHint.combat(combat.life.peekStatus(life.session(),combat.life.clock.monotonicNanos()));
     }
 
+    boolean partyChangeReady(Player p){
+        Life life=admittedLife(p);
+        return life!=null && hasDawnwatch() && !valthera.signedForGuardian(p.getUniqueId())
+                && guardianParty(life)==null && travelReady(p,life,p.getWorld().getName());
+    }
     boolean hasDawnwatch(){return open && valthera!=null;}
     Location sanctuary(World origin,boolean trained){return valthera.sanctuary.resolve(origin,trained);}
 

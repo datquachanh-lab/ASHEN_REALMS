@@ -99,6 +99,10 @@ final class PaperValthera implements Listener, AutoCloseable {
         return inTrial(p) || arena.inside(pos) || grove!=null && grove.inside(pos)
                 || forge!=null && forge.inside(pos) || a!=null && a.inside(pos);
     }
+    boolean signedForGuardian(UUID id){
+        return arena.signed(id) || grove!=null && grove.signed(id) || forge!=null && forge.signed(id)
+                || frontierArenas.values().stream().anyMatch(a->a.signed(id));
+    }
     GuardianArena party(Life owner){
         Player p=Bukkit.getPlayer(owner.id());
         if(p==null || !skills.isAdmitted(owner))return null;
