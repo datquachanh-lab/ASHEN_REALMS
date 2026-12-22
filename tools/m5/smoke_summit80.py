@@ -33,7 +33,7 @@ def local(server):
         sock.bind((HOST, 25755))
 
 
-def prepare(folder):
+def prepare(folder, *, archives=None):
     local(SRC)
     check('version "21.' in subprocess.check_output(['java', '-version'], stderr=subprocess.STDOUT,
                                                     text=True), 'Java 21')
@@ -48,8 +48,10 @@ def prepare(folder):
         shutil.copyfile(SRC / name, server / name)
     for name in ('config', 'libraries', 'versions', 'cache'):
         shutil.copytree(SRC / name, server / name)
-    for archive, key in [(DATA, 'data'), (OUT, 'visual_zip')]:
-        check(digest(archive.read_bytes()) == PROOF[key], key)
+    if archives is None:
+        archives = [(DATA, PROOF['data']), (OUT, PROOF['visual_zip'])]
+    for archive, pin in archives:
+        check(digest(archive.read_bytes()) == pin, archive.name)
         with ZipFile(archive) as z:
             for item in z.namelist():
                 target = (server / item).resolve()
@@ -151,7 +153,7 @@ def check_log(text):
     check('(schema v4)' in text and 'joined the game' not in text, 'schema or login')
 
 
-def report(folder):
+def report(folder, *, core_hash=CORE):
     server = folder / 'server'
     local(server)
     check(digest(DATA.read_bytes()) == PROOF['data'] and digest(OUT.read_bytes()) == PROOF['visual_zip'],
@@ -168,7 +170,8 @@ def report(folder):
     with sqlite3.connect(db.as_uri()+'?mode=ro&immutable=1', uri=True) as con:
         versions = [row[0] for row in con.execute('SELECT version FROM schema_migrations ORDER BY version')]
         check(versions == [1, 2, 3, 4], versions)
-    result = dict(paper_sha256=PIN, core=CORE, uid_files_matching=9, migrations=versions,
+    check(digest((server / 'plugins/AshenRPG.jar').read_bytes()) == core_hash, 'Core after shutdown')
+    result = dict(paper_sha256=PIN, core=core_hash, uid_files_matching=9, migrations=versions,
                   client='NOT_RUN', gameplay='NOT_RUN', online_auth='NOT_RUN')
     for phase in ('fresh', 'restart'):
         log = (folder / (phase+'.log')).read_bytes()

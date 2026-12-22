@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit82 · Hội đồng](review/m5/SUMMIT82.md)**. Gói riêng dùng Core 82 và toàn bộ ngoại hình Summit80. Chỉ cấu hình sandbox mới bật thêm hồi thụ động và ba nhánh kết cục còn thiếu. [Hai lượt Paper](review/m5/summit82-paper.json) kiểm đủ 17 bục. Không có hiệu ứng kết cục khi chưa có phiếu. Ghi nhận sau mốc offline dưới đây. Chưa kiểm phiếu, lệnh bang hội trong game hoặc client trên bản này.
+
 **[Townwalk82 · Xác nhận giải tán bang](review/m4/GUILD.md)**. Lệnh rời bang của bang chủ kiểm điều kiện và yêu cầu xác nhận trong 400 tick. Mã bang mới ngăn dùng lại phiếu với bang trùng tên. Giữ nguyên quyền sở hữu kho và SQLite V4. [28/28 tập trung, 2.070/2.070 hồi quy](review/m4/guild-closure82.json). Paper và client chưa chạy trên bản này.
 
 **[Townwalk81 · Paper với đội mô phỏng](review/m4/party-leadership81-paper.json)**. Sau kiểm offline, đã nạp JAR 81 trong bản sao Summit80. Kiểm tra từng hàng chờ Guardian qua dịch vụ trên máy chủ. Cả 70 tổ hợp bị chặn và hai thao tác được phép sau khi dọn hàng chờ. Đã kiểm gợi ý lệnh và từ chối phiên chưa đủ điều kiện. Lệnh của người chơi đã vào game và kiểm tra khi giao chiến còn NOT_RUN.
