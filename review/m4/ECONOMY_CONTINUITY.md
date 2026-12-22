@@ -1,5 +1,17 @@
 # M6 · Đối chiếu tài sản sau khởi động lại
 
+## QA71 · Cùng dùng 150 vàng để mua trên chợ và trao đổi
+
+[Kết quả mở rộng 15/15](economy-queue71-gold.json) gồm chín ca bên dưới và sáu thứ tự mới. B có 150 vàng. A đề nghị đổi 10 đá T3 lấy 150 vàng (T). B mua lô 3 đá T3 giá 150 vàng của C (B). C yêu cầu rút lô (C).
+
+| Thứ tự | Kết quả khi mở lại SQLite |
+|---|---|
+| BTC, BCT | C nhận 150 vàng, B nhận 3 đá, A giữ 10 đá. Chợ ghi bán và mua. |
+| TBC | B hết vàng trước khi mua. C rút lô thành công. A nhận 150 vàng, B nhận 10 đá. |
+| TCB, CTB, CBT | C rút lô trước khi mua. B nhận 10 đá từ A, A nhận 150 vàng. |
+
+Đã kiểm số dư vàng trong bộ nhớ và lịch sử chợ trước khi đóng. Sau khi mở lại, cả sáu DB đều còn tổng 150 vàng và 13 đá, không còn lô mở. Các yêu cầu được xếp hàng theo thứ tự xác định trên dịch vụ thật của JAR QA71. Chưa thử qua client.
+
 ## QA71 · Ba yêu cầu dùng cùng 10 đá T3
 
 [Kết quả 9/9](economy-queue71.json) trên SQLite V4 tạm. Chạy `python -B tools/m6/check_queue.py` từ worktree có JAR và bộ kiểm thử QA71. Công cụ giữ hàng đợi DB đến khi các yêu cầu đã xếp hàng, kiểm tra phản hồi rồi mở lại từng DB chỉ đọc sau khi JVM thoát.

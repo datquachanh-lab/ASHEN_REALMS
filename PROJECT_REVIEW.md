@@ -1,6 +1,6 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
-**[M6 · Ví dùng chung QA71](review/m4/ECONOMY_CONTINUITY.md)**. 9/9 ca offline đạt. Khi trao đổi, gửi kho bang và đăng bán cùng yêu cầu toàn bộ 10 đá, chỉ yêu cầu đầu thành công trong cả sáu thứ tự. Đã kiểm tra cả rời bang và đổi phiên khi yêu cầu đang chờ.
+**[M6 · Ví dùng chung QA71](review/m4/ECONOMY_CONTINUITY.md)**. 15/15 ca offline đạt. Cả sáu thứ tự mua, rút lô và trao đổi đều chỉ trừ 150 vàng một lần. Đã kiểm tra thêm tranh chấp 10 đá giữa ba dịch vụ, rời bang và đổi phiên khi yêu cầu đang chờ. Owner hoãn kiểm client để ưu tiên hoàn thiện dự án.
 
 **[M6 · Bảng người chơi QA71](review/m4/DISPLAY.md)**. 945/945 tổ hợp khớp chữ giữa Core và mẫu TAB trong kiểm tra offline. Thu hồi phiên cũ không xóa phiên mới. PlaceholderAPI và TAB thật chưa chạy vì thiếu JAR trong cache.
 
