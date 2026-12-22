@@ -11,11 +11,13 @@ src=Path(__file__).resolve().parent
 args=argparse.ArgumentParser()
 args.add_argument("--papi",type=Path)
 args.add_argument("--base",default="m4_display2")
-args.add_argument("--qa71",action="store_true",help="Check the pinned QA71 Core and use its cached Maven dependencies")
+qa=args.add_mutually_exclusive_group()
+qa.add_argument("--qa71",action="store_true",help="Check the pinned QA71 Core and use its cached Maven dependencies")
+qa.add_argument("--qa85",action="store_true",help="Check the pinned QA85 Core and use its cached Maven dependencies")
 opt=args.parse_args()
-if opt.qa71:
-    if opt.base!="m4_display2":raise SystemExit("Use --qa71 without --base")
-    opt.base="m4_townwalk71"
+if opt.qa71 or opt.qa85:
+    if opt.base!="m4_display2":raise SystemExit("Use QA presets without --base")
+    opt.base="m4_townwalk85b" if opt.qa85 else "m4_townwalk71"
 if not re.fullmatch("m4_[a-z0-9_]+",opt.base):raise SystemExit("Invalid sandbox")
 base=root/".runtime_sandbox"/opt.base
 if base.resolve().parent!=(root/".runtime_sandbox").resolve():raise SystemExit("Invalid sandbox base")
@@ -29,16 +31,25 @@ code=(root/"src/main/java/com/ashenrealms/rpg/listeners/TowerDisplay.java").read
 valid=set(re.findall('"([a-z_]+)"',code.split("FIELDS=Set.of(",1)[1].split(");",1)[0]))
 if fields!=valid-{"floor"}:raise SystemExit("Mismatched placeholder set")
 print("Configuration only:",sorted(fields))
-if not opt.qa71 and opt.papi is None:
+if not (opt.qa71 or opt.qa85) and opt.papi is None:
     print("NOT_RUN: no local PlaceholderAPI jar requested")
     raise SystemExit(0)
 libs=sorted((base/"play/server/libraries").rglob("*.jar"))
-if opt.qa71:
+if opt.qa71 or opt.qa85:
     from xml.etree import ElementTree as ET
-    if sha256(core.read_bytes()).hexdigest()!="74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136":
+    pin="74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136"
+    if opt.qa85:
+        pin="73cf45b0ddf9875199cdfb50fbdb8f846abca63eb820abcd1432e22b243267f9"
+        info=json.loads((root/"review/m4/gear85.json").read_bytes())
+        if info["jar"]!=pin or sha256((base/"regression.log").read_bytes()).hexdigest()!=info["regression"]["logSha256"]:
+            raise SystemExit("QA85 evidence mismatch")
+    if sha256(core.read_bytes()).hexdigest()!=pin:
         raise SystemExit("Unexpected Core")
     report,=(base/"target/surefire-reports").glob("TEST-*.ValtheraDisplayTest.xml")
-    cp=ET.parse(report).find(".//property[@name='java.class.path']").get("value")
+    suite=ET.parse(report).getroot()
+    if int(suite.get("tests"))<1 or any(int(suite.get(k)) for k in ("errors","failures","skipped")):
+        raise SystemExit("Display test incomplete")
+    cp=suite.find(".//property[@name='java.class.path']").get("value")
     paths=[Path(p).resolve(strict=True) for p in cp.split(os.pathsep) if p]
     if paths[:2]!=[(base/"target"/name).resolve() for name in ("test-classes","classes")]:
         raise SystemExit("Unexpected report origin")

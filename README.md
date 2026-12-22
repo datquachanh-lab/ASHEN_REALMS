@@ -2,6 +2,8 @@
 
 **Townwalk85 · Đang phát triển M6 · RELEASE HOLD**
 
+[Gói thử Summit85](review/m5/SUMMIT85.md) · Dùng lại chín thế giới Summit82. Bản cập nhật riêng chỉ chứa Core 85 và thông tin đối chiếu. [Kết quả Paper không có người chơi](review/m5/summit85-paper.json).
+
 [Bảng trang bị](review/m4/DISPLAY.md) · Gõ `/ashen profile gear` hoặc nhấp phải chân dung trên hồ sơ có pack. Xem bảy vị trí, độ bền, Rune và mốc bộ. Đã kiểm [2.086 ca offline](review/m4/gear85.json) và [98 thẻ trên Paper](review/m4/gear85-paper.json) với dữ liệu thử, chưa mở client.
 
 [Client QA83 · Antigravity](review/m4/QA83_CLIENT_PROGRESS.md) · Đã kiểm hai người cùng săn, tổ đội, kho bang, trao đổi và chợ trong phạm vi báo cáo. [Core 84](review/m4/QA84_RECOVERY.md) xử lý đăng nhập tay không sau khi rơi kiếm có biên nhận và giảm phát lại gói skin. [2.082/2.082 ca offline](review/m4/recovery84.json). Chưa kiểm bản sửa bằng client.

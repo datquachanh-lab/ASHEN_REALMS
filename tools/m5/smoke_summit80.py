@@ -154,12 +154,13 @@ def check_log(text):
     check('(schema v4)' in text and 'joined the game' not in text, 'schema or login')
 
 
-def report(folder, *, core_hash=CORE):
+def report(folder, *, core_hash=CORE, bundle=None):
     server = folder / 'server'
     local(server)
-    check(digest(DATA.read_bytes()) == PROOF['data'] and digest(OUT.read_bytes()) == PROOF['visual_zip'],
-          'changed bundle')
-    with ZipFile(DATA) as data:
+    archives = [bundle] if bundle else [(DATA, PROOF['data']), (OUT, PROOF['visual_zip'])]
+    for archive, pin in archives:
+        check(digest(archive.read_bytes()) == pin, 'changed bundle')
+    with ZipFile(archives[0][0]) as data:
         identities = {k.split('/')[0]: str(UUID(bytes=data.read(k))) for k in data.namelist()
                       if k.endswith('/uid.dat')}
         check(len(set(identities.values())) == len(identities) == 9, 'world count')
