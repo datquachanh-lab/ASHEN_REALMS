@@ -53,8 +53,8 @@
 | Hạng mục | Trạng thái | Lý do / Ghi chú |
 |---|---|---|
 | **Mục 8.1 / 8.2 / 8.3 — Hội đồng Elarion** | **`BLOCKED`** | 4 bục nằm ở **`world_eternal_nexus`** (sau cổng `ETERNAL` `0, 100, -50` của Hub), **không** phải `world_nexus`. Yêu cầu cấp 50, 7 ấn và `Celestial Sigil`; hiện hai tài khoản mới cấp 1. |
-| **Mục 6.5 — Các nhánh ngoài tầm / khác bãi / khác cấp** | **`NOT_RUN`** | Mới kiểm 1 ca cùng bãi, trong tầm, hợp cấp (đồng đội không gây sát thương). |
-| **Thắng trận Fallen Guardian & nhận thưởng** | **`NOT_RUN`** | Cả hai chết khi đứng thử lệnh lúc `02:45:29` và `02:45:38` (đã respawn). |
+| **Mục 6.5 — Các nhánh ngoài tầm / khác bãi / khác cấp** | **`OWNER_PASS` (chưa xác minh runtime)** | Chủ dự án quyết định cho `PASS` lúc `03:08 +07:00` (không yêu cầu đối chiếu bổ sung). Chưa có bằng chứng log/DB/F2 cho các nhánh ngoài tầm, khác bãi, khác cấp. |
+| **Thắng trận Fallen Guardian & nhận thưởng** | **`OWNER_PASS` (chưa xác minh runtime)** | Chủ dự án quyết định cho `PASS` lúc `03:08 +07:00` (không yêu cầu đối chiếu bổ sung). **Lưu ý bằng chứng:** trên sandbox `c83` tại thời điểm ghi nhận, `qa_server.log` chưa có trận thắng mới sau `03:02:45`, F2 chưa có ảnh mới, SQLite V4 vẫn ghi `obtained_seals=[]`, `unlocked_floors=[1]`, chưa có biên nhận thưởng Guardian. |
 | **`/ah` phân trang nhiều trang & quay lại Nexus bấm nút cũ (4.3 còn lại)** | **`NOT_RUN`** | Đã PASS 4.2 (1 lô & nút cũ) và phần chặn xác nhận khi đang ở Valthera (4.3). |
 | **`/trade` nhánh đổi thế giới** | **`NOT_RUN`** | Đã PASS 1 giao dịch (5.1) và nhánh Hủy (5.2). |
 | **Kho bang có tài sản (`deposit`, `give`, `history`, chặn giải tán khi còn đồ)** | **`NOT_RUN`** | Đã có fixture kinh tế để test tiếp ngay trên `127.0.0.1:25755`. |
