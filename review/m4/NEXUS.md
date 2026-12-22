@@ -1,5 +1,17 @@
 # Nexus · Điểm hướng dẫn và dịch vụ
 
+## QA71 · Từ hồ sơ trống đến nhiệm vụ đầu
+
+[Kết quả](onboarding71.json) · [Luồng Java](../../tools/m4/OnboardingProbe.java) · [Đối chiếu SQLite](../../tools/m4/check_onboarding.py)
+
+Chạy `python -B tools/m4/check_onboarding.py` trên máy có bản dựng QA71 và bộ kiểm thử tương ứng. Công cụ dùng SQLite V4 tạm. Đã kiểm đủ 7 tộc × 2 giới tính × 4 lớp qua dịch vụ trên JAR.
+
+1. Tạo nhân vật bằng chọn tộc, chọn giới tính. Chưa hoàn thành hướng dẫn thì chưa chọn được lớp và chưa đủ quyền vào thành. Gọi API hoàn tất hướng dẫn với quà Lò Rèn tắt như QA71. Yêu cầu hoàn tất lần hai bị từ chối.
+2. Đóng và mở lại DB. Khi chưa chọn lớp, quyền vào Dawnwatch vẫn bị từ chối. Chọn lớp thành công thì được vào thành và không được học lại. Gặp chỉ huy nhận 150 vàng, số dư bộ nhớ khớp.
+3. Mở lại DB lần hai. Hồ sơ đúng đời 1 và đúng tổ hợp đã chọn. Gặp lại chỉ huy không phát thưởng mới. Danh mục xác nhận tầng 1, chưa cho qua tầng 2. Sau khi JVM thoát, đọc lại 56 biên nhận riêng của nhiệm vụ `q_world_01_01`, kiểm hash, chủ, đời, số dư và trạng thái đã giao.
+
+Hai lần mở lại chỉ áp dụng cho DB và dịch vụ. Sự kiện hoàn tất bài tập, thao tác giao diện, dịch chuyển và quá trình khởi động lại Paper chưa được thử ở lượt này.
+
 ## Từ Eternal Nexus về quảng trường
 
 Ở Eternal Nexus, dùng `/ashen tower` ngoài giao tranh để tìm cổng về. Theo ánh sáng đến X 0, Y 100, Z 21. Đi tiếp về phía nam đến nền vàng ở Z 24. Gõ lại lệnh để tắt. Lệnh không cấp quyền qua cổng. Hệ thống dùng cùng kiểm tra phiên, đời nhân vật và điều kiện di chuyển với chỉ dẫn ở Nexus. Đổi thế giới sẽ dừng chỉ dẫn cũ.

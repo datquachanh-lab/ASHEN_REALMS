@@ -1,0 +1,34 @@
+{
+  "scope": "QA71 services on disposable SQLite V4. Training starts at completion API. No Paper or client.",
+  "jar": "74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136",
+  "sources": {
+    "tools/m4/OnboardingProbe.java": "9e8fb235c281b5deba31f43756e858ead9dc988235dd147de8b97e0b04da1bce",
+    "tools/m4/check_onboarding.py": "55d12dcf4b60ff2eb8f6a09796c89310873b2f8fb1b35308008d0c1f160c9556"
+  },
+  "restarts": 2,
+  "profiles": 56,
+  "races": [
+    "BEASTFOLK",
+    "DRAKARI",
+    "DWARF",
+    "HIGH_ELF",
+    "HUMAN",
+    "SERAPHIM",
+    "UMBRAKIN"
+  ],
+  "genders": [
+    "FEMALE",
+    "MALE"
+  ],
+  "classes": [
+    "ARCANIST",
+    "RANGER",
+    "VANGUARD",
+    "WARDEN"
+  ],
+  "firstQuestReceipts": 56,
+  "goldPerProfile": 150,
+  "openFloors": [
+    1
+  ]
+}
