@@ -1,5 +1,19 @@
 # M6 · Đối chiếu tài sản sau khởi động lại
 
+## QA71 · Ba yêu cầu dùng cùng 10 đá T3
+
+[Kết quả 9/9](economy-queue71.json) trên SQLite V4 tạm. Chạy `python -B tools/m6/check_queue.py` từ worktree có JAR và bộ kiểm thử QA71. Công cụ giữ hàng đợi DB đến khi các yêu cầu đã xếp hàng, kiểm tra phản hồi rồi mở lại từng DB chỉ đọc sau khi JVM thoát.
+
+| Thứ tự | Kết quả thực đo |
+|---|---|
+| TGA, TAG | A trao đổi với B, nhận 150 vàng. B nhận 10 đá. Hai biên nhận. |
+| GAT, GTA | Kho bang nhận 10 đá. Một biên nhận. |
+| ATG, AGT | Chợ giữ một lô 10 đá giá 150 vàng. Một biên nhận. |
+| GL, LG | Gửi trước khi rời bang thì đá vẫn ở kho. Rời trước thì yêu cầu gửi bị từ chối, A giữ đá. |
+| XTGA | Đổi phiên A trước khi hàng đợi chạy. Cả ba yêu cầu cũ bị từ chối, không có biên nhận. |
+
+Trong sáu hoán vị đầu, hai yêu cầu sau đều báo `INSUFFICIENT`. Mỗi ca bảo toàn tổng 150 vàng và 10 đá kể cả lô chợ. Đã đối chiếu chủ sở hữu, generation, hash và trạng thái biên nhận. Phạm vi chỉ gồm thứ tự xử lý xác định trên một hàng đợi. Chưa đo tải Paper hay giao dịch đồng thời từ client.
+
 ## Lô Skydive khi người bán ngoại tuyến
 
 Townwalk51 dừng sạch lúc 18:13:19. Đã chạy lại lệnh Townwalk47c bên dưới với tham số bổ sung `--townwalk51-sha256 429d93720aa119df71cc7becffbfc0e9a21ecd682f6d7a3827e23295d2c26b29`. Chuỗi bản sao 46 → 47c → 51 khớp số dư, đời nhân vật, ba biên nhận và không còn lô mở.

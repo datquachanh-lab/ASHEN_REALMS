@@ -1,0 +1,107 @@
+{
+  "scope": "Offline QA71 synthetic SQLite queue. No client or Paper.",
+  "jar": "74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136",
+  "sources": {
+    "tools/m6/EconomyQueueProbe.java": "705a656efeb207f34380d9ce6cdafc1afc09ae8fef9c6b20fba338ad1eab3971",
+    "tools/m6/check_queue.py": "93046b9c3ca6f576bb66085069599d279ab4d291aaa738f4bed807c4429a36a8"
+  },
+  "cases": {
+    "TGA": {
+      "results": [
+        "APPLIED",
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "receipts": 2,
+      "listed": 0,
+      "goldA": 150,
+      "goldB": 0
+    },
+    "TAG": {
+      "results": [
+        "APPLIED",
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "receipts": 2,
+      "listed": 0,
+      "goldA": 150,
+      "goldB": 0
+    },
+    "ATG": {
+      "results": [
+        "LISTED",
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "receipts": 1,
+      "listed": 1,
+      "goldA": 0,
+      "goldB": 150
+    },
+    "AGT": {
+      "results": [
+        "LISTED",
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "receipts": 1,
+      "listed": 1,
+      "goldA": 0,
+      "goldB": 150
+    },
+    "GAT": {
+      "results": [
+        "APPLIED",
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "receipts": 1,
+      "listed": 0,
+      "goldA": 0,
+      "goldB": 150
+    },
+    "GTA": {
+      "results": [
+        "APPLIED",
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "receipts": 1,
+      "listed": 0,
+      "goldA": 0,
+      "goldB": 150
+    },
+    "LG": {
+      "results": [
+        "true",
+        "DENIED"
+      ],
+      "receipts": 0,
+      "listed": 0,
+      "goldA": 0,
+      "goldB": 150
+    },
+    "GL": {
+      "results": [
+        "APPLIED",
+        "true"
+      ],
+      "receipts": 1,
+      "listed": 0,
+      "goldA": 0,
+      "goldB": 150
+    },
+    "XTGA": {
+      "results": [
+        "DENIED",
+        "DENIED",
+        "DENIED"
+      ],
+      "receipts": 0,
+      "listed": 0,
+      "goldA": 0,
+      "goldB": 150
+    }
+  }
+}
