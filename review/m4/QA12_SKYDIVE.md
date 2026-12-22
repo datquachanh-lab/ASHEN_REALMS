@@ -72,7 +72,7 @@ Townwalk51 đạt 17/17 kiểm thử tập trung và 2.009/2.009 hồi quy, khô
 
 | Ca | Thao tác của Skydive | Bằng chứng để chấm PASS |
 |---|---|---|
-| S01 | Scale04A vào trước, mở F3, chụp F2 trước khi đi. | Vẫn ở floor_01_valthera (95.5, 66, 175.5) sau lần khởi động Paper mới. |
+| S01 | Scale04A vào trước, mở F3, chụp F2 trước khi đi. | Vẫn ở floor_01_valthera gần (96.409, 66, 175.553), vị trí lưu khi Paper dừng lúc 17:41:42. Mốc (95.5, 66, 175.5) thuộc lần đăng nhập lúc 17:19:21. |
 | S02 | A đi về Nam theo +Z, giữ X gần 95,5. Chụp tại Z≈209 rồi bước vào cổng (95,66,212). | Về Nexus gần (0.5,100,44.5), đứng an toàn. Chụp F3 và bệ. Nếu không chứng minh có tuyết, ghi riêng biến thể tuyết NOT_RUN. |
 | S03 | Scale04B đăng nhập, chụp F3 trước khi đi. | B từ bản lưu mái Y=141 xuất hiện ở quảng trường (0.5,100,12.5). Nếu còn trên mái, dừng B. |
 | S04 | Khi cùng Nexus, cả hai gõ `/ashen party list`. Nếu đều chưa có đội, A gõ `/ashen party create`, `/ashen party invite Scale04B`, B gõ `/ashen party accept Scale04A`. | Danh sách hai phía 2/5, A trưởng nhóm. Sau hai giây, ảnh HUD A đọc đủ Scale04B và ảnh HUD B đọc đủ Scale04A kèm % HP. Nếu đã có đội đúng thì bỏ qua bước tạo. |

@@ -1,5 +1,6 @@
-"""Read only the two sealed snapshots of the Townwalk46 client run."""
+"""Reconcile sealed Townwalk46 snapshots and optionally the closed QA12 copy."""
 from pathlib import Path
+import argparse
 import json
 from economy_reconcile import audit, identities, money, require, snapshot
 
@@ -7,7 +8,17 @@ ROOT = Path('.runtime_sandbox/m4_townwalk46')
 LOT = '84535081-3c14-4c5c-8a04-bfa93505cd86'
 
 
-def check():
+def verify_restart(seed, final, restarted):
+    result = audit(seed, restarted, previous=final, expected_players=2)
+    require(result['receipts'] == 3 and result['openLots'] == 0, 'unexpected activity')
+    require({r['uuid']: r['username'] for r in final['players']} ==
+            {r['uuid']: r['username'] for r in restarted['players']}, 'changed player')
+    require(dict(money(final, identities(final, 2))) ==
+            dict(money(restarted, identities(restarted, 2))), 'changed wallet')
+    return result
+
+
+def check(restart_hash=None):
     seed = snapshot(ROOT / 'fresh/fixture.db',
                     '94c9ef492510dcd09377299f2bb2357737bea862f0b74a08a71f8f36de538bc1')
     final = snapshot(ROOT / 'server/plugins/AshenRPG/ashen_realms.db',
@@ -34,8 +45,20 @@ def check():
         if message == 'Scale04A left the game': events.append('quit')
         if message.startswith('Scale04B issued server command: /ah confirm '): events.append('confirm')
     require(events == ['join','quit','confirm','join','quit'], 'seller availability')
+    if restart_hash:
+        run = ROOT.parent / 'm4_townwalk47c'
+        launch = (run / 'launch.log').read_text(encoding='utf8').splitlines()
+        require(launch and launch[-1] == '0' and launch[0] ==
+                'ashen_realms.db 0b3f7d0ae0b84a5410357eadf6144d03cf7a84f053c5b5ce45aafd4981ea4223',
+                'missing copy provenance or clean exit')
+        require('All I/O tasks to complete' in (run / 'paper.log').read_text(encoding='utf8'),
+                'missing shutdown')
+        restarted = snapshot(run / 'server/plugins/AshenRPG/ashen_realms.db', restart_hash)
+        result['afterRestart'] = verify_restart(seed, final, restarted)
     return dict(result, lot=LOT, sellerOfflineAtConfirmation=True)
 
 
 if __name__ == '__main__':
-    print(json.dumps(check(), indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--qa12-sha256', help='Expected SHA-256 of the closed Townwalk47c DB')
+    print(json.dumps(check(parser.parse_args().qa12_sha256), indent=2))
