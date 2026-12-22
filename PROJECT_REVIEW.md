@@ -1,5 +1,11 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**Townwalk55 · [Hiệu ứng chiến đấu và hướng dẫn Skydive](review/m4/SKYDIVE55.md)** · [Xem trước ngoại tuyến](review/m4/spells55.html). Đã tích hợp 24 hiệu ứng cho 4 class, hiệu ứng ra đòn cho quái thường, tinh anh, mini boss và Guardian với màu theo 7 tầng. Giữ nguyên công thức sát thương và thời điểm ra đòn. Gợi ý Tab cho `/trade` và `/ah` không điền số lượng hay xác nhận.
+
+Kiểm thử offline đạt **7/7** tập trung và **2.023/2.023** hồi quy, 290 XML hồi quy, không bỏ qua. Đối chiếu 708 tệp đầu vào với bản đóng gói sau chuẩn hóa xuống dòng. JAR SHA-256 `cc8a310da81a36e6ec5a240a653a8308dda7b9dbdb0362fa07dfbb919b1db6e6`. Townwalk54 là bước trung gian. Đã sửa vị trí viền Tường thép ở khung đầu sau khi kiểm thử phát hiện viền chạm đất. Chưa kiểm bản 55 trên Paper hoặc client. Chưa nghiệm thu độ mượt, tầm nhìn khi giao tranh đông người hoặc tải thực tế.
+
+Việc còn lại trước khi đánh giá phát hành gồm kiểm hình ảnh V01–V04, điểm xuất hiện khi hai người vào gần nhau, hành trình liên tầng và phần thưởng tổ đội. Kết quả xã hội trên Townwalk52 chỉ áp dụng cho mẫu hai client đã chạy. Chưa có xác nhận client sau restart 52R.
+
 [Townwalk52 · Kết quả và ca còn chờ](review/m4/SKYDIVE52.md) đạt cả ba ca trên hai client. Townwalk53 ưu tiên ô trống đã kiểm tra cạnh điểm xuất hiện Nexus cho người chơi mới hoặc bị kẹt trên mái. Giữ nguyên vị trí đăng xuất hợp lệ. Đạt 47/47 tập trung và 2.018/2.018 hồi quy, chưa kiểm client. JAR SHA-256 `cfefe41d78a948060bef89ad0d5b3ea5961ed612fb750bd1a66994dc6ad3b4dc`.
 
 Townwalk52 · [Trở lại đội sau mất kết nối](review/m4/PARTY.md) bằng `/ashen party rejoin`. Đạt 42/42 tập trung và 2.016/2.016 hồi quy, chưa thử client. JAR SHA-256 `b9b3ff793b3c77e12dfa63cce224ec22c0b92a6207654df22285decb7e50dff8`. [Đối soát chợ](review/m4/ECONOMY_CONTINUITY.md) sau khi bản 51 dừng sạch đã đạt.

@@ -78,6 +78,19 @@ final class PaperTrade {
             });
         });
     }
+    List<String> suggest(Player p,String[] args){
+        var actor=seat(p);
+        if(actor==null || pending.contains(actor))return List.of();
+        var nearby=new ArrayList<String>();
+        if(args.length==1 && offers.get(actor)==null){
+            for(var other:p.getWorld().getPlayers()){
+                if(!other.getName().regionMatches(true,0,args[0],0,args[0].length()) || !near(p,other))continue;
+                var target=seat(other);
+                if(target!=null && !pending.contains(target) && offers.get(target)==null)nearby.add(other.getName());
+            }
+        }
+        return MarketSuggestions.trade(args,nearby);
+    }
     void command(Player p,String[] args){
         if(args.length>=1 && args[0].equalsIgnoreCase("history")){
             var viewer=seat(p);

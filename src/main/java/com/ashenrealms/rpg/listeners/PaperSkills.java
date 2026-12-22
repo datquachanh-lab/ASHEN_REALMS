@@ -61,7 +61,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final Set<UUID> admitted=new HashSet<>(),syncing=new HashSet<>(),publishingMob=new HashSet<>();
     private final Map<Contact,Receipt> receipts=new HashMap<>();
     private final Map<UUID,List<HitReport.ImpactId>> earlyBasic=new HashMap<>();
-    private final CastCue cues=new CastCue();
+    private final CastCue cues;
+    final EnemyCues enemyCues;
     private final Map<UUID,Cast> recent=new HashMap<>();
     private final Map<UUID,CombatClock.Deadline> tutorialCd=new HashMap<>();
     private final StatChangeListener observer;
@@ -70,6 +71,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private BukkitTask timer;
     private boolean open;
     private PaperSkills(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
+        cues=new CastCue(combat.plugin);
+        enemyCues=new EnemyCues(combat.plugin);
         this.combat=combat;this.catalog=catalog;this.stats=stats;this.classes=classes;layout=new SkillHotbar(catalog);
         party=new PaperParty(combat,this);
         guild=new PaperGuild(combat,this);
@@ -423,6 +426,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(!open)return;
         bridge.advance();scene.prune();int tick=Bukkit.getCurrentTick();
         cues.tick(tick,this::online);
+        enemyCues.tick(tick);
         party.tick(tick);
         if(tick%20==0)trade.expire(tick);
         directory.tick(tick);
@@ -1500,7 +1504,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         trails.clear();
         nexusWalks.clear();
         if(valthera!=null) release(valthera);
-        cues.clear();open=false;combat.skills=null;scene.summons.clear();
+        enemyCues.clear();cues.clear();open=false;combat.skills=null;scene.summons.clear();
         release(bridge::close);
         if(timer!=null)release(timer::cancel);
         if(extension!=null)release(extension);

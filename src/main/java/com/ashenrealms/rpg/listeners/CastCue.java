@@ -8,6 +8,8 @@ import static com.ashenrealms.rpg.skills.SkillPorts.*;
 
 /** Caster-only telegraphs and confirmed contact glints. No independent scheduler. */
 final class CastCue {
+    private final SpellDisplays displays;
+    CastCue(org.bukkit.plugin.Plugin plugin) { displays=new SpellDisplays(plugin); }
     private static boolean warned;
     record Point(double side, double up, double forward) {}
 
@@ -78,27 +80,33 @@ final class CastCue {
         if (SkillArt.of(id)==null) return;
         try {
             var at=p.getLocation();
-            Pulse pulse=new Pulse(cast.life(),id,tick,id.startsWith("basic_")?2:8,
+            Pulse pulse=new Pulse(cast.life(),id,tick,id.startsWith("basic_")?4:10,
                     at.getX(),at.getY(),at.getZ(),Math.toRadians(at.getYaw()));
             active.put(p.getUniqueId(),pulse);
+            displays.end(p.getUniqueId());
             draw(p,pulse,0);
+            try { displays.begin(p,at,id,pulse.yaw); }
+            catch(RuntimeException e) { displays.end(p.getUniqueId()); warn(e); }
         } catch (RuntimeException e) { warn(e); }
     }
 
     void tick(int now, java.util.function.Function<Life,Player> online) {
         active.values().removeIf(pulse -> {
             int age=now-pulse.start;
-            if (age>pulse.length || age<0) return true;
-            if (age==0 || age%2!=0) return false;
+            if (age==0) return false;
+            var key=pulse.life.id();
+            if (age>pulse.length || age<0) { displays.end(key); return true; }
             try {
                 Player p=online.apply(pulse.life);
-                if (p==null) return true;
-                draw(p,pulse,age);
-            } catch (RuntimeException e) { warn(e); return true; }
+                if (p==null) { displays.end(key); return true; }
+                if (age%2==0) draw(p,pulse,age);
+                else displays.advance(key,pulse.id,pulse.yaw,age,pulse.length);
+            } catch (RuntimeException e) { displays.end(key); warn(e); return age>=pulse.length; }
+            if(age==pulse.length) displays.end(key);
             return age==pulse.length;
         });
     }
-    void clear() { active.clear(); }
+    void clear() { displays.clear(); active.clear(); }
 
     private void draw(Player p, Pulse b, int age) {
         double sin=Math.sin(b.yaw),cos=Math.cos(b.yaw);

@@ -168,6 +168,11 @@ public final class PaperCombat implements AutoCloseable {
                 && plugin.getConfig().getBoolean("progression.nexus-dawnwatch-gate", false);
     }
 
+    public List<String> suggestMarket(Player player,String[] args,boolean auction){
+        if(!org.bukkit.Bukkit.isPrimaryThread() || !dawnwatchEnabled()
+                || !player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE))return List.of();
+        return auction?MarketSuggestions.auction(args):skills.trade.suggest(player,args);
+    }
     public void auction(Player player,String[] args){
         if(dawnwatchEnabled())skills.auction.command(player,args);
         else player.sendMessage("§eChợ chưa mở.");

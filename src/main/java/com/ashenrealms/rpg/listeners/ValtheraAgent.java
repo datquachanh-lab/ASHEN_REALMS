@@ -332,6 +332,7 @@ final class ValtheraAgent {
             return;
         }
         Area area=move.area();
+        skills.enemyCues.release(body,origin,aim,move,hit,spec.tier(),false);
         if (area.shape()==Shape.AURA) {
             world.rally(body,area.range(),true,false);
             return;

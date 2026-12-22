@@ -167,6 +167,8 @@ final class GuardianFight implements GuardianArena.Fight {
                 continue;
             }
             it.remove();
+            for(var r:seal.centers) if(r.seal.explodes(ticks))
+                skills.enemyCues.pillar(host,r.center,SolarSeal.RADIUS);
             for(var r:seal.centers)host.getWorld().spawnParticle(Particle.FLAME,r.center.clone().add(0,1,0),28,.6,1,.6,.05);
             Set<UUID> touched=new HashSet<>();
             for(var m:players){
@@ -185,6 +187,8 @@ final class GuardianFight implements GuardianArena.Fight {
         if(slam && (leap==null || !leap.landed()))return;
         if(slam)ring(host.getLocation(),EclipseLeap.RADIUS,true);
         if(!PILLARS.equals(move.clip())){
+            if(slam) skills.enemyCues.pillar(host,host.getLocation(),EclipseLeap.RADIUS);
+            else skills.enemyCues.release(host,origin,aim,move,hit,Valthera.Tier.WORLD_GUARDIAN,false);
             double amount=base*boss.multiplier(move);
             for(var m:players) {
                 var p=Bukkit.getPlayer(m.owner());

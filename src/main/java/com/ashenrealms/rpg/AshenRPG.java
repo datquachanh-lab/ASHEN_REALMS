@@ -421,7 +421,9 @@ public final class AshenRPG extends JavaPlugin {
                 if(sender instanceof org.bukkit.entity.Player player && combat!=null)combat.auction(player,args);
                 return true;
             });
-            auction.setTabCompleter((sender,command,label,args)->java.util.List.of());
+            auction.setTabCompleter((sender,command,label,args)->
+                    sender instanceof org.bukkit.entity.Player player && combat!=null
+                            ?combat.suggestMarket(player,args,true):java.util.List.of());
         }
         PluginCommand trade=getCommand("trade");
         if(trade!=null){
@@ -429,7 +431,9 @@ public final class AshenRPG extends JavaPlugin {
                 if(sender instanceof org.bukkit.entity.Player player && combat!=null)combat.trade(player,args);
                 return true;
             });
-            trade.setTabCompleter((sender,command,label,args)->java.util.List.of());
+            trade.setTabCompleter((sender,command,label,args)->
+                    sender instanceof org.bukkit.entity.Player player && combat!=null
+                            ?combat.suggestMarket(player,args,false):java.util.List.of());
         }
     }
 }

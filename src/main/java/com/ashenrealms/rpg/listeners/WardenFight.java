@@ -70,6 +70,7 @@ final class WardenFight implements GuardianArena.Fight {
         }
     }
     private void impact(List<Member> members,Move m,int hit){
+        for(var site:sites) skills.enemyCues.release(host,site,aim,m,hit,Valthera.Tier.WORLD_GUARDIAN,ForestWarden.pillars(m));
         if(ForestWarden.awakening(m) && trial.scale().adds() && !called){
             called=true;
             arena.summon(host.getWorld());
