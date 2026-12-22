@@ -342,6 +342,30 @@ public final class BlacksmithGui {
                 + (available < needed ? " • thiếu " + (needed - available) : " • đủ");
     }
 
+    /** Only a paid miss on this exact item may offer the read-only recovery links. */
+    static Optional<Component> upgradeMissHint(UUID request, UUID owner, long generation, ItemInstance before,
+            TransactionCoordinator.TxOutcome outcome, EnhancementConfig config, ItemRegistry items, boolean nexus) {
+        if (outcome == null || outcome.status() != TransactionCoordinator.TxStatus.COMMITTED_DELIVERED
+                || !request.equals(outcome.txId()) || before == null || generation <= 0
+                || !before.ownerUuid().equals(owner) || before.generation() != generation
+                || before.revision() == Integer.MAX_VALUE || !before.withNextRevision().equals(outcome.updatedItem()))
+            return Optional.empty();
+        var rule = config.findUpgradeRule(before.tier()).orElse(null);
+        if (rule == null || rule.fromTier() != before.tier() || rule.successRate() >= 1) return Optional.empty();
+        return items.findStone(rule.stoneTier())
+                .filter(stone -> ForgeSources.huntStone(items, stone.id()).orElse(null) == rule.stoneTier())
+                .map(stone -> {
+                    Component line = Component.text("Không cần rèn lại. Mỗi lượt cần " + rule.goldCost()
+                            + " vàng và " + rule.stoneCost() + " đá " + rule.stoneTier() + ".", NamedTextColor.GRAY);
+                    line = line.append(Component.text(" [Tìm bãi]", NamedTextColor.AQUA)
+                            .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen hunt " + stone.id()))
+                            .hoverEvent(Component.text(ForgeSources.stoneSource(rule.stoneTier()))));
+                    if (nexus) line = line.append(Component.text(" [So giá]", NamedTextColor.GOLD)
+                            .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ah find " + stone.id())));
+                    return line;
+                });
+    }
+
     static Component ingredientCost(String label,String id,long available,long needed,boolean nexus,boolean enabled){
         Component line=Component.text(costLine(label,available,needed));
         if(!enabled||available>=needed||id==null||!id.matches("mat_floor_(0[1-9]|1[0-4])"))return line;
@@ -652,6 +676,13 @@ public final class BlacksmithGui {
             String text = "Thợ Rèn: " + result.message();
             if (plugin.getCombat() != null) plugin.getCombat().readingProfile(player);
             player.sendMessage(result.success() ? MessageUtils.success(text) : MessageUtils.warn(text));
+            if (err == null && "TIER_UPGRADE".equals(actionType) && plugin.getCombat() != null
+                    && plugin.getCombat().dawnwatchEnabled() && player.hasPermission(
+                    com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)) {
+                upgradeMissHint(request, player.getUniqueId(), state.generation, before, outcome,
+                        enhancementConfig, itemRegistry, com.ashenrealms.rpg.world.TowerPortal.HUB.equals(player.getWorld().getName()))
+                        .ifPresent(player::sendMessage);
+            }
             if (result.success() && "CRAFT_T1".equals(actionType) && player.hasPermission(
                     com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)) {
                 var recipe = recipeRegistry.getRecipes().get(targetId);

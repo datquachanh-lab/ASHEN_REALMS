@@ -1,5 +1,13 @@
 # Nexus · Điểm hướng dẫn và dịch vụ
 
+## Townwalk80 · Khi đã mất phí nhưng chưa lên bậc
+
+Đóng Lò Rèn rồi mở chat. Dòng dưới kết quả nhắc giữ lại trang bị, ghi chi phí một lượt theo cấu hình và có nút **Tìm bãi** cho đúng đá T1–T6. Tại Nexus còn có **So giá**. Nút gọi `/ashen hunt stone_tN` và `/ah find stone_tN` với N là bậc đá. Không tự mua, nâng lại, mở Lò Rèn hay điều chỉnh số dư.
+
+Chỉ hiện khi Dawnwatch hoạt động, có quyền hồ sơ, đúng phiên và đời nhân vật, giao dịch nâng đã hoàn tất, đúng mã và vật phẩm chỉ tăng một revision. Không đưa gợi ý khi thành công, bị từ chối, đang chờ, phát lại hoặc thiếu bằng chứng. Giá từng lượt không cho biết số dư hiện tại.
+
+[Bằng chứng offline](smith-hint80.json) · [Mã kiểm tra](../../src/test/java/com/ashenrealms/rpg/gui/SmithRecoveryHintTest.java). Lần biên dịch thử đầu thiếu khai báo IOException trong lớp test mới, đã sửa. 150/150 tập trung và 2.057/2.057 hồi quy, 0 bỏ qua. Trong 718 đầu vào có 505 tệp khác kiểu xuống dòng CRLF so với Git. Chưa kiểm hiển thị và nhấp bằng client, chưa chạy Paper với JAR này. Không thay tỷ lệ nâng, phí hay cơ chế giao đồ.
+
 ## QA71 · Tự kiếm vật liệu cho vũ khí đầu tiên
 
 [Dữ liệu từng hồ sơ](dawnforge71.json) · [Dịch vụ](../../tools/m4/DawnForgeProbe.java) · [Đối soát](../../tools/m4/check_dawnforge.py)

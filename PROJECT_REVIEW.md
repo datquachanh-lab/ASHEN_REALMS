@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk80 · Lò Rèn sau khi nâng hụt](review/m4/NEXUS.md)**. Thêm chi phí và nút tra nguồn đá, xem giá tại Nexus. 150/150 tập trung, 2.057/2.057 hồi quy offline. Chưa chạy Paper hoặc client với JAR này. Sandbox QA71 giữ nguyên.
+
 **[M4 · Kiếm lại hai đá T1](review/m4/HUNTING_ATLAS.md)**. Trong 360.000 lượt mô phỏng solo, gợi ý bãi theo cấp giảm trung vị số lượt hạ so với ở lại Rừng thông ở cả bốn cấp đã thử. Chưa đo thời gian chơi. Giữ nguyên cân bằng.
 
 **[M4 · Vũ khí đầu tiên](review/m4/NEXUS.md)**. 56/56 hồ sơ hoàn thành nhiệm vụ rèn T2 trên dịch vụ QA71 với giao đồ mô phỏng. Sau 10 lần nâng hụt, 9 hồ sơ phải săn tiếp. Cá biệt cần thêm 121 lượt hạ quái thường. Cần xem lại nhịp kiếm đá đầu game.
