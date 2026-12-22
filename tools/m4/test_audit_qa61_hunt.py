@@ -70,6 +70,26 @@ class Audit(TestCase):
                 closed_session(session,["ashen_realms.db "+seed,session+" "+wrong,"0"],log)
         closed_session("QA64",["ashen_realms.db "+seed,"QA64 "+build,"0"],log)
 
+    def test_team_build_rejects_other_jars(self):
+        from audit_qa61_hunt import baseline, K_SEED, TEAM_BUILD
+        old,seed,_=baseline("QA64")
+        self.assertEqual(baseline("QA71"),(old,K_SEED,TEAM_BUILD))
+        log="Stopping server\nAll dimensions are saved\nAll I/O tasks to complete"
+        for session in ("QA61","QA63","QA64"):
+            with self.assertRaises(ValueError):
+                closed_session("QA71",["ashen_realms.db "+seed,"QA71 "+baseline(session)[2],"0"],log)
+        closed_session("QA71",["ashen_realms.db "+seed,"QA71 "+TEAM_BUILD,"0"],log)
+
+    def test_saved_strafe_routes(self):
+        from qa71_preflight import check_layout,ROOT,SESSIONS
+        routes=check_layout(ROOT/SESSIONS['QA61K']/'server','61K')
+        a,b=(routes[k]['points'] for k in 'AB')
+        self.assertEqual((len(a),len(b)),(3,2))
+        self.assertAlmostEqual(a[-1][0],35.5,places=3)
+        self.assertGreater(b[-1][0],b[0][0])
+        self.assertAlmostEqual(b[-1][0],39.983,places=3)
+        self.assertEqual(a[-1][1],b[-1][1])
+
     def test_session_gate(self):
         log="Stopping server\nAll dimensions are saved\nAll I/O tasks to complete"
         lines=["ashen_realms.db "+SEED,"QA61K "+BUILD,"0"]

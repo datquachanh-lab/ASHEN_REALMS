@@ -19,22 +19,24 @@ MOBS = {"valthera_"+m for m in ("ash_boar","ashen_wolf","hollow_archer","moss_cr
 
 
 SESSIONS={"QA61":"m4_townwalk61","QA61R":"m4_townwalk61r","QA61K":"m4_townwalk61k",
-          "QA63":"m4_townwalk63","QA64":"m4_townwalk64"}
+          "QA63":"m4_townwalk63","QA64":"m4_townwalk64","QA71":"m4_townwalk71"}
 K_SEED="2284833e01409126fe8ced3341a7b89f7c283025589b45ed37fb6fa4b729825f"
 WALLET_BUILD="180018f968601399803b7e5094e37afe1bb1ff137807365fdc3c171b889db0e5"
 CREDIT_BUILD="c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8"
+TEAM_BUILD="74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136"
 
 
 def baseline(session):
     require(session in SESSIONS,"unknown session")
-    if session in ("QA63","QA64"):
-        return ROOT/SESSIONS["QA61K"]/DB,K_SEED,WALLET_BUILD if session=="QA63" else CREDIT_BUILD
+    builds={"QA63":WALLET_BUILD,"QA64":CREDIT_BUILD,"QA71":TEAM_BUILD}
+    if session in builds:
+        return ROOT/SESSIONS["QA61K"]/DB,K_SEED,builds[session]
     return ROOT/"m4_townwalk57"/DB,SEED,BUILD
 
 
-def inputs(session="QA61"):
+def inputs(session="QA61",*,source_only=False):
     folder=ROOT/SESSIONS[session]
-    jar=folder/"server/plugins/AshenRPG.jar"
+    jar=folder/("target/AshenRPG.jar" if source_only else "server/plugins/AshenRPG.jar")
     db,seed,build=baseline(session)
     require(digest(jar)==build==digest(folder/"target/AshenRPG.jar"),"wrong hunt build")
     with ZipFile(jar) as z:
@@ -158,6 +160,9 @@ def main():
         _,seed,_=baseline(args.session)
         require(not (folder/"paper.log").exists() and not (folder/"launch.log").exists(),"session already used")
         require(snapshot(folder/DB,seed)==before,"not a fresh copy")
+        if args.session=="QA71":
+            from qa71_preflight import check_layout
+            check_layout(folder/"server","71")
         print("PREPARED only. No runtime result.",limits)
         return
     lines=(folder/"launch.log").read_text().splitlines()

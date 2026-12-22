@@ -1,8 +1,23 @@
 # Townwalk61 · Hai Vanguard ở Rừng thông
 
-**Lượt kế tiếp dùng QA64.** Giữ kịch bản 63 dưới đây với bản sao riêng từ QA61K, thay JAR và MOTD bằng QA64, dùng `--session QA64` cho công cụ đối soát. Hai phiên có khóa SHA-256 riêng. Chưa mở sandbox.
+## QA71 · Lượt kế tiếp khi có người trực cả hai client
 
-## Townwalk63 · Kịch bản tiếp theo · Chưa chạy
+**Chưa mở sandbox.** Chỉ kết nối khi đã có thông báo chạy, thời hạn, địa chỉ localhost và MOTD kết thúc bằng `Townwalk71 | QA71`. Chưa có kết quả chiến đấu. Công cụ [tiền kiểm](../../tools/m4/qa71_preflight.py) đã đọc [bản nguồn](qa71-source.json) từ QA61K đã tắt và xác minh JAR QA71. Hai nhân vật ở Valthera, Y=66, HP Core 345,95. STA ban đầu A 68 và B 120.
+
+1. Chụp F3, ví và lịch sử theo kịch bản dưới. Lập đội, kiểm tra 2/5. Nếu vị trí hoặc hướng khác bảng, dừng và xác định lại. Khi không giữ được D, tạm gán **Strafe Right** sang một phím trống không xung đột trong Options → Controls → Key Binds. Ghi lại phím cũ. Nếu cần thì gán **Attack/Destroy** của người đánh sang J khi J trống. Không thay Raw Input.
+2. Không xoay chuột khi đi. Đi từng nhịp ngắn, không chạy nước rút, kiểm F3 sau nhịp đầu. Nếu X hoặc Z đổi sai chiều hay có gián đoạn điều khiển, dừng. Bố trí người theo dõi B, không để ai AFK ở bãi.
+
+| Người | X/Z ban đầu | Yaw | Cách đi |
+|---|---|---:|---|
+| A | 46,13 / 34,16 | 90° | W đến X 35,5 rồi đi ngang phải đến Z −25,5. X gần như cố định khi đi ngang. |
+| B | 31,18 / −13,71 | 126,75° | Chỉ đi ngang phải. X tăng và Z giảm. Dừng tại X khoảng 39,98 và Z −25,5. |
+
+3. Hai điểm cách nhau khoảng 4,48 khối. Kiểm tra `/ashen hunt party` hai phía. Chỉ thử một quái thường cấp 1–3 khi người thật có thể ngắm, quan sát và rút lui an toàn. Không có mục tiêu phù hợp thì ghi NOT_RUN. Không ép sinh quái, dịch chuyển hoặc bù thưởng.
+4. Sau một lần hạ, thu bằng chứng theo bước 3 của kịch bản dưới. Mong đợi 13 XP cho người kết liễu, 12 XP cho đồng đội. Chỉ người kết liễu nhận 10–15 vàng và vật liệu theo lượt rơi, có thể không rơi. Khôi phục đúng các phím đã đổi kể cả khi dừng sớm. Ngắt kết nối cả hai.
+
+Đã rà nền và khoảng trống ở 83 ô của tuyến A, 35 ô của tuyến B, có tính bề rộng người. Chưa đo va chạm động, hướng nhìn khi ngắm và khả năng gửi phím thực tế. Trước khi mở Paper trên bản sao dùng `python -B tools/m4/audit_qa61_hunt.py --session QA71 --preflight`. Sau khi lưu và dừng sạch dùng lại lệnh đó bỏ `--preflight`. Đây là ca chia XP quái thường. Kiểm Guardian tổ đội cần trận riêng.
+
+## Townwalk63 · Kịch bản tham chiếu · Chưa chạy
 
 Dùng JAR 63 và bản sao riêng từ QA61K đã tắt sạch. Không kết nối khi chưa xác nhận đúng MOTD và thời hạn. Giữ nguyên các bản cũ.
 
