@@ -1,0 +1,29 @@
+{
+  "base": "3848546a1ffb334006acd01ec1f6dfcd5d07c30e",
+  "inputs": 721,
+  "jar": "28ae28c0aed5aeab85788ee150a7855df1b07ec77a90c4d0514ca6b473068534",
+  "source": {
+    "src/main/java/com/ashenrealms/rpg/character/GuildManager.java": "873d25cb325b892c8d2cfef231e7486e39d56dfd493a775f2c9d424a098ac630",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperGuild.java": "eb5ec736074cb52430e5bfcc173b8b6250b26bb4479cd03efb2ee2e6b748562b",
+    "src/test/java/com/ashenrealms/rpg/database/GuildClosureTest.java": "c8c0b15fb059a94a2b6afa7f1e551981d4238fcbe70f52a081daa2e7cd88478c",
+    "src/test/java/com/ashenrealms/rpg/listeners/GuildClosureTokenTest.java": "f5635de8f70129c115de4ec37ef5323db53d9c367304a6f011e006de96feb2a9"
+  },
+  "paper": "NOT_RUN",
+  "client": "NOT_RUN",
+  "focused": {
+    "tests": 28,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "xml": 6,
+    "logSha256": "b848cd0e7f55c4f874c567beb9d107d9bf43c328a92fef2b512518a9dd6ee13e"
+  },
+  "regression": {
+    "tests": 2070,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "xml": 299,
+    "logSha256": "0db61454b578aa3f3b8d4782c515ab0f41789396fabd251a10325f68c2dc13c3"
+  }
+}

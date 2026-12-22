@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk82 · Xác nhận giải tán bang](review/m4/GUILD.md)**. Lệnh rời bang của bang chủ kiểm điều kiện và yêu cầu xác nhận trong 400 tick. Mã bang mới ngăn dùng lại phiếu với bang trùng tên. Giữ nguyên quyền sở hữu kho và SQLite V4. [28/28 tập trung, 2.070/2.070 hồi quy](review/m4/guild-closure82.json). Paper và client chưa chạy trên bản này.
+
 **[Townwalk81 · Paper với đội mô phỏng](review/m4/party-leadership81-paper.json)**. Sau kiểm offline, đã nạp JAR 81 trong bản sao Summit80. Kiểm tra từng hàng chờ Guardian qua dịch vụ trên máy chủ. Cả 70 tổ hợp bị chặn và hai thao tác được phép sau khi dọn hàng chờ. Đã kiểm gợi ý lệnh và từ chối phiên chưa đủ điều kiện. Lệnh của người chơi đã vào game và kiểm tra khi giao chiến còn NOT_RUN.
 
 **[Townwalk81 · Quản lý tổ đội](review/m4/PARTY.md)**. Đội trưởng có thể trao quyền mà vẫn ở trong đội. Thành viên bị đưa ra cần lời mời mới. Cả hai thao tác kiểm phiên của toàn đội, chặn khi giao tranh hoặc đăng ký Guardian và hủy lời mời cũ. [Bằng chứng offline](review/m4/party-leadership81.json) gồm 92/92 ca tập trung và 2.063/2.063 hồi quy. Chưa kiểm lệnh trên Paper hoặc client với JAR 81.

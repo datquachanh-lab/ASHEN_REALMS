@@ -24,12 +24,13 @@ final class PaperGuild {
     }
     private final Map<Member,Integer> sent=new HashMap<>();
     private final Set<Member> pending=new HashSet<>();
-    sealed interface Preview permits Transfer,Kick {
+    sealed interface Preview permits Transfer,Kick,Dissolve {
         UUID id();
         Guild guild();
         int tick();
     }
     record Transfer(UUID id,Guild guild,Member target,boolean deposit,String material,int count,int tick) implements Preview {}
+    record Dissolve(UUID id,Guild guild,int tick) implements Preview {}
     record Kick(Removal review,Guild guild,int tick) implements Preview {
         public UUID id(){return review.token();}
     }
@@ -38,9 +39,13 @@ final class PaperGuild {
         private final Map<Member,Preview> previews=new HashMap<>();
         void put(Member actor,Preview preview){previews.put(actor,preview);}
         boolean publishKick(Member actor,Life requested,Life current,Kick kick,int tick){
+            return publish(actor,requested,current,kick,tick);
+        }
+        boolean publish(Member actor,Life requested,Life current,Preview preview,int tick){
             if(requested==null || requested!=current || !actor.session().equals(current.session())
-                    || Integer.compareUnsigned(tick-kick.tick(),400)>=0)return false;
-            put(actor,kick);
+                    || !preview.guild().leads(actor)
+                    || Integer.compareUnsigned(tick-preview.tick(),400)>=0)return false;
+            put(actor,preview);
             return true;
         }
         void clear(Member actor){previews.remove(actor);}
@@ -107,6 +112,14 @@ final class PaperGuild {
                     "§6"+guild.name()+" · "+names.size()+"/30 §f"+String.join(", ",names)));return;
         }
         if(skills.guardianParty(skills.admittedLife(p))!=null){p.sendMessage("§eĐợi trận Guardian kết thúc.");return;}
+        if(action.equals("leave")){
+            if(guild==null){p.sendMessage("§eBạn chưa có bang đã xác minh.");return;}
+            if(guild.leads(m)){disband(p,m,guild,args,tick);return;}
+            if(args.length!=2){p.sendMessage(HELP);return;}
+            confirmations.clear(m);
+            reply(p,m,guilds.leave(m,guild).thenApply(ok->ok?"§aĐã rời bang.":"§eChưa thể rời bang. Hãy kiểm tra lại danh sách."));
+            return;
+        }
         if(action.equals("kick")&&guild!=null&&guild.leads(m)){
             if(args.length==4&&args[2].equalsIgnoreCase("confirm")){
                 var kick=confirmations.take(m,guild,Kick.class,args[3],tick);
@@ -161,10 +174,42 @@ final class PaperGuild {
         if(action.equals("create")&&args.length==3){
             if(GuildManager.clean(args[2])==null){p.sendMessage("§eTên bang gồm 3–20 chữ hoặc số.");return;}
             op=guilds.create(m,args[2]);ok="Đã lập bang.";
-        }else if(action.equals("leave")&&args.length==2){
-            op=guilds.leave(m);ok="Đã rời bang.";
         }else{p.sendMessage(HELP);return;}
-        reply(p,m,op.thenApply(result->result?"§a"+ok:"§eKiểm tra tên hoặc lời mời. Chỉ giải tán khi hết thành viên khác và kho trống."));
+        reply(p,m,op.thenApply(result->result?"§a"+ok:"§eKhông thể lập bang. Hãy kiểm tra tên và tư cách thành viên."));
+    }
+    private void disband(Player p,Member actor,Guild guild,String[] args,int tick){
+        if(args.length==4 && args[2].equalsIgnoreCase("confirm")){
+            var preview=confirmations.take(actor,guild,Dissolve.class,args[3],tick);
+            if(preview==null){p.sendMessage("§ePhiếu giải tán đã hết hạn hoặc không khớp.");return;}
+            respond(p,actor,guilds.leave(actor,preview.guild()),ok->{
+                if(!ok){p.sendMessage("§eBang hoặc kho đã thay đổi. Kiểm tra lại trước khi giải tán.");return;}
+                offers.values().removeIf(i->i.leader().equals(actor));
+                p.sendMessage("§aĐã giải tán bang "+guild.name()+".");
+            });
+            return;
+        }
+        if(args.length!=2){p.sendMessage(HELP);return;}
+        confirmations.clear(actor);
+        var visit=skills.admittedLife(p);
+        respond(p,actor,guilds.inspectClosure(actor,guild),status->{
+            if(status!=Closure.READY){
+                p.sendMessage(switch(status){
+                    case MEMBERS -> "§eBang còn thành viên. Xem /ashen guild list trước khi giải tán.";
+                    case STOCK -> "§eKho bang còn tài sản. Xem /ashen guild vault và phân phát hết trước khi giải tán.";
+                    default -> "§eChưa xác minh được quyền bang chủ.";
+                });
+                return;
+            }
+            var current=skills.admittedLife(p);
+            int now=Bukkit.getCurrentTick();
+            var ticket=new Dissolve(UUID.randomUUID(),guild,now);
+            if(!guild.key().equals(combat.data(p).getGuildId()) || skills.guardianParty(current)!=null
+                    || !confirmations.publish(actor,visit,current,ticket,now))return;
+            p.sendMessage("§cGiải tán bang "+guild.name()+"? §fChỉ còn bạn và kho trống. Thao tác này không thể hoàn tác.");
+            p.sendMessage(Component.text("[Xác nhận giải tán trong 20 giây]")
+                    .color(net.kyori.adventure.text.format.NamedTextColor.RED)
+                    .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen guild leave confirm "+ticket.id())));
+        });
     }
     private static final String STORAGE="§6/ashen guild vault §fdeposit <mã> <số> | give <người> <mã> <số> | history [mã phiếu]";
     private void vault(Player p,Member actor,Guild guild,String[] args,int tick){

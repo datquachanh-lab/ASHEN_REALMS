@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk81 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk82 · Đang phát triển M6 · RELEASE HOLD**
+
+[Bang hội](review/m4/GUILD.md) · Bang chủ cần xác nhận riêng khi giải tán. Kiểm lại thành viên và tồn kho trong giao dịch. Core 82 đạt [2.070/2.070 ca offline](review/m4/guild-closure82.json), chưa chạy Paper hoặc client.
 
 [Tổ đội](review/m4/PARTY.md) · Chuyển đội trưởng bằng `/ashen party promote <tên>`, mời thành viên ra bằng `/ashen party kick <tên>`. Core 81 đạt 2.063/2.063 ca offline. [Paper với đội mô phỏng](review/m4/party-leadership81-paper.json) chặn cả 70 tổ hợp có người xếp hàng Guardian. Chưa kiểm bằng người chơi thật. Gói Summit80 vẫn dùng Core 80.
 

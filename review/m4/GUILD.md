@@ -1,5 +1,13 @@
 # Bang hội Thất Giới · bản phát triển
 
+## Townwalk82 · Rời bang và xác nhận giải tán
+
+Thành viên dùng `/ashen guild leave` để rời bang. Với bang chủ, lệnh này chỉ kiểm tra điều kiện giải tán. Nếu còn người khác, xem `/ashen guild list`. Nếu kho còn tài sản, xem `/ashen guild vault` rồi phân phát trước. Bang chủ có thể nhận lại nguyên liệu từ kho bằng lệnh phân phát cho chính mình.
+
+Khi chỉ còn bang chủ và kho trống, chat hiện tên bang cùng nút xác nhận trong 400 tick (khoảng 20 giây ở 20 TPS). Bỏ qua nút để hủy. Nút cũ không xác nhận thay cho phiếu kho. Khi nhận xác nhận, Core kiểm lại phiên, đời nhân vật, mã bang, danh sách và tồn kho trước khi xóa liên kết thành viên trong cùng giao dịch. Nếu nghi ngờ kết quả, kiểm tra danh sách trước khi thử lại.
+
+Xác nhận nằm ở lớp lệnh Paper. API nội bộ vẫn có phương thức rời bang dùng cho dịch vụ tin cậy. Không đổi cách định danh bang hay chuyển quyền sở hữu kho. [Kiểm thử SQLite](../../src/test/java/com/ashenrealms/rpg/database/GuildClosureTest.java) và [kiểm thử phiếu](../../src/test/java/com/ashenrealms/rpg/listeners/GuildClosureTokenTest.java) chạy offline. Chưa kiểm nút chat trên Paper hoặc client.
+
 ## Phiếu kho và quản lý thành viên
 
 Townwalk44 · Đổi thế giới, chết hoặc thoát sẽ đóng phiếu chưa xác nhận của người thao tác. Nếu người nhận rời lượt hiện diện, phiếu phân phát cho họ cũng đóng. Khi trở lại, tạo phiếu mới. Việc đóng phiếu không hủy giao dịch đã gửi. Nếu chưa rõ kết quả, dùng `/ashen guild vault history` để tra cứu.
@@ -40,7 +48,7 @@ Dùng sau hướng dẫn, khi đã chọn lớp và nhân vật đã sẵn sàng
 | `/ashen guild list` | Danh sách cả người vắng mặt. Dấu ★ chỉ bang chủ. |
 | `/ashen guild chat <tin>` | Gửi tối đa 160 ký tự mỗi 20 tick cho thành viên sẵn sàng có thể thấy người gửi. |
 | `/ashen guild kick An` | Bang chủ xem trước tên và UUID thành viên đang offline. Nhấn xác nhận trong 400 tick để loại người đó. |
-| `/ashen guild leave` | Thành viên rời bang. Bang chủ chỉ được rời khi còn một mình và kho trống, khi đó bang giải tán. |
+| `/ashen guild leave` | Thành viên rời bang. Bang chủ xem điều kiện và xác nhận riêng nếu muốn giải tán. |
 
 Giới hạn thử 30 người. Chưa có chuyển quyền hay xử lý bang chủ vắng lâu. Không dùng chung ID bang để chia thưởng Guardian.
 

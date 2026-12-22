@@ -138,12 +138,26 @@ public final class GuildManager {
             }
         },ok->{if(ok)people.publishGuild(preview.target,preview.generation,null);});
     }
+    public enum Closure { READY, MEMBERS, STOCK, UNVERIFIED }
+    private Closure closure(Connection c,Guild guild)throws SQLException{
+        var rows=roster(c,guild);
+        if(rows.isEmpty())return Closure.UNVERIFIED;
+        if(rows.size()>1)return Closure.MEMBERS;
+        return GuildVault.contents(c,guild).isEmpty()?Closure.READY:Closure.STOCK;
+    }
+    public CompletableFuture<Closure> inspectClosure(Member m,Guild guild){
+        if(guild==null || !guild.leads(m) || !live(m))return CompletableFuture.completedFuture(Closure.UNVERIFIED);
+        return db.forGeneration(m.id(),m.generation(),c->
+                authorizes(c,m,guild)?closure(c,guild):Closure.UNVERIFIED);
+    }
     public CompletableFuture<Boolean> leave(Member m){
-        var guild=parse(people.getCached(m.id()).map(CharacterData::getGuildId).orElse(null));
-        if(guild==null)return CompletableFuture.completedFuture(false);
+        return leave(m,parse(people.getCached(m.id()).map(CharacterData::getGuildId).orElse(null)));
+    }
+    public CompletableFuture<Boolean> leave(Member m,Guild guild){
+        if(guild==null || !live(m))return CompletableFuture.completedFuture(false);
         return change(m,guild.key(),null,c->{
-            var rows=roster(c,guild);
-            return !rows.isEmpty() && (!guild.leads(m)||rows.size()==1 && GuildVault.contents(c,guild).isEmpty());
+            if(guild.leads(m))return closure(c,guild)==Closure.READY;
+            return !roster(c,guild).isEmpty();
         });
     }
     private CompletableFuture<Boolean> change(Member m,String old,String next,DatabaseManager.SqlFunction<Connection,Boolean> allowed){
