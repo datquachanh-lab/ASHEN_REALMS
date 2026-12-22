@@ -37,7 +37,8 @@
 | **Party cơ bản (Hub)** | Trước khi B chọn lớp: A mời B bị từ chối, B tạo party bị yêu cầu chọn lớp. Sau khi B sẵn sàng: `invite`/`accept` (`2/5`), `party chat`, `rally`, `ready` tại Hub (nhắc kiểm tra tại tầng Guardian). | Log `02:12:28–34`, `02:19:02–17`; F2 `02:19:03–16`. | **PASS** (phạm vi cơ bản tại Hub) |
 | **Party `promote` / `kick` (6.2)** | `promote` B → list hiện `★B` và `A`; A `kick` B bị chặn; B `kick` A thành công; A `rejoin` bị từ chối; B mời lại & A `accept` thành công. | Log `02:20:18–30`; F2 `02:20:18–26`, `02:20:30`. | **PASS** (ngoài giao tranh & ngoài Guardian) |
 | **Party `rejoin` (6.3)** | A disconnect ngoài giao tranh (`02:20:31`), reconnect (`02:20:38`), `rejoin` trong hạn 2 phút thành công: `QAClient83B` vẫn trưởng, `2/5`; lặp `rejoin` không nhân đôi. | Log `02:21:15–17`, `02:24:00–02`; F2 `02.21.15`, `02.21.16`, `02.21.19`, `02.24.01`, `02.24.37`. | **PASS** |
-| **Guardian countdown (6.4)** | Khi `Scale04B` đang đăng ký Guardian `1/2` (trước trận): `QAClient83B` thử `promote` và `kick` `Scale04B` đều bị chặn, list vẫn `2/5`, `QAClient83B` trưởng. | Log `02:33:13–18`; F2 `02.33.15`, `02.33.17`, `02.33.19`. | **PASS** (riêng nhánh countdown; **chưa** kiểm `BUSY` trong trận) |
+| **Guardian countdown (6.4)** | Khi `Scale04B` đang đăng ký Guardian `1/2` (trước trận): `QAClient83B` thử `promote` và `kick` `Scale04B` đều bị chặn, list vẫn `2/5`, `QAClient83B` trưởng. | Log `02:33:13–18`; F2 `02.33.15`, `02.33.17`, `02.33.19`. | **PASS** (nhánh countdown) |
+| **Guardian `BUSY` trong trận (6.4)** | Sau restart, lập lại đội (`2/5`, `QAClient83B` trưởng, F2 `02.45.10`), `/ashen hunt join` đạt `2/2` (F2 `02.45.15`), trận **Fallen Guardian** bắt đầu (`8778 HP`, 2 người). Với **fixture key**, `QAClient83B` thử `promote` và `kick` `Scale04B` trong trận đều trả **`“Đợi trận Guardian kết thúc để đổi đội”`**, list giữ `2/5` (`QAClient83B` trưởng). Cả hai chết khi đứng thử lệnh (`02:45:29`, `02:45:38`, `state=NO_WEAPON`) rồi respawn; **không** khẳng định thắng Guardian hay nhận thưởng. | Log `02:45:04–38`; F2 `2026-12-23_02.45.10.png`, `02.45.15`, `02.45.25`, `02.45.26`, `02.45.28`, `02.45.32`, `02.45.39`. | **PASS** (riêng nhánh `BUSY` trong trận; **không** tính fixture là PASS quest/chìa tự nhiên) |
 | **Guardian key check (không key)** | Trước khi cấp fixture: hai người `join` đạt `2/2` tại `X480 Y74 Z473`, nhưng bị từ chối đúng thiết kế do chưa có chìa khóa (`Warden Captain Vance`). | Log `02:32:25–41`; F2 `02.32.28`, `02.32.36`, `02.32.38`. | **PASS** (riêng ca chặn thiếu chìa khóa) |
 
 ---
@@ -47,8 +48,8 @@
 | Hạng mục | Trạng thái | Lý do / Ghi chú |
 |---|---|---|
 | **Mục 8.1 / 8.2 / 8.3 — Hội đồng Elarion** | **`BLOCKED`** | 4 bục nằm ở **`world_eternal_nexus`** (sau cổng `ETERNAL` `0, 100, -50` của Hub), **không** phải `world_nexus`. Yêu cầu cấp 50, 7 ấn và `Celestial Sigil`; hiện hai tài khoản mới cấp 1. |
-| **Mục 6.4 — `BUSY` trong trận Guardian** | **`NOT_RUN`** | Đã sẵn sàng fixture key để chạy tiếp ngay trên `127.0.0.1:25755`. |
 | **Mục 6.5 — Trận săn 2 client & chia thưởng kết liễu** | **`NOT_RUN`** | Wallet hai client trước đánh đều cấp 1, 0 XP, 0 vàng, không vật liệu/đá. |
+| **Thắng trận Fallen Guardian & nhận thưởng** | **`NOT_RUN`** | Cả hai chết khi đứng thử lệnh lúc `02:45:29` và `02:45:38` (đã respawn). |
 | **`/ah` giao dịch, phân trang có dữ liệu, hủy phiếu khi rời Nexus** | **`NOT_RUN`** | Chưa có dữ liệu giao dịch. |
 | **`/trade` giao dịch thành công & hủy/đổi world** | **`NOT_RUN`** | Ví hai bên đang rỗng. |
 | **Kho bang có tài sản (`deposit`, `give`, `history`, chặn giải tán khi còn đồ)** | **`NOT_RUN`** | Ví hai bên đang rỗng. |
@@ -62,7 +63,8 @@
 
 ## 4. Trạng thái sandbox để tiếp tục sau
 
-- **Địa chỉ:** `127.0.0.1:25755` (`MOTD: Ashen QA Client83 (Summit82+Core83)`)
+- **Địa chỉ:** `127.0.0.1:25755` (`MOTD: Ashen QA Client83 (Summit82+Core83)`) · Paper PID **`20580`** · hết hạn tự dừng `2026-12-23T04:42:25+07:00`
 - **Thư mục cô lập:** `.runtime_sandbox\c83` (gitignored)
 - **Tắt an toàn:** tạo `stop.signal` trong `.runtime_sandbox\c83` (hoặc chạy `STOP_QA_CLIENT83.ps1` với `-ExecutionPolicy Bypass`).
-- **Lưu ý khi vào lại:** Sau khi restart sandbox, hai tài khoản cần **kết nối lại và lập lại tổ đội** (`invite`/`accept`) vì trạng thái party chỉ nằm trong bộ nhớ.
+- **Tổ đội hiện tại:** `2/5` (`QAClient83B` trưởng, `Scale04B`) — đã lập lại sau restart. Cả hai đã chết & respawn sau phép thử `BUSY` trong trận Guardian.
+- **Lưu ý nếu restart tiếp:** trạng thái tổ đội chỉ nằm trong bộ nhớ nên cần lập lại đội (`invite`/`accept`).
