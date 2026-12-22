@@ -1,5 +1,27 @@
 # M4 · Từ Valthera đến Aetherion với một thanh kiếm
 
+## JAR 64 · Đối chiếu ví cá nhân và Ấn Tầng
+
+[Kết quả và SHA-256](wallet-journey64.json) · [Chạy hành trình](../../tools/m4/seal_journey.py) · [Kiểm tra độc lập](../../tools/m4/audit_seal_journey.py)
+
+Một Human Vanguard thử bắt đầu cấp 1, đã chọn lớp và xong hướng dẫn, chưa có vàng, vật liệu hay kiếm. Mỗi tầng kiểm tra quyền đi tiếp khi đã thắng Guardian nhưng chưa nhận ấn, sau đó nhận ấn, gặp lại NPC và mở lại DB. Trước khi nhận ấn, điểm tiếp theo còn khóa. Sau khi nhận, mục tiếp theo được mở và không vượt thêm một tầng. Tầng 7 mở quyền tới điểm cuối. Đây là kết quả dịch vụ Core, chưa đo dịch chuyển thực tế.
+
+| Tầng | Cấp ra | Lượt hạ mô phỏng | Ngưỡng đóng góp HP | Số lần nâng | Bậc kiếm | Revision | Vàng còn |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 8 | 310 | 54 | 1 | T2 | 1 | 6086 |
+| 2 | 16 | 1262 | 84 | 1 | T3 | 2 | 31781 |
+| 3 | 23 | 1647 | 133 | 4 | T4 | 6 | 76110 |
+| 4 | 30 | 1923 | 210 | 6 | T5 | 12 | 143976 |
+| 5 | 37 | 1936 | 332 | 2 | T6 | 14 | 247906 |
+| 6 | 45 | 2207 | 525 | 1 | T7 | 15 | 411833 |
+| 7 | 50 | 1202 | 828 | 0 | T7 | 15 | 548827 |
+
+Sổ ghi 10.487 lượt hạ, 35 bước nhiệm vụ và 10.677 biên nhận tất cả. Cùng một instance kiếm qua 15 lần nâng, gồm 9 lần hụt. Đối soát 14 bản lưu SQLite trước và sau bước 5 từng tầng. Không thấy thưởng lặp khi đọc lại kết quả Guardian và gặp lại NPC. Tổng thu 573.777 vàng, chi 24.950 cho kiếm, còn 548.827. Không suy ra cân bằng kinh tế từ mẫu này vì chưa tính bộ giáp, sửa đồ hay chết.
+
+Mục tiêu và đòn kết liễu được mô phỏng. Ngưỡng đóng góp solo là 1% HP làm tròn lên. Xác nhận nhận kiếm qua callback thử. Không dùng Paper, client hoặc dữ liệu người chơi. Lượt đầu lỗi in ký tự trên Windows. Số liệu trên chỉ lấy từ lượt UTF-8 riêng `wallet` có mã thoát 0.
+
+Từ worktree có JAR 64 và cache phụ thuộc, chạy `python -X utf8 -B tools/m4/seal_journey.py <mã_mới> --qa64` rồi `python -X utf8 -B tools/m4/audit_seal_journey.py <mã_mới> --qa64`. Mã chỉ gồm chữ và số, không dùng lại thư mục đã có. RNG nâng cấp và loot có thể cho số liệu khác.
+
 [Mở rộng · Bốn lớp rèn đủ 12 vũ khí](ARSENAL.md) · Phép thử riêng qua bảy tầng, bổ sung tám công thức ngoài nhóm khởi đầu.
 
 [Thiết kế bãi theo cấp](TERRAIN_V4.md) · [Bảng 56 trường hợp](tower-journey.tsv) · [Mô phỏng](../../tools/m4/TowerJourney.java) · [Kiểm tra](../../tools/m4/tower_journey.py)

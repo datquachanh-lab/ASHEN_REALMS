@@ -2,19 +2,29 @@
 import hashlib,subprocess,sys,zipfile
 from pathlib import Path
 if not __debug__: raise RuntimeError('assertions required')
-base=Path('.runtime_sandbox/m4_sealroute')
-assert len(sys.argv)==2 and sys.argv[1].isalnum()
+current=sys.argv[2:]==['--qa64']
+base=Path('.runtime_sandbox')/('m4_townwalk64' if current else 'm4_sealroute')
+assert (current or len(sys.argv)==2) and sys.argv[1].isalnum()
 out=base/('seals-'+sys.argv[1])
 jar=base/'target/AshenRPG.jar'
-assert hashlib.sha256(jar.read_bytes()).hexdigest()=='182d6790449af71ef17be6e978232e1b670ed0d3cd913500b4ae0bbe0822d00b'
-assert all((base/p).read_bytes()==p.read_bytes() for p in [Path('pom.xml'),*Path('src').rglob('*')] if p.is_file())
+expected='c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8' if current else '182d6790449af71ef17be6e978232e1b670ed0d3cd913500b4ae0bbe0822d00b'
+assert hashlib.sha256(jar.read_bytes()).hexdigest()==expected
+assert all((base/p).read_bytes().replace(b'\r\n',b'\n')==p.read_bytes().replace(b'\r\n',b'\n') for p in [Path('pom.xml'),*Path('src').rglob('*')] if p.is_file())
 with zipfile.ZipFile(jar) as z:
     for p in (base/'target/classes').rglob('*.class'):
         assert z.read(p.relative_to(base/'target/classes').as_posix())==p.read_bytes()
 out.mkdir()
-args=(base.parent/'m4_heritage/fixture.args').read_text().replace('m4_heritage',base.name)
-assert args.count(base.name)==2 and args.startswith('-cp\n".;')
-args=args.replace('".;','"'+out.resolve().as_posix()+';')
+if current:
+    from xml.etree import ElementTree as ET
+    xml,=(base/'target/surefire-reports').glob('TEST-*.EconomyCreditTest.xml')
+    paths=[Path(p).resolve(strict=True) for p in ET.parse(xml).find(".//property[@name='java.class.path']").get("value").split(';') if p]
+    assert paths[:2]==[(base/'target'/name).resolve() for name in ('test-classes','classes')]
+    assert all(p.suffix=='.jar' and p.is_relative_to((Path.home()/'.m2/repository').resolve()) for p in paths[2:])
+    args='-cp\n"'+';'.join(p.as_posix() for p in [out.resolve(),jar.resolve(),paths[0],*paths[2:]])+'"\n'
+else:
+    args=(base.parent/'m4_heritage/fixture.args').read_text().replace('m4_heritage',base.name)
+    assert args.count(base.name)==2 and args.startswith('-cp\n".;')
+    args=args.replace('".;','"'+out.resolve().as_posix()+';')
 (out/'fixture.args').write_text(args)
 
 # Reuse the unchanged climb; only add observations, a close/reopen and repeated NPC reads.
@@ -60,10 +70,29 @@ insert('check(visit.passageOpen(),"locked");','''check(guide.sealRoute(visit,x,z
                     &&afterBag.equals(bag())&&equipped.equals(item()),"duplicate award");
                 check(receipt.equals(replay.firstGuardian().receipt()),"changed proof");
                 System.out.println("seal-route "+floor+" "+coin+" "+afterGold+" "+receipt);''')
+if current:
+    source=source.replace('trial.begin(eid,List.of(member));','''int hp=trial.hp(rules);
+                trial.begin(eid,List.of(member),Math.ceilDiv(hp,100));
+                check(trial.damage(eid,member,hp-1),"guardian damage");
+                check(trial.contribution(member).orElseThrow().enough(),"contribution");''').replace(
+                    'member.life(),List.of(member)).getFirst()', 'member.life(),List.of(member),1).getFirst()')
+    insert('turn(5);','''check(!journal.directory(id,1,forest,route).join().proved(floor+1),"early unlock");
+                check(loot.guardianReceipts(id,1,eid).join().getFirst().reward().receipt().equals(receipt),"wrong Guardian");
+                check(loot.huntWallet(id,1).join().gold()==coin,"wrong pre-seal gold");''')
+    insert('var before=item();','''var saved=loot.huntWallet(id,1).join();
+                var stock=new TreeMap<>(bag());
+                stock.values().removeIf(v->v==0);
+                check(saved.gold()==afterGold&&saved.items().equals(stock)&&saved.level()==level
+                        &&saved.xp()==db.row().getXp(),"personal wallet");''')
+    insert('System.out.println("climb-floor "+floor+" "+n+" "+db.row().getLevel()+" "+db.row().getGold()+" "+attempts+" "+before.revision());','''check(saved.equals(loot.huntWallet(id,1).join()),"wallet changed after reopen");
+                var directory=journal.directory(id,1,forest,route).join();
+                check(directory.proved(floor+1)&&!directory.proved(floor+2),"wrong exit");
+                System.out.println("wallet-verified "+floor+" "+hp+" "+trial.minimum());''')
 fixture=out/'ClimbFixture.java'
 fixture.write_text(source,encoding='utf8')
 subprocess.run(['javac','-proc:none','-encoding','UTF-8','@'+str(out/'fixture.args'),'-d',str(out),str(fixture)],check=True)
 with (out/'journey.log').open('x',encoding='utf8') as log:
-    result=subprocess.run(['java','-Dfile.encoding=UTF-8','-Xmx512m','@'+str(out/'fixture.args'),'com.ashenrealms.rpg.database.ClimbFixture',str(out)],stdout=log,stderr=subprocess.STDOUT)
+    result=subprocess.run(['java','-Dfile.encoding=UTF-8','-Dstdout.encoding=UTF-8','-Dstderr.encoding=UTF-8','-Xmx512m','@'+str(out/'fixture.args'),'com.ashenrealms.rpg.database.ClimbFixture',str(out)],stdout=log,stderr=subprocess.STDOUT)
+sys.stdout.reconfigure(errors='backslashreplace')
 print('\n'.join((out/'journey.log').read_text(encoding='utf8',errors='replace').splitlines()[-12:]))
 sys.exit(result.returncode)

@@ -4,30 +4,53 @@ from collections import Counter
 from pathlib import Path
 from contextlib import closing
 if not __debug__:raise RuntimeError('assertions required')
-assert len(sys.argv)==2 and sys.argv[1].isalnum()
-base=Path('.runtime_sandbox/m4_sealroute')
+current=sys.argv[2:]==['--qa64']
+assert (current or len(sys.argv)==2) and sys.argv[1].isalnum()
+base=Path('.runtime_sandbox')/('m4_townwalk64' if current else 'm4_sealroute')
 out=base/('seals-'+sys.argv[1])
 cfg=base/'src/main/resources/config'
 files=[base/'target/AshenRPG.jar',cfg/'recipes.yml',cfg/'enhancement.yml',out/'journey.log',out/'ClimbFixture.java',Path('tools/m4/seal_journey.py'),Path(__file__).relative_to(Path.cwd())]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-assert sha(files[0])=='182d6790449af71ef17be6e978232e1b670ed0d3cd913500b4ae0bbe0822d00b'
+expected='c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8' if current else '182d6790449af71ef17be6e978232e1b670ed0d3cd913500b4ae0bbe0822d00b'
+assert sha(files[0])==expected
 files.extend([Path('review/m4/probe/ClimbFixture.java'),Path('review/m4/grade-book.json')])
 design=json.loads(files[-1].read_bytes())['floors']
+if current:
+    from zipfile import ZipFile
+    layouts=sorted(Path('review/m4/terrain-v4').glob('*.yml'))
+    assert len(layouts)==7
+    files.extend(layouts)
+    with ZipFile(files[0]) as jar:
+        for name in ('recipes.yml','enhancement.yml','items.yml','runes.yml','terrain_v4.json'):
+            assert jar.read('config/'+name)==(cfg/name).read_bytes()
+            if cfg/name not in files:files.append(cfg/name)
+    fixture=files[4].read_text(encoding='utf8')
+    assert 'trial.damage(eid,member,hp-1)' in fixture and 'member.life(),List.of(member),1).getFirst()' in fixture
 from xml.etree import ElementTree as ET
-for stage,count in [('focused',202),('regression',1860)]:
-    xml=list((base/(stage+'-xml')).glob('TEST-*.xml'))
+focused,regression=(432,2053) if current else (202,1860)
+for stage,count in [('focused',focused),('regression',regression)]:
+    folder=('focused-reports' if stage=='focused' else 'target/surefire-reports') if current else stage+'-xml'
+    xml=list((base/folder).glob('TEST-*.xml'))
     suites=[ET.parse(p).getroot() for p in xml]
     assert sum(len(s.findall('testcase')) for s in suites)==count
     assert not any(s.findall('.//'+tag) for s in suites for tag in ('error','failure','skipped'))
-    assert sum(s.get('name','').endswith('.SealRouteTest') for s in suites)==1
+    required='.EconomyCreditTest' if current and stage=='focused' else '.SealRouteTest'
+    assert sum(s.get('name','').endswith(required) for s in suites)==1
     logpath=base/(stage+'.log')
     files.append(logpath)
     assert 'BUILD SUCCESS' in logpath.read_text(errors='replace')
-assert len(xml)==249
+assert len(xml)==(295 if current else 249)
 route_checks=[]
 recipe=next(r for r in yaml.safe_load(files[1].read_bytes())['recipes'] if r['template-id']=='wpn_vanguard_greatsword')
 rules={r['from']:r for r in yaml.safe_load(files[2].read_bytes())['tier-upgrades']}
 log=files[3].read_text(encoding='utf8',errors='replace')
+checks={}
+if current:
+    assert '\ufffd' not in log
+    for f,hp,minimum in re.findall(r'^wallet-verified (\d+) (\d+) (\d+)$',log,re.M):
+        assert int(f) not in checks and int(hp)>0 and int(minimum)==(int(hp)+99)//100
+        checks[int(f)]=dict(guardianHP=int(hp),minimum=int(minimum),walletAfterReopen=True)
+    assert set(checks)==set(range(1,8))
 [(owner,sword)]=re.findall(r'climb-complete ([a-f0-9-]+) ([a-f0-9-]+)',log)
 summary=[list(map(int,s.split())) for s in re.findall('climb-floor ([0-9 ]+)',log)]
 steps=[list(map(int,s.split())) for s in re.findall('climb-step ([0-9 ]+)',log)]
@@ -139,8 +162,8 @@ for f in range(1,8):
     attempts=revision-(progress[-1]['revision'] if progress else 0)
     assert summary[f-1]==[f,summary[f-1][1],level,earned-spent,attempts,revision]
     progress.append(dict(floor=f,encounters=summary[f-1][1],level=level,xp=xp,earnedTotal=earned,spentTotal=spent,
-        balance=earned-spent,wallet=wallet,attempts=attempts,tier=tier,revision=revision,steps=steps[(f-1)*5:f*5]))
+        balance=earned-spent,wallet=wallet,attempts=attempts,tier=tier,revision=revision,steps=steps[(f-1)*5:f*5],**checks.get(f,{})))
 assert level==50 and len(quests)==35 and tier==7
 print(json.dumps(dict(scope='One offline synthetic Human Vanguard. Class and tutorial preselected. Simulated kills and inventory acknowledgement. No live player.',
     owner=owner,generation=1,instance=sword,kills=len(kills),quests=len(quests),transactions=len(rows),upgradeMisses=revision-6,
-    routes=route_checks,focused=202,regression=1860,floors=progress,hashes={str(p.as_posix()):sha(p) for p in files}),indent=2))
+    routes=route_checks,focused=focused,regression=regression,floors=progress,hashes={str(p.as_posix()):sha(p) for p in files}),indent=2))
