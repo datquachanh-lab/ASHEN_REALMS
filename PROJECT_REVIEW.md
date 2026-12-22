@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk85 · Bảng bảy vị trí](review/m4/DISPLAY.md)**. Thêm `/ashen profile gear` và lối mở trực tiếp từ hồ sơ. [166/166 tập trung, 2.086/2.086 hồi quy](review/m4/gear85.json), 724 đầu vào khớp. [Paper](review/m4/gear85-paper.json) kiểm 98 thẻ cho Human Vanguard ở T1–T7 trên bản sao Summit80 với Core 85. Trang bị, người xem và trạng thái pack tổng hợp. Chưa kiểm thao tác người chơi, hiển thị client hay sự kiện nhặt đồ. Các gói Summit trước không tự thay JAR.
+
 **[Townwalk84 · Xử lý hai phát hiện QA83](review/m4/QA84_RECOVERY.md)**. Kiểm tra đăng nhập khi thiếu kiếm có biên nhận hao mòn và giữ gói R4 nếu các ô đang dùng vẫn đúng. [209/209 tập trung, 2.082/2.082 hồi quy](review/m4/recovery84.json). Đã đối chiếu 723 đầu vào và lớp thay đổi trong JAR. Paper và client bản 84 chưa chạy.
 
 **[Townwalk83 · Báo cáo client Antigravity](review/m4/QA83_CLIENT_PROGRESS.md)**. Cập nhật sau mốc offline bên dưới. Đã có kết quả client hai người cho ca chia XP cùng bãi, đổi đội, chặn đổi đội trong trận Guardian, kho bang, trao đổi và chợ. Giữ phân loại OWNER_PASS riêng với bằng chứng thực đo. Không tính chìa thử là hoàn thành chuỗi nhiệm vụ tự nhiên.

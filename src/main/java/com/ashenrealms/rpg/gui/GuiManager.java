@@ -71,8 +71,21 @@ public final class GuiManager {
                 plugin.getWeapons() == null ? java.util.List.of() : plugin.getWeapons().profileSet(player, data));
     }
 
-    public void pointProfile(Player player, AshenGuiHolder holder, int slot) {
-        if (!holder.styled() || !ProfileSet.portrait(slot) || plugin.getWeapons() == null) return;
+    public void openGear(Player player, CharacterData data) {
+        if (!player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)
+                || !player.getUniqueId().equals(data.getUuid())) return;
+        if (plugin.getWeapons()!=null) {
+            var sheet=plugin.getWeapons().gearSheet(player,data);
+            if (sheet.isPresent()) {
+                PlayerJournal.gear(player,data,sheet.get());
+                return;
+            }
+        }
+        player.sendMessage(MessageUtils.warn("Chưa xác minh được trang bị. Hãy mở lại bảng sau."));
+    }
+
+    public void pointProfile(Player player, AshenGuiHolder holder, int slot, boolean rightClick) {
+        if (plugin.getWeapons()==null || !(holder.styled() ? ProfileSet.portrait(slot) : slot==50)) return;
         var id = player.getUniqueId();
         long epoch = characterManager.sessions().currentEpoch(id);
         long generation = characterManager.generation(id);
@@ -82,6 +95,10 @@ public final class GuiManager {
                     || player.getOpenInventory().getTopInventory().getHolder(false) != holder
                     || !player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)) return;
             characterManager.getCached(id).ifPresent(data -> {
+                if (!holder.styled() || rightClick) {
+                    openGear(player,data);
+                    return;
+                }
                 var set = plugin.getWeapons().profileSet(player, data);
                 if (set.isEmpty()) return;
                 player.closeInventory();

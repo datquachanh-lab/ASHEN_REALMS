@@ -15,16 +15,19 @@ public final class ProfileSet {
     private ProfileSet() {}
 
     public static List<String> lines(CharacterData data, EquipmentManager equipment, CharacterStats snapshot) {
-        if (snapshot == null || !data.getUuid().equals(snapshot.getOwnerUuid())) return List.of();
-        var live = equipment.forAttack(data.getUuid(), 0L);
+        return confirmed(data,equipment,snapshot,0L) ? BlacksmithGui.setPreview(data, equipment) : List.of();
+    }
+
+    static boolean confirmed(CharacterData data, EquipmentManager equipment, CharacterStats snapshot, long epoch) {
+        if (snapshot == null || !data.getUuid().equals(snapshot.getOwnerUuid())) return false;
+        var live = equipment.forAttack(data.getUuid(), epoch);
         for (var item : live.equippedItems())
-            if (!item.isOwnedBy(data.getUuid()) || item.generation() != data.generation()) return List.of();
+            if (!item.isOwnedBy(data.getUuid()) || item.generation() != data.generation()) return false;
         // Reject stale stats and hypothetical Blacksmith previews, including broken items.
-        if (!live.equals(equipment.getEffectiveLoadout(data.getUuid()))) return List.of();
+        if (!live.equals(equipment.getEffectiveLoadout(data.getUuid()))) return false;
         var expected = new EquipmentStatProvider(equipment).getStatModifiers(data);
         var applied = snapshot.getModifiersBySource(StatModifierSource.EQUIPMENT);
-        if (expected.size() != applied.size() || !Set.copyOf(expected).equals(Set.copyOf(applied))) return List.of();
-        return BlacksmithGui.setPreview(data, equipment);
+        return expected.size() == applied.size() && Set.copyOf(expected).equals(Set.copyOf(applied));
     }
 
     public static Component summary(List<String> lines) {

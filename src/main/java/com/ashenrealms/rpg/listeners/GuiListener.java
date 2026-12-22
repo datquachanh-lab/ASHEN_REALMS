@@ -72,7 +72,7 @@ public final class GuiListener implements Listener {
         switch (holder.getGuiType()) {
             case TOWER -> guiManager.pointTower(player,holder,rawSlot);
             case HUNT -> guiManager.pointHunt(player,holder,rawSlot);
-            case PROFILE -> guiManager.pointProfile(player,holder,rawSlot);
+            case PROFILE -> guiManager.pointProfile(player,holder,rawSlot,event.isRightClick());
             case RACE_SELECTION -> guiManager.handleRaceClick(player, rawSlot, event.getCurrentItem());
             case GENDER_SELECTION -> guiManager.handleGenderClick(player, rawSlot, event.getCurrentItem());
             case CLASS_SELECTION -> guiManager.handleClassClick(player, rawSlot, event.getCurrentItem());

@@ -1,5 +1,24 @@
 # M6 · Bảng người chơi Thất Giới
 
+## Townwalk85 · Bảy vị trí trang bị
+
+Gõ `/ashen profile gear` hoặc nhấn **Trang bị** trong chat hồ sơ. Trong `/ashen profile gui`, chọn giá giáp ở hàng cuối khi dùng giao diện Vanilla. Nếu dùng bảng chân dung, nhấp phải vào chân dung để xem trang bị, nhấp trái để đọc mốc bộ. Cần quyền xem hồ sơ.
+
+| Bên trái | Ở giữa | Bên phải |
+|---|---|---|
+| | Mũ | |
+| Vũ khí | Áo giáp | Nhẫn |
+| Hiệu ứng bộ | Quần giáp | Dây chuyền |
+| | Giày | |
+
+Rê chuột để xem bậc, độ hiếm, độ bền, Rune và số ô trống, khóa hoặc hỏng. Ô xám chưa kích hoạt có hướng dẫn cách trang bị. Mở lại để cập nhật. Bảng chỉ đọc, không thay đổi lệnh `/ashen equip`. Không sao chép stack thật, không phát đồ, không mở giao dịch Lò Rèn. Nếu chưa xác minh được phiên, đời nhân vật, vật phẩm hoặc chỉ số, hãy chờ đối soát rồi mở lại. Kiếm chỉ còn trong DB không tự hiện như kiếm đang dùng.
+
+### Kiểm chứng
+
+[Offline](gear85.json) kiểm bảy vị trí, trạng thái thiếu bằng chứng, sai phiên, sai đời, sai ô, revision, ngọc trên giáp hỏng và kiếm không còn hiệu lực. [Paper 1.21.4-232](gear85-paper.json) dùng một máy chủ trống, dữ liệu trang bị tổng hợp, trạng thái pack giả lập và đối tượng nhận bảng thay cho người chơi. [Công cụ](../../tools/m6/GearProbe.java) kiểm 14 bảng Human Vanguard, mỗi bậc T1–T7 có bản Vanilla và bản Royal Regalia. Đã đọc 98 thẻ từ inventory Paper, gồm tên bậc, Rune Ruby, dòng độ bền, khóa model, PDC trống, không có thuộc tính Vanilla và kiểm nhãn bộ 6/6 trên mỗi bảng. Máy chủ thoát mã 0, SQLite V4 toàn vẹn, không có hồ sơ. Lỗi truy vấn khóa Yggdrasil xảy ra trong môi trường offline. Chưa kiểm hình ảnh, thao tác thật, trang bị thật hay tài khoản online.
+
+Trên máy QA có cache đã ghim, dùng `python -B tools/m6/check_gear85.py --report-only` để đối chiếu lại. Chế độ `--run` cần thư mục m4_gear85 chưa tồn tại và dùng bản sao riêng.
+
 [Kho bang](GUILD.md) · [Tổ đội](PARTY.md) · [Nexus](NEXUS.md)
 
 ## Hai đường hiển thị

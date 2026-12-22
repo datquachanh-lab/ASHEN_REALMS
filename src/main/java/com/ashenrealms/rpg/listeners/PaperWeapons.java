@@ -266,6 +266,26 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
         return Optional.of(stats);
     }
 
+    public Optional<com.ashenrealms.rpg.gui.GearSheet> gearSheet(Player player,CharacterData data) {
+        var stats=profileStats(player,data);
+        if (stats.isEmpty()) return Optional.empty();
+        UUID id=player.getUniqueId();
+        long session=epoch(id);
+        var proofs=new EnumMap<EquipmentSlot,WeaponCustody>(EquipmentSlot.class);
+        try {
+            for (var entry:equipment.forAttack(id,session).slots().entrySet()) {
+                var slot=entry.getKey();
+                var proof=slot.isWeapon() ? active.get(id) :
+                        PaperAssetResolver.readEquipment(player,DeathDurability.Armor.index(slot),session,core.getItemRegistry());
+                if (proof==null || (slot.isWeapon() && !retained(player,proof))) return Optional.empty();
+                proofs.put(slot,proof);
+            }
+            return com.ashenrealms.rpg.gui.GearSheet.read(data,equipment,stats.get(),session,proofs);
+        } catch (IllegalArgumentException invalid) {
+            return Optional.empty();
+        }
+    }
+
     public List<String> profileSet(Player player, CharacterData data) {
         return profileStats(player, data).map(stats ->
                 com.ashenrealms.rpg.gui.ProfileSet.lines(data, equipment, stats)).orElse(List.of());

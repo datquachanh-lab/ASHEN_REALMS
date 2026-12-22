@@ -14,7 +14,7 @@ public final class AshenGuiHolder implements InventoryHolder {
         RACE_SELECTION,
         GENDER_SELECTION,
         CLASS_SELECTION,
-        PROFILE, SKILLS, TOWER, HUNT,
+        PROFILE, SKILLS, TOWER, HUNT, GEAR,
         BLACKSMITH
     }
 

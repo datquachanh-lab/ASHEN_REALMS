@@ -11,6 +11,9 @@ import com.ashenrealms.rpg.items.ItemConfigLoader;
 import com.ashenrealms.rpg.items.ItemInstance;
 import com.ashenrealms.rpg.items.ItemRegistry;
 import com.ashenrealms.rpg.items.Rarity;
+import com.ashenrealms.rpg.items.WeaponCustody;
+import com.ashenrealms.rpg.items.SocketState;
+import com.ashenrealms.rpg.database.DeathDurability;
 import com.ashenrealms.rpg.items.Tier;
 import com.ashenrealms.rpg.race.Race;
 import com.ashenrealms.rpg.resources.ResourceType;
@@ -107,6 +110,94 @@ class BlacksmithGuiSecurityTest {
                 UUID.randomUUID(), playerUuid, itemRegistry.requireTemplate("armor_ashen_chestplate"), Rarity.COMMON);
         sword = ItemInstance.createNew(UUID.randomUUID(), playerUuid,
                 itemRegistry.requireTemplate("wpn_vanguard_greatsword"), Rarity.COMMON);
+    }
+
+    private WeaponCustody physical(ItemInstance item,int slot) {
+        return new WeaponCustody(playerUuid,1,12,slot,item.instanceId(),item.templateId(),item.revision());
+    }
+
+    private String tooltip(GearSheet sheet, EquipmentSlot slot) {
+        return sheet.cards().stream().filter(c->c.slot()==slot).findFirst().orElseThrow().label().lore()
+                .stream().map(line->((net.kyori.adventure.text.TextComponent)line).content())
+                .collect(java.util.stream.Collectors.joining("\n"));
+    }
+
+    @Test void gearHasSevenDistinctCellsAndReadsFullSetWithoutMutation() {
+        character.withIdentity(1,null);
+        var proofs=new java.util.EnumMap<EquipmentSlot,WeaponCustody>(EquipmentSlot.class);
+        var indexes=new java.util.HashSet<Integer>();
+        for (var id:java.util.List.of("wpn_vanguard_greatsword","armor_ashen_helmet","armor_ashen_chestplate",
+                "armor_ashen_leggings","armor_ashen_boots","acc_ashen_ring","acc_ashen_amulet")) {
+            var template=eqManager.getRegistry().requireTemplate(id);
+            var slot=template.slot();
+            int index=PlayerJournal.GearCell.valueOf(slot.name()).index;
+            assertTrue(indexes.add(index) && index>8 && index<45 && index!=29);
+            var item=ItemInstance.createNew(UUID.randomUUID(),playerUuid,template,Rarity.COMMON).issuedFor(1);
+            eqManager.equip(character,slot,item);
+            proofs.put(slot,physical(item,slot.isWeapon()?0:DeathDurability.Armor.index(slot)));
+        }
+        var before=eqManager.getLoadout(playerUuid);
+        var stats=statManager.calculateSnapshotOnly(character);
+        var sheet=GearSheet.read(character,eqManager,stats,12,proofs).orElseThrow();
+        assertEquals(7,sheet.cards().size());
+        assertTrue(sheet.cards().stream().allMatch(c->c.label()!=null));
+        for (var card:sheet.cards()) {
+            assertEquals(before.get(card.slot()).orElseThrow().tier(),card.tier());
+            assertEquals(card.slot(),card.template().slot());
+            assertNotNull(WeaponArt.key(character.getRace(),character.getPlayerClass(),card.template().templateId(),card.tier()));
+        }
+        assertTrue(sheet.set().getFirst().endsWith("6/6"));
+        assertTrue(tooltip(sheet,EquipmentSlot.WEAPON).contains("Sức mạnh vũ khí: 18"));
+        assertEquals(before,eqManager.getLoadout(playerUuid));
+        proofs.remove(EquipmentSlot.AMULET);
+        assertTrue(GearSheet.read(character,eqManager,stats,12,proofs).isEmpty());
+    }
+
+    @Test void gearRejectsStaleModifiersAndWrongProof() {
+        character.withIdentity(1,null);
+        var stale=statManager.calculateSnapshotOnly(character);
+        var item=t1Chest.issuedFor(1);
+        var slot=EquipmentSlot.CHESTPLATE;
+        eqManager.equip(character,slot,item);
+        var stats=statManager.calculateSnapshotOnly(character);
+        var valid=java.util.Map.of(slot,physical(item,38));
+        assertTrue(GearSheet.read(character,eqManager,stale,12,valid).isEmpty());
+        assertTrue(GearSheet.read(character,eqManager,stats,13,valid).isEmpty());
+        for (var bad:java.util.List.of(physical(item,37),physical(item.withRevision(1),38),
+                new WeaponCustody(playerUuid,2,12,38,item.instanceId(),item.templateId(),0),
+                new WeaponCustody(UUID.randomUUID(),1,12,38,item.instanceId(),item.templateId(),0))) {
+            assertTrue(GearSheet.read(character,eqManager,stats,12,java.util.Map.of(slot,bad)).isEmpty());
+        }
+    }
+
+    @Test void brokenArmorDoesNotCountOrShowAnActiveRune() {
+        character.withIdentity(1,null);
+        var slot=EquipmentSlot.CHESTPLATE;
+        var item=t1Chest.issuedFor(1).withSockets(new SocketState(2,1,java.util.List.of("rune_ruby:2")));
+        eqManager.equip(character,slot,item);
+        var sheet=GearSheet.read(character,eqManager,statManager.calculateSnapshotOnly(character),12,
+                java.util.Map.of(slot,physical(item,38))).orElseThrow();
+        var text=tooltip(sheet,slot);
+        assertTrue(text.contains("RUBY Lv.2") && text.contains("STR +8"));
+        assertTrue(text.contains("Ô trống 1 • Khóa 0") && text.contains("Ô hỏng: 1"));
+        var broken=item.withDurability(new com.ashenrealms.rpg.items.DurabilityState(0,item.durability().max())).withNextRevision();
+        eqManager.syncUpdatedItemInLoadout(playerUuid,broken);
+        var off=GearSheet.read(character,eqManager,statManager.calculateSnapshotOnly(character),12,
+                java.util.Map.of(slot,physical(broken,38))).orElseThrow();
+        assertTrue(off.set().isEmpty());
+        assertTrue(tooltip(off,slot).contains("RUBY Lv.2 • Tắt"));
+        assertFalse(tooltip(off,slot).contains("STR +8"));
+    }
+
+    @Test void savedWeaponWithoutCustodyHasNoGearBonusOrCard() {
+        character.withIdentity(1,null);
+        eqManager.equip(character,EquipmentSlot.WEAPON,sword.issuedFor(1));
+        eqManager.bindWeaponGate((item,epoch)->false);
+        var sheet=GearSheet.read(character,eqManager,statManager.calculateSnapshotOnly(character),12,
+                java.util.Map.of()).orElseThrow();
+        assertEquals(7,sheet.cards().size());
+        assertTrue(sheet.cards().stream().allMatch(c->c.label()==null));
+        assertTrue(eqManager.getLoadout(playerUuid).weapon().isPresent());
     }
 
     private final BlacksmithGui.SessionState state = new BlacksmithGui.SessionState();

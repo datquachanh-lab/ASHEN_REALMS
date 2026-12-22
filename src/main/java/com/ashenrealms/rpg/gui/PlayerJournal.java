@@ -60,8 +60,9 @@ final class PlayerJournal {
         Inventory inv = profilePage(d,stats,pool,place,weapon,RoyalUi.profileTitle(title,RoyalUi.panel(player)));
         if (title == null && !set.isEmpty()) card(inv, 48, CHAINMAIL_CHESTPLATE, "Bộ trang bị", set.toArray(String[]::new));
         player.openInventory(inv);
-        if (title != null && !set.isEmpty())
-            player.sendMessage(Component.text("Nhấn vào chân dung để xem hiệu ứng bộ trang bị.", GOLD));
+        if (title != null)
+            player.sendMessage(Component.text("Nhấp phải chân dung để xem trang bị."
+                    + (set.isEmpty() ? "" : " Nhấp trái để xem hiệu ứng bộ."), GOLD));
     }
 
     static Inventory profilePage(CharacterData d, CharacterStats stats, ResourceSnapshot pool,
@@ -94,7 +95,54 @@ final class PlayerJournal {
         stats(inv, 42, SHIELD, "Phòng thủ & chí mạng", stats, StatType.WIS, StatType.DEF, StatType.CRIT, StatType.RES);
         weapon.ifPresent(label -> inv.setItem(40, profileWeaponIcon(label)));
         card(inv, 49, CLOCK, "Ảnh chụp chỉ số", "Mở lại để cập nhật", "/ashen profile gui");
+        card(inv, 50, ARMOR_STAND, "Trang bị", "Nhấn để xem bảy vị trí và các ô khảm");
         return inv;
+    }
+
+    static void gear(Player player,CharacterData data,GearSheet sheet) {
+        var inv=page(AshenGuiHolder.GuiType.GEAR,"Trang bị • Bảy vị trí",null);
+        card(inv,4,ARMOR_STAND,"Trang bị của bạn","Rê chuột để xem chi tiết","Mở lại để cập nhật • /ashen profile gear");
+        boolean forge=RoyalUi.forge(player);
+        for (var piece:sheet.cards()) {
+            var cell=GearCell.valueOf(piece.slot().name());
+            if (piece.label()==null) {
+                card(inv,cell.index,GRAY_DYE,cell.title+" • Chưa kích hoạt",cell.hint,
+                        "/ashen equip"+(piece.slot().isWeapon()?"":" "+piece.slot().name().toLowerCase(Locale.ROOT)));
+            } else {
+                String key=piece.template().templateId();
+                var base=com.ashenrealms.rpg.listeners.PaperAssetResolver.resolveMaterial(
+                        piece.template().asset(),cell.material);
+                var icon=ForgeIcon.button(base,forge && !RoyalUi.regalia(player),key)
+                        .name(Component.text(cell.title+" • ",GOLD).append(piece.label().name()))
+                        .lore(piece.label().lore());
+                var preview=ForgeIcon.preview(icon);
+                if (RoyalUi.regalia(player)) WeaponArt.apply(preview,data.getRace(),data.getPlayerClass(),key,piece.tier());
+                inv.setItem(cell.index,preview);
+            }
+        }
+        card(inv,29,SHIELD,"Hiệu ứng bộ",sheet.set().isEmpty()
+                ? new String[]{"Chưa có món nào được tính vào bộ."} : sheet.set().toArray(String[]::new));
+        card(inv,49,ANVIL,"Lò Rèn","Sửa chữa và khảm Rune • /ashen blacksmith");
+        player.openInventory(inv);
+    }
+
+    enum GearCell {
+        WEAPON(20,IRON_SWORD,"Vũ khí","Cầm vũ khí muốn trang bị"),
+        HELMET(13,IRON_HELMET,"Mũ","Đội mũ vào đúng vị trí"),
+        CHESTPLATE(22,IRON_CHESTPLATE,"Áo giáp","Mặc áo giáp"),
+        LEGGINGS(31,IRON_LEGGINGS,"Quần giáp","Mặc quần giáp"),
+        BOOTS(40,IRON_BOOTS,"Giày","Mang giày"),
+        RING(24,GOLD_NUGGET,"Nhẫn","Đặt nhẫn ở ô 8 hàng ngay trên hotbar"),
+        AMULET(33,HEART_OF_THE_SEA,"Dây chuyền","Đặt dây chuyền ở ô 9 hàng ngay trên hotbar");
+        final int index;
+        final Material material;
+        final String title,hint;
+        GearCell(int index,Material material,String title,String hint) {
+            this.index=index;
+            this.material=material;
+            this.title=title;
+            this.hint=hint;
+        }
     }
 
     static org.bukkit.inventory.ItemStack profileWeaponIcon(EquipmentLabel label) {

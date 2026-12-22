@@ -221,7 +221,8 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 } else plugin.getCombat().enterTraining(p);
                 yield true;
             }
-            case "profile" -> handleProfile(sender, args.length == 2 && args[1].equalsIgnoreCase("gui") ? "profile" : "");
+            case "profile" -> handleProfile(sender, args.length == 2 && args[1].equalsIgnoreCase("gear")
+                    ? "gear" : args.length == 2 && args[1].equalsIgnoreCase("gui") ? "profile" : "");
             case "effects" -> {
                 if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
                         || plugin==null || plugin.getCombat()==null)
@@ -300,6 +301,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         }
 
         CharacterData data = cached.get();
+        if ("gear".equals(page) && guiManager != null) {
+            guiManager.openGear(player,data);
+            return true;
+        }
         if (!page.isEmpty()) {
             if (guiManager != null) guiManager.openJournal(player, data, page.equals("skills"));
             return true;
@@ -315,7 +320,8 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         showTrainingHint(player);
         player.sendMessage(MessageUtils.info("Giới tính: " +
                 (data.gender()==null ? "Chưa chọn" : data.gender().label) + " • /ashen gender"));
-        player.sendMessage(journalLinks(player.hasPermission(PERM_BLACKSMITH)));
+        player.sendMessage(journalLinks(player.hasPermission(PERM_BLACKSMITH))
+                .append(Component.space()).append(link("Trang bị", "/ashen profile gear")));
         return true;
     }
 
@@ -799,7 +805,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 && sender.hasPermission(PERM_PROFILE) && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
             return filterPrefix(List.of("1","2","3","4","5","6","7"),args[2]);
         if (args.length == 2 && args[0].equalsIgnoreCase("profile") && sender.hasPermission(PERM_PROFILE))
-            return filterPrefix(List.of("gui"), args[1]);
+            return filterPrefix(List.of("gui","gear"), args[1]);
         if (args.length == 2 && args[0].equalsIgnoreCase("equip") && sender.hasPermission(PERM_PROFILE))
             return filterPrefix(List.of("helmet","chestplate","leggings","boots","ring","amulet"), args[1]);
         if (args.length == 2 && args[0].equalsIgnoreCase("unequip"))
@@ -939,7 +945,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     }
 
     private void sendUsage(CommandSender sender) {
-        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile [gui]|skills|effects|race|class|blacksmith|equip|unequip weapon"
+        sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile [gui|gear]|skills|effects|race|class|blacksmith|equip|unequip weapon"
                 + (plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled()
                     && sender.hasPermission(PERM_PROFILE) ? "|tower|hunt|quest|party|guild" : "")
                 + (sender.hasPermission(PERM_RACE) ? "|gender" : "")
