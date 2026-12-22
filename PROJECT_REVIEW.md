@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[QA71 · Hành trình hai người qua bảy tầng](review/m4/TOWER_JOURNEY.md)**. Sau sửa giao dịch Guardian, cả hai hồ sơ thử lên cấp 50, đủ bảy ấn và giữ đúng hai kiếm ban đầu ở T7. Đối chiếu 42.442 biên nhận với bảy bản lưu SQLite. Trận săn trên hai client thật vẫn chưa chạy.
+
 **[QA71 · Ghi thưởng Guardian cả nhóm](review/m4/COUNCIL.md)**. Đã sửa lỗi lệch chặng của QA64 trên bản phát triển. Lỗi ghi người thứ hai hoàn nguyên cả nhóm trên SQLite thử. Đạt 426/426 tập trung và 2.055/2.055 hồi quy offline. Chưa thử trên Paper. Không bù các trận cũ.
 
 **[Hội đồng và Tháp Vô Tận](review/m4/COUNCIL.md)**. Hai hồ sơ tổng hợp QA64 mở Tháp bằng hai phiếu và vượt 8 chặng offline. Gửi lại 16 kết quả sau khi mở lại SQLite đều trả đúng biên nhận cũ. Vàng và nguyên liệu khớp từng chủ sở hữu. Chưa xác minh bằng người chơi trên Paper.

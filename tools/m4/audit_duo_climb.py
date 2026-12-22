@@ -1,4 +1,4 @@
-"""Replay two-player V4 hunt, forge and gate receipts from sealed QA64 snapshots."""
+"""Replay two-player V4 hunt, forge and gate receipts from sealed QA64 or QA71 snapshots."""
 import json, math, re, sqlite3, sys, yaml
 from collections import Counter
 from contextlib import closing
@@ -7,16 +7,19 @@ from pathlib import Path
 from zipfile import ZipFile
 from economy_reconcile import key
 
-if not __debug__ or len(sys.argv)!=2 or not sys.argv[1].isalnum():
-    raise SystemExit("Use python -B tools/m4/audit_duo_climb.py <run>")
-base=Path(".runtime_sandbox/m4_townwalk64")
+atomic=sys.argv[2:]==['--duo71']
+if not __debug__ or (len(sys.argv)!=2 and not atomic) or not sys.argv[1].isalnum():
+    raise SystemExit("Use python -B tools/m4/audit_duo_climb.py <run> [--duo71]")
+build="71" if atomic else "64"
+base=Path(".runtime_sandbox/m4_townwalk"+build)
 out=base/("seals-"+sys.argv[1])
 jar=base/"target/AshenRPG.jar"
 hashes={}
 def pin(p):
     hashes[p.as_posix()]=sha256(p.read_bytes()).hexdigest()
     return hashes[p.as_posix()]
-assert pin(jar)=="c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8"
+assert pin(jar)==("74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136" if atomic else "c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8")
+if atomic:pin(out/'DuoClimb.java')
 with ZipFile(jar) as z:
     mobs=json.loads(z.read("config/tower_mobs.json"))
     config=yaml.safe_load(z.read("config/valthera.yml"))
@@ -91,6 +94,7 @@ for floor in range(1,8):
     receipts={}
     shares={}
     victories=set()
+    payouts={}
     pages=set()
     for index,r in enumerate(new):
         owner=r["owner_uuid"]
@@ -131,6 +135,8 @@ for floor in range(1,8):
                 assert owner==source and tx==key(req[:-2])
                 if is_boss:
                     assert hp==rounded(m["hp"]*1.65) and owner not in victories
+                    assert k['level']==m['maxLevel']
+                    payouts[owner]=dict(receipt=tx,mob=k['mob'],xp=data['xp'],gold=data['gold'],materials=data['materials'])
                     victories.add(owner)
                 else:
                     assert encounter not in receipts and encounter not in seen_hunts
@@ -202,7 +208,11 @@ for floor in range(1,8):
         assert p.steps==floor*5
         result.append(dict(level=p.lvl,xp=p.xp,gold=p.gold,tier=p.tier,revision=p.revision,
                            totalSharedXp=p.shared_xp,totalSharedReceipts=p.shared))
-    floors.append(dict(floor=floor,guardian=eid,guardianHp=hp,hunts=hunts,shares=len(shares),players=result))
+    assert len({v["mob"] for v in payouts.values()})==1
+    record=dict(floor=floor,guardian=eid,guardianHp=hp,hunts=hunts,shares=len(shares),players=result)
+    if atomic:
+        record["guardianRewards"]=[payouts[u] for u in people]
+    floors.append(record)
 assert all(p.lvl==50 and p.shared>0 for p in people.values())
-print(json.dumps(dict(scope="QA64 SQLite only. Synthetic encounters, assumed proximity and simulated delivery.",
+print(json.dumps(dict(scope=f"QA{build} SQLite only. Synthetic encounters, assumed proximity and simulated delivery.",
                       transactions=len(history),floors=floors,hashes=hashes),indent=2))

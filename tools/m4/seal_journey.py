@@ -2,13 +2,15 @@
 import hashlib,subprocess,sys,zipfile
 from pathlib import Path
 if not __debug__: raise RuntimeError('assertions required')
-duo=sys.argv[2:]==['--duo64']
+atomic=sys.argv[2:]==['--duo71']
+duo=atomic or sys.argv[2:]==['--duo64']
 current=duo or sys.argv[2:]==['--qa64']
-base=Path('.runtime_sandbox')/('m4_townwalk64' if current else 'm4_sealroute')
+base=Path('.runtime_sandbox')/('m4_townwalk71' if atomic else 'm4_townwalk64' if current else 'm4_sealroute')
 assert (current or len(sys.argv)==2) and sys.argv[1].isalnum()
 out=base/('seals-'+sys.argv[1])
 jar=base/'target/AshenRPG.jar'
 expected='c841ddd08eb8f14085d09da0e740c7053e386e1a1938d714214fee1b7870a0b8' if current else '182d6790449af71ef17be6e978232e1b670ed0d3cd913500b4ae0bbe0822d00b'
+if atomic:expected='74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136'
 assert hashlib.sha256(jar.read_bytes()).hexdigest()==expected
 assert all((base/p).read_bytes().replace(b'\r\n',b'\n')==p.read_bytes().replace(b'\r\n',b'\n') for p in [Path('pom.xml'),*Path('src').rglob('*')] if p.is_file())
 with zipfile.ZipFile(jar) as z:
@@ -29,6 +31,25 @@ else:
 (out/'fixture.args').write_text(args)
 if duo:
     sources=['review/m4/probe/'+name+'.java' for name in ('ClimbFixture','DuoClimb')]
+    if atomic:
+        # Keep the sealed QA64 fixture intact. Only replace its obsolete per-person settlement.
+        source=Path(sources[1]).read_text(encoding='utf8')
+        start=source.index('        for(var win:wins){')
+        stop=source.index('        for(var h:pair){',start)
+        assert source[start:stop].count('c.loot.guardian(win)')==2
+        batch="""        var rewards=c.loot.guardianTeam(wins).join();
+        var replay=c.loot.guardianTeam(wins.reversed()).join();
+        check(rewards.size()==2 && rewards.keySet().equals(replay.keySet()),"team size");
+        for(var win:wins){
+            var owner=win.recipient().owner();
+            var result=rewards.get(owner);
+            var repeated=replay.get(owner);
+            check(result.creditedNow() && receipts.add(result.receipt()) && !repeated.creditedNow()
+                && result.receipt().equals(repeated.receipt()),"guardian replay");
+        }
+"""
+        sources[1]=out/'DuoClimb.java'
+        sources[1].write_text(source[:start]+batch+source[stop:],encoding='utf8',newline='\n')
     subprocess.run(['javac','-proc:none','-encoding','UTF-8','@'+str(out/'fixture.args'),'-d',str(out),*sources],check=True)
     with (out/'duo.log').open('xb') as log:
         run=subprocess.run(['java','-Dfile.encoding=UTF-8','-Dstdout.encoding=UTF-8','-Dstderr.encoding=UTF-8',

@@ -1,5 +1,27 @@
 # M4 · Từ Valthera đến Aetherion với một thanh kiếm
 
+## QA71 · Nhận thưởng theo nhóm và nhận ấn riêng
+
+[Số liệu theo tầng, từng biên nhận Guardian và SHA-256](duo-journey71.json) · [Kiểm tra lỗi ghi](COUNCIL.md)
+
+Hai Vanguard tổng hợp bắt đầu cấp 1, đã hoàn tất hướng dẫn. Mỗi người rèn một kiếm rồi nâng cấp. Cả hai cùng tham gia bảy trận Guardian. Mỗi trận gửi danh sách người thắng một lần và gửi lại theo thứ tự ngược. Lần sau trả đúng hai mã biên nhận cũ. Sau khi A nhận ấn, B vẫn cần tự nhận ấn để mở đường tiếp theo. Đóng và mở lại SQLite sau mỗi tầng.
+
+| Tầng | Lượt săn chia XP | XP từ Guardian mỗi người | Vàng Guardian A / B |
+|---|---:|---:|---:|
+| Valthera | 615 | 1.375 | 509 / 651 |
+| Sylvaris | 2.457 | 1.980 | 840 / 612 |
+| Khazrund | 3.337 | 2.915 | 1.184 / 1.091 |
+| Drak’Gor | 3.867 | 4.180 | 1.405 / 1.849 |
+| Noctharis | 3.944 | 6.105 | 2.299 / 2.373 |
+| Draconis | 4.423 | 8.800 | 3.226 / 3.745 |
+| Aetherion | 2.383 | 0 | 5.477 / 4.017 |
+
+Trước Guardian cuối cả hai đã đạt trần cấp 50. Tổng 42.442 giao dịch, gồm 21.026 biên nhận XP chia đội. Kiểm tra lại XP, vàng, vật liệu, chi phí rèn, nâng cấp, 35 bước nhiệm vụ và bảy ấn mỗi người. A còn 536.542 vàng, kiếm revision 10. B còn 554.094 vàng, kiếm revision 16. Cả hai giữ đúng instance đời 1, T7 và 140/140. Đây là số liệu của một lượt có RNG.
+
+Tái hiện với tên lượt mới bằng `python -B tools/m4/seal_journey.py team --duo71` rồi `python -B tools/m4/audit_duo_climb.py team --duo71`. Cần cache QA71 và mã nguồn tương ứng. Trình chạy tạo bản sao DuoClimb trong thư mục tạm của lượt để đổi lời gọi ghi thưởng. Bản QA64 cũ giữ nguyên. Đã đối chiếu lại bảy bản lưu QA64, kết quả nghiệp vụ khớp báo cáo trước.
+
+Giới hạn gồm vị trí và đóng góp mô phỏng, phản hồi giao vật phẩm giả lập, chưa có sát thương nhận, chết hay chi phí sửa đồ. Không dùng số lượt săn này để kết luận thời lượng chơi, cân bằng kinh tế hay kết quả hai client.
+
 ## JAR 64 · Hai nhân vật chung đội, hai tiến trình riêng
 
 [Hành trình](probe/DuoClimb.java) · [Đối soát độc lập](../../tools/m4/audit_duo_climb.py) · [Số liệu và SHA-256](duo-journey64.json)
