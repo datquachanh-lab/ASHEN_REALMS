@@ -6,7 +6,7 @@
 
 [Tổng quan mới nhất](PROJECT_REVIEW.md) · [Gói dữ liệu chín thế giới cho sandbox](review/m5/SUMMIT80.md) · [Lò Rèn sau nâng hụt](review/m4/NEXUS.md) · [Hướng dẫn kiếm đá T1](review/m4/HUNTING_ATLAS.md)
 
-Core Townwalk80 đạt 2.057/2.057 kiểm thử hồi quy offline. Gói dữ liệu đã được kiểm tra tĩnh. Chưa chạy Paper hoặc client trên gói này. GitHub lưu mã, địa hình và tài liệu. JAR đã nghiệm thu cùng metadata Paper của chín thế giới cần lấy từ bộ nhớ cục bộ.
+Core Townwalk80 đạt 2.057/2.057 kiểm thử hồi quy offline. [Paper đã nạp và khởi động lại Summit80](review/m5/summit80-paper.json) với hai gói tài nguyên trên localhost, không có người chơi. Chưa kiểm hiển thị trong game. GitHub lưu mã, địa hình và tài liệu. JAR cùng metadata Paper của chín thế giới cần lấy từ bộ nhớ cục bộ.
 
 ### Mốc lịch sử Townwalk45
 

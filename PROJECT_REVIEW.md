@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit80 · Paper localhost](review/m5/SUMMIT80.md#paper-localhost)**. Khởi động mới và khởi động lại sạch với Core 80, BetterModel 2.2.0 và ValtheraVisuals 0.3. Chín UUID thế giới khớp, hai gói HTTP đúng SHA-256 trong cả hai phiên. SQLite V4 toàn vẹn, không có nhân vật. Chưa kiểm client, gameplay hoặc xác thực trực tuyến. Các ghi chú chưa chạy Paper dưới đây phản ánh thời điểm đóng gói trước phép thử này.
+
 **[Summit80 · Ngoại hình tùy chọn](review/m5/SUMMIT80.md#ngoại-hình-tùy-chọn)**. Đã tách riêng bộ BetterModel 2.2.0 và ValtheraVisuals 0.3 có TowerPack. Kiểm tĩnh 161 mẫu theo tầng, 1.275 mục chọn model và 6.683 tệp thành phần. Hai lần đóng gói cho cùng [SHA-256](review/m5/summit80-visuals.json). Chưa kiểm nạp đồng thời trên Paper hoặc hiển thị trong game với Core 80.
 
 **[Summit80 · Dữ liệu sandbox mới](review/m5/SUMMIT80.md)**. Gói thử cục bộ gồm Core 80, cấu hình và 9 thế giới. Hai lần đóng gói cho cùng SHA-256. Kiểm tĩnh 260 region, 25 điểm cổng và điểm đáp, 5 vị trí ở quảng trường. Chưa thử khởi động. Không chứa hồ sơ A/B.
