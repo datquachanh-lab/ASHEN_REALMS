@@ -2,6 +2,22 @@
 
 ## Từ ấn thứ bảy tới kết cục IV · QA64 offline
 
+### Lỗi ghi ở thành viên thứ hai
+
+`GuardianArena.end` gọi `ValtheraLoot.guardian` riêng cho từng người. Mỗi lần gọi có giao dịch SQLite riêng cho thưởng và tiến độ. Nếu lần sau thất bại, lần trước có thể đã hoàn tất.
+
+Trên bản sao tạm thứ hai sau bỏ phiếu, [công cụ thử](../../tools/m5/EndlessPairProbe.java) dùng trigger TEMP chỉ trên kết nối thử để từ chối ghi ENDLESS của người thứ hai. [Đối chiếu SQLite](../../tools/m5/check_finale.py) sau khi JVM kết thúc cho kết quả sau.
+
+| Mốc | Kết quả |
+|---|---|
+| Trận đôi `cc3a1bea-d32e-4816-a8c8-0fb49b89f421` | Người đầu có hai dòng thưởng và tiến độ. Với người thứ hai, so sánh hai chiều players, material_balances và item_tx_ledger cho thấy không có thay đổi. |
+| JVM mới, phiên mới | Người đầu ở chặng 2, người sau ở chặng 1. Tra cứu theo mã trận chỉ người đầu có biên nhận. Dịch vụ từ chối ghép hai chặng khác nhau. |
+| Trận solo mới `f7a82813-1481-41ec-9381-e66a8dc92a3d` | Người chậm thắng chặng 1. Chỉ thêm hai dòng cho người này với mã trận mới. Hai dòng trước không đổi. Cả đội đủ điều kiện đăng ký chặng 2 ở Sylvaris. |
+
+**Giới hạn**. Đây là rollback xác định, không phải sự cố mất điện hoặc commit chưa rõ. Chưa xác minh trên Paper. Người thứ hai không được bù trận cũ. Khi xảy ra thực tế, lưu mã trận và kiểm `/ashen quest boss <mã-trận>` cho từng người trước khi xử lý. Nếu không xác định được commit, dừng đối soát, không tự cấp hoặc gửi lại. Chỉ cân nhắc đánh chặng mới sau khi xác minh rollback và đủ điều kiện an toàn.
+
+SHA-256 log thử `3EEB93C3B9BAE26BBDF30E1BE57E1016F3CADBED1DBE1B03A2C422804F840CD2`. Không thay đổi Core, schema V4 hoặc DB gốc.
+
 ### Tổ đội qua hai vòng
 
 [Phép thử hai nhân vật](../../tools/m5/EndlessPairProbe.java) chạy sau bước kiểm hai phiếu bên dưới, trên cùng bản sao tạm. Công cụ mô phỏng phiên, vị trí, đóng góp sát thương và đòn kết liễu. JAR QA64 thực hiện xét quyền, tạo thử thách, tính thưởng và lưu tiến độ.
