@@ -21,7 +21,24 @@ Mùa sandbox-82 dùng ngưỡng hai phiếu. Khi hòa, cần thêm phiếu hợp
 
 Để nhánh I hoạt động, bản sao bật hồi phục thụ động. Hồi phục cơ bản có thể xảy ra trước khi bỏ phiếu. Phần cộng thêm của Phong Ấn chỉ áp dụng khi nhánh I thắng. Đây là khác biệt gameplay so với cấu hình Summit80. Giữ nguyên công thức Core và mặc định dự án.
 
-## Kết quả trên Paper
+## Paper với bốn hồ sơ thử đủ bảy ấn
+
+[Bằng chứng](seasons82.json) · [Plugin đo](../../tools/m5/Season82Probe.java) · [Đối chiếu SQLite](../../tools/m5/seasons82.py)
+
+Sau lượt kiểm tra máy chủ trống, đã chạy bốn bản sao độc lập cùng mùa sandbox-82. Mỗi bản dùng bốn trong tám hồ sơ tổng hợp của fixture Hội đồng trước đây. Gọi dịch vụ ValtheraJournal qua Paper, không nhấp bục. Mỗi nhánh thử xem trước, bỏ phiếu, gửi lại và đọc sổ. Khi hòa 1–1, chưa có kết cục. Tỷ số 2–1 chốt mùa. Phiếu thứ tư và các lần gửi lặp không tạo thêm biên nhận.
+
+| Nhánh thắng | Kiểm ngay sau khi đọc lại mùa và sau khi Paper tự khôi phục |
+|---|---|
+| I | Chỉ cờ Phong Ấn của PaperValthera bật |
+| II | Chỉ dịch vụ Tro Tàn báo hoạt động |
+| III | Chỉ cờ Thần Quyền bật. Danh hiệu thuộc hai người bỏ phiếu thắng, không hiện cho người chọn nhánh khác hoặc chưa bỏ phiếu |
+| IV | Chỉ Tháp Vô Tận mở. Cả bốn hồ sơ đọc được chặng 1 tại tầng 1 |
+
+Tám lượt thoát mã 0. Bốn bản sao đều giữ 1.316 biên nhận ban đầu và chỉ thêm ba phiếu. Đã đối chiếu mã giao dịch, vị trí, người bỏ phiếu, đời nhân vật, nội dung và checksum. Sau restart, toàn bộ hàng của 16 bảng giữ nguyên so với lần tắt đầu. Không có client. Chưa đo sát thương, hồi HP hay rơi đá trong chiến đấu thực tế trên bản này. Lỗi lấy khóa xác thực khi ngoại tuyến vẫn có ở mỗi lượt.
+
+Dùng `python -B tools/m5/seasons82.py --report-only` để đọc lại log và hai mốc SQLite mỗi nhánh. Đã dọn các tệp địa hình, tài nguyên và thư viện tạm trùng từng byte với nguồn trong bốn bản sao. Không tái khởi động các bản sao đã dọn. Chế độ `--run` chỉ dùng cho một lần kiểm mới trên máy QA được duyệt, yêu cầu thư mục m4_seasons82 chưa tồn tại và cache M4.
+
+## Kết quả trên Paper khi chưa có hồ sơ
 
 Cả hai lượt khởi động đều nạp đủ dịch vụ. [Plugin đo riêng](../../tools/m5/Council82Probe.java) kiểm 17 bục trống và ít nhất một phía trước hoặc sau có nền chắc, trống chỗ đứng. Tọa độ khớp hàm chọn 6 phe, 7 tầng danh vọng và 4 kết cục. Không có hiệu ứng kết cục nào hoạt động trước khi có phiếu. Chưa kiểm nhấp bục, đi bộ đến bục, bỏ phiếu và hiệu ứng sau khi chốt trên JAR 82.
 

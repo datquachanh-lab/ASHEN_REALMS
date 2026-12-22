@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit82 · Bốn kết cục qua restart](review/m5/seasons82.json)**. Sau phép thử máy chủ trống, đã kiểm bỏ phiếu qua ValtheraJournal trong bốn sandbox Paper. Hòa 1–1, chốt 2–1, chặn phiếu lặp và muộn. Khôi phục đúng một nhánh trên mỗi bản sau restart. Cả 16 bảng khớp trước và sau khởi động lại. Hồ sơ tổng hợp, chưa kiểm thao tác client hoặc chiến đấu thực.
+
 **[Summit82 · Hội đồng](review/m5/SUMMIT82.md)**. Gói riêng dùng Core 82 và toàn bộ ngoại hình Summit80. Chỉ cấu hình sandbox mới bật thêm hồi thụ động và ba nhánh kết cục còn thiếu. [Hai lượt Paper](review/m5/summit82-paper.json) kiểm đủ 17 bục. Không có hiệu ứng kết cục khi chưa có phiếu. Ghi nhận sau mốc offline dưới đây. Chưa kiểm phiếu, lệnh bang hội trong game hoặc client trên bản này.
 
 **[Townwalk82 · Xác nhận giải tán bang](review/m4/GUILD.md)**. Lệnh rời bang của bang chủ kiểm điều kiện và yêu cầu xác nhận trong 400 tick. Mã bang mới ngăn dùng lại phiếu với bang trùng tên. Giữ nguyên quyền sở hữu kho và SQLite V4. [28/28 tập trung, 2.070/2.070 hồi quy](review/m4/guild-closure82.json). Paper và client chưa chạy trên bản này.

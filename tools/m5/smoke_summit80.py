@@ -85,7 +85,7 @@ def delivered(pid):
     return result
 
 
-def run(server, phase, *, core_hash=CORE, wait_for=''):
+def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0):
     local(server)
     check(digest((server / 'plugins/AshenRPG.jar').read_bytes()) == core_hash, 'Core')
     for name, pin in PROOF['pins'].items():
@@ -134,9 +134,10 @@ def run(server, phase, *, core_hash=CORE, wait_for=''):
     db = server / 'plugins/AshenRPG/ashen_realms.db'
     with sqlite3.connect(db.as_uri()+'?mode=ro&immutable=1', uri=True) as con:
         check(con.execute('pragma integrity_check').fetchall() == [('ok',)], 'SQLite')
-        check(not con.execute('select 1 from players limit 1').fetchone(), 'player rows')
+        characters = con.execute('SELECT count(*) FROM players').fetchone()[0]
+        check(characters == expected_characters, 'player rows')
     result = dict(log_sha256=digest(log.read_bytes()), map_ids=maps, bytes_served=sizes,
-                  exit=proc.returncode, players=0, db_integrity='ok', character_rows=0,
+                  exit=proc.returncode, players=0, db_integrity='ok', character_rows=characters,
                   offline_key_failure='Failed to request yggdrasil public key' in text)
     (server.parent / (phase+'.json')).write_text(json.dumps(result, indent=2))
     return result

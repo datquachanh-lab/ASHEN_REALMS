@@ -2,7 +2,7 @@
 
 **Townwalk82 · Đang phát triển M6 · RELEASE HOLD**
 
-[Summit82](review/m5/SUMMIT82.md) · Một gói QA cho chín thế giới, Core 82, ngoại hình và bốn kết cục. Paper đã kiểm 17 bục và trạng thái trước bỏ phiếu qua hai lần khởi động. Chưa kiểm gameplay bằng client.
+[Summit82](review/m5/SUMMIT82.md) · Một gói QA cho chín thế giới, Core 82, ngoại hình và bốn kết cục. Paper đã kiểm 17 bục và khôi phục từng kết cục sau restart trên bốn bản sao với hồ sơ tổng hợp. Chưa kiểm gameplay bằng client.
 
 [Bang hội](review/m4/GUILD.md) · Bang chủ cần xác nhận riêng khi giải tán. Kiểm lại thành viên và tồn kho trong giao dịch. Core 82 đạt [2.070/2.070 ca offline](review/m4/guild-closure82.json), chưa chạy Paper hoặc client.
 
