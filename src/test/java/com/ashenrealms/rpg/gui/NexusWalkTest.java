@@ -4,6 +4,40 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.ashenrealms.rpg.gui.NexusWalk.*;
 import static com.ashenrealms.rpg.gui.TowerDirectory.Gate;
 class NexusWalkTest {
+    @Test void dawnwatchStallLeavesRoomForBothShoulders(){
+        var route=com.ashenrealms.rpg.world.TowerPortal.Route.DAWNWATCH;
+        int here=key(-36,27), to=next(route,-36,27);
+        assertEquals(key(-36,33),to);
+        var bend=align(route,here,to,-35.820,27.700);
+        assertNotNull(bend);
+        assertEquals(27.700,bend.z());
+        assertEquals(-35.5,bend.x());
+        assertTrue(bend.x()-.3 > -36);
+        assertNull(align(route,here,to,-35.5,27.7));
+        assertNull(align(route,here,to,-35.18,27.7));
+        assertNull(align(route,key(-36,17),next(route,-36,17),-35.82,17.925));
+    }
+    @Test void bendsAlwaysStayInCurrentCellAndAlignWithNextLeg(){
+        var directions=new java.util.HashSet<String>();
+        for(var g:Gate.values())for(int bx=-60;bx<=60;bx++)for(int bz=-60;bz<=60;bz++){
+            int here=key(bx,bz),to=next(g,bx,bz);
+            if(to<0 || to==here)continue;
+            for(double edge:new double[]{.1,.9}){
+                var bend=align(g.route,here,to,bx+edge,bz+edge);
+                if(bend==null)continue;
+                assertEquals(bx,(int)Math.floor(bend.x()));
+                assertEquals(bz,(int)Math.floor(bend.z()));
+                if(x(to)==bx){
+                    assertEquals(bx+.5,bend.x());assertEquals(bz+edge,bend.z());
+                    directions.add(z(to)>bz?"S":"N");
+                }else{
+                    assertEquals(bz+.5,bend.z());assertEquals(bx+edge,bend.x());
+                    directions.add(x(to)>bx?"E":"W");
+                }
+            }
+        }
+        assertEquals(java.util.Set.of("E","W","N","S"),directions);
+    }
     @Test void allGatesReachableFromTheSouthLanding(){
         for(var gate:Gate.values())verify(gate,0,12);
     }

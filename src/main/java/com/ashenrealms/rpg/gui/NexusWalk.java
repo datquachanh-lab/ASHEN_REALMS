@@ -78,6 +78,24 @@ public final class NexusWalk {
         for(int i=0;i<6 && path[k]!=k && path[k]-k==step;i++)k=path[k];
         return k;
     }
+    record Bend(double x,double z){}
+    // A 0.6-wide player can clip the next corner even if the centre ray is clear.
+    // Align across the current cell before walking past a blocked neighbour.
+    static Bend align(Route route,int here,int to,double px,double pz){
+        if(here<0 || to<0 || here==to)return null;
+        int dx=Integer.signum(x(to)-x(here)), dz=Integer.signum(z(to)-z(here));
+        double cx=x(here)+.5, cz=z(here)+.5;
+        double offset=dx==0?px-cx:pz-cz;
+        if(Math.abs(offset)<=.19)return null;
+        int side=offset<0?-1:1;
+        var path=(route==Route.ETERNAL_HOME?FINALE:HUB).get(route);
+        int distance=Math.abs(x(to)-x(here))+Math.abs(z(to)-z(here));
+        for(int step=1;step<=distance;step++){
+            int adjacent=key(x(here)+step*dx+(dx==0?side:0),z(here)+step*dz+(dz==0?side:0));
+            if(adjacent<0 || path[adjacent]<0)return dx==0?new Bend(cx,pz):new Bend(px,cz);
+        }
+        return null;
+    }
     public boolean advance(Player p,int tick){
         var origin=route.origin;
         if(!origin.world().equals(p.getWorld().getName()))return false;
@@ -97,10 +115,16 @@ public final class NexusWalk {
             p.sendMessage("§7Đã dừng dẫn đường. Mở /ashen tower để chọn lại.");
             return false;
         }
+        at.add(0,.55,0);
+        var bend=align(route,here,to,at.getX(),at.getZ());
+        if(bend!=null){
+            at.setX(bend.x());
+            at.setZ(bend.z());
+            p.spawnParticle(Particle.END_ROD,at,1,0,0,0,0);
+        }
         var delta=new org.bukkit.util.Vector(x(to)+.5-at.getX(),0,z(to)+.5-at.getZ());
         int n=(int)Math.ceil(delta.length()*2);
         delta.multiply(1d/n);
-        at.add(0,.55,0);
         for(int i=0;i<n;i++)p.spawnParticle(Particle.END_ROD,at.add(delta),1,0,0,0,0);
         return true;
     }

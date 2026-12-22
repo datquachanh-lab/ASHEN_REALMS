@@ -32,6 +32,19 @@ Trên bản lưu Townwalk46, ván gỗ tại (-37, 100, 28) kết thúc ở X=-3
 
 Đối chiếu NexusWalk.next của bản 47 ở ô (-36,27) cho điểm hướng tới (-35.5,33.5). Tâm làn trống nhưng đoạn nối từ người chơi đứng lệch ngay sát quầy có thể cắt góc. Không có bản ghi từng tick để kết luận người chơi đi đúng theo hạt sáng hay thuật toán dẫn đường sai. Không di dời quầy trong lượt kiểm tra này.
 
+### Townwalk49 · Chỉ dẫn khi đứng lệch tâm
+
+NexusWalk kiểm tra các ô bên cạnh ở phía người chơi đang lệch trong đoạn đường thẳng sắp hiển thị. Nếu người chơi lệch hơn 0,19 khối và phía đó có ô bị chặn, điểm sáng đầu tiên đưa hướng dẫn về giữa làn theo chiều ngang. Mục tiêu cuối, thời gian dẫn đường, độ rộng người chơi và công trình không đổi. Đây là gợi ý bằng hạt sáng, người chơi vẫn tự di chuyển.
+
+Đối chiếu tĩnh trên world_nexus đã dừng của Townwalk46. Với X=-35,820 và Z từ 18,700 đến 27,700 cách nhau một khối, dùng điểm đích từ NexusWalk.next và điểm rẽ từ NexusWalk.align. Lấy mẫu cách nhau tối đa 0,001 khối, xét thân rộng 0,6 tại Y=100 và 101. Cột hàng rào đứng riêng, tuyết mỏng một lớp. Kết quả chỉ áp dụng cho mười đoạn tiếp cận này.
+
+| Z bắt đầu | Đoạn thẳng cũ | Đường sáng mới |
+|---|---|---|
+| 18,700 đến 24,700 | 7 đoạn thông | 7 đoạn thông |
+| 25,700 đến 27,700 | 3 đoạn chạm ván (-37,100,28) | 3 đoạn thông |
+
+Kiểm lại trên client bằng cách đi sát mép quầy, dừng trước Z=27,7 rồi đi theo điểm sáng ngang. Kiểm cả trường hợp ở giữa làn để phát hiện chỉ dẫn thừa. Chưa có kết quả client cho bản 49.
+
 ## Chiều về Nexus
 
 Bản lưu Townwalk46 có đúng một lớp tuyết trên bệ vàng tại (0, 100, 44). TrainingGate trước đây yêu cầu không khí ở chân nên có thể từ chối chiều về. Townwalk48 cho phép một lớp tuyết duy nhất ở tọa độ này, vẫn kiểm thế giới, khối vàng dưới chân, không khí trên đầu, biên giới và chunk đã nạp. Không sửa thế giới hay nới điều kiện ở bãi tập.

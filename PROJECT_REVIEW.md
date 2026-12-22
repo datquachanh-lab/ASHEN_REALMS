@@ -1,5 +1,7 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+Townwalk49 · [Đường sáng tránh góc quầy](review/m4/QA12_SKYDIVE.md#townwalk49--chỉ-dẫn-khi-đứng-lệch-tâm). Đạt 24/24 tập trung và 2.004/2.004 hồi quy. Kiểm tra hình học 10 đoạn tiếp cận, còn chờ kiểm tra client. JAR thử gồm cả sửa chiều về Townwalk48, SHA-256 `CEA3C8D443F2B11E9A7EAEF04DFFDCE5ABD5F16B9B4E300C4B9EE1A0A1E5C08A`.
+
 Townwalk48 · [Chiều về Nexus khi có tuyết](review/m4/QA12_SKYDIVE.md#chiều-về-nexus). Đạt 24/24 tập trung, 2.002/2.002 hồi quy. Chưa đưa bản sửa chiều về vào phiên thử Townwalk47.
 
 Townwalk47 · [QA12 chiều đi và đăng nhập lại](review/m4/QA12_SKYDIVE.md) đạt với A trên Paper. A từ mái xuống quảng trường, thấy thông báo chưa có đội, vào Valthera qua cổng rồi đăng nhập lại đúng Dawnwatch. Còn vướng mép quầy khi đi lệch tâm. Đạt 24/24 tập trung và 2.000/2.000 hồi quy.
