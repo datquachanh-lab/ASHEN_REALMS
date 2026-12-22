@@ -2,7 +2,19 @@
 
 ## Từ ấn thứ bảy tới kết cục IV · QA64 offline
 
-### Lỗi ghi ở thành viên thứ hai
+### QA71 · Ghi thưởng Guardian cả nhóm
+
+`GuardianTrial.finish` xác định danh sách đủ điều kiện sau khi lọc hiện diện và đóng góp. `GuardianArena.end` gửi danh sách này một lần tới `ValtheraLoot.guardianTeam`. Nhóm 2–5 người dùng cùng giao dịch SQLite và kiểm đời từng người. Mỗi người vẫn có biên nhận riêng. Hàm trả thưởng đơn chỉ chấp nhận trường hợp đúng một người đủ điều kiện. Thiếu người, trùng người, trộn các trận hoặc lẫn biên nhận đã có với lượt ghi mới đều bị chặn. Chỉ công bố thay đổi sau commit.
+
+**Đã kiểm offline** trên JAR `74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136`. [Công cụ đối chiếu](../../tools/m5/check_atomic_guardian.py) chạy [phép thử](../../tools/m5/AtomicGuardianProbe.java) trên bản sao hồ sơ QA64, dùng hai JVM liên tiếp sau bỏ phiếu. Chạy `python -B tools/m5/check_atomic_guardian.py` tại gốc có cache kiểm thử và đúng hai JAR QA64, QA71.
+
+- Trận `09c42a2e-98cd-4de1-ab2a-c902e786bb57` gây lỗi bằng trigger TEMP khi đã có một dòng tiến độ trong giao dịch và sắp ghi dòng thứ hai. Cả hai vẫn ở chặng 1, không có biên nhận trận. Sau khi đóng JVM, so sánh hai chiều cả 16 bảng không thấy thay đổi.
+- Trận mới `c2f12935-2022-4c64-a794-96a647526518` bắt đầu ở chặng 1. Cả hai lên chặng 2. Gửi lại theo thứ tự ngược giữ nguyên hai mã thưởng. SQLite chỉ thêm hai thưởng và hai dòng tiến độ. Vàng và nguyên liệu từng người khớp.
+- Lượt tập trung đầu có 2 lỗi do hai ca trong ValtheraJournalTest gọi riêng từng người. Đã chuyển sang API nhóm, giữ các kiểm tra quyền nhận và biên nhận. Lượt sau 426/426 trong 93 XML. Hồi quy 2.055/2.055 trong 295 XML, không bỏ qua. Đã so 717 đầu vào sau chuẩn hóa xuống dòng với bản đóng gói. Log thử Guardian SHA-256 `9d0104e262244363e31a4c971348707e697a7bc3414d12ed52d6e55c0a27e355`.
+
+Giới hạn còn lại gồm tương tác người chơi trên Paper, dừng đột ngột và commit chưa rõ. Khi một giao dịch thất bại trước commit, cả nhóm chưa được ghi thưởng. Không tự thử lại hoặc bù dữ liệu cũ. Công cụ dùng đường gọi từng người bên dưới chỉ tái hiện trên JAR QA64.
+
+### QA64 · Lỗi ghi ở thành viên thứ hai trước khi sửa
 
 `GuardianArena.end` gọi `ValtheraLoot.guardian` riêng cho từng người. Mỗi lần gọi có giao dịch SQLite riêng cho thưởng và tiến độ. Nếu lần sau thất bại, lần trước có thể đã hoàn tất.
 

@@ -1191,7 +1191,9 @@ class ValtheraJournalTest {
         var winners=fight.finish(kill,finisher.life(),team,1);
         assertEquals(Set.of(tank,healer,other),new HashSet<>(winners.stream().map(GuardianTrial.Victory::recipient).toList()));
         assertTrue(fight.finish(kill,finisher.life(),team,minimum).isEmpty());
-        for(var victory:winners)assertTrue(loot.guardian(victory).join().creditedNow());
+        var payouts=loot.guardianTeam(winners).join();
+        assertEquals(winners.size(),payouts.size());
+        for(var victory:winners)assertTrue(payouts.get(victory.recipient().owner()).creditedNow());
         for(var m:team){
             actor=m.owner();
             assertEquals(m.equals(finisher)||m.equals(passive)?4:5,visit(warden).completed());
@@ -1340,11 +1342,16 @@ class ValtheraJournalTest {
         var solo=second.finish(new ValtheraLoot.Kill(secondId,f.u,1,GuardianTrial.ID,8,1),team.getFirst().life(),team);
         assertEquals(List.of(team.getFirst()),solo.stream().map(GuardianTrial.Victory::recipient).toList());
         Set<UUID> receipts=new HashSet<>();
+        var payouts=loot.guardianTeam(winners).join();
+        var replay=loot.guardianTeam(winners).join();
+        assertEquals(winners.size(),payouts.size());
         for(var win:winners) {
-            var receipt=loot.guardian(win).join();
+            var receipt=payouts.get(win.recipient().owner());
             assertTrue(receipts.add(receipt.receipt()));
             assertTrue(receipt.creditedNow());
-            assertFalse(loot.guardian(win).join().creditedNow());
+            var repeated=replay.get(win.recipient().owner());
+            assertFalse(repeated.creditedNow());
+            assertEquals(receipt.receipt(),repeated.receipt());
         }
         for (int i=0;i<5;i++) {
             actor=team.get(i).owner();

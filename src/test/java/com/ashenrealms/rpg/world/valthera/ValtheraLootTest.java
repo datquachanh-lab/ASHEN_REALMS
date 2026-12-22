@@ -146,6 +146,63 @@ class ValtheraLootTest {
         result.materials().forEach((key,qty)->assertEquals(qty.longValue(),actual.get(key)));
         assertTrue(db.forGeneration(owner,1,c->ledger.findPendingByOwner(c,owner).isEmpty()).join());
     }
+    List<GuardianTrial.Victory> team(int count){
+        var journal=new ValtheraJournal(db,rules,manager::syncCachedGold);
+        var world=UUID.randomUUID();
+        var members=new ArrayList<GuardianTrial.Member>();
+        for(int i=0;i<count;i++){
+            UUID id=i==0?owner:UUID.randomUUID();
+            if(i!=0)create(id);
+            var m=victory(kill(id)).recipient();
+            var life=new com.ashenrealms.rpg.skills.SkillPorts.Life(m.life().session(),1,world);
+            members.add(new GuardianTrial.Member(life,1,m.level()));
+        }
+        var trial=GuardianTrial.prepare(rules,journal,members.stream()
+                .map(m->new GuardianTrial.Entry(m,rules.arenaCenter())).toList()).join();
+        trial.begin(encounter,members,10);
+        for(var m:members)assertTrue(trial.damage(encounter,m,10));
+        var winners=trial.finish(kill(owner),members.getFirst().life(),members,10);
+        assertEquals(count,winners.size());
+        return winners;
+    }
+    @Test void failedSecondGuardianRollsBackBoth(){
+        var wins=team(2);
+        var last=wins.getLast().recipient().owner();
+        for(var win:wins)manager.loadPlayer(win.recipient().owner(),"QA").join();
+        db.forGeneration(last,1,c->{wallet.credit(c,last,"stone_t1",Long.MAX_VALUE);return true;}).join();
+        assertThrows(CompletionException.class,()->loot.guardianTeam(wins).join());
+        assertFalse(db.requiresReconciliation());
+        for(var win:wins){
+            var id=win.recipient().owner();
+            assertTrue(loot.guardianReceipts(id,1,encounter).join().isEmpty());
+            var row=db.forGeneration(id,1,c->new CharacterRepository().findByUuid(c,id).orElseThrow()).join();
+            assertEquals(0,row.getGold()+row.getXp());
+            assertEquals(id.equals(last)?Map.of("stone_t1",Long.MAX_VALUE):Map.of(),balances(id));
+        }
+    }
+    @Test void validateFullRosterAndReplayAfterReopen() throws Exception {
+        var wins=team(5);
+        assertThrows(CompletionException.class,()->loot.guardian(wins.getFirst()).join());
+        assertThrows(CompletionException.class,()->loot.guardianTeam(wins.subList(0,4)).join());
+        var duplicate=new ArrayList<>(wins);
+        duplicate.set(4,wins.getFirst());
+        assertThrows(CompletionException.class,()->loot.guardianTeam(duplicate).join());
+        var first=loot.guardianTeam(wins);
+        var second=loot.guardianTeam(wins.reversed());
+        var results=first.join();
+        assertEquals(5,results.size());
+        assertTrue(results.values().stream().allMatch(ValtheraLoot.Result::creditedNow));
+        assertTrue(second.join().values().stream().noneMatch(ValtheraLoot.Result::creditedNow));
+        close();
+        open();
+        var replay=loot.guardianTeam(wins).join();
+        results.forEach((id,r)->{
+            assertEquals(r.receipt(),replay.get(id).receipt());
+            assertFalse(replay.get(id).creditedNow());
+            assertEquals(r.gold(),db.forGeneration(id,1,c->new CharacterRepository().findByUuid(c,id).orElseThrow().getGold()).join().longValue());
+            assertEquals(1,loot.guardianReceipts(id,1,encounter).join().size());
+        });
+    }
     @Test void isolatedRecipientsAndConflicts() {
         UUID other = UUID.randomUUID();
         create(other);

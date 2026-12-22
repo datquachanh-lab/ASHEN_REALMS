@@ -1,6 +1,6 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
-**[Rủi ro thưởng Guardian khi ghi lỗi](review/m4/COUNCIL.md)**. Trên bản sao QA64, một người có thể đã nhận thưởng trong khi giao dịch của người kia bị hoàn nguyên. Mở JVM mới vẫn lệch chặng. Người chậm thắng một trận solo mới thì đội vào được chặng 2. Chưa có cơ chế tự phục hồi phần thưởng trận cũ trong ca này.
+**[QA71 · Ghi thưởng Guardian cả nhóm](review/m4/COUNCIL.md)**. Đã sửa lỗi lệch chặng của QA64 trên bản phát triển. Lỗi ghi người thứ hai hoàn nguyên cả nhóm trên SQLite thử. Đạt 426/426 tập trung và 2.055/2.055 hồi quy offline. Chưa thử trên Paper. Không bù các trận cũ.
 
 **[Hội đồng và Tháp Vô Tận](review/m4/COUNCIL.md)**. Hai hồ sơ tổng hợp QA64 mở Tháp bằng hai phiếu và vượt 8 chặng offline. Gửi lại 16 kết quả sau khi mở lại SQLite đều trả đúng biên nhận cũ. Vàng và nguyên liệu khớp từng chủ sở hữu. Chưa xác minh bằng người chơi trên Paper.
 

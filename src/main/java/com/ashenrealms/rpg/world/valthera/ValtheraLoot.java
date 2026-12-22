@@ -160,16 +160,55 @@ public final class ValtheraLoot {
     }
 
     public CompletableFuture<Result> guardian(GuardianTrial.Victory victory) {
+        if(victory.eligibleCount()!=1)
+            return CompletableFuture.failedFuture(new IllegalArgumentException("Incomplete Guardian team"));
         Kill kill=victory.kill();
-        return atomic(db,kill.owner,kill.generation,c->{
-            var result=stage(c,kill,new SplittableRandom());
-            var upper=route==null?null:route.species(kill.mob);
-            if (result.result.creditedNow()) ValtheraJournal.recordVictory(c,
-                    upper!=null?upper.quests():Khazrund.GUARDIAN.equals(kill.mob)?mines.quests():Sylvaris.GUARDIAN.equals(kill.mob)?forest.quests():rules.quests(),victory);
-            if(result.result.creditedNow() && reputation!=null)reputation.earned(c,kill,true);
-            if(result.result.creditedNow() && victory.run()!=null)EndlessTower.record(c,victory,route);
-            return result;
-        },Settlement::publish).thenApply(Settlement::result);
+        return atomic(db,kill.owner,kill.generation,c->stageGuardian(c,victory),Settlement::publish)
+                .thenApply(Settlement::result);
+    }
+    private Settlement stageGuardian(Connection c,GuardianTrial.Victory victory)throws SQLException {
+        var kill=victory.kill();
+        var result=stage(c,kill,new SplittableRandom());
+        if(!result.result.creditedNow())return result;
+        var upper=route==null?null:route.species(kill.mob);
+        ValtheraJournal.recordVictory(c,
+                upper!=null?upper.quests():Khazrund.GUARDIAN.equals(kill.mob)?mines.quests():Sylvaris.GUARDIAN.equals(kill.mob)?forest.quests():rules.quests(),victory);
+        if(reputation!=null)reputation.earned(c,kill,true);
+        if(victory.run()!=null)EndlessTower.record(c,victory,route);
+        return result;
+    }
+
+    /** One SQLite commit per finish. Excluded party members are not part of the settlement. */
+    public CompletableFuture<Map<UUID,Result>> guardianTeam(List<GuardianTrial.Victory> winners) {
+        var team=List.copyOf(winners);
+        if(team.isEmpty())return CompletableFuture.completedFuture(Map.of());
+        var first=team.getFirst();
+        var primary=first.recipient();
+        if(team.size()==1)return guardian(first).thenApply(result->Map.of(primary.owner(),result));
+        var owners=new LinkedHashMap<UUID,Long>();
+        for(var win:team){
+            var m=win.recipient();
+            if(!first.sameFinish(win) || first.eligibleCount()!=team.size()
+                    || owners.putIfAbsent(m.owner(),m.characterGeneration())!=null)
+                return CompletableFuture.failedFuture(new IllegalArgumentException("Invalid Guardian team"));
+        }
+        return db.forOwners(owners,c->transaction(db,primary.owner(),primary.characterGeneration(),c,tx->{
+            var staged=new LinkedHashMap<UUID,Settlement>();
+            for(var win:team){
+                var m=win.recipient();
+                if(GenerationFence.state(tx,m.owner())!=m.characterGeneration())throw new SQLException("Stale Guardian team");
+                try(var scope=GenerationFence.bind(tx,m.owner(),m.characterGeneration())){
+                    staged.put(m.owner(),stageGuardian(tx,win));
+                }
+            }
+            long fresh=staged.values().stream().filter(s->s.result.creditedNow()).count();
+            if(fresh!=0 && fresh!=team.size())throw new SQLException("Partial Guardian history");
+            return staged;
+        },batch->batch.values().forEach(Settlement::publish))).thenApply(batch->{
+            var results=new HashMap<UUID,Result>();
+            batch.forEach((id,s)->results.put(id,s.result));
+            return Map.copyOf(results);
+        });
     }
 
     public CompletableFuture<Result> settle(Kill kill) {

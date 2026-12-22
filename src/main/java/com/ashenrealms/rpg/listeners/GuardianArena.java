@@ -473,9 +473,11 @@ final class GuardianArena implements Listener,AutoCloseable {
         var atDeath=present();
         var winners=trial.finish(claim.orElse(null),cast.life(),atDeath,lethalHp);
         var stage=trial.stage();
+        var settlement=loot.guardianTeam(winners);
         for(var victory:winners) {
             var m=victory.recipient();
-            loot.guardian(victory).whenComplete((result,error)->{
+            settlement.whenComplete((results,error)->{
+                var result=results==null?null:results.get(m.owner());
                 if(error!=null)combat.plugin.getLogger().log(Level.SEVERE,"Reconcile Guardian "+id+" "+m,error);
                 else combat.plugin.getLogger().info("Guardian "+id+" "+m.owner()+" "+result);
                 if(combat.plugin.isEnabled())combat.mailbox.post(()->{

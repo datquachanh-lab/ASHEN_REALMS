@@ -41,8 +41,12 @@ public final class GuardianTrial {
         private final int partySize;
         private final Valthera.Mob boss;
         private final EndlessTower.Run run;
+        private final List<Member> eligible;
+        boolean sameFinish(Victory other){return eligible==other.eligible;}
+        int eligibleCount(){return eligible.size();}
         EndlessTower.Run run(){return run;}
-        private Victory(UUID encounter,UUID world,Member recipient,int partySize,Valthera.Mob boss,EndlessTower.Run run) {
+        private Victory(UUID encounter,UUID world,Member recipient,int partySize,Valthera.Mob boss,EndlessTower.Run run,List<Member> eligible) {
+            this.eligible=eligible;
             this.run=run;
             this.boss=boss;
             this.encounter=encounter;
@@ -186,9 +190,9 @@ public final class GuardianTrial {
                 || current==null || kill.playerLevel()<killer.level || kill.playerLevel()>current.level) return List.of();
         if(minimum>0 && (!Double.isFinite(lethalHp) || lethalHp<=0))return List.of();
         attackers.merge(killer,minimum==0?0.0:lethalHp,GuardianTrial::plus);
-        return team.values().stream().filter(m->live.containsKey(m.owner()))
-                .filter(this::qualifies)
-                .map(m->new Victory(entity,world,live.get(m.owner()),team.size(),boss,run)).toList();
+        var eligible=team.values().stream().filter(m->live.containsKey(m.owner()))
+                .filter(this::qualifies).map(m->live.get(m.owner())).toList();
+        return eligible.stream().map(m->new Victory(entity,world,m,team.size(),boss,run,eligible)).toList();
     }
     private boolean qualifies(Member m){
         var help=assists.getOrDefault(m,Map.of());
