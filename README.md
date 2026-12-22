@@ -2,6 +2,8 @@
 
 **Townwalk80 · Đang phát triển M6 · RELEASE HOLD**
 
+[Ngoại hình Summit80](review/m5/SUMMIT80.md#ngoại-hình-tùy-chọn) · Đã đối chiếu 161 model quái với Core, 23 mẫu riêng cho mỗi tầng. Hai gói tài nguyên không trùng đường dẫn khi kiểm tra offline.
+
 [Tổng quan mới nhất](PROJECT_REVIEW.md) · [Gói dữ liệu chín thế giới cho sandbox](review/m5/SUMMIT80.md) · [Lò Rèn sau nâng hụt](review/m4/NEXUS.md) · [Hướng dẫn kiếm đá T1](review/m4/HUNTING_ATLAS.md)
 
 Core Townwalk80 đạt 2.057/2.057 kiểm thử hồi quy offline. Gói dữ liệu đã được kiểm tra tĩnh. Chưa chạy Paper hoặc client trên gói này. GitHub lưu mã, địa hình và tài liệu. JAR đã nghiệm thu cùng metadata Paper của chín thế giới cần lấy từ bộ nhớ cục bộ.
