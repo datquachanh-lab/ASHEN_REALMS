@@ -154,7 +154,10 @@ final class PaperParty {
         if(action.equals("ready") && args.length==2){announceReady(p,actor,group);return;}
         if(action.equals("endless") && args.length==2){announceStage(p,actor,group);return;}
         if(action.equals("list") && args.length<=2){
-            if(group==null){p.sendMessage(HELP);return;}
+            if(group==null){
+                p.sendMessage("§eBạn chưa có tổ đội. §fGõ /ashen party create để lập đội hoặc /ashen party accept <tên> để nhận lời mời.");
+                return;
+            }
             p.sendMessage("§6Tổ đội "+group.members().size()+"/5 · Mỗi người phải tự đăng ký tại sân Guardian.");
             p.sendMessage("§7/ashen party chat <tin> · /ashen party rally để báo điểm tập hợp");
             p.sendMessage("§7/ashen party ready · Kiểm chìa khóa và báo sẵn sàng cùng tầng trong 60 giây.");

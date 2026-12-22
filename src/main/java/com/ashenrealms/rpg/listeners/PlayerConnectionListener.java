@@ -20,6 +20,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
+import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 import org.bukkit.Location;
 
 import java.util.Objects;
@@ -36,6 +37,22 @@ public final class PlayerConnectionListener implements Listener {
 
     private static final long UNBOUND_SESSION_EPOCH = Long.MIN_VALUE;
     private final TowerResetRespawn<Player,Location> resetRespawn=new TowerResetRespawn<>();
+
+    // Paper resolves the highest surface before join, including saved rooftop logouts.
+    @EventHandler(priority=EventPriority.HIGH)
+    public void nexusLogin(PlayerSpawnLocationEvent event){
+        if(event.getPlayer().isDead())return;
+        var target=NexusLanding.resolve(event.getSpawnLocation(),!event.getPlayer().hasPlayedBefore());
+        if(target!=null)event.setSpawnLocation(target);
+    }
+
+    @EventHandler(priority=EventPriority.NORMAL)
+    public void nexusRespawn(PlayerRespawnEvent event){
+        if(event.getRespawnReason()!=PlayerRespawnEvent.RespawnReason.DEATH
+                || event.isBedSpawn() || event.isAnchorSpawn())return;
+        var target=NexusLanding.resolve(event.getRespawnLocation(),false);
+        if(target!=null)event.setRespawnLocation(target);
+    }
 
     @EventHandler(priority=EventPriority.HIGH)
     public void resetLanding(PlayerRespawnEvent event){

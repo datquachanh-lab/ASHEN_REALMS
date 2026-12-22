@@ -14,7 +14,7 @@ template=pf.src/'server'
 release=ROOT/'nexus04'
 archive=release/'Ashen-9-worlds-Regions.zip'
 manifest=read(release/'manifest.json')
-spawns={w:(0,100,0) if w==HUB else xyz for w,k,xyz,r in sites(7,True,(95,66,175)) if not r}
+spawns={w:(0,100,12) if w==HUB else xyz for w,k,xyz,r in sites(7,True,(95,66,175)) if not r}
 assert __debug__ and len(spawns)==9 and pf.sha(archive)==manifest['sha256']=='74f08091191f0e225c9bde226aef158527ce23520f8c072af13db075c9074c41'
 
 def prepare():

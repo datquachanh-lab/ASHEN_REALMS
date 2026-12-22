@@ -1,5 +1,9 @@
 ## Tiến độ 22/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+Townwalk47 · [Sửa điểm đến dưới đồng hồ Nexus và hướng dẫn kiểm QA12](review/m4/QA12_SKYDIVE.md). Đạt 24/24 tập trung và 2.000/2.000 hồi quy. Paper đã nạp bản sửa trên bản sao có hai người chơi lưu trên mái. Chờ Skydive xác nhận vị trí sau đăng nhập, thông báo chưa có đội và lượt qua cổng thật.
+
+Townwalk46 · Skydive đã kiểm QA01–11 trên hai client, gồm người bán ngoại tuyến nhận vàng, người mua nhận đá, lập đội và mở bảng cổng. QA12 bị chặn ở mái đồng hồ trước khi sửa.
+
 Townwalk45 · [Dẫn đường tới cổng từ Nexus](review/m5/summit05/README.md#dẫn-đường-tới-cổng-từ-nexus). 99/99 tập trung, 1.996/1.996 hồi quy. Paper kiểm 63 lựa chọn trên bảy hồ sơ đủ ấn và tám đường đến cổng. Chưa kiểm thao tác bằng client.
 
 Townwalk44 · [Chợ](review/m4/AUCTION.md) và [kho bang](review/m4/GUILD.md) thu hồi phiếu chưa xác nhận khi kết thúc lượt hiện diện. Đạt 75/75 tập trung, 1.993/1.993 hồi quy. [12 tổ hợp trên Paper](review/m4/economy-visits.json) dùng phiên mô phỏng, dữ liệu 16 bảng không đổi. Chưa kiểm sự kiện và nút trên client thật.

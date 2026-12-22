@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.ashenrealms.rpg.gui.NexusWalk.*;
 import static com.ashenrealms.rpg.gui.TowerDirectory.Gate;
 class NexusWalkTest {
+    @Test void allGatesReachableFromTheSouthLanding(){
+        for(var gate:Gate.values())verify(gate,0,12);
+    }
     @Test void closingAGateAfterOpeningTheMenuSuppressesCoordinates(){
         var messages=new java.util.ArrayList<String>();
         var audience=new net.kyori.adventure.audience.Audience(){
