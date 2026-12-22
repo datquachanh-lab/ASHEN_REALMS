@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[M4 · Vũ khí đầu tiên](review/m4/NEXUS.md)**. 56/56 hồ sơ hoàn thành nhiệm vụ rèn T2 trên dịch vụ QA71 với giao đồ mô phỏng. Sau 10 lần nâng hụt, 9 hồ sơ phải săn tiếp. Cá biệt cần thêm 121 lượt hạ quái thường. Cần xem lại nhịp kiếm đá đầu game.
+
 **[M4 · Nhân vật mới vào Dawnwatch](review/m4/NEXUS.md)**. 56/56 tổ hợp qua kiểm tra dịch vụ offline từ hồ sơ trống, mở lại SQLite sau hướng dẫn và sau nhiệm vụ đầu. Mỗi người nhận 150 vàng đúng một lần trong mẫu thử. Chưa kiểm thao tác client.
 
 **[M6 · Ví dùng chung QA71](review/m4/ECONOMY_CONTINUITY.md)**. 15/15 ca offline đạt. Cả sáu thứ tự mua, rút lô và trao đổi đều chỉ trừ 150 vàng một lần. Đã kiểm tra thêm tranh chấp 10 đá giữa ba dịch vụ, rời bang và đổi phiên khi yêu cầu đang chờ. Owner hoãn kiểm client để ưu tiên hoàn thiện dự án.

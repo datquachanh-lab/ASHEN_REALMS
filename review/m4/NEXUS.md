@@ -1,5 +1,22 @@
 # Nexus · Điểm hướng dẫn và dịch vụ
 
+## QA71 · Tự kiếm vật liệu cho vũ khí đầu tiên
+
+[Dữ liệu từng hồ sơ](dawnforge71.json) · [Dịch vụ](../../tools/m4/DawnForgeProbe.java) · [Đối soát](../../tools/m4/check_dawnforge.py)
+
+Chạy `python -B tools/m4/check_dawnforge.py` với cache QA71. Mỗi lần tạo lại 56 hồ sơ bằng OnboardingProbe trong một DB tạm. Không cấp vàng, đá hoặc vật phẩm ngoài phần thưởng. Đầu vào là lượt hạ giả lập xen kẽ Ash Boar và Ashen Wolf cấp 3. Dịch vụ tự tính thưởng và quay vật liệu. Phép thử dùng seed 71 cho nâng cấp, chỉ xác nhận giao đồ trong bộ nhớ. Không đo chiến đấu, thời gian hồi quái, túi đồ hay PDC trên Paper.
+
+| Lớp | Vũ khí | Giá T1 | mat_floor_01 / mat_floor_02 |
+|---|---|---:|---:|
+| Vanguard | Greatsword | 150 | 4 / 2 |
+| Arcanist | Staff | 160 | 3 / 2 |
+| Ranger | Longbow | 155 | 3 / 2 |
+| Warden | Tower Mace | 165 | 3 / 2 |
+
+Trong lượt lưu, cả 56 hồ sơ nhận thưởng nhiệm vụ 2 sau 8–33 lượt hạ. Mỗi lần nâng tiêu 200 vàng và 2 đá T1. Thợ Rèn chưa cho qua khi món đồ vẫn T1. Cả 56 đạt T2 và nhận thưởng nhiệm vụ 3 đúng một lần trong mẫu. Sau khi đóng JVM, kiểm tra lại số dư theo từng biên nhận, hash, chủ, đời, instance, độ bền và chuỗi revision liên tục. Tổng 1.080 lượt hạ, 56 món và 66 lần nâng.
+
+**Rủi ro nhịp chơi.** Có 10 hồ sơ nâng hụt lần đầu. Một hồ sơ đã có đủ đá dự trữ. Chín hồ sơ cần săn thêm từ 2 đến 121 lượt. Mẫu dài nhất hoàn thành nhiệm vụ 2 ở lượt 9, đạt T2 ở lượt 130. Chưa đo tuyến chuyển bãi hoặc tinh anh, chưa thể quy ra thời gian hay kết luận cần tăng tỷ lệ. Số lượt sẽ thay đổi khi chạy lại vì vật liệu rơi ngẫu nhiên.
+
 ## QA71 · Từ hồ sơ trống đến nhiệm vụ đầu
 
 [Kết quả](onboarding71.json) · [Luồng Java](../../tools/m4/OnboardingProbe.java) · [Đối chiếu SQLite](../../tools/m4/check_onboarding.py)
