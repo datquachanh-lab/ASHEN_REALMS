@@ -70,14 +70,18 @@ public final class RoyalUi implements Listener {
 
     public record Offers(org.bukkit.plugin.java.JavaPlugin plugin) implements Listener {
         @EventHandler public void join(PlayerJoinEvent event) {
+            if(plugin instanceof com.ashenrealms.rpg.AshenRPG core && core.guardedLogin())return;
+            admit(event.getPlayer());
+        }
+        public void admit(Player p) {
             var cfg=plugin.getConfig();
             var local=plugin instanceof com.ashenrealms.rpg.AshenRPG core ? core.getAppearance() : null;
             String regalia=local==null?null:local.regaliaUrl();
             var pack=regalia!=null ? new Archive(REGALIA_PACK,regalia,local.regaliaSha1()) : foundry(cfg.getString("royal-ui.foundry-url"),sentinel(cfg.getString("royal-ui.sentinel-url"),atelier(cfg.getString("royal-ui.atelier-url"),archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
                     cfg.getString("royal-ui.journal-url")))));
             if (!offer(pack.url(),plugin.getServer().getServerResourcePack()!=null,regalia==null && cfg.getBoolean("r4-local.enabled"))) return;
-            Player p=event.getPlayer();
             plugin.getServer().getScheduler().runTask(plugin,()->{
+                if(plugin instanceof com.ashenrealms.rpg.AshenRPG core && !core.authenticated(p))return;
                 if (!p.isOnline() || plugin.getServer().getPlayer(p.getUniqueId())!=p || ready(p)) return;
                 try {
                     p.addResourcePack(pack.id(),pack.url(),HexFormat.of().parseHex(pack.sha1()),"Ashen Realms • Royal UI",false);

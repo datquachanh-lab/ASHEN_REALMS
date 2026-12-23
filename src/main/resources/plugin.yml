@@ -2,6 +2,7 @@ name: ${project.name}
 version: '${project.version}'
 main: com.ashenrealms.rpg.AshenRPG
 api-version: '1.21.4'
+softdepend: [AuthMe]
 description: Core MMORPG plugin for ASHEN REALMS - The Eternal Tower
 authors:
   - AshenRealms Team

@@ -67,6 +67,12 @@ public final class AshenRPG extends JavaPlugin {
     private ResourceManager resourceManager;
     private GuiManager guiManager;
     private R4Appearance appearance;
+    private com.ashenrealms.rpg.listeners.AuthAdmission admission;
+    public boolean guardedLogin(){return admission!=null && admission.guarded();}
+    public boolean authenticated(org.bukkit.entity.Player player){return admission!=null && admission.allowed(player);}
+    private boolean permitted(org.bukkit.command.CommandSender sender){
+        return !(sender instanceof org.bukkit.entity.Player player) || authenticated(player);
+    }
     private com.ashenrealms.rpg.character.CharacterIdentityService identity;
     public com.ashenrealms.rpg.character.CharacterIdentityService getIdentity() { return identity; }
 
@@ -389,16 +395,20 @@ public final class AshenRPG extends JavaPlugin {
 
     private void registerListeners() {
         PluginManager pluginManager = getServer().getPluginManager();
-        pluginManager.registerEvents(
-                new PlayerConnectionListener(
-                        this, characterManager, guiManager, statManager, resourceManager,
-                        databaseManager, equipmentManager, equipmentRepository, itemRepository
-                ),
-                this
-        );
+        var sessions=new PlayerConnectionListener(this,characterManager,guiManager,statManager,resourceManager,
+                databaseManager,equipmentManager,equipmentRepository,itemRepository);
+        var offers=new com.ashenrealms.rpg.gui.RoyalUi.Offers(this);
+        admission=new com.ashenrealms.rpg.listeners.AuthAdmission(this,player->{
+            if(appearance!=null)appearance.admit(player);
+            sessions.admit(player);
+            if(!authenticated(player))return;
+            offers.admit(player);
+            weapons.admitViewer(player);
+        },sessions::retire);
+        pluginManager.registerEvents(sessions,this);
         pluginManager.registerEvents(weapons, this);
         pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi(), this);
-        pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi.Offers(this), this);
+        pluginManager.registerEvents(offers, this);
         pluginManager.registerEvents(new GuiListener(characterManager, guiManager), this);
         if (blacksmithGui != null) {
             pluginManager.registerEvents(new BlacksmithMenuListener(blacksmithGui), this);
@@ -413,26 +423,28 @@ public final class AshenRPG extends JavaPlugin {
         }
         AshenCommand executor = new AshenCommand(this, characterManager, guiManager, statManager, resourceManager);
         executor.attachBlacksmithGui(blacksmithGui);
-        ashenCommand.setExecutor(executor);
-        ashenCommand.setTabCompleter(executor);
+        ashenCommand.setExecutor((sender,command,label,args)->
+                !permitted(sender)||executor.onCommand(sender,command,label,args));
+        ashenCommand.setTabCompleter((sender,command,label,args)->
+                permitted(sender)?executor.onTabComplete(sender,command,label,args):java.util.List.of());
         PluginCommand auction=getCommand("ah");
         if(auction!=null){
             auction.setExecutor((sender,command,label,args)->{
-                if(sender instanceof org.bukkit.entity.Player player && combat!=null)combat.auction(player,args);
+                if(sender instanceof org.bukkit.entity.Player player && authenticated(player) && combat!=null)combat.auction(player,args);
                 return true;
             });
             auction.setTabCompleter((sender,command,label,args)->
-                    sender instanceof org.bukkit.entity.Player player && combat!=null
+                    sender instanceof org.bukkit.entity.Player player && authenticated(player) && combat!=null
                             ?combat.suggestMarket(player,args,true):java.util.List.of());
         }
         PluginCommand trade=getCommand("trade");
         if(trade!=null){
             trade.setExecutor((sender,command,label,args)->{
-                if(sender instanceof org.bukkit.entity.Player player && combat!=null)combat.trade(player,args);
+                if(sender instanceof org.bukkit.entity.Player player && authenticated(player) && combat!=null)combat.trade(player,args);
                 return true;
             });
             trade.setTabCompleter((sender,command,label,args)->
-                    sender instanceof org.bukkit.entity.Player player && combat!=null
+                    sender instanceof org.bukkit.entity.Player player && authenticated(player) && combat!=null
                             ?combat.suggestMarket(player,args,false):java.util.List.of());
         }
     }

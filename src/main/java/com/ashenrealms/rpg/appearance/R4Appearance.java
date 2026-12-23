@@ -117,7 +117,11 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void join(PlayerJoinEvent e) {
-        online.put(e.getPlayer().getUniqueId(), Optional.empty());
+        if(!plugin.guardedLogin())admit(e.getPlayer());
+    }
+    public void admit(Player player) {
+        if(!plugin.authenticated(player))return;
+        online.put(player.getUniqueId(), Optional.empty());
         refresh();
     }
 
@@ -169,7 +173,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
                 }
             }
             for (Player player : plugin.getServer().getOnlinePlayers()) {
-                if (online.containsKey(player.getUniqueId())) sync(player, roster);
+                if (online.containsKey(player.getUniqueId()) && plugin.authenticated(player)) sync(player, roster);
             }
         }, 3L);
     }

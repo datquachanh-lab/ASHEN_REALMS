@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk89 · AuthMe](review/m4/AUTH89.md)** · Hồ sơ chờ tín hiệu đăng nhập đúng kết nối và API xác nhận. [62/62 tập trung, 2.097/2.097 hồi quy](review/m4/auth89-offline.json). [Hai lượt Paper](review/m4/auth89-paper.json) kiểm không cài AuthMe và có AuthMe bắt buộc. Thứ tự nạp đã khớp. Chưa kiểm đăng nhập, khôi phục phiên hoặc thu hồi quyền trên client.
+
 **[Compass88](review/m4/COMPASS88.md)** · [34/34 tập trung, 2.092/2.092 hồi quy](review/m4/compass88.json). Paper 1.21.4 bật AuthMe Legacy và NMinimap với AnvilORM, PacketEvents. Hai lượt cuối dùng cache RAM, phát đúng gói đã ghép qua localhost, dừng sạch. Shader GLSL 150 đã vẽ mặt nạ tròn mẫu. Phiên bản ngoài phạm vi hỗ trợ chính thức, chưa kiểm xác thực, gameplay hoặc client.
 
 **[Townwalk86–87](review/m4/CHAT87.md)** · Thêm tổng danh vọng theo phe của thành viên hiện tại qua `/ashen guild reputation`. Nhãn chat mới phân biệt lời mời, trao đổi, chợ, phần thưởng, nhiệm vụ và cảnh báo. [Bằng chứng offline](review/m4/chat87.json).

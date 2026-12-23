@@ -1291,10 +1291,10 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     public void identityChanged(Player p) { queueVisual(p); }
 
     private void queueVisual(Player p) {
-        if (!regaliaEnabled() || !core.isEnabled() || !visualQueue.add(p)) return;
+        if (!regaliaEnabled() || !core.isEnabled() || !core.authenticated(p) || !visualQueue.add(p)) return;
         Bukkit.getScheduler().runTask(core,()->{
             visualQueue.remove(p);
-            if (Bukkit.getPlayer(p.getUniqueId())==p && p.isOnline() && !p.isDead())
+            if (Bukkit.getPlayer(p.getUniqueId())==p && p.isOnline() && !p.isDead() && core.authenticated(p))
                 renderArmor(p,regaliaEnabled());
         });
     }
@@ -1313,9 +1313,12 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
 
     @EventHandler(priority=EventPriority.MONITOR)
     public void viewerAdded(PlayerJoinEvent event) {
+        if(!core.guardedLogin())admitViewer(event.getPlayer());
+    }
+    public void admitViewer(Player p) {
+        if(!core.authenticated(p))return;
         // A saved stack may have outlived an interrupted session, or the local pack
         // may have been removed. Only retire our own layer on tagged Sentinel armor.
-        var p=event.getPlayer();
         for (int i=0;i<p.getInventory().getSize();i++) {
             var stack=p.getInventory().getItem(i);
             if (hasLayer(stack)) changeLayer(stack,null);

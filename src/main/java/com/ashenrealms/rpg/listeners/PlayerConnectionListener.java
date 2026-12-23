@@ -126,7 +126,11 @@ public final class PlayerConnectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.NORMAL)
     public void onPlayerJoin(PlayerJoinEvent event) {
-        Player player = event.getPlayer();
+        if(!plugin.guardedLogin())admit(event.getPlayer());
+    }
+
+    public void admit(Player player) {
+        if(!plugin.authenticated(player)||connectionEpochs.containsKey(player))return;
         boolean deadAtJoin = player.isDead();
         UUID uuid = player.getUniqueId();
         String username = player.getName();
@@ -454,8 +458,12 @@ public final class PlayerConnectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.NORMAL)
     public void onPlayerQuit(PlayerQuitEvent event) {
-        UUID uuid = event.getPlayer().getUniqueId();
-        Long epoch = connectionEpochs.remove(event.getPlayer());
+        retire(event.getPlayer());
+    }
+
+    public void retire(Player player) {
+        UUID uuid = player.getUniqueId();
+        Long epoch = connectionEpochs.remove(player);
         if (epoch==null || !isCurrentSession(uuid,epoch)) return;
         resourceManager.finishOpening(uuid,epoch);
         plugin.getWeapons().quit(uuid, epoch);
