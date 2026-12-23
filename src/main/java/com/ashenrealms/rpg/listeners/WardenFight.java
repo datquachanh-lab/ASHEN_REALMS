@@ -26,6 +26,9 @@ final class WardenFight implements GuardianArena.Fight {
     private final BarColor color;
     private final BossBar bar;
     private List<Location> sites=List.of();
+    private List<WardenWarning> warning=List.of();
+    private static final Particle.DustOptions BORDER=new Particle.DustOptions(Color.fromRGB(255,74,40),1.35f);
+    private static final Particle.DustOptions INTERIOR=new Particle.DustOptions(Color.ORANGE,1.15f);
     private Vector aim;
     private boolean closed,called;
     private int ticks;
@@ -60,13 +63,11 @@ final class WardenFight implements GuardianArena.Fight {
         double x=pos.getX()-center.getX(),z=pos.getZ()-center.getZ();
         return m.area().covers(x*aim.getX()+z*aim.getZ(),z*aim.getX()-x*aim.getZ(),hit);
     }
-    private void warn(Move m){
-        double r=m.area().range();
-        for(var site:sites)for(double x=-r;x<=r;x+=.9)for(double z=-r;z<=r;z+=.9){
-            var p=site.clone().add(x,.15,z);
-            if((covers(m,site,p,0) || m.area().shape()==ValtheraBehaviour.Shape.FAN && (covers(m,site,p,1)||covers(m,site,p,2)))
-                    && arena.inside(p) && host.getWorld().isChunkLoaded(p.getBlockX()>>4,p.getBlockZ()>>4))
-                host.getWorld().spawnParticle(Particle.DUST,p,1,0,0,0,0,new Particle.DustOptions(Color.ORANGE,1.15f));
+    private void warn(){
+        for(var site:sites)for(var dot:warning){
+            var p=dot.at(site,aim);
+            if(arena.inside(p) && host.getWorld().isChunkLoaded(p.getBlockX()>>4,p.getBlockZ()>>4))
+                host.getWorld().spawnParticle(Particle.DUST,p,1,0,0,0,0,dot.edge()?BORDER:INTERIOR);
         }
     }
     private void impact(List<Member> members,Move m,int hit){
@@ -104,7 +105,7 @@ final class WardenFight implements GuardianArena.Fight {
         var current=clock.current();
         if(current!=null){
             if(hit>=0)impact(members,current,hit);
-            else if(clock.elapsed()<current.windup() && clock.elapsed()%6==0)warn(current);
+            else if(clock.elapsed()<current.windup() && clock.elapsed()%6==0)warn();
             return;
         }
         var origin=host.getLocation();
@@ -123,7 +124,8 @@ final class WardenFight implements GuardianArena.Fight {
                 .limit(trial.scale().aoe()?3:1).map(Player::getLocation).toList():List.of(origin);
         var visuals=Bukkit.getServicesManager().load(ValtheraHost.Visuals.class);
         if(visuals!=null)visuals.cue(host,move.clip());
-        warn(move);
+        warning=WardenWarning.trace(move.area());
+        warn();
     }
     public void close(){closed=true;sites=List.of();bar.removeAll();}
 }

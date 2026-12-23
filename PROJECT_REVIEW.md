@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk103 · Guardian tầng 2–7](review/m4/WARDEN103.md)** · 48 chiêu có viền báo nguy xoay theo hướng đánh. [402/402 tập trung, 2.119/2.119 hồi quy](review/m4/warden103-offline.json). [Sơ đồ offline](review/m4/warden103.svg). Chưa kiểm Paper hoặc client trên Core 103.
+
 **[Townwalk102 · Nhật Thực trên Paper](review/m4/ECLIPSE101.md#townwalk102)** · Core 101. [1.716 tọa độ](review/m4/eclipse102-paper.json) sau khi gọi phát hạt khớp ở ba hướng trong sân Valthera. Chưa đo sát thương, trận tự nhiên hoặc hình ảnh client.
 
 **[Townwalk101 · Cảnh báo Nhật Thực](review/m4/ECLIPSE101.md)** · Bỏ dải báo trúng sai của cú nhảy Guardian, giới hạn vòng tiếp đất theo tầm thực. [399/399 tập trung, 2.116/2.116 hồi quy](review/m4/eclipse101-offline.json). Chưa chạy Paper hoặc client trên Core 101.
