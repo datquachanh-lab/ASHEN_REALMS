@@ -383,11 +383,8 @@ public final class GuiManager {
                                     + " (" + chosenClass.getArchetype() + ")."));
                     if (plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled()
                             && player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)) {
-                        String world=player.getWorld().getName();
-                        if (com.ashenrealms.rpg.world.TowerPortal.HUB.equals(world))
-                            player.sendMessage(MessageUtils.info("Gõ /ashen tower để tìm cổng Valthera, sau đó /ashen quest để nhận nhiệm vụ."));
-                        else if (com.ashenrealms.rpg.world.TowerPortal.FLOORS.contains(world))
-                            player.sendMessage(MessageUtils.info("Ra khỏi giao tranh rồi gõ /ashen quest để tìm người giao nhiệm vụ."));
+                        var next=com.ashenrealms.rpg.listeners.JourneyNotice.afterClass(player.getWorld().getName());
+                        if (next!=null) player.sendMessage(next);
                     }
                     if (player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH) && plugin.getBlacksmithGui() != null)
                         player.sendMessage(MessageUtils.info("Vũ khí Tầng 1 và nguyên liệu còn thiếu: /ashen blacksmith cost"));

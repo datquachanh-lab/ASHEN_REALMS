@@ -100,7 +100,12 @@ public final class CharacterIdentityService {
                 }
                 changed.put(id,System.nanoTime());
                 loaded(player);
-                player.sendMessage("Đã chọn giới tính "+choice.label);
+                var confirmed=current(player);
+                if (confirmed==null || confirmed.generation()!=token.generation() || confirmed.gender()!=choice) return;
+                boolean profile=player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE);
+                String hint=profile && token.gender()==null && confirmed.playerClass()==null && !player.isDead()
+                        && plugin.getCombat()!=null ? plugin.getCombat().trainingHint(player) : null;
+                player.sendMessage(com.ashenrealms.rpg.listeners.JourneyNotice.gender(token,confirmed,choice,profile,hint));
             });
         });
     }

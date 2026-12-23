@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit109 · Nhập môn](review/m4/JOURNEY109.md)** · Chat hướng dẫn sau chọn giới tính, nút chọn lớp và tìm nhiệm vụ. [2.127/2.127 hồi quy](review/m4/journey109-offline.json). [Hai lượt Paper](review/m4/journey109-paper.json) kiểm khởi động với 10 plugin. Chưa kiểm thao tác trên client.
+
 **[Townwalk108 · Nội dung TAB](review/m4/DIRECTORY108.md)** · [945/945 thẻ tổng hợp trên Paper](review/m4/directory108-paper.json) khớp qua PlaceholderAPI đã đăng ký. Kiểm cả hết hạn, mất quyền và dọn phiên cũ cùng UUID. Chưa đăng nhập hay đo hiển thị trên client.
 
 **[Summit107 · Bảng người chơi M6](review/m4/SUMMIT107.md)** · Gói riêng đã ghép TAB, PlaceholderAPI và AshenPlaceholders với AuthMe, minimap và Core 106. [Hai lượt Paper](review/m4/summit107-paper.json) khởi tạo 10 plugin, giữ 9/9 UID và thoát mã 0. Chưa kiểm hiển thị hoặc đăng nhập trên client.

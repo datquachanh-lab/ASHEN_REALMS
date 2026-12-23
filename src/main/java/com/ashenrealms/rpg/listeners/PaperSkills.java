@@ -1400,7 +1400,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
                                     current.sendMessage(ChatNotice.REWARD.line("Tập luyện §e+150 vàng §f· 4 Ashen Iron Shard · 2 Mossy Stone Core"));
                                     current.sendMessage("Gõ /ashen blacksmith để rèn hoặc /ashen blacksmith cost rồi nhấn Tab.");
                                 }
-                                current.sendMessage(ChatNotice.QUEST.line("Hoàn thành hướng dẫn Valthera. Xem các lớp bằng §b/ashen class"));
+                                current.sendMessage(JourneyNotice.trained(!latest.hasPlayerClass() &&
+                                        current.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_CLASS)));
                             } else {
                                 current.sendMessage("Chưa xác nhận được hướng dẫn. Kiểm tra /ashen profile trước khi thử lại ở phiên sau.");
                             }
