@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk108 · Nội dung TAB](review/m4/DIRECTORY108.md)** · [945/945 thẻ tổng hợp trên Paper](review/m4/directory108-paper.json) khớp qua PlaceholderAPI đã đăng ký. Kiểm cả hết hạn, mất quyền và dọn phiên cũ cùng UUID. Chưa đăng nhập hay đo hiển thị trên client.
+
 **[Summit107 · Bảng người chơi M6](review/m4/SUMMIT107.md)** · Gói riêng đã ghép TAB, PlaceholderAPI và AshenPlaceholders với AuthMe, minimap và Core 106. [Hai lượt Paper](review/m4/summit107-paper.json) khởi tạo 10 plugin, giữ 9/9 UID và thoát mã 0. Chưa kiểm hiển thị hoặc đăng nhập trên client.
 
 **[Summit106 · Kết nối lại](review/m4/VISITS106.md)** · Tách trạng thái ngoại hình theo phiên. [2.123/2.123 kiểm thử](review/m4/visits106-offline.json), [Paper với sự kiện mô phỏng](review/m4/visits106-paper.json) giữ đúng phiên mới khi phiên cũ thoát muộn. Chưa thử đăng nhập thật.
