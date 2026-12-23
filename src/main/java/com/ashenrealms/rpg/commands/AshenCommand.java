@@ -181,13 +181,15 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                     sender.sendMessage(MessageUtils.warn("Chưa mở sổ nhiệm vụ."));
                 else if(args.length==1)plugin.getCombat().quest(p);
                 else if(args.length==2 && args[1].equalsIgnoreCase("guide"))plugin.getCombat().questGuide(p);
+                else if(args[1].equalsIgnoreCase("relics") && (args.length==2 || args.length==3 && args[2].matches("[1-7]")))
+                    plugin.getCombat().relics(p,args.length==2?0:Integer.parseInt(args[2]));
                 else if(args[1].equalsIgnoreCase("rewards") && (args.length==2 || args.length==3 && args[2].matches("[1-7]")))
                     plugin.getCombat().questRewards(p,args.length==2?0:Integer.parseInt(args[2]));
                 else if(args[1].equalsIgnoreCase("boss") && args.length==2)plugin.getCombat().guardianReceipts(p,null);
                 else if(args[1].equalsIgnoreCase("boss") && args.length==3
                         && args[2].matches("(?i)[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"))
                     plugin.getCombat().guardianReceipts(p,UUID.fromString(args[2]));
-                else sender.sendMessage(MessageUtils.warn("Dùng /ashen quest, /ashen quest guide, /ashen quest rewards [1-7] hoặc /ashen quest boss [mã trận]."));
+                else sender.sendMessage(MessageUtils.warn("Dùng /ashen quest, /ashen quest guide, /ashen quest relics [1-7], /ashen quest rewards [1-7] hoặc /ashen quest boss [mã trận]."));
                 yield true;
             }
             case "hunt" -> {
@@ -808,8 +810,8 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             }
         if(args.length==2 && args[0].equalsIgnoreCase("quest") && sender.hasPermission(PERM_PROFILE)
                 && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
-            return filterPrefix(List.of("boss","guide","rewards"),args[1]);
-        if(args.length==3 && args[0].equalsIgnoreCase("quest") && args[1].equalsIgnoreCase("rewards")
+            return filterPrefix(List.of("boss","guide","relics","rewards"),args[1]);
+        if(args.length==3 && args[0].equalsIgnoreCase("quest") && (args[1].equalsIgnoreCase("rewards") || args[1].equalsIgnoreCase("relics"))
                 && sender.hasPermission(PERM_PROFILE) && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
             return filterPrefix(List.of("1","2","3","4","5","6","7"),args[2]);
         if (args.length == 2 && args[0].equalsIgnoreCase("profile") && sender.hasPermission(PERM_PROFILE))

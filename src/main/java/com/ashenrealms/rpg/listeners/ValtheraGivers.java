@@ -66,7 +66,7 @@ final class ValtheraGivers implements Listener, AutoCloseable {
         if(cfg.getBoolean("eternal-council.endless-tower",false))effects.add(EternalCouncil.Ending.MORTAL_FREEDOM);
         if(cfg.getBoolean("eternal-council.divine-ascension",false))effects.add(EternalCouncil.Ending.DIVINE_ASCENSION);
         if(cfg.getBoolean("eternal-council.ashen-surge",false))effects.add(EternalCouncil.Ending.SHATTERED_REBIRTH);
-        if(cfg.getBoolean("eternal-council.eternal-seal",false) && cfg.getBoolean("progression.passive-recovery",false))
+        if(cfg.getBoolean("eternal-council.eternal-seal",false) && cfg.getBoolean("progression.passive-recovery",true))
             effects.add(EternalCouncil.Ending.ETERNAL_SEAL);
         season=cycle!=null && !effects.isEmpty()?new CouncilSeason(combat.plugin.getDatabaseManager(),cycle,effects):null;
         surge=season!=null && effects.contains(EternalCouncil.Ending.SHATTERED_REBIRTH)?new AshenSurge(season):null;
@@ -357,8 +357,12 @@ final class ValtheraGivers implements Listener, AutoCloseable {
                     row.isTutorialCompleted()?null:skills.trainingHint(p)));
             case ENVOY -> p.sendMessage(cycle==null?"§eHội đồng chưa mở.":
                     "§6Hội đồng · §fHoàn thành hướng dẫn, chọn lớp và đạt cấp 20. Đến sáu bục tại Z −24, chọn tay trống và nhấp phải để đọc lời thề.");
-            case ARCHIVE -> p.sendMessage(reputation==null?"§eSổ danh vọng chưa mở.":
+            case ARCHIVE -> {
+                var cmd=combat.plugin.getCommand("ashen");
+                if(cmd!=null)cmd.execute(p,"ashen",new String[]{"quest","relics"});
+                p.sendMessage(reputation==null?"§eSổ danh vọng chưa mở.":
                     "§6Danh vọng · §fBảy bục tại Z −32 tương ứng bảy tầng. Nhấp phải bằng tay trống để tra cứu. Chỉ giữ Shift khi muốn xác nhận hiến nạp.");
+            }
             case TRAVEL,FORGE -> {
                 var cmd=combat.plugin.getCommand("ashen");
                 if(cmd==null)p.sendMessage("§eDịch vụ chưa sẵn sàng.");
@@ -461,6 +465,7 @@ final class ValtheraGivers implements Listener, AutoCloseable {
                     p.sendMessage(ChatNotice.REWARD.line(TowerPortal.floorName(floor)+" §f· Hoàn thành "+result.completed()+"/5\n"
                             +QuestRewards.describe(floor,result.award())));
                     p.sendMessage("§7Xem lại · /ashen quest rewards "+floor);
+                    if(result.completed()==5)p.sendMessage("§d✦ Thần Ấn · §fĐọc ký ức vừa mở bằng §b/ashen quest relics "+floor);
                 }
                 p.sendMessage(ChatNotice.QUEST.line(frontier!=null?frontier.guide(result):mine?mineGuide(result):syl?forestGuide(result):guide(rules,result)));
                 if(floor!=1)return;
@@ -475,6 +480,9 @@ final class ValtheraGivers implements Listener, AutoCloseable {
     }
     java.util.concurrent.CompletableFuture<ValtheraJournal.Visit> inspect(UUID id,long gen,int floor){
         return journal.inspect(id,gen,floor,forest,route,combat.plugin.getEnhancementConfig(),combat.plugin.getItemRegistry());
+    }
+    java.util.concurrent.CompletableFuture<List<String>> relics(UUID id,long gen,int floor){
+        return journal.rewards(id,gen,forest,route,0).thenApply(history->DivineMark.lines(floor,history));
     }
     java.util.concurrent.CompletableFuture<List<String>> rewards(UUID id,long gen,int floor){
         return journal.rewards(id,gen,forest,route,floor).thenApply(history->QuestRewards.lines(floor,history));

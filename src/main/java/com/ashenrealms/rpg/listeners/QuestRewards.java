@@ -7,10 +7,7 @@ import java.util.*;
 
 final class QuestRewards {
     private QuestRewards(){}
-    private static final Map<String,String> RELICS=Map.of(
-            "solar_heart","Solar Heart","verdant_seed","Verdant Seed","tidal_crown","Tidal Crown",
-            "ember_core","Ember Core","soul_prism","Soul Prism","moon_fragment","Moon Fragment",
-            "celestial_sigil","Celestial Sigil");
+
 
     static String describe(int floor,Reward reward){
         var parts=new ArrayList<String>();
@@ -20,7 +17,7 @@ final class QuestRewards {
         for(String proof:new TreeSet<>(reward.proofs())){
             if(proof.equals("challenge_key_world_0"+floor))parts.add("§6+ Chìa khóa thử thách");
             else if(proof.equals("floor_0"+floor+"_seal"))parts.add("§6+ Ấn "+TowerPortal.floorName(floor));
-            else parts.add("§a+ "+RELICS.getOrDefault(proof,proof));
+            else parts.add("§a+ "+DivineMark.title(proof));
         }
         return String.join("  ",parts);
     }

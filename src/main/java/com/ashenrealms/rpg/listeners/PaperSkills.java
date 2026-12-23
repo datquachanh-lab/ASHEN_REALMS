@@ -71,6 +71,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private AutoCloseable extension;
     private BukkitTask timer;
     private boolean open;
+    private final RpgHunger hunger;
     private PaperSkills(PaperCombat combat,SkillCatalog catalog,StatConfig stats,ClassModifierRegistry classes) {
         cues=new CastCue(combat.plugin,this);
         enemyCues=new EnemyCues(combat.plugin,p->effects.mode(combat.key(p)).enemies());
@@ -85,7 +86,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
         scene=new PaperSkillScene(combat,sessions.current);items=new PaperHotbar(combat.plugin);
         inventory=new SkillInventoryListener(items::marked,items::generated);speedKey=new NamespacedKey(combat.plugin,"skill_movement");
         bridge=new CombatSkillBridge(catalog,combat.life,combat.hits(),combat.plugin.getResourceManager(),scene.registry,scene);
-        recovery = combat.plugin.getConfig().getBoolean("progression.passive-recovery", false)
+        hunger=new RpgHunger(combat::managed);
+        recovery = combat.plugin.getConfig().getBoolean("progression.passive-recovery", true)
                 ? new RecoveryPulses(combat.plugin.getResourceManager(), combat.life) : null;
         if (recovery != null) bridge.observeRecovery(recovery::note);
         observer=(id,previous,snapshot)-> {
@@ -134,6 +136,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             }));
             combat.plugin.getStatManager().registerListener(s.observer);
             var pm=combat.plugin.getServer().getPluginManager();
+            pm.registerEvents(s.hunger,combat.plugin);
             pm.registerEvents(s.inventory,combat.plugin);pm.registerEvents(s,combat.plugin);
             if (combat.plugin.getConfig().getBoolean("progression.valthera-encounters", false))
                 s.valthera = PaperValthera.open(combat, s);
@@ -447,7 +450,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         long generation = data.generation();
         recovery.pulse(life, generation, combat.life.clock.monotonicNanos(),
                 combat.life.staggered(life.session()), combat.life.tagged(life.session()),
-                () -> canRecover(life, p, generation), type -> bridge.reserved(life, type),sealed());
+                () -> canRecover(life, p, generation), type -> bridge.reserved(life, type),sealed(),combat.safe(p));
     }
 
     private void tick() {
@@ -470,6 +473,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             if(p!=null && awaitingWorldLoad.contains(l.id()) && !sessions.loading(l)) {
                 publish(l,true);
             }
+            if(p!=null && tick%20==0)hunger.refresh(p);
             if(p!=null)refresh(p);
             if (recovery != null) recover(l, p);
         }
@@ -795,7 +799,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
         rewardSummary(p,0,Summary.WALLET);
     }
     void reputation(Player p){rewardSummary(p,0,Summary.REPUTATION);}
-    private enum Summary { QUEST, HISTORY, WALLET, REPUTATION }
+    void relics(Player p,int floor){rewardSummary(p,floor,Summary.RELICS);}
+    private enum Summary { QUEST, HISTORY, WALLET, REPUTATION, RELICS }
     private void rewardSummary(Player p,int floor,Summary summary){
         var life=admittedLife(p);
         var row=combat.data(p);
@@ -814,6 +819,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             case REPUTATION->valthera.reputation(life.id(),gen);
             case HISTORY->valthera.huntHistory(life.id(),gen);
             case WALLET->valthera.huntWallet(life.id(),gen);
+            case RELICS->valthera.relics(life.id(),gen,floor);
             case QUEST->valthera.rewards(life.id(),gen,floor);
         };
         request.whenComplete((lines,error)->sessions.post(combat.mailbox,life,()->{
@@ -1591,6 +1597,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         for(Runnable action:detach)release(action::run);
         release(()->combat.plugin.getStatManager().unregisterListener(observer));
         release(()->HandlerList.unregisterAll(this));
+        release(()->HandlerList.unregisterAll(hunger));
         release(()->HandlerList.unregisterAll(inventory));
         for(Life life:List.copyOf(sessions.current.values()))release(()->retire(life));
         for(UUID id:scene.trackedMobs())release(()->{

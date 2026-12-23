@@ -62,8 +62,8 @@ progression:
   nexus-training-gate: false
   # Sandbox proposal only. Completing both Valthera actions grants 150 gold and 4/2 materials once per generation.
   valthera-smith-grant: false
-  # Sandbox only. M2.2 passive resource rates require gameplay review.
-  passive-recovery: false
+  # RPG HP recovery outside combat, independent of food. Safe zones double the base rate.
+  passive-recovery: true
   min-level-for-class: 1
   starting-floor: 1
 

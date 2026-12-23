@@ -43,6 +43,30 @@ class RecoveryPulsesTest {
     void seal(long ms,boolean tagged){
         pulses.pulse(life,1,ms*1_000_000,false,tagged,()->ready,t->false,true);
     }
+    void rest(long ms,boolean tagged,boolean seal){
+        pulses.pulse(life,1,ms*1_000_000,false,tagged,()->ready,t->false,seal,true);
+    }
+    @Test void safeBonusOnlyForWholeIntervalsAndOnlyHp(){
+        double base=max(HP)*.03;
+        rest(6000,false,false);
+        assertEquals(40+base,value(HP),1e-8);
+        rest(7000,false,false);
+        assertEquals(40+base*3,value(HP),1e-8);
+        tick(8000);
+        assertEquals(40+base*4,value(HP),1e-8);
+        assertEquals(20+max(MP)*.18,value(MP),1e-8);
+    }
+    @Test void restingCannotBypassDamageOrTagAndSealCannotOverheal(){
+        pulses.note(life,TOOK_HIT);
+        rest(6000,false,true);
+        rest(12000,false,true);
+        rest(13000,true,true);
+        assertEquals(40,value(HP));
+        rest(14000,false,true);
+        assertEquals(40+max(HP)*.066,value(HP),1e-8);
+        rest(90000,false,true);
+        assertEquals(max(HP),value(HP));
+    }
     @Test void onlyWholeOutOfCombatIntervalsGainSealAndNeverExceedCap(){
         double base=max(HP)*.03;
         seal(6000,false);

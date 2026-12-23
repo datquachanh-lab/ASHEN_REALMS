@@ -81,6 +81,9 @@ final class PaperValthera implements Listener, AutoCloseable {
                 List.of("§eDanh vọng phe phái chưa mở."));
         return givers.reputation.personal(id,gen).thenApply(ReputationGuide::lines);
     }
+    java.util.concurrent.CompletableFuture<List<String>> relics(UUID id,long gen,int floor){
+        return givers.relics(id,gen,floor);
+    }
     java.util.concurrent.CompletableFuture<List<String>> rewards(UUID id,long gen,int floor){
         return givers.rewards(id,gen,floor);
     }

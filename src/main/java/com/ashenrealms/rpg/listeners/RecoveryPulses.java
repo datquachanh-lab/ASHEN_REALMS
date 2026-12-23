@@ -24,7 +24,7 @@ final class RecoveryPulses {
         final CharacterResources entry;
         final PassiveRecovery clock;
         ResourceSnapshot previous;
-        boolean previousSeal;
+        boolean previousSeal,previousSafe;
         final EnumSet<Event> events = EnumSet.noneOf(Event.class);
         Window(Admission owner, CharacterResources entry, long now, PassiveRecovery.Delays delays) {
             this.owner = owner;
@@ -85,6 +85,10 @@ final class RecoveryPulses {
     }
     void pulse(Life life, long generation, long now, boolean staggered, boolean tagged,
                BooleanSupplier admitted, Predicate<ResourceType> reserved,boolean seal) {
+        pulse(life,generation,now,staggered,tagged,admitted,reserved,seal,false);
+    }
+    void pulse(Life life, long generation, long now, boolean staggered, boolean tagged,
+               BooleanSupplier admitted, Predicate<ResourceType> reserved,boolean seal,boolean safe) {
         var entry = resources.recoveryPools(life.id(), generation, life.session().sessionEpoch()).orElse(null);
         if (generation <= 0 || entry == null || !admitted.getAsBoolean()
                 || resources.isCustodyPending(life.id())) {
@@ -106,6 +110,8 @@ final class RecoveryPulses {
         var snapshot = entry.snapshot();
         var previous = w.previous;
         boolean fullInterval=seal && w.previousSeal;
+        boolean resting=safe && w.previousSafe;
+        w.previousSafe=safe;
         w.previousSeal=seal;
         w.previous = snapshot;
         var gains = w.clock.settle(w.owner, now, snapshot, staggered, w.events);
@@ -129,8 +135,9 @@ final class RecoveryPulses {
                 case STA -> stamina;
             }) continue;
             if (windows.get(life) != w || !admitted.getAsBoolean()) return;
-            if(fullInterval && type==ResourceType.HP)
-                gain=Math.min(snapshot.getMax(type)-snapshot.getCurrent(type),gain*1.10);
+            if(type==ResourceType.HP && (fullInterval || resting))
+                gain=Math.min(snapshot.getMax(type)-snapshot.getCurrent(type),
+                        gain*(resting?2.0:1.0)*(fullInterval?1.10:1.0));
             if (!resources.restorePassive(entry, generation, snapshot, type, gain)) return;
         }
     }

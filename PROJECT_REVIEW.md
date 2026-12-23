@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**Summit116 · Hồi phục và Thần Ấn** · Trong thế giới RPG, Survival và Adventure giữ 20/20 thức ăn. Sau 6 giây ngoài giao tranh, HP hồi cơ bản 3% trần mỗi giây hoặc 6% trong vùng an toàn. Không cộng hồi Vanilla. Cấu hình mới bật `progression.passive-recovery`, cấu hình cũ đặt false vẫn tắt. `/ashen quest relics [1-7]` dùng biên nhận nhiệm vụ hiện có, không cấp lại đồ. [55/55 tập trung và 2.146/2.146 hồi quy](review/m4/rest116-offline.json). [Paper](review/m4/rest116-paper.json) khởi động và restart sạch. Chưa kiểm đói, HP hay đọc truyện trên người chơi thật.
+
 **[Summit115 · Model Aetherion](review/m4/AETHERION115.md)** · [Bốn góc](review/m4/aetherion115.png), 162 model, [2.139/2.139 hồi quy](review/m4/aetherion115-offline.json). [Paper](review/m4/aetherion115-paper.json) nhận đúng pack qua restart. [Phép thử thực thể](review/m4/aetherion115-probe.json) nhận bốn tín hiệu, không thêm hitbox. Chưa kiểm chiến đấu trên client. Dùng nguyên bộ Summit115 vì 778 mã hiển thị đã dịch.
 
 **[Summit114 · Aetherion và bốn kết cục](review/m4/AETHERION114.md)** · Chứng nhận theo mùa cho phiếu mới khi bật trận. [2.137/2.137 hồi quy](review/m4/aetherion114-offline.json), gồm tổ đội năm người trên SQLite thử nghiệm. [Paper](review/m4/aetherion114-paper.json) khởi động và restart sạch, chưa kiểm trận hoặc bỏ phiếu trên client.
