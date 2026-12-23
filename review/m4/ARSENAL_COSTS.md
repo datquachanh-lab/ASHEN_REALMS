@@ -1,5 +1,14 @@
 # M4 · Giá của một bộ T7 sau khi qua tháp
 
+## Townwalk96 · Đọc tiến độ trong Lò Rèn
+
+Chọn **Nâng bậc** và chọn món đang trang bị. Nút nâng hiển thị vàng, đá hiện có so với chi phí, số lần trượt và mốc bảo đảm. Bộ đếm thuộc **đời nhân vật và bậc đích**. Ví dụ, sau ba lần trượt từ T1 lên T2 trên kiếm, lượt nâng nhẫn T1 lên T2 tiếp theo cũng được bảo đảm nếu giao dịch đủ điều kiện. Thành công đặt lại bộ đếm T2, giữ bộ đếm T3. Không thay đổi giá, tỷ lệ hay cơ chế tiêu đá.
+
+[UpgradeQuote](../../src/main/java/com/ashenrealms/rpg/database/UpgradeQuote.java) chỉ đọc một ảnh chụp SQLite V4 theo chủ, đời, mã món, mẫu, bậc và revision. Dữ liệu chỉ dùng để xem. Khi người chơi đổi lựa chọn hoặc thực hiện giao dịch, phản hồi cũ không được dùng cho lựa chọn mới. Nếu truy vấn thất bại, giao diện giữ thông tin chi phí và tỷ lệ cơ bản, báo chưa đọc được số dư.
+
+- [Kiểm thử offline](quote96-offline.json) dùng [SQLite V4 và TierUpgradeEngine](../../src/test/java/com/ashenrealms/rpg/gui/UpgradeQuoteTest.java) trên hồ sơ tổng hợp. Ba lần hụt trên kiếm rồi nâng nhẫn thành công tiêu đúng 800 vàng và tám đá T1. Bộ đếm T2 về 0, T3 vẫn 1. Thử cả yêu cầu sai chủ, sai đời, sai bậc, revision cũ và đổi A → B → A.
+- [Paper 1.21.4](quote96-paper.json) trên bản sao Summit80 với Core 96. [Công cụ kiểm](../../tools/m6/Quote96Probe.java) dựng dữ liệu giả định cho kiếm và nhẫn, sáu bậc đích, ba trạng thái mỗi bậc. Kiểm từng dòng mô tả sau khi đưa vào inventory và tuần tự hóa ItemStack. Không có người chơi, không giao dịch trên Paper. Máy chủ offline không lấy được khóa công khai Yggdrasil. Đã dừng sạch. Chưa kiểm nhấp chuột, độ dài tooltip trên màn hình và luồng cập nhật khi có người chơi thật.
+
 Sổ nhiệm vụ đã có [nhắc đá trước khi qua cổng](QUEST_ROUTE.md#trước-khi-qua-cổng). Chi phí và tỷ lệ rơi trong phép đo dưới đây giữ nguyên.
 
 **Cập nhật sau phép đo.** Đã thêm [cảnh báo giữ đá khi ghép](QUEST_ROUTE.md) vào Lò Rèn. Chưa đo được mức giảm thời gian săn do người chơi đọc cảnh báo.
@@ -19,7 +28,7 @@ Mỗi hồ sơ rèn bốn món giáp hết 500 vàng, nhẫn và bùa hết 250 
 | Ranger | 549.500 | 190.000 | 53.900 | 304.850 | Giày và bùa T5 |
 | Warden | 494.189 | 141.600 | 43.300 | 308.539 | Quần và nhẫn T5 |
 
-Tổng cộng 310 lượt nâng, gồm cả lần hụt. Chi phí không cố định vì mỗi món có lịch sử nâng và Pity riêng.
+Tổng cộng 310 lượt nâng, gồm cả lần hụt. Đính chính Townwalk96 theo TierUpgradeEngine và PityRepository. Mỗi món có lịch sử revision riêng, nhưng số lần trượt dùng chung theo đời nhân vật và bậc đích. Giữ nguyên số liệu đo cũ.
 
 ## 2. Hai nhánh sửa chữa từ cùng trạng thái
 

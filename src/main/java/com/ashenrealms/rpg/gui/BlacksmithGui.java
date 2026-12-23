@@ -16,6 +16,7 @@ import com.ashenrealms.rpg.crafting.TierUpgradeEngine;
 import com.ashenrealms.rpg.crafting.TransactionCoordinator;
 import com.ashenrealms.rpg.crafting.TransactionCoordinator.DeliveryResult;
 import com.ashenrealms.rpg.database.CraftingBalances;
+import com.ashenrealms.rpg.database.UpgradeQuote;
 import com.ashenrealms.rpg.database.ItemTransactionLedger;
 import com.ashenrealms.rpg.items.EquipmentManager;
 import com.ashenrealms.rpg.items.EquipmentSlot;
@@ -132,6 +133,7 @@ public final class BlacksmithGui {
 
         Object startPriceRead() {
             boolean selected = activeTab == Tab.CRAFT_T1 && selectedRecipeId != null
+                    || activeTab == Tab.TIER_UPGRADE && selectedToken != null
                     || activeTab == Tab.STONE_FUSION && !selectedFusionSourceTier.isMax();
             if (readingPrice != null || lastAction != null || !selected)
                 return null;
@@ -139,10 +141,14 @@ public final class BlacksmithGui {
             return priceVersion;
         }
 
-        boolean finishPriceRead(Object version, CraftingBalances result) {
+        boolean consumePriceRead(Object version) {
             if (version == null || version != readingPrice) return false;
             readingPrice = null;
-            if (version != priceVersion) return false;
+            return version == priceVersion;
+        }
+
+        boolean finishPriceRead(Object version, CraftingBalances result) {
+            if (!consumePriceRead(version)) return false;
             balances = result;
             priceUnavailable = result == null;
             return true;
@@ -530,6 +536,7 @@ public final class BlacksmithGui {
         if (selection.startsWith("recipe:")) {
             state.setSelectedRecipeId(selection.substring("recipe:".length()));
         } else if (selection.startsWith("item:")) {
+            state.invalidatePrice();
             if (!selection.equals(state.selectedToken)) state.selectedRuneId = null;
             state.selectedToken = selection;
         } else if (selection.startsWith("rune:")) {
@@ -911,7 +918,11 @@ public final class BlacksmithGui {
                         .map(CharacterData::getPlayerClass).orElse(null));
                 requestPrice(player, inv, state);
             }
-            case TIER_UPGRADE -> renderUpgradeTab(inv, player.getUniqueId(), state, forge);
+            case TIER_UPGRADE -> {
+                renderEquippedItems(inv, player.getUniqueId(), state, forge);
+                renderUpgradeAction(inv, player.getUniqueId(), state, null);
+                requestPrice(player, inv, state);
+            }
             case REPAIR -> renderRepairTab(inv, player.getUniqueId(), state, forge);
             case RUNE_INFUSION -> renderRuneTab(inv, player.getUniqueId(), state, forge);
             case STONE_FUSION -> {
@@ -996,8 +1007,18 @@ public final class BlacksmithGui {
 
     private void requestPrice(Player player, Inventory inv, SessionState state) {
         if (state.generation <= 0) return;
+        UUID id = player.getUniqueId();
+        ItemInstance selected = state.activeTab() == Tab.TIER_UPGRADE
+                ? resolveSelectedEquippedItem(id, state) : null;
         String first, second;
-        if (state.activeTab() == Tab.STONE_FUSION) {
+        if (state.activeTab() == Tab.TIER_UPGRADE) {
+            if (selected == null || selected.tier().isMax()) return;
+            var stone = enhancementConfig.findUpgradeRule(selected.tier())
+                    .flatMap(rule -> itemRegistry.findStone(rule.stoneTier()));
+            if (stone.isEmpty()) return;
+            first = stone.get().id();
+            second = null;
+        } else if (state.activeTab() == Tab.STONE_FUSION) {
             var src = state.selectedFusionSourceTier();
             var input = itemRegistry.findStone(src);
             var output = src.next().flatMap(itemRegistry::findStone);
@@ -1017,11 +1038,13 @@ public final class BlacksmithGui {
         }
         Object version = state.startPriceRead();
         if (version == null) return;
-        UUID id = player.getUniqueId();
         long life = state.generation;
         long epoch = state.epoch;
         var holder = inv.getHolder();
-        plugin.getDatabaseManager().supplyAsync(c -> CraftingBalances.read(c,id,life,first,second))
+        record Price(CraftingBalances balances, UpgradeQuote upgrade) {}
+        plugin.getDatabaseManager().supplyAsync(c -> selected != null
+                ? new Price(null, UpgradeQuote.read(c,id,life,selected,first).orElse(null))
+                : new Price(CraftingBalances.read(c,id,life,first,second).orElse(null), null))
                 .whenComplete((result, error) -> {
                     if (!plugin.isEnabled()) return;
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
@@ -1030,13 +1053,20 @@ public final class BlacksmithGui {
                                 || characterManager.generation(id) != life || characterManager.isLoading(id)) return;
                         var top = player.getOpenInventory().getTopInventory();
                         if (!(holder instanceof AshenGuiHolder) || top.getHolder() != holder) return;
-                        if (!state.finishPriceRead(version, error == null && result != null ? result.orElse(null) : null)) {
+                        Price price = error == null && result != null ? result : new Price(null,null);
+                        boolean current = selected == null ? state.finishPriceRead(version, price.balances())
+                                : state.consumePriceRead(version);
+                        if (!current) {
                             requestPrice(player,top,state);
                             return;
                         }
                         characterManager.getCached(id).filter(c -> c.generation() == life)
                                 .ifPresent(c -> {
-                                    if (state.activeTab() == Tab.STONE_FUSION) {
+                                    if (selected != null) {
+                                        if (!selected.equals(resolveSelectedEquippedItem(id,state))) return;
+                                        state.priceUnavailable = price.upgrade() == null;
+                                        renderUpgradeAction(top,id,state,price.upgrade());
+                                    } else if (state.activeTab() == Tab.STONE_FUSION) {
                                         var worn = equipmentManager.getEffectiveLoadout(id).equippedItems();
                                         fusionAction(top,state,FusionBudget.describe(id,life,worn,state.selectedFusionSourceTier(),
                                                 enhancementConfig,state.balances));
@@ -1123,6 +1153,11 @@ public final class BlacksmithGui {
     }
 
     static List<Component> upgradePreview(ItemInstance selected, ItemRegistry registry, EnhancementConfig config) {
+        return upgradePreview(selected, registry, config, null);
+    }
+
+    static List<Component> upgradePreview(ItemInstance selected, ItemRegistry registry, EnhancementConfig config,
+                                          UpgradeQuote quote) {
         var template = registry.findTemplate(selected.templateId()).orElse(null);
         if (template == null) return List.of(Component.text("Không tìm thấy mẫu trang bị.", NamedTextColor.RED));
         var lore = new ArrayList<Component>();
@@ -1142,13 +1177,28 @@ public final class BlacksmithGui {
         lore.addAll(WeaponTooltip.compareTiers(template, selected.tier(), rule.toTier(), selected.rarity()));
         if (selected.isBroken())
             lore.add(Component.text("Trang bị vẫn hỏng sau khi nâng bậc.", NamedTextColor.RED));
-        lore.add(Component.text("Đá " + rule.stoneTier() + " ×" + rule.stoneCost() + " • "
-                + rule.goldCost() + " vàng", NamedTextColor.GOLD));
+        if (quote == null) {
+            lore.add(Component.text("Đá " + rule.stoneTier() + " ×" + rule.stoneCost() + " • "
+                    + rule.goldCost() + " vàng", NamedTextColor.GOLD));
+        } else {
+            lore.add(balanceLine("Đá " + rule.stoneTier(),quote.stones(),rule.stoneCost()));
+            lore.add(balanceLine("Vàng",quote.gold(),rule.goldCost()));
+        }
         lore.add(Component.text(ForgeSources.stoneSource(rule.stoneTier()),NamedTextColor.AQUA));
         registry.findStone(rule.stoneTier()).filter(s->ForgeSources.huntStone(registry,s.id()).isPresent())
                 .ifPresent(s->lore.add(Component.text("Tìm bãi · /ashen hunt "+s.id(),NamedTextColor.AQUA)));
-        lore.add(Component.text("Tỉ lệ cơ bản: " + SmithFeedback.percent(rule.successRate()), NamedTextColor.YELLOW));
-        if (rule.successRate() < 1) {
+        boolean guaranteed = quote != null && quote.failures() >= rule.pityThreshold();
+        if (guaranteed) {
+            lore.add(Component.text("Lượt kế lên " + rule.toTier() + " • 100% nếu đủ chi phí", NamedTextColor.GREEN));
+        } else {
+            lore.add(Component.text("Tỉ lệ cơ bản: " + SmithFeedback.percent(rule.successRate()), NamedTextColor.YELLOW));
+        }
+        if (quote != null && rule.successRate() < 1) {
+            lore.add(Component.text("Trượt " + quote.failures() + "/" + rule.pityThreshold()
+                    + " • Chung mọi món lên " + rule.toTier(), NamedTextColor.AQUA));
+            lore.add(Component.text("Thành công đặt lại bộ đếm bậc này.", NamedTextColor.GRAY));
+        }
+        if (!guaranteed && rule.successRate() < 1) {
             lore.add(Component.text("Thất bại giữ bậc, mất vàng và đá.", NamedTextColor.RED));
             lore.add(Component.text("Sau " + rule.pityThreshold() + " lần trượt lên " + rule.toTier()
                     + ", lần kế chắc chắn thành công.", NamedTextColor.GRAY));
@@ -1156,12 +1206,13 @@ public final class BlacksmithGui {
         return List.copyOf(lore);
     }
 
-    private void renderUpgradeTab(Inventory inv, UUID uuid, SessionState state, boolean forge) {
-        renderEquippedItems(inv, uuid, state, forge);
+    private void renderUpgradeAction(Inventory inv, UUID uuid, SessionState state, UpgradeQuote quote) {
         ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
         List<Component> lore = new ArrayList<>();
         if (selected != null) {
-            lore.addAll(upgradePreview(selected, itemRegistry, enhancementConfig));
+            lore.addAll(upgradePreview(selected, itemRegistry, enhancementConfig, quote));
+            if (state.priceUnavailable && !selected.tier().isMax())
+                lore.add(Component.text("Chưa đọc được ví và số lần trượt.", NamedTextColor.YELLOW));
         } else {
             selectionHint(uuid, false).forEach(s -> lore.add(Component.text(s, NamedTextColor.GRAY)));
         }

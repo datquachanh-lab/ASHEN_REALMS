@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk96 · Bảo đảm nâng bậc](review/m4/ARSENAL_COSTS.md)** · Lò Rèn hiện số vàng, đá còn thiếu và số lần trượt dùng chung theo bậc đích. [88/88 tập trung và 2.109/2.109 hồi quy](review/m4/quote96-offline.json). [Paper](review/m4/quote96-paper.json) giữ nguyên 36 mô tả qua lưu và đọc lại. Chưa kiểm thao tác client hoặc phản hồi ví trong phiên Paper.
+
 **[Townwalk95 · Săn đá nâng cấp](review/m4/TOWER_JOURNEY.md)** · Ước tính cơ hội nhận ít nhất một viên sau 20 lượt hạ solo trên bảy tầng. Đã đối chiếu 93 lượt săn thêm của một hồ sơ thử, giữ nguyên cân bằng. [81/81 tập trung, 2.107/2.107 hồi quy offline](review/m4/stone95-offline.json). Chưa kiểm giao diện trong game.
 
 **[Townwalk94 · Khởi đầu Valthera](review/m4/TOWER_JOURNEY.md)** · 56/56 tổ hợp tộc, giới tính và lớp từ hồ sơ trống đến T2 qua hai lần mở lại SQLite. [Kết quả offline](review/m4/arrival94.json) trên Core 93. Có mẫu phải săn thêm 93 lượt sau khi nâng hụt. Chưa đo gameplay thực tế.
