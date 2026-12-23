@@ -122,7 +122,7 @@ public final class AetherionTrial {
     public record Clear(UUID encounter,UUID boss,UUID owner,long generation,String season){}
     private static String action(Cycle cycle){return "AETHERION_V1/"+cycle.id();}
     private static String key(Cycle cycle,UUID owner,long gen){return action(cycle)+"/"+owner+"/"+gen;}
-    private static Optional<Clear> read(Connection c,Cycle cycle,UUID owner,long gen)throws SQLException{
+    static Optional<Clear> read(Connection c,Cycle cycle,UUID owner,long gen)throws SQLException{
         String key=key(cycle,owner,gen);
         var row=new ItemTransactionLedger().findByTxId(c,EternalCouncil.token(key)).orElse(null);
         if(row==null)return Optional.empty();

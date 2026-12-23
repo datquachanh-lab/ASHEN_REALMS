@@ -7,6 +7,7 @@ import java.util.List;
 
 public final class CouncilGuide {
     private CouncilGuide(){}
+    static final String RAID_REQUIRED="§eChưa thể bỏ phiếu · Nhân vật cần hạ Aetherion trong mùa này. Gây sát thương hoặc hỗ trợ người đã đánh Boss.";
     static String ballot(Result view){
         if(view.vote()==null)return "§eTài khoản đã bỏ phiếu trong mùa này.";
         return (view.recorded()?"§aĐã ghi phiếu · ":"§aPhiếu của bạn · ")+view.vote().title;
@@ -47,6 +48,7 @@ public final class CouncilGuide {
             if(total>=cycle.quorum())lines.add("§eĐang hòa. Hội đồng tiếp tục nhận phiếu.");
             lines.add("§6Bốn bục phía bắc · Y 100 · Z −12");
             for(var e:Ending.values())lines.add("§bX "+e.altarX()+" §f· "+e.title+" · "+preview(e,season));
+            if(view.needsRaid())lines.add(RAID_REQUIRED);
             if(view.canVote()){
                 lines.add("§eTay trống, nhấp phải để xem. Giữ Shift và nhấp phải cùng bục trong 10 giây để chốt.");
                 lines.add("§7Một phiếu mỗi tài khoản mỗi mùa. Bạn có thể chọn khác phe.");

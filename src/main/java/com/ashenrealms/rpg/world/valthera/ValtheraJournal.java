@@ -114,7 +114,12 @@ public final class ValtheraJournal {
                 throw new SQLException("Quest receipt conflict");
         }
     }
+    private final boolean raidBallots;
     public ValtheraJournal(DatabaseManager db,Valthera rules,GoldCache cache) {
+        this(db,rules,cache,false);
+    }
+    public ValtheraJournal(DatabaseManager db,Valthera rules,GoldCache cache,boolean raidBallots) {
+        this.raidBallots=raidBallots;
         this.db=Objects.requireNonNull(db);
         this.quests=rules.quests();
         this.cache=Objects.requireNonNull(cache);
@@ -461,6 +466,14 @@ public final class ValtheraJournal {
                     || !row.isTutorialCompleted())throw new SQLException("Council not admitted");
             if((altar==null || altar.choice()!=null) && (route==null || route.floors().size()!=4 || !admitted(c,id,gen,route,7)
                     || !passage(c,id,gen,route.floor(7).quests())))throw new SQLException("Missing finale proof");
+            if(raidBallots && (altar==null || altar.choice()!=null)){
+                // Preserve existing ballots and closed outcomes. Only new votes require a current clear.
+                var view=EternalCouncil.inspect(c,id,gen,cycle);
+                if(!view.canVote())return view;
+                if(row.getLevel()<50 || AetherionTrial.read(c,cycle,id,gen).isEmpty())
+                    return view.awaitingRaid();
+                if(!confirm || altar==null)return view;
+            }
             if(altar==null)return EternalCouncil.inspect(c,id,gen,cycle);
             return EternalCouncil.apply(c,id,gen,cycle,altar,confirm);
         },v->{});

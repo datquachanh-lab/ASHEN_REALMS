@@ -60,7 +60,8 @@ final class ValtheraGivers implements Listener, AutoCloseable {
         reputation=cycle!=null && cfg.getBoolean("eternal-council.reputation",false)
                 ?new FactionReputation(combat.plugin.getDatabaseManager()):null;
         this.rules=rules;
-        journal=new ValtheraJournal(combat.plugin.getDatabaseManager(),rules,combat.plugin.getCharacterManager()::syncCachedGold);
+        journal=new ValtheraJournal(combat.plugin.getDatabaseManager(),rules,combat.plugin.getCharacterManager()::syncCachedGold,
+                cfg.getBoolean("eternal-council.aetherion-raid",false));
         var effects=java.util.EnumSet.noneOf(EternalCouncil.Ending.class);
         if(cfg.getBoolean("eternal-council.endless-tower",false))effects.add(EternalCouncil.Ending.MORTAL_FREEDOM);
         if(cfg.getBoolean("eternal-council.divine-ascension",false))effects.add(EternalCouncil.Ending.DIVINE_ASCENSION);
@@ -241,6 +242,11 @@ final class ValtheraGivers implements Listener, AutoCloseable {
                 if(altar.choice()!=null){
                     int total=result.counts().values().stream().mapToInt(Integer::intValue).sum();
                     p.sendMessage("§6Hội đồng · "+cycle.id()+" §f· "+total+" phiếu · Ngưỡng "+cycle.quorum());
+                    if(result.needsRaid()){
+                        p.sendMessage(CouncilGuide.RAID_REQUIRED);
+                        p.sendMessage(AetherionRaid.GUIDE);
+                        return;
+                    }
                     if(result.accountVoted())p.sendMessage(CouncilGuide.ballot(result));
                     if(result.winner()!=null){
                         p.sendMessage("§6Kết cục · "+result.winner().title+" §f· "+result.winner().story);

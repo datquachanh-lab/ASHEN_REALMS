@@ -141,6 +141,7 @@ final class AetherionRaid implements Listener,AutoCloseable {
                 if(settlement.isDone()){
                     int n=settlement.join();
                     tell("§aĐã hạ Aetherion · "+n+" chứng nhận mới trong mùa.");
+                    tell("§bGõ /ashen quest để xem quyền bỏ phiếu tại bốn bục Z −12.");
                     reset();
                 }
                 return;

@@ -49,12 +49,19 @@ public final class EternalCouncil {
         }
         private String action(){return "ETERNAL_VOTE_V1/"+id;}
     }
-    public record Result(Faction faction,Ending vote,Map<Ending,Integer> counts,Ending winner,boolean recorded,boolean accountVoted){
+    public record Result(Faction faction,Ending vote,Map<Ending,Integer> counts,Ending winner,boolean recorded,boolean accountVoted,boolean needsRaid){
+        public Result(Faction faction,Ending vote,Map<Ending,Integer> counts,Ending winner,boolean recorded,boolean accountVoted){
+            this(faction,vote,counts,winner,recorded,accountVoted,false);
+        }
         public Result(Faction faction,Ending vote,Map<Ending,Integer> counts,Ending winner,boolean recorded){
             this(faction,vote,counts,winner,recorded,vote!=null);
         }
         public Result{counts=Map.copyOf(counts);}
-        public boolean canVote(){return !accountVoted && winner==null;}
+        public boolean canVote(){return !needsRaid && !accountVoted && winner==null;}
+        Result awaitingRaid(){
+            if(!canVote())throw new IllegalStateException("Ballot already closed");
+            return new Result(faction,null,counts,null,false,false,true);
+        }
     }
     private record Ballot(Cycle cycle,UUID owner,long generation,int position,Ending choice){}
     private static final Gson JSON=new Gson();
