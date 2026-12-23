@@ -1,5 +1,24 @@
 # M4 · Từ Valthera đến Aetherion với một thanh kiếm
 
+## Townwalk94 · Từ hồ sơ trống đến T2 trên Core 93
+
+[Dữ liệu từng tổ hợp](arrival94.json) · [Chọn nhân vật và rèn](../../tools/m6/Arrival94.java) · [Tập luyện](../../tools/m6/Training94.java) · [Đối chiếu độc lập](../../tools/m6/arrival94.py)
+
+56/56 hành trình offline hoàn tất ba bước đầu ở Valthera. Mỗi tổ hợp 7 tộc × 2 giới tính × 4 lớp dùng một SQLite V4 riêng. Lấy classpath hồi quy của [Core 93](reputation93-offline.json), cấu hình và địa hình tại db21889. Mỗi hồ sơ bắt đầu trống, dùng CharacterManager chọn tộc và giới tính. Chọn lớp sớm bị từ chối. Kiểm quyền vào sân tập, đảo thứ tự đánh và né giữa các hồ sơ, chặn hoàn tất lặp, chọn lớp và kiểm quyền vào Dawnwatch. Không cấp quà rèn. Đóng và mở lại DB sau khi chọn lớp và sau bước 3.
+
+| Lớp | Vũ khí | Hồ sơ | Lượt hạ trong mẫu | Tổng lần nâng |
+|---|---|---:|---:|---:|
+| Vanguard | Greatsword | 14 | 19–61 | 16 |
+| Arcanist | Staff | 14 | 19–66 | 15 |
+| Ranger | Longbow | 14 | 19–59 | 15 |
+| Warden | Tower Mace | 14 | 19–112 | 17 |
+
+1.391 lượt hạ mô phỏng, 56 lần rèn, 63 lần nâng gồm 7 lần hụt. Mỗi DB có đúng một vũ khí của nhân vật, đời 1, giữ instance qua nâng cấp. Đối chiếu revision, chi phí, ví nguyên liệu, vàng và hash nội dung biên nhận. Ba lần nhận thưởng nhiệm vụ mỗi hồ sơ. Tám biên nhận mục tiêu cùng loại giao dịch được kiểm theo mã trận và nội dung lượt hạ.
+
+**Điểm cần xem khi cân bằng.** Seraphim nam Warden nâng hụt sau lượt 19, nhặt đá T1 ở lượt 75 và 112 rồi nâng thành công. Không suy ra Warden khó hơn hay tỷ lệ rơi từ một mẫu. Dùng chung hạt giống chọn quái, kết quả rơi và nâng cấp có ngẫu nhiên. Chưa thay đổi giá, tỷ lệ hoặc pity.
+
+**Phạm vi.** Đầu vào đánh trúng, né, hạ quái và xác nhận giao đồ mô phỏng. Không đo thời gian di chuyển, chiến đấu thật, NPC, PDC hay client. Không tính là thử trực tiếp bảy tầng. Lượt a–c dừng ở tiền kiểm do classpath có trường trống và khác xuống dòng. Lượt d chạy đủ. Bộ đối chiếu ban đầu đếm nhầm các biên nhận mục tiêu là thưởng. Đã tách hai loại và đọc lại cùng 56 DB bằng `python -B tools/m6/arrival94.py --report-only d`. Không chạy lại RNG.
+
 ## QA71 · Nhận thưởng theo nhóm và nhận ấn riêng
 
 [Số liệu theo tầng, từng biên nhận Guardian và SHA-256](duo-journey71.json) · [Kiểm tra lỗi ghi](COUNCIL.md)

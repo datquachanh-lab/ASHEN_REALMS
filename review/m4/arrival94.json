@@ -1,0 +1,698 @@
+{
+  "build": "bb04d8a915be3d47ee1a743ee8ed01062ae3f81a3bcdd307f2b4b7361aa358f5",
+  "log_sha256": "5c01e8e63bc9426182c78f1ba2f9583c473e37a205e20f2e3bf71024bd3456c4",
+  "sources": {
+    "ClimbFixture.java": "cb140255facfbbc983402f3014787a3bc2942797baf4e2419ae3e45eae5d976e",
+    "Training94.java": "5d9bd06232b6f58b796f17766168966d3b942cd1c822974953c1901fb62fb064",
+    "Arrival94.java": "8f721c632e672ac2ea13683a7fb482dcf9b97750334b9a2d24278b112281f370"
+  },
+  "synthetic": [
+    "blade hit",
+    "dodge",
+    "encounters",
+    "inventory ACK"
+  ],
+  "client": "NOT_RUN",
+  "samples": {
+    "HUMAN-MALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 627,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        6,
+        7
+      ]
+    },
+    "HUMAN-MALE-ARCANIST": {
+      "hunts": 33,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 770,
+      "rolls": [
+        33
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "HUMAN-MALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 645,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        2,
+        3,
+        7
+      ]
+    },
+    "HUMAN-MALE-WARDEN": {
+      "hunts": 33,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 769,
+      "rolls": [
+        33
+      ],
+      "stone_drops": [
+        16,
+        17
+      ]
+    },
+    "HUMAN-FEMALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 630,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        2
+      ]
+    },
+    "HUMAN-FEMALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 604,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "HUMAN-FEMALE-RANGER": {
+      "hunts": 24,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 671,
+      "rolls": [
+        24
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "HUMAN-FEMALE-WARDEN": {
+      "hunts": 23,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 646,
+      "rolls": [
+        23
+      ],
+      "stone_drops": []
+    },
+    "HIGH_ELF-MALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 627,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7,
+        14
+      ]
+    },
+    "HIGH_ELF-MALE-ARCANIST": {
+      "hunts": 20,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 612,
+      "rolls": [
+        20
+      ],
+      "stone_drops": []
+    },
+    "HIGH_ELF-MALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 612,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        16
+      ]
+    },
+    "HIGH_ELF-MALE-WARDEN": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 602,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        2,
+        17
+      ]
+    },
+    "HIGH_ELF-FEMALE-VANGUARD": {
+      "hunts": 43,
+      "attempts": 2,
+      "revision": 2,
+      "gold": 691,
+      "rolls": [
+        19,
+        43
+      ],
+      "stone_drops": [
+        2,
+        43
+      ]
+    },
+    "HIGH_ELF-FEMALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 624,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        6,
+        7,
+        19
+      ]
+    },
+    "HIGH_ELF-FEMALE-RANGER": {
+      "hunts": 20,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 628,
+      "rolls": [
+        20
+      ],
+      "stone_drops": [
+        11
+      ]
+    },
+    "HIGH_ELF-FEMALE-WARDEN": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 612,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "DWARF-MALE-VANGUARD": {
+      "hunts": 61,
+      "attempts": 2,
+      "revision": 2,
+      "gold": 916,
+      "rolls": [
+        19,
+        61
+      ],
+      "stone_drops": [
+        45,
+        61
+      ]
+    },
+    "DWARF-MALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 623,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "DWARF-MALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 621,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        16
+      ]
+    },
+    "DWARF-MALE-WARDEN": {
+      "hunts": 33,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 769,
+      "rolls": [
+        33
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "DWARF-FEMALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 631,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        8
+      ]
+    },
+    "DWARF-FEMALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 600,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "DWARF-FEMALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 633,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "DWARF-FEMALE-WARDEN": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 611,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "DRAKARI-MALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 606,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7,
+        9
+      ]
+    },
+    "DRAKARI-MALE-ARCANIST": {
+      "hunts": 66,
+      "attempts": 2,
+      "revision": 2,
+      "gold": 972,
+      "rolls": [
+        19,
+        66
+      ],
+      "stone_drops": [
+        45,
+        66
+      ]
+    },
+    "DRAKARI-MALE-RANGER": {
+      "hunts": 59,
+      "attempts": 2,
+      "revision": 2,
+      "gold": 873,
+      "rolls": [
+        19,
+        59
+      ],
+      "stone_drops": [
+        12,
+        59
+      ]
+    },
+    "DRAKARI-MALE-WARDEN": {
+      "hunts": 34,
+      "attempts": 2,
+      "revision": 2,
+      "gold": 569,
+      "rolls": [
+        33,
+        34
+      ],
+      "stone_drops": [
+        7,
+        8,
+        31
+      ]
+    },
+    "DRAKARI-FEMALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 621,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        19
+      ]
+    },
+    "DRAKARI-FEMALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 612,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        5
+      ]
+    },
+    "DRAKARI-FEMALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 621,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        6,
+        13
+      ]
+    },
+    "DRAKARI-FEMALE-WARDEN": {
+      "hunts": 20,
+      "attempts": 2,
+      "revision": 2,
+      "gold": 417,
+      "rolls": [
+        19,
+        20
+      ],
+      "stone_drops": [
+        2,
+        7
+      ]
+    },
+    "BEASTFOLK-MALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 629,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "BEASTFOLK-MALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 622,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        4,
+        7,
+        16
+      ]
+    },
+    "BEASTFOLK-MALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 619,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        4,
+        15
+      ]
+    },
+    "BEASTFOLK-MALE-WARDEN": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 615,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "BEASTFOLK-FEMALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 639,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        2,
+        7,
+        12
+      ]
+    },
+    "BEASTFOLK-FEMALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 613,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "BEASTFOLK-FEMALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 618,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        17
+      ]
+    },
+    "BEASTFOLK-FEMALE-WARDEN": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 605,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        13
+      ]
+    },
+    "UMBRAKIN-MALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 625,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        16
+      ]
+    },
+    "UMBRAKIN-MALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 602,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        17
+      ]
+    },
+    "UMBRAKIN-MALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 620,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "UMBRAKIN-MALE-WARDEN": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 615,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        2,
+        7,
+        16
+      ]
+    },
+    "UMBRAKIN-FEMALE-VANGUARD": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 631,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        10
+      ]
+    },
+    "UMBRAKIN-FEMALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 624,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "UMBRAKIN-FEMALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 633,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "UMBRAKIN-FEMALE-WARDEN": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 615,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "SERAPHIM-MALE-VANGUARD": {
+      "hunts": 20,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 646,
+      "rolls": [
+        20
+      ],
+      "stone_drops": []
+    },
+    "SERAPHIM-MALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 624,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    },
+    "SERAPHIM-MALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 624,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        8,
+        16
+      ]
+    },
+    "SERAPHIM-MALE-WARDEN": {
+      "hunts": 112,
+      "attempts": 2,
+      "revision": 2,
+      "gold": 1537,
+      "rolls": [
+        19,
+        112
+      ],
+      "stone_drops": [
+        75,
+        112
+      ]
+    },
+    "SERAPHIM-FEMALE-VANGUARD": {
+      "hunts": 30,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 742,
+      "rolls": [
+        30
+      ],
+      "stone_drops": []
+    },
+    "SERAPHIM-FEMALE-ARCANIST": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 622,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7
+      ]
+    },
+    "SERAPHIM-FEMALE-RANGER": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 615,
+      "rolls": [
+        19
+      ],
+      "stone_drops": [
+        7,
+        8,
+        14,
+        17
+      ]
+    },
+    "SERAPHIM-FEMALE-WARDEN": {
+      "hunts": 19,
+      "attempts": 1,
+      "revision": 1,
+      "gold": 599,
+      "rolls": [
+        19
+      ],
+      "stone_drops": []
+    }
+  }
+}

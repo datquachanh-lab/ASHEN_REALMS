@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk93 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk94 · Đang phát triển M6 · RELEASE HOLD**
+
+[Khởi đầu Valthera](review/m4/TOWER_JOURNEY.md) · 56 tổ hợp từ tạo nhân vật đến vũ khí T2, kiểm offline bằng Core 93.
 
 [Danh vọng phe phái](review/m4/REPUTATION.md) · `/ashen reputation` xem tiến độ cá nhân. `/ashen guild reputation` xem tổng của bang.
 
