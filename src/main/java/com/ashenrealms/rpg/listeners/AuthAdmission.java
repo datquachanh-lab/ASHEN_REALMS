@@ -45,7 +45,10 @@ public final class AuthAdmission implements Listener {
     }
     public boolean guarded(){return auth!=null||failed;}
     public boolean allowed(Player player){
-        return !guarded() || (gate.open(player) && current(player) && verified(player));
+        if(!guarded())return true;
+        if(!core.getServer().isPrimaryThread())return false;
+        return gate.permit(player,()->current(player) && verified(player),
+                ()->core.getServer().getScheduler().runTask(core,()->end(player)));
     }
     private boolean current(Player player){
         return player.isOnline() && core.getServer().getPlayer(player.getUniqueId())==player;

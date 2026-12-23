@@ -1,8 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk89 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk90 · Đang phát triển M6 · RELEASE HOLD**
 
-[Xác thực trước khi mở hồ sơ](review/m4/AUTH89.md) · Core đã đăng ký API và sự kiện AuthMe trên Paper localhost. 2.097 ca hồi quy offline đạt. Đăng nhập và đăng xuất thực tế chưa kiểm.
+[Xác thực khi tải hồ sơ](review/m4/AUTH90.md) · 2.099 ca hồi quy offline đạt. Hai lượt Paper localhost dừng sạch. Chưa kiểm đăng nhập và hiển thị minimap trên client.
 
 [Thông báo chat và danh vọng bang](review/m4/CHAT87.md) · [Mẫu chat ngoại tuyến](review/m4/chat87.html) · [AuthMe và bản đồ tròn](review/m4/COMPASS88.md). Đã chạy thử plugin trên localhost không người chơi. Chưa xác minh đăng nhập hay hiển thị qua Minecraft.
 

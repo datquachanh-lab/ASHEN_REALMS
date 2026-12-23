@@ -156,7 +156,7 @@ public final class PlayerConnectionListener implements Listener {
                     combat.dispatch(() -> {
                         if (!plugin.isEnabled() || !isCurrentSession(uuid, joinEpoch) || !combat.joinCurrent(key,skillLife)) return;
                         Player online=plugin.getServer().getPlayer(uuid);
-                        if (online!=player || !online.isOnline()) {
+                        if (online!=player || !online.isOnline() || !plugin.authenticated(player)) {
                             return;
                         }
                         if (unexpected != null || result == null || result.outcome() == JoinOutcome.LOAD_FAILED) {
@@ -175,7 +175,8 @@ public final class PlayerConnectionListener implements Listener {
                         CharacterData data = result.characterData();
                         boolean deferred = result.outcome() == JoinOutcome.CUSTODY_PENDING;
                         BooleanSupplier currentConnection = () -> plugin.isEnabled() && isCurrentSession(uuid,joinEpoch)
-                                && plugin.getServer().getPlayer(uuid)==player && player.isOnline();
+                                && plugin.getServer().getPlayer(uuid)==player && player.isOnline()
+                                && plugin.authenticated(player);
                         var savedWorld=online.getWorld();
                         Runnable denyReturn=()->{
                             if(currentConnection.getAsBoolean())online.kick(net.kyori.adventure.text.Component.text(

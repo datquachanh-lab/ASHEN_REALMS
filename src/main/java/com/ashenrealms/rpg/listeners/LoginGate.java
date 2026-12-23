@@ -12,6 +12,13 @@ final class LoginGate<P> {
     void join(P player){sessions.putIfAbsent(player,State.JOINED);}
     void signal(P player){sessions.replace(player,State.JOINED,State.SIGNALED);}
     boolean open(P player){return sessions.get(player)==State.OPEN;}
+    // An in-flight callback may observe revocation before the next periodic check.
+    boolean permit(P player, java.util.function.BooleanSupplier proof, Runnable onLoss){
+        if(!open(player))return false;
+        if(proof.getAsBoolean())return open(player);
+        if(retire(player))onLoss.run();
+        return false;
+    }
     boolean retire(P player){return sessions.remove(player)!=null;}
     List<P> connections(){return List.copyOf(sessions.keySet());}
 

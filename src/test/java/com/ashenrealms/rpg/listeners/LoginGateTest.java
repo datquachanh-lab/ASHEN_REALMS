@@ -8,6 +8,28 @@ class LoginGateTest {
     private final LoginGate<String> gate=new LoginGate<>();
     private final String a=new String("same"),b=new String("same");
 
+    @Test void lossDuringLoadCannotResumeEvenIfApiReturnsTrueNextTick(){
+        gate.join(a);
+        assertFalse(gate.permit(a,()->fail("premature verification"),()->fail("not admitted")));
+        gate.signal(a);
+        assertEquals(OPEN,gate.check(a,true,true,true));
+        assertTrue(gate.permit(a,()->true,()->fail("still verified")));
+        var revoked=new java.util.concurrent.atomic.AtomicInteger();
+        assertFalse(gate.permit(a,()->false,revoked::incrementAndGet));
+        gate.signal(a);
+        assertEquals(WAIT,gate.check(a,true,true,true));
+        assertFalse(gate.permit(a,()->true,revoked::incrementAndGet));
+        assertEquals(1,revoked.get());
+    }
+
+    @Test void logoutWhileVerifyingCannotPublishOrCloseTwice(){
+        gate.join(a);
+        gate.signal(a);
+        assertEquals(OPEN,gate.check(a,true,true,true));
+        assertFalse(gate.permit(a,()->gate.retire(a),()->fail("already retired")));
+        assertFalse(gate.open(a));
+    }
+
     @Test void cachedApiFlagAloneCannotAdmit(){
         gate.join(a);
         for(int i=0;i<400;i++)assertEquals(WAIT,gate.check(a,true,true,true));
