@@ -10,6 +10,7 @@ port=25757
 
 # Only audited cases are allowed. New cases must explicitly pin their parent and probe.
 cases={
+    'materials130': (129,'arrival129',130,'Materials130Probe','Materials130 verified 14 quest materials and 100 level routes'),
     'arrival129': (128,'forge128',129,'Arrival129Probe','Arrival129 verified 6 landing pads and 48 messages'),
     'forge128': (127,'frame127',128,'Forge128Probe','Forge128 verified 3 tooltips and 11 clearance cases'),
     'hunt126': (125,'pursuit125',126,'Hunt126Probe','Hunt126 verified 14 boards and 756 slots'),
@@ -24,7 +25,7 @@ hunt=case=='hunt126'
 atlas=case=='atlas124'
 pursuit=case=='pursuit125'
 forge=case=='forge128'
-frame=forge or case=='arrival129'
+frame=forge or case in ('arrival129','materials130')
 modern=atlas or pursuit or hunt or frame
 entries=762 if frame else 761 if modern else 756
 plugins_expected=11 if frame else 10

@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit130 · Đúng nguyên liệu theo tầng](review/m4/MATERIALS130.md)** · Sửa nhãn tầng sai của Summit128 và tách thời gian chờ mở bảng với đọc ví. 2.188/2.188 hồi quy, Paper kiểm 14 nguyên liệu và 100 tổ hợp cấp độ. Chưa kiểm client.
+
 **[Summit129 · Hướng dẫn khi tới Tầng 2–7](review/m4/ARRIVAL129.md)** · Thêm `/ashen hunt guide`. 2.185/2.185 hồi quy. Paper đã kiểm sáu nền đáp và 48 thông báo, chưa kiểm nhấp thật.
 
 **[Summit128 · Lò Rèn và bãi tuyết](review/m4/FORGE128.md)** · 2.184/2.184 hồi quy. Paper đã kiểm ba tooltip, 11 trường hợp chỗ đứng và bản vá NMinimap khi restart. Chưa triển khai Core mới lên playtest.

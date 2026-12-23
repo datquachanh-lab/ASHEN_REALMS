@@ -1207,7 +1207,7 @@ public final class BlacksmithGui {
         return List.copyOf(lore);
     }
 
-    static List<String> stockLines(Map<String,Long> stock) {
+    static List<String> stockLines(Map<String,Long> stock, ItemRegistry registry) {
         if (stock == null) return List.of("Chưa đọc được ví. Thử /ashen hunt wallet");
         var lines = new ArrayList<String>();
         for (int start : List.of(1, 5)) {
@@ -1216,14 +1216,20 @@ public final class BlacksmithGui {
                 row.add("T"+i+" ×"+stock.getOrDefault("stone_t"+i,0L));
             lines.add("Đá  " + String.join("  ·  ",row));
         }
-        var materials = new ArrayList<String>();
-        for (int i=1; i<=14; i++) {
-            long n = stock.getOrDefault("mat_floor_"+(i<10?"0":"")+i,0L);
-            if (n>0) materials.add(i+" ×"+n);
-        }
-        if (materials.isEmpty()) lines.add("Chưa có nguyên liệu tầng.");
-        for (int i=0; i<materials.size(); i+=3)
-            lines.add("Tầng  "+String.join("  ·  ",materials.subList(i,Math.min(i+3,materials.size()))));
+        // The suffix identifies the material, not its floor. Use the same source as quest hints.
+        var floors = new java.util.TreeMap<Integer,List<String>>();
+        registry.getMaterials().values().stream().sorted(java.util.Comparator.comparing(MaterialDefinition::id))
+                .forEach(material -> {
+                    long n = stock.getOrDefault(material.id(),0L);
+                    if (n>0) floors.computeIfAbsent(material.floor(),k -> new ArrayList<>())
+                            .add(material.displayName()+" ×"+n);
+                });
+        if (floors.isEmpty()) lines.add("Chưa có nguyên liệu tầng.");
+        floors.forEach((floor,items) -> {
+            String pair = String.join(" · ",items);
+            if (pair.length()<=43) lines.add("Tầng "+floor+" · "+pair);
+            else for (String item : items) lines.add("Tầng "+floor+" · "+item);
+        });
         return List.copyOf(lines);
     }
 
@@ -1243,7 +1249,7 @@ public final class BlacksmithGui {
             selectionHint(uuid, false).forEach(s -> lore.add(Component.text(s, NamedTextColor.GRAY)));
             if (loaded) {
                 lore.add(Component.text("Ví vật liệu", GOLD_ACCENT));
-                for (String line : stockLines(stock))
+                for (String line : stockLines(stock,itemRegistry))
                     lore.add(Component.text(line, stock == null ? NamedTextColor.YELLOW : NamedTextColor.AQUA));
             } else lore.add(Component.text("Xem ví: /ashen hunt wallet", NamedTextColor.AQUA));
         }

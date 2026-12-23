@@ -730,7 +730,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         return atArch(p,origin)?null:PassageHint.arch(origin);
     }
 
-    private final Map<Life,Long> directoryRequests=new HashMap<>();
+    private final DirectoryRequests<Life> directoryRequests=new DirectoryRequests<>();
     private final Map<Life,com.ashenrealms.rpg.gui.HuntDirectory.Trail> trails=new HashMap<>();
     private void follow(Life life,Player p,int tick){
         var trail=trails.get(life);
@@ -775,14 +775,12 @@ public final class PaperSkills implements Listener,AutoCloseable {
             return;
         }
         long now=combat.life.clock.monotonicNanos(),gen=row.generation();
-        Long previous=directoryRequests.get(life);
-        if(previous!=null && now-previous<2_000_000_000L){
+        if(!directoryRequests.read(life,now)){
             p.sendMessage("Vui lòng chờ hai giây trước khi tra lại.");
             return;
         }
-        directoryRequests.put(life,now);
         valthera.guardianReceipts(life.id(),gen,encounter).whenComplete((rows,error)->sessions.post(combat.mailbox,life,()->{
-            if(!Objects.equals(directoryRequests.get(life),now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
+            if(!directoryRequests.current(life,now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
                     || !combat.dawnwatchEnabled() || p.getWorld()!=world || !travelReady(p,life,world.getName())
                     || !CharacterManager.dawnwatchEligible(combat.data(p),gen))return;
             if(error!=null || rows==null){
@@ -853,11 +851,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
             p.sendMessage("Tra phần thưởng khi nhân vật đã sẵn sàng và ngoài giao tranh.");return;
         }
         long now=combat.life.clock.monotonicNanos(),gen=row.generation();
-        Long previous=directoryRequests.get(life);
-        if(previous!=null && now-previous<2_000_000_000L){
+        if(!directoryRequests.read(life,now)){
             p.sendMessage("Vui lòng chờ hai giây trước khi tra lại.");return;
         }
-        directoryRequests.put(life,now);
         var request=switch(summary){
             case REPUTATION->valthera.reputation(life.id(),gen);
             case HISTORY->valthera.huntHistory(life.id(),gen);
@@ -866,7 +862,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             case QUEST->valthera.rewards(life.id(),gen,floor);
         };
         request.whenComplete((lines,error)->sessions.post(combat.mailbox,life,()->{
-            if(!Objects.equals(directoryRequests.get(life),now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
+            if(!directoryRequests.current(life,now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
                     || !combat.dawnwatchEnabled() || p.getWorld()!=world || !travelReady(p,life,world.getName())
                     || !CharacterManager.dawnwatchEligible(combat.data(p),gen))return;
             if(admittedLife(p)!=life)return;
@@ -891,16 +887,14 @@ public final class PaperSkills implements Listener,AutoCloseable {
             return;
         }
         long now=combat.life.clock.monotonicNanos();
-        Long previous=directoryRequests.get(life);
-        if(previous!=null && now-previous<2_000_000_000L){
+        if(!directoryRequests.read(life,now)){
             p.sendMessage("Vui lòng chờ hai giây trước khi tra lại nhiệm vụ.");
             return;
         }
-        directoryRequests.put(life,now);
         long gen=row.generation();
         if(finale){
             valthera.councilGuide(life.id(),gen).whenComplete((lines,error)->sessions.post(combat.mailbox,life,()->{
-                if(!Objects.equals(directoryRequests.get(life),now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
+                if(!directoryRequests.current(life,now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
                         || !combat.dawnwatchEnabled() || p.getWorld()!=world || !travelReady(p,life,world.getName())
                         || !p.hasPermission("ashenrpg.profile")
                         || !CharacterManager.dawnwatchEligible(combat.data(p),gen))return;
@@ -914,7 +908,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             return;
         }
         valthera.inspect(life.id(),gen,floor).whenComplete((visit,error)->sessions.post(combat.mailbox,life,()->{
-            if(!Objects.equals(directoryRequests.get(life),now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
+            if(!directoryRequests.current(life,now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
                     || !combat.dawnwatchEnabled()||p.getWorld()!=world||!travelReady(p,life,world.getName())
                     || !CharacterManager.dawnwatchEligible(combat.data(p),gen)
                     || !p.hasPermission("ashenrpg.profile"))return;
@@ -969,10 +963,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     }
     private boolean reserveHuntRequest(Life life){
         long now=combat.life.clock.monotonicNanos();
-        Long previous=directoryRequests.get(life);
-        if(previous!=null && now-previous<2_000_000_000L)return false;
-        directoryRequests.put(life,now);
-        return true;
+        return directoryRequests.read(life,now);
     }
     void huntMaterial(Player p,String id){
         var life=admittedLife(p);
@@ -1093,9 +1084,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             return;
         }
         long now=combat.life.clock.monotonicNanos();
-        Long previous=directoryRequests.get(life);
-        if(previous!=null && now-previous<2_000_000_000L)return;
-        directoryRequests.put(life,now);
+        if(!directoryRequests.board(life,now))return;
         var pos=p.getLocation();
         p.openInventory(guide.create(pos.getX(),pos.getZ(),combat.plugin.getItemRegistry(),row.getLevel(),row.getXp(),
                 valthera.camps(p.getWorld()),valthera.guardianNotice(p),valthera.activity(p),
@@ -1192,15 +1181,13 @@ public final class PaperSkills implements Listener,AutoCloseable {
         }
         if(p.getOpenInventory().getType()!=org.bukkit.event.inventory.InventoryType.CRAFTING)return;
         long now=combat.life.clock.monotonicNanos();
-        Long previous=directoryRequests.get(life);
-        if(previous!=null && now-previous<2_000_000_000L){
+        if(!directoryRequests.read(life,now)){
             p.sendMessage("Vui lòng chờ hai giây trước khi tra lại cổng.");
             return;
         }
-        directoryRequests.put(life,now);
         long gen=row.generation();
         valthera.directory(life.id(),gen).whenComplete((directory,error)->sessions.post(combat.mailbox,life,()->{
-            if(!Objects.equals(directoryRequests.get(life),now) || combat.life.clock.monotonicNanos()-now>10_000_000_000L
+            if(!directoryRequests.current(life,now) || combat.life.clock.monotonicNanos()-now>10_000_000_000L
                     || !p.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_PROFILE)
                     || !combat.dawnwatchEnabled() || !travelReady(p,life,TowerPortal.HUB)
                     || !CharacterManager.dawnwatchEligible(combat.data(p),gen)
