@@ -58,16 +58,24 @@ final class GuardianFight implements GuardianArena.Fight {
             particle(center.clone().add(Math.sin(angle)*radius,.18,Math.cos(angle)*radius),danger);
         }
     }
+    private void landingOutline(Location center) {
+        double dx=center.getX()-origin.getX(), dz=center.getZ()-origin.getZ();
+        double d=Math.hypot(dx,dz);
+        double x=d==0?1:dx/d, z=d==0?0:dz/d;
+        EclipseWarning.outline(d,(f,s)->particle(new Location(center.getWorld(),
+                origin.getX()+x*f-z*s,center.getY()+.18,origin.getZ()+z*f+x*s),true));
+    }
     private void warnArea(Move move){
         if(PILLARS.equals(move.clip()))return;
-        if(ECLIPSE.equals(move.clip()))ring(landing,EclipseLeap.RADIUS,true);
+        boolean eclipse=ECLIPSE.equals(move.clip());
+        if(eclipse)landingOutline(landing);
         if(move.area().shape()==ValtheraBehaviour.Shape.CIRCLE){ring(origin,move.area().range(),true);return;}
         double range=move.area().range(), width=JUDGMENT.equals(move.clip())?4.5:range;
         Vector right=new Vector(-aim.getZ(),0,aim.getX());
         for(double f=ECLIPSE.equals(move.clip())?-3:0;f<=range;f+=.75)
             for(double s=-width;s<=width;s+=.75) {
-                boolean inside=false;
-                for(int i=0;i<move.area().hits();i++)if(covers(move,i,f,s)){inside=true;break;}
+                boolean inside=eclipse && EclipseWarning.sweep(move,f,s);
+                if(!eclipse)for(int i=0;i<move.area().hits();i++)if(covers(move,i,f,s)){inside=true;break;}
                 if(inside)particle(origin.clone().add(aim.clone().multiply(f)).add(right.clone().multiply(s)).add(0,.22,0),true);
             }
     }
@@ -185,7 +193,7 @@ final class GuardianFight implements GuardianArena.Fight {
     private void release(Move move,int hit,List<Member> players) {
         boolean slam=ECLIPSE.equals(move.clip()) && hit==2;
         if(slam && (leap==null || !leap.landed()))return;
-        if(slam)ring(host.getLocation(),EclipseLeap.RADIUS,true);
+        if(slam)landingOutline(host.getLocation());
         if(!PILLARS.equals(move.clip())){
             if(slam) skills.enemyCues.pillar(host,host.getLocation(),EclipseLeap.RADIUS);
             else skills.enemyCues.release(host,origin,aim,move,hit,Valthera.Tier.WORLD_GUARDIAN,false);
