@@ -134,12 +134,30 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             @NotNull String[] args
     ) {
         if (args.length == 0) {
-            sendUsage(sender);
+            if (sender instanceof Player player && characterManager != null) {
+                UUID id = player.getUniqueId();
+                SelectionResult state = SelectionResult.CHARACTER_NOT_LOADED;
+                boolean genderMissing = false;
+                if (!characterManager.isLoading(id)) {
+                    var data = characterManager.getCached(id).orElse(null);
+                    state = characterManager.canSelectClass(data);
+                    genderMissing = data != null && data.gender() == null;
+                }
+                var access = new AdventureMenu.Access(player.hasPermission(PERM_RACE), player.hasPermission(PERM_CLASS),
+                        player.hasPermission(PERM_PROFILE), player.hasPermission(PERM_BLACKSMITH),
+                        plugin != null && plugin.getCombat() != null && plugin.getCombat().dawnwatchEnabled());
+                player.sendMessage(AdventureMenu.render(access, state, genderMissing,
+                        com.ashenrealms.rpg.world.TowerPortal.HUB.equals(player.getWorld().getName())));
+            } else sendUsage(sender);
             return true;
         }
 
         String sub = args[0].toLowerCase(Locale.ROOT);
         return switch (sub) {
+            case "help" -> {
+                sendUsage(sender);
+                yield true;
+            }
             case "equip", "unequip" -> {
                 boolean remove = sub.equals("unequip");
                 if (!(sender instanceof Player p) || !sender.hasPermission(PERM_PROFILE)) {

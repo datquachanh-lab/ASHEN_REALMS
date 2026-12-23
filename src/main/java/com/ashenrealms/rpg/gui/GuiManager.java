@@ -266,10 +266,6 @@ public final class GuiManager {
         SelectionResult eligibility = characterManager.canSelectClass(cached.orElse(null));
         if (!eligibility.isSuccess()) {
             player.sendMessage(MessageUtils.warn(eligibility.getMessage()));
-            if(eligibility==SelectionResult.TUTORIAL_NOT_COMPLETED && plugin.getCombat()!=null){
-                String hint=plugin.getCombat().trainingHint(player);
-                if(hint!=null && !hint.isBlank())player.sendMessage(MessageUtils.info(hint));
-            }
             return false;
         }
         BlacksmithGui smith = player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH)

@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit119 · Bảng hành trình](review/m4/MENU119.md)** · `/ashen` hiển thị các nút theo hồ sơ, vị trí và quyền. [2.155/2.155 hồi quy](review/m4/menu119-offline.json). [Paper](review/m4/menu119-paper.json) kiểm 768 tổ hợp chuyển đổi JSON của bảng và restart sạch. Chưa bấm nút bằng client.
+
 **[Summit118 · Chọn giới tính và lớp](review/m4/STEPS118.md)** · [Bảy cặp chân dung và bốn thẻ lớp](review/m4/steps118.png), đổi thẻ trước khi lưu bằng ngọc lục bảo. [2.152/2.152 hồi quy](review/m4/steps118-offline.json). [Paper](review/m4/steps118-paper.json) kiểm 1.512 ô có và không có pack, restart sạch. Chưa thử thao tác bằng client.
 
 **[Summit117 · Bảng chọn chủng tộc](review/m4/ORIGINS117.md)** · [14 chân dung](review/m4/origins117.png) theo 7 quê hương, xác nhận riêng bằng ngọc lục bảo. [2.149/2.149 hồi quy](review/m4/origins117-offline.json). [Paper](review/m4/origins117-paper.json) kiểm 108 ô và 3 trình xử lý chống đói, restart sạch. Chưa thử chọn bằng client.
