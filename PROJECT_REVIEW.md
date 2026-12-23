@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit98 · Gói tích hợp cục bộ](review/m5/SUMMIT98.md)** · Core 97, bảy tầng, hai Nexus, AuthMe và minimap tròn. [Hai lần Paper](review/m5/summit98-paper.json) giữ 9/9 UID, tải đúng hai pack và dừng sạch. Chưa đăng nhập, chưa kiểm client. Hai plugin ngoài dải hỗ trợ công bố. TAB và PlaceholderAPI vẫn thử riêng.
+
 **[Townwalk97 · Phiên Lò Rèn](review/m4/FORGE_WINDOWS.md)** · Cô lập từng cửa sổ, kết nối và yêu cầu báo giá. [126/126 tập trung, 2.113/2.113 hồi quy](review/m4/windows97-offline.json). [Paper](review/m4/windows97-paper.json) kiểm listener với ba lần đóng bảng và hai lần thoát tổng hợp. Chưa kiểm đăng nhập lại, nhấp chuột hoặc độ trễ mạng thật.
 
 **[Townwalk96 · Bảo đảm nâng bậc](review/m4/ARSENAL_COSTS.md)** · Lò Rèn hiện số vàng, đá còn thiếu và số lần trượt dùng chung theo bậc đích. [88/88 tập trung và 2.109/2.109 hồi quy](review/m4/quote96-offline.json). [Paper](review/m4/quote96-paper.json) giữ nguyên 36 mô tả qua lưu và đọc lại. Chưa kiểm thao tác client hoặc phản hồi ví trong phiên Paper.
