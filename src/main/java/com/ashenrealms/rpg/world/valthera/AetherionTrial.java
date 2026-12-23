@@ -26,6 +26,20 @@ public final class AetherionTrial {
     private Phase phase=Phase.SEALS;
     private long lastTick=-1,transition=-1;
     private UUID entity;
+    private final AetherionArena.Clock clock=new AetherionArena.Clock();
+
+    public Set<Member> roster(){return Set.copyOf(team.values());}
+    public boolean bound(UUID boss){return entity!=null && entity.equals(boss);}
+    public AetherionArena.Frame tick(UUID boss,long tick,Map<Member,Valthera.Point> positions){
+        if(!bound(boss) || tick<lastTick || tick<0 || phase==Phase.ABORTED || phase==Phase.DEFEATED)
+            return AetherionArena.Frame.EMPTY;
+        if(!matches(positions.keySet()) || positions.values().stream().anyMatch(p->!AetherionArena.inside(p))){
+            abort();
+            return AetherionArena.Frame.EMPTY;
+        }
+        lastTick=tick;
+        return clock.step(tick,phase,positions);
+    }
 
     private AetherionTrial(Valthera rules,ValtheraJournal journal,FrontierRoute route,Cycle cycle,
                            UUID world,List<Member> players,double baseHp){

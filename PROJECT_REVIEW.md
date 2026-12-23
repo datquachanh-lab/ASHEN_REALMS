@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk112 · Sân đấu Aetherion](review/m4/AETHERION112.md)** · Bốn đòn có cảnh báo qua ba pha, xác minh [709 cột địa hình](review/m4/aetherion112-terrain.json) trên bản lưu Summit110b. [55/55 tập trung, 2.134/2.134 hồi quy](review/m4/aetherion112-offline.json). Chưa mở trận trên Paper.
+
 **[Townwalk111 · Aetherion](review/m4/AETHERION111.md)** · Điều kiện cấp 50 và bảy tầng, ba pha, ghi chiến thắng theo mùa trên SQLite V4. [101/101 tập trung, 2.130/2.130 hồi quy](review/m4/aetherion111-offline.json). Chưa mở trận trên Paper, chưa kiểm chiến thắng nhóm hoặc thay đổi quyền bỏ phiếu.
 
 **[Summit110b · Biểu tượng dịch vụ](review/m5/LANDMARKS110.md)** · [Bảng chú giải](review/m5/legend110.png) cho 7 quầy Nexus. [2.128/2.128 hồi quy](review/m5/landmarks110-offline.json), [30/30 mốc trên Paper](review/m5/landmarks110-paper.json) với người xem mô phỏng sau tải thế giới. Chưa kiểm giao diện client.
