@@ -85,16 +85,32 @@ def delivered(pid):
     return result
 
 
-def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0):
+def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, papi_checks=False):
     local(server)
     check(digest((server / 'plugins/AshenRPG.jar').read_bytes()) == core_hash, 'Core')
     for name, pin in PROOF['pins'].items():
         check(digest((server / 'plugins' / name).read_bytes()) == pin, name)
     log = server.parent / (phase + '.log')
+    hosts = server.parent / 'hosts'
+    check(hosts.read_text().strip() == '127.0.0.1 localhost', 'offline hosts')
+    local_names = 'localhost|127.*'
+    if papi_checks:
+        # One process only. Keep the system resolver and historical hosts file untouched.
+        from ipaddress import IPv4Address
+        name = 'check.placeholderapi.com'
+        addresses = sorted({IPv4Address(a[4][0]) for a in socket.getaddrinfo(
+            name, 443, socket.AF_INET, socket.SOCK_STREAM)})
+        check(addresses and all(ip.is_global and not ip.is_multicast for ip in addresses), 'PAPI address')
+        hosts = server.parent / (phase + '.papi-hosts')
+        with hosts.open('x', encoding='ascii') as out:
+            print('127.0.0.1 localhost', file=out)
+            for ip in addresses:
+                print(ip, name, file=out)
+        local_names += '|' + name
     cmd = ['java', '-Xms384m', '-Xmx1700m', '-XX:ActiveProcessorCount=4', '-Dfile.encoding=UTF-8',
-           '-Djdk.net.hosts.file='+str(server.parent / 'hosts'), '-Djava.net.preferIPv4Stack=true',
+           '-Djdk.net.hosts.file='+str(hosts), '-Djava.net.preferIPv4Stack=true',
            '-Djava.net.useSystemProxies=false', '-Dhttp.proxyHost=127.0.0.1', '-Dhttp.proxyPort=1',
-           '-Dhttps.proxyHost=127.0.0.1', '-Dhttps.proxyPort=1', '-Dhttp.nonProxyHosts=localhost|127.*',
+           '-Dhttps.proxyHost=127.0.0.1', '-Dhttps.proxyPort=1', '-Dhttp.nonProxyHosts='+local_names,
            '-Dvalthera.pack.local=true', '-jar', PAPER, '--nogui']
     with log.open('xb') as out:
         proc = subprocess.Popen(cmd, cwd=server, stdin=subprocess.PIPE, stdout=out, stderr=subprocess.STDOUT)
