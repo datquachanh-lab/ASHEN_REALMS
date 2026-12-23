@@ -10,6 +10,7 @@ port=25757
 
 # Only audited cases are allowed. New cases must explicitly pin their parent and probe.
 cases={
+    'visuals131': (130,'materials130',131,'Visuals131Probe','Visuals131 verified Guardian HP and isolated death cleanup max=5320'),
     'materials130': (129,'arrival129',130,'Materials130Probe','Materials130 verified 14 quest materials and 100 level routes'),
     'arrival129': (128,'forge128',129,'Arrival129Probe','Arrival129 verified 6 landing pads and 48 messages'),
     'forge128': (127,'frame127',128,'Forge128Probe','Forge128 verified 3 tooltips and 11 clearance cases'),
@@ -25,7 +26,8 @@ hunt=case=='hunt126'
 atlas=case=='atlas124'
 pursuit=case=='pursuit125'
 forge=case=='forge128'
-frame=forge or case in ('arrival129','materials130')
+show=case=='visuals131'
+frame=forge or show or case in ('arrival129','materials130')
 modern=atlas or pursuit or hunt or frame
 entries=762 if frame else 761 if modern else 756
 plugins_expected=11 if frame else 10
@@ -43,6 +45,7 @@ jar=s.QA/f'm4_townwalk{build}/target/AshenRPG.jar'
 kit=s.QA/f'Summit{version}{"b" if pursuit else ""}-private.zip'
 dest=s.QA/f'm4_{case}{"b" if pursuit else ""}'
 regalia='17ebd541986714aedd9e1277e2e513af5362b57a86a6f0a849f607768fa6a158' if hunt else base['regalia']
+bridge='1e293e8beaa77e1c3e07a2de39fada6d804cec7ff0c5282472578c4152b3d278' if show else base.get('bridge',visuals['bridge'])
 
 
 def bundle(create):
@@ -51,6 +54,9 @@ def bundle(create):
         check(len(set(src.namelist()))==len(src.namelist())==entries and s.digest(src.read(s.JAR))==base['core'],'base')
         check(s.digest(src.read(s.PACK))==base['regalia'],'regalia')
         changes={s.JAR:jar.read_bytes()}
+        if show:
+            changes['plugins/ValtheraVisuals.jar']=(s.QA/'ValtheraVisuals131.jar').read_bytes()
+            check(s.digest(changes['plugins/ValtheraVisuals.jar'])==bridge,'visual adapter')
         if hunt:
             changes[s.PACK]=(s.QA/'Regalia126.zip').read_bytes()
             check(s.digest(changes[s.PACK])==regalia,'Hunt pack')
@@ -82,8 +88,8 @@ def instrument(server):
 
 def run(create):
     check(not create or not dest.exists(),'occupied')
-    data,points=bundle(create and not (pursuit and kit.exists()))
-    smoke.PROOF['pins'].update({smoke.TOWER:visuals['art']['tower'],s.a.REGALIA:regalia,'ValtheraVisuals.jar':visuals['bridge']})
+    data,points=bundle(create and not ((pursuit or show) and kit.exists()))
+    smoke.PROOF['pins'].update({smoke.TOWER:visuals['art']['tower'],s.a.REGALIA:regalia,'ValtheraVisuals.jar':bridge})
     if create:
         snapshot=prev.directory.preflight()
         server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit or hunt or frame)
@@ -112,9 +118,12 @@ def run(create):
         check(len(plugins)==plugins_expected,'probe removed')
         for path in plugins+[server/s.CONFIG,server/s.PACK]:
             check(src.read(path.relative_to(server).as_posix())==path.read_bytes(),path.name)
-    report.update(kit=data[1],base=base['kit'],unchanged=entries-1-int(hunt),regalia=regalia,release='HOLD',
+    report.update(kit=data[1],base=base['kit'],unchanged=entries-1-int(hunt)-int(show),regalia=regalia,release='HOLD',
                   probe=s.digest((dest/f'check/{name}.jar').read_bytes()),observed=marker,
                   client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=31 if modern else 15)
+    if show:
+        report.update(bridge=bridge,bridge_source=s.digest((s.ROOT/'tools/m4/visuals/ValtheraVisuals.java').read_bytes()),
+                      ghost_on_client='NOT_RUN',combat='NOT_RUN')
     if pursuit:
         row,=[line.split('Pursuit125 pulses ')[1] for line in (dest/'fresh.log').read_text(errors='replace').splitlines() if 'Pursuit125 pulses ' in line]
         report.update(pulses=json.loads(row),minimap='loaded, F1-02 unresolved',player_escape='NOT_RUN')

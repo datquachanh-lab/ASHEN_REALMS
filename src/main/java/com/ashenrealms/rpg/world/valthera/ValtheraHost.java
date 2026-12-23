@@ -62,6 +62,7 @@ public final class ValtheraHost {
 
     public interface Visuals {
         void attach(Husk host, String model);
+        default void attach(Husk host, String model, int logicalMax) { attach(host,model); }
         default void cue(Husk host, String clip) {}
     }
 
@@ -125,7 +126,7 @@ public final class ValtheraHost {
             }
             var visuals=core.getServer().getServicesManager().load(Visuals.class);
             if (visuals!=null) {
-                try { visuals.attach(entity,mob.id()); }
+                try { visuals.attach(entity,mob.id(),mob.hp()); }
                 catch (RuntimeException | LinkageError ex) {
                     core.getLogger().log(Level.WARNING,"Valthera visual unavailable for "+mob.id(),ex);
                 }
