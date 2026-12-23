@@ -44,6 +44,13 @@ public final class GuiListener implements Listener {
         return type != AshenGuiHolder.GuiType.BLACKSMITH;
     }
 
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void onPack(org.bukkit.event.player.PlayerResourcePackStatusEvent event){
+        if(event.getStatus()==org.bukkit.event.player.PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED
+                && com.ashenrealms.rpg.gui.RoyalUi.REGALIA_PACK.equals(event.getID()))
+            guiManager.upgradeRacePanel(event.getPlayer());
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInventoryClick(InventoryClickEvent event) {
         Inventory topInventory = event.getView().getTopInventory();
@@ -98,7 +105,7 @@ public final class GuiListener implements Listener {
         UUID uuid = player.getUniqueId();
         guiManager.onGuiClosed(uuid);
 
-        if (holder.getGuiType() != AshenGuiHolder.GuiType.RACE_SELECTION) {
+        if (holder.getGuiType() != AshenGuiHolder.GuiType.RACE_SELECTION || holder.switchingPanel()) {
             return;
         }
         if (guiManager.isSelectionPending(uuid) || characterManager.isLoading(uuid)) {

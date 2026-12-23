@@ -31,6 +31,10 @@ public final class AshenGuiHolder implements InventoryHolder {
     public HuntDirectory hunt(){return hunt;}
 
     private final boolean styled;
+    final RaceSelectionGui.Preview racePreview=new RaceSelectionGui.Preview();
+    private boolean refreshing;
+    void refreshing(){refreshing=true;}
+    public boolean switchingPanel(){return refreshing;}
     public AshenGuiHolder(GuiType guiType) {
         this(guiType,false);
     }

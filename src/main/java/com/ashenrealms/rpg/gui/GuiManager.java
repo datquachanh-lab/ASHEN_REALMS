@@ -154,9 +154,29 @@ public final class GuiManager {
             return false;
         }
 
+        var inventory=RaceSelectionGui.create(raceKey,originsReady(player));
+        if(player.openInventory(inventory)==null
+                || player.getOpenInventory().getTopInventory().getHolder(false)!=inventory.getHolder(false))return false;
         openGuis.put(uuid, AshenGuiHolder.GuiType.RACE_SELECTION);
-        player.openInventory(RaceSelectionGui.create(raceKey, RoyalUi.ready(player)));
         return true;
+    }
+
+    private boolean originsReady(Player p){
+        var appearance=plugin.getAppearance();
+        return RoyalUi.regalia(p) && appearance!=null && RoyalUi.ORIGINS_SHA1.equals(appearance.regaliaSha1());
+    }
+
+    public void upgradeRacePanel(Player p){
+        if(!(p.getOpenInventory().getTopInventory().getHolder(false) instanceof AshenGuiHolder old)
+                || old.getGuiType()!=AshenGuiHolder.GuiType.RACE_SELECTION || old.styled())return;
+        plugin.getServer().getScheduler().runTask(plugin,()->{
+            if(!p.isOnline() || plugin.getServer().getPlayer(p.getUniqueId())!=p || !plugin.authenticated(p)
+                    || !originsReady(p) || !isValidOpenGui(p,AshenGuiHolder.GuiType.RACE_SELECTION)
+                    || p.getOpenInventory().getTopInventory().getHolder(false)!=old
+                    || old.racePreview.current()!=null)return;
+            old.refreshing();
+            openRaceSelection(p);
+        });
     }
 
     private record Choice(AshenGuiHolder holder, IdentitySnapshot token) {}
@@ -262,15 +282,19 @@ public final class GuiManager {
             return;
         }
 
-        Optional<Race> slotRaceOpt = RaceSelectionGui.getRaceForSlot(rawSlot);
-        if (slotRaceOpt.isEmpty() || clickedItem == null || !clickedItem.hasItemMeta()) {
+        if (!(player.getOpenInventory().getTopInventory().getHolder(false) instanceof AshenGuiHolder holder)
+                || holder.styled() && !originsReady(player)
+                || clickedItem==null || !clickedItem.hasItemMeta())return;
+        String raceId=clickedItem.getItemMeta().getPersistentDataContainer().get(raceKey,PersistentDataType.STRING);
+        if(raceId==null)return;
+        Race chosenRace=Race.fromId(raceId).orElse(null);
+        if(holder.racePreview.choose(rawSlot,holder.styled(),chosenRace)){
+            RaceSelectionGui.preview(holder,raceKey,chosenRace);
+            player.sendMessage(MessageUtils.info(chosenRace.getDisplayName()+" · "+chosenRace.homelandLabel()
+                    +" · Nhấn ngọc lục bảo để xác nhận."));
             return;
         }
-
-        ItemMeta meta = clickedItem.getItemMeta();
-        String raceId = meta.getPersistentDataContainer().get(raceKey, PersistentDataType.STRING);
-        Optional<Race> pdcRaceOpt = Race.fromId(raceId);
-        if (pdcRaceOpt.isEmpty() || pdcRaceOpt.get() != slotRaceOpt.get()) {
+        if(!holder.racePreview.confirms(rawSlot,chosenRace)){
             player.sendMessage(MessageUtils.error(SelectionResult.INVALID_SELECTION.getMessage()));
             return;
         }
@@ -287,7 +311,6 @@ public final class GuiManager {
             return;
         }
 
-        Race chosenRace = slotRaceOpt.get();
         openGuis.remove(uuid);
         player.closeInventory();
         player.sendMessage(MessageUtils.info("Đang lưu lựa chọn Chủng tộc " + chosenRace.getDisplayName() + "..."));

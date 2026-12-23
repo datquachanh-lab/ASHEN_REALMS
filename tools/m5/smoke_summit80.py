@@ -22,19 +22,20 @@ PIN = '5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc'
 PROOF = json.loads((ROOT / 'review/m5/summit80-visuals.json').read_bytes())
 
 
-def local(server):
+def local(server, port=25755, *, reserve=None):
+    check(port in (25755,25757) and reserve in (None,25755,25757),'QA port')
     props = (server / 'server.properties').read_text().splitlines()
-    for line in ('server-ip=127.0.0.1', 'server-port=25755', 'enable-rcon=false',
+    for line in ('server-ip=127.0.0.1', f'server-port={port}', 'enable-rcon=false',
                  'enable-query=false', 'resource-pack=', 'level-name=world_nexus', 'online-mode=false'):
         check([p for p in props if p.startswith(line.split('=')[0]+'=')] == [line], line)
     check((server / 'eula.txt').read_text().strip() == 'eula=true', 'existing M4 approval')
     check(digest((server / PAPER).read_bytes()) == PIN, PAPER)
     with socket.socket() as sock:
-        sock.bind((HOST, 25755))
+        sock.bind((HOST, reserve or port))
 
 
-def prepare(folder, *, archives=None):
-    local(SRC)
+def prepare(folder, *, archives=None, port=25755):
+    local(SRC,reserve=port)
     check('version "21.' in subprocess.check_output(['java', '-version'], stderr=subprocess.STDOUT,
                                                     text=True), 'Java 21')
     check(shutil.disk_usage(QA).free > 4 * 1024**3, 'disk space')
@@ -46,6 +47,10 @@ def prepare(folder, *, archives=None):
     shutil.copyfile(hosts, folder / 'hosts')
     for name in ('server.properties', 'bukkit.yml', 'spigot.yml', PAPER, 'eula.txt'):
         shutil.copyfile(SRC / name, server / name)
+    if port!=25755:
+        props=server/'server.properties'
+        props.write_bytes(props.read_bytes().replace(b'server-port=25755',f'server-port={port}'.encode()))
+        local(server,port)
     for name in ('config', 'libraries', 'versions', 'cache'):
         shutil.copytree(SRC / name, server / name)
     if archives is None:
@@ -61,9 +66,9 @@ def prepare(folder, *, archives=None):
     return server
 
 
-def delivered(pid):
+def delivered(pid, game_port=25755):
     ports = {c.laddr.port for c in psutil.Process(pid).net_connections(kind='tcp')
-             if c.status == 'LISTEN' and c.laddr.ip == HOST and c.laddr.port != 25755}
+             if c.status == 'LISTEN' and c.laddr.ip == HOST and c.laddr.port != game_port}
     check(len(ports) == 2, 'expected two local HTTP servers')
     result = {}
     for port in ports:
@@ -85,8 +90,8 @@ def delivered(pid):
     return result
 
 
-def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, papi_checks=False, expected_models=161, trace_visuals=False):
-    local(server)
+def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, papi_checks=False, expected_models=161, trace_visuals=False, port=25755):
+    local(server,port)
     check(digest((server / 'plugins/AshenRPG.jar').read_bytes()) == core_hash, 'Core')
     for name, pin in PROOF['pins'].items():
         check(digest((server / 'plugins' / name).read_bytes()) == pin, name)
@@ -131,7 +136,7 @@ def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, pa
                 raise RuntimeError('Paper or pack not ready')
             proc.stdin.write(b'list\n')
             proc.stdin.flush()
-            sizes = delivered(proc.pid)
+            sizes = delivered(proc.pid,port)
             time.sleep(2)
         finally:
             if proc.poll() is None:
@@ -172,9 +177,9 @@ def check_log(text):
     check('(schema v4)' in text and 'joined the game' not in text, 'schema or login')
 
 
-def report(folder, *, core_hash=CORE, bundle=None):
+def report(folder, *, core_hash=CORE, bundle=None, port=25755):
     server = folder / 'server'
-    local(server)
+    local(server,port)
     archives = [bundle] if bundle else [(DATA, PROOF['data']), (OUT, PROOF['visual_zip'])]
     for archive, pin in archives:
         check(digest(archive.read_bytes()) == pin, 'changed bundle')

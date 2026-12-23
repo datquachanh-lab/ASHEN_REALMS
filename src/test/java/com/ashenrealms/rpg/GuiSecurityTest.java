@@ -20,12 +20,12 @@ class GuiSecurityTest {
     @Test
     void raceGuiMapsExactSevenSlotsAndRejectsBorderSlots() {
         assertEquals(Race.HUMAN, RaceSelectionGui.getRaceForSlot(10).orElseThrow());
-        assertEquals(Race.HIGH_ELF, RaceSelectionGui.getRaceForSlot(11).orElseThrow());
-        assertEquals(Race.DWARF, RaceSelectionGui.getRaceForSlot(12).orElseThrow());
-        assertEquals(Race.DRAKARI, RaceSelectionGui.getRaceForSlot(13).orElseThrow());
-        assertEquals(Race.BEASTFOLK, RaceSelectionGui.getRaceForSlot(14).orElseThrow());
-        assertEquals(Race.UMBRAKIN, RaceSelectionGui.getRaceForSlot(15).orElseThrow());
-        assertEquals(Race.SERAPHIM, RaceSelectionGui.getRaceForSlot(16).orElseThrow());
+        assertEquals(Race.HIGH_ELF, RaceSelectionGui.getRaceForSlot(12).orElseThrow());
+        assertEquals(Race.DWARF, RaceSelectionGui.getRaceForSlot(14).orElseThrow());
+        assertEquals(Race.DRAKARI, RaceSelectionGui.getRaceForSlot(31).orElseThrow());
+        assertEquals(Race.BEASTFOLK, RaceSelectionGui.getRaceForSlot(16).orElseThrow());
+        assertEquals(Race.UMBRAKIN, RaceSelectionGui.getRaceForSlot(29).orElseThrow());
+        assertEquals(Race.SERAPHIM, RaceSelectionGui.getRaceForSlot(33).orElseThrow());
 
         assertTrue(RaceSelectionGui.getRaceForSlot(-1).isEmpty());
         assertTrue(RaceSelectionGui.getRaceForSlot(0).isEmpty());

@@ -157,6 +157,12 @@ public final class RoyalUi implements Listener {
     Component title() {
         return Component.text(text.toString(), NamedTextColor.WHITE).font(Key.key("ashen:royal"));
     }
+    static final String ORIGINS_SHA1="4bb094fabb1a6aa7afb32ea6b4dac512ae1bd9ca";
+    static Component origins(){
+        var title=new RoyalUi();
+        for(int i=0;i<12;i++)title.put(i%4*56,0xed00+i,56);
+        return title.title();
+    }
     static Component page(int page) { return new RoyalUi(page).title(); }
 
     static Component forgeTitle(boolean panel) {
