@@ -771,7 +771,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
     void huntWallet(Player p){
         rewardSummary(p,0,Summary.WALLET);
     }
-    private enum Summary { QUEST, HISTORY, WALLET }
+    void reputation(Player p){rewardSummary(p,0,Summary.REPUTATION);}
+    private enum Summary { QUEST, HISTORY, WALLET, REPUTATION }
     private void rewardSummary(Player p,int floor,Summary summary){
         var life=admittedLife(p);
         var row=combat.data(p);
@@ -787,6 +788,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         }
         directoryRequests.put(life,now);
         var request=switch(summary){
+            case REPUTATION->valthera.reputation(life.id(),gen);
             case HISTORY->valthera.huntHistory(life.id(),gen);
             case WALLET->valthera.huntWallet(life.id(),gen);
             case QUEST->valthera.rewards(life.id(),gen,floor);
@@ -795,7 +797,12 @@ public final class PaperSkills implements Listener,AutoCloseable {
             if(!Objects.equals(directoryRequests.get(life),now)||combat.life.clock.monotonicNanos()-now>10_000_000_000L
                     || !combat.dawnwatchEnabled() || p.getWorld()!=world || !travelReady(p,life,world.getName())
                     || !CharacterManager.dawnwatchEligible(combat.data(p),gen))return;
-            if(error!=null){p.sendMessage("§cChưa xác minh được phần thưởng. Liên hệ quản trị viên để đối soát.");return;}
+            if(admittedLife(p)!=life)return;
+            if(error!=null){
+                p.sendMessage(summary==Summary.REPUTATION?ChatNotice.WARNING.line("Chưa đối soát được danh vọng. Hãy thử lại sau.")
+                        :"§cChưa xác minh được phần thưởng. Liên hệ quản trị viên để đối soát.");
+                return;
+            }
             lines.forEach(line->p.sendMessage(line));
         }));
     }

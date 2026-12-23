@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk93 · Danh vọng cá nhân](review/m4/REPUTATION.md)** · `/ashen reputation` tra điểm, tiến độ ngày, các tầng Guardian còn thiếu. [113/113 tập trung và 2.106/2.106 hồi quy](review/m4/reputation93-offline.json). [Paper trên bốn hồ sơ tổng hợp](review/m4/reputation93-paper.json) đối chiếu 16 bảng qua restart. Chưa nhập lệnh trên client.
+
 **[Townwalk92 · Quyền đọc theo phiên](review/m4/DIRECTORY92.md)** · [112/112 tập trung, 2.102/2.102 hồi quy](review/m4/directory92-offline.json). 945 thẻ tổng hợp qua bộ phân tích PlaceholderAPI thật. [Hai lượt Paper](review/m4/directory92-paper.json) kiểm bật và tắt Core không có TAB hay PlaceholderAPI. Chưa kiểm thu hồi trên client, không thay đổi kết luận Townwalk91.
 
 **[Townwalk91 · TAB và PlaceholderAPI](review/m4/DIRECTORY91.md)** · PARTIAL. Core 90 giữ nguyên, 945 mẫu chữ khớp offline. Paper đăng ký ashen và nminimap, 7 trường rỗng khi chưa có người xem. [Kiểm log bị từ chối](review/m4/directory91.json) vì sandbox chặn tải danh sách mã độc. Chưa kiểm với người chơi.

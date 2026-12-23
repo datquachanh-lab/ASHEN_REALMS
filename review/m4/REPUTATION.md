@@ -1,5 +1,17 @@
 # Danh vọng phe phái · Hội đồng Elarion
 
+## Townwalk93 · Xem danh vọng cá nhân
+
+Gõ `/ashen reputation` khi đã chọn lớp, hoàn thành hướng dẫn, ngoài giao tranh và có quyền xem hồ sơ. Người chưa chọn phe nhận hướng dẫn đến Nexus Z −24 từ cấp 20. Sau khi chọn phe, bảng chat ghi tổng điểm, ngày Việt Nam, số quái hợp lệ, tình trạng hiến nạp và các tầng còn thiếu điểm Guardian. Thắng trước lời thề không tính. Đây là tiến độ danh vọng, khác với danh sách ấn mở tầng. Gõ `/ashen guild reputation` để xem tổng của bang.
+
+Lệnh cá nhân dùng cùng phép đối soát biên nhận với bảng bang. Không đọc số dư ví, tạo phiếu hiến, xác nhận giao dịch hoặc sửa trọng số phiếu bầu. Tiến độ ghi ngày tại thời điểm đọc. Gõ lại sau 0 giờ để cập nhật. Nếu danh vọng bị tắt, bảng báo chưa mở. Hệ thống dùng chung giới hạn tra cứu hai giây của sổ nhiệm vụ. Phản hồi cũ bị bỏ qua khi phiên, thế giới hoặc đời nhân vật đổi.
+
+### Phạm vi kiểm chứng
+
+- [Offline](reputation93-offline.json) · 113/113 tập trung và 2.106/2.106 hồi quy. Kiểm nội dung sáu phe, trạng thái hoàn tất ngày, không chọn phe, đọc sai đời, đọc khi còn phiếu hiến và ghi nhận đúng Tầng 7 sau restart.
+- [Paper 1.21.4](reputation93-paper.json) · [Công cụ](../../tools/m6/reputation93.py) chạy [dịch vụ Paper](../../tools/m6/Reputation93Probe.java) với bản sao SQLite V4 tổng hợp. Bốn hồ sơ chưa chọn phe, sau đó mỗi hồ sơ lập một lời thề qua dịch vụ Hội đồng. Tám lượt tra sau khi chọn và tám lượt sau restart, mỗi hồ sơ có 0 điểm. Giữ 1.316 biên nhận gốc, chỉ thêm bốn lời thề. Cả 16 bảng khớp qua restart. Hai lần thoát mã 0. Không truy cập được khóa Yggdrasil trong sandbox.
+- Chưa nhập lệnh thật, chưa kiểm hiển thị client, đổi ngày thực hay tải nhiều người. Không chuyển kết quả đọc dịch vụ thành nghiệm thu giao diện. Dùng `python -B tools/m6/reputation93.py --report-only` trên máy QA để đối soát bản lưu.
+
 [Bản đồ xây dựng](MAP_BUILDER.html) · [Hội đồng](COUNCIL.md) · [Bằng chứng](prestige-paper.json) · [Đối chiếu sau shutdown](../../tools/m4/audit_prestige.py)
 
 ## Xây sảnh

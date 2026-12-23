@@ -235,7 +235,7 @@ final class ValtheraGivers implements Listener, AutoCloseable {
                 if(error!=null){p.sendMessage("§cChưa xác minh được lựa chọn. Hãy liên hệ quản trị viên.");return;}
                 if(altar.faction()!=null && result.faction()!=null){
                     p.sendMessage("§6Phe đã chọn · "+result.faction().title+" §f· "+result.faction().aligned.title);
-                    if(reputation!=null)p.sendMessage("§bXem danh vọng và nhiệm vụ ngày tại các bục Z −32. Mỗi Guardian mới sau khi gia nhập phe cho 25 điểm.");
+                    if(reputation!=null)p.sendMessage("§bGõ /ashen reputation để xem tiến độ. Hiến nguyên liệu tại các bục Z −32.");
                     return;
                 }
                 if(altar.choice()!=null){

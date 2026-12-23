@@ -195,6 +195,9 @@ public final class PaperCombat implements AutoCloseable {
     public void party(Player player,String[] args){
         if(dawnwatchEnabled())skills.party.command(player,args);
     }
+    public void reputation(Player player){
+        if(dawnwatchEnabled())skills.reputation(player);
+    }
     public void quest(Player player){
         if(dawnwatchEnabled())skills.quest(player,false);
     }

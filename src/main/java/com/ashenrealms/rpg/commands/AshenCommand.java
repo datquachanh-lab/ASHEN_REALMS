@@ -153,6 +153,14 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 }
                 yield true;
             }
+            case "reputation" -> {
+                if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE) || plugin==null
+                        || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
+                    sender.sendMessage(MessageUtils.warn("Chưa mở danh vọng phe phái."));
+                else if(args.length!=1)sender.sendMessage(MessageUtils.warn("Dùng /ashen reputation để xem danh vọng của bạn."));
+                else plugin.getCombat().reputation(p);
+                yield true;
+            }
             case "guild" -> {
                 if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE) || plugin==null
                         || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
@@ -758,7 +766,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             if (sender.hasPermission(PERM_PROFILE)) options.add("skills");
             if (sender.hasPermission(PERM_PROFILE) && plugin!=null && plugin.getCombat()!=null) options.add("effects");
             if (plugin != null && plugin.getCombat() != null && plugin.getCombat().dawnwatchEnabled()
-                    && sender.hasPermission(PERM_PROFILE)) options.addAll(List.of("dawnwatch","tower","hunt","quest","party","guild"));
+                    && sender.hasPermission(PERM_PROFILE)) options.addAll(List.of("dawnwatch","tower","hunt","quest","party","guild","reputation"));
             if (sender.hasPermission(PERM_RACE)) options.add("gender");
             if (sender.hasPermission(PERM_ADMIN)) {
                 options.add("admin");
@@ -947,7 +955,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     private void sendUsage(CommandSender sender) {
         sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile [gui|gear]|skills|effects|race|class|blacksmith|equip|unequip weapon"
                 + (plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled()
-                    && sender.hasPermission(PERM_PROFILE) ? "|tower|hunt|quest|party|guild" : "")
+                    && sender.hasPermission(PERM_PROFILE) ? "|tower|hunt|quest|party|guild|reputation" : "")
                 + (sender.hasPermission(PERM_RACE) ? "|gender" : "")
                 + (sender.hasPermission(PERM_ADMIN) ? "|admin" : "") + ">"));
     }

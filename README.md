@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk92 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk93 · Đang phát triển M6 · RELEASE HOLD**
+
+[Danh vọng phe phái](review/m4/REPUTATION.md) · `/ashen reputation` xem tiến độ cá nhân. `/ashen guild reputation` xem tổng của bang.
 
 [Quyền đọc bảng theo phiên](review/m4/DIRECTORY92.md) · 2.102 ca hồi quy offline đạt. 945 thẻ tổng hợp khớp qua bộ phân tích PlaceholderAPI. Chưa đo hiển thị trên client.
 

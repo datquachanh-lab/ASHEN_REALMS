@@ -34,6 +34,9 @@ public final class FactionReputation {
     }
     public record Quote(UUID owner,long gen,Faction faction,long day,int floor,long balance){}
     public record Standing(Faction faction,int points,int hunts,int guardians,boolean donated,boolean paid,Quote quote){}
+    public record Progress(LocalDate date,Standing standing,Set<Integer> creditedFloors){
+        public Progress {creditedFloors=Set.copyOf(creditedFloors);}
+    }
     private enum Kind { DAILY, GUARDIAN, GIFT }
     private record Entry(Kind kind,Faction faction,long day,int floor,int slot,Kill kill,long before,long after){}
     private static String key(UUID id,long gen,Kind kind,long day,int floor,int slot){
@@ -74,12 +77,20 @@ public final class FactionReputation {
     }
     /** Read verified receipts only. No material quote or wallet access. */
     public Standing standing(Connection c,UUID id,long gen,long day)throws SQLException{
+        return progress(c,id,gen,day).standing();
+    }
+    /** No desk, wallet, quote or write path. Use the same proof checks as the guild totals. */
+    public CompletableFuture<Progress> personal(UUID id,long gen){
+        return ValtheraLoot.atomic(db,id,gen,c->progress(c,id,gen,today()),ignored->{});
+    }
+    private Progress progress(Connection c,UUID id,long gen,long day)throws SQLException{
             if(gen<=0||GenerationFence.expected(id)!=gen||GenerationFence.state(c,id)!=gen)
                 throw new SQLException("Stale reputation owner");
             var faction=EternalCouncil.pledged(c,id,gen);
             Set<UUID> kills=new HashSet<>();
             Map<Long,BitSet> daily=new HashMap<>();
-            int points=0,bosses=0;
+            int points=0;
+            Set<Integer> floors=new HashSet<>();
             boolean donated=false;
             for(var row:ledger.reputationHistory(c,id)){
                 if(faction==null)throw new SQLException("Missing pledge for reputation");
@@ -99,7 +110,7 @@ public final class FactionReputation {
                 ValtheraLoot.requireDelivered(c,k);
                 if(e.kind==Kind.GUARDIAN){
                     if(e.slot!=1)throw new SQLException("Bad Guardian slot");
-                    bosses++;
+                    if(!floors.add(e.floor))throw new SQLException("Duplicate Guardian credit");
                     points=Math.addExact(points,GUARDIAN_POINTS);
                 }else{
                     if(!inRange(k)||e.slot<1||e.slot>HUNTS)throw new SQLException("Bad daily slot");
@@ -110,7 +121,8 @@ public final class FactionReputation {
                 if(bits.length()!=bits.cardinality())throw new SQLException("Missing daily proof");
                 if(bits.cardinality()==HUNTS)points=Math.addExact(points,DAILY_POINTS);
             }
-            return new Standing(faction,points,daily.getOrDefault(day,new BitSet()).cardinality(),bosses,donated,false,null);
+            var standing=new Standing(faction,points,daily.getOrDefault(day,new BitSet()).cardinality(),floors.size(),donated,false,null);
+            return new Progress(LocalDate.ofEpochDay(day),standing,floors);
     }
     public long snapshotDay(){return today();}
     public CompletableFuture<Standing> view(UUID id,long gen,int floor,Quote confirmation){

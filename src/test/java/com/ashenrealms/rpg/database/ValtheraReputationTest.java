@@ -68,6 +68,30 @@ class ValtheraReputationTest {
         }
         x.f.restart();x.bind();bind();
         assertEquals(35,view().points());
+        var personal=rep.personal(id,1).join();
+        assertEquals(Set.of(7),personal.creditedFloors());
+        assertEquals(35,personal.standing().points());
+        assertEquals(5,personal.standing().hunts());
+        assertThrows(UnsupportedOperationException.class,()->personal.creditedFloors().clear());
+    }
+    @Test void personalReadCannotOfferOrConfirmDonationOrCrossGeneration(){
+        assertNull(rep.personal(id,1).join().standing().faction());
+        join();add(12);
+        long initial=balance();
+        var quote=view().quote();
+        var current=rep.personal(id,1).join();
+        assertNull(current.standing().quote());
+        assertFalse(current.standing().paid());
+        assertEquals(rep.snapshotDay(),current.date().toEpochDay());
+        assertTrue(current.creditedFloors().isEmpty());
+        assertThrows(CompletionException.class,()->rep.personal(id,2).join());
+        assertEquals(initial,balance());
+        assertTrue(rep.view(id,1,7,quote).join().paid());
+        var after=rep.personal(id,1).join();
+        assertTrue(after.standing().donated());
+        assertEquals(5,after.standing().points());
+        assertEquals(after,rep.personal(id,1).join());
+        assertEquals(initial-4,balance());
     }
     void add(long count){
         x.f.db.forGeneration(id,1,c->{x.f.wallet.credit(c,id,"mat_floor_13",count);return null;}).join();
