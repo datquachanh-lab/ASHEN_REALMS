@@ -15,6 +15,15 @@ public final class AshenPlaceholders extends JavaPlugin {
         var next=new Expansion(core);
         if(!next.register())throw new IllegalStateException("Cannot register ashen placeholders");
         expansion=next;
+        // Ask the actual PAPI parser before TAB starts. No player or RPG data required.
+        String template="[%ashen_level%|%ashen_location%|%ashen_race%|%ashen_class%|%ashen_guild%|%ashen_party_size%|%ashen_floor%]";
+        String empty=me.clip.placeholderapi.PlaceholderAPI.setPlaceholders((OfflinePlayer)null,template);
+        if(!"[||||||]".equals(empty)){
+            next.unregister();
+            expansion=null;
+            throw new IllegalStateException("Expected blank Ashen fields without a viewer");
+        }
+        getLogger().info("Verified seven empty Ashen fields without a viewer.");
     }
     @Override public void onDisable(){
         if(expansion!=null){

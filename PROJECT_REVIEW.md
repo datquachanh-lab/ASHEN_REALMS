@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk91 · TAB và PlaceholderAPI](review/m4/DIRECTORY91.md)** · PARTIAL. Core 90 giữ nguyên, 945 mẫu chữ khớp offline. Paper đăng ký ashen và nminimap, 7 trường rỗng khi chưa có người xem. [Kiểm log bị từ chối](review/m4/directory91.json) vì sandbox chặn tải danh sách mã độc. Chưa kiểm với người chơi.
+
 **[Townwalk90 · Kiểm lại quyền khi tải hồ sơ](review/m4/AUTH90.md)** · [64/64 tập trung, 2.099/2.099 hồi quy](review/m4/auth90-offline.json). [Hai lượt Paper](review/m4/auth90-paper.json) xác minh khởi động, gói tài nguyên và SQLite V4. Chưa mở Minecraft. AuthMe Legacy và NMinimap ngoài dải hỗ trợ công bố cho cấu hình này.
 
 **[Townwalk89 · AuthMe](review/m4/AUTH89.md)** · Hồ sơ chờ tín hiệu đăng nhập đúng kết nối và API xác nhận. [62/62 tập trung, 2.097/2.097 hồi quy](review/m4/auth89-offline.json). [Hai lượt Paper](review/m4/auth89-paper.json) kiểm không cài AuthMe và có AuthMe bắt buộc. Thứ tự nạp đã khớp. Chưa kiểm đăng nhập, khôi phục phiên hoặc thu hồi quyền trên client.

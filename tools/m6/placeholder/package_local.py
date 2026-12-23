@@ -14,10 +14,12 @@ args.add_argument("--base",default="m4_display2")
 qa=args.add_mutually_exclusive_group()
 qa.add_argument("--qa71",action="store_true",help="Check the pinned QA71 Core and use its cached Maven dependencies")
 qa.add_argument("--qa85",action="store_true",help="Check the pinned QA85 Core and use its cached Maven dependencies")
+qa.add_argument("--qa90",action="store_true",help="Use the verified Auth90 Core and cached Maven dependencies")
 opt=args.parse_args()
-if opt.qa71 or opt.qa85:
+verified=opt.qa71 or opt.qa85 or opt.qa90
+if verified:
     if opt.base!="m4_display2":raise SystemExit("Use QA presets without --base")
-    opt.base="m4_townwalk85b" if opt.qa85 else "m4_townwalk71"
+    opt.base="m4_townwalk90" if opt.qa90 else "m4_townwalk85b" if opt.qa85 else "m4_townwalk71"
 if not re.fullmatch("m4_[a-z0-9_]+",opt.base):raise SystemExit("Invalid sandbox")
 base=root/".runtime_sandbox"/opt.base
 if base.resolve().parent!=(root/".runtime_sandbox").resolve():raise SystemExit("Invalid sandbox base")
@@ -31,13 +33,18 @@ code=(root/"src/main/java/com/ashenrealms/rpg/listeners/TowerDisplay.java").read
 valid=set(re.findall('"([a-z_]+)"',code.split("FIELDS=Set.of(",1)[1].split(");",1)[0]))
 if fields!=valid-{"floor"}:raise SystemExit("Mismatched placeholder set")
 print("Configuration only:",sorted(fields))
-if not (opt.qa71 or opt.qa85) and opt.papi is None:
+if not verified and opt.papi is None:
     print("NOT_RUN: no local PlaceholderAPI jar requested")
     raise SystemExit(0)
 libs=sorted((base/"play/server/libraries").rglob("*.jar"))
-if opt.qa71 or opt.qa85:
+if verified:
     from xml.etree import ElementTree as ET
     pin="74da2e1b2da4a7c26dbc11cdb778c1186b61e8a2b546c745e36f2f7417387136"
+    if opt.qa90:
+        pin="4f5e885cf7363f01992a40b11ce0d0273a5dc84dedb81c97565145c0a5685e76"
+        info=json.loads((root/"review/m4/auth90-offline.json").read_bytes())
+        if info["jar"]!=pin or sha256((base/"regression.log").read_bytes()).hexdigest()!=info["regression"]["log"]:
+            raise SystemExit("QA90 evidence mismatch")
     if opt.qa85:
         pin="73cf45b0ddf9875199cdfb50fbdb8f846abca63eb820abcd1432e22b243267f9"
         info=json.loads((root/"review/m4/gear85.json").read_bytes())
@@ -85,7 +92,9 @@ with ZipFile(core) as z:
     if b"displayPlaceholder" not in z.read("com/ashenrealms/rpg/AshenRPG.class"):
         raise SystemExit("Core API missing")
 if not any("paper-api-" in p.name for p in libs):raise SystemExit("Missing sandbox Paper API")
-output=base/"AshenPlaceholders.jar"
+output=(papi.parent if opt.qa90 else base)/"AshenPlaceholders.jar"
+if opt.qa90 and output.parent!=(root/".runtime_sandbox/m4_directory91_cache").resolve():
+    raise SystemExit("Expected dedicated directory91 sandbox cache")
 with TemporaryDirectory(dir=base) as work:
     work=Path(work)
     cp=os.pathsep.join(p.as_posix() for p in [core,papi,*libs])

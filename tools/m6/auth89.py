@@ -23,7 +23,7 @@ def pinned(src,dest,pin):
     dest.open('xb').write(content)
 
 
-def run(pin):
+def run(pin, *, configure_directory=None):
     smoke.local(PREV)
     check(digest(JAR.read_bytes())==pin,'candidate')
     server=smoke.prepare(DEST,archives=[(BASE,BASE_SHA)])
@@ -53,6 +53,8 @@ def run(pin):
     check(yaml.safe_load(settings.read_bytes())['default-settings']['style']=='round','round map')
     (p/'NMinimap').mkdir()
     shutil.copyfile(settings,p/'NMinimap/config.yml')
+    if configure_directory is not None:
+        configure_directory(p)
     smoke.run(server,'guarded',core_hash=pin)
     text=(DEST/'guarded.log').read_text(errors='replace')
     markers=['AuthMe 6.1.0 build n.2795 successfully enabled','AuthMe admission active: login signal and API verification required.',
