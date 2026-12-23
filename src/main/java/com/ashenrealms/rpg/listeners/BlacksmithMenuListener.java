@@ -50,7 +50,7 @@ public final class BlacksmithMenuListener implements Listener {
             return;
         }
 
-        blacksmithGui.handleClick(player, rawSlot, event.getCurrentItem());
+        blacksmithGui.handleClick(player, holder, rawSlot, event.getCurrentItem());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
@@ -66,12 +66,12 @@ public final class BlacksmithMenuListener implements Listener {
         if (event.getInventory().getHolder() instanceof AshenGuiHolder holder
                 && holder.getGuiType() == AshenGuiHolder.GuiType.BLACKSMITH
                 && event.getPlayer() instanceof Player player) {
-            blacksmithGui.onClose(player.getUniqueId());
+            blacksmithGui.onClose(player, holder);
         }
     }
 
     @EventHandler(priority = EventPriority.NORMAL)
     public void onPlayerQuit(PlayerQuitEvent event) {
-        blacksmithGui.onQuit(event.getPlayer().getUniqueId());
+        blacksmithGui.onQuit(event.getPlayer());
     }
 }

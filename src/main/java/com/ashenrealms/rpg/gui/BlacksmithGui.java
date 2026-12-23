@@ -59,7 +59,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -121,7 +120,8 @@ public final class BlacksmithGui {
 
         // Main thread only. One wallet read per open menu at a time. A → B → A is three selections.
         private Object priceVersion = new Object();
-        private Object readingPrice;
+        private record PriceRead(Object selection) {}
+        private PriceRead readingPrice;
         private CraftingBalances balances;
         private boolean priceUnavailable;
 
@@ -137,14 +137,15 @@ public final class BlacksmithGui {
                     || activeTab == Tab.STONE_FUSION && !selectedFusionSourceTier.isMax();
             if (readingPrice != null || lastAction != null || !selected)
                 return null;
-            readingPrice = priceVersion;
-            return priceVersion;
+            readingPrice = new PriceRead(priceVersion);
+            return readingPrice;
         }
 
         boolean consumePriceRead(Object version) {
             if (version == null || version != readingPrice) return false;
+            boolean current = readingPrice.selection() == priceVersion;
             readingPrice = null;
-            return version == priceVersion;
+            return current;
         }
 
         boolean finishPriceRead(Object version, CraftingBalances result) {
@@ -224,9 +225,7 @@ public final class BlacksmithGui {
     private final NamespacedKey itemInstanceKey;
     private final NamespacedKey itemTemplateKey;
     private final NamespacedKey itemRevisionKey;
-    private final Map<UUID, Object> costRequests = new ConcurrentHashMap<>();
-    private final Map<UUID, SessionState> sessions = new ConcurrentHashMap<>();
-    private final Set<UUID> suppressingClose = ConcurrentHashMap.newKeySet();
+    private final ForgeWindows<Player,AshenGuiHolder> windows = new ForgeWindows<>();
 
     public BlacksmithGui(
             AshenRPG plugin,
@@ -400,8 +399,9 @@ public final class BlacksmithGui {
             player.sendMessage(MessageUtils.warn("Hồ sơ chưa sẵn sàng."));
             return;
         }
-        Object token = new Object();
-        if (costRequests.putIfAbsent(id, token) != null) {
+        if (!player.isOnline() || Bukkit.getPlayer(id) != player) return;
+        Object token = windows.requestCost(id,player);
+        if (token == null) {
             player.sendMessage(MessageUtils.info("Đang kiểm tra nguyên liệu."));
             return;
         }
@@ -409,7 +409,7 @@ public final class BlacksmithGui {
                 .whenComplete((balances, error) -> {
                     if (!plugin.isEnabled()) return;
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
-                        if (!costRequests.remove(id, token) || !player.isOnline()
+                        if (!windows.finishCost(id,player,token) || !player.isOnline() || Bukkit.getPlayer(id) != player
                                 || !characterManager.sessions().isCurrent(id, epoch)
                                 || characterManager.generation(id) != generation || characterManager.isLoading(id)) return;
                         if (error != null || balances.isEmpty()) {
@@ -439,47 +439,43 @@ public final class BlacksmithGui {
 
     public boolean open(Player player) {
         UUID uuid = player.getUniqueId();
+        if (!player.isOnline() || Bukkit.getPlayer(uuid) != player) return false;
         if (characterManager.isLoading(uuid)) {
             player.sendMessage(MessageUtils.warn("Dữ liệu nhân vật đang tải..."));
             return false;
         }
         SessionState state = new SessionState();
-        sessions.put(uuid, state);
         state.generation=characterManager.generation(uuid);
         state.epoch=characterManager.sessions().currentEpoch(uuid);
+        if (state.generation <= 0 || !characterManager.sessions().isCurrent(uuid,state.epoch)) return false;
         reconcilePendingDeliveriesForPlayer(player);
         Inventory inv = buildInventory(player, state);
-        openSuppressed(player, inv);
+        if (!(inv.getHolder() instanceof AshenGuiHolder holder)) return false;
+        // Opening synchronously closes the previous inventory and can be cancelled or redirected.
+        if (player.openInventory(inv) == null || player.getOpenInventory().getTopInventory().getHolder() != holder
+                || Bukkit.getPlayer(uuid) != player || characterManager.generation(uuid) != state.generation
+                || !characterManager.sessions().isCurrent(uuid,state.epoch)) return false;
+        windows.opened(uuid,player,holder,state);
         return true;
     }
 
-    public void onClose(UUID uuid) {
-        if (uuid != null && !suppressingClose.contains(uuid)) {
-            sessions.remove(uuid);
-        }
+    public void onClose(Player player, AshenGuiHolder holder) {
+        windows.close(player.getUniqueId(),player,holder);
     }
 
-    public void onQuit(UUID uuid) {
-        if (uuid != null) {
-            costRequests.remove(uuid);
-            suppressingClose.remove(uuid);
-            sessions.remove(uuid);
-        }
+    public void onQuit(Player player) {
+        windows.quit(player.getUniqueId(),player);
     }
 
     public boolean hasActiveSession(UUID uuid) {
-        return uuid != null && sessions.containsKey(uuid);
+        return uuid != null && windows.active(uuid);
     }
 
-    public void handleClick(Player player, int rawSlot, ItemStack clickedItem) {
+    public void handleClick(Player player, AshenGuiHolder holder, int rawSlot, ItemStack clickedItem) {
         UUID uuid = player.getUniqueId();
-        SessionState state = sessions.get(uuid);
-        if (state == null) {
-            // Recover session if top inventory is still a valid BlacksmithHolder (never silent-fail)
-            state = sessions.computeIfAbsent(uuid, k -> new SessionState());
-            log(Level.WARNING, "[BlacksmithTx] Recovered missing SessionState on click player="
-                    + player.getName() + " rawSlot=" + rawSlot);
-        }
+        SessionState state = windows.visible(uuid,player,holder);
+        if (state == null || Bukkit.getPlayer(uuid) != player
+                || player.getOpenInventory().getTopInventory().getHolder() != holder) return;
         if (state.generation!=characterManager.generation(uuid) ||
                 state.epoch!=characterManager.sessions().currentEpoch(uuid)) return;
         if (coordinator.isPlayerBusy(uuid)) {
@@ -511,23 +507,10 @@ public final class BlacksmithGui {
     }
 
     private void refreshView(Player player, SessionState state) {
-        if (player.getOpenInventory() != null
-                && player.getOpenInventory().getTopInventory().getHolder() instanceof AshenGuiHolder holder
-                && holder.getGuiType() == AshenGuiHolder.GuiType.BLACKSMITH) {
-            populateInventory(player.getOpenInventory().getTopInventory(), player, state);
-            return;
-        }
-        openSuppressed(player, buildInventory(player, state));
-    }
-
-    private void openSuppressed(Player player, Inventory inv) {
-        UUID uuid = player.getUniqueId();
-        suppressingClose.add(uuid);
-        try {
-            player.openInventory(inv);
-        } finally {
-            suppressingClose.remove(uuid);
-        }
+        var top = player.getOpenInventory().getTopInventory();
+        if (top.getHolder() instanceof AshenGuiHolder holder
+                && windows.visible(player.getUniqueId(),player,holder) == state)
+            populateInventory(top,player,state);
     }
 
     static void applyContentSelection(SessionState state, String selection) {
@@ -672,7 +655,7 @@ public final class BlacksmithGui {
             return;
         }
         plugin.getServer().getScheduler().runTask(plugin, () -> {
-            if (!plugin.isEnabled() || !player.isOnline() ||
+            if (!plugin.isEnabled() || !player.isOnline() || Bukkit.getPlayer(player.getUniqueId()) != player ||
                     characterManager.generation(player.getUniqueId())!=state.generation ||
                     !characterManager.sessions().isCurrent(player.getUniqueId(),state.epoch)) {
                 return;
@@ -696,10 +679,9 @@ public final class BlacksmithGui {
                 if (recipe != null) itemRegistry.findTemplate(recipe.templateId())
                         .flatMap(template -> equipHint(template.slot())).ifPresent(player::sendMessage);
             }
-            if (!state.acceptFeedback(sessions.get(player.getUniqueId()), request)) return;
             Inventory top = player.getOpenInventory().getTopInventory();
             if (top.getHolder() instanceof AshenGuiHolder holder
-                    && holder.getGuiType() == AshenGuiHolder.GuiType.BLACKSMITH) {
+                    && state.acceptFeedback(windows.visible(player.getUniqueId(),player,holder), request)) {
                 state.setFeedback(result.message());
                 populateInventory(top, player, state);
             }
@@ -1048,11 +1030,12 @@ public final class BlacksmithGui {
                 .whenComplete((result, error) -> {
                     if (!plugin.isEnabled()) return;
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
-                        if (sessions.get(id) != state || !player.isOnline() || Bukkit.getPlayer(id) != player
+                        if (!player.isOnline() || Bukkit.getPlayer(id) != player
                                 || !characterManager.sessions().isCurrent(id,epoch)
                                 || characterManager.generation(id) != life || characterManager.isLoading(id)) return;
                         var top = player.getOpenInventory().getTopInventory();
-                        if (!(holder instanceof AshenGuiHolder) || top.getHolder() != holder) return;
+                        if (!(holder instanceof AshenGuiHolder menu) || top.getHolder() != menu
+                                || windows.visible(id,player,menu) != state || state.readingPrice != version) return;
                         Price price = error == null && result != null ? result : new Price(null,null);
                         boolean current = selected == null ? state.finishPriceRead(version, price.balances())
                                 : state.consumePriceRead(version);

@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk97 · Phiên Lò Rèn](review/m4/FORGE_WINDOWS.md)** · Cô lập từng cửa sổ, kết nối và yêu cầu báo giá. [126/126 tập trung, 2.113/2.113 hồi quy](review/m4/windows97-offline.json). [Paper](review/m4/windows97-paper.json) kiểm listener với ba lần đóng bảng và hai lần thoát tổng hợp. Chưa kiểm đăng nhập lại, nhấp chuột hoặc độ trễ mạng thật.
+
 **[Townwalk96 · Bảo đảm nâng bậc](review/m4/ARSENAL_COSTS.md)** · Lò Rèn hiện số vàng, đá còn thiếu và số lần trượt dùng chung theo bậc đích. [88/88 tập trung và 2.109/2.109 hồi quy](review/m4/quote96-offline.json). [Paper](review/m4/quote96-paper.json) giữ nguyên 36 mô tả qua lưu và đọc lại. Chưa kiểm thao tác client hoặc phản hồi ví trong phiên Paper.
 
 **[Townwalk95 · Săn đá nâng cấp](review/m4/TOWER_JOURNEY.md)** · Ước tính cơ hội nhận ít nhất một viên sau 20 lượt hạ solo trên bảy tầng. Đã đối chiếu 93 lượt săn thêm của một hồ sơ thử, giữ nguyên cân bằng. [81/81 tập trung, 2.107/2.107 hồi quy offline](review/m4/stone95-offline.json). Chưa kiểm giao diện trong game.
