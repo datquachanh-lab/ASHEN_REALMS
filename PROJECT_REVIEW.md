@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit127 · Giữ NMinimap trên 1.21.4](review/m4/FRAME127.md)** · Đã kiểm dữ liệu khung ở sáu hướng trước và sau restart. F1-02 còn chờ xác minh client.
+
 **[Summit126 · Bảng săn bảy tầng](review/m4/HUNT126.md)** · [Valthera](review/m4/hunt126.png). 2.180/2.180 hồi quy. Đã kiểm 756 ô trên Paper, chưa kiểm client.
 
 **[Summit125 · Hồi máu khi rời giao tranh](review/m4/PURSUIT125.md)** · 2.177/2.177 hồi quy, hai thực thể Paper hồi từ 50% lên đầy. Theo báo cáo playtest riêng, hai người đã mở tầng 2. F1-02 còn mở vì NMinimap từng gây lỗi metadata ItemFrame trên 1.21.4, chưa dùng bản thử này thay máy playtest.
