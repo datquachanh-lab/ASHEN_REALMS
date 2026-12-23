@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit121 · Từ ví trống tới vũ khí đầu tiên](review/m4/PINE121.md)** · Bốn lớp Human rèn được vũ khí T1 từ thưởng quái thường tổng hợp, mở lại SQLite không giao lặp trong mẫu. [41/41 tập trung, 2.162/2.162 hồi quy](review/m4/pine121-offline.json). Khoảng 9,72% số lượt mô phỏng mỗi lớp còn thiếu lõi sau 27 quái. Không đổi cân bằng, không chạy client.
+
 **[Summit120 · Hướng dẫn Valthera](review/m4/TRAINING120.md)** · Thanh riêng cho bài tập né và đánh trúng quái, tách 2/2 khỏi xác nhận lưu. [2.158/2.158 hồi quy](review/m4/training120-offline.json). [Paper](review/m4/training120-paper.json) kiểm 20 trạng thái BossBar và restart sạch. Chưa kiểm bằng client.
 
 **[Summit119 · Bảng hành trình](review/m4/MENU119.md)** · `/ashen` hiển thị các nút theo hồ sơ, vị trí và quyền. [2.155/2.155 hồi quy](review/m4/menu119-offline.json). [Paper](review/m4/menu119-paper.json) kiểm 768 tổ hợp chuyển đổi JSON của bảng và restart sạch. Chưa bấm nút bằng client.

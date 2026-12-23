@@ -1,0 +1,32 @@
+{
+  "baseline": "29f25e34d3eba4a6e0c9345c4b93a557ac359243",
+  "client": "NOT_RUN",
+  "paper": "NOT_RUN",
+  "focused": {
+    "xml": 4,
+    "tests": 41,
+    "log": "db99d463097f9403a322fdfdae752762db804d622f1e90bf63483f3ccd11811d",
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "regression": {
+    "xml": 321,
+    "tests": 2162,
+    "log": "c8aef5e397350cdffd78313a2a6aa5670d643bd002247ccce921883398773eaf",
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "inputs": 765,
+  "samples": [
+    "GAPS121 ARCANIST gold=0 mat_floor_01=3 mat_floor_02=398",
+    "GAPS121 RANGER gold=0 mat_floor_01=3 mat_floor_02=398",
+    "GAPS121 VANGUARD gold=0 mat_floor_01=11 mat_floor_02=398",
+    "GAPS121 WARDEN gold=0 mat_floor_01=3 mat_floor_02=398",
+    "PINE121 ARCANIST wpn_arcanist_staff price=160 kills=14 gold=163 a=6 b=2 level=2 p50=15 p90=27 max=99",
+    "PINE121 RANGER wpn_ranger_longbow price=155 kills=14 gold=163 a=6 b=2 level=2 p50=14 p90=27 max=99",
+    "PINE121 VANGUARD wpn_vanguard_greatsword price=150 kills=13 gold=150 a=6 b=2 level=2 p50=14 p90=27 max=99",
+    "PINE121 WARDEN wpn_warden_tower_mace price=165 kills=15 gold=177 a=6 b=3 level=2 p50=15 p90=27 max=99"
+  ]
+}
