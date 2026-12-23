@@ -131,6 +131,13 @@ public final class BlacksmithGui {
             priceUnavailable = false;
         }
 
+        Object startOverviewRead() {
+            if (activeTab != Tab.TIER_UPGRADE || selectedToken != null || readingPrice != null || lastAction != null)
+                return null;
+            readingPrice = new PriceRead(priceVersion);
+            return readingPrice;
+        }
+
         Object startPriceRead() {
             boolean selected = activeTab == Tab.CRAFT_T1 && selectedRecipeId != null
                     || activeTab == Tab.TIER_UPGRADE && selectedToken != null
@@ -993,7 +1000,10 @@ public final class BlacksmithGui {
         ItemInstance selected = state.activeTab() == Tab.TIER_UPGRADE
                 ? resolveSelectedEquippedItem(id, state) : null;
         String first, second;
-        if (state.activeTab() == Tab.TIER_UPGRADE) {
+        boolean overview = state.activeTab() == Tab.TIER_UPGRADE && state.selectedToken == null;
+        if (overview) {
+            first = second = null;
+        } else if (state.activeTab() == Tab.TIER_UPGRADE) {
             if (selected == null || selected.tier().isMax()) return;
             var stone = enhancementConfig.findUpgradeRule(selected.tier())
                     .flatMap(rule -> itemRegistry.findStone(rule.stoneTier()));
@@ -1018,15 +1028,21 @@ public final class BlacksmithGui {
             first = recipe.materialAId();
             second = recipe.materialBId();
         }
-        Object version = state.startPriceRead();
+        Object version = overview ? state.startOverviewRead() : state.startPriceRead();
         if (version == null) return;
         long life = state.generation;
         long epoch = state.epoch;
         var holder = inv.getHolder();
-        record Price(CraftingBalances balances, UpgradeQuote upgrade) {}
-        plugin.getDatabaseManager().supplyAsync(c -> selected != null
-                ? new Price(null, UpgradeQuote.read(c,id,life,selected,first).orElse(null))
-                : new Price(CraftingBalances.read(c,id,life,first,second).orElse(null), null))
+        record Price(CraftingBalances balances, UpgradeQuote upgrade, Map<String,Long> stock) {}
+        var db = plugin.getDatabaseManager();
+        CompletableFuture<Price> read = overview
+                ? db.forGeneration(id, life, c -> new Price(null, null,
+                    new com.ashenrealms.rpg.database.MaterialWalletRepository(java.time.Clock.systemUTC())
+                            .getAllBalances(c, id)))
+                : db.supplyAsync(c -> selected != null
+                    ? new Price(null, UpgradeQuote.read(c,id,life,selected,first).orElse(null), null)
+                    : new Price(CraftingBalances.read(c,id,life,first,second).orElse(null), null, null));
+        read
                 .whenComplete((result, error) -> {
                     if (!plugin.isEnabled()) return;
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
@@ -1036,8 +1052,8 @@ public final class BlacksmithGui {
                         var top = player.getOpenInventory().getTopInventory();
                         if (!(holder instanceof AshenGuiHolder menu) || top.getHolder() != menu
                                 || windows.visible(id,player,menu) != state || state.readingPrice != version) return;
-                        Price price = error == null && result != null ? result : new Price(null,null);
-                        boolean current = selected == null ? state.finishPriceRead(version, price.balances())
+                        Price price = error == null && result != null ? result : new Price(null,null,null);
+                        boolean current = selected == null && !overview ? state.finishPriceRead(version, price.balances())
                                 : state.consumePriceRead(version);
                         if (!current) {
                             requestPrice(player,top,state);
@@ -1045,7 +1061,9 @@ public final class BlacksmithGui {
                         }
                         characterManager.getCached(id).filter(c -> c.generation() == life)
                                 .ifPresent(c -> {
-                                    if (selected != null) {
+                                    if (overview) {
+                                        renderUpgradeAction(top,id,state,null,price.stock(),true);
+                                    } else if (selected != null) {
                                         if (!selected.equals(resolveSelectedEquippedItem(id,state))) return;
                                         state.priceUnavailable = price.upgrade() == null;
                                         renderUpgradeAction(top,id,state,price.upgrade());
@@ -1189,7 +1207,32 @@ public final class BlacksmithGui {
         return List.copyOf(lore);
     }
 
+    static List<String> stockLines(Map<String,Long> stock) {
+        if (stock == null) return List.of("Chưa đọc được ví. Thử /ashen hunt wallet");
+        var lines = new ArrayList<String>();
+        for (int start : List.of(1, 5)) {
+            var row = new ArrayList<String>();
+            for (int i=start; i<=Math.min(7, start+3); i++)
+                row.add("T"+i+" ×"+stock.getOrDefault("stone_t"+i,0L));
+            lines.add("Đá  " + String.join("  ·  ",row));
+        }
+        var materials = new ArrayList<String>();
+        for (int i=1; i<=14; i++) {
+            long n = stock.getOrDefault("mat_floor_"+(i<10?"0":"")+i,0L);
+            if (n>0) materials.add(i+" ×"+n);
+        }
+        if (materials.isEmpty()) lines.add("Chưa có nguyên liệu tầng.");
+        for (int i=0; i<materials.size(); i+=3)
+            lines.add("Tầng  "+String.join("  ·  ",materials.subList(i,Math.min(i+3,materials.size()))));
+        return List.copyOf(lines);
+    }
+
     private void renderUpgradeAction(Inventory inv, UUID uuid, SessionState state, UpgradeQuote quote) {
+        renderUpgradeAction(inv, uuid, state, quote, null, false);
+    }
+
+    private void renderUpgradeAction(Inventory inv, UUID uuid, SessionState state, UpgradeQuote quote,
+                                     Map<String,Long> stock, boolean loaded) {
         ItemInstance selected = resolveSelectedEquippedItem(uuid, state);
         List<Component> lore = new ArrayList<>();
         if (selected != null) {
@@ -1198,7 +1241,13 @@ public final class BlacksmithGui {
                 lore.add(Component.text("Chưa đọc được ví và số lần trượt.", NamedTextColor.YELLOW));
         } else {
             selectionHint(uuid, false).forEach(s -> lore.add(Component.text(s, NamedTextColor.GRAY)));
+            if (loaded) {
+                lore.add(Component.text("Ví vật liệu", GOLD_ACCENT));
+                for (String line : stockLines(stock))
+                    lore.add(Component.text(line, stock == null ? NamedTextColor.YELLOW : NamedTextColor.AQUA));
+            } else lore.add(Component.text("Xem ví: /ashen hunt wallet", NamedTextColor.AQUA));
         }
+        appendUnconfirmedArmorHint(uuid, lore);
         if (state.feedback() != null) {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
         }
@@ -1218,9 +1267,13 @@ public final class BlacksmithGui {
             long cost = enhancementConfig.getRepair().calculateCost(missing);
             lore.add(Component.text("Độ bền: " + selected.durability().current() + "/" + selected.durability().max(), NamedTextColor.AQUA));
             lore.add(Component.text(missing == 0 ? "Độ bền đã đầy." : "Chi phí sửa: " + cost + " vàng", NamedTextColor.GOLD));
+            if (selected.sockets().brokenSockets() > 0) {
+                lore.add(Component.text("Ô rune hỏng (" + selected.sockets().brokenSockets() + "): sửa ở tab Rune.", NamedTextColor.RED));
+            }
         } else {
             selectionHint(uuid, false).forEach(s -> lore.add(Component.text(s, NamedTextColor.GRAY)));
         }
+        appendUnconfirmedArmorHint(uuid, lore);
         if (state.feedback() != null) {
             lore.add(Component.text(state.feedback(), NamedTextColor.WHITE));
         }
@@ -1511,6 +1564,31 @@ public final class BlacksmithGui {
         lines.add(Component.text(selected ? "Đang chọn" : "Nhấn để chọn",
                 selected ? NamedTextColor.GREEN : NamedTextColor.GRAY));
         return List.copyOf(lines);
+    }
+
+    private void appendUnconfirmedArmorHint(UUID uuid, List<Component> lore) {
+        Player p = org.bukkit.Bukkit.getPlayer(uuid);
+        if (p == null) return;
+        var loadout = equipmentManager.getLoadout(uuid);
+        var inv = p.getInventory();
+        var missing = new ArrayList<String>();
+        checkUnconfirmedArmor(inv.getHelmet(), EquipmentSlot.HELMET, "helmet", loadout, missing);
+        checkUnconfirmedArmor(inv.getChestplate(), EquipmentSlot.CHESTPLATE, "chestplate", loadout, missing);
+        checkUnconfirmedArmor(inv.getLeggings(), EquipmentSlot.LEGGINGS, "leggings", loadout, missing);
+        checkUnconfirmedArmor(inv.getBoots(), EquipmentSlot.BOOTS, "boots", loadout, missing);
+        if (!missing.isEmpty()) lore.add(Component.text("Giáp đang mặc chưa xác nhận", NamedTextColor.YELLOW));
+        for (String slot : missing) lore.add(Component.text("/ashen equip " + slot, NamedTextColor.AQUA));
+    }
+
+    private void checkUnconfirmedArmor(ItemStack worn, EquipmentSlot slot, String cmdName,
+                                       com.ashenrealms.rpg.items.EquipmentLoadout loadout, List<String> missing) {
+        if (worn == null || worn.getType().isAir() || !worn.hasItemMeta()) return;
+        var pdc = worn.getItemMeta().getPersistentDataContainer();
+        if (!pdc.has(itemTemplateKey,PersistentDataType.STRING) || !pdc.has(itemInstanceKey,PersistentDataType.STRING)) return;
+        String tpl = pdc.get(itemTemplateKey,PersistentDataType.STRING);
+        if (tpl == null || !tpl.startsWith("armor_ashen_")) return;
+        String instance = pdc.get(itemInstanceKey,PersistentDataType.STRING);
+        if (loadout.get(slot).filter(i -> i.instanceId().toString().equals(instance)).isEmpty()) missing.add(cmdName);
     }
 
     private void renderEquippedItems(Inventory inv, UUID uuid, SessionState state, boolean forge) {

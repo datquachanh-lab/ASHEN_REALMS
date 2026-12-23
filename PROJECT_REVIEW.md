@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit128 · Lò Rèn và bãi tuyết](review/m4/FORGE128.md)** · 2.184/2.184 hồi quy. Paper đã kiểm ba tooltip, 11 trường hợp chỗ đứng và bản vá NMinimap khi restart. Chưa triển khai Core mới lên playtest.
+
 **[Summit127 · Giữ NMinimap trên 1.21.4](review/m4/FRAME127.md)** · Đã kiểm dữ liệu khung ở sáu hướng trước và sau restart. F1-02 còn chờ xác minh client.
 
 **[Summit126 · Bảng săn bảy tầng](review/m4/HUNT126.md)** · [Valthera](review/m4/hunt126.png). 2.180/2.180 hồi quy. Đã kiểm 756 ô trên Paper, chưa kiểm client.

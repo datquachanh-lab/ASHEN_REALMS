@@ -816,7 +816,7 @@ final class PaperValthera implements Listener, AutoCloseable {
         int y=huntHeight(anchor.y(),feet->{
             if(feet<=world.getMinHeight() || feet>=world.getMaxHeight())return false;
             var support=world.getBlockAt(x,feet-1,z).getType();
-            return support.isOccluding() && support!=Material.MAGMA_BLOCK && world.getBlockAt(x,feet,z).isEmpty();
+            return support.isOccluding() && support!=Material.MAGMA_BLOCK && ValtheraHost.openAtFeet(world.getBlockAt(x,feet,z));
         });
         // A low ceiling rejects this column, never select the roof instead.
         if(y==Integer.MIN_VALUE || y+1>=world.getMaxHeight() || !world.getBlockAt(x,y+1,z).isEmpty())return false;

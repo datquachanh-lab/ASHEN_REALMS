@@ -20,6 +20,13 @@ public final class ValtheraHost {
     }
     private ValtheraHost() {}
 
+    /** Thin snow carpets (1-2 layers) count as open footing for spawns; deeper snow and solids stay blocked. */
+    public static boolean openAtFeet(org.bukkit.block.Block block) {
+        if (block.isEmpty()) return true;
+        if (block.getType() != org.bukkit.Material.SNOW) return false;
+        return block.getBlockData() instanceof org.bukkit.block.data.type.Snow snow && snow.getLayers() <= 2;
+    }
+
     public static boolean fits(Location at,Valthera.Clearance shape) {
         var w=at.getWorld();
         int y=at.getBlockY(),r=shape.radius();
@@ -28,7 +35,10 @@ public final class ValtheraHost {
             if(!w.isChunkLoaded(x>>4,z>>4) || !w.getWorldBorder().isInside(new Location(w,x+.5,y,z+.5)))return false;
             var support=w.getBlockAt(x,y-1,z).getType();
             if(!support.isOccluding() || support==org.bukkit.Material.MAGMA_BLOCK)return false;
-            for(int dy=0;dy<shape.height();dy++)if(!w.getBlockAt(x,y+dy,z).isEmpty())return false;
+            for(int dy=0;dy<shape.height();dy++){
+                var block=w.getBlockAt(x,y+dy,z);
+                if(dy==0?!openAtFeet(block):!block.isEmpty())return false;
+            }
         }
         return true;
     }

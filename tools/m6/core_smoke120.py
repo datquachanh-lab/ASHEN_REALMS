@@ -10,6 +10,7 @@ port=25757
 
 # Only audited cases are allowed. New cases must explicitly pin their parent and probe.
 cases={
+    'forge128': (127,'frame127',128,'Forge128Probe','Forge128 verified 3 tooltips and 11 clearance cases'),
     'hunt126': (125,'pursuit125',126,'Hunt126Probe','Hunt126 verified 14 boards and 756 slots'),
     'training120': (119,'menu119',120,'Training120Probe','Training120 verified 20 bar states'),
     'hunt122': (120,'training120',122,'Hunt122Probe','Hunt122 verified personal and shared components'),
@@ -21,14 +22,17 @@ case=sys.argv[1]
 hunt=case=='hunt126'
 atlas=case=='atlas124'
 pursuit=case=='pursuit125'
-entries=761 if atlas or pursuit or hunt else 756
+forge=case=='forge128'
+modern=atlas or pursuit or hunt or forge
+entries=762 if forge else 761 if modern else 756
+plugins_expected=11 if forge else 10
 if atlas:
     import atlas123
     review=s.ROOT/'review/m5'
-if pursuit or hunt:
+if pursuit or hunt or forge:
     smoke.SRC=s.QA/'m4_rest116/server'
 parent,parent_case,version,name,marker=cases[case]
-source=s.QA/f'Summit{parent}{"b" if hunt else ""}-private.zip'
+source=s.QA/f'Summit{parent}{"b" if hunt or forge else ""}-private.zip'
 base=json.loads(((s.ROOT/'review/m5' if pursuit else review)/f'{parent_case}-paper.json').read_bytes())
 offline=json.loads((review/f'{case}-offline.json').read_bytes())
 build='122b' if case=='hunt122' else str(version)
@@ -79,7 +83,7 @@ def run(create):
     smoke.PROOF['pins'].update({smoke.TOWER:visuals['art']['tower'],s.a.REGALIA:regalia,'ValtheraVisuals.jar':visuals['bridge']})
     if create:
         snapshot=prev.directory.preflight()
-        server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit or hunt)
+        server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit or hunt or forge)
         (dest/'preflight.json').write_text(json.dumps(snapshot))
         probe=instrument(server)
         try:
@@ -89,24 +93,25 @@ def run(create):
         smoke.run(server,'restart',port=port,core_hash=offline['jar'],papi_checks=True,expected_models=162)
     report=smoke.report(dest,core_hash=offline['jar'],bundle=data,port=port)
     for phase in ('fresh','restart'):
-        if atlas or pursuit or hunt:
+        if modern:
             import atlas123
             atlas123.verify(dest,phase,points)
             check(atlas123.glyphs(dest/'server/plugins/NMinimap/built-pack.zip')==atlas123.glyphs(dest/'server'/s.PACK),'map font')
         else:
             verify_late(dest,phase,points)
         log=(dest/(phase+'.log')).read_text(errors='replace')
+        if forge: check(log.count('Frame127 verified 6 directions')==1,'frame')
         check(log.count(marker)==int(phase=='fresh') and 'AuthMe admission active:' in log,phase)
-        check('Initialized '+str(10+int(phase=='fresh'))+' plugins' in log,'plugin count')
+        check('Initialized '+str(plugins_expected+int(phase=='fresh'))+' plugins' in log,'plugin count')
     with ZipFile(kit) as src:
         server=dest/'server'
         plugins=list((server/'plugins').glob('*.jar'))
-        check(len(plugins)==10,'probe removed')
+        check(len(plugins)==plugins_expected,'probe removed')
         for path in plugins+[server/s.CONFIG,server/s.PACK]:
             check(src.read(path.relative_to(server).as_posix())==path.read_bytes(),path.name)
     report.update(kit=data[1],base=base['kit'],unchanged=entries-1-int(hunt),regalia=regalia,release='HOLD',
                   probe=s.digest((dest/f'check/{name}.jar').read_bytes()),observed=marker,
-                  client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=31 if atlas or pursuit or hunt else 15)
+                  client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=31 if modern else 15)
     if pursuit:
         row,=[line.split('Pursuit125 pulses ')[1] for line in (dest/'fresh.log').read_text(errors='replace').splitlines() if 'Pursuit125 pulses ' in line]
         report.update(pulses=json.loads(row),minimap='loaded, F1-02 unresolved',player_escape='NOT_RUN')
