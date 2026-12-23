@@ -27,6 +27,9 @@ public final class DirectoryProbe {
         return template;
     }
     public static void main(String[] files) throws java.io.IOException {
+        run(files,null);
+    }
+    static void run(String[] files,java.util.function.BiFunction<String,java.util.function.Function<String,String>,String> parser) throws java.io.IOException {
         String[] args={java.nio.file.Files.readString(java.nio.file.Path.of(files[0])),
                        java.nio.file.Files.readString(java.nio.file.Path.of(files[1]))};
         var worlds=new ArrayList<>(TowerPortal.FLOORS);
@@ -55,6 +58,12 @@ public final class DirectoryProbe {
             check(card.values().equals(expected),"values "+count);
             check(text(card.header()).equals(fill(args[0],cache,handle)),"header");
             check(text(card.footer()).equals(fill(args[1],cache,handle)),"footer");
+            if(parser!=null){
+                java.util.function.Function<String,String> value=key->cache.read(handle,key,1);
+                check(text(card.header()).equals(parser.apply(args[0],value)),"parsed header "+count);
+                check(text(card.footer()).equals(parser.apply(args[1],value)),"parsed footer "+count);
+                check(floor.equals(parser.apply("%ashen_floor%",value)),"parsed floor "+count);
+            }
             for(var key:expected.keySet()){
                 check(cache.read(handle,key,1999999999L).equals(expected.get(key)),"fresh");
                 check(cache.read(handle,key,2000000000L).isEmpty(),"expired");
@@ -65,6 +74,7 @@ public final class DirectoryProbe {
             cache.put(reconnect,TowerDisplay.card(next,row,TowerPortal.HUB,0),2);
             cache.retire(life);
             check(cache.read(handle,"level",1).isEmpty(),"retire");
+            if(parser!=null)check("[]".equals(parser.apply("[%ashen_level%%ashen_party_size%]",key->cache.read(handle,key,3))),"retired fields");
             check("Nexus".equals(cache.read(reconnect,"location",3)) &&
                     "0".equals(cache.read(reconnect,"party_size",3)),"late retire");
             cache.retire(next);

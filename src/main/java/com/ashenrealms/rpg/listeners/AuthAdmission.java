@@ -44,6 +44,11 @@ public final class AuthAdmission implements Listener {
         }catch(ReflectiveOperationException|RuntimeException|LinkageError ex){fail(ex);}
     }
     public boolean guarded(){return auth!=null||failed;}
+    public java.util.function.BooleanSupplier access(Player player){
+        if(!guarded())return ()->true;
+        if(failed || !core.getServer().isPrimaryThread())return ()->false;
+        return gate.access(player);
+    }
     public boolean allowed(Player player){
         if(!guarded())return true;
         if(!core.getServer().isPrimaryThread())return false;

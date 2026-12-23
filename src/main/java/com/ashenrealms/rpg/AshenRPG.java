@@ -69,6 +69,9 @@ public final class AshenRPG extends JavaPlugin {
     private R4Appearance appearance;
     private com.ashenrealms.rpg.listeners.AuthAdmission admission;
     public boolean guardedLogin(){return admission!=null && admission.guarded();}
+    public java.util.function.BooleanSupplier sessionAccess(org.bukkit.entity.Player player){
+        return admission==null?()->false:admission.access(player);
+    }
     public boolean authenticated(org.bukkit.entity.Player player){return admission!=null && admission.allowed(player);}
     private boolean permitted(org.bukkit.command.CommandSender sender){
         return !(sender instanceof org.bukkit.entity.Player player) || authenticated(player);

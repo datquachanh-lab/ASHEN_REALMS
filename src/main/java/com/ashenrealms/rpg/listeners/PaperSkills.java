@@ -202,7 +202,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
     Collection<Life> activeLives() { return List.copyOf(sessions.current.values()); }
     boolean isAdmitted(Life life) { return life!=null && open && admitted.contains(life.id()) && sessions.valid(life); }
     boolean current(Life life) { return open && sessions.valid(life); }
-    boolean ready(Player p) { return admitted.contains(p.getUniqueId()) && online(sessions.current.get(p.getUniqueId()))!=null; }
+    boolean ready(Player p) {
+        return admitted.contains(p.getUniqueId()) && online(sessions.current.get(p.getUniqueId()))==p
+                && combat.plugin.sessionAccess(p).getAsBoolean();
+    }
     Life valtheraTarget(Player p, Mob mob) {
         Life life=sessions.current.get(p.getUniqueId());
         return isAdmitted(life) && online(life)==p && combat.life.alive(life.session())

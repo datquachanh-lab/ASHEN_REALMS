@@ -15,11 +15,18 @@ qa=args.add_mutually_exclusive_group()
 qa.add_argument("--qa71",action="store_true",help="Check the pinned QA71 Core and use its cached Maven dependencies")
 qa.add_argument("--qa85",action="store_true",help="Check the pinned QA85 Core and use its cached Maven dependencies")
 qa.add_argument("--qa90",action="store_true",help="Use the verified Auth90 Core and cached Maven dependencies")
+qa.add_argument("--qa92",action="store_true",help="Verify directory revocation and percent parsing with the cached PAPI jar")
 opt=args.parse_args()
-verified=opt.qa71 or opt.qa85 or opt.qa90
+verified=opt.qa71 or opt.qa85 or opt.qa90 or opt.qa92
 if verified:
     if opt.base!="m4_display2":raise SystemExit("Use QA presets without --base")
     opt.base="m4_townwalk90" if opt.qa90 else "m4_townwalk85b" if opt.qa85 else "m4_townwalk71"
+    if opt.qa92:
+        opt.base="m4_townwalk92"
+        if opt.papi is not None:raise SystemExit("QA92 uses pinned PAPI")
+        opt.papi=root/".runtime_sandbox/m4_directory91_cache/PlaceholderAPI-2.12.3.jar"
+        if sha256(opt.papi.read_bytes()).hexdigest()!="fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437":
+            raise SystemExit("QA92 PAPI mismatch")
 if not re.fullmatch("m4_[a-z0-9_]+",opt.base):raise SystemExit("Invalid sandbox")
 base=root/".runtime_sandbox"/opt.base
 if base.resolve().parent!=(root/".runtime_sandbox").resolve():raise SystemExit("Invalid sandbox base")
@@ -45,6 +52,11 @@ if verified:
         info=json.loads((root/"review/m4/auth90-offline.json").read_bytes())
         if info["jar"]!=pin or sha256((base/"regression.log").read_bytes()).hexdigest()!=info["regression"]["log"]:
             raise SystemExit("QA90 evidence mismatch")
+    if opt.qa92:
+        info=json.loads((root/"review/m4/directory92-offline.json").read_bytes())
+        pin=info["jar"]
+        if sha256((base/"regression.log").read_bytes()).hexdigest()!=info["regression"]["log"]:
+            raise SystemExit("QA92 evidence mismatch")
     if opt.qa85:
         pin="73cf45b0ddf9875199cdfb50fbdb8f846abca63eb820abcd1432e22b243267f9"
         info=json.loads((root/"review/m4/gear85.json").read_bytes())
@@ -71,14 +83,18 @@ if verified:
         raise SystemExit("Core signature mismatch")
     with TemporaryDirectory(dir=base) as temp:
         params=Path(temp)/"probe.args"
-        cp=os.pathsep.join(p.as_posix() for p in [Path(temp),core,*libs])
+        cp=os.pathsep.join(p.as_posix() for p in [Path(temp),core,*libs]+([opt.papi] if opt.qa92 else []))
         params.write_text('-cp\n"'+cp+'"\n',encoding="utf8")
-        subprocess.run(["javac","-proc:none","--release","21","-encoding","UTF-8","@"+str(params),"-d",temp,str(src/"DirectoryProbe.java")],check=True)
+        sources=[src/"DirectoryProbe.java"]
+        if opt.qa92:sources.append(src/"ParserProbe.java")
+        subprocess.run(["javac","-proc:none","--release","21","-encoding","UTF-8","@"+str(params),"-d",temp,*sources],check=True)
         design=tab["header-footer"]["designs"]["ashen"]
         def plain(lines):return re.sub(r"&[0-9a-f]","","\n".join(lines))
         templates=[Path(temp)/name for name in ("header","footer")]
         for path in templates:path.write_bytes(plain(design[path.name]).encode("utf8"))
-        subprocess.run(["java","@"+str(params),"com.ashenrealms.rpg.listeners.DirectoryProbe",*templates],check=True)
+        probe="ParserProbe" if opt.qa92 else "DirectoryProbe"
+        subprocess.run(["java","@"+str(params),"com.ashenrealms.rpg.listeners."+probe,*templates],check=True)
+    if opt.qa92:raise SystemExit(0)
     print("Paper API",sha256(paper.read_bytes()).hexdigest())
     if opt.papi is None:
         print("NOT_RUN: external PlaceholderAPI and TAB")

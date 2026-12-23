@@ -16,6 +16,43 @@ class ValtheraDisplayTest {
     final Life life=new Life(new SessionKey(id,5),3,UUID.randomUUID());
     final CharacterData row=CharacterData.createNew(id,"QA",Race.HUMAN,1,123).withIdentity(2,null);
     final TowerDisplay cache=new TowerDisplay();
+    @Test void noPublicationBeforeAdmissionEvenWhenSignalArrivesLater(){
+        var gate=new LoginGate<Object>();
+        gate.join(this);
+        var early=gate.access(this);
+        gate.signal(this);
+        assertEquals(LoginGate.Action.OPEN,gate.check(this,true,true,true));
+        assertFalse(early.getAsBoolean());
+        cache.put(this,TowerDisplay.card(life,row,TowerPortal.HUB,2),0,early);
+        assertEquals("",cache.read(this,"level",1));
+    }
+    @Test void revokeBeforeCleanupHidesAllFieldsFromAsyncReader(){
+        var gate=new LoginGate<Object>();
+        gate.join(this);
+        gate.signal(this);
+        assertEquals(LoginGate.Action.OPEN,gate.check(this,true,true,true));
+        cache.put(this,TowerDisplay.card(life,row,TowerPortal.HUB,2),0,gate.access(this));
+        assertEquals("2",CompletableFuture.supplyAsync(()->cache.read(this,"party_size",1)).join());
+        assertFalse(gate.permit(this,()->false,()->{
+            for(var field:TowerDisplay.FIELDS)
+                assertEquals("",CompletableFuture.supplyAsync(()->cache.read(this,field,2)).join());
+        }));
+        assertNull(cache.read(this,"gold",3));
+    }
+    @Test void reusingHandleDoesNotReopenOldCard(){
+        var gate=new LoginGate<Object>();
+        for(int step=0;step<3;step++){
+            gate.join(this);
+            gate.signal(this);
+            assertEquals(LoginGate.Action.OPEN,gate.check(this,true,true,true));
+            assertEquals("",cache.read(this,"level",10));
+            cache.put(this,TowerDisplay.card(life,row,TowerPortal.HUB,5),10,gate.access(this));
+            assertEquals("1",cache.read(this,"level",11));
+            if(step==0)assertTrue(gate.retire(this));
+            else assertEquals(LoginGate.Action.REVOKE,gate.check(this,step==1,step==2,true));
+            assertEquals("",cache.read(this,"level",12));
+        }
+    }
     @Test void nativeWorldIsNotCharacterProgress(){
         row.setPlayerClass(PlayerClass.VANGUARD);
         row.setGuildId(new GuildManager.Guild(id,2,UUID.randomUUID(),"BìnhMinh").key());

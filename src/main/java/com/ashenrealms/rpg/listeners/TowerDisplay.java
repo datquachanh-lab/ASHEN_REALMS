@@ -43,12 +43,15 @@ final class TowerDisplay {
         @Override public int hashCode(){return System.identityHashCode(handle);}
         @Override public boolean equals(Object o){return o instanceof Key k&&handle==k.handle;}
     }
-    private record Entry(Card card,long written){}
+    private record Entry(Card card,long written,java.util.function.BooleanSupplier access){}
     private final Map<Key,Entry> entries=new ConcurrentHashMap<>();
     void put(Object player,Card card,long now){
+        put(player,card,now,()->true);
+    }
+    void put(Object player,Card card,long now,java.util.function.BooleanSupplier access){
         var key=new Key(Objects.requireNonNull(player));
-        if(card==null)entries.remove(key);
-        else entries.put(key,new Entry(card,now));
+        if(card==null || !access.getAsBoolean())entries.remove(key);
+        else entries.put(key,new Entry(card,now,access));
     }
     void retire(Life life){entries.values().removeIf(e->e.card.life.equals(life));}
     void clear(){entries.clear();}
@@ -57,6 +60,7 @@ final class TowerDisplay {
         String name=field.toLowerCase(Locale.ROOT);
         if(!FIELDS.contains(name))return null;
         var value=player==null?null:entries.get(new Key(player));
-        return value==null||now-value.written>=2_000_000_000L?"":value.card.values.get(name);
+        return value==null||now-value.written>=2_000_000_000L||!value.access.getAsBoolean()
+                ?"":value.card.values.get(name);
     }
 }

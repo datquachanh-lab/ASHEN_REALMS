@@ -1,6 +1,8 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk91 · Đang phát triển M6 · RELEASE HOLD**
+**Townwalk92 · Đang phát triển M6 · RELEASE HOLD**
+
+[Quyền đọc bảng theo phiên](review/m4/DIRECTORY92.md) · 2.102 ca hồi quy offline đạt. 945 thẻ tổng hợp khớp qua bộ phân tích PlaceholderAPI. Chưa đo hiển thị trên client.
 
 [Bảng người chơi M6](review/m4/DIRECTORY91.md) · TAB và PlaceholderAPI đã bật trên localhost. Chưa kiểm với người chơi. Kiểm log chưa đạt do thiếu danh sách kiểm tra mã độc khi chạy offline.
 

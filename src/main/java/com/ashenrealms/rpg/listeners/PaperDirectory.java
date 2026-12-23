@@ -36,7 +36,9 @@ final class PaperDirectory {
                     var party=skills.party.manager.roster(new PartyManager.Seat(life.session(),row.generation()));
                     card=TowerDisplay.card(life,row,p.getWorld().getName(),party==null?0:party.members().size());
                 }
-                cache.put(p,card,System.nanoTime());
+                var access=combat.plugin.sessionAccess(p);
+                if(!access.getAsBoolean())card=null;
+                cache.put(p,card,System.nanoTime(),access);
                 if(card==null||!render){release(p);continue;}
                 var current=shown.get(p);
                 if(current==null){
