@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk102 · Nhật Thực trên Paper](review/m4/ECLIPSE101.md#townwalk102)** · Core 101. [1.716 tọa độ](review/m4/eclipse102-paper.json) sau khi gọi phát hạt khớp ở ba hướng trong sân Valthera. Chưa đo sát thương, trận tự nhiên hoặc hình ảnh client.
+
 **[Townwalk101 · Cảnh báo Nhật Thực](review/m4/ECLIPSE101.md)** · Bỏ dải báo trúng sai của cú nhảy Guardian, giới hạn vòng tiếp đất theo tầm thực. [399/399 tập trung, 2.116/2.116 hồi quy](review/m4/eclipse101-offline.json). Chưa chạy Paper hoặc client trên Core 101.
 
 **[Summit100 · Quyền riêng tư trên minimap](review/m5/SUMMIT100.md)** · Tắt dấu người khác, kể cả đồng đội, và radar quái. Thử bộ lọc với người xem mô phỏng trên Paper giữ đủ 24 mốc công cộng. ZIP khởi động và restart sạch, 9/9 ID thế giới khớp. Chưa kiểm đăng nhập hay hiển thị trên client.
