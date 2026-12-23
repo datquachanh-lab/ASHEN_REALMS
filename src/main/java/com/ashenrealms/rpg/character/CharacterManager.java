@@ -440,6 +440,8 @@ public final class CharacterManager {
             this.xp=xp;
         }
         public long xp(){return xp;}
+        public UUID recipient(){return row.getUuid();}
+        public long generation(){return row.generation();}
         public void publish() {
             UUID owner=row.getUuid();
             long epoch;

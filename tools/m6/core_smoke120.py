@@ -11,6 +11,7 @@ port=25757
 # Only audited cases are allowed. New cases must explicitly pin their parent and probe.
 cases={
     'training120': (119,'menu119',120,'Training120Probe','Training120 verified 20 bar states'),
+    'hunt122': (120,'training120',122,'Hunt122Probe','Hunt122 verified personal and shared components'),
 }
 check(len(sys.argv)==3 and sys.argv[1] in cases and sys.argv[2] in ('--run','--report-only'),'case')
 case=sys.argv[1]
@@ -18,7 +19,8 @@ parent,parent_case,version,name,marker=cases[case]
 source=s.QA/f'Summit{parent}-private.zip'
 base=json.loads((review/f'{parent_case}-paper.json').read_bytes())
 offline=json.loads((review/f'{case}-offline.json').read_bytes())
-jar=s.QA/f'm4_townwalk{version}/target/AshenRPG.jar'
+build='122b' if case=='hunt122' else str(version)
+jar=s.QA/f'm4_townwalk{build}/target/AshenRPG.jar'
 kit=s.QA/f'Summit{version}-private.zip'
 dest=s.QA/f'm4_{case}'
 regalia=base['regalia']

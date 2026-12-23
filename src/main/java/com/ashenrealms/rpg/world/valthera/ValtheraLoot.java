@@ -18,6 +18,7 @@ public final class ValtheraLoot {
             Objects.requireNonNull(mob);
             if (generation<=0) throw new IllegalArgumentException("Missing character generation");
         }
+        public boolean matches(Result result) { return transaction().equals(result.receipt()); }
         UUID transaction() {
             return receiptId(encounter,owner);
         }
@@ -226,9 +227,19 @@ public final class ValtheraLoot {
         if(requiresTrial(kill))return CompletableFuture.failedFuture(new IllegalArgumentException("Trial required"));
         return settle(kill,new SplittableRandom(),proof);
     }
+    public record Share(UUID recipient,long generation,long xp) {}
+    public record PaidHunt(Result finisher,List<Share> shares) {
+        public PaidHunt { shares=List.copyOf(shares); }
+    }
+
     public CompletableFuture<Result> settleHunt(Kill kill,AlphaHunt.Proof proof,List<HuntShare.Member> companions){
+        return settleWithShares(kill,proof,companions).thenApply(PaidHunt::finisher);
+    }
+
+    /** Publish only the shares actually persisted, never estimates from the requested roster. */
+    public CompletableFuture<PaidHunt> settleWithShares(Kill kill,AlphaHunt.Proof proof,List<HuntShare.Member> companions){
         var peers=List.copyOf(companions);
-        if(peers.isEmpty())return settleHunt(kill,proof);
+        if(peers.isEmpty())return settleHunt(kill,proof).thenApply(result->new PaidHunt(result,List.of()));
         if(requiresTrial(kill))return CompletableFuture.failedFuture(new IllegalArgumentException("Trial required"));
         var owners=HuntShare.capture(kill,peers);
         return db.forHunt(owners,c->transaction(db,kill.owner,kill.generation,c,tx->{
@@ -238,7 +249,8 @@ public final class ValtheraLoot {
             if(result.result.creditedNow() && proof!=null)
                 try(var scope=GenerationFence.bind(tx,kill.owner,kill.generation)){ValtheraJournal.alphaVictory(tx,kill,proof);}
             return result;
-        },Settlement::publish)).thenApply(Settlement::result);
+        },Settlement::publish)).thenApply(settled->new PaidHunt(settled.result,settled.shares.stream()
+                .map(g->new Share(g.recipient(),g.generation(),g.xp())).toList()));
     }
     // A missing arena must never turn a Guardian into a regular hunt, even solo or on replay.
     private boolean requiresTrial(Kill kill){

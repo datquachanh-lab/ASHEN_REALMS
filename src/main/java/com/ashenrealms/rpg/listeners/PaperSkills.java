@@ -43,6 +43,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final TrainingGate gate = new TrainingGate();
     private final ValtheraTraining training;
     private final TrainingHud trainingHud = new TrainingHud();
+    private final HuntMessages rewards = new HuntMessages();
     private PaperValthera valthera;
     private final RecoveryPulses recovery;
     private final SkillLives sessions=new SkillLives();
@@ -460,6 +461,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
         cues.tick(tick,this::online);
         enemyCues.tick(tick);
         party.tick(tick);
+        rewards.flush(tick,(life,total)->{
+            Player recipient=huntRecipient(life,total.generation());
+            if(recipient!=null)recipient.sendMessage(total.message(combat.plugin.getItemRegistry()));
+        });
         if(tick%20==0)trade.expire(tick);
         directory.tick(tick);
         if (recovery != null && tick % 20 == 0) recovery.prune(combat.life.clock.monotonicNanos());
@@ -794,6 +799,31 @@ public final class PaperSkills implements Listener,AutoCloseable {
         }
         valthera.describeHuntParty(p,actor,roster);
     }
+    Map<UUID,Life> huntAudience(Life finisher,List<com.ashenrealms.rpg.world.valthera.HuntShare.Member> peers){
+        var lives=new HashMap<UUID,Life>();
+        lives.put(finisher.id(),finisher);
+        for(var peer:peers){
+            var life=sessions.current.get(peer.id());
+            if(isAdmitted(life))lives.put(peer.id(),life);
+        }
+        return Map.copyOf(lives);
+    }
+
+    // Worker thread. No player, cache or world access before dispatch to Paper.
+    void reportHunt(Map<UUID,Life> audience,com.ashenrealms.rpg.world.valthera.ValtheraLoot.Kill kill,
+                    com.ashenrealms.rpg.world.valthera.ValtheraLoot.PaidHunt paid){
+        HuntMessages.distribute(audience,kill,paid,(life,award)->sessions.post(combat.mailbox,life,()->{
+            if(huntRecipient(life,award.generation())!=null)rewards.offer(life,award,Bukkit.getCurrentTick());
+        }));
+    }
+
+    private Player huntRecipient(Life life,long generation){
+        var p=online(life);
+        if(p==null || !ready(p) || !resourcesReady(life) || !p.hasPermission("ashenrpg.profile"))return null;
+        var data=combat.data(p);
+        return data!=null && data.generation()==generation?p:null;
+    }
+
     void huntHistory(Player p){
         rewardSummary(p,0,Summary.HISTORY);
     }
@@ -1601,6 +1631,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         directoryRequests.remove(l);
         trails.remove(l);
         nexusWalks.remove(l);
+        rewards.retire(l);
         trainingHud.retire(l);
         if (training != null) training.retire(l);
         if (recovery != null) recovery.retire(l);
@@ -1608,6 +1639,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
     }
     @Override public void close() {
+        rewards.clear();
         release(trainingHud::close);
         release(directory::close);
         release(party::close);

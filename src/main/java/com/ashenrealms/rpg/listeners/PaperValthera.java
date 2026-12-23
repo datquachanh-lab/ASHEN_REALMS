@@ -631,10 +631,17 @@ final class PaperValthera implements Listener, AutoCloseable {
             var trial=arenaOf(mob);
             if (trial.owns(mob)) {
                 if(dead)trial.end(id,claim,cast,loot,hit.appliedHp());
-            } else claim.ifPresent(kill -> loot.settleHunt(kill,hunt.finish(kill),companions(cast,mob.getLocation(),defeated)).whenComplete((result,error)->{
-                if (error!=null) logger.log(Level.SEVERE,"[Valthera] Reconcile kill "+kill,error);
-                else logger.info("[Valthera] "+kill+" "+result);
-            }));
+            } else claim.ifPresent(kill -> {
+                var peers=companions(cast,mob.getLocation(),defeated);
+                var audience=skills.huntAudience(cast.life(),peers);
+                loot.settleWithShares(kill,hunt.finish(kill),peers).whenComplete((paid,error)->{
+                    if(error!=null)logger.log(Level.SEVERE,"[Valthera] Reconcile kill "+kill,error);
+                    else {
+                        logger.info("[Valthera] "+kill+" "+paid.finisher());
+                        skills.reportHunt(audience,kill,paid);
+                    }
+                });
+            });
             if(dead)hunt.retire(id);
         }
     }
