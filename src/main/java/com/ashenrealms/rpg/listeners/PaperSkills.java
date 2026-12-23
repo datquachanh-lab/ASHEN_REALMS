@@ -42,6 +42,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
     private final SkillCatalog catalog;
     private final TrainingGate gate = new TrainingGate();
     private final ValtheraTraining training;
+    private final TrainingHud trainingHud = new TrainingHud();
     private PaperValthera valthera;
     private final RecoveryPulses recovery;
     private final SkillLives sessions=new SkillLives();
@@ -475,6 +476,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             }
             if(p!=null && tick%20==0)hunger.refresh(p);
             if(p!=null)refresh(p);
+            if(training!=null && tick%10==0)showPractice(l,p);
             if (recovery != null) recover(l, p);
         }
         for(UUID id:scene.trackedMobs()) {
@@ -1362,6 +1364,26 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(!cross(player,landing))player.sendMessage("Dịch chuyển đã bị hủy.");
     }
 
+    private void showPractice(Life life, Player player) {
+        if (player == null || !combat.dawnwatchEnabled() || !TowerPortal.FLOORS.getFirst().equals(player.getWorld().getName())
+                || !isAdmitted(life) || !ready(player) || !resourcesReady(life)
+                || !combat.managed(player.getWorld()) || !player.hasPermission("ashenrpg.profile")
+                || (player.getGameMode()!=GameMode.SURVIVAL && player.getGameMode()!=GameMode.ADVENTURE)) {
+            trainingHud.retire(life);
+            return;
+        }
+        var row = combat.data(player);
+        if (row == null || !CharacterManager.trainingEligible(row,row.generation())) {
+            trainingHud.retire(life);
+            return;
+        }
+        var state = training.progress(life,row.generation());
+        var first = binding(player,profile(row),0);
+        boolean armed = first != null && "tutorial_blade".equals(first.skill())
+                && items.matches(player.getInventory().getItem(0),first);
+        trainingHud.update(life,player,TrainingHud.frame(state,combat.safe(player),armed));
+    }
+
     private void readingTraining(Life life) {
         var hud = combat.hud;
         if (hud != null) hud.actionBar().readingChat(life);
@@ -1433,6 +1455,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                                 current.sendMessage(JourneyNotice.trained(!latest.hasPlayerClass() &&
                                         current.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_CLASS)));
                             } else {
+                                training.unconfirmed(life,generation);
                                 current.sendMessage("Chưa xác nhận được hướng dẫn. Kiểm tra /ashen profile trước khi thử lại ở phiên sau.");
                             }
                         });
@@ -1578,12 +1601,14 @@ public final class PaperSkills implements Listener,AutoCloseable {
         directoryRequests.remove(l);
         trails.remove(l);
         nexusWalks.remove(l);
+        trainingHud.retire(l);
         if (training != null) training.retire(l);
         if (recovery != null) recovery.retire(l);
         tutorialCd.remove(l.id());
         Player p=Bukkit.getPlayer(l.id());if(p!=null) {setSpeed(p,1);items.clean(p,0);}
     }
     @Override public void close() {
+        release(trainingHud::close);
         release(directory::close);
         release(party::close);
         directoryRequests.clear();panelOpened.clear();coveredIcons.clear();

@@ -15,7 +15,7 @@ final class ValtheraTraining {
 
     private static final class Attempt {
         final long generation;
-        boolean blade, dodge;
+        boolean blade, dodge, unconfirmed;
         Attempt(long generation) { this.generation = generation; }
     }
 
@@ -23,6 +23,24 @@ final class ValtheraTraining {
         return hit != null && life.id().equals(hit.sourceId()) && hit.targetKind() == TargetKind.MOB
                 && "tutorial_blade".equals(hit.skillId()) && hit.isBasic() && hit.landed()
                 && !hit.parried() && Double.isFinite(hit.appliedHp()) && hit.appliedHp() > 0;
+    }
+
+    enum Progress { START, NEED_BLADE, NEED_DODGE, VERIFYING, UNCONFIRMED }
+
+    Progress progress(Life life, long generation) {
+        if (life == null || generation <= 0) return null;
+        Attempt attempt = attempts.get(life);
+        if (attempt == null) return Progress.START;
+        if (attempt.generation != generation) return null;
+        if (attempt.blade && attempt.dodge)
+            return attempt.unconfirmed ? Progress.UNCONFIRMED : Progress.VERIFYING;
+        if (attempt.blade) return Progress.NEED_DODGE;
+        if (attempt.dodge) return Progress.NEED_BLADE;
+        return Progress.START;
+    }
+
+    void unconfirmed(Life life, long generation) {
+        if (progress(life, generation) == Progress.VERIFYING) attempts.get(life).unconfirmed = true;
     }
 
     // Reading the journal must never allocate an attempt or consume INTRO.

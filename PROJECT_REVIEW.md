@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit120 · Hướng dẫn Valthera](review/m4/TRAINING120.md)** · Thanh riêng cho bài tập né và đánh trúng quái, tách 2/2 khỏi xác nhận lưu. [2.158/2.158 hồi quy](review/m4/training120-offline.json). [Paper](review/m4/training120-paper.json) kiểm 20 trạng thái BossBar và restart sạch. Chưa kiểm bằng client.
+
 **[Summit119 · Bảng hành trình](review/m4/MENU119.md)** · `/ashen` hiển thị các nút theo hồ sơ, vị trí và quyền. [2.155/2.155 hồi quy](review/m4/menu119-offline.json). [Paper](review/m4/menu119-paper.json) kiểm 768 tổ hợp chuyển đổi JSON của bảng và restart sạch. Chưa bấm nút bằng client.
 
 **[Summit118 · Chọn giới tính và lớp](review/m4/STEPS118.md)** · [Bảy cặp chân dung và bốn thẻ lớp](review/m4/steps118.png), đổi thẻ trước khi lưu bằng ngọc lục bảo. [2.152/2.152 hồi quy](review/m4/steps118-offline.json). [Paper](review/m4/steps118-paper.json) kiểm 1.512 ô có và không có pack, restart sạch. Chưa thử thao tác bằng client.
