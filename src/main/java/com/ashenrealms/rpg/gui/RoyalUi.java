@@ -158,6 +158,10 @@ public final class RoyalUi implements Listener {
         return Component.text(text.toString(), NamedTextColor.WHITE).font(Key.key("ashen:royal"));
     }
     static final String ORIGINS_SHA1="4bb094fabb1a6aa7afb32ea6b4dac512ae1bd9ca";
+    public static final String ATLAS_SHA1="3a98e09ffe8b7eb052800e260e0447436bcf641e";
+    static boolean supportsSteps(String hash) {
+        return STEPS_SHA1.equals(hash) || ATLAS_SHA1.equals(hash);
+    }
     static final String STEPS_SHA1="b5579a527d03028dbd76ea433d2737432947e5d3";
     static Component step(int page){
         if(page<0 || page>7)throw new IllegalArgumentException("Unknown selection page");

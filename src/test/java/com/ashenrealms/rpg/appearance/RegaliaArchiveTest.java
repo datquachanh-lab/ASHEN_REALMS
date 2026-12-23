@@ -11,6 +11,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class RegaliaArchiveTest {
     @TempDir Path root;
 
+    @Test void atlasRejectsSameSizeSubstitution() throws Exception {
+        Path zip = root.resolve("AshenRoyalRegalia.zip");
+        try (var file = new RandomAccessFile(zip.toFile(),"rw")) {
+            file.setLength(76_289_396);
+        }
+        assertEquals("Unexpected Regalia SHA-256",
+                assertThrows(IOException.class, () -> R4Appearance.loadRegalia(zip)).getMessage());
+    }
+
     @Test void oversizedFilesDoNotOpenTheLargePackException() throws Exception {
         Path zip = root.resolve("AshenRoyalRegalia.zip");
         for (long length : new long[]{32L * 1024 * 1024 + 1, 74_844_834, 74_844_836, 74_853_263, 74_853_265, 74_865_782, 74_865_784}) {

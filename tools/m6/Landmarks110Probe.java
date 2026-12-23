@@ -27,10 +27,12 @@ public final class Landmarks110Probe extends JavaPlugin {
     }
     private void verify() throws Exception {
         Path cwd=Path.of("").toRealPath();
-        check((cwd.endsWith(Path.of(".runtime_sandbox","m4_landmarks110","server"))
+        boolean atlas=cwd.endsWith(Path.of(".runtime_sandbox","m4_map123","server"));
+        int sites=atlas?46:30;
+        check((atlas || cwd.endsWith(Path.of(".runtime_sandbox","m4_landmarks110","server"))
                 || cwd.endsWith(Path.of(".runtime_sandbox","m4_summit110b","server")))
                 && Bukkit.isPrimaryThread() && Bukkit.getIp().equals("127.0.0.1")
-                && Bukkit.getPort()==25755 && Bukkit.getOnlinePlayers().isEmpty(),"sandbox");
+                && Bukkit.getPort()==(atlas?25757:25755) && Bukkit.getOnlinePlayers().isEmpty(),"sandbox");
         var core=(AshenRPG)Bukkit.getPluginManager().getPlugin("AshenRPG");
         var site=Class.forName("com.ashenrealms.rpg.listeners.ValtheraGivers",false,core.getClass().getClassLoader())
                 .getDeclaredMethod("site",World.class,Valthera.Giver.class);
@@ -50,7 +52,7 @@ public final class Landmarks110Probe extends JavaPlugin {
             check(expected.computeIfAbsent(p[2],k->new HashSet<>()).add(
                     signature(p[1],new Location(w,x,y,z))),"duplicate");
         }
-        check(expected.size()==9 && Config.staticMarkers.size()==30,"world or marker count");
+        check(expected.size()==9 && Config.staticMarkers.size()==sites,"world or marker count");
         var listener=Arrays.stream(AsyncMarkerRenderEvent.getHandlerList().getRegisteredListeners())
                 .map(l->l.getListener()).filter(MarkerListener.class::isInstance)
                 .map(MarkerListener.class::cast).findFirst().orElseThrow();
@@ -84,7 +86,7 @@ public final class Landmarks110Probe extends JavaPlugin {
             }
             check(entry.getValue().isEmpty(),entry.toString());
         }
-        check(count==30,"coverage");
-        getLogger().info("landmarks110 checked 30 sites in 9 worlds");
+        check(count==sites,"coverage");
+        getLogger().info((atlas?"atlas123":"landmarks110")+" checked "+sites+" sites in 9 worlds");
     }
 }

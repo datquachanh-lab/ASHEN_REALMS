@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit123 · Minimap bảy tầng](review/m5/ATLAS123.md)** · [Xem trước Dawnwatch](review/m5/atlas123-preview.png). 46 mốc cố định, viền đồng vàng, không radar. [2.169/2.169 hồi quy](review/m5/atlas123-offline.json), [Paper và restart](review/m5/atlas123-paper.json) khớp gói. Client chưa chạy.
+
 **[Summit122 · Thông báo đi săn](review/m4/HUNT122.md)** · Gộp thưởng đã lưu trong 40 tick, tách XP chia đội. [84/84 tập trung và 2.168/2.168 hồi quy](review/m4/hunt122-offline.json). [Paper và restart](review/m4/hunt122-paper.json) chưa có client.
 
 **[Summit121 · Từ ví trống tới vũ khí đầu tiên](review/m4/PINE121.md)** · Bốn lớp Human rèn được vũ khí T1 từ thưởng quái thường tổng hợp, mở lại SQLite không giao lặp trong mẫu. [41/41 tập trung, 2.162/2.162 hồi quy](review/m4/pine121-offline.json). Khoảng 9,72% số lượt mô phỏng mỗi lớp còn thiếu lõi sau 27 quái. Không đổi cân bằng, không chạy client.

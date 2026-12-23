@@ -32,6 +32,8 @@ public final class MapRoutes99 {
             var smiths=npcs.stream().filter(g->NexusDesk.floorForge(world,g)).toList();
             if(smiths.size()!=1)throw new IllegalStateException(world);
             smith(world,smiths.getFirst());
+            if(args.length==2 && args[1].equals("--residents"))
+                for(var npc:npcs) if(!NexusDesk.floorForge(world,npc)) smith(world,npc);
         }
     }
 }
