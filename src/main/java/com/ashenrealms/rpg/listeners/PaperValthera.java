@@ -445,7 +445,16 @@ final class PaperValthera implements Listener, AutoCloseable {
                     mineWorld(p.getWorld())?ironhearth(life.id(),gen):passage(life.id(),gen)).whenComplete((ok,error)->Bukkit.getScheduler().runTask(combat.plugin,()->{
                 checking.remove(life);
                 if(!skills.isAdmitted(life) || error!=null)return;
+                if(!life.equals(skills.admittedLife(p)) || !p.getWorld().getUID().equals(life.world()))return;
+                var current=combat.data(p);
+                if(current==null || current.generation()!=gen || gen<=0)return;
                 rights.put(life,Boolean.TRUE.equals(ok)?gen:-1L);
+                if(!Boolean.TRUE.equals(ok) || !skills.travelReady(p,life,p.getWorld().getName()))return;
+                var guide=huntGuide(p);
+                if(guide==null)return;
+                var at=p.getLocation();
+                var message=guide.arrival(p.getWorld().getName(),gen,current.getLevel(),at.getX(),at.getY(),at.getZ());
+                if(message!=null)p.sendMessage(message);
             }));
         }
         rights.keySet().retainAll(live);

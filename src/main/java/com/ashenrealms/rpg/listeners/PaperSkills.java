@@ -1060,6 +1060,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
             return;
         }
         if(p.getOpenInventory().getType()!=org.bukkit.event.inventory.InventoryType.CRAFTING)return;
+        // The chat shortcut resolves against the current directory, exactly like its compass.
+        if(expected==null && slot==22 && guide.pointsTo(22))expected=guide;
         if(expected!=null){
             if(expected!=guide)return;
             if(slot>=45){

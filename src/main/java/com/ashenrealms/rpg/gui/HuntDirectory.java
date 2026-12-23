@@ -176,6 +176,33 @@ public final class HuntDirectory {
         return services.containsKey(slot) || targets.containsKey(slot) || (slot==22 && atlas.terrainV4())
                 || (slot==23 && sources!=null) || (slot==40 && home!=null && guardianRoad!=null);
     }
+    /** Read-only welcome at a verified upper-floor landing. Recompute the route on click. */
+    public Component arrival(String currentWorld,long generation,int level,double x,double y,double z){
+        if(floor<2 || generation<=0 || !world.equals(currentWorld) || !Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z))
+            return null;
+        var pad=TowerPortal.upperTown(world);
+        if(pad==null || Math.abs(y-pad.y())>3 || Math.hypot(x-pad.x()-.5,z-pad.z()-.5)>12)return null;
+        var suggestion=tip(x,z,level);
+        if(suggestion==null)return null;
+        int index=suggestion.index();
+        int low=atlas.low(index),high=atlas.high(index);
+        var text=Component.empty().append(Component.text("✦ "+ForgeSources.location(floor),GOLD,net.kyori.adventure.text.format.TextDecoration.BOLD))
+                .append(Component.text("   ·   Cấp "+level,AQUA))
+                .append(Component.newline())
+                .append(Component.text("Bãi "+(index+1)+" · "+atlas.zones().get(index).name()
+                    +" · Cấp "+low+(low==high?"":"–"+high),WHITE));
+        if(level<low)text=text.append(Component.newline()).append(Component.text("Quái cao cấp hơn bạn. Ưu tiên nhiệm vụ trong thành.",YELLOW));
+        text=text.append(Component.newline()).append(arrivalButton("Nhiệm vụ","/ashen quest guide"));
+        if(level>=low && route(generation,22,level,x,z)!=null)
+            text=text.append(Component.space()).append(arrivalButton("Dẫn tới bãi","/ashen hunt guide"));
+        return text.append(Component.space()).append(arrivalButton("Bảng săn","/ashen hunt"));
+    }
+    private static Component arrivalButton(String label,String command){
+        return Component.text("["+label+"]",GREEN)
+            .hoverEvent(Component.text(command,AQUA))
+            .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand(command));
+    }
+
     record Tip(int index,String label,HuntingAtlas.Site site){}
     Tip tip(double x,double z,int level){
         if(!atlas.terrainV4() || level<1 || level>XpProgression.LEVEL_CAP)return null;

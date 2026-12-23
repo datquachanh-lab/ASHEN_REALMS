@@ -10,6 +10,7 @@ port=25757
 
 # Only audited cases are allowed. New cases must explicitly pin their parent and probe.
 cases={
+    'arrival129': (128,'forge128',129,'Arrival129Probe','Arrival129 verified 6 landing pads and 48 messages'),
     'forge128': (127,'frame127',128,'Forge128Probe','Forge128 verified 3 tooltips and 11 clearance cases'),
     'hunt126': (125,'pursuit125',126,'Hunt126Probe','Hunt126 verified 14 boards and 756 slots'),
     'training120': (119,'menu119',120,'Training120Probe','Training120 verified 20 bar states'),
@@ -23,13 +24,14 @@ hunt=case=='hunt126'
 atlas=case=='atlas124'
 pursuit=case=='pursuit125'
 forge=case=='forge128'
-modern=atlas or pursuit or hunt or forge
-entries=762 if forge else 761 if modern else 756
-plugins_expected=11 if forge else 10
+frame=forge or case=='arrival129'
+modern=atlas or pursuit or hunt or frame
+entries=762 if frame else 761 if modern else 756
+plugins_expected=11 if frame else 10
 if atlas:
     import atlas123
     review=s.ROOT/'review/m5'
-if pursuit or hunt or forge:
+if pursuit or hunt or frame:
     smoke.SRC=s.QA/'m4_rest116/server'
 parent,parent_case,version,name,marker=cases[case]
 source=s.QA/f'Summit{parent}{"b" if hunt or forge else ""}-private.zip'
@@ -83,7 +85,7 @@ def run(create):
     smoke.PROOF['pins'].update({smoke.TOWER:visuals['art']['tower'],s.a.REGALIA:regalia,'ValtheraVisuals.jar':visuals['bridge']})
     if create:
         snapshot=prev.directory.preflight()
-        server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit or hunt or forge)
+        server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit or hunt or frame)
         (dest/'preflight.json').write_text(json.dumps(snapshot))
         probe=instrument(server)
         try:
@@ -100,7 +102,7 @@ def run(create):
         else:
             verify_late(dest,phase,points)
         log=(dest/(phase+'.log')).read_text(errors='replace')
-        if forge: check(log.count('Frame127 verified 6 directions')==1,'frame')
+        if frame: check(log.count('Frame127 verified 6 directions')==1,'frame')
         check(log.count(marker)==int(phase=='fresh') and 'AuthMe admission active:' in log,phase)
         check('Initialized '+str(plugins_expected+int(phase=='fresh'))+' plugins' in log,'plugin count')
     with ZipFile(kit) as src:

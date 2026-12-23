@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit129 · Hướng dẫn khi tới Tầng 2–7](review/m4/ARRIVAL129.md)** · Thêm `/ashen hunt guide`. 2.185/2.185 hồi quy. Paper đã kiểm sáu nền đáp và 48 thông báo, chưa kiểm nhấp thật.
+
 **[Summit128 · Lò Rèn và bãi tuyết](review/m4/FORGE128.md)** · 2.184/2.184 hồi quy. Paper đã kiểm ba tooltip, 11 trường hợp chỗ đứng và bản vá NMinimap khi restart. Chưa triển khai Core mới lên playtest.
 
 **[Summit127 · Giữ NMinimap trên 1.21.4](review/m4/FRAME127.md)** · Đã kiểm dữ liệu khung ở sáu hướng trước và sau restart. F1-02 còn chờ xác minh client.
