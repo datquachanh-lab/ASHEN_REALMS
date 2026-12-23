@@ -38,6 +38,7 @@ public final class MobCombatSink {
             if(hp<=0)return new Loss(0,0,StaggerResult.NONE,false);
             p.hp=raid.trial().hp();
         }else p.hp-=hp;
+        if(hp>0 || poise>0)p.pursuit.interrupt();
         var loss=poise(p,weak?poise*2:poise,weak);
         boolean interrupted=loss.interrupted || p.casting && (loss.stagger.castInterrupted() || (interrupt && target.kind()!=TargetKind.BOSS));
         if (interrupted || p.hp==0) p.casting=false;

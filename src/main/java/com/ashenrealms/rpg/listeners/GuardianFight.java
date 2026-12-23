@@ -267,7 +267,11 @@ final class GuardianFight implements GuardianArena.Fight {
             if(m.owner().equals(boss.counterTarget())) {focus=player;nearest=d;break;}
             if(d<nearest){nearest=d;focus=player;}
         }
-        if(focus==null){host.getPathfinder().stopPathfinding();return;}
+        if(focus==null){
+            host.getPathfinder().stopPathfinding();
+            if(seals.isEmpty())skills.idleHost(host,1);
+            return;
+        }
         if(boss.counterTarget()!=null && !focus.getUniqueId().equals(boss.counterTarget()))boss.breakGuard();
         host.lookAt(focus);
         Move move=host.hasLineOfSight(focus)?boss.begin(nearest):null;

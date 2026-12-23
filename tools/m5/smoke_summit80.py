@@ -34,7 +34,7 @@ def local(server, port=25755, *, reserve=None):
         sock.bind((HOST, reserve or port))
 
 
-def prepare(folder, *, archives=None, port=25755):
+def prepare(folder, *, archives=None, port=25755, shared_cache=False):
     local(SRC,reserve=port)
     check('version "21.' in subprocess.check_output(['java', '-version'], stderr=subprocess.STDOUT,
                                                     text=True), 'Java 21')
@@ -60,6 +60,9 @@ def prepare(folder, *, archives=None, port=25755):
         with ZipFile(archive) as z:
             for item in z.namelist():
                 target = (server / item).resolve()
+                if shared_cache and target.is_relative_to(server/'libraries') and target.is_file():
+                    check(target.read_bytes()==z.read(item),item)
+                    continue
                 check(target.is_relative_to(server) and not target.exists(), item)
                 z.extract(item, server)
     check(not list(server.rglob('*.db*')) and not list(server.rglob('playerdata')), 'unexpected state')

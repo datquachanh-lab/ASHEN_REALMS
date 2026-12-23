@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit125 · Hồi máu khi rời giao tranh](review/m4/PURSUIT125.md)** · 2.177/2.177 hồi quy, hai thực thể Paper hồi từ 50% lên đầy. Theo báo cáo playtest riêng, hai người đã mở tầng 2. F1-02 còn mở vì NMinimap từng gây lỗi metadata ItemFrame trên 1.21.4, chưa dùng bản thử này thay máy playtest.
+
 **[Summit124 · Tra hướng không cần pack](review/m5/ATLAS124.md)** · `/ashen map` đo lại theo góc nhìn. [2.172/2.172 hồi quy](review/m5/atlas124-offline.json). [Paper](review/m5/atlas124-paper.json) đối chiếu 46 liên kết với 9 thế giới và khởi động lại. Chưa bấm bằng client.
 
 **[Summit123 · Minimap bảy tầng](review/m5/ATLAS123.md)** · [Xem trước Dawnwatch](review/m5/atlas123-preview.png). 46 mốc cố định, viền đồng vàng, không radar. [2.169/2.169 hồi quy](review/m5/atlas123-offline.json), [Paper và restart](review/m5/atlas123-paper.json) khớp gói. Client chưa chạy.

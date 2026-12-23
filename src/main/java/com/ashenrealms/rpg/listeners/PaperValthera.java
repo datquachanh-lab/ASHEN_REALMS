@@ -242,6 +242,11 @@ final class PaperValthera implements Listener, AutoCloseable {
         return givers.owns(entity);
     }
 
+    void fullyRecovered(Mob entity){
+        var host=hosts.get(entity.getUniqueId());
+        if(host!=null && host.entity==entity)host.participation=null;
+    }
+
     boolean tracked(Entity entity) {
         var host=hosts.get(entity.getUniqueId());
         return host!=null && host.entity==entity;

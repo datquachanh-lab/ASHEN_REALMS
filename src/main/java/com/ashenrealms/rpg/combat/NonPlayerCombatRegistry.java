@@ -15,6 +15,7 @@ public final class NonPlayerCombatRegistry {
         final double maxHp,maxPoise,armor,resistance;
         final CcDrTracker.State cc=new CcDrTracker.State();
         final PoiseManager.State breaks=new PoiseManager.State();
+        final PursuitRecovery pursuit=new PursuitRecovery();
         double hp,poise;
         boolean casting;
         CombatClock.Deadline stunned,rooted,ward;

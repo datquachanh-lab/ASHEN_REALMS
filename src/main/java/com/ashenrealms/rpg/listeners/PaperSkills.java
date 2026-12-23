@@ -217,6 +217,17 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 && !scene.concealed(life.id(),mob) ? life : null;
     }
     boolean valtheraInterrupted(UUID mob) { return immobilized(mob); }
+
+    void idleHost(Mob mob,int cadence){
+        if(valthera==null || !mob.isValid() || mob.isDead() || !valthera.tracked(mob))return;
+        var id=mob.getUniqueId();
+        var target=scene.trackedMob(id);
+        if(target==null || publishingMob.contains(id) || !target.worldId().equals(mob.getWorld().getUID().toString()))return;
+        if(!MobEntityHealth.idle(scene.registry,target,Bukkit.getCurrentTick(),cadence))return;
+        publishHealth(mob,id,scene.hostDisplay(target),publishingMob,scene::publishing);
+        var hp=scene.registry.snapshot(target).orElseThrow();
+        if(hp.hp()==hp.maxHp())valthera.fullyRecovered(mob);
+    }
     com.ashenrealms.rpg.world.valthera.Warbear bindWarbear(UUID id) {
         return scene.registry.bindWarbear(scene.trackedMob(id));
     }

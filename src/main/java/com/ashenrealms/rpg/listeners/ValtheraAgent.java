@@ -152,14 +152,20 @@ final class ValtheraAgent {
         if (world.resetAggro(body,at) || outsideHomeArea(at)) {
             if(!returning || target!=null)cancel();
             returning=true;
-            if(scan)body.getPathfinder().moveTo(home,1);
+            if(scan){
+                body.getPathfinder().moveTo(home,1);
+                if(shots.isEmpty())skills.idleHost(body,5);
+            }
             return;
         }
         if (fromHome>style.leash()*style.leash()) returning=true;
         if (returning) {
             if (target!=null) cancel();
             if (fromHome<4) returning=false;
-            else if (scan) body.getPathfinder().moveTo(home,1);
+            else if (scan) {
+                body.getPathfinder().moveTo(home,1);
+                if(shots.isEmpty())skills.idleHost(body,5);
+            }
             return;
         }
         if (!scan && brain.current()==null && rush==null && dash==null) return;
@@ -186,6 +192,7 @@ final class ValtheraAgent {
             }
             if (player==null) {
                 if (fromHome>9) body.getPathfinder().moveTo(home,1);
+                if(scan && shots.isEmpty())skills.idleHost(body,5);
                 return;
             }
             target=valid(player);

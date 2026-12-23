@@ -111,7 +111,11 @@ final class WardenFight implements GuardianArena.Fight {
         var origin=host.getLocation();
         var players=members.stream().map(this::target).filter(Objects::nonNull)
             .sorted(Comparator.comparingDouble(p->origin.distanceSquared(p.getLocation()))).toList();
-        if(players.isEmpty()){host.getPathfinder().stopPathfinding();return;}
+        if(players.isEmpty()){
+            host.getPathfinder().stopPathfinding();
+            skills.idleHost(host,1);
+            return;
+        }
         var p=players.getFirst();
         var to=p.getLocation();
         host.lookAt(p);

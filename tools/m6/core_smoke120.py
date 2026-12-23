@@ -13,22 +13,26 @@ cases={
     'training120': (119,'menu119',120,'Training120Probe','Training120 verified 20 bar states'),
     'hunt122': (120,'training120',122,'Hunt122Probe','Hunt122 verified personal and shared components'),
     'atlas124': (123,'atlas123',124,'Atlas124Probe','Atlas124 matched 46 links and 9 live rosters'),
+    'pursuit125': (124,'atlas124',125,'Pursuit125Probe','Pursuit125 matched Core and Paper HP for boar and warbear'),
 }
 check(len(sys.argv)==3 and sys.argv[1] in cases and sys.argv[2] in ('--run','--report-only'),'case')
 case=sys.argv[1]
 atlas=case=='atlas124'
-entries=761 if atlas else 756
+pursuit=case=='pursuit125'
+entries=761 if atlas or pursuit else 756
 if atlas:
     import atlas123
     review=s.ROOT/'review/m5'
+if pursuit:
+    smoke.SRC=s.QA/'m4_rest116/server'
 parent,parent_case,version,name,marker=cases[case]
 source=s.QA/f'Summit{parent}-private.zip'
-base=json.loads((review/f'{parent_case}-paper.json').read_bytes())
+base=json.loads(((s.ROOT/'review/m5' if pursuit else review)/f'{parent_case}-paper.json').read_bytes())
 offline=json.loads((review/f'{case}-offline.json').read_bytes())
 build='122b' if case=='hunt122' else str(version)
 jar=s.QA/f'm4_townwalk{build}/target/AshenRPG.jar'
-kit=s.QA/f'Summit{version}-private.zip'
-dest=s.QA/f'm4_{case}'
+kit=s.QA/f'Summit{version}{"b" if pursuit else ""}-private.zip'
+dest=s.QA/f'm4_{case}{"b" if pursuit else ""}'
 regalia=base['regalia']
 
 
@@ -38,13 +42,16 @@ def bundle(create):
         check(len(set(src.namelist()))==len(src.namelist())==entries and s.digest(src.read(s.JAR))==base['core'],'base')
         check(s.digest(src.read(s.PACK))==regalia,'regalia')
         changes={s.JAR:jar.read_bytes()}
+        skip=set()
+        check(skip<=set(src.namelist()),'quarantine')
         if create:
             with ZipFile(kit,'x') as out:
                 for item in src.infolist():
                     k=item.filename
+                    if k in skip:continue
                     out.writestr(copy(item),changes[k] if k in changes else src.read(k),compresslevel=6)
         with ZipFile(kit) as ready:
-            check(ready.namelist()==src.namelist(),'layout')
+            check(ready.namelist()==[k for k in src.namelist() if k not in skip],'layout')
             for k in ready.namelist():
                 check(ready.read(k)==(changes[k] if k in changes else src.read(k)),k)
             return (kit,s.digest(kit.read_bytes())),yaml.safe_load(src.read(s.MAP_CFG))['static-markers']
@@ -66,11 +73,11 @@ def instrument(server):
 
 def run(create):
     check(not create or not dest.exists(),'occupied')
-    data,points=bundle(create)
+    data,points=bundle(create and not (pursuit and kit.exists()))
     smoke.PROOF['pins'].update({smoke.TOWER:visuals['art']['tower'],s.a.REGALIA:regalia,'ValtheraVisuals.jar':visuals['bridge']})
     if create:
         snapshot=prev.directory.preflight()
-        server=smoke.prepare(dest,archives=[data],port=port)
+        server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit)
         (dest/'preflight.json').write_text(json.dumps(snapshot))
         probe=instrument(server)
         try:
@@ -80,14 +87,15 @@ def run(create):
         smoke.run(server,'restart',port=port,core_hash=offline['jar'],papi_checks=True,expected_models=162)
     report=smoke.report(dest,core_hash=offline['jar'],bundle=data,port=port)
     for phase in ('fresh','restart'):
-        if atlas:
+        if atlas or pursuit:
+            import atlas123
             atlas123.verify(dest,phase,points)
             check(atlas123.glyphs(dest/'server/plugins/NMinimap/built-pack.zip')==atlas123.glyphs(dest/'server'/s.PACK),'map font')
         else:
             verify_late(dest,phase,points)
         log=(dest/(phase+'.log')).read_text(errors='replace')
         check(log.count(marker)==int(phase=='fresh') and 'AuthMe admission active:' in log,phase)
-        check('Initialized '+('11' if phase=='fresh' else '10')+' plugins' in log,'plugin count')
+        check('Initialized '+str(10+int(phase=='fresh'))+' plugins' in log,'plugin count')
     with ZipFile(kit) as src:
         server=dest/'server'
         plugins=list((server/'plugins').glob('*.jar'))
@@ -96,7 +104,10 @@ def run(create):
             check(src.read(path.relative_to(server).as_posix())==path.read_bytes(),path.name)
     report.update(kit=data[1],base=base['kit'],unchanged=entries-1,regalia=regalia,release='HOLD',
                   probe=s.digest((dest/f'check/{name}.jar').read_bytes()),observed=marker,
-                  client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=31 if atlas else 15)
+                  client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=31 if atlas or pursuit else 15)
+    if pursuit:
+        row,=[line.split('Pursuit125 pulses ')[1] for line in (dest/'fresh.log').read_text(errors='replace').splitlines() if 'Pursuit125 pulses ' in line]
+        report.update(pulses=json.loads(row),minimap='loaded, F1-02 unresolved',player_escape='NOT_RUN')
     with (review/f'{case}-paper.json').open('x') as f:json.dump(report,f,indent=2)
     print(report['kit'])
 
