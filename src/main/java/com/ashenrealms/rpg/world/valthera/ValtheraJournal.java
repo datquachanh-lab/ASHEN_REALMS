@@ -432,6 +432,15 @@ public final class ValtheraJournal {
             return EndlessTower.next(c,id,gen,route,season);
         },v->{});
     }
+    <T> CompletableFuture<T> raidTransaction(Map<UUID,Long> roster,DatabaseManager.SqlFunction<Connection,T> work){
+        return ValtheraLoot.atomicRaid(db,roster,work);
+    }
+    boolean raidEligible(Connection c,UUID id,long gen,FrontierRoute route)throws SQLException{
+        return route!=null && route.floors().size()==4
+                && new CharacterRepository().findByUuid(c,id).orElseThrow().getLevel()>=50
+                && admitted(c,id,gen,route,7) && passage(c,id,gen,route.floor(7).quests());
+    }
+
     public CompletableFuture<Boolean> finale(UUID id,long gen,FrontierRoute route){
         if(route==null || route.floors().size()!=4)return CompletableFuture.completedFuture(false);
         return ValtheraLoot.atomic(db,id,gen,c->admitted(c,id,gen,route,7)

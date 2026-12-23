@@ -272,6 +272,14 @@ public final class ValtheraLoot {
         return db.forOwners(Map.of(primary,generation,peer,peerGeneration),
                 c->transaction(db,primary,generation,c,work,publish));
     }
+    static <T> CompletableFuture<T> atomicRaid(DatabaseManager db,Map<UUID,Long> roster,
+            DatabaseManager.SqlFunction<Connection,T> work){
+        var team=Map.copyOf(roster);
+        var first=team.entrySet().iterator().next();
+        if(team.size()==1)return atomic(db,first.getKey(),first.getValue(),work,v->{});
+        return db.forOwners(team,c->transaction(db,first.getKey(),first.getValue(),c,work,v->{}));
+    }
+
     private static <T> T transaction(DatabaseManager db,UUID owner,long generation,Connection c,
             DatabaseManager.SqlFunction<Connection,T> work,java.util.function.Consumer<T> afterCommit) throws SQLException {
             if (!GenerationFence.enabled(c) || db.requiresReconciliation() || !c.getAutoCommit()
