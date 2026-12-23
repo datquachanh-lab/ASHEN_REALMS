@@ -1,7 +1,6 @@
 package com.ashenrealms.rpg.appearance;
 
 import com.ashenrealms.rpg.AshenRPG;
-import com.ashenrealms.rpg.appearance.R4Roster.Gender;
 import com.ashenrealms.rpg.appearance.R4Roster.Look;
 import com.ashenrealms.rpg.character.AppearanceSink;
 import com.ashenrealms.rpg.utils.MessageUtils;
@@ -16,10 +15,7 @@ import java.util.logging.Level;
 public final class R4Appearance implements Listener, AutoCloseable, AppearanceSink {
     private final AshenRPG plugin;
     private final R4Pack pack;
-    private final Map<UUID, Optional<Look>> online = new HashMap<>();
-    private final Map<UUID, UUID> sent = new HashMap<>();
-    private final Set<UUID> declined = new HashSet<>();
-    private final Set<UUID> warned = new HashSet<>();
+    private final R4Visits<Player> visits = new R4Visits<>();
     private Map<Integer,Look> published = Map.of();
     private R4Pack.Revision active;
     private boolean scheduled;
@@ -117,43 +113,31 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void join(PlayerJoinEvent e) {
-        if(!plugin.guardedLogin())admit(e.getPlayer());
+        Player player=e.getPlayer();
+        visits.join(player.getUniqueId(),player);
+        if(!plugin.guardedLogin())admit(player);
+        refresh();
     }
     public void admit(Player player) {
-        if(!plugin.authenticated(player))return;
-        online.put(player.getUniqueId(), Optional.empty());
-        refresh();
+        if(plugin.authenticated(player) && visits.admit(player.getUniqueId(),player))refresh();
     }
 
     @EventHandler
     public void quit(PlayerQuitEvent e) {
-        UUID id = e.getPlayer().getUniqueId();
-        online.remove(id);
-        snapshots.remove(id);
-        sent.remove(id);
-        declined.remove(id);
-        warned.remove(id);
-        refresh();
+        if(visits.quit(e.getPlayer().getUniqueId(),e.getPlayer()))refresh();
     }
 
-    private final Map<UUID, View> snapshots = new HashMap<>();
-
     @Override public void accept(View view) {
-        if (!online.containsKey(view.id())) return;
-        View old = snapshots.get(view.id());
-        if (old!=null && old.revision()>=view.revision()) return;
-        snapshots.put(view.id(),view);
         Player player=plugin.getServer().getPlayer(view.id());
-        if (player!=null && plugin.getWeapons()!=null) plugin.getWeapons().identityChanged(player);
-        online.put(view.id(),Optional.ofNullable(view.gender()).map(g -> new Look(view.race(),Gender.valueOf(g.name()),view.role())));
+        if(player==null || !plugin.authenticated(player))return;
+        var current=plugin.getIdentity().current(player);
+        if(current==null || !visits.accept(player,view,current.appearance()))return;
         refresh();
+        if(plugin.getWeapons()!=null)plugin.getWeapons().identityChanged(player);
     }
 
     @Override public void withdraw(View view) {
-        if (snapshots.remove(view.id(),view) && online.containsKey(view.id())) {
-            online.put(view.id(),Optional.empty());
-            refresh();
-        }
+        if(visits.withdraw(view))refresh();
     }
 
     private void refresh() {
@@ -161,6 +145,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
         scheduled = true;
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
             scheduled = false;
+            var online=visits.roster(plugin::authenticated);
             R4Roster roster = R4Roster.resolve(online);
             if (!roster.canReuse(published,online.keySet())) {
                 try {
@@ -173,27 +158,30 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
                 }
             }
             for (Player player : plugin.getServer().getOnlinePlayers()) {
-                if (online.containsKey(player.getUniqueId()) && plugin.authenticated(player)) sync(player, roster);
+                var visit=visits.viewer(player.getUniqueId(),player);
+                if (visit!=null && plugin.authenticated(player)) sync(player, roster,visit);
             }
         }, 3L);
     }
 
-    private void sync(Player p, R4Roster roster) {
+    private void sync(Player p, R4Roster roster, R4Visits.Visit<Player> visit) {
         UUID id = p.getUniqueId();
         int slot = R4Roster.slot(id);
         if (roster.conflicts().contains(slot)) {
-            if (warned.add(id)) p.sendMessage(MessageUtils.warn("Trùng ô skin R4 #" + slot
+            if (!visit.warned) p.sendMessage(MessageUtils.warn("Trùng ô skin R4 #" + slot
                     + ". Tạm dùng skin mặc định cho ô này. Lựa chọn của bạn vẫn được lưu."));
-        } else if (warned.remove(id)) {
+            visit.warned=true;
+        } else if (visit.warned) {
+            visit.warned=false;
             p.sendMessage(MessageUtils.info("Ô skin R4 đã hết xung đột."));
         }
-        UUID previous = sent.get(id);
+        UUID previous = visit.sent;
         if (previous != null && (active == null || !previous.equals(active.id()))) {
-            sent.remove(id);
+            visit.sent=null;
             p.removeResourcePack(previous);
         }
-        if (active == null || sent.containsKey(id) || declined.contains(id)) return;
-        sent.put(id, active.id());
+        if (active == null || visit.sent!=null || visit.declined) return;
+        visit.sent=active.id();
         p.addResourcePack(active.id(), active.url(), active.hash(), "ASHEN REALMS • Ngoại hình R4 HD", false);
     }
 
@@ -201,13 +189,15 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
     public void status(PlayerResourcePackStatusEvent e) {
         Player p = e.getPlayer();
         UUID id = p.getUniqueId();
-        if (plugin.getServer().getPlayer(id)!=p || !e.getID().equals(sent.get(id))) return;
+        var visit=visits.viewer(id,p);
+        if (visit==null || plugin.getServer().getPlayer(id)!=p || !e.getID().equals(visit.sent)
+                || !plugin.authenticated(p)) return;
         switch (e.getStatus()) {
             case ACCEPTED, DOWNLOADED -> { return; }
             case SUCCESSFULLY_LOADED -> p.sendMessage(MessageUtils.info("Đã nạp gói ngoại hình R4 HD."));
             default -> {
-                sent.remove(id);
-                declined.add(id);
+                visit.sent=null;
+                visit.declined=true;
                 p.removeResourcePack(e.getID());
                 p.sendMessage(MessageUtils.warn("Chưa nạp gói R4. Bạn vẫn có thể chơi."));
             }
@@ -218,10 +208,10 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
     @Override
     public void close() {
         try {
-            sent.forEach((id, revision) -> {
-                Player p = plugin.getServer().getPlayer(id);
-                if (p != null) p.removeResourcePack(revision);
-            });
+            for(Player p:plugin.getServer().getOnlinePlayers()){
+                var visit=visits.viewer(p.getUniqueId(),p);
+                if(visit!=null && visit.sent!=null)p.removeResourcePack(visit.sent);
+            }
         } finally {
             pack.close();
         }
