@@ -27,7 +27,7 @@ final class ValtheraGivers implements Listener, AutoCloseable {
     private final Set<UUID> pending=new HashSet<>();
     private final Set<com.ashenrealms.rpg.character.GuildManager.Member> inquiries=new HashSet<>();
     private volatile boolean closed;
-    private final EternalCouncil.Cycle cycle;
+    final EternalCouncil.Cycle cycle;
     final boolean heritageEnabled;
     final FactionReputation reputation;
     final AshenSurge surge;

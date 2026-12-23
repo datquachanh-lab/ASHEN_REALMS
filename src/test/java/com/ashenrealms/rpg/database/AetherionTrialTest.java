@@ -5,6 +5,7 @@ import com.ashenrealms.rpg.world.valthera.AetherionTrial.Phase;
 import com.ashenrealms.rpg.world.valthera.EternalCouncil.Cycle;
 import com.ashenrealms.rpg.world.valthera.GuardianTrial.Member;
 import com.ashenrealms.rpg.combat.SessionKey;
+import com.ashenrealms.rpg.combat.*;
 import com.ashenrealms.rpg.skills.SkillPorts.Life;
 import java.nio.file.Path;
 import java.util.*;
@@ -34,6 +35,38 @@ class AetherionTrialTest {
                 season,"floor_07_aetherion",world,List.of(a),300));
         assertThrows(CompletionException.class,()->ready(null,a));
         assertThrows(CompletionException.class,()->ready(null,member(1,2,50)));
+    }
+    @Test void realCombatSinkOwnsPhaseCapsAndIgnoresForeignHealth()throws Exception{
+        var route=x.earnSeals();
+        var a=member(7,1,50);
+        var trial=ready(route,a);
+        trial.begin(boss,List.of(a));
+        var clock=new CombatClock(()->0L);
+        var registry=new NonPlayerCombatRegistry(clock);
+        var sink=new MobCombatSink(registry,clock);
+        var target=new CombatTarget.NonPlayerTarget(boss,world.toString(),1,TargetKind.BOSS);
+        registry.spawn(target,trial.hp(),780,74,67);
+        var tick=new java.util.concurrent.atomic.AtomicLong(4);
+        registry.bindAetherion(target,trial,()->List.of(a),tick::get);
+        assertThrows(IllegalStateException.class,()->registry.bindAetherion(target,trial,()->List.of(a),tick::get));
+        assertEquals(0,sink.apply(target,9999,25,false,true,false,false,UUID.randomUUID(),false,true,true).hp());
+        assertEquals(780,registry.snapshot(target).orElseThrow().poise());
+        assertEquals(0,sink.apply(target,9999,25,false).hp());
+        for(int i=2;i>=0;i--){
+            assertEquals(100,sink.apply(target,9999,4,false,true,false,false,x.actor,false,true,true).hp());
+            assertEquals(0,sink.apply(target,9999,4,false,true,false,false,x.actor,false,true,true).hp());
+            MobEntityHealth.observed(registry,target,299);
+            assertEquals(i*100,trial.hp());
+            assertEquals(trial.hp(),registry.snapshot(target).orElseThrow().hp());
+            tick.incrementAndGet();
+        }
+        assertFalse(registry.alive(target));
+        assertEquals(1,trial.record().join());
+        registry.despawn(target);
+        var replacement=new CombatTarget.NonPlayerTarget(boss,world.toString(),2,TargetKind.BOSS);
+        registry.spawn(replacement,300,780,74,67);
+        assertEquals(0,sink.apply(target,9999,4,false).hp());
+        assertEquals(300,sink.apply(replacement,9999,4,false).hp());
     }
     @Test void sealedRunHonorsPhasesAndRestartWithoutVoting()throws Exception{
         var route=x.earnSeals();

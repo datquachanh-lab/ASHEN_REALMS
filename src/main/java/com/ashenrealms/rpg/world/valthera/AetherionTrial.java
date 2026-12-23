@@ -19,7 +19,7 @@ public final class AetherionTrial {
     private final Cycle cycle;
     private final Map<UUID,Member> team;
     private final Map<UUID,Long> generations;
-    private final Set<UUID> contributors=new HashSet<>();
+    private final Set<UUID> contributors=new HashSet<>(),attackers=new HashSet<>();
     private final Valthera.Guardian scale;
     private final double phaseHp;
     private double remaining;
@@ -56,7 +56,7 @@ public final class AetherionTrial {
         team=Map.copyOf(members);
         generations=Map.copyOf(owners);
         scale=rules.partyScale(team.size(),true).orElseThrow(IllegalArgumentException::new);
-        phaseHp=baseHp*scale.hpMultiplier()/3;
+        phaseHp=Math.rint(baseHp*scale.hpMultiplier()/3);
         if(!Double.isFinite(phaseHp*3) || phaseHp<1)throw new IllegalArgumentException("Invalid raid HP");
         remaining=phaseHp;
     }
@@ -97,6 +97,7 @@ public final class AetherionTrial {
         double applied=Math.min(damage,remaining);
         if(remaining-applied==remaining)return 0;
         remaining-=applied;
+        attackers.add(actor.owner());
         contributors.add(actor.owner());
         if(remaining==0){
             transition=tick;
@@ -109,6 +110,13 @@ public final class AetherionTrial {
             if(phase!=Phase.DEFEATED)remaining=phaseHp;
         }
         return applied;
+    }
+
+    public void support(Member helper,Member ally,double actual){
+        if(entity==null || phase==Phase.DEFEATED || phase==Phase.ABORTED || helper==null || ally==null
+                || !Double.isFinite(actual) || actual<=0 || helper.owner().equals(ally.owner())
+                || !helper.equals(team.get(helper.owner())) || !ally.equals(team.get(ally.owner())))return;
+        if(attackers.contains(ally.owner()))contributors.add(helper.owner());
     }
 
     public record Clear(UUID encounter,UUID boss,UUID owner,long generation,String season){}

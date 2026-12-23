@@ -29,7 +29,15 @@ public final class MobCombatSink {
         if (damage>0 && p.guardian!=null) damage*=p.guardian.incoming(attacker,front,basic,direct);
         if (p.breaks.bossBreak && p.breaks.stagger!=null) damage*=p.guardian==null?1.15:1.5;
         double hp=Math.min(p.hp,p.colossus==null?damage:p.colossus.absorb(damage));
-        p.hp-=hp;
+        if(p.raid!=null){
+            var raid=p.raid;
+            var live=raid.live().get();
+            var actor=live.stream().filter(m->m.owner().equals(attacker)).findFirst().orElse(null);
+            if(actor==null || !raid.trial().roster().contains(actor))return new Loss(0,0,StaggerResult.NONE,false);
+            hp=raid.trial().strike(target.id(),actor,hp,raid.tick().getAsLong(),live);
+            if(hp<=0)return new Loss(0,0,StaggerResult.NONE,false);
+            p.hp=raid.trial().hp();
+        }else p.hp-=hp;
         var loss=poise(p,weak?poise*2:poise,weak);
         boolean interrupted=loss.interrupted || p.casting && (loss.stagger.castInterrupted() || (interrupt && target.kind()!=TargetKind.BOSS));
         if (interrupted || p.hp==0) p.casting=false;

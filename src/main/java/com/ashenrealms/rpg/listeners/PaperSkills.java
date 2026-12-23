@@ -107,7 +107,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 public boolean arena(Player p) { return false; }
                 public boolean safe(Player p) {
                     if(s.valthera==null)return false;
-                    return s.combat.dawnwatchEnabled()?s.valthera.sanctuary.protectedAt(p.getLocation(),false)
+                    return s.combat.dawnwatchEnabled()?!s.valthera.raid.insideTeam(p) && s.valthera.sanctuary.protectedAt(p.getLocation(),false)
                             :s.valthera.inCity(p);
                 }
                 public SessionKey bond(SessionKey key) {
@@ -234,7 +234,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 && !valthera.guardianArea(p) && !combat.extensions().arena(p);
     }
     void huntSupport(Cast cast,UUID target,double gain){
-        if(open && valthera!=null)valthera.assist(cast,target,gain);
+        if(open && valthera!=null){
+            valthera.raid.support(cast,target,gain);
+            valthera.assist(cast,target,gain);
+        }
     }
     GuardianArena guardianParty(Life life){
         return valthera==null || life==null?null:valthera.party(life);
@@ -247,6 +250,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
     UUID trailLink(Life caster,Life viewer) {
         if(!isAdmitted(caster) || !isAdmitted(viewer) || !resourcesReady(caster) || !resourcesReady(viewer))return null;
         return scene.encounter(caster,viewer.id());
+    }
+    void joinAetherion(Player player){
+        if(valthera!=null)valthera.raid.join(player);
     }
     boolean endlessActive(){
         var season=valthera==null?null:valthera.season();
@@ -277,6 +283,15 @@ public final class PaperSkills implements Listener,AutoCloseable {
         arena.checkKey(request.seat()).whenComplete((ok,error)->
                 sessions.post(combat.mailbox,request.life(),()->reply.accept(ok,error)));
     }
+    boolean raidDenied(Player p,Entity source){
+        return valthera!=null && valthera.raid.insideTeam(p) && !valthera.raid.owns(source);
+    }
+    void bindRaid(Mob boss,com.ashenrealms.rpg.world.valthera.AetherionTrial trial,AetherionFight fight,
+                  java.util.function.LongSupplier tick){
+        bindHost(boss,Math.toIntExact(Math.round(trial.hp())));
+        scene.registry.bindAetherion(scene.trackedMob(boss.getUniqueId()),trial,()->fight.positions().keySet(),tick);
+    }
+    void retireRaid(UUID id){scene.retireMob(id);}
     boolean arenaDenied(Player p,Entity entity){
         return valthera!=null && valthera.arenaDenied(p,entity);
     }
@@ -481,6 +496,14 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(r.targetKind()==TargetKind.PLAYER || !r.landed() || r.appliedHp()<=0)return;
         Entity e=PaperSkillScene.entity(r.targetId());
         if(e instanceof LivingEntity mob) {
+            if(valthera!=null && valthera.raid.owns(mob)){
+                var target=scene.trackedMob(r.targetId());
+                if(target!=null){
+                    double projected=scene.hostDisplay(target);
+                    if(projected>0)publishHealth(mob,r.targetId(),projected,publishingMob,scene::publishing);
+                }
+                return;
+            }
             if (valthera != null && valthera.tracked(mob)) {
                 var cast = bridge.publishingMobCast(r).orElse(null);
                 var target=scene.trackedMob(r.targetId());
@@ -837,6 +860,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                     return;
                 }
                 lines.forEach(line->p.sendMessage(line));
+                if(valthera.raid.enabled())p.sendMessage(AetherionRaid.GUIDE);
             }));
             return;
         }

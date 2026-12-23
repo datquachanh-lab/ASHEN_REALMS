@@ -54,7 +54,7 @@ final class AetherionFight implements AutoCloseable {
         return data!=null && data.hasPlayerClass() && data.generation()==m.characterGeneration()
                 && data.getLevel()==m.level()?p:null;
     }
-    private Map<Member,Point> positions(){
+    Map<Member,Point> positions(){
         var result=new HashMap<Member,Point>();
         for(var m:roster){
             var p=active(m);

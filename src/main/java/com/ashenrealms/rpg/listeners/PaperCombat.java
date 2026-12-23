@@ -362,7 +362,7 @@ public final class PaperCombat implements AutoCloseable {
     CombatHits.Policy policy(Player victim, Entity source) {
         Player attacker = source instanceof Player p ? p : null;
         CharacterData target = data(victim);
-        boolean rejected = safe(victim) || victim.isInvulnerable() || victim.hasMetadata("NPC")
+        boolean rejected = safe(victim) || skills!=null && skills.raidDenied(victim,source) || victim.isInvulnerable() || victim.hasMetadata("NPC")
                 || target == null || !target.hasRace() || (source != null && source.hasMetadata("NPC"));
         boolean exempt = safe(victim) || extensions.arena(victim);
         if (attacker != null) {

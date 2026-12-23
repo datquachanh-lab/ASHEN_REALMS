@@ -23,6 +23,7 @@ public final class NonPlayerCombatRegistry {
         Colossus colossus;
         Warhound hound;
         FallenGuardian guardian;
+        Raid raid;
         Pool(NonPlayerTarget target,double maxHp,double maxPoise,double armor,double resistance) {
             this.target=target; this.maxHp=hp=maxHp; this.maxPoise=poise=maxPoise;
             this.armor=armor; this.resistance=resistance;
@@ -73,9 +74,21 @@ public final class NonPlayerCombatRegistry {
     public boolean alive(NonPlayerTarget target) { Pool p=pool(target); return p!=null && p.hp>0; }
     private Pool unboundBoss(NonPlayerTarget target) {
         Pool p=pool(target);
-        if (p==null || p.hp<=0 || target.kind()!=TargetKind.BOSS || p.bear!=null || p.executioner!=null || p.colossus!=null || p.hound!=null || p.guardian!=null)
+        if (p==null || p.hp<=0 || target.kind()!=TargetKind.BOSS || p.bear!=null || p.executioner!=null || p.colossus!=null || p.hound!=null || p.guardian!=null || p.raid!=null)
             throw new IllegalStateException("Invalid boss binding");
         return p;
+    }
+    record Raid(com.ashenrealms.rpg.world.valthera.AetherionTrial trial,
+                java.util.function.Supplier<Collection<com.ashenrealms.rpg.world.valthera.GuardianTrial.Member>> live,
+                java.util.function.LongSupplier tick) {}
+    public void bindAetherion(NonPlayerTarget target,com.ashenrealms.rpg.world.valthera.AetherionTrial trial,
+            java.util.function.Supplier<Collection<com.ashenrealms.rpg.world.valthera.GuardianTrial.Member>> live,
+            java.util.function.LongSupplier tick){
+        var p=unboundBoss(target);
+        if(!trial.bound(target.id()) || p.hp!=p.maxHp || p.hp!=trial.hp()
+                || trial.roster().stream().anyMatch(m->!m.life().world().toString().equals(target.worldId())))
+            throw new IllegalArgumentException("Invalid raid binding");
+        p.raid=new Raid(trial,Objects.requireNonNull(live),Objects.requireNonNull(tick));
     }
     public FallenGuardian bindGuardian(NonPlayerTarget target,int size) {
         var p=unboundBoss(target);

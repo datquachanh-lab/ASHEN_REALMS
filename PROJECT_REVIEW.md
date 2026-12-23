@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk113 · Chiến đấu Aetherion](review/m4/AETHERION113.md)** · Tích hợp lệnh tham gia, sát thương ba pha và vòng đời trận. [2.135/2.135 hồi quy](review/m4/aetherion113-offline.json). [Paper](review/m4/aetherion113-paper.json) xác minh hai trình xử lý sự kiện, 709 cột và sân chờ. Cờ mặc định tắt. Chưa thử trận trên client.
+
 **[Townwalk112 · Sân đấu Aetherion](review/m4/AETHERION112.md)** · Bốn đòn có cảnh báo qua ba pha, xác minh [709 cột địa hình](review/m4/aetherion112-terrain.json) trên bản lưu Summit110b. [55/55 tập trung, 2.134/2.134 hồi quy](review/m4/aetherion112-offline.json). Chưa mở trận trên Paper.
 
 **[Townwalk111 · Aetherion](review/m4/AETHERION111.md)** · Điều kiện cấp 50 và bảy tầng, ba pha, ghi chiến thắng theo mùa trên SQLite V4. [101/101 tập trung, 2.130/2.130 hồi quy](review/m4/aetherion111-offline.json). Chưa mở trận trên Paper, chưa kiểm chiến thắng nhóm hoặc thay đổi quyền bỏ phiếu.

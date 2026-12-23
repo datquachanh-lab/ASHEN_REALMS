@@ -57,6 +57,7 @@ final class PaperValthera implements Listener, AutoCloseable {
                 com.ashenrealms.rpg.world.valthera.EternalCouncil.Ending.ETERNAL_SEAL);
     }
     final TowerSanctuary sanctuary;
+    final AetherionRaid raid;
     private final GuardianArena arena;
     private final GuardianArena grove,forge;
     private final Map<String,GuardianArena> frontierArenas=new LinkedHashMap<>();
@@ -202,6 +203,7 @@ final class PaperValthera implements Listener, AutoCloseable {
         frontiers.forEach(this::registerGuide);
         givers=new ValtheraGivers(combat,skills,rules,forest,mines,route);
         loot=new ValtheraLoot(combat.plugin.getDatabaseManager(),rules,combat.plugin.getCharacterManager(),forest,mines,route,givers.reputation,givers.surge);
+        raid=new AetherionRaid(combat,skills,rules,route,givers.cycle);
         arena=new GuardianArena(this,combat,skills,rules);
         forge=mines==null?null:new GuardianArena(this,combat,skills,rules,mines,forest);
         grove=forest==null?null:new GuardianArena(this,combat,skills,rules,forest);
@@ -215,6 +217,7 @@ final class PaperValthera implements Listener, AutoCloseable {
             try {
                 Bukkit.getPluginManager().registerEvents(adapter,combat.plugin);
                 adapter.sanctuary.start();
+                if(adapter.raid.enabled())Bukkit.getPluginManager().registerEvents(adapter.raid,combat.plugin);
                 Bukkit.getPluginManager().registerEvents(adapter.givers,combat.plugin);
                 if(adapter.givers.heritageEnabled)combat.plugin.getResourceManager().registerListener(adapter.hunt);
                 Bukkit.getPluginManager().registerEvents(adapter.arena,combat.plugin);
@@ -311,6 +314,7 @@ final class PaperValthera implements Listener, AutoCloseable {
         return arena.owns(entity)?!arena.inside(at):rules.protectedArea(point(at));
     }
     boolean arenaDenied(Player p,Entity entity){
+        if(raid.owns(entity) || raid.insideTeam(p))return !raid.owns(entity) || !raid.insideTeam(p);
         if(!tracked(entity))return false;
         if(p.getWorld()!=entity.getWorld())return true;
         if(arenaOf(entity).owns(entity))return !arenaOf(entity).member(p) || !arenaOf(entity).inside(entity.getLocation());
@@ -327,6 +331,7 @@ final class PaperValthera implements Listener, AutoCloseable {
                 || rules.resetAggro(point(p.getLocation())) || rules.resetAggro(point(entity.getLocation()));
     }
     private void think() {
+        raid.tick();
         for(var a:frontierArenas.values())try{a.tick();}
         catch(RuntimeException ex){
             combat.plugin.getLogger().log(Level.SEVERE,"Upper Guardian trial suspended",ex);
@@ -861,6 +866,7 @@ final class PaperValthera implements Listener, AutoCloseable {
     }
 
     @Override public void close() {
+        raid.close();
         sanctuary.close();
         if(givers.heritageEnabled)combat.plugin.getResourceManager().unregisterListener(hunt);
         rights.clear();

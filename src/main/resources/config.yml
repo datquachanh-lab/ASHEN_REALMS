@@ -15,6 +15,8 @@ tower-map-uuids: []
 eternal-nexus-uuid: ""
 eternal-council:
   enabled: false
+  # Optional encounter, independent of historical ballots.
+  aetherion-raid: false
   # Only for a verified Shattered Rebirth cycle. One extra stone chance on a miss.
   ashen-surge: false
   # Requires progression.passive-recovery and verified Eternal Seal votes.

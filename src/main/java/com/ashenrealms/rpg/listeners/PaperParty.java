@@ -171,6 +171,7 @@ final class PaperParty {
         }
         if(action.equals("rally") && args.length==2){share(p,actor,group,null);return;}
         if(action.equals("ready") && args.length==2){announceReady(p,actor,group);return;}
+        if(action.equals("aetherion") && args.length==2){skills.joinAetherion(p);return;}
         if(action.equals("endless") && args.length==2){announceStage(p,actor,group);return;}
         if(action.equals("list") && args.length<=2){
             if(group==null){
