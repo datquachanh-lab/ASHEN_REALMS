@@ -1,5 +1,25 @@
 # Townwalk103 · Đọc hướng đánh của Guardian tầng 2–7
 
+## Townwalk104 · Kiểm tọa độ trên Paper
+
+[Kết quả](warden104-paper.json) · [Thiết lập sân](../../tools/m6/Warden104Probe.java) · [Điểm đo](../../tools/m6/Warden104Watch.java) · [Đối chiếu](../../tools/m6/check_warden104.py)
+
+Core 103, Paper 1.21.4 build 232, bản sao cục bộ với công cụ QA. Mỗi tầng dùng Guardian của chính tầng đó, được tạo và thu hồi qua API của sân. Thành viên và trạng thái vận chiêu được đặt trước. Gọi trực tiếp hàm cảnh báo cho tám chiêu mỗi tầng, mỗi lần một tâm. Bộ quan sát JDI qua bộ nhớ chia sẻ ghi vị trí tại lệnh gọi World.spawnParticle và kiểm hàm warn trả về đủ 96 lần.
+
+| Sân | Ở giữa, hướng chéo | Sát mép, hướng ra ngoài | Điểm ngoài sân bị loại |
+|---|---:|---:|---:|
+| Sylvaris | 523 | 180 | 343 |
+| Khazrund | 581 | 256 | 325 |
+| Drak’Gor | 345 | 104 | 241 |
+| Noctharis | 402 | 133 | 269 |
+| Draconis | 369 | 129 | 240 |
+| Aetherion | 360 | 106 | 254 |
+| **Tổng** | **2.580** | **908** | **1.672** |
+
+Đã đối chiếu 3.488 tọa độ với hình học từng chiêu. Tại mép sân, xoay lại tập điểm giữa sân, dịch tâm tới cách biên 1,25 khối và loại điểm vượt bán kính. Tất cả điểm còn lại khớp theo thứ tự, sai số dưới 10⁻⁸ khối. Các chunk đang nạp. Không đo độ trễ dưới debugger, sát thương, nhiều cột cùng lúc, trận tự nhiên hay hình ảnh client.
+
+## Sơ đồ và kiểm thử offline
+
 ![So sánh số điểm và hình dạng của ba đòn](warden103.svg)
 
 Sơ đồ nhìn từ trên xuống. Mũi tên trắng là hướng ra đòn. Hàng trên mô phỏng cách lấy mẫu cũ, hàng dưới dùng trực tiếp [WardenWarning](../../src/main/java/com/ashenrealms/rpg/listeners/WardenWarning.java). Đây là vị trí phát hạt dự kiến, chưa phải ảnh client.

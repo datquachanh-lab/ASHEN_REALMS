@@ -1,0 +1,64 @@
+{
+  "paper_sha256": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+  "core": "7678e8bb117827237d880363c11a35b3843a87bc6a3471b3c9f7c03e4eaae77d",
+  "uid_files_matching": 9,
+  "migrations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "client": "NOT_RUN",
+  "gameplay": "NOT_RUN",
+  "online_auth": "NOT_RUN",
+  "fresh": {
+    "log_sha256": "56351bc7b9817218d2485d7b3384a000380bdad989f6a8f5c0b5bb1218d8c086",
+    "bytes_served": {
+      "AshenRPG/AshenRoyalRegalia.zip": 74892938,
+      "BetterModel/build.zip": 6794569
+    },
+    "exit": 0,
+    "players": 0,
+    "db_integrity": "ok",
+    "character_rows": 0,
+    "offline_key_failure": true,
+    "maps_ready_except_hub": 8,
+    "startup_seconds": 28.583,
+    "hostname_fallback_count": 2,
+    "early_marker_warnings": 15
+  },
+  "restart": {
+    "log_sha256": "09174098bdda78ffcc196617f77e3c40ecca809d49f5357b1cfafcab12836d97",
+    "bytes_served": {
+      "BetterModel/build.zip": 6794569,
+      "AshenRPG/AshenRoyalRegalia.zip": 74892938
+    },
+    "exit": 0,
+    "players": 0,
+    "db_integrity": "ok",
+    "character_rows": 0,
+    "offline_key_failure": true,
+    "maps_ready_except_hub": 8,
+    "startup_seconds": 18.38,
+    "hostname_fallback_count": 2,
+    "early_marker_warnings": 15
+  },
+  "kit": "6702129181c59a357c88e008e616347a898b95f42383ae7ea8979e3916cd917b",
+  "bytes": 273513810,
+  "base": "23f441d021bc2f2aa134d370f3a99a2b56d56a9a93116180a197d748c93a8555",
+  "unchanged_files": 740,
+  "jar_delta": [
+    "com/ashenrealms/rpg/listeners/EclipseWarning$Point.class",
+    "com/ashenrealms/rpg/listeners/EclipseWarning.class",
+    "com/ashenrealms/rpg/listeners/GuardianFight.class",
+    "com/ashenrealms/rpg/listeners/WardenFight.class",
+    "com/ashenrealms/rpg/listeners/WardenWarning$1.class",
+    "com/ashenrealms/rpg/listeners/WardenWarning.class"
+  ],
+  "remap_matches": {
+    "GuardianFight": "e9b0d8604bb466c4a3065e84baebe1b0e2556e9c8764982f0f1817cb1c15b5b6",
+    "WardenFight": "da23f1abf390fc522ef07dadf54b1300995f1b936442fb3ddc81096345e9a65c"
+  },
+  "auth_flow": "NOT_RUN",
+  "release": "HOLD"
+}
