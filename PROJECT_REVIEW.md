@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit105 · Thông báo tài khoản](review/m4/AUTH105.md)** · 23 câu tiếng Việt, [46/46 lượt tra cứu AuthMe](review/m4/auth105-paper.json) trên Paper với hai người nhận mô phỏng. Hai lần mở lại sạch khi gỡ công cụ đo. Chưa kiểm đăng nhập thật. AuthMe Legacy ngoài dải hỗ trợ.
+
 **[Summit104 · Tích hợp Guardian](review/m5/SUMMIT104.md)** · Core 103, [hai lượt Paper](review/m5/summit104-paper.json) giữ 9/9 ID thế giới. [Townwalk104](review/m4/WARDEN103.md) đo 3.488 điểm trong 96 lượt cảnh báo trên sân tầng 2–7. Chưa kiểm trận tự nhiên hay client.
 
 **[Townwalk103 · Guardian tầng 2–7](review/m4/WARDEN103.md)** · 48 chiêu có viền báo nguy xoay theo hướng đánh. [402/402 tập trung, 2.119/2.119 hồi quy](review/m4/warden103-offline.json). [Sơ đồ offline](review/m4/warden103.svg). Chưa kiểm Paper hoặc client trên Core 103.
