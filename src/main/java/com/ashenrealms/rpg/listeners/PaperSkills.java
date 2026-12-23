@@ -1102,6 +1102,15 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 || !CharacterManager.dawnwatchEligible(combat.data(p),walk.generation)
                 || !routeAvailable(walk.route) || !walk.advance(p,tick))nexusWalks.remove(life,walk);
     }
+    void localMap(Player p,String target){
+        if(valthera==null || admittedLife(p)==null){
+            p.sendMessage("§eChờ nhân vật sẵn sàng để tra bản đồ.");return;
+        }
+        var loc=p.getLocation();
+        var world=p.getWorld();
+        p.sendMessage(LocalAtlas.render(world.getName(),valthera.mapResidents(world),
+                loc.getX(),loc.getY(),loc.getZ(),loc.getYaw(),target));
+    }
     void towerDirectory(Player p,String destination){
         Life life=admittedLife(p);
         var row=combat.data(p);

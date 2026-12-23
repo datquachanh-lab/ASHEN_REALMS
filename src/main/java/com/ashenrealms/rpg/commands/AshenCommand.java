@@ -225,6 +225,14 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 else sender.sendMessage(MessageUtils.warn("/ashen hunt [mã nguyên liệu hoặc đá T1–T6] · party kiểm đội · history xem thưởng · wallet xem ví · endless tìm ô Vô Tận · join đăng ký tại sân."));
                 yield true;
             }
+            case "map" -> {
+                if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
+                        || plugin==null || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
+                    sender.sendMessage(MessageUtils.warn("Chưa mở bản đồ khu vực."));
+                else if(args.length<=2)plugin.getCombat().localMap(p,args.length==1?"":args[1].toLowerCase(Locale.ROOT));
+                else sender.sendMessage(MessageUtils.warn("Gõ /ashen map rồi chọn một mốc."));
+                yield true;
+            }
             case "tower" -> {
                 if(!(sender instanceof Player p) || !p.hasPermission(PERM_PROFILE)
                         || plugin==null || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
@@ -786,7 +794,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
             if (sender.hasPermission(PERM_PROFILE)) options.add("skills");
             if (sender.hasPermission(PERM_PROFILE) && plugin!=null && plugin.getCombat()!=null) options.add("effects");
             if (plugin != null && plugin.getCombat() != null && plugin.getCombat().dawnwatchEnabled()
-                    && sender.hasPermission(PERM_PROFILE)) options.addAll(List.of("dawnwatch","tower","hunt","quest","party","guild","reputation"));
+                    && sender.hasPermission(PERM_PROFILE)) options.addAll(List.of("dawnwatch","tower","map","hunt","quest","party","guild","reputation"));
             if (sender.hasPermission(PERM_RACE)) options.add("gender");
             if (sender.hasPermission(PERM_ADMIN)) {
                 options.add("admin");
@@ -975,7 +983,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
     private void sendUsage(CommandSender sender) {
         sender.sendMessage(MessageUtils.info("Lệnh AshenRPG: /ashen <profile [gui|gear]|skills|effects|race|class|blacksmith|equip|unequip weapon"
                 + (plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled()
-                    && sender.hasPermission(PERM_PROFILE) ? "|tower|hunt|quest|party|guild|reputation" : "")
+                    && sender.hasPermission(PERM_PROFILE) ? "|tower|map|hunt|quest|party|guild|reputation" : "")
                 + (sender.hasPermission(PERM_RACE) ? "|gender" : "")
                 + (sender.hasPermission(PERM_ADMIN) ? "|admin" : "") + ">"));
     }

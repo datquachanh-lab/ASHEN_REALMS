@@ -403,6 +403,11 @@ final class PaperValthera implements Listener, AutoCloseable {
     private UpperHunts upper(World w){
         return mineWorld(w)?mines:forestWorld(w)?forest:w==null || route==null?null:route.world(w.getName());
     }
+    List<Valthera.Giver> mapResidents(World w){
+        if(WORLD.equals(w.getName()))return rules.residents();
+        var roster=upper(w);
+        return roster==null?List.of():roster.givers();
+    }
     boolean upperWorld(World w){return upper(w)!=null;}
     private HuntingAtlas.Zone upperZone(World world,Point point){
         return upper(world).zone(point);

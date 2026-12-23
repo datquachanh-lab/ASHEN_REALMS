@@ -237,6 +237,9 @@ public final class PaperCombat implements AutoCloseable {
     public void pointTower(Player player,com.ashenrealms.rpg.gui.TowerDirectory.Gate gate){
         if(dawnwatchEnabled())skills.pointTower(player,gate);
     }
+    public void localMap(Player player,String target){
+        if(dawnwatchEnabled())skills.localMap(player,target);
+    }
     public void towerDirectory(Player player){
         towerDirectory(player,null);
     }

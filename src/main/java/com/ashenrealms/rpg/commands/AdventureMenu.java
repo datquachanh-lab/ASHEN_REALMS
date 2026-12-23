@@ -58,6 +58,7 @@ final class AdventureMenu {
             out = row(out, "Đồng hành", button("Tổ đội", "party list"), button("Bang", "guild list"), button("Danh vọng", "reputation"));
         }
         if (hasClass && access.smith()) out = row(out, "Lò rèn", button("Xem giá", "blacksmith cost"));
+        if (world) return row(out, "Tra cứu", button("Bản đồ", "map"), button("Danh sách lệnh", "help"));
         return row(out, "Tra cứu", button("Danh sách lệnh", "help"));
     }
 }

@@ -12,9 +12,15 @@ port=25757
 cases={
     'training120': (119,'menu119',120,'Training120Probe','Training120 verified 20 bar states'),
     'hunt122': (120,'training120',122,'Hunt122Probe','Hunt122 verified personal and shared components'),
+    'atlas124': (123,'atlas123',124,'Atlas124Probe','Atlas124 matched 46 links and 9 live rosters'),
 }
 check(len(sys.argv)==3 and sys.argv[1] in cases and sys.argv[2] in ('--run','--report-only'),'case')
 case=sys.argv[1]
+atlas=case=='atlas124'
+entries=761 if atlas else 756
+if atlas:
+    import atlas123
+    review=s.ROOT/'review/m5'
 parent,parent_case,version,name,marker=cases[case]
 source=s.QA/f'Summit{parent}-private.zip'
 base=json.loads((review/f'{parent_case}-paper.json').read_bytes())
@@ -29,7 +35,7 @@ regalia=base['regalia']
 def bundle(create):
     check(s.digest(jar.read_bytes())==offline['jar'] and s.digest(source.read_bytes())==base['kit'],'inputs')
     with ZipFile(source) as src:
-        check(len(set(src.namelist()))==len(src.namelist())==756 and s.digest(src.read(s.JAR))==base['core'],'base')
+        check(len(set(src.namelist()))==len(src.namelist())==entries and s.digest(src.read(s.JAR))==base['core'],'base')
         check(s.digest(src.read(s.PACK))==regalia,'regalia')
         changes={s.JAR:jar.read_bytes()}
         if create:
@@ -74,7 +80,11 @@ def run(create):
         smoke.run(server,'restart',port=port,core_hash=offline['jar'],papi_checks=True,expected_models=162)
     report=smoke.report(dest,core_hash=offline['jar'],bundle=data,port=port)
     for phase in ('fresh','restart'):
-        verify_late(dest,phase,points)
+        if atlas:
+            atlas123.verify(dest,phase,points)
+            check(atlas123.glyphs(dest/'server/plugins/NMinimap/built-pack.zip')==atlas123.glyphs(dest/'server'/s.PACK),'map font')
+        else:
+            verify_late(dest,phase,points)
         log=(dest/(phase+'.log')).read_text(errors='replace')
         check(log.count(marker)==int(phase=='fresh') and 'AuthMe admission active:' in log,phase)
         check('Initialized '+('11' if phase=='fresh' else '10')+' plugins' in log,'plugin count')
@@ -84,9 +94,9 @@ def run(create):
         check(len(plugins)==10,'probe removed')
         for path in plugins+[server/s.CONFIG,server/s.PACK]:
             check(src.read(path.relative_to(server).as_posix())==path.read_bytes(),path.name)
-    report.update(kit=data[1],base=base['kit'],unchanged=755,regalia=regalia,release='HOLD',
+    report.update(kit=data[1],base=base['kit'],unchanged=entries-1,regalia=regalia,release='HOLD',
                   probe=s.digest((dest/f'check/{name}.jar').read_bytes()),observed=marker,
-                  client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=15)
+                  client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=31 if atlas else 15)
     with (review/f'{case}-paper.json').open('x') as f:json.dump(report,f,indent=2)
     print(report['kit'])
 

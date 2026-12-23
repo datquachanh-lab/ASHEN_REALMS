@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit124 · Tra hướng không cần pack](review/m5/ATLAS124.md)** · `/ashen map` đo lại theo góc nhìn. [2.172/2.172 hồi quy](review/m5/atlas124-offline.json). [Paper](review/m5/atlas124-paper.json) đối chiếu 46 liên kết với 9 thế giới và khởi động lại. Chưa bấm bằng client.
+
 **[Summit123 · Minimap bảy tầng](review/m5/ATLAS123.md)** · [Xem trước Dawnwatch](review/m5/atlas123-preview.png). 46 mốc cố định, viền đồng vàng, không radar. [2.169/2.169 hồi quy](review/m5/atlas123-offline.json), [Paper và restart](review/m5/atlas123-paper.json) khớp gói. Client chưa chạy.
 
 **[Summit122 · Thông báo đi săn](review/m4/HUNT122.md)** · Gộp thưởng đã lưu trong 40 tick, tách XP chia đội. [84/84 tập trung và 2.168/2.168 hồi quy](review/m4/hunt122-offline.json). [Paper và restart](review/m4/hunt122-paper.json) chưa có client.

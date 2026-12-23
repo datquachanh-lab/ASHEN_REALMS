@@ -24,11 +24,11 @@ class AdventureMenuTest {
     @Test void entryStagesFollowActualEligibility() {
         assertEquals(List.of(),commands(AdventureMenu.render(ALL,CHARACTER_NOT_LOADED,true,true)));
         assertEquals(List.of("race"),commands(AdventureMenu.render(ALL,RACE_REQUIRED,true,true)));
-        assertEquals(List.of("gender","quest","profile gui","help"),
+        assertEquals(List.of("gender","quest","profile gui","map","help"),
                 commands(AdventureMenu.render(ALL,TUTORIAL_NOT_COMPLETED,true,true)));
-        assertEquals(List.of("class","profile gui","gender","help"),
+        assertEquals(List.of("class","profile gui","gender","map","help"),
                 commands(AdventureMenu.render(ALL,SUCCESS,false,false)));
-        assertEquals(List.of("profile gui","gender","help"),
+        assertEquals(List.of("profile gui","gender","map","help"),
                 commands(AdventureMenu.render(ALL,LEVEL_TOO_LOW,false,false)));
     }
 
@@ -36,7 +36,7 @@ class AdventureMenuTest {
         for (boolean hub : List.of(true,false))
             assertEquals(List.of(hub?"tower next":"quest guide","tower","quest relics","profile gui","gender",
                     "skills","profile gear","hunt","hunt wallet","hunt history","party list","guild list",
-                    "reputation","blacksmith cost","help"),commands(AdventureMenu.render(ALL,ALREADY_SELECTED,false,hub)));
+                    "reputation","blacksmith cost","map","help"),commands(AdventureMenu.render(ALL,ALREADY_SELECTED,false,hub)));
     }
 
     @Test void permissionAndFeatureGates() {
@@ -44,6 +44,7 @@ class AdventureMenuTest {
             var access=new AdventureMenu.Access((mask&1)!=0,(mask&2)!=0,(mask&4)!=0,(mask&8)!=0,(mask&16)!=0);
             var links=commands(AdventureMenu.render(access,ALREADY_SELECTED,false,true));
             assertEquals(access.profile() && access.tower(),links.contains("guild list"));
+            assertEquals(access.profile() && access.tower(),links.contains("map"));
             assertEquals(access.profile(),links.contains("profile gui"));
             assertEquals(access.identity(),links.contains("gender"));
             assertEquals(access.smith(),links.contains("blacksmith cost"));
