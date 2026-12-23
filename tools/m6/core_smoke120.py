@@ -10,6 +10,7 @@ port=25757
 
 # Only audited cases are allowed. New cases must explicitly pin their parent and probe.
 cases={
+    'hunt126': (125,'pursuit125',126,'Hunt126Probe','Hunt126 verified 14 boards and 756 slots'),
     'training120': (119,'menu119',120,'Training120Probe','Training120 verified 20 bar states'),
     'hunt122': (120,'training120',122,'Hunt122Probe','Hunt122 verified personal and shared components'),
     'atlas124': (123,'atlas123',124,'Atlas124Probe','Atlas124 matched 46 links and 9 live rosters'),
@@ -17,41 +18,42 @@ cases={
 }
 check(len(sys.argv)==3 and sys.argv[1] in cases and sys.argv[2] in ('--run','--report-only'),'case')
 case=sys.argv[1]
+hunt=case=='hunt126'
 atlas=case=='atlas124'
 pursuit=case=='pursuit125'
-entries=761 if atlas or pursuit else 756
+entries=761 if atlas or pursuit or hunt else 756
 if atlas:
     import atlas123
     review=s.ROOT/'review/m5'
-if pursuit:
+if pursuit or hunt:
     smoke.SRC=s.QA/'m4_rest116/server'
 parent,parent_case,version,name,marker=cases[case]
-source=s.QA/f'Summit{parent}-private.zip'
+source=s.QA/f'Summit{parent}{"b" if hunt else ""}-private.zip'
 base=json.loads(((s.ROOT/'review/m5' if pursuit else review)/f'{parent_case}-paper.json').read_bytes())
 offline=json.loads((review/f'{case}-offline.json').read_bytes())
 build='122b' if case=='hunt122' else str(version)
 jar=s.QA/f'm4_townwalk{build}/target/AshenRPG.jar'
 kit=s.QA/f'Summit{version}{"b" if pursuit else ""}-private.zip'
 dest=s.QA/f'm4_{case}{"b" if pursuit else ""}'
-regalia=base['regalia']
+regalia='17ebd541986714aedd9e1277e2e513af5362b57a86a6f0a849f607768fa6a158' if hunt else base['regalia']
 
 
 def bundle(create):
     check(s.digest(jar.read_bytes())==offline['jar'] and s.digest(source.read_bytes())==base['kit'],'inputs')
     with ZipFile(source) as src:
         check(len(set(src.namelist()))==len(src.namelist())==entries and s.digest(src.read(s.JAR))==base['core'],'base')
-        check(s.digest(src.read(s.PACK))==regalia,'regalia')
+        check(s.digest(src.read(s.PACK))==base['regalia'],'regalia')
         changes={s.JAR:jar.read_bytes()}
-        skip=set()
-        check(skip<=set(src.namelist()),'quarantine')
+        if hunt:
+            changes[s.PACK]=(s.QA/'Regalia126.zip').read_bytes()
+            check(s.digest(changes[s.PACK])==regalia,'Hunt pack')
         if create:
             with ZipFile(kit,'x') as out:
                 for item in src.infolist():
                     k=item.filename
-                    if k in skip:continue
                     out.writestr(copy(item),changes[k] if k in changes else src.read(k),compresslevel=6)
         with ZipFile(kit) as ready:
-            check(ready.namelist()==[k for k in src.namelist() if k not in skip],'layout')
+            check(ready.namelist()==src.namelist(),'layout')
             for k in ready.namelist():
                 check(ready.read(k)==(changes[k] if k in changes else src.read(k)),k)
             return (kit,s.digest(kit.read_bytes())),yaml.safe_load(src.read(s.MAP_CFG))['static-markers']
@@ -77,7 +79,7 @@ def run(create):
     smoke.PROOF['pins'].update({smoke.TOWER:visuals['art']['tower'],s.a.REGALIA:regalia,'ValtheraVisuals.jar':visuals['bridge']})
     if create:
         snapshot=prev.directory.preflight()
-        server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit)
+        server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit or hunt)
         (dest/'preflight.json').write_text(json.dumps(snapshot))
         probe=instrument(server)
         try:
@@ -87,7 +89,7 @@ def run(create):
         smoke.run(server,'restart',port=port,core_hash=offline['jar'],papi_checks=True,expected_models=162)
     report=smoke.report(dest,core_hash=offline['jar'],bundle=data,port=port)
     for phase in ('fresh','restart'):
-        if atlas or pursuit:
+        if atlas or pursuit or hunt:
             import atlas123
             atlas123.verify(dest,phase,points)
             check(atlas123.glyphs(dest/'server/plugins/NMinimap/built-pack.zip')==atlas123.glyphs(dest/'server'/s.PACK),'map font')
@@ -102,9 +104,9 @@ def run(create):
         check(len(plugins)==10,'probe removed')
         for path in plugins+[server/s.CONFIG,server/s.PACK]:
             check(src.read(path.relative_to(server).as_posix())==path.read_bytes(),path.name)
-    report.update(kit=data[1],base=base['kit'],unchanged=entries-1,regalia=regalia,release='HOLD',
+    report.update(kit=data[1],base=base['kit'],unchanged=entries-1-int(hunt),regalia=regalia,release='HOLD',
                   probe=s.digest((dest/f'check/{name}.jar').read_bytes()),observed=marker,
-                  client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=31 if atlas or pursuit else 15)
+                  client_clicks='NOT_RUN',login='NOT_RUN',early_marker_warnings_per_start=31 if atlas or pursuit or hunt else 15)
     if pursuit:
         row,=[line.split('Pursuit125 pulses ')[1] for line in (dest/'fresh.log').read_text(errors='replace').splitlines() if 'Pursuit125 pulses ' in line]
         report.update(pulses=json.loads(row),minimap='loaded, F1-02 unresolved',player_escape='NOT_RUN')

@@ -190,7 +190,8 @@ public final class GuiManager {
 
     public void pointHunt(Player p,AshenGuiHolder holder,int slot){
         var guide=holder.hunt();
-        if(guide==null || !guide.pointsTo(slot))return;
+        var action=HuntPanel.at(slot,holder.styled());
+        if(guide==null || action==null && !guide.pointsTo(slot))return;
         plugin.getServer().getScheduler().runTask(plugin,()->{
             if(!p.isOnline() || p.getOpenInventory().getTopInventory().getHolder(false)!=holder)return;
             p.closeInventory();

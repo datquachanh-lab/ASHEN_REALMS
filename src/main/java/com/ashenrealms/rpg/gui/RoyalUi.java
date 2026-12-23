@@ -159,8 +159,15 @@ public final class RoyalUi implements Listener {
     }
     static final String ORIGINS_SHA1="4bb094fabb1a6aa7afb32ea6b4dac512ae1bd9ca";
     public static final String ATLAS_SHA1="3a98e09ffe8b7eb052800e260e0447436bcf641e";
+    public static final String HUNT_SHA1="e7acda1ef82547102e058be63aef85f4004243ee";
+    static Component hunt(int floor){
+        if(floor<1 || floor>7)throw new IllegalArgumentException("Hunt floor");
+        var title=new RoyalUi();
+        for(int i=0;i<12;i++)title.put(i%4*56,0xee00+(floor-1)*12+i,56);
+        return title.title();
+    }
     static boolean supportsSteps(String hash) {
-        return STEPS_SHA1.equals(hash) || ATLAS_SHA1.equals(hash);
+        return STEPS_SHA1.equals(hash) || ATLAS_SHA1.equals(hash) || HUNT_SHA1.equals(hash);
     }
     static final String STEPS_SHA1="b5579a527d03028dbd76ea433d2737432947e5d3";
     static Component step(int page){

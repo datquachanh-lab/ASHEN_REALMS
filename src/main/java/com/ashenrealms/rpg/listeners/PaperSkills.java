@@ -1062,6 +1062,16 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(p.getOpenInventory().getType()!=org.bukkit.event.inventory.InventoryType.CRAFTING)return;
         if(expected!=null){
             if(expected!=guide)return;
+            if(slot>=45){
+                var action=com.ashenrealms.rpg.gui.HuntPanel.at(slot,true);
+                if(action!=null)switch(action){
+                    case PARTY -> huntParty(p);
+                    case WALLET -> huntWallet(p);
+                    case HISTORY -> huntHistory(p);
+                    case MAP -> localMap(p,"");
+                }
+                return;
+            }
             var previous=trails.remove(life);
             var at=p.getLocation();
             var camps=valthera.camps(p.getWorld());
@@ -1086,7 +1096,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
         directoryRequests.put(life,now);
         var pos=p.getLocation();
         p.openInventory(guide.create(pos.getX(),pos.getZ(),combat.plugin.getItemRegistry(),row.getLevel(),row.getXp(),
-                valthera.camps(p.getWorld()),valthera.guardianNotice(p),valthera.activity(p)));
+                valthera.camps(p.getWorld()),valthera.guardianNotice(p),valthera.activity(p),
+                combat.plugin.getAppearance()!=null && com.ashenrealms.rpg.gui.RoyalUi.regalia(p)
+                        && com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1.equals(combat.plugin.getAppearance().regaliaSha1())));
     }
     private final Map<Life,NexusWalk> nexusWalks=new HashMap<>();
     void pointTower(Player p,TowerDirectory.Gate gate){

@@ -513,9 +513,16 @@ public final class HuntDirectory {
                         :"Đã chạm giới hạn quái gần bạn hoặc trong tầng");
     }
     public Inventory create(double x,double z,ItemRegistry items,int level,long xp,Map<String,Camp> camps,List<String> guardianNotice,Activity activity){
-        var holder=new AshenGuiHolder(AshenGuiHolder.GuiType.HUNT);
+        return create(x,z,items,level,xp,camps,guardianNotice,activity,false);
+    }
+    public Inventory create(double x,double z,ItemRegistry items,int level,long xp,Map<String,Camp> camps,List<String> guardianNotice,Activity activity,boolean pack){
+        var stone=sources==null?null:sources.upgradeStone(level,x,z);
+        boolean styled=pack && atlas.terrainV4() && stone!=null && pointsTo(40)
+                && services.keySet().equals(floor==1?Set.of(38,39,41,42,43):Set.of(38,39,41));
+        var empty=styled?OriginSteps.EMPTY:null;
+        var holder=new AshenGuiHolder(AshenGuiHolder.GuiType.HUNT,styled);
         holder.hunt(this);
-        var inv=Bukkit.createInventory(holder,45,Component.text("Bãi săn · "+ForgeSources.location(floor),DARK_RED));
+        var inv=Bukkit.createInventory(holder,54,styled?RoyalUi.hunt(floor):Component.text("Bãi săn · "+ForgeSources.location(floor),DARK_RED));
         holder.setInventory(inv);
         List<Component> key=new ArrayList<>();
         var tip=tip(x,z,level);
@@ -527,23 +534,22 @@ public final class HuntDirectory {
             if(level>atlas.maxLevel())key.add(Component.text("Đã vượt cấp bãi · Kiểm tra cổng ở Nexus",YELLOW));
             key.add(Component.text("Bãi "+(start+1)+" hoặc "+(start+2)+" · Chọn một trong hai",GREEN));
             key.add(Component.text("Nhấp la bàn · "+tip.label(),GOLD));
-            if(!farmRoads.isEmpty())key.add(Component.text("Trên đường V4 · Nhấp để theo ánh sáng",AQUA));
+            if(!farmRoads.isEmpty())key.add(Component.text("Nhấp để đi theo ánh sáng",AQUA));
             key.add(Component.text(bearing(tip.site(),x,z),WHITE));
             key.add(Component.text(start<4?"Cấp "+atlas.low(start+2)+" → bãi "+(start+3)+" và "+(start+4)
                     :"Kiểm tra nhiệm vụ và điều kiện Guardian",GRAY));
         }
         key.add(Component.text("Bản đồ · Quái thường và tinh anh",AQUA));
-        key.add(Component.text("Rìu · Mini boss    Sao · Guardian",GOLD));
+        key.add(Component.text(styled?"Đầu lâu · Mini boss    Sao · Guardian":"Rìu · Mini boss    Sao · Guardian",GOLD));
         if(hasQuestHints){
             key.add(Component.text("[NV2] Hạ quái và nộp nhiệm vụ trước khi rèn",AQUA));
             key.add(Component.text("[NV4] Chỉ tính sau khi trả nhiệm vụ rèn",GOLD));
             if(floor==6)key.add(Component.text("Tầng 7 vẫn rơi đá T6 để nâng giáp",GREEN));
         }
         key.add(Component.text("Chọn để xem hướng theo X/Z.",YELLOW));
-        key.add(Component.text(camps!=null && atlas.terrainV4()?"Rìu · Kiểm lại sân khi nhấp.":"Địa bàn, không báo quái đang sống.",GRAY));
+        key.add(Component.text(camps!=null && atlas.terrainV4()?"Mini boss · Kiểm lại sân khi nhấp.":"Địa bàn, không báo quái đang sống.",GRAY));
         for(String item:ForgeSources.supplies(items,floor))key.add(Component.text("• "+item,WHITE));
-        inv.setItem(22,ItemBuilder.of(Material.COMPASS).name(Component.text("Chỉ dẫn và vật liệu",GOLD)).lore(key).build());
-        var stone=sources==null?null:sources.upgradeStone(level,x,z);
+        inv.setItem(22,ItemBuilder.of(Material.COMPASS).icon(empty).name(Component.text("Chỉ dẫn và vật liệu",GOLD)).lore(key).build());
         if(stone!=null){
             int i=stone.source().index();
             var info=new ArrayList<Component>();
@@ -554,18 +560,18 @@ public final class HuntDirectory {
             info.add(Component.text(stoneEstimate(percent),WHITE));
             info.add(Component.text("Ước tính solo theo tỉ lệ sinh, chưa tính sự kiện",GRAY));
             if(camps!=null && atlas.territories().stream().anyMatch(area->!miniStoneHint(area.mob(),level).isEmpty()))
-                info.add(Component.text("Xem rìu vàng để so tỉ lệ đá từ mini boss.",AQUA));
+                info.add(Component.text("Rê vào mini boss để so tỉ lệ rơi đá.",AQUA));
             if(level<stone.source().low())info.add(Component.text("Cẩn thận · Quái từ cấp "+stone.source().low(),RED));
             info.add(Component.text("Nhấp để tìm đường tới bãi.",YELLOW));
-            inv.setItem(23,ItemBuilder.of(Material.AMETHYST_SHARD).name(Component.text(
+            inv.setItem(23,ItemBuilder.of(Material.AMETHYST_SHARD).icon(empty).name(Component.text(
                     "Tìm đá nâng cấp "+ForgeSources.dropTier(floor),GOLD)).lore(info).hideFlags().build());
         }
-        services.forEach((slot,s)->inv.setItem(slot,ItemBuilder.of(s.desk.icon)
+        services.forEach((slot,s)->inv.setItem(slot,ItemBuilder.of(s.desk.icon).icon(empty)
                 .name(Component.text(s.desk.title+" · "+s.name,GOLD))
                 .lore(List.of(Component.text(bearing(s.end,x,z)+" · Y "+s.end.y(),AQUA),
                         Component.text(s.desk.hint,GREEN),
                         Component.text("Nhấp để bật hoặc tắt đường tới NPC.",YELLOW))).hideFlags().build()));
-        if(pointsTo(40))inv.setItem(40,ItemBuilder.of(Material.LANTERN).name(Component.text("Về thành",GOLD))
+        if(pointsTo(40))inv.setItem(40,ItemBuilder.of(Material.LANTERN).icon(empty).name(Component.text("Về thành",GOLD))
                 .lore(List.of(Component.text(bearing(atlas.city(),x,z),AQUA),
                         Component.text("Từ bãi săn, mini boss hoặc sân Guardian",YELLOW),
                         Component.text("Đi bộ theo ánh sáng, không dịch chuyển",GRAY))).build());
@@ -608,7 +614,7 @@ public final class HuntDirectory {
                 int lo=atlas.low(i),hi=atlas.high(i);
                 label=(i+1)+". "+label+" · Cấp "+lo+(hi==lo?"":"–"+hi);
                 suggested=level>=lo && level<=hi;
-                if(!farmRoads.isEmpty())lines.add(Component.text("Trên đường V4 · Nhấp để dẫn tới lối vào",AQUA));
+                if(!farmRoads.isEmpty())lines.add(Component.text("Nhấp để dẫn tới lối vào",AQUA));
                 var estimate=forecast==null?null:forecast.at(i,level);
                 if(estimate!=null){
                     int min=estimate.minPercent(),max=estimate.maxPercent();
@@ -622,8 +628,9 @@ public final class HuntDirectory {
                 var activityText=activityLines(activity,i,x,z);
                 for(String text:activityText.reversed())lines.addFirst(Component.text(text,AQUA));
             }
-            inv.setItem(entry.getKey(),ItemBuilder.of(t.icon()).name(Component.text(label,suggested?GREEN:AQUA)).lore(lines).build());
+            inv.setItem(entry.getKey(),ItemBuilder.of(t.icon()).icon(empty).name(Component.text(label,suggested?GREEN:AQUA)).lore(lines).build());
         }
+        HuntPanel.install(inv,styled);
         return inv;
     }
     public boolean hasGuardianRoad(){return guardianRoad!=null;}

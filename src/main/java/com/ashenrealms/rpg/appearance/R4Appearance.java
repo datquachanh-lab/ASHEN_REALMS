@@ -51,6 +51,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
         String hash = HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(data));
         if (!com.ashenrealms.rpg.gui.RoyalUi.REGALIA_SHA1.equals(hash)
                 && !com.ashenrealms.rpg.gui.RoyalUi.ATLAS_SHA1.equals(hash)
+                && !com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1.equals(hash)
                 && !"b5579a527d03028dbd76ea433d2737432947e5d3".equals(hash)
                 && !"4bb094fabb1a6aa7afb32ea6b4dac512ae1bd9ca".equals(hash)
                 && !"ea5afb2274fa8098632a7dd942c723b10ba6ddb8".equals(hash)
@@ -74,17 +75,18 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
     }
 
     // Size is a pre-allocation guard. Only an exact digest match admits a large archive.
-    private static final java.util.Map<Long,String> LARGE_REGALIA = java.util.Map.of(
-            76_289_396L, "1dc4d4dee9134965a0bc95f80224fddd9704fb025f65a92190e70a76648c7888", // Tower atlas
-            76_283_244L, "39041947bb4414e4c84236dc5d94ad998358f6c92cd98c4b800c7430afaa71d2", // Character steps
-            75_088_474L, "6fc47b47226823e856203473f5cdb9c3a049907be0e49f83fde678ef34146809", // Seven origins
-            74_903_057L, "c7d2fdd3cf108f05bfde49c49a07e89d19afdeae57e7df608ceae14da36adb29", // Nexus landmarks
-            74_892_938L, "f92a975c717d9a71cdcc3d20426ddf1aa5044e89b54efc8b30d812685b9555ed", // Grip09 + Compass88
-            74_844_835L, "598b2e50abaa7476aa8091b59c2ec575a25f590f15af1cfd69d73f9294bf8bdf", // Slate
-            74_853_264L, "c98a337853c6562fc835e523fc98496f32d1a27492af944df8bcf66e8cc103fa", // Grip06
-            74_865_783L, "eb305504a5d7abb46db28f24b3e0b12266b2fee7474236e69553b2962e02e1c7", // Grip07
-            74_865_777L, "66f696d994b573e5ce8966e2046a26aede5b58ba3f73cf59d487bdeaaa0a7a21", // Grip08
-            74_865_829L, "9bf1f28849485195ee3825d5d695aa92d8bdf8f8aeda2a100f85f93acfc58c10"  // Grip09
+    private static final java.util.Map<Long,String> LARGE_REGALIA = java.util.Map.ofEntries(
+            java.util.Map.entry(76_821_854L, "17ebd541986714aedd9e1277e2e513af5362b57a86a6f0a849f607768fa6a158"), // Hunt
+            java.util.Map.entry(76_289_396L, "1dc4d4dee9134965a0bc95f80224fddd9704fb025f65a92190e70a76648c7888"), // Tower atlas
+            java.util.Map.entry(76_283_244L, "39041947bb4414e4c84236dc5d94ad998358f6c92cd98c4b800c7430afaa71d2"), // Character steps
+            java.util.Map.entry(75_088_474L, "6fc47b47226823e856203473f5cdb9c3a049907be0e49f83fde678ef34146809"), // Seven origins
+            java.util.Map.entry(74_903_057L, "c7d2fdd3cf108f05bfde49c49a07e89d19afdeae57e7df608ceae14da36adb29"), // Nexus landmarks
+            java.util.Map.entry(74_892_938L, "f92a975c717d9a71cdcc3d20426ddf1aa5044e89b54efc8b30d812685b9555ed"), // Grip09 + Compass88
+            java.util.Map.entry(74_844_835L, "598b2e50abaa7476aa8091b59c2ec575a25f590f15af1cfd69d73f9294bf8bdf"), // Slate
+            java.util.Map.entry(74_853_264L, "c98a337853c6562fc835e523fc98496f32d1a27492af944df8bcf66e8cc103fa"), // Grip06
+            java.util.Map.entry(74_865_783L, "eb305504a5d7abb46db28f24b3e0b12266b2fee7474236e69553b2962e02e1c7"), // Grip07
+            java.util.Map.entry(74_865_777L, "66f696d994b573e5ce8966e2046a26aede5b58ba3f73cf59d487bdeaaa0a7a21"), // Grip08
+            java.util.Map.entry(74_865_829L, "9bf1f28849485195ee3825d5d695aa92d8bdf8f8aeda2a100f85f93acfc58c10")  // Grip09
     );
 
     record Archive(byte[] bytes, String sha1) {}

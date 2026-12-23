@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit126 · Bảng săn bảy tầng](review/m4/HUNT126.md)** · [Valthera](review/m4/hunt126.png). 2.180/2.180 hồi quy. Đã kiểm 756 ô trên Paper, chưa kiểm client.
+
 **[Summit125 · Hồi máu khi rời giao tranh](review/m4/PURSUIT125.md)** · 2.177/2.177 hồi quy, hai thực thể Paper hồi từ 50% lên đầy. Theo báo cáo playtest riêng, hai người đã mở tầng 2. F1-02 còn mở vì NMinimap từng gây lỗi metadata ItemFrame trên 1.21.4, chưa dùng bản thử này thay máy playtest.
 
 **[Summit124 · Tra hướng không cần pack](review/m5/ATLAS124.md)** · `/ashen map` đo lại theo góc nhìn. [2.172/2.172 hồi quy](review/m5/atlas124-offline.json). [Paper](review/m5/atlas124-paper.json) đối chiếu 46 liên kết với 9 thế giới và khởi động lại. Chưa bấm bằng client.
