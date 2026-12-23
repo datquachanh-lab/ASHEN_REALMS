@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit110b · Biểu tượng dịch vụ](review/m5/LANDMARKS110.md)** · [Bảng chú giải](review/m5/legend110.png) cho 7 quầy Nexus. [2.128/2.128 hồi quy](review/m5/landmarks110-offline.json), [30/30 mốc trên Paper](review/m5/landmarks110-paper.json) với người xem mô phỏng sau tải thế giới. Chưa kiểm giao diện client.
+
 **[Summit109 · Nhập môn](review/m4/JOURNEY109.md)** · Chat hướng dẫn sau chọn giới tính, nút chọn lớp và tìm nhiệm vụ. [2.127/2.127 hồi quy](review/m4/journey109-offline.json). [Hai lượt Paper](review/m4/journey109-paper.json) kiểm khởi động với 10 plugin. Chưa kiểm thao tác trên client.
 
 **[Townwalk108 · Nội dung TAB](review/m4/DIRECTORY108.md)** · [945/945 thẻ tổng hợp trên Paper](review/m4/directory108-paper.json) khớp qua PlaceholderAPI đã đăng ký. Kiểm cả hết hạn, mất quyền và dọn phiên cũ cùng UUID. Chưa đăng nhập hay đo hiển thị trên client.

@@ -64,6 +64,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
                 && !"3cc5d114c502fcb82b258d78302d143a63e3ac64".equals(hash)
                 && !"dc6fc85ebf606c2efa07945d8b8584fbca1fa252".equals(hash)
                 && !"147157e4abc942a3ab07a4ddfedc4b796ab130c6".equals(hash)
+                && !"8448dd4fc31e21e3a7494e71a7a78092f5485c2c".equals(hash)
                 && !"ccd055edd7b0b962dd98b8134f374eece4866f38".equals(hash))
             throw new IOException("Unexpected Regalia SHA-1");
         return hash;
@@ -71,6 +72,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
 
     // Size is a pre-allocation guard. Only an exact digest match admits a large archive.
     private static final java.util.Map<Long,String> LARGE_REGALIA = java.util.Map.of(
+            74_903_057L, "c7d2fdd3cf108f05bfde49c49a07e89d19afdeae57e7df608ceae14da36adb29", // Nexus landmarks
             74_892_938L, "f92a975c717d9a71cdcc3d20426ddf1aa5044e89b54efc8b30d812685b9555ed", // Grip09 + Compass88
             74_844_835L, "598b2e50abaa7476aa8091b59c2ec575a25f590f15af1cfd69d73f9294bf8bdf", // Slate
             74_853_264L, "c98a337853c6562fc835e523fc98496f32d1a27492af944df8bcf66e8cc103fa", // Grip06
