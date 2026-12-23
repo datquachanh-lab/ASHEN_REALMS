@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit100 · Quyền riêng tư trên minimap](review/m5/SUMMIT100.md)** · Tắt dấu người khác, kể cả đồng đội, và radar quái. Thử bộ lọc với người xem mô phỏng trên Paper giữ đủ 24 mốc công cộng. ZIP khởi động và restart sạch, 9/9 ID thế giới khớp. Chưa kiểm đăng nhập hay hiển thị trên client.
+
 **[Summit99 · Dấu cổng và Lò Rèn](review/m5/SUMMIT99.md)** · 16 cờ cổng và 8 điểm rèn trên 9 thế giới. [Bộ lọc NMinimap trên Paper](review/m5/map99-paper.json) khớp với người xem mô phỏng. [ZIP cuối](review/m5/summit99-paper.json) khởi động và restart sạch. Chưa đo hiển thị trên client.
 
 **[Summit98 · Gói tích hợp cục bộ](review/m5/SUMMIT98.md)** · Core 97, bảy tầng, hai Nexus, AuthMe và minimap tròn. [Hai lần Paper](review/m5/summit98-paper.json) giữ 9/9 UID, tải đúng hai pack và dừng sạch. Chưa đăng nhập, chưa kiểm client. Hai plugin ngoài dải hỗ trợ công bố. TAB và PlaceholderAPI vẫn thử riêng.

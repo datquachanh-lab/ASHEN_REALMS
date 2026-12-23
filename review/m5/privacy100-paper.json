@@ -1,0 +1,63 @@
+{
+  "kit": "02d6c8fb3faa718fe78f45af41da97b8cc9c0b66ccface6ae1fdf6b3ce748cbe",
+  "core": "40a29e74d21b0c6129710fe7d378b0b1e8f03a87cae97daf64827ce52ff0e08b",
+  "paper": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+  "runs": {
+    "control": {
+      "log_sha256": "8db671c6de1dd1f7efa39cbc87a5578b19ba75ddb668124a0c7416e577550fef",
+      "bytes_served": {
+        "AshenRPG/AshenRoyalRegalia.zip": 74892938,
+        "BetterModel/build.zip": 6794569
+      },
+      "exit": 0,
+      "players": 0,
+      "db_integrity": "ok",
+      "character_rows": 0,
+      "offline_key_failure": true,
+      "config": "ba801c7a825602c48a1dfe1fec22a08c77e77d370c60184bbee8332aa7eae9a8",
+      "probe": "privacy100 peers=9 owners=9 landmarks=24"
+    },
+    "private": {
+      "log_sha256": "501b2be6e405e548a5595dea0354d91ce90b0aff2d0e4dab9967c4de2d15c0c0",
+      "bytes_served": {
+        "AshenRPG/AshenRoyalRegalia.zip": 74892938,
+        "BetterModel/build.zip": 6794569
+      },
+      "exit": 0,
+      "players": 0,
+      "db_integrity": "ok",
+      "character_rows": 0,
+      "offline_key_failure": true,
+      "config": "4e4c76fc63dd833e8cae6c33a5c7e36ea8b9aae8b0bae54e26b7637621fff995",
+      "probe": "privacy100 peers=0 owners=9 landmarks=24"
+    },
+    "clean": {
+      "log_sha256": "65205a847d161722a20b8609ebed955ec99c2a478ac29fca3d83b38dd812b271",
+      "bytes_served": {
+        "AshenRPG/AshenRoyalRegalia.zip": 74892938,
+        "BetterModel/build.zip": 6794569
+      },
+      "exit": 0,
+      "players": 0,
+      "db_integrity": "ok",
+      "character_rows": 0,
+      "offline_key_failure": true,
+      "config": "4e4c76fc63dd833e8cae6c33a5c7e36ea8b9aae8b0bae54e26b7637621fff995",
+      "probe": "removed"
+    }
+  },
+  "output": {
+    "sha256": "23f441d021bc2f2aa134d370f3a99a2b56d56a9a93116180a197d748c93a8555",
+    "bytes": 273508087,
+    "unchanged": 740,
+    "clean_config_matches": true,
+    "archive_runtime": "see summit100-paper.json"
+  },
+  "input": "NMinimap listener methods with synthetic viewer, peers at 6 and 130 blocks in nine simulated views",
+  "other_player_markers": "disabled for everyone",
+  "mob_radar": "disabled",
+  "client": "NOT_RUN",
+  "auth_flow": "NOT_RUN",
+  "packet_delivery": "NOT_RUN",
+  "release": "HOLD"
+}
