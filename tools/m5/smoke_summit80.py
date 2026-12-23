@@ -93,7 +93,7 @@ def delivered(pid, game_port=25755):
     return result
 
 
-def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, papi_checks=False, expected_models=161, trace_visuals=False, port=25755):
+def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, papi_checks=False, expected_models=161, trace_visuals=False, port=25755, expedition=False):
     local(server,port)
     check(digest((server / 'plugins/AshenRPG.jar').read_bytes()) == core_hash, 'Core')
     for name, pin in PROOF['pins'].items():
@@ -133,13 +133,20 @@ def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, pa
                 check('joined the game' not in text and 'Failed to start' not in text, 'abort')
                 if wait_for:
                     check_log_errors(text)
-                if 'Local tower pack verified' in text and 'Done (' in text and wait_for in text:
+                ready='Using Core Expedition 132 pack status' if expedition else 'Local tower pack verified'
+                if ready in text and 'Done (' in text and wait_for in text:
                     break
             else:
                 raise RuntimeError('Paper or pack not ready')
             proc.stdin.write(b'list\n')
             proc.stdin.flush()
-            sizes = delivered(proc.pid,port)
+            if expedition:
+                listeners={(c.laddr.ip,c.laddr.port) for c in psutil.Process(proc.pid).net_connections(kind='tcp')
+                           if c.status=='LISTEN'}
+                check(listeners=={(HOST,port)},'unexpected listener in Expedition mode')
+                sizes={}
+            else:
+                sizes = delivered(proc.pid,port)
             time.sleep(2)
         finally:
             if proc.poll() is None:
@@ -148,7 +155,8 @@ def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, pa
             proc.wait(timeout=120)
     text = log.read_text(errors='replace')
     check(proc.returncode == 0, 'Paper exit')
-    for marker in ('Paper version 1.21.4-232', f'Verified tower models: {expected_models}', 'R4 local enabled, 28 skins',
+    appearance='Expedition 132 enabled, optional combined pack' if expedition else 'R4 local enabled, 28 skins'
+    for marker in ('Paper version 1.21.4-232', f'Verified tower models: {expected_models}', appearance,
                    'There are 0 of a max of 2 players online', 'disabled cleanly', 'ServerLevel[world_nexus]'):
         check(marker in text, marker)
     check('joined the game' not in text, 'unexpected login')

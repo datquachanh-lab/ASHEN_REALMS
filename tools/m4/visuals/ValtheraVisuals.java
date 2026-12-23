@@ -29,6 +29,7 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
     private final Map<Player,Boolean> pendingOrLoaded = new IdentityHashMap<>();
     private final boolean local=Boolean.getBoolean("valthera.pack.local");
     private volatile TowerPack pack;
+    private boolean expedition;
     private boolean stopping;
     private final Map<UUID,Binding> tracked = new HashMap<>();
     private final Set<String> verified=new HashSet<>();
@@ -134,6 +135,8 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
     public void remove(org.bukkit.event.entity.EntityRemoveEvent event){detach(event.getEntity());}
 
     @Override public void onEnable() {
+        var core=(com.ashenrealms.rpg.AshenRPG)Objects.requireNonNull(Bukkit.getPluginManager().getPlugin("AshenRPG"));
+        expedition=core.expeditionUrl()!=null;
         var dir=Objects.requireNonNull(Bukkit.getPluginManager().getPlugin("BetterModel")).getDataFolder().toPath().resolve("models");
         try(var files=java.nio.file.Files.walk(dir)){
             var models=files.filter(p->p.toString().endsWith(".bbmodel")).toList();
@@ -150,6 +153,10 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
         Bukkit.getPluginManager().registerEvents(this,this);
         Bukkit.getServicesManager().register(ValtheraHost.Visuals.class,this,this,ServicePriority.Normal);
         Bukkit.getScheduler().runTaskTimer(this,this::sync,4L,4L);
+        if(expedition){
+            getLogger().info("Using Core Expedition 132 pack status");
+            return;
+        }
         if(TowerPack.permitted(local,Bukkit.getIp(),Bukkit.getOnlineMode(),verified.size())){
             var file=dir.resolveSibling("build.zip");
             Bukkit.getScheduler().runTaskLaterAsynchronously(this,()->publish(file),20L);
@@ -251,7 +258,7 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
     @EventHandler public void join(PlayerJoinEvent event) {
         loaded.remove(event.getPlayer());
         fallback(event.getPlayer().getWorld());
-        if(local)Bukkit.getScheduler().runTaskLater(this,()->offer(event.getPlayer()),10L);
+        if(local && !expedition)Bukkit.getScheduler().runTaskLater(this,()->offer(event.getPlayer()),10L);
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void entering(PlayerTeleportEvent event) {
@@ -269,7 +276,16 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
         loaded.remove(event.getPlayer());
         pendingOrLoaded.remove(event.getPlayer());
     }
-    @EventHandler public void status(PlayerResourcePackStatusEvent event) {
+    @EventHandler(priority=EventPriority.MONITOR) public void status(PlayerResourcePackStatusEvent event) {
+        if(expedition){
+            if(!com.ashenrealms.rpg.gui.RoyalUi.REGALIA_PACK.equals(event.getID()))return;
+            var p=event.getPlayer();
+            if(p.isOnline() && Bukkit.getPlayer(p.getUniqueId())==p && com.ashenrealms.rpg.gui.RoyalUi.regalia(p))
+                loaded.add(p);
+            else loaded.remove(p);
+            sync();
+            return;
+        }
         if (!PACK.equals(event.getID()) || (local&&!pendingOrLoaded.getOrDefault(event.getPlayer(),false))) return;
         if(local)switch(event.getStatus()){
             case DECLINED, FAILED_DOWNLOAD, INVALID_URL, FAILED_RELOAD, DISCARDED ->

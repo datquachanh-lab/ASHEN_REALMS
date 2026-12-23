@@ -10,6 +10,7 @@ port=25757
 
 # Only audited cases are allowed. New cases must explicitly pin their parent and probe.
 cases={
+    'expedition132': (131,'visuals131',132,'Expedition132Probe','Expedition132 verified external mode and Hunt content without R4'),
     'visuals131': (130,'materials130',131,'Visuals131Probe','Visuals131 verified Guardian HP and isolated death cleanup max=5320'),
     'materials130': (129,'arrival129',130,'Materials130Probe','Materials130 verified 14 quest materials and 100 level routes'),
     'arrival129': (128,'forge128',129,'Arrival129Probe','Arrival129 verified 6 landing pads and 48 messages'),
@@ -26,7 +27,8 @@ hunt=case=='hunt126'
 atlas=case=='atlas124'
 pursuit=case=='pursuit125'
 forge=case=='forge128'
-show=case=='visuals131'
+external=case=='expedition132'
+show=case=='visuals131' or external
 frame=forge or show or case in ('arrival129','materials130')
 modern=atlas or pursuit or hunt or frame
 entries=762 if frame else 761 if modern else 756
@@ -46,6 +48,11 @@ kit=s.QA/f'Summit{version}{"b" if pursuit else ""}-private.zip'
 dest=s.QA/f'm4_{case}{"b" if pursuit else ""}'
 regalia='17ebd541986714aedd9e1277e2e513af5362b57a86a6f0a849f607768fa6a158' if hunt else base['regalia']
 bridge='1e293e8beaa77e1c3e07a2de39fada6d804cec7ff0c5282472578c4152b3d278' if show else base.get('bridge',visuals['bridge'])
+if external:
+    import expedition132
+    bridge='c81cd9678227ae82b63cf3a21226960713174623d683693cc7523837cf72b585'
+    archive=s.QA/'AshenExpedition132.zip'
+    check(expedition132.digest(archive)==expedition132.PIN,'Expedition archive')
 
 
 def bundle(create):
@@ -55,7 +62,7 @@ def bundle(create):
         check(s.digest(src.read(s.PACK))==base['regalia'],'regalia')
         changes={s.JAR:jar.read_bytes()}
         if show:
-            changes['plugins/ValtheraVisuals.jar']=(s.QA/'ValtheraVisuals131.jar').read_bytes()
+            changes['plugins/ValtheraVisuals.jar']=(s.QA/f'ValtheraVisuals{version}.jar').read_bytes()
             check(s.digest(changes['plugins/ValtheraVisuals.jar'])==bridge,'visual adapter')
         if hunt:
             changes[s.PACK]=(s.QA/'Regalia126.zip').read_bytes()
@@ -95,10 +102,19 @@ def run(create):
         server=smoke.prepare(dest,archives=[data],port=port,shared_cache=pursuit or hunt or frame)
         (dest/'preflight.json').write_text(json.dumps(snapshot))
         probe=instrument(server)
+        if external:
+            cfg=server/s.CONFIG
+            original=cfg.read_bytes()
+            check('royal-ui' not in yaml.safe_load(original),'existing Royal UI settings')
+            temporary=original+b'\nroyal-ui:\n  expedition-url: https://pack.example.invalid/AshenExpedition132.zip\n'
+            cfg.write_bytes(temporary)
         try:
-            smoke.run(server,'fresh',port=port,core_hash=offline['jar'],papi_checks=True,expected_models=162,wait_for=marker)
+            smoke.run(server,'fresh',port=port,core_hash=offline['jar'],papi_checks=True,expected_models=162,wait_for=marker,expedition=external)
         finally:
             probe.rename(dest/'check'/probe.name)
+        if external:
+            check(cfg.read_bytes()==temporary,'config changed')
+            cfg.write_bytes(original)
         smoke.run(server,'restart',port=port,core_hash=offline['jar'],papi_checks=True,expected_models=162)
     report=smoke.report(dest,core_hash=offline['jar'],bundle=data,port=port)
     for phase in ('fresh','restart'):
@@ -124,6 +140,11 @@ def run(create):
     if show:
         report.update(bridge=bridge,bridge_source=s.digest((s.ROOT/'tools/m4/visuals/ValtheraVisuals.java').read_bytes()),
                       ghost_on_client='NOT_RUN',combat='NOT_RUN')
+    if external:
+        check(report['fresh']['bytes_served']=={} and len(report['restart']['bytes_served'])==2,'pack modes')
+        report.update(pack_sha256=expedition132.PIN,pack_sha1=expedition132.digest(archive,'sha1'),
+                      fresh_mode='reserved HTTPS address, no local HTTP listener',
+                      restart_mode='default local packs',remote_download='NOT_RUN')
     if pursuit:
         row,=[line.split('Pursuit125 pulses ')[1] for line in (dest/'fresh.log').read_text(errors='replace').splitlines() if 'Pursuit125 pulses ' in line]
         report.update(pulses=json.loads(row),minimap='loaded, F1-02 unresolved',player_escape='NOT_RUN')

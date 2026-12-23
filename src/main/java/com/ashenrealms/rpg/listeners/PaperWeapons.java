@@ -1269,7 +1269,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
     private final Set<Player> visualQueue=Collections.newSetFromMap(new IdentityHashMap<>());
 
     private boolean regaliaEnabled() {
-        return core.getAppearance()!=null && core.getAppearance().regaliaUrl()!=null;
+        return core.regaliaContentHash()!=null;
     }
 
     static String wardrobe(EquipmentSlot slot,String template,com.ashenrealms.rpg.race.Race race,

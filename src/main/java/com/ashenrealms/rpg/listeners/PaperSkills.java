@@ -1088,8 +1088,8 @@ public final class PaperSkills implements Listener,AutoCloseable {
         var pos=p.getLocation();
         p.openInventory(guide.create(pos.getX(),pos.getZ(),combat.plugin.getItemRegistry(),row.getLevel(),row.getXp(),
                 valthera.camps(p.getWorld()),valthera.guardianNotice(p),valthera.activity(p),
-                combat.plugin.getAppearance()!=null && com.ashenrealms.rpg.gui.RoyalUi.regalia(p)
-                        && com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1.equals(combat.plugin.getAppearance().regaliaSha1())));
+                com.ashenrealms.rpg.gui.RoyalUi.regalia(p)
+                        && com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1.equals(combat.plugin.regaliaContentHash())));
     }
     private final Map<Life,NexusWalk> nexusWalks=new HashMap<>();
     void pointTower(Player p,TowerDirectory.Gate gate){

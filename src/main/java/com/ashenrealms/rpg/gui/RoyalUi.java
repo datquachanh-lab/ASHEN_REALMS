@@ -76,16 +76,20 @@ public final class RoyalUi implements Listener {
         public void admit(Player p) {
             var cfg=plugin.getConfig();
             var local=plugin instanceof com.ashenrealms.rpg.AshenRPG core ? core.getAppearance() : null;
+            String remote=plugin instanceof com.ashenrealms.rpg.AshenRPG core ? core.expeditionUrl() : null;
             String regalia=local==null?null:local.regaliaUrl();
-            var pack=regalia!=null ? new Archive(REGALIA_PACK,regalia,local.regaliaSha1()) : foundry(cfg.getString("royal-ui.foundry-url"),sentinel(cfg.getString("royal-ui.sentinel-url"),atelier(cfg.getString("royal-ui.atelier-url"),archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
+            var pack=remote!=null ? new Archive(REGALIA_PACK,remote,ExpeditionPack.SHA1)
+                    : regalia!=null ? new Archive(REGALIA_PACK,regalia,local.regaliaSha1()) : foundry(cfg.getString("royal-ui.foundry-url"),sentinel(cfg.getString("royal-ui.sentinel-url"),atelier(cfg.getString("royal-ui.atelier-url"),archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
                     cfg.getString("royal-ui.journal-url")))));
             if (!offer(pack.url(),plugin.getServer().getServerResourcePack()!=null,regalia==null && cfg.getBoolean("r4-local.enabled"))) return;
             plugin.getServer().getScheduler().runTask(plugin,()->{
                 if(plugin instanceof com.ashenrealms.rpg.AshenRPG core && !core.authenticated(p))return;
                 if (!p.isOnline() || plugin.getServer().getPlayer(p.getUniqueId())!=p || ready(p)) return;
+                if(remote!=null && !expedition.begin(p))return;
                 try {
                     p.addResourcePack(pack.id(),pack.url(),HexFormat.of().parseHex(pack.sha1()),"Ashen Realms • Royal UI",false);
                 } catch (RuntimeException unavailable) {
+                    expedition.remove(p);
                     plugin.getLogger().warning("Royal UI unavailable. Keeping basic menus ("+unavailable.getClass().getSimpleName()+")");
                 }
             });
@@ -117,8 +121,12 @@ public final class RoyalUi implements Listener {
         }
     }
     private static final Packs<Player> loaded=new Packs<>();
+    private static final ExpeditionPack.Sessions<Player> expedition=new ExpeditionPack.Sessions<>();
+    private boolean expeditionOnly;
+    public RoyalUi(boolean expeditionOnly){this.expeditionOnly=expeditionOnly;}
     @EventHandler public void status(PlayerResourcePackStatusEvent e) {
         Player p=e.getPlayer();
+        if(expeditionOnly && (!REGALIA_PACK.equals(e.getID()) || !expedition.accept(p,e.getStatus())))return;
         boolean journal=loaded.journal(p);
         boolean panel=loaded.panel(p);
         boolean compact=loaded.compact(p);
@@ -132,8 +140,8 @@ public final class RoyalUi implements Listener {
             p.closeInventory();
         }
     }
-    @EventHandler public void quit(PlayerQuitEvent e) { loaded.reset(e.getPlayer()); }
-    public static void clear() { loaded.sessions.clear(); }
+    @EventHandler public void quit(PlayerQuitEvent e) { loaded.reset(e.getPlayer()); expedition.remove(e.getPlayer()); }
+    public static void clear() { loaded.sessions.clear(); expedition.clear(); }
     static boolean ready(Player p) { return loaded.ready(p); }
     static boolean compact(Player p) { return loaded.compact(p); }
     static boolean panel(Player p) { return loaded.panel(p); }

@@ -67,6 +67,12 @@ public final class AshenRPG extends JavaPlugin {
     private ResourceManager resourceManager;
     private GuiManager guiManager;
     private R4Appearance appearance;
+    private String expeditionUrl;
+    public String expeditionUrl(){return expeditionUrl;}
+    public String regaliaContentHash(){
+        return expeditionUrl!=null ? com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1
+                : appearance==null ? null : appearance.regaliaSha1();
+    }
     private com.ashenrealms.rpg.listeners.AuthAdmission admission;
     public boolean guardedLogin(){return admission!=null && admission.guarded();}
     public java.util.function.BooleanSupplier sessionAccess(org.bukkit.entity.Player player){
@@ -261,10 +267,15 @@ public final class AshenRPG extends JavaPlugin {
             return;
         }
 
+        String endpoint=getConfig().getString("royal-ui.expedition-url","");
+        expeditionUrl=com.ashenrealms.rpg.gui.ExpeditionPack.endpoint(endpoint,
+                getServer().getServerResourcePack()!=null,getConfig().getBoolean("r4-local.enabled",false));
+        if(!endpoint.isBlank() && expeditionUrl==null)getLogger().warning("Expedition pack disabled: invalid HTTPS endpoint or conflicting pack");
+        if(expeditionUrl!=null)getLogger().info("Expedition 132 enabled, optional combined pack");
         registerListeners();
         getServer().getPluginManager().registerEvents(new com.ashenrealms.rpg.world.TowerMaps(this), this);
         registerCommands();
-        appearance = R4Appearance.start(this);
+        appearance = expeditionUrl==null ? R4Appearance.start(this) : null;
         if (appearance!=null) identity.attach(appearance);
 
         long dirtySaveTicks = statConfig.getDirtySaveIntervalSeconds() * 20L;
@@ -410,7 +421,7 @@ public final class AshenRPG extends JavaPlugin {
         },sessions::retire);
         pluginManager.registerEvents(sessions,this);
         pluginManager.registerEvents(weapons, this);
-        pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi(), this);
+        pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi(expeditionUrl!=null), this);
         pluginManager.registerEvents(offers, this);
         pluginManager.registerEvents(new GuiListener(characterManager, guiManager), this);
         if (blacksmithGui != null) {

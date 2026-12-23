@@ -162,14 +162,12 @@ public final class GuiManager {
     }
 
     private boolean originsReady(Player p){
-        var appearance=plugin.getAppearance();
-        return RoyalUi.regalia(p) && appearance!=null && (RoyalUi.ORIGINS_SHA1.equals(appearance.regaliaSha1())
-                || RoyalUi.supportsSteps(appearance.regaliaSha1()));
+        String hash=plugin.regaliaContentHash();
+        return RoyalUi.regalia(p) && (RoyalUi.ORIGINS_SHA1.equals(hash) || RoyalUi.supportsSteps(hash));
     }
 
     private boolean stepsReady(Player p){
-        var appearance=plugin.getAppearance();
-        return RoyalUi.regalia(p) && appearance!=null && RoyalUi.supportsSteps(appearance.regaliaSha1());
+        return RoyalUi.regalia(p) && RoyalUi.supportsSteps(plugin.regaliaContentHash());
     }
 
     public void upgradeRacePanel(Player p){
