@@ -34,6 +34,22 @@ public final class ValtheraHost {
     }
 
     /** Optional presentation service. A missing service leaves the ordinary host visible. */
+    public static void finaleVisual(Plugin core,Husk host,String clip){
+        String id=com.ashenrealms.rpg.world.MobModels.AETHERION;
+        if(!host.isValid() || !host.getScoreboardTags().contains("ashen.boss")
+                || !com.ashenrealms.rpg.world.TowerPortal.FINALE.equals(host.getWorld().getName()))return;
+        if(clip==null)HOSTS.putIfAbsent(host,id);
+        if(!owns(host,id))return;
+        try{
+            var visuals=core.getServer().getServicesManager().load(Visuals.class);
+            if(visuals==null)return;
+            if(clip==null)visuals.attach(host,id);
+            else visuals.cue(host,clip);
+        }catch(RuntimeException | LinkageError ex){
+            core.getLogger().log(Level.WARNING,"Aetherion visual unavailable",ex);
+        }
+    }
+
     public interface Visuals {
         void attach(Husk host, String model);
         default void cue(Husk host, String clip) {}

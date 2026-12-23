@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit115 · Model Aetherion](review/m4/AETHERION115.md)** · [Bốn góc](review/m4/aetherion115.png), 162 model, [2.139/2.139 hồi quy](review/m4/aetherion115-offline.json). [Paper](review/m4/aetherion115-paper.json) nhận đúng pack qua restart. [Phép thử thực thể](review/m4/aetherion115-probe.json) nhận bốn tín hiệu, không thêm hitbox. Chưa kiểm chiến đấu trên client. Dùng nguyên bộ Summit115 vì 778 mã hiển thị đã dịch.
+
 **[Summit114 · Aetherion và bốn kết cục](review/m4/AETHERION114.md)** · Chứng nhận theo mùa cho phiếu mới khi bật trận. [2.137/2.137 hồi quy](review/m4/aetherion114-offline.json), gồm tổ đội năm người trên SQLite thử nghiệm. [Paper](review/m4/aetherion114-paper.json) khởi động và restart sạch, chưa kiểm trận hoặc bỏ phiếu trên client.
 
 **[Townwalk113 · Chiến đấu Aetherion](review/m4/AETHERION113.md)** · Tích hợp lệnh tham gia, sát thương ba pha và vòng đời trận. [2.135/2.135 hồi quy](review/m4/aetherion113-offline.json). [Paper](review/m4/aetherion113-paper.json) xác minh hai trình xử lý sự kiện, 709 cột và sân chờ. Cờ mặc định tắt. Chưa thử trận trên client.

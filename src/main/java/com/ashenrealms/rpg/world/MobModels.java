@@ -8,6 +8,7 @@ import java.util.*;
 
 /** Art ownership is independent of loot and of any optional display plugin. */
 public final class MobModels {
+    public static final String AETHERION="eternal_aetherion";
     private MobModels(){}
     private record Entry(String world,String hash){}
     private static final Map<String,Entry> MODELS=read();
@@ -28,6 +29,9 @@ public final class MobModels {
             }
             if(Arrays.stream(counts).anyMatch(n->n!=23))throw new IOException("Incomplete mob manifest");
         }catch(IOException e){throw new UncheckedIOException(e);}
+        String hash="85b9652ec5696f3bd942053bff092de0d1d408af1634c50f923808f01e06adbd";
+        if(data.putIfAbsent(AETHERION,new Entry(TowerPortal.FINALE,hash))!=null || !digests.add(hash))
+            throw new IllegalStateException("Finale model overlaps a floor");
         return Map.copyOf(data);
     }
     public static Optional<String> nativeWorld(String id){

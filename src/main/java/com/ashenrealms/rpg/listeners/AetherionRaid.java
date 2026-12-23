@@ -120,6 +120,7 @@ final class AetherionRaid implements Listener,AutoCloseable {
         });
         fight=new AetherionFight(trial,host,combat,skills,270);
         skills.bindRaid(host,trial,fight,()->tick);
+        ValtheraHost.finaleVisual(combat.plugin,host,null);
         deadline=tick+20*60*15;
         tell("§dAetherion · §fỞ trong vòng bán kính 14 khối. Rời sân hoặc đổi đội sẽ hủy trận.");
     }

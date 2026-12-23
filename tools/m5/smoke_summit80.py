@@ -85,7 +85,7 @@ def delivered(pid):
     return result
 
 
-def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, papi_checks=False):
+def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, papi_checks=False, expected_models=161, trace_visuals=False):
     local(server)
     check(digest((server / 'plugins/AshenRPG.jar').read_bytes()) == core_hash, 'Core')
     for name, pin in PROOF['pins'].items():
@@ -112,6 +112,8 @@ def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, pa
            '-Djava.net.useSystemProxies=false', '-Dhttp.proxyHost=127.0.0.1', '-Dhttp.proxyPort=1',
            '-Dhttps.proxyHost=127.0.0.1', '-Dhttps.proxyPort=1', '-Dhttp.nonProxyHosts='+local_names,
            '-Dvalthera.pack.local=true', '-jar', PAPER, '--nogui']
+    if trace_visuals:
+        cmd.insert(1, '-Dvalthera.visual.trace=true')
     with log.open('xb') as out:
         proc = subprocess.Popen(cmd, cwd=server, stdin=subprocess.PIPE, stdout=out, stderr=subprocess.STDOUT)
         print(phase, proc.pid, flush=True)
@@ -138,7 +140,7 @@ def run(server, phase, *, core_hash=CORE, wait_for='', expected_characters=0, pa
             proc.wait(timeout=120)
     text = log.read_text(errors='replace')
     check(proc.returncode == 0, 'Paper exit')
-    for marker in ('Paper version 1.21.4-232', 'Verified tower models: 161', 'R4 local enabled, 28 skins',
+    for marker in ('Paper version 1.21.4-232', f'Verified tower models: {expected_models}', 'R4 local enabled, 28 skins',
                    'There are 0 of a max of 2 players online', 'disabled cleanly', 'ServerLevel[world_nexus]'):
         check(marker in text, marker)
     check('joined the game' not in text, 'unexpected login')

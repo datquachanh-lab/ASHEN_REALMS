@@ -9,9 +9,9 @@ import java.util.HexFormat;
 
 /** Sandbox only. A single immutable payload, no filesystem paths from requests. */
 final class TowerPack implements AutoCloseable {
-    static final String PIN="80e3f8b337088b83ce2f917fc9f5a026016a616394a73bda321df5f3465640de";
+    static final String PIN="225d9aec3601945ad9b74331a06abff38781fc6db3ae9adfe959e0dee6872c80";
     static boolean permitted(boolean enabled,String bind,boolean online,int count){
-        return enabled && "127.0.0.1".equals(bind) && !online && count==161;
+        return enabled && "127.0.0.1".equals(bind) && !online && count==162;
     }
     private final HttpServer server;
     private final String url;
@@ -19,7 +19,7 @@ final class TowerPack implements AutoCloseable {
     String url(){return url;}
     byte[] hash(){return hash.clone();}
     static byte[] read(Path file)throws IOException{
-        if(!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS)||Files.size(file)!=6794569)
+        if(!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS)||Files.size(file)!=6846087)
             throw new IOException("Missing or unexpected BetterModel build");
         return Files.readAllBytes(file);
     }

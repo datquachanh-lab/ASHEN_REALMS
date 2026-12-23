@@ -81,6 +81,8 @@ final class AetherionFight implements AutoCloseable {
         }
         var cast=frame.cue();
         var move=cast.move();
+        if(tick==cast.start() && boss instanceof org.bukkit.entity.Husk husk)
+            ValtheraHost.finaleVisual(combat.plugin,husk,move.name().toLowerCase(java.util.Locale.ROOT));
         bar.setTitle(frame.impact()?phase:phase+" · "+move.warning);
         var dust=new Particle.DustOptions(Color.fromRGB(frame.impact()?0xfff7cd:switch(move){
             case MARK -> 0xffae2e;
