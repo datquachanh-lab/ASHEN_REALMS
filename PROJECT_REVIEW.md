@@ -1,5 +1,7 @@
 ## Tiến độ 23/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Townwalk95 · Săn đá nâng cấp](review/m4/TOWER_JOURNEY.md)** · Ước tính cơ hội nhận ít nhất một viên sau 20 lượt hạ solo trên bảy tầng. Đã đối chiếu 93 lượt săn thêm của một hồ sơ thử, giữ nguyên cân bằng. [81/81 tập trung, 2.107/2.107 hồi quy offline](review/m4/stone95-offline.json). Chưa kiểm giao diện trong game.
+
 **[Townwalk94 · Khởi đầu Valthera](review/m4/TOWER_JOURNEY.md)** · 56/56 tổ hợp tộc, giới tính và lớp từ hồ sơ trống đến T2 qua hai lần mở lại SQLite. [Kết quả offline](review/m4/arrival94.json) trên Core 93. Có mẫu phải săn thêm 93 lượt sau khi nâng hụt. Chưa đo gameplay thực tế.
 
 **[Townwalk93 · Danh vọng cá nhân](review/m4/REPUTATION.md)** · `/ashen reputation` tra điểm, tiến độ ngày, các tầng Guardian còn thiếu. [113/113 tập trung và 2.106/2.106 hồi quy](review/m4/reputation93-offline.json). [Paper trên bốn hồ sơ tổng hợp](review/m4/reputation93-paper.json) đối chiếu 16 bảng qua restart. Chưa nhập lệnh trên client.

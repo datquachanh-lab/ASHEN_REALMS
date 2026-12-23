@@ -1,5 +1,15 @@
 # M4 · Từ Valthera đến Aetherion với một thanh kiếm
 
+## Townwalk95 · Săn đá sau khi nâng hụt
+
+Trong mẫu Seraphim nam Warden của Townwalk94, hai lần nâng cách nhau 93 biên nhận săn. Mỗi lần rơi một viên ở lượt thứ 56 và 93 tính từ lần nâng hụt. Có 28 lượt hạ quái dưới cấp chịu hệ số 0,7. Cấu hình Valthera của hai bản 93 và 95 trùng khớp.
+
+Nếu cố định danh sách 93 mục tiêu và cấp trong biên nhận rồi tính các lượt rơi độc lập, kỳ vọng là 5,073 viên. Xác suất **có dưới hai viên sau 93 lượt** là 4,1302%. Đây là phép đối chiếu có điều kiện trên chuỗi đã chọn sau khi biết kết quả. Không dùng làm tỷ lệ người chơi phải săn 93 lượt hoặc tỷ lệ thất bại khi nâng. Chưa có cơ sở điều chỉnh cân bằng.
+
+Tái lập với Python và PyYAML trên fixture đã đóng và checkpoint của [Townwalk94](../../tools/m6/arrival94.py) bằng `python tools/m6/retry95.py <đường-dẫn-tới-SERAPHIM-MALE-WARDEN/fixture.db> src/main/resources/config`. [Công cụ](../../tools/m6/retry95.py) đọc SQLite ở chế độ chỉ đọc, lấy xác suất từng loài, hệ số chênh cấp và số lượng đá mỗi lần rơi. Tính riêng hai trạng thái không có đá và đúng một đá để tính cả tinh anh rơi hai viên.
+
+Trong /ashen hunt, ô 23 và lệnh tra đá như `/ashen hunt stone_t1` hiển thị ước tính có ít nhất một viên trong 20 lượt. Dùng xác suất cả bãi chưa làm tròn p và công thức 1 − (1 − p)²⁰. Giả định solo, giữ cấp, mục tiêu độc lập theo tỷ lệ sinh của bãi, không tính sự kiện và mini boss. Không bảo đảm nhận đá hoặc đủ chi phí nâng. [Kiểm thử offline](stone95-offline.json) bao phủ bảy tầng và 50 cấp. Chưa kiểm hiển thị trên client.
+
 ## Townwalk94 · Từ hồ sơ trống đến T2 trên Core 93
 
 [Dữ liệu từng tổ hợp](arrival94.json) · [Chọn nhân vật và rèn](../../tools/m6/Arrival94.java) · [Tập luyện](../../tools/m6/Training94.java) · [Đối chiếu độc lập](../../tools/m6/arrival94.py)

@@ -355,15 +355,27 @@ public final class HuntDirectory {
         return pct(pick.min())+(pick.min()==pick.max()?"":"–"+pct(pick.max()))+"%";
     }
     public record MaterialHint(int slot,String mob,String chance,String where){}
-    public record StoneHint(int slot,String chance,String where){}
+    public record StoneHint(int slot,String chance,String where,String estimate){}
+    // Independent solo encounters at a fixed level, excluding events and bosses.
+    static double twentyKills(double percent){
+        if(!(percent>=0 && percent<=100))throw new IllegalArgumentException("stone chance");
+        return -100*Math.expm1(20*Math.log1p(-percent/100));
+    }
+    static String stoneEstimate(double percent){
+        double chance=twentyKills(percent);
+        String label=percent<100 && chance>=99.95?">99,9":
+                percent>0 && chance<0.05?"<0,1":pct(Math.round(chance*10)/10d);
+        return "Giữ cấp, hạ 20 quái · ước tính ≥1 đá · "+label+"%";
+    }
     public Optional<StoneHint> stoneHint(String id,int level,double x,double z){
         if(sources==null || !("stone_t"+ForgeSources.dropTier(floor).getValue()).equals(id))return Optional.empty();
         var pick=sources.upgradeStone(level,x,z);
         if(pick==null)return Optional.empty();
         int i=pick.source().index();
         var tip=zoneTip(i,x,z);
-        return Optional.of(new StoneHint(23,pct(sources.stonePercent(i,level))+"%",
-                "Bãi "+(i+1)+" · "+tip.label()+" · "+bearing(tip.site(),x,z)));
+        double percent=sources.stonePercent(i,level);
+        return Optional.of(new StoneHint(23,pct(percent)+"%",
+                "Bãi "+(i+1)+" · "+tip.label()+" · "+bearing(tip.site(),x,z),stoneEstimate(percent)));
     }
     public Optional<MaterialHint> materialHint(String id,int level,double x,double z){
         if(sources==null||id==null||!id.matches("mat_floor_(0[1-9]|1[0-4])"))return Optional.empty();
@@ -537,7 +549,9 @@ public final class HuntDirectory {
             var info=new ArrayList<Component>();
             info.add(Component.text("Bãi "+(i+1)+" · "+atlas.zones().get(i).name(),AQUA));
             info.add(Component.text(stone.source().mob().name()+" · "+range(stone),WHITE));
-            info.add(Component.text("Cả bãi · "+pct(sources.stonePercent(i,level))+"% mỗi lượt hạ",GREEN));
+            double percent=sources.stonePercent(i,level);
+            info.add(Component.text("Cả bãi · "+pct(percent)+"% mỗi lượt hạ",GREEN));
+            info.add(Component.text(stoneEstimate(percent),WHITE));
             info.add(Component.text("Ước tính solo theo tỉ lệ sinh, chưa tính sự kiện",GRAY));
             if(camps!=null && atlas.territories().stream().anyMatch(area->!miniStoneHint(area.mob(),level).isEmpty()))
                 info.add(Component.text("Xem rìu vàng để so tỉ lệ đá từ mini boss.",AQUA));

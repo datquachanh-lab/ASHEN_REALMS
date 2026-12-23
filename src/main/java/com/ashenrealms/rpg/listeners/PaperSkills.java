@@ -932,6 +932,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             if(hint==null){p.sendMessage("§eChưa xác minh được bãi rơi đá "+tier+".");return;}
             if(!reserveHuntRequest(life))return;
             p.sendMessage("§6Đá "+tier+" §f· Cả bãi "+hint.chance()+" mỗi lượt hạ solo, chưa tính sự kiện.");
+            p.sendMessage("§7"+hint.estimate());
             p.sendMessage("§b"+hint.where());
             p.sendMessage("§7/ashen hunt · Xem rìu vàng để so với mini boss.");
             hunt(p,guide,hint.slot(),false);

@@ -11,6 +11,16 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
 
 class StoneHuntTest {
+    @Test void forecastIsForOneOrMoreDropsAndNeverPromisesARandomDrop(){
+        assertEquals(0,HuntDirectory.twentyKills(0),0);
+        assertEquals(100,HuntDirectory.twentyKills(100),0);
+        assertEquals(64.1514077591458,HuntDirectory.twentyKills(5),1e-10);
+        assertTrue(HuntDirectory.stoneEstimate(5).endsWith("64,2%"));
+        assertTrue(HuntDirectory.stoneEstimate(99).endsWith(">99,9%"));
+        assertTrue(HuntDirectory.stoneEstimate(.00001).endsWith("<0,1%"));
+        for(double invalid:new double[]{-1,101,Double.NaN})
+            assertThrows(IllegalArgumentException.class,()->HuntDirectory.twentyKills(invalid));
+    }
     @Test void stoneRoutesUseLocalTierAndWholeFieldChance(@TempDir Path dir)throws Exception{
         for(int f=1;f<=7;f++){
             String world=TowerPortal.FLOORS.get(f-1);
@@ -42,6 +52,9 @@ class StoneHuntTest {
                 var h=guide.stoneHint(id,level,x,z).orElseThrow();
                 int i=from.upgradeStone(level,x,z).source().index();
                 assertEquals(23,h.slot());
+                double percent=from.stonePercent(i,level);
+                assertEquals(100*(1-Math.pow(1-percent/100,20)),HuntDirectory.twentyKills(percent),1e-10);
+                assertEquals(HuntDirectory.stoneEstimate(percent),h.estimate());
                 assertTrue(h.where().contains(atlas.zones().get(i).name()));
                 assertEquals(from.stonePercent(i,level),Double.parseDouble(h.chance().replace("%","").replace(',','.')),.000501);
                 assertNotNull(guide.route(1,h.slot(),level,x,z));
