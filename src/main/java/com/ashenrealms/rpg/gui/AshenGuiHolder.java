@@ -32,6 +32,7 @@ public final class AshenGuiHolder implements InventoryHolder {
 
     private final boolean styled;
     final RaceSelectionGui.Preview racePreview=new RaceSelectionGui.Preview();
+    final OriginSteps.Choice stepChoice=new OriginSteps.Choice();
     private boolean refreshing;
     void refreshing(){refreshing=true;}
     public boolean switchingPanel(){return refreshing;}

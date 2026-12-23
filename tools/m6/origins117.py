@@ -13,7 +13,7 @@ names=['Human','High Elf','Dwarf','Beastfolk','Umbrakin','Drakari','Seraphim']
 pairs=[0,2,4,8,10,6,12]
 colors=['#ffcb5a','#80eac2','#f1ac73','#dcc385','#d2a8ff','#ff9264','#bdeaff']
 slots=[0,2,5,7,19,21,24]
-def board(z):
+def board(z, step=None):
     # GUI units. Chest origin at (24,24), first slot centre (40,50).
     img=Image.new('RGB',(896,648),'#291628')
     d=ImageDraw.Draw(img)
@@ -47,6 +47,9 @@ def board(z):
     box(42,6,140,18,'#351d29')
     gem(47,15,4,'#ffd369')
     gem(177,15,4,'#ffd369')
+    if step is not None:
+        step(img,box,gem,text)
+        return img
     text(112,15,'CHỌN CHỦNG TỘC',39,'#ffe0a0',119,'timesbd')
     text(112,32,'01  Chủng tộc     ›     02  Giới tính     ›     03  Lớp',25,'#5b2d23',182)
     for j,slot in enumerate(slots):

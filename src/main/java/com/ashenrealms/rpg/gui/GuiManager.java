@@ -163,7 +163,13 @@ public final class GuiManager {
 
     private boolean originsReady(Player p){
         var appearance=plugin.getAppearance();
-        return RoyalUi.regalia(p) && appearance!=null && RoyalUi.ORIGINS_SHA1.equals(appearance.regaliaSha1());
+        return RoyalUi.regalia(p) && appearance!=null && (RoyalUi.ORIGINS_SHA1.equals(appearance.regaliaSha1())
+                || RoyalUi.STEPS_SHA1.equals(appearance.regaliaSha1()));
+    }
+
+    private boolean stepsReady(Player p){
+        var appearance=plugin.getAppearance();
+        return RoyalUi.regalia(p) && appearance!=null && RoyalUi.STEPS_SHA1.equals(appearance.regaliaSha1());
     }
 
     public void upgradeRacePanel(Player p){
@@ -214,17 +220,9 @@ public final class GuiManager {
             player.sendMessage(MessageUtils.warn("Cần tải nhân vật và chọn tộc trước bằng /ashen race."));
             return;
         }
-        var holder = new AshenGuiHolder(AshenGuiHolder.GuiType.GENDER_SELECTION);
-        var inventory = plugin.getServer().createInventory(holder,27,
-                RoyalUi.ready(player) ? RoyalUi.page(1) : Component.text(s.race().getDisplayName()+" • Chọn giới tính",NamedTextColor.GOLD));
-        holder.setInventory(inventory);
-        for (var gender:CharacterGender.values()) {
-            boolean male=gender==CharacterGender.MALE;
-            inventory.setItem(male?11:15,ItemBuilder.of(male?Material.LAPIS_LAZULI:Material.AMETHYST_SHARD)
-                    .name(Component.text(gender.label+(s.gender()==gender?" ✓":""),NamedTextColor.AQUA))
-                    .persistentString(genderKey,gender.name()).build());
-        }
-        player.openInventory(inventory);
+        var inventory=OriginSteps.genders(genderKey,s.race(),s.gender(),stepsReady(player));
+        var holder=(AshenGuiHolder)inventory.getHolder(false);
+        if(player.openInventory(inventory)==null || player.getOpenInventory().getTopInventory().getHolder(false)!=holder)return;
         openGuis.put(s.id(),AshenGuiHolder.GuiType.GENDER_SELECTION);
         choices.put(s.id(),new Choice(holder,s));
     }
@@ -232,15 +230,22 @@ public final class GuiManager {
     public void handleGenderClick(Player player,int slot,ItemStack item) {
         var id=player.getUniqueId();
         var menu=choices.get(id);
-        if (menu==null || (slot!=11 && slot!=15) || item==null || !item.hasItemMeta()) return;
-        var gender=slot==11?CharacterGender.MALE:CharacterGender.FEMALE;
-        var tags=item.getItemMeta().getPersistentDataContainer();
-        if (!tags.has(genderKey,PersistentDataType.STRING)
-                || !gender.name().equals(tags.get(genderKey,PersistentDataType.STRING))) return;
+        if(menu==null || item==null || !item.hasItemMeta())return;
+        var holder=menu.holder();
+        if(player.getOpenInventory().getTopInventory().getHolder(false)!=holder || holder.styled() && !stepsReady(player))return;
+        var tag=item.getItemMeta().getPersistentDataContainer().get(genderKey,PersistentDataType.STRING);
+        var option=OriginSteps.gender(slot,holder.styled());
+        if(option!=null){
+            if(!holder.stepChoice.select(option.name(),tag))return;
+            OriginSteps.button(holder.getInventory(),genderKey,tag,option.label);
+            return;
+        }
+        if(!holder.stepChoice.confirms(slot,tag))return;
+        var gender=CharacterGender.valueOf(tag);
         plugin.getServer().getScheduler().runTask(plugin,()->{
             if (!isValidOpenGui(player,AshenGuiHolder.GuiType.GENDER_SELECTION)
                     || player.getOpenInventory().getTopInventory().getHolder()!=menu.holder()
-                    || !choices.remove(id,menu)) return;
+                    || !holder.stepChoice.confirms(slot,tag) || !choices.remove(id,menu)) return;
             player.closeInventory();
             plugin.getIdentity().choose(player,menu.token(),gender);
         });
@@ -261,14 +266,18 @@ public final class GuiManager {
         SelectionResult eligibility = characterManager.canSelectClass(cached.orElse(null));
         if (!eligibility.isSuccess()) {
             player.sendMessage(MessageUtils.warn(eligibility.getMessage()));
+            if(eligibility==SelectionResult.TUTORIAL_NOT_COMPLETED && plugin.getCombat()!=null){
+                String hint=plugin.getCombat().trainingHint(player);
+                if(hint!=null && !hint.isBlank())player.sendMessage(MessageUtils.info(hint));
+            }
             return false;
         }
-
-        openGuis.put(uuid, AshenGuiHolder.GuiType.CLASS_SELECTION);
         BlacksmithGui smith = player.hasPermission(com.ashenrealms.rpg.commands.AshenCommand.PERM_BLACKSMITH)
                 ? plugin.getBlacksmithGui() : null;
         CharacterData profile = cached.orElseThrow();
-        player.openInventory(ClassSelectionGui.create(classKey, smith, profile.getGold(), profile.getRace(), RoyalUi.ready(player)));
+        var inventory=ClassSelectionGui.create(classKey,smith,profile.getGold(),profile.getRace(),stepsReady(player));
+        if(player.openInventory(inventory)==null || player.getOpenInventory().getTopInventory().getHolder(false)!=inventory.getHolder(false))return false;
+        openGuis.put(uuid,AshenGuiHolder.GuiType.CLASS_SELECTION);
         return true;
     }
 
@@ -354,18 +363,17 @@ public final class GuiManager {
             return;
         }
 
-        Optional<PlayerClass> slotClassOpt = ClassSelectionGui.getClassForSlot(rawSlot);
-        if (slotClassOpt.isEmpty() || clickedItem == null || !clickedItem.hasItemMeta()) {
+        if(!(player.getOpenInventory().getTopInventory().getHolder(false) instanceof AshenGuiHolder holder)
+                || holder.styled() && !stepsReady(player) || clickedItem==null || !clickedItem.hasItemMeta())return;
+        var role=OriginSteps.role(rawSlot,holder.styled());
+        String classId=clickedItem.getItemMeta().getPersistentDataContainer().get(classKey,PersistentDataType.STRING);
+        if(role!=null){
+            if(!holder.stepChoice.select(role.getId(),classId))return;
+            OriginSteps.button(holder.getInventory(),classKey,classId,role.getDisplayName());
             return;
         }
-
-        ItemMeta meta = clickedItem.getItemMeta();
-        String classId = meta.getPersistentDataContainer().get(classKey, PersistentDataType.STRING);
-        Optional<PlayerClass> pdcClassOpt = PlayerClass.fromId(classId);
-        if (pdcClassOpt.isEmpty() || pdcClassOpt.get() != slotClassOpt.get()) {
-            player.sendMessage(MessageUtils.error(SelectionResult.INVALID_SELECTION.getMessage()));
-            return;
-        }
+        if(!holder.stepChoice.confirms(rawSlot,classId))return;
+        PlayerClass chosenClass=PlayerClass.fromId(classId).orElseThrow();
 
         SelectionResult preCheck = characterManager.canSelectClass(characterManager.getCached(uuid).orElse(null));
         if (!preCheck.isSuccess()) {
@@ -379,7 +387,7 @@ public final class GuiManager {
             return;
         }
 
-        PlayerClass chosenClass = slotClassOpt.get();
+
         openGuis.remove(uuid);
         player.closeInventory();
         player.sendMessage(MessageUtils.info("Đang lưu lựa chọn Class " + chosenClass.getDisplayName() + "..."));

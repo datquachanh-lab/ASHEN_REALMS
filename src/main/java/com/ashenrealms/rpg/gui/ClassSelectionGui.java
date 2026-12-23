@@ -21,7 +21,7 @@ import java.util.Optional;
  */
 public final class ClassSelectionGui {
 
-    public static final int INVENTORY_SIZE = 27;
+    public static final int INVENTORY_SIZE = 54;
     private static final int[] CLASS_SLOTS = {10, 12, 14, 16};
 
     private ClassSelectionGui() {
@@ -72,11 +72,11 @@ public final class ClassSelectionGui {
     }
 
     static Inventory create(NamespacedKey classKey, BlacksmithGui smith, long gold, Race race, boolean styled) {
-        AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.CLASS_SELECTION);
+        AshenGuiHolder holder = new AshenGuiHolder(AshenGuiHolder.GuiType.CLASS_SELECTION,styled);
         Inventory inventory = Bukkit.createInventory(
                 holder,
                 INVENTORY_SIZE,
-                styled ? RoyalUi.page(2) : Component.text("AshenRPG - Chọn Class", NamedTextColor.GOLD, TextDecoration.BOLD)
+                styled ? RoyalUi.step(7) : Component.text("✦ Chọn lớp", NamedTextColor.DARK_PURPLE, TextDecoration.BOLD)
         );
         holder.setInventory(inventory);
 
@@ -88,20 +88,25 @@ public final class ClassSelectionGui {
             inventory.setItem(slot, filler);
         }
 
-        PlayerClass[] classes = PlayerClass.values();
-        for (int i = 0; i < classes.length && i < CLASS_SLOTS.length; i++) {
-            PlayerClass playerClass = classes[i];
+        var icons=new java.util.EnumMap<PlayerClass,ItemStack>(PlayerClass.class);
+        for (PlayerClass playerClass:PlayerClass.values()) {
             List<Component> prices = smith == null ? List.of() : smith.classPreview(playerClass, gold);
             List<Component> lore = description(playerClass, race, prices);
 
             ItemStack icon = ItemBuilder.of(playerClass.getIconMaterial())
+                    .icon(styled?OriginSteps.EMPTY:null)
                     .name(Component.text(playerClass.getDisplayName(), NamedTextColor.LIGHT_PURPLE, TextDecoration.BOLD))
                     .lore(lore)
                     .hideFlags()
                     .persistentString(classKey, playerClass.getId())
                     .build();
-            inventory.setItem(CLASS_SLOTS[i], icon);
+            icons.put(playerClass,icon);
         }
+        for(int i=0;i<INVENTORY_SIZE;i++){
+            var role=OriginSteps.role(i,styled);
+            if(role!=null)inventory.setItem(i,icons.get(role));
+        }
+        OriginSteps.button(inventory,classKey,null,null);
 
         return inventory;
     }

@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit118 · Chọn giới tính và lớp](review/m4/STEPS118.md)** · [Bảy cặp chân dung và bốn thẻ lớp](review/m4/steps118.png), đổi thẻ trước khi lưu bằng ngọc lục bảo. [2.152/2.152 hồi quy](review/m4/steps118-offline.json). [Paper](review/m4/steps118-paper.json) kiểm 1.512 ô có và không có pack, restart sạch. Chưa thử thao tác bằng client.
+
 **[Summit117 · Bảng chọn chủng tộc](review/m4/ORIGINS117.md)** · [14 chân dung](review/m4/origins117.png) theo 7 quê hương, xác nhận riêng bằng ngọc lục bảo. [2.149/2.149 hồi quy](review/m4/origins117-offline.json). [Paper](review/m4/origins117-paper.json) kiểm 108 ô và 3 trình xử lý chống đói, restart sạch. Chưa thử chọn bằng client.
 
 **Summit116 · Hồi phục và Thần Ấn** · Trong thế giới RPG, Survival và Adventure giữ 20/20 thức ăn. Sau 6 giây ngoài giao tranh, HP hồi cơ bản 3% trần mỗi giây hoặc 6% trong vùng an toàn. Không cộng hồi Vanilla. Cấu hình mới bật `progression.passive-recovery`, cấu hình cũ đặt false vẫn tắt. `/ashen quest relics [1-7]` dùng biên nhận nhiệm vụ hiện có, không cấp lại đồ. [55/55 tập trung và 2.146/2.146 hồi quy](review/m4/rest116-offline.json). [Paper](review/m4/rest116-paper.json) khởi động và restart sạch. Chưa kiểm đói, HP hay đọc truyện trên người chơi thật.
