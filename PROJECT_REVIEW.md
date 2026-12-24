@@ -1,5 +1,7 @@
 ## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
 
+**[Summit133 · Giữ đồ riêng cho playtest](review/m4/INVENTORY133.md)** · Paper kiểm 11 thế giới qua bật, restart và hoàn nguyên. Core và gói hình ảnh giữ nguyên Summit132. Chưa thử chết bằng client.
+
 **[Summit132 · Một gói giao diện và quái cho máy khác](review/m4/EXPEDITION132.md)** · 2.203/2.203 hồi quy. Paper đã nạp chế độ HTTPS tùy chọn và quay lại hai gói localhost sau restart. Chưa phát qua VPN hoặc kiểm bằng client, F1-03 còn mở.
 
 **[Summit131 · HP và mô hình quái](review/m4/VISUALS131.md)** · Paper kiểm Guardian 5.320 → 2.660 HP, dọn tracker và nhãn khi chết. Giữ NMinimap. F1-02 và F1-05 vẫn chờ hình ảnh client.

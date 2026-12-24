@@ -1,0 +1,124 @@
+{
+  "paper_sha256": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+  "core": "733230eebbefbb36a7c84ed30e82b0fa31886bea1ebc16f2486af7d1e528712b",
+  "uid_files_matching": 9,
+  "migrations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "client": "NOT_RUN",
+  "gameplay": "NOT_RUN",
+  "online_auth": "NOT_RUN",
+  "fresh": {
+    "log_sha256": "ff7194671350f6b3f3206f66781ad94c99c8d6f738ecc70cdb0dfbc44b00a735",
+    "bytes_served": {
+      "BetterModel/build.zip": 6846087,
+      "AshenRPG/AshenRoyalRegalia.zip": 76821854
+    },
+    "exit": 0,
+    "players": 0,
+    "db_integrity": "ok",
+    "character_rows": 0,
+    "offline_key_failure": true,
+    "maps_ready_except_hub": 8,
+    "startup_seconds": 40.669,
+    "hostname_fallback_count": 2
+  },
+  "restart": {
+    "log_sha256": "e4b7109eb5b2b04a54132388143f4a2692b669176033b1b64bed17c2805a659a",
+    "bytes_served": {
+      "AshenRPG/AshenRoyalRegalia.zip": 76821854,
+      "BetterModel/build.zip": 6846087
+    },
+    "exit": 0,
+    "players": 0,
+    "db_integrity": "ok",
+    "character_rows": 0,
+    "offline_key_failure": true,
+    "maps_ready_except_hub": 8,
+    "startup_seconds": 26.7,
+    "hostname_fallback_count": 2
+  },
+  "kit": "38d77a9d6620edfa1ecc7b17ecf31f0ca15c92bbf45fe2a7290666a841313192",
+  "base": "e30a11dd67b6e9dec4470b81953f15541890f45207a80988082edf8acb48b20b",
+  "unchanged": 762,
+  "regalia": "17ebd541986714aedd9e1277e2e513af5362b57a86a6f0a849f607768fa6a158",
+  "bridge": "c81cd9678227ae82b63cf3a21226960713174623d683693cc7523837cf72b585",
+  "release": "HOLD",
+  "plugin": "95e5bbc64c70e63a8e1852482399c047c69c997c59d3cefd71e0b2323f6cda7a",
+  "sources": {
+    "KeepPolicy.java": "9dc91137e8d412cff901ccbd73f90bfa55c81317f4d9bf84febec67731d109be",
+    "KeepPolicyTest.java": "225f91320a01a5ce3a78b931b564fd88b0ed1ff6005ee43b34a5fd71741f9d91",
+    "PlaytestInventory.java": "4767bef710a8133cd3639d9caabd5280c31f113369801f1309f67c75f1983212"
+  },
+  "observations": {
+    "fresh": {
+      "verified": "Inventory133 verified mode=keep worlds=11 changed=11",
+      "backup": "ae83f8689f084c7da55873cc2b5f4c20816f6cb69e028bfb8662ccaca92a3939",
+      "stored": {
+        "floor_01_valthera": true,
+        "floor_02_sylvaris": true,
+        "floor_03_khaz_drumm": true,
+        "floor_04_drakgor": true,
+        "floor_05_noctharis": true,
+        "floor_06_draconis": true,
+        "floor_07_aetherion": true,
+        "world_eternal_nexus": true,
+        "world_nexus": true,
+        "world_nexus_nether": true,
+        "world_nexus_the_end": true
+      },
+      "exit": 0,
+      "log": "ff7194671350f6b3f3206f66781ad94c99c8d6f738ecc70cdb0dfbc44b00a735",
+      "integrity": "ok",
+      "players": 0
+    },
+    "restart": {
+      "verified": "Inventory133 verified mode=keep worlds=11 changed=0",
+      "backup": "ae83f8689f084c7da55873cc2b5f4c20816f6cb69e028bfb8662ccaca92a3939",
+      "stored": {
+        "floor_01_valthera": true,
+        "floor_02_sylvaris": true,
+        "floor_03_khaz_drumm": true,
+        "floor_04_drakgor": true,
+        "floor_05_noctharis": true,
+        "floor_06_draconis": true,
+        "floor_07_aetherion": true,
+        "world_eternal_nexus": true,
+        "world_nexus": true,
+        "world_nexus_nether": true,
+        "world_nexus_the_end": true
+      },
+      "exit": 0,
+      "log": "e4b7109eb5b2b04a54132388143f4a2692b669176033b1b64bed17c2805a659a",
+      "integrity": "ok",
+      "players": 0
+    },
+    "restore": {
+      "verified": "Inventory133 verified mode=restore worlds=11 changed=11",
+      "backup": "ae83f8689f084c7da55873cc2b5f4c20816f6cb69e028bfb8662ccaca92a3939",
+      "stored": {
+        "floor_01_valthera": false,
+        "floor_02_sylvaris": false,
+        "floor_03_khaz_drumm": false,
+        "floor_04_drakgor": false,
+        "floor_05_noctharis": false,
+        "floor_06_draconis": false,
+        "floor_07_aetherion": false,
+        "world_eternal_nexus": false,
+        "world_nexus": false,
+        "world_nexus_nether": false,
+        "world_nexus_the_end": false
+      },
+      "exit": 0,
+      "log": "57c4b71d1547a5cac3385623fb3efc7e7ffce57b6056930f106b8637b9a493b7",
+      "integrity": "ok",
+      "players": 0
+    }
+  },
+  "offline": "Inventory133 mixed defaults, restart, restore, identity rejection, corruption and rollback verified",
+  "death_with_inventory": "NOT_RUN",
+  "late_world_warnings": 31
+}
