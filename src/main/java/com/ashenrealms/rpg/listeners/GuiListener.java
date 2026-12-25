@@ -47,7 +47,7 @@ public final class GuiListener implements Listener {
     @EventHandler(priority=EventPriority.MONITOR)
     public void onPack(org.bukkit.event.player.PlayerResourcePackStatusEvent event){
         if(event.getStatus()==org.bukkit.event.player.PlayerResourcePackStatusEvent.Status.SUCCESSFULLY_LOADED
-                && com.ashenrealms.rpg.gui.RoyalUi.REGALIA_PACK.equals(event.getID()))
+                && guiManager.isRegaliaPack(event.getID()) && com.ashenrealms.rpg.gui.RoyalUi.regalia(event.getPlayer()))
             guiManager.upgradeRacePanel(event.getPlayer());
     }
 

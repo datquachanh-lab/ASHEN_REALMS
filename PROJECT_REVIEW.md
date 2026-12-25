@@ -1,4 +1,20 @@
-## Tiến độ 24/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
+## Tiến độ 25/12/2026 · Bản phát triển đến M6 · RELEASE HOLD
+
+**[Summit141 · Sân mở và phần thưởng Warden](review/m4/OPEN141.md)** · 25/12/2026 · 386/386 tập trung, 2.239/2.239 hồi quy. Luật playtest thay thế hướng dẫn ghép mảnh 138–140. Chưa triển khai bản mới.
+
+**[Summit140 · Bảng mảnh cá nhân và chợ Nexus](review/m4/KEYBOARD140.md)** · 2.235/2.235 hồi quy. Paper đã đối chiếu 63 mã hàng, 189 biên nhận và tổng vàng trên tám ví thử. Chưa nhấp chat bằng client.
+
+**[Summit139 · Quyền săn theo từng người](review/m4/LAIR139.md)** · 2.229/2.229 hồi quy và 1 ca riêng cho hồ sơ đủ ấn. Kiểm 28 sân trên địa hình Paper với vị trí người chơi mô phỏng. Chưa chạy client.
+
+**[Summit138 · Mảnh triệu hồi, hòm săn và chìa Guardian](review/m4/FRAGMENTS138.md)** · 7 tầng, 28 mini-boss, 63 mã giao dịch. Hồi quy 2.226/2.226. Paper đã kiểm giao dịch trên ví thử và khởi động lại. Chưa kiểm chiến đấu bằng client. RELEASE HOLD.
+
+**[Summit137 · Xem trước số dư chợ](review/m4/market137-offline.json)** · Hồi quy 2.220/2.220. Kiểm tra tranh mua trên Paper thuộc bản 138.
+
+**[Summit136 · Nhận diện gói máy chủ và minimap nội bộ](review/m4/REGALIA136.md)** · 2.214/2.214 hồi quy. Paper kiểm ID gói với trạng thái mô phỏng và đối chiếu hai ZIP thật sau restart. Client và phát hành chưa nghiệm thu.
+
+**[Summit135 · Gói minimap đúng bản playtest](review/m4/MAPFIX135.md)** · 2.212/2.212 hồi quy. Tái tạo ZIP khớp SHA-256. Paper kiểm nhận diện pack và đăng ký GPS qua restart. Chưa phát lên server chơi thật.
+
+**[Summit134 · Chỉ đường trên minimap](review/m4/PASSAGE134.md)** · [Ảnh từ dữ liệu Paper](review/m4/passage134-gps.png). Thay hạt sáng bằng tuyến riêng cho từng người. Đã kiểm 42 tuyến bãi săn ngoại tuyến, sự kiện NMinimap trên Paper với người xem mô phỏng. Chưa kiểm góc quay client.
 
 **[Summit133 · Giữ đồ riêng cho playtest](review/m4/INVENTORY133.md)** · Paper kiểm 11 thế giới qua bật, restart và hoàn nguyên. Core và gói hình ảnh giữ nguyên Summit132. Chưa thử chết bằng client.
 

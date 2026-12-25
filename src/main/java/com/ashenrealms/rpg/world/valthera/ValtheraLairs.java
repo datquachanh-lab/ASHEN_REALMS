@@ -12,6 +12,14 @@ import com.ashenrealms.rpg.world.valthera.Valthera.*;
 public final class ValtheraLairs {
     public record Viewer(Point point,double y,boolean admitted) {}
     private record Offset(int x,int z){}
+    /** One immutable observation per player per pulse. Even a locked spectator occupies space. */
+    public record Visitor(Viewer viewer,String territory,java.util.Set<Integer> bound){
+        public Visitor { bound=java.util.Set.copyOf(bound); }
+        public Viewer forBoss(int floor,String mob){
+            if(viewer.admitted() && mob.equals(territory))return viewer;
+            return new Viewer(viewer.point(),viewer.y(),false);
+        }
+    }
     private static final List<Offset> SITES=sites();
     private static List<Offset> sites(){
         var list=new ArrayList<Offset>();

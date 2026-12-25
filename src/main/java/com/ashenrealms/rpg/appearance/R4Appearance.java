@@ -51,6 +51,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
         String hash = HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(data));
         if (!com.ashenrealms.rpg.gui.RoyalUi.REGALIA_SHA1.equals(hash)
                 && !com.ashenrealms.rpg.gui.RoyalUi.ATLAS_SHA1.equals(hash)
+                && !com.ashenrealms.rpg.gui.RoyalUi.NDC_SHA1.equals(hash)
                 && !com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1.equals(hash)
                 && !"b5579a527d03028dbd76ea433d2737432947e5d3".equals(hash)
                 && !"4bb094fabb1a6aa7afb32ea6b4dac512ae1bd9ca".equals(hash)
@@ -76,6 +77,7 @@ public final class R4Appearance implements Listener, AutoCloseable, AppearanceSi
 
     // Size is a pre-allocation guard. Only an exact digest match admits a large archive.
     private static final java.util.Map<Long,String> LARGE_REGALIA = java.util.Map.ofEntries(
+            java.util.Map.entry(76_821_868L, "744351111447f6d748535d4f8ec378d093bf6be7e89d726574ec61ec890ebad8"), // Hunt NDC
             java.util.Map.entry(76_821_854L, "17ebd541986714aedd9e1277e2e513af5362b57a86a6f0a849f607768fa6a158"), // Hunt
             java.util.Map.entry(76_289_396L, "1dc4d4dee9134965a0bc95f80224fddd9704fb025f65a92190e70a76648c7888"), // Tower atlas
             java.util.Map.entry(76_283_244L, "39041947bb4414e4c84236dc5d94ad998358f6c92cd98c4b800c7430afaa71d2"), // Character steps

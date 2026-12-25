@@ -42,7 +42,7 @@ class HuntDirectoryArenaTrailTest {
                 assertFalse(trail.sameDestination(guide.route(2,slot,1,cx,cz,live)));
                 assertNull(guide.route(1,slot,1,end.x()+.5,end.z()+.5,ready));
                 assertNull(guide.route(1,slot,1,area.center().x()+.5,area.center().z()+.5,live));
-                assertNull(guide.route(1,slot,1,-950,950,ready));
+                assertTrue(trail.sameDestination(guide.route(1,slot,1,-950,950,ready)));
                 assertEquals(GuardianRoad.State.HEIGHT,guardian.new Follow(road).sample(0,end.x()+.5,y+3,end.z()+.5));
                 for(int start=-1;start<6;start++){
                     var p=start<0?atlas.city():atlas.waypoint(start).orElseThrow();

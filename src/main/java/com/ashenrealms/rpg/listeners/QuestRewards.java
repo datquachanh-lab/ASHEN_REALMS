@@ -15,7 +15,7 @@ final class QuestRewards {
         new TreeMap<>(reward.stones()).forEach((id,n)->parts.add("§b+"+n+" "+
                 (id.matches("stone_t[1-6]")?"đá T"+id.substring(7):id)));
         for(String proof:new TreeSet<>(reward.proofs())){
-            if(proof.equals("challenge_key_world_0"+floor))parts.add("§6+ Chìa khóa thử thách");
+            if(proof.equals("challenge_key_world_0"+floor))parts.add("§6+ Chìa khóa nhiệm vụ · Đăng ký tại sân Guardian");
             else if(proof.equals("floor_0"+floor+"_seal"))parts.add("§6+ Ấn "+TowerPortal.floorName(floor));
             else parts.add("§a+ "+DivineMark.title(proof));
         }

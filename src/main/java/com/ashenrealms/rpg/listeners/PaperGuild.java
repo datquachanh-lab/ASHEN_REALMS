@@ -250,7 +250,7 @@ final class PaperGuild {
                 var lines=new StringJoiner("\n");
                 lines.add("§6Kho "+guild.name()+(stock.isEmpty()?" · Trống":""));
                 stock.forEach((id,count)->lines.add("§f"+id+" × "+count));
-                return lines+"\n"+STORAGE+"\n§7mat_floor_01–14 · stone_t1–7 · Chỉ bang chủ được phân phát.";
+                return lines+"\n"+STORAGE+"\n§7mat_floor_01–14 · stone_t1–7 · mảnh và hòm săn · Chỉ bang chủ được phân phát.";
             }));return;
         }
         if(args[2].equalsIgnoreCase("confirm")){

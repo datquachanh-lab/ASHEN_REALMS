@@ -42,11 +42,11 @@ class OriginSelectionTest {
     }
     @Test void glyphsAndTitleOffset(){
         String t=((net.kyori.adventure.text.TextComponent)RoyalUi.origins()).content();
-        assertEquals(24,t.length());
-        for(int i=0,cursor=32;i<12;i++){
+        assertEquals(48,t.length());
+        for(int i=0,cursor=32;i<24;i++){
             cursor+=t.charAt(2*i)-0xe100;
             assertEquals(i%4*56,cursor);
-            assertEquals(0xed00+i,(int)t.charAt(2*i+1));
+            assertEquals(i<12?0xed00+i:0xeb10+i-12,(int)t.charAt(2*i+1));
             cursor+=57;
         }
     }

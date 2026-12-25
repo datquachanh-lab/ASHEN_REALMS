@@ -34,15 +34,15 @@ final class SpellDisplays {
 
     private static Material material(SpellFrame.Hue hue) {
         return switch(hue) {
-            case LIGHT -> Material.WHITE_CONCRETE;
-            case GOLD -> Material.YELLOW_CONCRETE;
-            case FIRE -> Material.ORANGE_CONCRETE;
+            case LIGHT -> Material.SEA_LANTERN;
+            case GOLD -> Material.GOLD_BLOCK;
+            case FIRE -> Material.SHROOMLIGHT;
             case MINT -> Material.EMERALD_BLOCK;
-            case ICE -> Material.LIGHT_BLUE_CONCRETE;
-            case VOID -> Material.PURPLE_CONCRETE;
-            case ROSE -> Material.MAGENTA_CONCRETE;
-            case COPPER -> Material.CUT_COPPER;
-            case EMBER -> Material.RED_CONCRETE;
+            case ICE -> Material.PACKED_ICE;
+            case VOID -> Material.AMETHYST_BLOCK;
+            case ROSE -> Material.PEARLESCENT_FROGLIGHT;
+            case COPPER -> Material.WAXED_COPPER_BLOCK;
+            case EMBER -> Material.MAGMA_BLOCK;
         };
     }
 

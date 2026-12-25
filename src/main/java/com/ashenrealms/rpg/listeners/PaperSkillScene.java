@@ -176,9 +176,20 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
             Location eye=p.getEyeLocation();Vector facing=eye.getDirection();
             Vector center=p.getLocation().toVector();
             if(c.skill().range()>0) {
-                var hit=p.getWorld().rayTrace(eye,facing,c.skill().range(),FluidCollisionMode.NEVER,true,0,
+                boolean ground=placed(c);
+                double raySize=ground?1.35:0.0;
+                var hit=p.getWorld().rayTrace(eye,facing,c.skill().range(),FluidCollisionMode.NEVER,true,raySize,
                         e->e!=p && e instanceof LivingEntity && !(e instanceof ArmorStand));
-                center=hit==null?eye.toVector().add(facing.clone().multiply(c.skill().range())):hit.getHitPosition();
+                if(hit!=null && hit.getHitPosition()!=null) {
+                    center=hit.getHitPosition();
+                } else {
+                    center=eye.toVector().add(facing.clone().multiply(c.skill().range()));
+                    if(ground) {
+                        var down=p.getWorld().rayTraceBlocks(center.toLocation(p.getWorld()),new Vector(0,-1,0),16,FluidCollisionMode.NEVER,true);
+                        if(down!=null && down.getHitPosition()!=null) center=down.getHitPosition();
+                        else center.setY(p.getLocation().getY());
+                    }
+                }
             }
             return new Aim(c.life(),eye.toVector(),facing,center,combat.life.clock.monotonicNanos());
         });
@@ -194,7 +205,8 @@ final class PaperSkillScene implements CombatSkillBridge.Scene {
     }
     static boolean contains(BoundingBox box,Vector origin,Vector facing,double range,double radius,double angle,boolean ground) {
         Vector delta=nearest(box,origin).subtract(origin);double d=delta.length();
-        if(ground || range==0)return d<=radius;
+        if(ground)return Math.hypot(delta.getX(),delta.getZ())<=radius && Math.abs(delta.getY())<=Math.max(radius,4.0);
+        if(range==0)return d<=radius;
         if(angle>0)return d<=range && (d==0 || facing.dot(delta)/d>=Math.cos(Math.toRadians(angle*.5)));
         var rayBox=box.clone().expand(radius);
         return rayBox.contains(origin) || rayBox.rayTrace(origin,facing,range)!=null;

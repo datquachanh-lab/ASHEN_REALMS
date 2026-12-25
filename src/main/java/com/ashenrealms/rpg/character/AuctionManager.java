@@ -77,15 +77,7 @@ public final class AuctionManager {
         if(lot==null || !id.equals(lot.id()))throw new SQLException("Bad listing id");
         String payload=JSON.toJson(lot);
         verify(open,lot,OPEN,lot.seller,lot.generation,payload);
-        boolean listed;
-        try(var q=c.prepareStatement("SELECT seller_uuid,item_instance_id,price,created_at FROM auction_listings WHERE listing_id=?")){
-            q.setString(1,lot.key());
-            try(var r=q.executeQuery()){
-                listed=r.next();
-                if(listed && (!lot.seller.toString().equals(r.getString(1)) || !lot.reserve().equals(r.getString(2))
-                        || lot.price!=r.getLong(3) || lot.created!=r.getLong(4)))throw new SQLException("Altered listing");
-            }
-        }
+        boolean listed=listed(c,lot);
         Status status;
         if(listed){
             if(buy!=null || sell!=null || cancel!=null || !lot.mine(viewer))throw new SQLException("Conflicting listing");
@@ -123,15 +115,63 @@ public final class AuctionManager {
         verify(row,lot,OPEN,lot.seller,lot.generation,JSON.toJson(lot));
         return true;
     }
+    private static boolean listed(Connection c,Lot lot)throws SQLException{
+        boolean listed;
+        try(var q=c.prepareStatement("SELECT seller_uuid,item_instance_id,price,created_at FROM auction_listings WHERE listing_id=?")){
+            q.setString(1,lot.key());
+            try(var r=q.executeQuery()){
+                listed=r.next();
+                if(listed && (!lot.seller.toString().equals(r.getString(1)) || !lot.reserve().equals(r.getString(2))
+                        || lot.price!=r.getLong(3) || lot.created!=r.getLong(4)))throw new SQLException("Altered listing");
+            }
+        }
+        return listed;
+    }
+    private static boolean listingsFull(Connection c,UUID seller)throws SQLException{
+        try(var q=c.prepareStatement("SELECT count(*) FROM auction_listings WHERE seller_uuid=? AND listing_id LIKE 'lot1/%'")){
+            q.setString(1,seller.toString());
+            try(var r=q.executeQuery()){return !r.next() || r.getInt(1)>=10;}
+        }
+    }
+
+    public enum QuoteState { READY, CLOSED, SHORT_GOLD, SHORT_STOCK, FULL, OVERFLOW }
+    public record Quote(QuoteState state,long gold,long stock){}
+
+    /** Read-only snapshot. Never reserves a lot or replaces checks in list/close. */
+    public CompletableFuture<Quote> quote(Member viewer,Lot lot,boolean posting){
+        return db.forGeneration(viewer.id(),viewer.generation(),c->{
+            if(db.requiresReconciliation() || !active(c,viewer))throw new SQLException("Quote unavailable");
+            boolean mine=lot.mine(viewer);
+            if((posting && !mine) || (viewer.id().equals(lot.seller) && !mine))
+                throw new SQLException("Invalid quote owner");
+            if(posting){
+                if(issued(c,lot) || listed(c,lot))throw new SQLException("Existing listing");
+            }else{
+                if(!issued(c,lot) || GenerationFence.state(c,lot.seller)!=lot.generation)
+                    throw new SQLException("Unverified seller or lot");
+                if(!listed(c,lot))return new Quote(QuoteState.CLOSED,0,0);
+                for(String action:List.of(SELL,BUY,CANCEL))
+                    if(ledger.findByTxId(c,lot.tx(action)).isPresent())throw new SQLException("Conflicting listing");
+            }
+            long gold=repo.findGold(c,viewer.id()).orElseThrow();
+            long stock=wallet.getBalance(c,viewer.id(),lot.asset);
+            if(gold<0 || stock<0)throw new SQLException("Invalid balance");
+            QuoteState state=QuoteState.READY;
+            if(posting){
+                if(listingsFull(c,viewer.id()))state=QuoteState.FULL;
+                else if(stock<lot.count)state=QuoteState.SHORT_STOCK;
+            }else if(stock>Long.MAX_VALUE-lot.count)state=QuoteState.OVERFLOW;
+            else if(!mine && gold<lot.price)state=QuoteState.SHORT_GOLD;
+            return new Quote(state,gold,stock);
+        });
+    }
+
     public CompletableFuture<Result> list(Member seller,Lot lot){
         if(!lot.mine(seller))return CompletableFuture.completedFuture(Result.DENIED);
         return ValtheraLoot.atomic(db,seller.id(),seller.generation(),c->{
             if(!active(c,seller))return Result.DENIED;
             if(issued(c,lot))return Result.REPLAY;
-            try(var q=c.prepareStatement("SELECT count(*) FROM auction_listings WHERE seller_uuid=? AND listing_id LIKE 'lot1/%'")){
-                q.setString(1,seller.id().toString());
-                try(var r=q.executeQuery()){if(!r.next()||r.getInt(1)>=10)return Result.LIMIT;}
-            }
+            if(listingsFull(c,seller.id()))return Result.LIMIT;
             if(!wallet.debit(c,seller.id(),lot.asset,lot.count))return Result.INSUFFICIENT;
             try(var s=c.prepareStatement("INSERT INTO auction_listings(listing_id,seller_uuid,item_instance_id,price,created_at) VALUES(?,?,?,?,?)")){
                 s.setString(1,lot.key());s.setString(2,seller.id().toString());s.setString(3,lot.reserve());

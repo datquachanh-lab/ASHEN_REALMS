@@ -8,7 +8,10 @@ class RoyalUiTest {
         for (var type:AshenGuiHolder.GuiType.values()) {
             assertFalse(AshenGuiHolder.coversInventory(type,false,true));
             assertFalse(AshenGuiHolder.coversInventory(type,true,false));
-            assertEquals(type==AshenGuiHolder.GuiType.BLACKSMITH || type==AshenGuiHolder.GuiType.PROFILE,
+            assertEquals(type==AshenGuiHolder.GuiType.BLACKSMITH || type==AshenGuiHolder.GuiType.PROFILE
+                    || type==AshenGuiHolder.GuiType.SKILLS
+                    || type==AshenGuiHolder.GuiType.RACE_SELECTION || type==AshenGuiHolder.GuiType.GENDER_SELECTION
+                    || type==AshenGuiHolder.GuiType.CLASS_SELECTION,
                     AshenGuiHolder.coversInventory(type,true,true));
         }
     }

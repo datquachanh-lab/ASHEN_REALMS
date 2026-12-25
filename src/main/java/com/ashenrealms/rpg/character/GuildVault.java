@@ -22,7 +22,7 @@ public final class GuildVault {
     private record Receipt(UUID tx,String guild,UUID founder,long founderGeneration,UUID member,
                            long memberGeneration,boolean deposit,String material,int quantity){}
     public static boolean allowed(String id){
-        return id!=null && id.matches("mat_floor_(0[1-9]|1[0-4])|stone_t[1-7]");
+        return com.ashenrealms.rpg.world.valthera.BossFragments.tradable(id) || id!=null && id.matches("mat_floor_(0[1-9]|1[0-4])|stone_t[1-7]");
     }
     private static String prefix(Guild g){return "guild/"+g.nonce()+"/";}
     static Map<String,Long> contents(Connection c,Guild g)throws SQLException{

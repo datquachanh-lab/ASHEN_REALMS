@@ -14,11 +14,18 @@ final class MarketSuggestions {
         codes.add("gold");
         for (int i = 1; i <= 7; i++) codes.add("stone_t" + i);
         for (int i = 1; i <= 14; i++) codes.add(String.format(Locale.ROOT, "mat_floor_%02d", i));
+        for(int floor=1;floor<=7;floor++){
+            codes.add("chest_"+floor);
+            for(int slot=1;slot<=4;slot++){
+                codes.add("summon_"+floor+"_"+slot);
+                codes.add("key_"+floor+"_"+slot);
+            }
+        }
         return List.copyOf(codes);
     }
 
     private static List<String> filter(List<String> choices, String prefix) {
-        return choices.stream().filter(s -> s.regionMatches(true, 0, prefix, 0, prefix.length())).toList();
+        return choices.stream().filter(s->!prefix.isEmpty() || !com.ashenrealms.rpg.world.valthera.BossFragments.tradable(s)).filter(s -> s.regionMatches(true, 0, prefix, 0, prefix.length())).toList();
     }
 
     static List<String> auction(String[] args) {
@@ -26,8 +33,13 @@ final class MarketSuggestions {
             return filter(List.of("wallet", "find", "sell", "mine", "page", "history"), args[0]);
         if (args.length != 2) return List.of();
         return switch (args[0].toLowerCase(Locale.ROOT)) {
-            case "wallet" -> filter(List.of("1", "2", "3", "4"), args[1]);
-            case "sell", "find" -> filter(ASSETS.subList(1, ASSETS.size()), args[1]);
+            case "wallet" -> filter(java.util.stream.IntStream.rangeClosed(1,14).mapToObj(Integer::toString).toList(), args[1]);
+            case "find" -> {
+                var choices=new ArrayList<>(List.of("t1","t2","t3","t4","t5","t6","t7"));
+                choices.addAll(ASSETS.subList(1,ASSETS.size()));
+                yield filter(choices,args[1]);
+            }
+            case "sell" -> filter(ASSETS.subList(1, ASSETS.size()), args[1]);
             default -> List.of();
         };
     }

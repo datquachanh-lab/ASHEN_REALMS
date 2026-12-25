@@ -1,0 +1,31 @@
+{
+  "baseline": {
+    "playtest_on_disk_sha256": {
+      "AshenRPG.jar": "2d4083a866676585069d753e07f162ec87358db21ec83a9509b4484c6657e960",
+      "ValtheraVisuals.jar": "d923352cb8a86e5ad0801adcbb04b55bbfbfac8a556c71f8c51f8804ae2edb84"
+    },
+    "local_pack_sha1": "0d46035d25bd34a7a20b85ac22b0fc719b696c17",
+    "cover_tiles": 24,
+    "grips": 147
+  },
+  "development": {
+    "path": ".runtime_sandbox/m4_townwalk141d",
+    "inputs_sha256": "8dfe4d70b16ef660defa6eaf93ed6a83ede8a7988e787b085d81c4cf92bbc210",
+    "inputs": 793,
+    "focused": {
+      "passed": 386,
+      "reports": 49,
+      "log_sha256": "dfc82476d8c49e5ad7e71c5cc932f2279e79969005aec3f20d8b4f9335b6204c"
+    },
+    "regression": {
+      "passed": 2239,
+      "reports": 339,
+      "log_sha256": "5eaa24614ca20c2dfaef12010de62690706d67f2785b2aa554d9ae8be54e2752"
+    },
+    "probe": "48 synthetic kills, 48 replays, 96 wallets, support gold=3448 drops={chest_1=6, key_1_1=4, key_1_2=2, key_1_3=3, key_1_4=2, summon_1_1=3, summon_1_2=5, summon_1_3=4, summon_1_4=7}",
+    "probe_source_sha256": "aee1ca461697a2794488c58970e3d3a2e9bd926ce1b21c4110ef16399c3f69e5",
+    "probe_log_sha256": "92baa77ec71c5ef97ca79f135fab7025d09d63e5736ab842a54fe8f348cd02d1",
+    "paper": "NOT_RUN",
+    "client": "NOT_RUN"
+  }
+}

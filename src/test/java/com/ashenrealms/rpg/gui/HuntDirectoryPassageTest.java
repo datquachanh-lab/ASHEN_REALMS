@@ -27,6 +27,45 @@ class HuntDirectoryPassageTest {
         return new HuntDirectory(world,f==1?rules.atlas():u.atlas(),id->book.require(world,id).mob(),
                 f==1?rules.quests():u.quests(),rules);
     }
+    @Test void routeTracksEachFloorBeforeAndAfterUnlock()throws Exception{
+        int first=1;
+        int[] goals={8,16,23,30,37,45,50};
+        for(int f=1;f<=goals.length;f++){
+            var g=guide(f);
+            int goal=goals[f-1];
+            for(int level=first;level<goal;level++){
+                var plan=g.passage(visit(level,goal,false,true),95,175,0,r->fail());
+                assertEquals(HuntDirectory.Next.TRAIN,plan.next(),"floor "+f+" level "+level);
+                assertEquals("/ashen hunt guide",plan.button().clickEvent().value());
+                assertTrue(plan.lines().get(1).contains(g.tip(95,175,level).label()));
+            }
+            var open=visit(goal,goal,true,true);
+            var plan=g.passage(open,95,175,0,r->true);
+            assertEquals(HuntDirectory.Next.RETURN,plan.next());
+            assertEquals("/ashen tower",plan.button().clickEvent().value());
+            assertNull(g.passage(open,95,175,0,r->false).button());
+            assertNull(g.passage(visit(goal,goal,false,true),95,175,0,r->fail()).button());
+            assertNull(g.passage(visit(goal,goal,true,false),95,175,0,r->fail()).button());
+            first=goal+1;
+        }
+    }
+    @Test void sylvarisDoesNotLeadUnderlevelledOrStaleRowsIntoCombat()throws Exception{
+        var g=guide(2);
+        var low=g.passage(visit(8,16,false,true),0,0,0,r->fail());
+        assertNull(low.button());
+        assertTrue(low.lines().stream().anyMatch(s->s.contains("Quái từ cấp 9")));
+        assertNull(g.passage(visit(9,16,false,true),0,0,XpProgression.requiredXp(9),r->fail()).button());
+        assertNull(g.passage(visit(9,16,false,true),0,0,-1,r->fail()).button());
+        assertNull(g.passage(visit(9,16,false,true),Double.NaN,0,0,r->fail()).button());
+        assertNull(g.passage(visit(9,16,true,true),0,0,0,r->fail()).button());
+        assertNull(g.passage(visit(9,23,false,true),0,0,0,r->fail()).button());
+    }
+    @Test void unavailableNextFloorStillAllowsReturnToNexus()throws Exception{
+        var g=guide(1);
+        var plan=g.passage(visit(8,8,true,true),95,175,820,r->r.origin.world().equals(TowerPortal.FLOORS.getFirst()));
+        assertEquals(HuntDirectory.Next.RETURN,plan.next());
+        assertTrue(plan.lines().getLast().contains("chưa hoạt động"));
+    }
     @Test void remainingXpToSealIsDifferentFromForecastToNextLevel()throws Exception{
         var g=guide(1);
         var hints=g.passageHints(visit(6,8,false,true),95,175,XpProgression.requiredXp(6)-1,r->fail());

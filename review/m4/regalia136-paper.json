@@ -1,0 +1,77 @@
+{
+  "paper_sha256": "5ee4f542f628a14c644410b08c94ea42e772ef4d29fe92973636b6813d4eaffc",
+  "core": "cee9451f00d7b0491249fd9d53639c5187542203552557f1df0adecc5e5a0173",
+  "uid_files_matching": 9,
+  "migrations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "client": "NOT_RUN",
+  "gameplay": "NOT_RUN",
+  "online_auth": "NOT_RUN",
+  "fresh": {
+    "log_sha256": "bb40beaa5dfc8cd2a5a51813a7ae95a5f481c0809926911156d6ceb34c6a33d6",
+    "bytes_served": {},
+    "exit": 0,
+    "players": 0,
+    "db_integrity": "ok",
+    "character_rows": 0,
+    "offline_key_failure": true,
+    "maps_ready_except_hub": 8,
+    "startup_seconds": 29.405,
+    "hostname_fallback_count": 2
+  },
+  "restart": {
+    "log_sha256": "47355e45e92042208e0ff5021bcc023acfa71d6cdacd3ead7abc3ddbd4cda8f6",
+    "bytes_served": {
+      "BetterModel/build.zip": 6846087,
+      "AshenRPG/AshenRoyalRegalia.zip": 76821868
+    },
+    "exit": 0,
+    "players": 0,
+    "db_integrity": "ok",
+    "character_rows": 0,
+    "offline_key_failure": true,
+    "maps_ready_except_hub": 8,
+    "startup_seconds": 21.222,
+    "hostname_fallback_count": 2
+  },
+  "kit": "83331aa54bc068c4d981d48ab76f75c67a2d4556fa19459e90c4ad2ca5eca3c5",
+  "base": "484f22bf6a5adcc69230bbadf4bb0a50c5ac54f4e4ec97ab544334ee770cf129",
+  "unchanged": 759,
+  "regalia": "744351111447f6d748535d4f8ec378d093bf6be7e89d726574ec61ec890ebad8",
+  "release": "HOLD",
+  "probe": "f3c08f80cada6df783a11a59552b893bc08daaab6ed5e5ad46c162b50fe9d07c",
+  "observed": "Regalia136 verified server offer, success, decline and viewer isolation",
+  "client_clicks": "NOT_RUN",
+  "login": "NOT_RUN",
+  "early_marker_warnings_per_start": 31,
+  "bridge": "1291b9fd25be52d3b21a05beba03b0fde748830f496dd9a02150c8c721581549",
+  "bridge_source": "6ce2674643a4fed6904e3c43f9899af24ce0e574ec40505dcf1499c4440ef3d4",
+  "ghost_on_client": "NOT_RUN",
+  "combat": "NOT_RUN",
+  "local_pack": {
+    "source": "17ebd541986714aedd9e1277e2e513af5362b57a86a6f0a849f607768fa6a158",
+    "sha256": "744351111447f6d748535d4f8ec378d093bf6be7e89d726574ec61ec890ebad8",
+    "sha1": "6e5203fa5dbd74c0660c2be9895025f18d5243a1",
+    "bytes": 76821868,
+    "unchanged": 6600,
+    "changed": "assets/nminimap/shaders/include/config.glsl"
+  },
+  "server_offer": "configured UUID and SHA-1, synthetic status subjects",
+  "remote_download": "NOT_RUN",
+  "ndc": {
+    "source": "17ebd541986714aedd9e1277e2e513af5362b57a86a6f0a849f607768fa6a158",
+    "sha256": "744351111447f6d748535d4f8ec378d093bf6be7e89d726574ec61ec890ebad8",
+    "sha1": "6e5203fa5dbd74c0660c2be9895025f18d5243a1",
+    "bytes": 76821868,
+    "unchanged": 6600,
+    "changed": "assets/nminimap/shaders/include/config.glsl"
+  },
+  "gps_registered": [
+    "fresh",
+    "restart"
+  ]
+}

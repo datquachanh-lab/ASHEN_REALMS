@@ -213,6 +213,9 @@ public final class PaperCombat implements AutoCloseable {
     public void huntParty(Player player){
         if(dawnwatchEnabled())skills.huntParty(player);
     }
+    public void huntKeys(Player p,int action){
+        if(dawnwatchEnabled())skills.huntKeys(p,action);
+    }
     public void huntWallet(Player player){
         if(dawnwatchEnabled())skills.huntWallet(player);
     }

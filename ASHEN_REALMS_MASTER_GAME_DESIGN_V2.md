@@ -181,9 +181,11 @@ Nếu mục tiêu là cả bốn lớp đều có thể rèn ngay, cần quyết
 
 ## 6. Boss, kinh tế và chống farm
 
-**Kế hoạch M4 · Chưa mở.** Một người hoặc Party tối đa năm người dùng Challenge Key vào khu vực riêng. Theo Blueprint, với N người, hệ số HP là `1 + 0,65 × (N − 1)`, hệ số sát thương là `1 + 0,15 × (N − 1)`. Mẫu ba người cho 2,30× HP và 1,30× sát thương. AoE từ ba người và quái hỗ trợ thuộc thiết kế. Cần chốt điều kiện triệu hồi, cách tính người hợp lệ và xử lý rời trận.
+**Luật [Summit141](review/m4/OPEN141.md).** Bốn sân mini-boss mỗi tầng mở, không thu mảnh. Mảnh, phần chìa và hòm vẫn giao dịch được. Luật ghép bắt buộc ở Summit138–140 chỉ còn giá trị lịch sử.
 
-**Loot cá nhân.** Kiểm trận hợp lệ, đóng góp sát thương tối thiểu và điều kiện nhiệm vụ cho từng người. Floor Seal yêu cầu hoàn tất chính tuyến. Gold phục vụ rèn, sửa, nâng cấp và giao dịch. Hai nguyên liệu của Greatsword T1 đều thuộc Valthera. Hậu tố `02` của Mossy Stone Core là mã nguyên liệu, không phải Tầng 2. Chưa mở nguồn rơi đá hay vòng farm dài hạn.
+**Solo và tổ đội.** Mỗi thành viên phải hoàn thành bước nhiệm vụ thứ tư và đủ điều kiện tầng để đăng ký Guardian thường. Tổ đội tối đa năm người. Xem ví bằng `/ashen hunt keys`. Tra hàng ở Nexus qua `/ah find t1` đến `/ah find t7`.
+
+**Chiến lợi phẩm.** Mảnh và hòm đi theo người kết liễu, XP đội tính riêng. Tỉ lệ mảnh triệu hồi và hòm trước giảm là 25% và 3% với quái thường, 55% và 10% với tinh anh. Mỗi lượt mở hòm cho 1–2 mảnh cùng loại và 1 nguyên liệu của tầng. Hai mã nguyên liệu 01 và 02 đều thuộc Valthera. Mảnh chìa có tỉ lệ riêng. Cần đo thêm thời gian chờ và kinh tế khi có nhiều người cùng săn.
 
 | Chênh lệch cấp người chơi trừ cấp quái | Hệ số dự kiến |
 |---|---:|
@@ -193,7 +195,7 @@ Nếu mục tiêu là cả bốn lớp đều có thể rèn ngay, cần quyết
 | 0 | 100% |
 | −10 đến −5 | 110% |
 
-Đây là hệ số nhân loot. Blueprint còn nêu 100% cho mọi chênh lệch ≤ 0, chồng với dải 110%. **P08** cần chốt thứ tự ưu tiên và các khoảng âm còn lại trước khi triển khai. Không suy ra tỷ lệ rơi tuyệt đối.
+Bản phát triển dùng quy tắc khớp đầu tiên trong `config/valthera.yml` và mặc định 100% nếu không khớp. Mảnh triệu hồi và hòm chỉ nhận phần giảm của hệ số, tối đa bằng tỉ lệ cơ sở. **P08** giữ mở cho quyết định cân bằng cuối.
 
 ## 7. Xã hội và giao diện
 

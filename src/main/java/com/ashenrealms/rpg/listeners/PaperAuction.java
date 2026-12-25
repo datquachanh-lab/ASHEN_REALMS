@@ -91,6 +91,9 @@ final class PaperAuction {
             }
             p.sendMessage(line);
         }
+        Component floors=Component.text("Mảnh & hòm ",NamedTextColor.GOLD);
+        for(int i=1;i<=7;i++)floors=floors.append(link(" [T"+i+"]","find t"+i));
+        p.sendMessage(floors);
         p.sendMessage(link("[Tất cả] ","page").append(link("[Lô của bạn]","mine")));
     }
     static Component stockLine(Stock row){
@@ -105,7 +108,7 @@ final class PaperAuction {
         int pages=Math.max(1,(wallet.stock().size()+5)/6);
         int current=Math.min(page,pages);
         p.sendMessage("§6Ví cá nhân · "+wallet.gold()+" vàng · "+current+"/"+pages);
-        if(wallet.stock().isEmpty())p.sendMessage("§7Chưa có nguyên liệu hoặc đá có thể bán.");
+        if(wallet.stock().isEmpty())p.sendMessage("§7Chưa có nguyên liệu, đá, hòm hoặc mảnh để bán.");
         int start=(current-1)*6;
         for(var row:wallet.stock().subList(start,Math.min(start+6,wallet.stock().size())))
             p.sendMessage(stockLine(row));
@@ -115,11 +118,49 @@ final class PaperAuction {
         p.sendMessage(nav);
         p.sendMessage("§7Bán · Điền số lượng rồi tổng vàng cả lô. Hàng ký gửi và kho bang tính riêng.");
     }
-    private void ask(Player p,Ticket ticket){
-        var lot=ticket.lot();
-        String verb=switch(ticket.intent){case POST->"Đăng bán";case RETURN->"Rút về ví";case BUY->"Mua";};
-        p.sendMessage(ChatNotice.MARKET.line(verb+" §e· "+description(lot)+"\n§7Mã lô · "+lot.id()));
-        p.sendMessage(ChatNotice.confirm("Xác nhận "+verb.toLowerCase(java.util.Locale.ROOT),"/ah confirm "+ticket.key,false));
+    static Component estimate(Intent intent,Lot lot,Quote quote){
+        long gold=quote.gold(),stock=quote.stock();
+        String verb=switch(intent){case POST->"Đăng bán";case RETURN->"Rút về ví";case BUY->"Mua";};
+        if(quote.state()!=QuoteState.READY){
+            String reason=switch(quote.state()){
+                case CLOSED->"Lô đã đóng. Làm mới bằng /ah.";
+                case SHORT_GOLD->"Có "+gold+" vàng · Thiếu "+(lot.price()-gold)+" vàng để mua cả lô.";
+                case SHORT_STOCK->"Có "+stock+" · Thiếu "+(lot.count()-stock)+" "+lot.asset()+" để đăng bán.";
+                case FULL->"Đã đủ 10 lô. Xem /ah mine.";
+                case OVERFLOW->"Ví không còn đủ chỗ nhận cả lô.";
+                default->throw new IllegalStateException();
+            };
+            return ChatNotice.WARNING.heading(reason);
+        }
+        long afterStock=intent==Intent.POST?Math.subtractExact(stock,lot.count()):Math.addExact(stock,lot.count());
+        var line=ChatNotice.MARKET.heading(verb+" · "+description(lot))
+                .append(Component.text("\nVí dự kiến · "+lot.asset()+" "+stock+" → "+afterStock,
+                        intent==Intent.POST?NamedTextColor.YELLOW:NamedTextColor.GREEN));
+        return line.append(Component.text(switch(intent){
+            case BUY->"\nVàng "+gold+" → "+(gold-lot.price());
+            case POST->"\nVàng giữ nguyên · Chỉ nhận "+lot.price()+" vàng khi bán được.";
+            case RETURN->"\nVàng giữ nguyên · Nhận lại hàng ký gửi.";
+        },intent==Intent.BUY?NamedTextColor.GOLD:NamedTextColor.GRAY));
+    }
+    private void preview(Player p,Member m,AuctionManager market,Lot lot,Intent intent){
+        var visit=skills.admittedLife(p);
+        tickets.remove(m);
+        if(intent==Intent.POST)visible.remove(m);
+        if(visit==null)return;
+        respond(m,p,market.quote(m,lot,intent==Intent.POST),quote->{
+            if(visit!=skills.admittedLife(p) || !visit.session().equals(m.session()))return;
+            if(combat.plugin.getDatabaseManager().requiresReconciliation()){
+                p.sendMessage(ChatNotice.WARNING.line("Chưa xác minh được ví. Không có phiếu mới."));return;
+            }
+            p.sendMessage(estimate(intent,lot,quote));
+            if(quote.state()!=QuoteState.READY)return;
+            var ticket=intent==Intent.POST?posting(m,lot,Bukkit.getCurrentTick())
+                    :select(m,lot.id().toString(),Bukkit.getCurrentTick());
+            if(ticket==null)return;
+            p.sendMessage("§7Mã lô · "+lot.id());
+            String label=switch(intent){case POST->"Đăng bán";case RETURN->"Rút về ví";case BUY->"Mua";};
+            p.sendMessage(ChatNotice.confirm("Xác nhận "+label.toLowerCase(Locale.ROOT),"/ah confirm "+ticket.key,false));
+        });
     }
     void command(Player p,String[] args){
         var m=ready(p);
@@ -127,8 +168,8 @@ final class PaperAuction {
         var market=new AuctionManager(combat.plugin.getDatabaseManager(),combat.plugin.getCharacterManager());
         String cmd=args.length==0?"page":args[0].toLowerCase(Locale.ROOT);
         if(cmd.equals("wallet")){
-            if(args.length>2||args.length==2&&!args[1].matches("[1-4]")){
-                p.sendMessage("§e/ah wallet [1–4]");return;
+            if(args.length>2||args.length==2&&!args[1].matches("[1-9]|1[0-4]")){
+                p.sendMessage("§e/ah wallet [1–14]");return;
             }
             int page=args.length==1?1:Integer.parseInt(args[1]);
             respond(m,p,market.wallet(m),funds->{
@@ -196,16 +237,31 @@ final class PaperAuction {
             if(cmd.equals("sell")&&args.length==4){
                 var lot=new Lot(UUID.randomUUID(),m.id(),m.generation(),args[1],Integer.parseInt(args[2]),
                         Long.parseLong(args[3]),System.currentTimeMillis());
-                ask(p,posting(m,lot,Bukkit.getCurrentTick()));return;
+                preview(p,m,market,lot,Intent.POST);return;
             }
             if(cmd.equals("select")&&args.length==2){
-                var selection=select(m,args[1],Bukkit.getCurrentTick());
+                var selection=visible.getOrDefault(m,List.of()).stream().filter(l->l.id().toString().equals(args[1])).findFirst().orElse(null);
                 if(selection==null){p.sendMessage("§eLàm mới danh sách bằng /ah.");return;}
-                ask(p,selection);return;
+                preview(p,m,market,selection,selection.mine(m)?Intent.RETURN:Intent.BUY);return;
             }
             tickets.remove(m);
             boolean find=cmd.equals("find");
             if(find&&args.length==1){filters(p);return;}
+            if(find&&args.length==2&&args[1].matches("[tT][1-7]")){
+                int floor=args[1].charAt(1)-'0';
+                var visit=skills.admittedLife(p);
+                visible.remove(m);
+                var read=com.ashenrealms.rpg.world.valthera.BossFragments.request(
+                        combat.plugin.getDatabaseManager(),m.id(),m.generation(),floor,-1);
+                respond(m,p,read,view->{
+                    if(visit==null || visit!=skills.admittedLife(p))return;
+                    if(combat.plugin.getDatabaseManager().requiresReconciliation()){
+                        p.sendMessage("§eChưa xác minh được ví.");return;
+                    }
+                    HuntKeyBoard.lines(view,i->skills.bossName(floor,i),true).forEach(p::sendMessage);
+                });
+                return;
+            }
             if((find||cmd.equals("page")||cmd.equals("mine"))&&args.length<=(find?3:2)){
                 String asset=find?args[1].toLowerCase(Locale.ROOT):null;
                 if(find&&!com.ashenrealms.rpg.character.GuildVault.allowed(asset)){filters(p);return;}
@@ -222,13 +278,17 @@ final class PaperAuction {
                     if(lots.isEmpty())p.sendMessage("§7Trang trống.");
                     for(var lot:lots)p.sendMessage(link((lot.mine(m)?"[Rút] ":"[Mua] ")+description(lot),"select "+lot.id()));
                     Component nav=link("[Ví] ","wallet").append(link("[Tìm hàng] ","find"));
+                    if(find && com.ashenrealms.rpg.world.valthera.BossFragments.tradable(asset)){
+                        String floor=asset.split("_")[1];
+                        nav=nav.append(link("[Mảnh T"+floor+"] ","find t"+floor));
+                    }
                     if(page>1)nav=nav.append(link("[Trang trước] ",route+" "+(page-1)));
                     if(result.more())nav=nav.append(link("[Trang sau]",route+" "+(page+1)));
                     p.sendMessage(nav);
                     p.sendMessage(HELP);
                 });return;
             }
-        }catch(IllegalArgumentException invalid){p.sendMessage("§eNguyên liệu hoặc đá · 1–9999 đơn vị · 1–999999999 vàng.");}
+        }catch(IllegalArgumentException invalid){p.sendMessage("§eNguyên liệu, đá, mảnh hoặc hòm · 1–9999 đơn vị · 1–999999999 vàng.");}
         p.sendMessage(HELP);
     }
     private <T> void respond(Member m,Player p,CompletableFuture<T> op,Consumer<T> callback){

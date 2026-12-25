@@ -33,7 +33,7 @@ class SkillConfigReaderTest {
         // ID owner slot B M basePoise hits, before level scaling.
         String rows = """
                 basic_vanguard vanguard 1 0 0.72 8 1
-                basic_arcanist arcanist 1 0 0.65 4 1
+                basic_arcanist arcanist 1 0 0.58 4 1
                 basic_ranger ranger 1 0 0.8 5 1
                 basic_warden warden 1 0 0.75 5 1
                 shield_bash vanguard 2 10 1.05 35 1
@@ -41,11 +41,11 @@ class SkillConfigReaderTest {
                 iron_wall vanguard 4 0 0 0 1
                 counter_stance vanguard 5 13 1.55 40 1
                 unbreakable vanguard 7 20 1.6 35 1
-                arcane_bolt arcanist 2 12 1.35 12 1
-                flame_burst arcanist 3 16 1.75 18 1
-                frost_nova arcanist 4 12 1.2 20 1
+                arcane_bolt arcanist 2 10 1.20 12 1
+                flame_burst arcanist 3 14 1.55 18 1
+                frost_nova arcanist 4 10 1.05 20 1
                 arcane_shield arcanist 5 8 0.8 10 1
-                meteor_fall arcanist 7 24 2.45 45 1
+                meteor_fall arcanist 7 21 2.15 45 1
                 precise_shot ranger 2 15 1.85 25 1
                 rapid_volley ranger 3 6.5 0.72 5 5
                 hunter_trap ranger 4 10 1.1 20 1
@@ -90,7 +90,7 @@ class SkillConfigReaderTest {
         assertEquals("HOLY", sacred.element());
         assertEquals(8, sacred.parameters().get("solo-pulse-base"));
         assertEquals(.6, sacred.parameters().get("solo-pulse-multiplier"));
-        assertEquals(3, sacred.parameters().get("solo-pulse-radius"));
+        assertEquals(6, sacred.parameters().get("solo-pulse-radius"));
         assertEquals(1.5, sacred.parameters().get("solo-pulse-icd-sec"));
         assertEquals(.03, catalog.get("arcane_shield").parameters().get("pulse-growth"));
         assertEquals(Set.of("counter_stance","arcane_shield","elven_focus","veil_of_shadow"),
@@ -115,11 +115,11 @@ class SkillConfigReaderTest {
                 iron_wall 25.0 0.0 0.0 39.0 0.0 0.0 60.0 0.0 0.0
                 counter_stance 19.0 15.6 44.8 24.0 28.6 68.8 31.0 44.85 98.8
                 unbreakable 42.0 24.0 39.2 54.0 44.0 60.2 69.0 69.0 86.4
-                arcane_bolt 11.0 14.4 13.4 21.0 26.4 20.6 34.0 41.4 29.6
-                flame_burst 22.0 19.2 20.2 38.0 35.2 31.0 59.0 55.2 44.5
-                frost_nova 20.0 14.4 22.4 35.0 26.4 34.4 54.0 41.4 49.4
+                arcane_bolt 11.0 12 13.4 21.0 22 20.6 34.0 34.5 29.6
+                flame_burst 22.0 16.8 20.2 38.0 30.8 31.0 59.0 48.3 44.5
+                frost_nova 20.0 12 22.4 35.0 22 34.4 54.0 34.5 49.4
                 arcane_shield 25.0 8.96 11.2 42.0 13.76 17.2 64.0 19.76 24.7
-                meteor_fall 50.0 28.8 50.4 81.0 52.8 77.4 121.0 82.8 111.1
+                meteor_fall 50.0 25.2 50.4 81.0 46.2 77.4 121.0 72.45 111.1
                 precise_shot 19.0 18.0 28.0 24.0 33.0 43.0 31.0 51.75 61.7
                 rapid_volley 23.0 7.8 28.0 30.0 14.3 43.0 38.0 22.43 61.7
                 hunter_trap 19.0 12.0 22.4 24.0 22.0 34.4 31.0 34.5 49.4
@@ -175,8 +175,8 @@ class SkillConfigReaderTest {
                 new DamageInput.Armor(0,0,0,0), new DamageInput.Element(0,0),
                 new DamageInput.Critical(true, 50, 0), List.of(), List.of(), true, false, false);
         var calculator = new DamageCalculator();
-        assertEquals(58.8, calculator.calculate(input, .75).finalDamage(), 1e-9);
-        assertEquals(88.2, calculator.calculate(input, .25).finalDamage(), 1e-9);
+        assertEquals(21*2.15, calculator.calculate(input, .75).finalDamage(), 1e-9);
+        assertEquals(21*2.15*1.5, calculator.calculate(input, .25).finalDamage(), 1e-9);
     }
 
     private static void invalid(YamlConfiguration config, String path) {

@@ -229,4 +229,47 @@ class ValtheraHuntShareTest {
         for(int i=0;i<5;i++)assertEquals(5,xp(i));
         assertEquals(5,f.scalar("select count(*) from item_tx_ledger"));
     }
+    private void support(int level){
+        UUID id=ids.get(1);
+        assertTrue(f.db.forGeneration(id,1,c->{
+            var row=f.players.findByUuid(c,id).orElseThrow();
+            row.setPlayerClass(PlayerClass.WARDEN);
+            row.setLevel(level);
+            return f.players.update(c,row);
+        }).join());
+    }
+    @Test void wardenSinglePublicationHistoryAndRestart()throws Exception{
+        support(1);
+        var open=new ValtheraLoot(f.db,rules,f.manager,null,null,null,null,null,true,ValtheraLoot.LairPolicy.OPEN);
+        var kill=wolf();
+        var paid=open.settleWithShares(kill,null,List.of(peer(1))).join();
+        var result=paid.finisher();
+        assertEquals(13,result.xp());
+        assertEquals(1,paid.shares().size());
+        var share=paid.shares().getFirst();
+        assertEquals(36,share.xp());
+        assertEquals(result.gold(),share.gold());
+        var extras=new TreeMap<String,Integer>();
+        result.materials().forEach((k,n)->{if(BossFragments.tradable(k))extras.put(k,n);});
+        assertEquals(extras,share.materials());
+        assertTrue(open.settleWithShares(kill,null,List.of(peer(1))).join().shares().isEmpty());
+        f.restart();
+        var reopened=new ValtheraLoot(f.db,rules,f.manager);
+        var wallet=reopened.huntWallet(ids.get(1),1).join();
+        assertEquals(36,wallet.xp());
+        assertEquals(result.gold(),wallet.gold());
+        var stock=new TreeMap<String,Long>();
+        extras.forEach((k,n)->stock.put(k,n.longValue()));
+        assertEquals(stock,wallet.items());
+        assertEquals(List.of(new ValtheraLoot.HuntEntry(kill.encounter(),kill.mob(),1,true,36,result.gold(),extras)),
+                reopened.huntHistory(ids.get(1),1).join());
+    }
+    @Test void staleRosterDoesNotPayWardenOutsideLevelRange(){
+        support(8);
+        var paid=service.settleWithShares(wolf(),null,List.of(peer(1))).join();
+        assertTrue(paid.shares().isEmpty());
+        assertEquals(25,paid.finisher().xp());
+        assertEquals(0,service.huntWallet(ids.get(1),1).join().gold());
+        assertTrue(service.huntHistory(ids.get(1),1).join().isEmpty());
+    }
 }

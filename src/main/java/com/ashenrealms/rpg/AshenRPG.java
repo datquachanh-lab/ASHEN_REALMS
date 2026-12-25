@@ -67,9 +67,17 @@ public final class AshenRPG extends JavaPlugin {
     private ResourceManager resourceManager;
     private GuiManager guiManager;
     private R4Appearance appearance;
+    private com.ashenrealms.rpg.gui.ExpeditionPack.ServerPack serverPack;
+    public boolean isRegaliaPack(java.util.UUID id){
+        return serverPack!=null?serverPack.matches(id):com.ashenrealms.rpg.gui.RoyalUi.REGALIA_PACK.equals(id);
+    }
     private String expeditionUrl;
     public String expeditionUrl(){return expeditionUrl;}
     public String regaliaContentHash(){
+        if(serverPack!=null)return serverPack.recognized()?com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1:null;
+        if(Boolean.getBoolean("valthera.pack.manual"))return com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1;
+        if(appearance!=null && com.ashenrealms.rpg.gui.RoyalUi.NDC_SHA1.equals(appearance.regaliaSha1()))
+            return com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1;
         return expeditionUrl!=null ? com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1
                 : appearance==null ? null : appearance.regaliaSha1();
     }
@@ -267,6 +275,8 @@ public final class AshenRPG extends JavaPlugin {
             return;
         }
 
+        var configured=getServer().getServerResourcePack();
+        serverPack=(configured==null || Boolean.getBoolean("valthera.pack.manual"))?null:new com.ashenrealms.rpg.gui.ExpeditionPack.ServerPack(configured.getId(),configured.getHash());
         String endpoint=getConfig().getString("royal-ui.expedition-url","");
         expeditionUrl=com.ashenrealms.rpg.gui.ExpeditionPack.endpoint(endpoint,
                 getServer().getServerResourcePack()!=null,getConfig().getBoolean("r4-local.enabled",false));
@@ -274,6 +284,7 @@ public final class AshenRPG extends JavaPlugin {
         if(expeditionUrl!=null)getLogger().info("Expedition 132 enabled, optional combined pack");
         registerListeners();
         getServer().getPluginManager().registerEvents(new com.ashenrealms.rpg.world.TowerMaps(this), this);
+        getServer().getPluginManager().registerEvents(new com.ashenrealms.rpg.gui.MapNavigation(this), this);
         registerCommands();
         appearance = expeditionUrl==null ? R4Appearance.start(this) : null;
         if (appearance!=null) identity.attach(appearance);
@@ -298,6 +309,7 @@ public final class AshenRPG extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        com.ashenrealms.rpg.gui.MapNavigation.close();
         com.ashenrealms.rpg.gui.RoyalUi.clear();
         String pluginName = getPluginMeta().getName();
         String pluginVersion = getPluginMeta().getVersion();
@@ -421,7 +433,7 @@ public final class AshenRPG extends JavaPlugin {
         },sessions::retire);
         pluginManager.registerEvents(sessions,this);
         pluginManager.registerEvents(weapons, this);
-        pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi(expeditionUrl!=null), this);
+        pluginManager.registerEvents(new com.ashenrealms.rpg.gui.RoyalUi(expeditionUrl!=null,serverPack), this);
         pluginManager.registerEvents(offers, this);
         pluginManager.registerEvents(new GuiListener(characterManager, guiManager), this);
         if (blacksmithGui != null) {

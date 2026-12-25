@@ -1,6 +1,12 @@
 # ASHEN REALMS · The Eternal Tower
 
-**Townwalk94 · Đang phát triển M6 · RELEASE HOLD**
+**Summit141 · Đang phát triển M6 · RELEASE HOLD**
+
+[Bàn giao cho Antigravity](BAN_GIAO_ANTIGRAVITY_SUMMIT141.md) · [Tiến độ](PROJECT_REVIEW.md) · [Kết quả kiểm thử](review/m4/OPEN141.md)
+
+Sân mini-boss mở, Guardian cần hoàn thành bước nhiệm vụ thứ tư. Đã đối chiếu ví và thưởng Warden offline. 386/386 ca tập trung và 2.239/2.239 ca hồi quy đạt. Bản 141 chưa chạy Paper hoặc client.
+
+### Các mốc trước
 
 [Khởi đầu Valthera](review/m4/TOWER_JOURNEY.md) · 56 tổ hợp từ tạo nhân vật đến vũ khí T2, kiểm offline bằng Core 93.
 

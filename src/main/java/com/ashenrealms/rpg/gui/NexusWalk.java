@@ -5,7 +5,7 @@ import com.ashenrealms.rpg.world.TowerPortal.Route;
 import com.ashenrealms.rpg.gui.TowerDirectory.Gate;
 import java.io.*;
 import java.util.*;
-import org.bukkit.Particle;
+import com.ashenrealms.rpg.world.HuntingAtlas.Site;
 import org.bukkit.entity.Player;
 
 /** Separate plaza grids. Stop short of the portal so crossing stays deliberate. */
@@ -118,7 +118,7 @@ public final class NexusWalk {
         int here=key(at.getBlockX(),at.getBlockZ());
         int to=next(route,at.getBlockX(),at.getBlockZ());
         if(to<0 || Math.abs(at.getY()-origin.y())>1){
-            p.sendMessage("§e"+name+" · X "+origin.x()+" Y "+origin.y()+" Z "+origin.z()+" · Trở lại quảng trường để bật đường sáng.");
+            p.sendMessage("§e"+name+" · X "+origin.x()+" Y "+origin.y()+" Z "+origin.z()+" · Trở lại quảng trường để bật chỉ đường trên bản đồ.");
             return false;
         }
         if(here==to){
@@ -130,17 +130,23 @@ public final class NexusWalk {
             p.sendMessage("§7Đã dừng dẫn đường. Mở /ashen tower để chọn lại.");
             return false;
         }
-        at.add(0,.55,0);
-        var bend=align(route,here,to,at.getX(),at.getZ());
-        if(bend!=null){
-            at.setX(bend.x());
-            at.setZ(bend.z());
-            p.spawnParticle(Particle.END_ROD,at,1,0,0,0,0);
-        }
-        var delta=new org.bukkit.util.Vector(x(to)+.5-at.getX(),0,z(to)+.5-at.getZ());
-        int n=(int)Math.ceil(delta.length()*2);
-        delta.multiply(1d/n);
-        for(int i=0;i<n;i++)p.spawnParticle(Particle.END_ROD,at.add(delta),1,0,0,0,0);
+        MapNavigation.show(p,mapPath(route,at.getBlockX(),at.getBlockZ()),true,false);
         return true;
+    }
+
+    static List<Site> mapPath(Route route,int bx,int bz){
+        var path=(route==Route.ETERNAL_HOME?FINALE:HUB).get(route);
+        int k=key(bx,bz);
+        if(k<0 || path==null || path[k]<0)return List.of();
+        List<Site> points=new ArrayList<>();
+        var gate=route.origin;
+        // The BFS grid is a tree. Keep the corners and the final approach.
+        while(path[k]!=k){
+            int step=path[k]-k;
+            do{k=path[k];}while(path[k]-k==step);
+            points.add(new Site(x(k),gate.y(),z(k)));
+        }
+        points.add(new Site(gate.x(),gate.y(),gate.z()));
+        return List.copyOf(points);
     }
 }

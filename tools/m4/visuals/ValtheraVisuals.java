@@ -30,6 +30,7 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
     private final boolean local=Boolean.getBoolean("valthera.pack.local");
     private volatile TowerPack pack;
     private boolean expedition;
+    private UUID expeditionId=com.ashenrealms.rpg.gui.RoyalUi.REGALIA_PACK;
     private boolean stopping;
     private final Map<UUID,Binding> tracked = new HashMap<>();
     private final Set<String> verified=new HashSet<>();
@@ -137,6 +138,14 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
     @Override public void onEnable() {
         var core=(com.ashenrealms.rpg.AshenRPG)Objects.requireNonNull(Bukkit.getPluginManager().getPlugin("AshenRPG"));
         expedition=core.expeditionUrl()!=null;
+        var packInfo=Bukkit.getServer().getServerResourcePack();
+        if(packInfo!=null && core.isRegaliaPack(packInfo.getId()) &&
+                (com.ashenrealms.rpg.gui.ExpeditionPack.SHA1.equalsIgnoreCase(packInfo.getHash()) ||
+                "89e39b50fb91e93fd8afc38ca8d3dc456c5db297".equalsIgnoreCase(packInfo.getHash()))){
+            expedition=true;
+            expeditionId=packInfo.getId();
+            getLogger().info("Using pinned server.properties Expedition pack");
+        }
         var dir=Objects.requireNonNull(Bukkit.getPluginManager().getPlugin("BetterModel")).getDataFolder().toPath().resolve("models");
         try(var files=java.nio.file.Files.walk(dir)){
             var models=files.filter(p->p.toString().endsWith(".bbmodel")).toList();
@@ -181,7 +190,7 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
         if(pack==null||!p.isOnline()||p.getAddress()==null||p.getAddress().getAddress()==null
                 ||!p.getAddress().getAddress().isLoopbackAddress()||pendingOrLoaded.putIfAbsent(p,true)!=null)return;
         try{
-            p.addResourcePack(PACK,pack.url(),pack.hash(),"Ashen Realms • Quái Thất Giới",false);
+            p.addResourcePack(PACK,pack.url(),pack.hash(),"Ashen Realms â€¢ QuÃ¡i Tháº¥t Giá»›i",false);
         }catch(RuntimeException ex){
             pendingOrLoaded.put(p,false);
             loaded.remove(p);
@@ -278,7 +287,7 @@ public final class ValtheraVisuals extends JavaPlugin implements ValtheraHost.Vi
     }
     @EventHandler(priority=EventPriority.MONITOR) public void status(PlayerResourcePackStatusEvent event) {
         if(expedition){
-            if(!com.ashenrealms.rpg.gui.RoyalUi.REGALIA_PACK.equals(event.getID()))return;
+            if(!expeditionId.equals(event.getID()))return;
             var p=event.getPlayer();
             if(p.isOnline() && Bukkit.getPlayer(p.getUniqueId())==p && com.ashenrealms.rpg.gui.RoyalUi.regalia(p))
                 loaded.add(p);

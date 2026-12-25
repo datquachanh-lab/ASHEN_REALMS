@@ -25,7 +25,7 @@ public final class ValtheraQuests {
     private final int requiredLevel;
     private final String seal, relic;
     private final int floor;
-    int floor(){return floor;}
+    public int floor(){return floor;}
     String scope(){return floor==1?"":floor==2?"sylvaris/":floor==3?"khazrund/":"world_0"+floor+"/";}
     String guardian(){return get(steps.getLast(),"target_boss");}
     int guardianLevel(){return requiredLevel;}

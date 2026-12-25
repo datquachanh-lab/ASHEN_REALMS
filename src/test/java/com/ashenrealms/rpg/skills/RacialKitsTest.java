@@ -76,6 +76,6 @@ class RacialKitsTest extends KitFixture {
         var enemy=new Life(new com.ashenrealms.rpg.combat.SessionKey(mob.id(),1),1,realm);lives.put(enemy.id(),enemy);
         foes.clear();foes.add(new Target(owner.id(),PLAYER,"drakari",0,0,1000,1,1));
         cast(actor(enemy,"arcanist","human",5),"frost_nova");
-        assertEquals(12*1.2*1.5*1.2*1.03*.8*.65,hits.getLast().damage(),EPS);
+        assertEquals(10*1.2*1.5*1.05*1.03*.8*.65,hits.getLast().damage(),EPS);
     }
 }

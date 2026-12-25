@@ -17,6 +17,12 @@ class RegaliaArchiveTest {
         assertEquals("Unexpected Regalia SHA-256",assertThrows(IOException.class,()->R4Appearance.loadRegalia(zip)).getMessage());
     }
 
+    @Test void ndcRejectsSameSizeSubstitution() throws Exception {
+        Path zip=root.resolve("AshenRoyalRegalia.zip");
+        try(var file=new RandomAccessFile(zip.toFile(),"rw")){file.setLength(76_821_868);}
+        assertEquals("Unexpected Regalia SHA-256",assertThrows(IOException.class,()->R4Appearance.loadRegalia(zip)).getMessage());
+    }
+
     @Test void atlasRejectsSameSizeSubstitution() throws Exception {
         Path zip = root.resolve("AshenRoyalRegalia.zip");
         try (var file = new RandomAccessFile(zip.toFile(),"rw")) {

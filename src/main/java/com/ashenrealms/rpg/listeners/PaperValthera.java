@@ -6,6 +6,7 @@ import com.ashenrealms.rpg.skills.SkillPorts.Life;
 import com.ashenrealms.rpg.skills.HitReport;
 import com.ashenrealms.rpg.skills.SkillPorts.Cast;
 import com.ashenrealms.rpg.world.valthera.Valthera;
+import com.ashenrealms.rpg.world.valthera.BossFragments;
 import com.ashenrealms.rpg.world.valthera.ValtheraJournal;
 import com.ashenrealms.rpg.world.valthera.AlphaHunt;
 import com.ashenrealms.rpg.world.valthera.Heritage;
@@ -25,6 +26,9 @@ import com.ashenrealms.rpg.world.valthera.ValtheraHost;
 import com.ashenrealms.rpg.world.valthera.ValtheraPresence;
 import com.ashenrealms.rpg.world.valthera.ValtheraLairs;
 import com.ashenrealms.rpg.world.valthera.ValtheraLairs.Viewer;
+import com.ashenrealms.rpg.world.valthera.ValtheraLairs.Visitor;
+import com.ashenrealms.rpg.gui.HuntDirectory.Camp;
+import com.ashenrealms.rpg.gui.HuntDirectory.Access;
 import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
@@ -136,6 +140,7 @@ final class PaperValthera implements Listener, AutoCloseable {
         HuntParticipation participation;
         final ValtheraAgent agent;
         Integer miniSector;
+        int binding;
         Host(Mob entity,int level,ValtheraAgent agent) { this.entity=entity; this.level=level; this.agent=agent; }
     }
 
@@ -205,7 +210,7 @@ final class PaperValthera implements Listener, AutoCloseable {
         if(mines!=null)registerGuide(mines);
         frontiers.forEach(this::registerGuide);
         givers=new ValtheraGivers(combat,skills,rules,forest,mines,route);
-        loot=new ValtheraLoot(combat.plugin.getDatabaseManager(),rules,combat.plugin.getCharacterManager(),forest,mines,route,givers.reputation,givers.surge);
+        loot=new ValtheraLoot(combat.plugin.getDatabaseManager(),rules,combat.plugin.getCharacterManager(),forest,mines,route,givers.reputation,givers.surge,true,ValtheraLoot.LairPolicy.OPEN);
         raid=new AetherionRaid(combat,skills,rules,route,givers.cycle);
         arena=new GuardianArena(this,combat,skills,rules);
         forge=mines==null?null:new GuardianArena(this,combat,skills,rules,mines,forest);
@@ -325,6 +330,8 @@ final class PaperValthera implements Listener, AutoCloseable {
         if(raid.owns(entity) || raid.insideTeam(p))return !raid.owns(entity) || !raid.insideTeam(p);
         if(!tracked(entity))return false;
         if(p.getWorld()!=entity.getWorld())return true;
+        int slot=hosts.get(entity.getUniqueId()).binding;
+        if(slot!=0 && !canFight(p,slot))return true;
         if(arenaOf(entity).owns(entity))return !arenaOf(entity).member(p) || !arenaOf(entity).inside(entity.getLocation());
         if(upperWorld(entity.getWorld()))return !eligible(p) || forbidden(entity,entity.getLocation())
                 || !sameHabitat(p.getLocation(),entity.getLocation());
@@ -583,7 +590,8 @@ final class PaperValthera implements Listener, AutoCloseable {
         for(var seat:team.members()){
             if(seat.equals(owner))continue;
             var player=Bukkit.getPlayer(seat.id());
-            if(!eligible(player) || player.getWorld()!=point.getWorld() || !seat.session().equals(combat.key(player))
+            if(!eligible(player) || host!=null && host.binding!=0 && !canFight(player,host.binding)
+                    || player.getWorld()!=point.getWorld() || !seat.session().equals(combat.key(player))
                     || !killer.canSee(player) || !player.canSee(killer) || combat.safe(player) || inTrial(player)
                     || !inField(player.getLocation(),point))continue;
             var row=combat.data(player);
@@ -687,7 +695,72 @@ final class PaperValthera implements Listener, AutoCloseable {
         if (tracked(event.getEntity()) && event.getTarget()!=null
                 && (!(event.getTarget() instanceof Player player) ||
                 !(arenaOf(event.getEntity()).owns(event.getEntity())?arenaOf(event.getEntity()).member(player):eligible(player))
+                || hosts.get(event.getEntity().getUniqueId()).binding!=0 && arenaDenied(player,event.getEntity())
                 || fieldDenied(player,event.getEntity()))) event.setCancelled(true);
+    }
+
+    private record Permit(Life life,long generation,int floor){}
+    private final Set<Permit> loading=new HashSet<>();
+
+    private int huntFloor(World world){
+        if(WORLD.equals(world.getName()))return 1;
+        var roster=upper(world);
+        return roster==null?0:roster.quests().floor();
+    }
+
+    private Permit permit(Player player){
+        var life=skills.admittedLife(player);
+        var row=combat.data(player);
+        int floor=huntFloor(player.getWorld());
+        return life==null || row==null || row.generation()<1 || floor==0 ||
+                !life.world().equals(player.getWorld().getUID()) ? null : new Permit(life,row.generation(),floor);
+    }
+
+    private boolean canFight(Player player,int slot){
+        var ref=permit(player);
+        return ref!=null && !combat.plugin.getDatabaseManager().requiresReconciliation()
+                && slot>=1 && slot<=4;
+    }
+
+    void huntKeys(Player player,int action){
+        if(!HuntKeyBoard.walletAction(action)){
+            player.sendMessage("§eSân mini-boss đã mở. Guardian cần bước 4 của /ashen quest. Không trừ mảnh.");return;
+        }
+        var ref=permit(player);
+        if(ref==null){player.sendMessage("§eHãy đến tầng muốn săn rồi dùng /ashen hunt keys.");return;}
+        if(loading.contains(ref)){player.sendMessage("§eĐang kiểm tra mảnh. Hãy chờ một chút.");return;}
+        readKeys(player,ref,action);
+    }
+
+    String bossName(int floor,int slot){
+        String id=BossFragments.mob(floor,slot);
+        if(floor==1)return rules.registry().get(id).name();
+        if(forest==null)return id.substring(id.indexOf('_')+1).replace('_',' ');
+        return forest.book.require(com.ashenrealms.rpg.world.TowerPortal.FLOORS.get(floor-1),id).mob().name();
+    }
+
+    private void readKeys(Player player,Permit ref,int action){
+        loading.add(ref);
+        BossFragments.request(combat.plugin.getDatabaseManager(),ref.life().id(),ref.generation(),ref.floor(),action)
+            .whenComplete((view,error)->Bukkit.getScheduler().runTask(combat.plugin,()->{
+                loading.remove(ref);
+                if(!player.isOnline() || !ref.equals(permit(player)))return;
+                if(error!=null){
+                    combat.plugin.getLogger().log(Level.WARNING,"Challenge receipt unavailable",error);
+                    player.sendMessage("§cChưa xác nhận được giao dịch. Kiểm tra ví trước khi tiếp tục.");
+                    return;
+                }
+                if(!view.notice().isEmpty())player.sendMessage(view.notice());
+                HuntKeyBoard.lines(view,i->bossName(view.floor(),i),false).forEach(player::sendMessage);
+                var arena=guardianArena(player);
+                if(arena!=null){
+                    var seat=new PartyManager.Seat(ref.life().session(),ref.generation());
+                    arena.checkKey(seat).whenComplete((ok,failure)->Bukkit.getScheduler().runTask(combat.plugin,()->{
+                        if(player.isOnline() && ref.equals(permit(player)))
+                            player.sendMessage(HuntKeyBoard.quest(failure==null?ok:null));
+                    }));
+                }
+            }));
     }
 
     private void pulse() {
@@ -711,7 +784,24 @@ final class PaperValthera implements Listener, AutoCloseable {
         pulseWorld(world,players);
     }
     private void pulseWorld(World world,List<Player> players){
-        var viewers=players.stream().map(p->new Viewer(point(p.getLocation()),p.getY(),eligible(p))).toList();
+        if(world==null)return;
+        var roster=upper(world);
+        int floor=huntFloor(world);
+        var viewers=new ArrayList<Viewer>(players.size());
+        var visitors=new ArrayList<Visitor>(players.size());
+        for(Player p:players){
+            var at=p.getLocation();
+            var v=new Viewer(point(at),at.getY(),eligible(p));
+            viewers.add(v);
+            var area=roster==null?rules.territory(v.point()):roster.territory(v.point());
+            visitors.add(new Visitor(v,area==null?null:area.mob(),Set.of()));
+        }
+        // Presence and spawn must see exactly the same permissions, even during a DB callback.
+        var audience=new HashMap<Integer,List<Viewer>>();
+        for(var site:roster==null?rules.lairs():roster.lairs()){
+            int slot=BossFragments.index(floor,site.mob());
+            audience.put(slot,visitors.stream().map(v->v.forBoss(floor,site.mob())).toList());
+        }
         int now=Bukkit.getCurrentTick();
         for (Host host:List.copyOf(hosts.values())) {
             var entity=host.entity;
@@ -719,11 +809,11 @@ final class PaperValthera implements Listener, AutoCloseable {
             if(arenaOf(entity).owns(entity))continue;
             var at=point(entity.getLocation());
             if (!entity.isValid() || entity.isDead() || entity.getWorld()!=world || forbidden(entity,entity.getLocation())
-                    || host.presence.expired(now,rules,at,viewers)) retire(entity);
+                    || host.presence.expired(now,rules,at,host.binding==0?viewers:audience.getOrDefault(host.binding,List.of()))) retire(entity);
         }
         if (world==null || combat.plugin.getDatabaseManager().requiresReconciliation()) return;
         givers.refresh(world,players.stream().map(Player::getLocation).toList());
-        spawnLairs(world,viewers);
+        spawnLairs(world,viewers,audience);
         spawnHunts(world,viewers);
     }
 
@@ -739,29 +829,33 @@ final class PaperValthera implements Listener, AutoCloseable {
     private boolean miniReady(World w,int sector){
         return lairs.remaining(w,sector,upper(w))==0 && miniHost(w,sector)==null;
     }
-    Map<String,com.ashenrealms.rpg.gui.HuntDirectory.Camp> camps(World w){
+    Map<String,Camp> camps(Player player){
+        var w=player.getWorld();
         var roster=upper(w);
         if(roster==null && !WORLD.equals(w.getName()))return Map.of();
-        var result=new HashMap<String,com.ashenrealms.rpg.gui.HuntDirectory.Camp>();
+        var result=new HashMap<String,Camp>();
         var sites=roster==null?rules.lairs():roster.lairs();
         for(var site:sites){
             int sector=roster==null?rules.sector(site.center()):-sites.indexOf(site)-1;
             var host=miniHost(w,sector);
             if(host!=null && (!host.entity.isValid() || host.entity.isDead()))continue;
             long remaining=host!=null?0:lairs.remaining(w,sector,roster);
-            if(remaining>=0)result.put(site.mob(),new com.ashenrealms.rpg.gui.HuntDirectory.Camp(
-                    host!=null,remaining,site.y(),(rules.minDistance()+rules.maxDistance())/2));
+            var access=Access.OPEN;
+            if(remaining>=0)result.put(site.mob(),new Camp(
+                    host!=null,remaining,site.y(),(rules.minDistance()+rules.maxDistance())/2,access));
         }
         return Map.copyOf(result);
     }
-    private void spawnLairs(World w,List<Viewer> viewers){
+    private void spawnLairs(World w,List<Viewer> viewers,Map<Integer,List<Viewer>> audience){
         var roster=upper(w);
         boolean syl=roster!=null;
         if(viewers.isEmpty() || (!syl && !WORLD.equals(w.getName())) || combat.plugin.getDatabaseManager().requiresReconciliation())return;
         for(var lair:syl?roster.lairs():rules.lairs()){
             int sector=syl?-roster.lairs().indexOf(lair)-1:rules.sector(lair.center());
             if(!miniReady(w,sector))continue;
-            var site=(syl?lairs.upperSite(w,roster,lair,viewers):lairs.site(w,lair,viewers)).orElse(null);
+            int slot=BossFragments.index(huntFloor(w),lair.mob());
+            var admitted=audience.get(slot);
+            var site=(syl?lairs.upperSite(w,roster,lair,admitted):lairs.site(w,lair,admitted)).orElse(null);
             if(site==null || !rules.hasCapacity(nearby(w,point(site),viewers),worldCount(w)))continue;
             spawnHost(site,syl?roster.book().require(w.getName(),lair.mob()).mob():rules.registry().get(lair.mob()),sector);
         }
@@ -878,6 +972,7 @@ final class PaperValthera implements Listener, AutoCloseable {
             hosts.put(entity.getUniqueId(),host);
             if (mob.tier()==Tier.MINI_BOSS) {
                 host.miniSector=sector;
+                host.binding=BossFragments.index(huntFloor(world),mob.id());
                 if(syl)lairs.markUpper(world,upper(world),upper(world).lairs().get(-sector-1));
                 else lairs.mark(world,sector);
             }

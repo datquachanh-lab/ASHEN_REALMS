@@ -30,11 +30,11 @@ public final class ValtheraLoot {
         public Result { materials = Map.copyOf(materials); }
     }
     private record Payload(Kill kill, Map<String,Integer> materials,long xp,long gold) {}
-    private record Settlement(Result result,CharacterManager.EncounterGain gain,List<CharacterManager.EncounterGain> shares) {
+    private record Settlement(Result result,CharacterManager.EncounterGain gain,List<HuntShare.Staged> shares) {
         Settlement(Result result,CharacterManager.EncounterGain gain){this(result,gain,List.of());}
         void publish(){
             if(gain!=null)gain.publish();
-            shares.forEach(CharacterManager.EncounterGain::publish);
+            shares.forEach(s->s.gain().publish());
         }
     }
     private static final String ACTION = "VALTHERA_MATERIALS_V1";
@@ -50,6 +50,9 @@ public final class ValtheraLoot {
     private final FrontierRoute route;
     private final FactionReputation reputation;
     private final AshenSurge surge;
+    public enum LairPolicy { OPEN, PERSONAL_BINDING }
+    private final LairPolicy lairPolicy;
+    private final boolean fragmentEconomy;
     public ValtheraLoot(DatabaseManager db, Valthera rules,CharacterManager characters) {
         this(db,rules,characters,null);
     }
@@ -68,6 +71,16 @@ public final class ValtheraLoot {
     }
     public ValtheraLoot(DatabaseManager db,Valthera rules,CharacterManager characters,Sylvaris forest,Khazrund mines,
                         FrontierRoute route,FactionReputation reputation,AshenSurge surge){
+        this(db,rules,characters,forest,mines,route,reputation,surge,false);
+    }
+    public ValtheraLoot(DatabaseManager db,Valthera rules,CharacterManager characters,Sylvaris forest,Khazrund mines,
+                        FrontierRoute route,FactionReputation reputation,AshenSurge surge,boolean fragmentEconomy){
+        this(db,rules,characters,forest,mines,route,reputation,surge,fragmentEconomy,LairPolicy.PERSONAL_BINDING);
+    }
+    public ValtheraLoot(DatabaseManager db,Valthera rules,CharacterManager characters,Sylvaris forest,Khazrund mines,
+                        FrontierRoute route,FactionReputation reputation,AshenSurge surge,boolean fragmentEconomy,LairPolicy lairPolicy){
+        this.lairPolicy=Objects.requireNonNull(lairPolicy);
+        this.fragmentEconomy=fragmentEconomy;
         this.surge=surge;
         this.reputation=reputation;
         if(route!=null && (route.forest()!=forest || route.mines()!=mines))throw new IllegalArgumentException("Route mismatch");
@@ -92,7 +105,7 @@ public final class ValtheraLoot {
             if(level<1 || xp<0 || gold<0)throw new IllegalArgumentException("Invalid profile totals");
             var stock=new TreeMap<String,Long>();
             items.forEach((id,n)->{
-                if(!id.matches("mat_floor_(0[1-9]|1[0-4])|stone_t[1-7]"))return;
+                if(!BossFragments.tradable(id) && !id.matches("mat_floor_(0[1-9]|1[0-4])|stone_t[1-7]"))return;
                 if(n<0)throw new IllegalArgumentException("Invalid personal balance");
                 if(n>0)stock.put(id,n);
             });
@@ -227,7 +240,10 @@ public final class ValtheraLoot {
         if(requiresTrial(kill))return CompletableFuture.failedFuture(new IllegalArgumentException("Trial required"));
         return settle(kill,new SplittableRandom(),proof);
     }
-    public record Share(UUID recipient,long generation,long xp) {}
+    public record Share(UUID recipient,long generation,long xp,long gold,Map<String,Integer> materials) {
+        public Share { materials=Map.copyOf(materials); }
+        public Share(UUID recipient,long generation,long xp){ this(recipient,generation,xp,0,Map.of()); }
+    }
     public record PaidHunt(Result finisher,List<Share> shares) {
         public PaidHunt { shares=List.copyOf(shares); }
     }
@@ -250,7 +266,7 @@ public final class ValtheraLoot {
                 try(var scope=GenerationFence.bind(tx,kill.owner,kill.generation)){ValtheraJournal.alphaVictory(tx,kill,proof);}
             return result;
         },Settlement::publish)).thenApply(settled->new PaidHunt(settled.result,settled.shares.stream()
-                .map(g->new Share(g.recipient(),g.generation(),g.xp())).toList()));
+                .map(HuntShare.Staged::share).toList()));
     }
     // A missing arena must never turn a Guardian into a regular hunt, even solo or on replay.
     private boolean requiresTrial(Kill kill){
@@ -384,18 +400,28 @@ public final class ValtheraLoot {
         long gold=Math.round(rng.nextLong(mob.goldMin(),(long)mob.goldMax()+1)*factor);
         if(surge!=null && surge.active())
             materials=AshenSurge.roll(materials,upper!=null?upper.floor():mine?3:syl?2:1,mob.tier(),factor,rng);
+        if(fragmentEconomy){
+            int floor=upper!=null?upper.floor():mine?3:syl?2:1;
+            if(lairPolicy==LairPolicy.PERSONAL_BINDING && mob.tier()==Valthera.Tier.MINI_BOSS &&
+                    !BossFragments.unlocked(c,kill.owner,kill.generation,floor,BossFragments.index(floor,mob.id())))
+                throw new SQLException("No personal mini boss binding");
+            materials=BossFragments.roll(materials,floor,mob,factor,rng);
+        }
         long xp=Math.round(mob.xp()*factor);
-        var gains=new ArrayList<CharacterManager.EncounterGain>();
+        var gains=new ArrayList<HuntShare.Staged>();
         if(!peers.isEmpty()){
             if(mob.tier()==Valthera.Tier.WORLD_GUARDIAN)throw new SQLException("Trial required");
             var journal=new ValtheraJournal(db,rules,characters::syncCachedGold);
             xp=HuntShare.stage(c,characters,kill,peers,xp,gains,(owner,gen)->
                     upper!=null?journal.admitted(c,owner,gen,route,upper.floor()):
                     mine?journal.hasFloorThreeAccess(c,owner,gen,forest):
-                    syl?journal.hasFloorTwoAccess(c,owner,gen,true):new CharacterRepository().hasValtheraAccess(c,owner),rules,mob.xp());
+                    syl?journal.hasFloorTwoAccess(c,owner,gen,true):new CharacterRepository().hasValtheraAccess(c,owner),rules,mob.xp(),gold,materials);
         }
         try(var ownerScope=GenerationFence.bind(c,kill.owner,kill.generation)){
-        var gain=characters.stageEncounter(c,kill.owner,kill.generation,xp,gold);
+        boolean ownerIsWarden=new CharacterRepository().findByUuid(c,kill.owner)
+                .map(d->d.getPlayerClass()==com.ashenrealms.rpg.classes.PlayerClass.WARDEN).orElse(false);
+        long finalXp=ownerIsWarden?Math.multiplyExact(xp,3L):xp;
+        var gain=characters.stageEncounter(c,kill.owner,kill.generation,finalXp,gold);
         String payload = JSON.toJson(new Payload(kill,materials,gain.xp(),gold));
         if (!ledger.recordPendingDelivery(c,id,kill.owner,ACTION,payload,key))
             throw new SQLException("Duplicate material receipt");

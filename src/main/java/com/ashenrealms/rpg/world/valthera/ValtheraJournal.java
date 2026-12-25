@@ -114,11 +114,15 @@ public final class ValtheraJournal {
                 throw new SQLException("Quest receipt conflict");
         }
     }
-    private final boolean raidBallots;
+    private final boolean raidBallots,requireFragments;
     public ValtheraJournal(DatabaseManager db,Valthera rules,GoldCache cache) {
         this(db,rules,cache,false);
     }
     public ValtheraJournal(DatabaseManager db,Valthera rules,GoldCache cache,boolean raidBallots) {
+        this(db,rules,cache,raidBallots,false);
+    }
+    public ValtheraJournal(DatabaseManager db,Valthera rules,GoldCache cache,boolean raidBallots,boolean requireFragments){
+        this.requireFragments=requireFragments;
         this.raidBallots=raidBallots;
         this.db=Objects.requireNonNull(db);
         this.quests=rules.quests();
@@ -350,7 +354,8 @@ public final class ValtheraJournal {
     public CompletableFuture<Boolean> hasForestKey(UUID id,long gen,Sylvaris forest){
         var q=forest.quests();
         return ValtheraLoot.atomic(db,id,gen,c->hasFloorTwoAccess(c,id,gen,true) && progress(c,q,id,gen)>=4
-                && q.reward(4).proofs().contains(q.key()),v->{});
+                && q.reward(4).proofs().contains(q.key())
+                && (!requireFragments || BossFragments.unlocked(c,id,gen,q.floor(),0)),v->{});
     }
     public CompletableFuture<Boolean> hasFloorThreeAccess(UUID id,long gen,Sylvaris forest){
         return ValtheraLoot.atomic(db,id,gen,c->hasFloorThreeAccess(c,id,gen,forest),v->{});
@@ -481,7 +486,8 @@ public final class ValtheraJournal {
     public CompletableFuture<Boolean> hasFrontierKey(UUID id,long gen,FrontierRoute route,int floor){
         var q=route.floor(floor).quests();
         return ValtheraLoot.atomic(db,id,gen,c->admitted(c,id,gen,route,floor)
-                && progress(c,q,id,gen)>=4 && q.reward(4).proofs().contains(q.key()),v->{});
+                && progress(c,q,id,gen)>=4 && q.reward(4).proofs().contains(q.key())
+                && (!requireFragments || BossFragments.unlocked(c,id,gen,q.floor(),0)),v->{});
     }
     public CompletableFuture<Visit> visitFrontier(UUID id,long gen,String npc,FrontierRoute route,int floor){
         return visitChain(id,gen,npc,route.floor(floor).quests(),route.forest(),route);
@@ -558,7 +564,8 @@ public final class ValtheraJournal {
 
     public CompletableFuture<Boolean> hasKey(UUID id,long gen) {
         return ValtheraLoot.atomic(db,id,gen,c->progress(c,quests,id,gen)>=4
-                && quests.reward(4).proofs().contains(quests.key()),v->{});
+                && quests.reward(4).proofs().contains(quests.key())
+                && (!requireFragments || BossFragments.unlocked(c,id,gen,quests.floor(),0)),v->{});
     }
     public CompletableFuture<Visit> visit(UUID id,long gen,String npc) {
         return visitChain(id,gen,npc,quests,null);
@@ -572,7 +579,8 @@ public final class ValtheraJournal {
     public CompletableFuture<Boolean> hasMineKey(UUID id,long gen,Sylvaris forest,Khazrund mines){
         var q=mines.quests();
         return ValtheraLoot.atomic(db,id,gen,c->hasFloorThreeAccess(c,id,gen,forest)
-                && progress(c,q,id,gen)>=4 && q.reward(4).proofs().contains(q.key()),v->{});
+                && progress(c,q,id,gen)>=4 && q.reward(4).proofs().contains(q.key())
+                && (!requireFragments || BossFragments.unlocked(c,id,gen,q.floor(),0)),v->{});
     }
     private CompletableFuture<Visit> visitChain(UUID id,long gen,String npc,ValtheraQuests chain,Sylvaris forest) {
         return visitChain(id,gen,npc,chain,forest,null);

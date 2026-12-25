@@ -1,0 +1,37 @@
+{
+  "jar": "e31518b23f415337385a648daf916f866e4e41e82219274dbe9e2d1b09a0fa0a",
+  "focused": {
+    "passed": 160,
+    "reports": 36,
+    "log_sha256": "07f0158ee291be9ed823f33a556ca851fdd42fd7018c20cdc08c5d8f24dc9c81"
+  },
+  "regression": {
+    "passed": 2226,
+    "reports": 335,
+    "log_sha256": "f1408e2a1a02d31d45fd7cae22057a10c533bf4e9ce9820c3bb8c3869311fd53"
+  },
+  "inputs_since_137m": {
+    "src/main/java/com/ashenrealms/rpg/character/GuildVault.java": "c10f076b3838520feb51f3a1a3280c3bef61e81b76a5b061a821d339a3e7073f",
+    "src/main/java/com/ashenrealms/rpg/commands/AshenCommand.java": "d98901adac5d060dd56ff4a3141881d38bdc25188316472b368af584010903b5",
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "755f8d97148e3a6130c7d870e9911985532fc8043910c0e527391031d65ff6a4",
+    "src/main/java/com/ashenrealms/rpg/listeners/GuardianArena.java": "14735f0662d0b2ade0e40767b9f72cd0d2bb2c120decb524b671e6615e3b8aee",
+    "src/main/java/com/ashenrealms/rpg/listeners/HuntMessages.java": "53b0b46ebc9a0862f572b4fa8bb41d1412bc7b84109d6d9f87c2ec4a77df78c7",
+    "src/main/java/com/ashenrealms/rpg/listeners/MarketSuggestions.java": "dbe2a4fffcf5b0d5c42aa7b820fae16c05b533fe2aa27c7f4fadf50952429890",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperAuction.java": "61cd259cdb4922f478c2e5f65f13d920f2669f0178a30a96fa9737f9c097ba76",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperCombat.java": "073c8bad1052dc21bdf12bb2c355dd5e0f29c10a018330aaa8796c3061984e24",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperGuild.java": "5847a6aec914c9d5e09947265b0af44cf03b9739291374faf2cea42ff435bff8",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "e9c4d28d095e15b3f1fa02d42a6c823c0cbb6c17ecfcdb1fd460cbf9ca3355ad",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "7503a7c8fddc75c3521f19c18dde71782e691e398ffd95637f4507281aa5e98d",
+    "src/main/java/com/ashenrealms/rpg/listeners/QuestRewards.java": "68f4617c9244d5379cc390d1836c86c54d6ff60865deaf1145b642dafc07c5eb",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/BossFragments.java": "bcd59b73ac4e8acf59f023f4c878a24b81051b6b438eea0f2e08582c315035f6",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraHost.java": "0e0b9a57dc5d6146c720d80af0caa03ebd14bcd9aa8442e6d1df7443fa2c0c21",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraJournal.java": "d16cbbebcd3b3d88cd5ab4e2a3538f475885bb32ba6ec991ce33febb84cecf8d",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraLoot.java": "4c6578aca157c93602f5461dea219f4a6eb02e5e0954e16c413bc3b0877b0d1b",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraQuests.java": "a3f1bf391ead7dd2cbe15aaf2cd73bb4b7344c010f4ff31de7b95fdf891fb274",
+    "src/test/java/com/ashenrealms/rpg/database/BossFragmentsIntegrationTest.java": "bb7066abe3410eb8f2957d3c4718a19eccc8d248aaddb00e24f8aa24a7ddc405",
+    "src/test/java/com/ashenrealms/rpg/world/valthera/BossFragmentsTest.java": "2541dcb80e88b377272cc3c961bff9da33b6d69d4f2ee89c032a3dd592abd1f8"
+  },
+  "preexisting": "ValtheraHost.java",
+  "release": "HOLD",
+  "client": "NOT_RUN"
+}

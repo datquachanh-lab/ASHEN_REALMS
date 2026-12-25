@@ -34,7 +34,7 @@ class HuntDirectoryFarmTest {
                 assertFalse(trail.sameDestination(guide.route(1,31,level,cx,cz)));
                 assertFalse(trail.sameDestination(guide.route(1,slots[(i+1)%6],level,cx,cz)));
                 assertEquals(guide.tip(cx,cz,level).index()==i,trail.sameDestination(guide.route(1,22,level,cx,cz)));
-                assertNull(guide.route(1,slot,level,-950,950));
+                assertTrue(trail.sameDestination(guide.route(1,slot,level,-950,950)));
                 assertNull(guide.route(1,slot,level,road.gate.x()+.5,road.gate.z()+.5));
                 assertNull(road.next(Double.NaN,cz));
                 var walk=guardian.new Follow(road);

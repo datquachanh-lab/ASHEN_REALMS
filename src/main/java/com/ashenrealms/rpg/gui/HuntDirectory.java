@@ -114,6 +114,9 @@ public final class HuntDirectory {
             var mob=local.apply(area.mob());
             var detail=new ArrayList<String>();
             detail.add("Mini boss · "+describe(mob)+hints.getOrDefault(area.mob(),""));
+            int piece=com.ashenrealms.rpg.world.valthera.BossFragments.index(floor,area.mob());
+            detail.add("B"+piece+" · Sân mở, không cần mảnh");
+            detail.add("75% rơi key_"+floor+"_"+piece+" · Có thể bán trên chợ");
             detail.add("Sân riêng · Bán kính "+area.radius()+" khối");
             var road=ArenaRoad.match(floor,atlas,area);
             if(road!=null){
@@ -123,7 +126,7 @@ public final class HuntDirectory {
         }
         var boss=local.apply(atlas.guardian());
         index.put(31,new Target(boss.name(),atlas.arena(),List.of("Guardian · "+describe(boss),
-                "HP cơ bản · "+boss.hp()),Material.NETHER_STAR,atlas));
+                "HP cơ bản · "+boss.hp(),"Hoàn thành bước 4 để nhận chìa nhiệm vụ","/ashen quest · Kiểm tra tiến độ"),Material.NETHER_STAR,atlas));
         targets=Map.copyOf(index);
         forecast=atlas.terrainV4()&&rules!=null?new HuntForecast(atlas,local,rules):null;
         sources=forecast!=null && quests!=null && (upper==null
@@ -228,7 +231,17 @@ public final class HuntDirectory {
     private static double distance(HuntingAtlas.Site p,double x,double z){
         return Math.hypot(p.x()+.5-x,p.z()+.5-z);
     }
-    public record Camp(boolean active,long ticks,int y,int standOff){}
+    public enum Access { OPEN, LOCKED, CHECKING }
+    public record Camp(boolean active,long ticks,int y,int standOff,Access access){
+        public Camp(boolean active,long ticks,int y,int standOff){this(active,ticks,y,standOff,Access.OPEN);}
+        public Camp { java.util.Objects.requireNonNull(access); }
+        boolean open(){return access==Access.OPEN;}
+    }
+    private String entryHint(String mob,Camp camp){
+        if(camp.access()==Access.CHECKING)return "Đang xác minh quyền săn · Kiểm tra lại /ashen hunt keys";
+        int slot=com.ashenrealms.rpg.world.valthera.BossFragments.index(floor,mob);
+        return "Sân B"+slot+" đang khóa · Ghép 3 summon_"+floor+"_"+slot+" tại /ashen hunt keys";
+    }
     private static String waitingLabel(ArenaRoad road){
         var pos=road.waiting();
         return "Điểm chờ · X "+pos.x()+" Y "+pos.y()+" Z "+pos.z();
@@ -260,7 +273,7 @@ public final class HuntDirectory {
         var mark=home.next(x,z);
         if(mark==null)return List.of(target);
         return List.of("§bĐường về thành · "+bearing(mark.site(),x,z)
-                +(guardianRoad==null?"":" · /ashen hunt → Về thành để theo ánh sáng."),target);
+                +(guardianRoad==null?"":" · /ashen hunt → Về thành để theo bản đồ."),target);
     }
     public List<String> questRoute(ValtheraJournal.Visit visit,double x,double z){
         return questRoute(visit,x,z,null);
@@ -319,7 +332,8 @@ public final class HuntDirectory {
             if(objective.name().equals("mini")){
                 var target=atlas.territories().stream().filter(t->objective.species().contains(t.mob()))
                     .filter(t->camps==null || camps.containsKey(t.mob()) && camps.get(t.mob()).ticks()>=0)
-                    .min(Comparator.comparingLong((HuntingAtlas.Territory t)->camps==null?0:camps.get(t.mob()).ticks())
+                    .min(Comparator.comparingInt((HuntingAtlas.Territory t)->camps==null || camps.get(t.mob()).open()?0:1)
+                        .thenComparingLong(t->camps==null?0:camps.get(t.mob()).ticks())
                         .thenComparingDouble(t->distance(t.center(),x,z))).orElse(null);
                 if(target==null)return QuestHint.text("§e"+UNKNOWN_CAMP);
                 int slot=LAIR_SLOTS[atlas.territories().indexOf(target)];
@@ -327,6 +341,8 @@ public final class HuntDirectory {
                 String where="§bTâm sân · "+bearing(target.center(),x,z);
                 if(camps==null)return QuestHint.text(title,where);
                 var camp=camps.get(target.mob());
+                if(!camp.open())return QuestHint.text(title,"§e"+entryHint(target.mob(),camp),
+                        "§7Săn quái thường, tinh anh hoặc mua mảnh tại Nexus · /ah find t"+floor);
                 if(camp.active())return QuestHint.to(slot,title,"§aMini boss đang hiện diện trong sân.",where);
                 var road=approach(target,camp);
                 if(road!=null){
@@ -458,7 +474,7 @@ public final class HuntDirectory {
         var npc=gatekeeper;
         if(npc.x()!=back.x() || npc.z()!=back.z()+8 || npc.y()!=back.y())return List.of();
         String action=switch(visit.completed()){
-            case 3 -> "Nhận chìa khóa";
+            case 3 -> "Nhận chìa khóa Guardian · Không cần ghép mảnh";
             case 4 -> "Nhận ấn";
             default -> "Xác nhận lối đi";
         };
@@ -474,12 +490,30 @@ public final class HuntDirectory {
     /** Read-only guidance after the journal has confirmed all five steps and the first kill. */
     public List<String> passageHints(ValtheraJournal.Visit visit,double x,double z,long xp,
                                       java.util.function.Predicate<TowerPortal.Route> enabled){
+        return passage(visit,x,z,xp,enabled).lines();
+    }
+
+    public enum Next { NONE, TRAIN, RETURN }
+    public record Passage(Next next,List<String> lines){
+        private static final Passage EMPTY=new Passage(Next.NONE,List.of());
+        public Component button(){
+            return switch(next){
+                case TRAIN -> arrivalButton("Dẫn tới bãi luyện cấp","/ashen hunt guide");
+                case RETURN -> arrivalButton("Dẫn về cổng Nexus","/ashen tower");
+                case NONE -> null;
+            };
+        }
+    }
+
+    /** Compute the wording and the route from the same journal read. No travel or unlock here. */
+    public Passage passage(ValtheraJournal.Visit visit,double x,double z,long xp,
+                           java.util.function.Predicate<TowerPortal.Route> enabled){
         if(visit.completed()!=5 || !visit.guardianDefeated() || visit.firstGuardian()==null || visit.firstGuardian().receipt()==null
-                || floor<1 || floor>TowerPortal.FLOORS.size() || !Double.isFinite(x) || !Double.isFinite(z))return List.of();
+                || floor<1 || floor>TowerPortal.FLOORS.size() || !Double.isFinite(x) || !Double.isFinite(z))return Passage.EMPTY;
         int level=visit.level(),goal=visit.requiredLevel();
-        if(level<1 || level>XpProgression.LEVEL_CAP || goal<1 || goal>XpProgression.LEVEL_CAP)return List.of();
+        if(level<1 || level>XpProgression.LEVEL_CAP || goal!=atlas.maxLevel())return Passage.EMPTY;
         if(level<goal){
-            if(visit.passageOpen() || xp<0 || xp>=XpProgression.requiredXp(level))return List.of();
+            if(visit.passageOpen() || xp<0 || xp>=XpProgression.requiredXp(level))return Passage.EMPTY;
             long gap=-xp;
             for(int i=level;i<goal;i++)gap+=XpProgression.requiredXp(i);
             var lines=new ArrayList<String>();
@@ -491,20 +525,23 @@ public final class HuntDirectory {
                 if(estimate!=null && estimate.kills(level,xp)>0)
                     lines.add("§7Solo tại bãi này · Khoảng "+estimate.kills(level,xp)+" lượt hạ lên cấp "+(level+1)+".");
             }
-            return List.copyOf(lines);
+            boolean safe=tip!=null && level>=atlas.low(tip.index()) && pointsTo(22);
+            if(tip!=null && !safe)lines.add("§eQuái từ cấp "+atlas.low(tip.index())+". Hãy luyện ở tầng trước nếu chưa đủ sức.");
+            return new Passage(safe?Next.TRAIN:Next.NONE,List.copyOf(lines));
         }
-        if(!visit.passageOpen())return List.of();
+        if(!visit.passageOpen())return Passage.EMPTY;
         var back=TowerPortal.returnFor(world);
-        if(!enabled.test(back))return List.of("§eCổng về Nexus chưa hoạt động.");
+        if(!enabled.test(back))return new Passage(Next.NONE,List.of("§eCổng về Nexus chưa hoạt động."));
         var spot=back.origin;
         String home="§bVề Nexus · "+bearing(new HuntingAtlas.Site(spot.x(),spot.y(),spot.z()),x,z)+" · Y "+spot.y()
                 +(nexus==null?"":" · /ashen tower");
         boolean last=floor==TowerPortal.FLOORS.size();
         var route=last?TowerPortal.Route.ETERNAL:TowerPortal.entryFor(TowerPortal.FLOORS.get(floor));
         String label=last?"Eternal Nexus":"tầng "+(floor+1);
-        if(!enabled.test(route))return List.of(home,"§eCổng tới "+label+" chưa hoạt động. Tra /ashen tower tại Nexus.");
+        Next next=nexus==null?Next.NONE:Next.RETURN;
+        if(!enabled.test(route))return new Passage(next,List.of(home,"§eCổng tới "+label+" chưa hoạt động. Tra /ashen tower tại Nexus."));
         var arch=route.origin;
-        return List.of(home,"§6Tại Nexus · Cổng tới "+label+" · X "+arch.x()+" Y "+arch.y()+" Z "+arch.z());
+        return new Passage(next,List.of(home,"§6Tại Nexus · Cổng tới "+label+" · X "+arch.x()+" Y "+arch.y()+" Z "+arch.z()));
     }
     static String progress(int level,long xp){
         if(level==XpProgression.LEVEL_CAP)return "Đã đạt cấp tối đa";
@@ -561,7 +598,7 @@ public final class HuntDirectory {
             if(level>atlas.maxLevel())key.add(Component.text("Đã vượt cấp bãi · Kiểm tra cổng ở Nexus",YELLOW));
             key.add(Component.text("Bãi "+(start+1)+" hoặc "+(start+2)+" · Chọn một trong hai",GREEN));
             key.add(Component.text("Nhấp la bàn · "+tip.label(),GOLD));
-            if(!farmRoads.isEmpty())key.add(Component.text("Nhấp để đi theo ánh sáng",AQUA));
+            if(!farmRoads.isEmpty())key.add(Component.text("Nhấp để xem tuyến trên bản đồ",AQUA));
             key.add(Component.text(bearing(tip.site(),x,z),WHITE));
             key.add(Component.text(start<4?"Cấp "+atlas.low(start+2)+" → bãi "+(start+3)+" và "+(start+4)
                     :"Kiểm tra nhiệm vụ và điều kiện Guardian",GRAY));
@@ -601,7 +638,7 @@ public final class HuntDirectory {
         if(pointsTo(40))inv.setItem(40,ItemBuilder.of(Material.LANTERN).icon(empty).name(Component.text("Về thành",GOLD))
                 .lore(List.of(Component.text(bearing(atlas.city(),x,z),AQUA),
                         Component.text("Từ bãi săn, mini boss hoặc sân Guardian",YELLOW),
-                        Component.text("Đi bộ theo ánh sáng, không dịch chuyển",GRAY))).build());
+                        Component.text("Đi bộ theo bản đồ, không dịch chuyển",GRAY))).build());
         Object here=atlas.inArena(x,z)?atlas:atlas.territory(x,z);
         if(here==null)here=atlas.zone(x,z);
         for(var entry:targets.entrySet()){
@@ -620,7 +657,8 @@ public final class HuntDirectory {
                 for(String s:t.detail())if(layout==null || !s.equals(waitingLabel(layout)))lines.add(Component.text(s,WHITE));
                 String drop=miniStoneHint(area.mob(),level);
                 if(!drop.isEmpty())lines.add(Component.text(drop,AQUA));
-                if(mark==null)lines.add(Component.text(UNKNOWN_CAMP,YELLOW));
+                if(camp!=null && !camp.open())lines.add(Component.text(entryHint(area.mob(),camp),YELLOW));
+                else if(mark==null)lines.add(Component.text(UNKNOWN_CAMP,YELLOW));
                 else{
                     if(camp.active())lines.add(Component.text("Mini boss đang hiện diện trong sân.",GREEN));
                     else if(camp.ticks()>0)lines.add(Component.text(cooldown(camp),YELLOW));
@@ -670,10 +708,10 @@ public final class HuntDirectory {
     }
     private FarmRoad arenaRoute(HuntingAtlas.Territory area,Camp camp,double x,double z){
         var road=arenaRoads.get(area.mob());
-        if(guardianRoad==null || road==null || camp==null || camp.ticks()<0 || camp.standOff()!=31
+        if(guardianRoad==null || road==null || camp==null || !camp.open() || camp.ticks()<0 || camp.standOff()!=31
                 || camp.y()!=area.center().y() || distance(road.gate,x,z)<=1.5
                 || (camp.active() && atlas.territory(x,z)==area))return null;
-        return road.next(x,z)==null?null:road;
+        return road;
     }
     public Trail route(long generation,int slot,int level,double x,double z,Map<String,Camp> camps){
         if(slot==31 && guardianRoad!=null)return new Trail(generation);
@@ -700,7 +738,7 @@ public final class HuntDirectory {
         }
         if(index<0 || atlas.zone(x,z)==atlas.zones().get(index) || distance(atlas.gate(index),x,z)<=8)return null;
         var road=farmRoads.get(index);
-        return road.next(x,z)==null?null:new Trail(generation,road);
+        return new Trail(generation,road);
     }
     public Trail endlessRoute(long generation){
         if(guardianRoad==null)return null;
@@ -766,8 +804,23 @@ public final class HuntDirectory {
             var at=p.getLocation();
             switch(sample(tick,at.getX(),at.getY(),at.getZ(),endless)){
                 case WAIT->{return true;}
-                case LOST->p.sendMessage(Component.text(toNexus()?"Trở lại đường chính rồi gõ /ashen tower để dẫn về Nexus.":farm==null?guardianRoad.offRoad():
-                        "Đã rời đường. Trở lại tuyến và chọn lại đích trong /ashen hunt.",YELLOW));
+                case LOST->{
+                    var direct=farm!=null?farm.gate:service!=null?service.end:guardianRoad.rally();
+                    double dist=Math.hypot(at.getX()-direct.x()-.5,at.getZ()-direct.z()-.5);
+                    if(dist<=3.0){
+                        p.sendMessage(Component.text(toNexus()?"Đã tới trước cổng. Bước lên nền vàng phía Nam để về Nexus.":
+                                service!=null?"Đã tới vị trí "+destination()+". "+service.desk.hint:
+                                arena()?"Đã đến "+destination()+". Kiểm tra lại sân trong /ashen hunt.":
+                                farm==null?"Đã đến điểm đăng ký Guardian.":
+                                farm==home?"Đã về thành. Gõ /ashen quest để xem nhiệm vụ.":
+                                "Đã đến lối vào "+destination()+" · "+atlas.zones().get(farm.index).name(),GOLD));
+                        return false;
+                    }
+                    // Keep GPS continuously locked straight to the final destination even if the player cuts off-road.
+                    MapNavigation.show(p,List.of(direct),true,false);
+                    announced=true;
+                    return true;
+                }
                 case IDLE->p.sendMessage(Component.text("Đã dừng dẫn đường sau một phút đứng yên.",GRAY));
                 case HEIGHT->p.sendMessage(Component.text(toNexus()?"Trở lại phố ở Y "+service.end.y()+" rồi gõ /ashen tower.":service!=null?"Tìm đường phố ở Y "+service.end.y()+" rồi chọn lại NPC.":
                         arena()?"Kiểm tra độ cao tại "+destination():
@@ -782,23 +835,21 @@ public final class HuntDirectory {
                     if(farm==null)for(String line:currentNotice.get())p.sendMessage(Component.text(line,AQUA));
                 }
                 case WALK->{
-                    if(!announced)p.sendMessage(Component.text(toNexus()?"Theo ánh sáng về cổng Nexus. Gõ lại /ashen tower để dừng.":
-                            service!=null?"Đi theo ánh sáng tới "+destination()+". Chọn lại NPC để dừng.":
-                            arena()?"Đi theo ánh sáng tới "+destination()+
-                            ". Cẩn thận khi vào sân. Chọn lại rìu để dừng.":
-                            endlessRoute?"Theo ánh sao tới ô giữa Vô Tận. Gõ lại /ashen hunt endless để dừng.":
-                            walk.returning()?"Theo ánh sao về thành rồi tới Guardian. Nhấp lại sao để dừng.":
-                            farm==null?"Đi theo ánh sao. Nhấp lại sao trong /ashen hunt để dừng.":
-                            farm==home?"Đi theo ánh sáng về thành. Chọn lại đèn trong /ashen hunt để dừng.":
-                            "Đi theo ánh sáng tới "+destination()+". Chọn lại bãi trong /ashen hunt để dừng.",GOLD));
-                    announced=true;
-                    var mark=walk.target();
-                    if(farm==null && service==null && mark.showY()
-                            && Math.hypot(at.getX()-mark.site().x()-.5,at.getZ()-mark.site().z()-.5)<4){
-                        p.sendActionBar(Component.text(mark.text(at.getX(),at.getZ()),GOLD));
-                        p.spawnParticle(Particle.END_ROD,mark.site().x()+.5,mark.site().y()+.2,mark.site().z()+.5,2,0,0,0,0);
+                    var path=walk.preview(endlessRoute || endless?GuardianRoad.Pad.ENDLESS:GuardianRoad.Pad.NORMAL);
+                    var finalGoal=farm!=null?farm.gate:service!=null?service.end:guardianRoad.rally();
+                    var pts=new ArrayList<>(path.points());
+                    boolean done=path.complete();
+                    if(!done && finalGoal!=null){
+                        if(pts.isEmpty() || !pts.getLast().equals(finalGoal))pts.add(finalGoal);
+                        done=true;
                     }
-                    draw(p,at.add(0,.6,0),mark.site(),8);
+                    if(!announced){
+                        String stop=toNexus()?"Gõ lại /ashen tower để dừng.":"Chọn lại để dừng.";
+                        p.sendMessage(Component.text(MapNavigation.hint(destination(),pts)+" · "+stop
+                                +(arena()?" Cẩn thận khi vào sân.":""),GOLD));
+                    }
+                    announced=true;
+                    MapNavigation.show(p,pts,done,false);
                     return true;
                 }
             }
@@ -817,6 +868,7 @@ public final class HuntDirectory {
         var from=p.getEyeLocation().subtract(0,.35,0);
         var service=services.get(slot);
         if(service!=null){
+            MapNavigation.show(p,List.of(service.end),true,true);
             p.sendMessage(service.name+" · "+bearing(service.end,from.getX(),from.getZ())
                     +". Trở lại đường săn hoặc tâm thành để bật dẫn đường.");
             return;
@@ -827,6 +879,7 @@ public final class HuntDirectory {
                 p.sendMessage("Đi vòng tránh tâm sân tới lối ra. "+waitingLabel(arenaRoads.get(area.mob()).arena)+". Chọn lại đèn khi đến nơi.");
                 return;
             }
+            MapNavigation.show(p,List.of(atlas.city()),true,true);
             p.sendMessage(distance(atlas.city(),from.getX(),from.getZ())<=1.5
                     ?"Đã ở trung tâm thành. Gõ /ashen quest để xem nhiệm vụ."
                     :"Về thành · "+bearing(atlas.city(),from.getX(),from.getZ())+". Trở lại đường săn để bật dẫn đường.");
@@ -844,12 +897,21 @@ public final class HuntDirectory {
         String direction=bearing(destination,from.getX(),from.getZ());
         if(slot==31 && guardianRoad!=null){
             var mark=guardianRoad.approach(home,from.getX(),from.getZ());
-            if(mark==null){p.sendMessage(Component.text(guardianRoad.offRoad(),YELLOW));return;}
-            destination=mark.site();
-            direction=mark.text(from.getX(),from.getZ());
+            if(mark!=null){
+                destination=mark.site();
+                direction=mark.text(from.getX(),from.getZ());
+            }else if(guardianRoad.rally()!=null){
+                destination=guardianRoad.rally();
+                direction=bearing(destination,from.getX(),from.getZ());
+            }
         }
         if(camps!=null && atlas.terrainV4() && t.region() instanceof HuntingAtlas.Territory area){
             var camp=camps.get(area.mob());
+            if(camp!=null && !camp.open()){
+                p.sendMessage(Component.text(entryHint(area.mob(),camp),YELLOW)
+                        .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ashen hunt keys")));
+                return;
+            }
             var mark=marker(area,camp,from.getX(),from.getZ());
             if(mark==null){p.sendMessage(Component.text(UNKNOWN_CAMP,YELLOW));return;}
             destination=mark.site();
@@ -857,19 +919,10 @@ public final class HuntDirectory {
             if(!camp.active() && camp.ticks()>0)p.sendMessage(Component.text(cooldown(camp),YELLOW));
         }
         p.sendMessage(Component.text(t.label()+" · "+direction,GOLD));
-        draw(p,from,destination,24);
+        MapNavigation.show(p,List.of(destination),true,true);
     }
     static int particleCount(double distance,int limit){
         if(!(distance>0) || !Double.isFinite(distance) || limit<=0)return 0;
         return Math.min(limit,Math.max(1,(int)(distance*2)));
-    }
-    private static void draw(Player p,org.bukkit.Location from,HuntingAtlas.Site destination,int limit){
-        var delta=new org.bukkit.util.Vector(destination.x()+.5-from.getX(),0,destination.z()+.5-from.getZ());
-        double distance=delta.length();
-        int count=particleCount(distance,limit);
-        if(count==0)return;
-        // A single turn can be less than one block away. Mark it without overshooting.
-        if(count>1)delta.normalize().multiply(.5);
-        for(int i=0;i<count;i++)p.spawnParticle(Particle.END_ROD,from.add(delta),1,0,0,0,0);
     }
 }

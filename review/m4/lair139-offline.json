@@ -1,0 +1,30 @@
+{
+  "jar": "f8a9a87b5f3de0b8da071d893631f15d746f07f20404df170cf5ab2f67bf487b",
+  "focused": {
+    "passed": 171,
+    "reports": 40,
+    "log_sha256": "a59d8579afdd6146b0f402d7cbd3f554e5b0c73a40b13327a9140d218c8f26fd"
+  },
+  "regression": {
+    "passed": 2229,
+    "reports": 337,
+    "log_sha256": "11fd7e0edea969d756d876ef785fb493415fb6fa00120014b3d095f0cd85d60a"
+  },
+  "returning_player": {
+    "passed": 1,
+    "reports": 1,
+    "log_sha256": "0e1b0db8e08780dfbbd10fc59a214d160d6425bf51d90e2b380f7bcf00eadf86"
+  },
+  "inputs_since_138c": {
+    "src/main/java/com/ashenrealms/rpg/gui/HuntDirectory.java": "43f6af4fbf66a978ed9686602b000bb482aaea8cad4a652e37e65c553d5213d8",
+    "src/main/java/com/ashenrealms/rpg/gui/MapNavigation.java": "3a9f70ab7841668bfe28418c74bf3d6975c19b92d1e4a25f62f1d283111b4e6e",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperSkills.java": "18d8d9d3d6931b71e9942952dbf00d37edd8abbe36423f04578d2a5c2ad9500a",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperValthera.java": "c9fc98c723b9fe17e68c689e0409e3171e75717adb508d7c39464dcd9556a776",
+    "src/main/java/com/ashenrealms/rpg/world/valthera/ValtheraLairs.java": "8e7b8dbc9f0ce135ebfbaa13ff2dbb9d7b26cb29b24fc234462d23d28b28ce3a",
+    "src/test/java/com/ashenrealms/rpg/gui/HuntDirectoryPermissionTest.java": "6b1d7b663f5723888af1c70da58a962102f2fe8e6697735f7131b3b0e649f5ce",
+    "src/test/java/com/ashenrealms/rpg/world/valthera/ValtheraLairAccessTest.java": "c0e39dbb21cf453520bc23acda771dd973aec20ab7cba711abf3691eb2a71c4d",
+    "src/test/java/com/ashenrealms/rpg/database/SevenFloorBindingTest.java": "969f0d3d1915d9e3a26bb540383c483d04a8f4a98de20f185565d1c9964c3663"
+  },
+  "release": "HOLD",
+  "client": "NOT_RUN"
+}

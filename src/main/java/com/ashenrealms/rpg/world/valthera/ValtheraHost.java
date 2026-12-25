@@ -98,6 +98,22 @@ public final class ValtheraHost {
                 || !com.ashenrealms.rpg.world.MobModels.permits(at.getWorld().getName(),mob.id(),mob.id()))
             throw new IllegalArgumentException("Unsupported Valthera host");
         var entity=at.getWorld().spawn(at,Husk.class,CreatureSpawnEvent.SpawnReason.CUSTOM,false,h->{
+            String worldName=at.getWorld().getName();
+            boolean miniBoss=mob.tier()==Valthera.Tier.MINI_BOSS;
+            boolean guardian=mob.tier()==Valthera.Tier.WORLD_GUARDIAN;
+            double hpMult=1.0, dmgMult=1.0, defMult=1.0, scaleVal=1.0;
+            if (miniBoss && "floor_01_valthera".equals(worldName)) {
+                scaleVal=1.55;
+            } else if ((miniBoss || guardian) && !"floor_01_valthera".equals(worldName)) {
+                if ("floor_02_sylvaris".equals(worldName)) {
+                    hpMult=1.35; dmgMult=1.28; defMult=1.15;
+                } else if ("floor_03_khaz_drumm".equals(worldName)) {
+                    hpMult=1.45; dmgMult=1.32; defMult=1.20;
+                } else {
+                    hpMult=1.55; dmgMult=1.38; defMult=1.25;
+                }
+            }
+            int scaledHp=(int)Math.round(mob.hp()*hpMult);
             h.setAdult();
             h.setPersistent(false);
             h.setCanPickupItems(false);
@@ -106,13 +122,17 @@ public final class ValtheraHost {
             h.customName(Component.text(mob.name()+" [Lv. "+level+"]"));
             h.setCustomNameVisible(true);
             var health=h.getAttribute(Attribute.MAX_HEALTH);
-            health.setBaseValue(Math.min(1024,mob.hp()));
-            var scale=new ValtheraHealth(mob.hp(),health.getValue());
-            h.setHealth(scale.display(mob.hp()));
-            if (mob.tier()==Valthera.Tier.MINI_BOSS || mob.tier()==Valthera.Tier.WORLD_GUARDIAN)
+            health.setBaseValue(Math.min(1024,scaledHp));
+            var scale=new ValtheraHealth(scaledHp,health.getValue());
+            h.setHealth(scale.display(scaledHp));
+            if (miniBoss || guardian) {
                 h.addScoreboardTag("ashen.boss");
-            h.getAttribute(Attribute.ARMOR).setBaseValue(mob.defense());
-            h.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(mob.damage());
+                if (miniBoss) h.addScoreboardTag("ashen.miniboss");
+                if (scaleVal > 1.0 && h.getAttribute(Attribute.SCALE) != null)
+                    h.getAttribute(Attribute.SCALE).setBaseValue(scaleVal);
+            }
+            h.getAttribute(Attribute.ARMOR).setBaseValue(mob.defense()*defMult);
+            h.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(mob.damage()*dmgMult);
             h.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(mob.speed());
             var data=h.getPersistentDataContainer();
             data.set(new NamespacedKey(core,"max_poise"),PersistentDataType.DOUBLE,(double)mob.poise());

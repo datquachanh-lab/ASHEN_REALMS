@@ -215,6 +215,15 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                         || plugin==null || plugin.getCombat()==null || !plugin.getCombat().dawnwatchEnabled())
                     sender.sendMessage(MessageUtils.warn("Chưa mở bảng bãi săn."));
                 else if(args.length==1)plugin.getCombat().hunt(p,null,-1);
+                else if(args.length==2 && args[1].equalsIgnoreCase("keys"))plugin.getCombat().huntKeys(p,-1);
+                else if((args.length==2 || args.length==3) && args[1].equalsIgnoreCase("open")){
+                    if(args.length==3 && !currentHuntFloor(p,args[2]))p.sendMessage("§eĐã đổi tầng. Mở lại /ashen hunt keys.");
+                    else plugin.getCombat().huntKeys(p,5);
+                }
+                else if((args.length==3 || args.length==4) && args[1].equalsIgnoreCase("bind") && args[2].matches("(?i)boss|[1-4]")){
+                    if(args.length==4 && !currentHuntFloor(p,args[3]))p.sendMessage("§eĐã đổi tầng. Mở lại /ashen hunt keys.");
+                    else plugin.getCombat().huntKeys(p,args[2].equalsIgnoreCase("boss")?0:Integer.parseInt(args[2]));
+                }
                 else if(args.length==2 && args[1].equalsIgnoreCase("guide"))plugin.getCombat().hunt(p,null,22);
                 else if(args.length==2 && args[1].equalsIgnoreCase("party"))plugin.getCombat().huntParty(p);
                 else if(args.length==2 && args[1].equalsIgnoreCase("history"))plugin.getCombat().huntHistory(p);
@@ -223,7 +232,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
                 else if(args.length==2 && args[1].equalsIgnoreCase("endless"))plugin.getCombat().guideEndless(p);
                 else if(args.length==2 && args[1].toLowerCase(Locale.ROOT).matches("mat_floor_(0[1-9]|1[0-4])|stone_t[1-6]"))
                     plugin.getCombat().huntMaterial(p,args[1].toLowerCase(Locale.ROOT));
-                else sender.sendMessage(MessageUtils.warn("/ashen hunt [mã nguyên liệu hoặc đá T1–T6] · guide tìm bãi · party kiểm đội · history xem thưởng · wallet xem ví · endless tìm ô Vô Tận · join đăng ký tại sân."));
+                else sender.sendMessage(MessageUtils.warn("/ashen hunt [mã nguyên liệu hoặc đá T1–T6] · keys xem mảnh · open mở hòm · guide tìm bãi · party kiểm đội · history xem thưởng · wallet xem ví · endless tìm ô Vô Tận · join đăng ký tại sân."));
                 yield true;
             }
             case "map" -> {
@@ -826,7 +835,7 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         if(args.length==2 && args[0].equalsIgnoreCase("hunt") && sender.hasPermission(PERM_PROFILE)
                 && plugin!=null && plugin.getCombat()!=null && plugin.getCombat().dawnwatchEnabled())
             {
-                var names=new java.util.ArrayList<>(List.of("guide","join","endless","history","party","wallet"));
+                var names=new java.util.ArrayList<>(List.of("guide","join","endless","history","party","wallet","keys","open"));
                 var items=plugin.getItemRegistry();
                 if(items!=null)items.getMaterials().keySet().stream()
                         .filter(id->id.matches("mat_floor_(0[1-9]|1[0-4])")).sorted().forEach(names::add);
@@ -1058,5 +1067,10 @@ public final class AshenCommand implements CommandExecutor, TabCompleter {
         return candidates.stream()
                 .filter(c -> c.toLowerCase(Locale.ROOT).startsWith(lower))
                 .toList();
+    }
+
+    private static boolean currentHuntFloor(Player p,String value){
+        int floor=com.ashenrealms.rpg.world.TowerPortal.FLOORS.indexOf(p.getWorld().getName())+1;
+        return floor>0 && value.equals(Integer.toString(floor));
     }
 }

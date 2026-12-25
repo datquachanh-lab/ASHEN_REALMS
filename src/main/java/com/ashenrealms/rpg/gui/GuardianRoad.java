@@ -70,6 +70,7 @@ final class GuardianRoad {
         return direct!=null || home==null?direct:home.next(x,z);
     }
     Follow fromFields(FarmRoad home){return new Follow(null,null,home);}
+    record Preview(java.util.List<Site> points,boolean complete){}
     final class Follow {
         private final FarmRoad farm;
         Follow(){this(null);}
@@ -88,6 +89,25 @@ final class GuardianRoad {
         private double px,pz;
         private ArenaRoad.Marker target;
         ArenaRoad.Marker target(){return target;}
+        // Walk a detached cursor along the same junctions without advancing real progress.
+        Preview preview(Pad pad){
+            var cursor=new Follow(farm,town,approach);
+            cursor.returning=returning;
+            cursor.downtown=downtown;
+            cursor.started=true;
+            cursor.target=target;
+            var points=new java.util.ArrayList<Site>();
+            int y=town!=null?town.end.y():farm!=null && farm.arena!=null?farm.arena.waiting().y():rally().y();
+            for(int i=1;i<=64 && cursor.target!=null;i++){
+                var at=cursor.target.site();
+                if(points.contains(at))break;
+                points.add(at);
+                var result=cursor.sample(i*10,at.x()+.5,y,at.z()+.5,pad);
+                if(result==State.ARRIVED)return new Preview(java.util.List.copyOf(points),true);
+                if(result!=State.WALK)break;
+            }
+            return new Preview(java.util.List.copyOf(points),false);
+        }
         State sample(int tick,double x,double y,double z){
             return sample(tick,x,y,z,Pad.LANDMARK);
         }

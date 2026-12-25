@@ -1,5 +1,11 @@
 # M4 · Từ Valthera đến Aetherion
 
+[Summit141 · Sân mở, nhiệm vụ Guardian và thưởng Warden](OPEN141.md) · Luật ghép mảnh 138–140 là lịch sử.
+
+[Tra mảnh còn thiếu và tìm lô trên chợ](KEYBOARD140.md)
+
+[Mảnh và hòm săn](FRAGMENTS138.md) · [Quyền mở sân và 28 điểm xuất hiện](LAIR139.md)
+
 [Đối chiếu trao đổi, ký gửi và kho bang](ECONOMY_CONTINUITY.md) · Chín bản lưu thử sau hai lượt Paper của từng luồng.
 
 [Kinh tế bộ T7](ARSENAL_COSTS.md) · Ở cấp 50, bốn hồ sơ dành 88,7% lượt hạ bổ sung cho đá T4 và T5.

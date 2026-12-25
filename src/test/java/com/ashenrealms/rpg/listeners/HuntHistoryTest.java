@@ -37,7 +37,7 @@ class HuntHistoryTest {
     }
     @Test void rejectsUntrustedChatAndWrongShare(){
         var id=UUID.randomUUID();
-        assertThrows(IllegalArgumentException.class,()->HuntHistory.lines(List.of(new HuntEntry(id,"wolf",1,true,5,1,Map.of()))));
+        assertThrows(IllegalArgumentException.class,()->HuntHistory.lines(List.of(new HuntEntry(id,"wolf",1,true,5,1,Map.of("mat_floor_01",1)))));
         assertThrows(IllegalArgumentException.class,()->HuntHistory.lines(List.of(new HuntEntry(id,"wolf\n§a",1,false,5,1,Map.of()))));
     }
 }

@@ -1328,7 +1328,7 @@ public final class PaperWeapons implements Listener, TransactionCoordinator.Weap
 
     @EventHandler(priority=EventPriority.MONITOR)
     public void viewerPack(PlayerResourcePackStatusEvent event) {
-        if (!regaliaEnabled() || !RoyalUi.REGALIA_PACK.equals(event.getID())) return;
+        if (!regaliaEnabled() || !core.isRegaliaPack(event.getID())) return;
         var viewer=event.getPlayer();
         queueVisual(viewer);
         for (var wearer:viewer.getWorld().getPlayers()) {

@@ -8,6 +8,30 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ExpeditionPackTest {
     private static final String URL="https://assets.example.org/ash/pack.zip";
+    @Test void mapfixDoesNotBreakPreviouslyPinnedPacks(){
+        String prefix="https://assets.example.org/ash/";
+        String filename="AshenExpedition132_mapfix.zip";
+        assertEquals("89e39b50fb91e93fd8afc38ca8d3dc456c5db297",ExpeditionPack.clientHash(prefix+filename));
+        assertEquals(ExpeditionPack.SHA1,ExpeditionPack.clientHash(prefix+"AshenExpedition132.zip"));
+        assertEquals(ExpeditionPack.SHA1,ExpeditionPack.clientHash(prefix+"old-"+filename));
+        assertEquals(ExpeditionPack.SHA1,ExpeditionPack.clientHash(URL));
+        assertThrows(IllegalArgumentException.class,()->ExpeditionPack.clientHash(prefix+filename+"?alternate"));
+        assertThrows(IllegalArgumentException.class,()->ExpeditionPack.clientHash("http://localhost/"+filename));
+        assertThrows(IllegalArgumentException.class,()->ExpeditionPack.clientHash(null));
+    }
+    @Test void serverPropertiesRequiresBothConfiguredIdAndPinnedContent(){
+        var id=java.util.UUID.randomUUID();
+        for(String hash:new String[]{RoyalUi.NDC_SHA1,RoyalUi.HUNT_SHA1,ExpeditionPack.SHA1,
+                "89E39B50FB91E93FD8AFC38CA8D3DC456C5DB297"}){
+            var pack=new ExpeditionPack.ServerPack(id,hash);
+            assertTrue(pack.matches(id));
+            assertFalse(pack.matches(RoyalUi.REGALIA_PACK));
+            assertFalse(pack.matches(null));
+        }
+        assertFalse(new ExpeditionPack.ServerPack(null,RoyalUi.NDC_SHA1).recognized());
+        assertFalse(new ExpeditionPack.ServerPack(id,null).matches(id));
+        assertFalse(new ExpeditionPack.ServerPack(RoyalUi.REGALIA_PACK,"unknown").matches(RoyalUi.REGALIA_PACK));
+    }
     @Test void onlyExplicitNonConflictingOffer(){
         assertEquals(URL,ExpeditionPack.endpoint(URL,false,false));
         assertNull(ExpeditionPack.endpoint(null,false,false));

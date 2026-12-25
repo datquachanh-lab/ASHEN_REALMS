@@ -1,5 +1,8 @@
 package com.ashenrealms.rpg.listeners;
 
+import com.ashenrealms.rpg.character.CharacterData;
+import com.ashenrealms.rpg.character.CharacterManager;
+import com.ashenrealms.rpg.character.XpProgression;
 import com.ashenrealms.rpg.combat.CombatClock;
 import com.ashenrealms.rpg.combat.CombatLife;
 import com.ashenrealms.rpg.combat.SessionKey;
@@ -55,6 +58,7 @@ public final class PaperHudBridge implements AutoCloseable {
     private final Supplier<Collection<Life>> activeLives;
     private final Predicate<Life> readyCheck;
     private final ActiveSkillProbe heldSkillProbe;
+    private final Function<UUID, Optional<CharacterData>> characterLookup;
     private final Set<UUID> dirty = ConcurrentHashMap.newKeySet();
 
     private AutoCloseable resourceHandle;
@@ -75,6 +79,24 @@ public final class PaperHudBridge implements AutoCloseable {
             Predicate<Life> readyCheck,
             ActiveSkillProbe heldSkillProbe
     ) {
+        this(clock, combatLife, collector, actionBar, healthBridge, resourceManager, statManager,
+                playerLookup, activeLives, readyCheck, heldSkillProbe, id -> Optional.empty());
+    }
+
+    PaperHudBridge(
+            CombatClock clock,
+            CombatLife combatLife,
+            HudSnapshotCollector collector,
+            ActionBarPublisher actionBar,
+            VanillaHealthBridge healthBridge,
+            ResourceManager resourceManager,
+            StatManager statManager,
+            Function<UUID, Player> playerLookup,
+            Supplier<Collection<Life>> activeLives,
+            Predicate<Life> readyCheck,
+            ActiveSkillProbe heldSkillProbe,
+            Function<UUID, Optional<CharacterData>> characterLookup
+    ) {
         this.clock = Objects.requireNonNull(clock);
         this.combatLife = Objects.requireNonNull(combatLife);
         this.collector = Objects.requireNonNull(collector);
@@ -86,6 +108,7 @@ public final class PaperHudBridge implements AutoCloseable {
         this.activeLives = Objects.requireNonNull(activeLives);
         this.readyCheck = Objects.requireNonNull(readyCheck);
         this.heldSkillProbe = Objects.requireNonNull(heldSkillProbe);
+        this.characterLookup = characterLookup != null ? characterLookup : id -> Optional.empty();
     }
 
     public static PaperHudBridge open(PaperCombat combat, PaperSkills skills) {
@@ -94,6 +117,7 @@ public final class PaperHudBridge implements AutoCloseable {
         CombatClock clock = combat.life.clock;
         ResourceManager resources = combat.plugin.getResourceManager();
         StatManager stats = combat.plugin.getStatManager();
+        CharacterManager characters = combat.plugin.getCharacterManager();
         CombatSkillBridge skillBridge = skills.bridge();
         HudSnapshotCollector collector = new HudSnapshotCollector(resources, combat.life, skillBridge);
         ActionBarPublisher publisher = new ActionBarPublisher(clock);
@@ -114,7 +138,8 @@ public final class PaperHudBridge implements AutoCloseable {
                     ItemStack item = player.getInventory().getItemInMainHand();
                     String skillId = skills.heldSkill(player,item);
                     return new ActiveSkillProbe.HeldSkill(skillId, slot + 1);
-                }
+                },
+                characters == null ? id -> Optional.empty() : characters::getCached
         );
         try {
             hud.attachObservers();
@@ -227,8 +252,29 @@ public final class PaperHudBridge implements AutoCloseable {
             if (snapshot.isEmpty()) continue;
             HudPlayerSnapshot s = snapshot.get();
             healthBridge.sync(player, s);
+            syncXpBar(player);
             actionBar.publish(player, life, s, tick);
             dirty.remove(life.id());
+        }
+    }
+
+    private void syncXpBar(Player player) {
+        Optional<CharacterData> opt = characterLookup.apply(player.getUniqueId());
+        if (opt.isEmpty()) return;
+        CharacterData data = opt.get();
+        int level = Math.max(0, data.getLevel());
+        float progress;
+        if (level >= XpProgression.LEVEL_CAP) {
+            progress = 1.0f;
+        } else {
+            long required = XpProgression.requiredXp(Math.max(1, level));
+            progress = required <= 0 ? 0.0f : (float) Math.max(0.0, Math.min(1.0, (double) data.getXp() / (double) required));
+        }
+        if (player.getLevel() != level) {
+            player.setLevel(level);
+        }
+        if (Math.abs(player.getExp() - progress) > 1e-4f) {
+            player.setExp(progress);
         }
     }
 

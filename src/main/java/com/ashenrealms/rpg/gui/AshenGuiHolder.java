@@ -57,7 +57,8 @@ public final class AshenGuiHolder implements InventoryHolder {
     }
 
     static boolean coversInventory(GuiType type, boolean styled, boolean panel) {
-        return styled && panel && (type == GuiType.PROFILE || type == GuiType.BLACKSMITH);
+        return styled && panel && (type == GuiType.PROFILE || type == GuiType.BLACKSMITH || type == GuiType.SKILLS
+                || type == GuiType.RACE_SELECTION || type == GuiType.GENDER_SELECTION || type == GuiType.CLASS_SELECTION);
     }
 
     boolean styled() { return styled; }

@@ -24,10 +24,10 @@ class ClassPassivesTest extends KitFixture {
     @Test void resonanceUsesOwnMarkPreHitBurnAndConsumesChillOnce() {
         var bolt=cast("arcane_bolt"); step(.5);
         cast("frost_nova"); assertEquals(4,restored(MP));
-        assertEquals((12*1.2+.35*12*1.2)*1.5*1.2,hits.getLast().damage(),EPS);
+        assertEquals((10*1.2+.35*10*1.2)*1.5*1.05,hits.getLast().damage(),EPS);
         assertEquals(.35,exec.effects().strongest(mob.id(),"chill"));
         step(.5); cast("flame_burst");
-        assertEquals(16*1.2*1.5*1.75*1.2,hits.getLast().damage(),EPS);
+        assertEquals(14*1.2*1.5*1.55*1.2,hits.getLast().damage(),EPS);
         assertEquals(0,exec.effects().strongest(mob.id(),"chill")); assertEquals(4,restored(MP));
         step(1);cast("arcane_bolt");
         var other=new Life(new com.ashenrealms.rpg.combat.SessionKey(UUID.randomUUID(),1),1,realm);

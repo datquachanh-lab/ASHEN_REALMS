@@ -82,7 +82,7 @@ class ClassKitsTest extends KitFixture {
     @Test void flightChecksCurrentDefenseAndLagSkipsMissedWaves() {
         distance=14; cast("arcane_bolt"); assertTrue(hits.isEmpty());
         foes.set(0,new Target(mob.id(),mob.kind(),"human",0,150,1000,1,1)); step(.5);
-        assertEquals(12*1.2*1.5*1.35*.5,hits.getFirst().damage(),EPS);
+        assertEquals(10*1.2*1.5*1.20*.5,hits.getFirst().damage(),EPS);
         cast("rain_of_arrows"); step(1.5);
         assertEquals(2,hits.size()); assertEquals(2,hits.getLast().id().ordinal());
         step(.5); assertEquals(3,hits.size());

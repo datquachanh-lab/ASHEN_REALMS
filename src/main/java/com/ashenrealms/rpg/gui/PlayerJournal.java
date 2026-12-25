@@ -213,7 +213,7 @@ final class PlayerJournal {
     }
 
     static void skills(Player player, CharacterData d, SkillCatalog catalog, SkillReadout readout) {
-        Inventory inv = page(AshenGuiHolder.GuiType.SKILLS, "Sổ kỹ năng", RoyalUi.ready(player) ? RoyalUi.page(3) : null);
+        Inventory inv = page(AshenGuiHolder.GuiType.SKILLS, "Sổ kỹ năng", RoyalUi.ready(player) ? RoyalUi.skillsTitle(RoyalUi.panel(player)) : null);
         String race = d.hasRace() ? d.getRace().getId() : null;
         String role = d.hasPlayerClass() ? d.getPlayerClass().getId() : null;
         card(inv, RoyalUi.bookSlot(player), ENCHANTED_BOOK, role == null ? "Chưa chọn lớp" : d.getPlayerClass().getDisplayName(),

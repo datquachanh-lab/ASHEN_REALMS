@@ -161,6 +161,7 @@ public final class GuiManager {
         return true;
     }
 
+    public boolean isRegaliaPack(java.util.UUID id){return plugin.isRegaliaPack(id);}
     private boolean originsReady(Player p){
         String hash=plugin.regaliaContentHash();
         return RoyalUi.regalia(p) && (RoyalUi.ORIGINS_SHA1.equals(hash) || RoyalUi.supportsSteps(hash));

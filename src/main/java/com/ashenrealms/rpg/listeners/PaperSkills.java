@@ -1,5 +1,7 @@
 package com.ashenrealms.rpg.listeners;
 
+import com.ashenrealms.rpg.gui.MapNavigation;
+
 import com.ashenrealms.rpg.character.CharacterData;
 import com.ashenrealms.rpg.character.CharacterManager;
 import com.ashenrealms.rpg.gui.NexusWalk;
@@ -744,7 +746,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 || (trail.forEndless() && (arena==null || !arena.endlessOpen()))
                 || !trail.advance(p,tick,()->trail.forEndless()?arena.endlessNotice(p):valthera.guardianNotice(p),
                         arena!=null && arena.waitingForEndless()))
-            trails.remove(life,trail);
+            {if(trails.remove(life,trail) && p!=null)MapNavigation.stop(p);}
     }
     private boolean newcomer(Player p,Life life,CharacterData row){
         if(life==null || row==null || !row.hasRace() || row.hasPlayerClass() || row.generation()<=0
@@ -836,6 +838,21 @@ public final class PaperSkills implements Listener,AutoCloseable {
     void huntHistory(Player p){
         rewardSummary(p,0,Summary.HISTORY);
     }
+    String bossName(int floor,int slot){
+        return valthera!=null?valthera.bossName(floor,slot):"Thủ lĩnh "+slot;
+    }
+    void huntKeys(Player p,int action){
+        var life=admittedLife(p);
+        var row=combat.data(p);
+        if(life==null || row==null || valthera==null || !CharacterManager.dawnwatchEligible(row,row.generation())
+                || !travelReady(p,life,p.getWorld().getName())){
+            p.sendMessage("§eHãy kiểm tra mảnh khi đã sẵn sàng và ngoài giao tranh.");return;
+        }
+        if(!directoryRequests.read(life,combat.life.clock.monotonicNanos())){
+            p.sendMessage("§7Chờ hai giây trước khi thao tác tiếp.");return;
+        }
+        valthera.huntKeys(p,action);
+    }
     void huntWallet(Player p){
         rewardSummary(p,0,Summary.WALLET);
     }
@@ -923,10 +940,10 @@ public final class PaperSkills implements Listener,AutoCloseable {
             var pos=p.getLocation();
             for(String line:valthera.questLines(floor,visit))p.sendMessage(line);
             if(visit.firstGuardian()!=null)p.sendMessage("§7Xem các trận gần đây bằng /ashen quest boss.");
-            var hint=guide.objective(visit,pos.getX(),pos.getZ(),valthera.camps(world),combat.plugin.getItemRegistry());
+            var hint=guide.objective(visit,pos.getX(),pos.getZ(),valthera.camps(p),combat.plugin.getItemRegistry());
             hint.lines().forEach(line->p.sendMessage(line));
-            for(String line:guide.passageHints(visit,pos.getX(),pos.getZ(),current.getXp(),this::routeAvailable))
-                p.sendMessage(line);
+            var passage=guide.passage(visit,pos.getX(),pos.getZ(),current.getXp(),this::routeAvailable);
+            passage.lines().forEach(line->p.sendMessage(line));
             if(visit.departureBudget()!=null && !combat.plugin.getResourceManager().isCustodyPending(life.id())){
                 var worn=combat.plugin.getEquipmentManager().forAttack(life.id(),life.session().sessionEpoch());
                 com.ashenrealms.rpg.gui.FusionBudget.departure(floor,life.id(),gen,worn.equippedItems(),
@@ -936,13 +953,22 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 String guardian=guide.guardianHint(pos.getX(),pos.getZ());
                 if(guardian!=null)p.sendMessage("§b"+guardian);
             }
-            if(guide.pointsTo(hint.slot())){
+            if(passage.next()!=com.ashenrealms.rpg.gui.HuntDirectory.Next.NONE){
+                if(!guideRequested)p.sendMessage(passage.button());
+                else if(p.getOpenInventory().getType()==org.bukkit.event.inventory.InventoryType.CRAFTING){
+                    switch(passage.next()){
+                        case TRAIN -> hunt(p,guide,22,false);
+                        case RETURN -> towerDirectory(p,null);
+                        case NONE -> {}
+                    }
+                }
+            }else if(guide.pointsTo(hint.slot())){
                 if(guideRequested){
                     if(p.getOpenInventory().getType()!=org.bukkit.event.inventory.InventoryType.CRAFTING)return;
                     hunt(p,guide,hint.slot(),false);
                 }else p.sendMessage("§b/ashen quest guide §7· Dẫn đường đến mục tiêu hiện tại.");
-            }else if(guideRequested){
-                p.sendMessage(visit.passageOpen()?"§bDùng /ashen tower để về Nexus.":"§eChưa có đường sáng cho bước này. Xem hướng dẫn nhiệm vụ ở trên.");
+            }else if(guideRequested && passage.lines().isEmpty()){
+                p.sendMessage(visit.passageOpen()?"§bDùng /ashen tower để về Nexus.":"§eChưa có tuyến chỉ đường cho bước này. Xem hướng dẫn nhiệm vụ ở trên.");
             }
         }));
     }
@@ -1066,8 +1092,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 return;
             }
             var previous=trails.remove(life);
+            MapNavigation.stop(p);
             var at=p.getLocation();
-            var camps=valthera.camps(p.getWorld());
+            var camps=valthera.camps(p);
             var trail=endless?guide.endlessRoute(row.generation()):guide.route(row.generation(),slot,row.getLevel(),at.getX(),at.getZ(),camps);
             if(trail!=null){
                 if(toggle && trail.sameDestination(previous)){
@@ -1087,7 +1114,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(!directoryRequests.board(life,now))return;
         var pos=p.getLocation();
         p.openInventory(guide.create(pos.getX(),pos.getZ(),combat.plugin.getItemRegistry(),row.getLevel(),row.getXp(),
-                valthera.camps(p.getWorld()),valthera.guardianNotice(p),valthera.activity(p),
+                valthera.camps(p),valthera.guardianNotice(p),valthera.activity(p),
                 com.ashenrealms.rpg.gui.RoyalUi.regalia(p)
                         && com.ashenrealms.rpg.gui.RoyalUi.HUNT_SHA1.equals(combat.plugin.regaliaContentHash())));
     }
@@ -1098,15 +1125,16 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(life==null || row==null || valthera==null || !travelReady(p,life,TowerPortal.HUB)
                 || !CharacterManager.dawnwatchEligible(row,row.generation()))return;
         var prior=nexusWalks.remove(life);
+        MapNavigation.stop(p);
         if(prior!=null && prior.route==gate.route && prior.generation==row.generation()){
-            p.sendMessage("§7Đã tắt đường sáng tới cổng.");
+            p.sendMessage("§7Đã tắt tuyến chỉ đường tới cổng.");
             return;
         }
         if(!TowerDirectory.point(p,gate,this::routeAvailable) || !valthera.usesV4Roads())return;
         var walk=new NexusWalk(gate,row.generation(),Bukkit.getCurrentTick());
         if(walk.advance(p,Bukkit.getCurrentTick())){
             nexusWalks.put(life,walk);
-            p.sendMessage("§bTheo ánh sáng. Chọn lại cổng trong /ashen tower để dừng.");
+            p.sendMessage("§bTheo tuyến trên bản đồ. Chọn lại cổng trong /ashen tower để dừng.");
         }
     }
     private void followNexus(Life life,Player p,int tick){
@@ -1114,7 +1142,9 @@ public final class PaperSkills implements Listener,AutoCloseable {
         if(walk==null)return;
         if(p==null || !combat.dawnwatchEnabled() || !travelReady(p,life,walk.route.origin.world())
                 || !CharacterManager.dawnwatchEligible(combat.data(p),walk.generation)
-                || !routeAvailable(walk.route) || !walk.advance(p,tick))nexusWalks.remove(life,walk);
+                || !routeAvailable(walk.route) || !walk.advance(p,tick)){
+            if(nexusWalks.remove(life,walk) && p!=null)MapNavigation.stop(p);
+        }
     }
     void localMap(Player p,String target){
         if(valthera==null || admittedLife(p)==null){
@@ -1140,6 +1170,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
             var blocked=travelBlock(p,life,back.origin.world());
             if(blocked!=null){p.sendMessage(blocked);return;}
             var plaza=nexusWalks.remove(life);
+            MapNavigation.stop(p);
             if(back==Route.ETERNAL_HOME && plaza!=null && plaza.route==back && plaza.generation==row.generation()){
                 p.sendMessage("§7Đã tắt dẫn đường về Nexus.");return;
             }
@@ -1159,7 +1190,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                     var walk=NexusWalk.fromFinale(row.generation(),tick);
                     if(walk.advance(p,tick)){
                         nexusWalks.put(life,walk);
-                        p.sendMessage("§bTheo ánh sáng về Nexus. Gõ lại /ashen tower để dừng.");
+                        p.sendMessage("§bTheo tuyến trên bản đồ về Nexus. Gõ lại /ashen tower để dừng.");
                     }
                 }
                 return;
@@ -1170,7 +1201,7 @@ public final class PaperSkills implements Listener,AutoCloseable {
                 trails.put(life,trail);
                 follow(life,p,Bukkit.getCurrentTick());
             }else if(guide!=null && valthera.usesV4Roads()){
-                p.sendMessage("§7Trở lại đường chính rồi gõ /ashen tower để bật đường sáng.");
+                p.sendMessage("§7Trở lại đường chính rồi gõ /ashen tower để bật tuyến chỉ đường.");
             }
             return;
         }

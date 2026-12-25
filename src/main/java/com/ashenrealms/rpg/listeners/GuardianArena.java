@@ -56,7 +56,7 @@ final class GuardianArena implements Listener,AutoCloseable {
         this.skills=skills;
         this.rules=rules;
         minimumContribution=combat.plugin.getConfig().getBoolean("progression.guardian-minimum-contribution",false);
-        journal=new ValtheraJournal(combat.plugin.getDatabaseManager(),rules,combat.plugin.getCharacterManager()::syncCachedGold);
+        journal=new ValtheraJournal(combat.plugin.getDatabaseManager(),rules,combat.plugin.getCharacterManager()::syncCachedGold,false,false);
     }
     private static Valthera.Point at(Location p){return new Valthera.Point(p.getX(),p.getZ());}
     private Valthera.Point center(){return forest==null?rules.arenaCenter():new Valthera.Point(forest.arena().x(),forest.arena().z());}
@@ -76,7 +76,7 @@ final class GuardianArena implements Listener,AutoCloseable {
     }
     String missingKey(){return missingKey(giver(rules,forest,4));}
     private static String missingKey(Valthera.Giver contact){
-        return "§eChưa xác nhận được chìa khóa của bạn. Xem /ashen quest và gặp "+contact.name()
+        return "§eChưa xác nhận được chìa khóa của bạn. Xem bước 4 ở /ashen quest và gặp "+contact.name()
                     +" tại X "+contact.x()+" Y "+contact.y()+" Z "+contact.z()+".";
     }
     static Optional<String> keyAdvice(KeyDenied denial,Member current,Valthera.Giver contact){

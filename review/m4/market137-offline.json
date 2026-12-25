@@ -1,0 +1,33 @@
+{
+  "focused": {
+    "xml": 17,
+    "passed": 70,
+    "log_sha256": "5044c8ad7c6d7cfcd3b7d7ed0fbd03ab16350c30ac4eefe1fe14c44bf627c938"
+  },
+  "regression": {
+    "xml": 333,
+    "passed": 2220,
+    "log_sha256": "05a58296c0937bfbb50e67a6e8d7f28e8e8beb5a836565b51693622bb1d6deae"
+  },
+  "jar": "92f6d9ecb70d1d13a3a6c20e258b189792cf6224c660512353b798ad3483ed47",
+  "summit136": "cee9451f00d7b0491249fd9d53639c5187542203552557f1df0adecc5e5a0173",
+  "classes": 886,
+  "changed_classes": [
+    "com/ashenrealms/rpg/character/AuctionManager$Completion.class",
+    "com/ashenrealms/rpg/character/AuctionManager$Page.class",
+    "com/ashenrealms/rpg/character/AuctionManager$Quote.class",
+    "com/ashenrealms/rpg/character/AuctionManager$QuoteState.class",
+    "com/ashenrealms/rpg/character/AuctionManager$Stock.class",
+    "com/ashenrealms/rpg/character/AuctionManager$Wallet.class",
+    "com/ashenrealms/rpg/character/AuctionManager.class",
+    "com/ashenrealms/rpg/listeners/PaperAuction$1.class",
+    "com/ashenrealms/rpg/listeners/PaperAuction.class"
+  ],
+  "market_files": {
+    "src/main/java/com/ashenrealms/rpg/character/AuctionManager.java": "bede2290361d188830af41da45563164308aa1d0d503943987a2a3c87d037d97",
+    "src/main/java/com/ashenrealms/rpg/listeners/PaperAuction.java": "12397e9a0a8852b6359c7514cb29134aac33e680b10f2d067147ff007a960ef8",
+    "src/test/java/com/ashenrealms/rpg/database/AuctionQuoteTest.java": "e39ee13831380d947ccb42fb5dbd06966b80fba26d683e8ce250ac4dfe6d79d0",
+    "src/test/java/com/ashenrealms/rpg/listeners/AuctionQuoteMessageTest.java": "e40369c237ff78889bfe6cb04e581fcbaff9c3bbda5ba15fad3b3c4cf04bdfc8"
+  },
+  "scope": "Summit136 with four market files only. No concurrent boss changes."
+}

@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.sql.*;
 import java.util.*;
 
-/** Owner and nearby admitted companions share one kill budget. No secondary Kill or item grants. */
+/** Owner and nearby admitted companions share one kill budget. Warden extras settle in the same transaction. */
 public final class HuntShare {
     private HuntShare(){}
     static final String ACTION="PARTY_HUNT_XP_V1";
@@ -20,7 +20,13 @@ public final class HuntShare {
             if(generation<=0 || level<1 || level>XpProgression.LEVEL_CAP)throw new IllegalArgumentException("Invalid companion");
         }
     }
-    private record Receipt(UUID source,ValtheraLoot.Kill kill,Member recipient,long xp){}
+    private record Receipt(UUID source,ValtheraLoot.Kill kill,Member recipient,long xp,boolean support){}
+    record Staged(CharacterManager.EncounterGain gain,ValtheraLoot.Share share){}
+    private static Map<String,Integer> fragments(Map<String,Integer> drops){
+        var result=new TreeMap<String,Integer>();
+        drops.forEach((id,n)->{if(BossFragments.tradable(id))result.put(id,n);});
+        return Map.copyOf(result);
+    }
     static ValtheraLoot.HuntEntry readShare(Connection c,ItemTransactionLedger.TxRecord row,UUID owner,long generation)
             throws SQLException {
         if(!owner.equals(row.ownerUuid()) || row.generation()!=generation || !ACTION.equals(row.action())
@@ -34,10 +40,10 @@ public final class HuntShare {
         String key=ACTION+"/"+receipt.kill.encounter()+"/"+owner+"/"+generation;
         if(!key.equals(row.requestKey()) || !UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8)).equals(row.txId()))
             throw new SQLException("Wrong party XP transaction");
-        // Verify the original kill without exposing the finisher's identity, gold or drops.
-        ValtheraLoot.readReceipt(c,receipt.kill);
+        // Missing support flag on old receipts means XP only. Do not infer extras from current class.
+        var source=ValtheraLoot.readReceipt(c,receipt.kill);
         return new ValtheraLoot.HuntEntry(receipt.kill.encounter(),receipt.kill.mob(),receipt.kill.level(),
-                true,receipt.xp,0,Map.of());
+                true,receipt.xp,receipt.support?source.gold():0,receipt.support?fragments(source.materials()):Map.of());
     }
     interface Passage {boolean admitted(UUID owner,long generation)throws SQLException;}
     /** Same world is checked by the caller. A V4 road is never a party hunting ground. */
@@ -63,10 +69,12 @@ public final class HuntShare {
         return Map.copyOf(map);
     }
     static long stage(Connection c,CharacterManager characters,ValtheraLoot.Kill kill,List<Member> peers,
-                      long budget,List<CharacterManager.EncounterGain> gains,Passage passage,Valthera rules,int baseXp)throws SQLException {
+                      long budget,List<Staged> gains,Passage passage,Valthera rules,int baseXp,
+                      long gold,Map<String,Integer> drops)throws SQLException {
         var repo=new CharacterRepository();
         var ledger=new ItemTransactionLedger();
         var eligible=new ArrayList<Member>();
+        var wardens=new HashSet<UUID>();
         var killer=repo.findByUuid(c,kill.owner()).orElseThrow();
         if(!CharacterManager.dawnwatchEligible(killer,kill.generation()) || !passage.admitted(kill.owner(),kill.generation()))
             throw new SQLException("Unverified hunting leader");
@@ -74,22 +82,36 @@ public final class HuntShare {
             var row=repo.findByUuid(c,peer.id).orElseThrow();
             if(!CharacterManager.dawnwatchEligible(row,peer.generation) || !passage.admitted(peer.id,peer.generation))
                 throw new SQLException("Unverified companion");
+            if(row.getPlayerClass()==com.ashenrealms.rpg.classes.PlayerClass.WARDEN)wardens.add(peer.id);
             if(nearby(killer.getLevel(),row.getLevel(),0))eligible.add(new Member(peer.id,peer.generation,row.getLevel()));
         }
         long each=budget/(eligible.size()+1);
         long retained=budget;
         for(var member:eligible){
             long amount=Math.min(each,Math.round(baseXp*rules.multiplier(member.level-kill.level()))/(eligible.size()+1));
-            if(amount==0)continue;
+            boolean isWarden=wardens.contains(member.id);
+            long coins=isWarden?gold:0;
+            Map<String,Integer> items=isWarden?fragments(drops):Map.of();
+            if(amount==0 && coins==0 && items.isEmpty())continue;
             try(var scope=GenerationFence.bind(c,member.id,member.generation)){
-                var gain=characters.stageEncounter(c,member.id,member.generation,amount,0);
+                long grant=isWarden?Math.multiplyExact(amount,3L):amount;
+                var gain=characters.stageEncounter(c,member.id,member.generation,grant,coins);
+                if(!items.isEmpty()){
+                    var wallet=new MaterialWalletRepository();
+                    for(var item:items.entrySet()){
+                        long after=Math.addExact(wallet.getBalance(c,member.id,item.getKey()),item.getValue());
+                        wallet.credit(c,member.id,item.getKey(),item.getValue());
+                        if(wallet.getBalance(c,member.id,item.getKey())!=after)
+                            throw new SQLException("Warden shared balance mismatch");
+                    }
+                }
                 String key=ACTION+"/"+kill.encounter()+"/"+member.id+"/"+member.generation;
                 UUID id=UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8));
-                String payload=JSON.toJson(new Receipt(kill.transaction(),kill,member,gain.xp()));
+                String payload=JSON.toJson(new Receipt(kill.transaction(),kill,member,gain.xp(),isWarden));
                 if(!ledger.recordPendingDelivery(c,id,member.id,ACTION,payload,key) || !ledger.markDelivered(c,id))
                     throw new SQLException("Unresolved party XP");
-                retained=Math.subtractExact(retained,gain.xp());
-                gains.add(gain);
+                retained=Math.subtractExact(retained,amount);
+                gains.add(new Staged(gain,new ValtheraLoot.Share(member.id,member.generation,gain.xp(),coins,items)));
             }
         }
         return retained;

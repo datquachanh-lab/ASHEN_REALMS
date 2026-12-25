@@ -24,8 +24,8 @@ final class HuntMessages {
         for(var share:paid.shares()){
             var life=audience.get(share.recipient());
             if(life!=null && life.id().equals(share.recipient()) && !life.id().equals(kill.owner())
-                    && life.world().equals(finisher.world()) && share.xp()>0)
-                post.accept(life,new Award(result.receipt(),share.generation(),0,share.xp(),0,Map.of()));
+                    && life.world().equals(finisher.world()) && (share.xp()>0 || share.gold()>0 || !share.materials().isEmpty()))
+                post.accept(life,new Award(result.receipt(),share.generation(),0,share.xp(),share.gold(),share.materials()));
         }
     }
 
@@ -55,10 +55,16 @@ final class HuntMessages {
             drops.forEach((id,count)->{
                 String label=items==null?id:items.findMaterial(id).map(m->m.displayName())
                         .orElseGet(()->items.findStoneById(id).map(s->"Đá "+s.tier()).orElse(id));
+                if(com.ashenrealms.rpg.world.valthera.BossFragments.tradable(id)){
+                    var parts=id.split("_");
+                    label=(parts[0].equals("chest")?"Hòm săn":(parts[0].equals("key")?"Mảnh chìa B":"Mảnh triệu hồi B")+parts[2])+" T"+parts[1];
+                }
                 list.add(label+" ×"+count);
             });
             if(!list.isEmpty())line=line.append(Component.newline())
                     .append(Component.text("  ◆ "+String.join(" · ",list),YELLOW));
+            if(drops.keySet().stream().anyMatch(com.ashenrealms.rpg.world.valthera.BossFragments::tradable))
+                line=line.append(Component.text(" [Mảnh & hòm]",GOLD).clickEvent(ClickEvent.runCommand("/ashen hunt keys")));
             return line.append(Component.text(" [Nhật ký]",AQUA)
                     .hoverEvent(Component.text("Xem các phần thưởng đã lưu",YELLOW))
                     .clickEvent(ClickEvent.runCommand("/ashen hunt history")));

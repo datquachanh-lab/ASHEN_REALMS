@@ -78,7 +78,7 @@ public final class RoyalUi implements Listener {
             var local=plugin instanceof com.ashenrealms.rpg.AshenRPG core ? core.getAppearance() : null;
             String remote=plugin instanceof com.ashenrealms.rpg.AshenRPG core ? core.expeditionUrl() : null;
             String regalia=local==null?null:local.regaliaUrl();
-            var pack=remote!=null ? new Archive(REGALIA_PACK,remote,ExpeditionPack.SHA1)
+            var pack=remote!=null ? new Archive(REGALIA_PACK,remote,ExpeditionPack.clientHash(remote))
                     : regalia!=null ? new Archive(REGALIA_PACK,regalia,local.regaliaSha1()) : foundry(cfg.getString("royal-ui.foundry-url"),sentinel(cfg.getString("royal-ui.sentinel-url"),atelier(cfg.getString("royal-ui.atelier-url"),archive(cfg.getString("royal-ui.compact-url"),cfg.getString("royal-ui.guide-url"),cfg.getString("royal-ui.fit-url"),cfg.getString("royal-ui.panel-url"),
                     cfg.getString("royal-ui.journal-url")))));
             if (!offer(pack.url(),plugin.getServer().getServerResourcePack()!=null,regalia==null && cfg.getBoolean("r4-local.enabled"))) return;
@@ -122,16 +122,21 @@ public final class RoyalUi implements Listener {
     }
     private static final Packs<Player> loaded=new Packs<>();
     private static final ExpeditionPack.Sessions<Player> expedition=new ExpeditionPack.Sessions<>();
+    private ExpeditionPack.ServerPack serverPack;
     private boolean expeditionOnly;
-    public RoyalUi(boolean expeditionOnly){this.expeditionOnly=expeditionOnly;}
+    public RoyalUi(boolean expeditionOnly,ExpeditionPack.ServerPack serverPack){
+        this.expeditionOnly=expeditionOnly;
+        this.serverPack=serverPack;
+    }
     @EventHandler public void status(PlayerResourcePackStatusEvent e) {
         Player p=e.getPlayer();
+        if(serverPack!=null && !serverPack.matches(e.getID()))return;
         if(expeditionOnly && (!REGALIA_PACK.equals(e.getID()) || !expedition.accept(p,e.getStatus())))return;
         boolean journal=loaded.journal(p);
         boolean panel=loaded.panel(p);
         boolean compact=loaded.compact(p);
         boolean foundry=loaded.foundry(p);
-        if (!loaded.update(p,e.getID(),e.getStatus(),p.isOnline()) || !p.isOnline()) return;
+        if (!loaded.update(p,serverPack==null?e.getID():REGALIA_PACK,e.getStatus(),p.isOnline()) || !p.isOnline()) return;
         // An open title and its custom items belong to the previous client pack.
         if (p.getOpenInventory().getTopInventory().getHolder() instanceof AshenGuiHolder menu
                 && (!ready(p) || (compact && !loaded.compact(p) && menu.getGuiType()==AshenGuiHolder.GuiType.PROFILE)
@@ -167,6 +172,7 @@ public final class RoyalUi implements Listener {
     }
     static final String ORIGINS_SHA1="4bb094fabb1a6aa7afb32ea6b4dac512ae1bd9ca";
     public static final String ATLAS_SHA1="3a98e09ffe8b7eb052800e260e0447436bcf641e";
+    public static final String NDC_SHA1="6e5203fa5dbd74c0660c2be9895025f18d5243a1";
     public static final String HUNT_SHA1="e7acda1ef82547102e058be63aef85f4004243ee";
     static Component hunt(int floor){
         if(floor<1 || floor>7)throw new IllegalArgumentException("Hunt floor");
@@ -182,14 +188,23 @@ public final class RoyalUi implements Listener {
         if(page<0 || page>7)throw new IllegalArgumentException("Unknown selection page");
         var title=new RoyalUi();
         for(int i=0;i<12;i++)title.put(i%4*56,0xed10+page*12+i,56);
+        for(int i=0;i<12;i++)title.put(i%4*56,0xeb10+i,56);
         return title.title();
     }
     static Component origins(){
         var title=new RoyalUi();
         for(int i=0;i<12;i++)title.put(i%4*56,0xed00+i,56);
+        for(int i=0;i<12;i++)title.put(i%4*56,0xeb10+i,56);
         return title.title();
     }
     static Component page(int page) { return new RoyalUi(page).title(); }
+
+    static Component skillsTitle(boolean panel) {
+        RoyalUi ui = new RoyalUi(3);
+        if (!panel) return ui.title();
+        for (int i = 0; i < 12; i++) ui.put(i % 4 * 56, 0xeb30 + i, 56);
+        return ui.title();
+    }
 
     static Component forgeTitle(boolean panel) {
         RoyalUi ui=new RoyalUi(4);
